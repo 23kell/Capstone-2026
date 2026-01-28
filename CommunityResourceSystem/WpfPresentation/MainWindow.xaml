@@ -5,19 +5,22 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfPresentation"
         mc:Ignorable="d"
-        Title="MainWindow" Height="700" Width="1100" WindowStartupLocation="CenterScreen" MinWidth="1024" Loaded="Window_Loaded" Closing="Window_Closing">
+        Title="Community Support System" Height="700" Width="1100" WindowStartupLocation="CenterScreen" 
+        MinWidth="1024" Loaded="Window_Loaded" Closing="Window_Closing">
     <Grid>
         <!-- Main Window Grid -->
         <Grid.RowDefinitions>
             <RowDefinition Height="25" />
             <RowDefinition Height="70" />
-            <RowDefinition Height="50" />
+            <RowDefinition Height="55" />
             <RowDefinition  />
             <!-- tabset -->
-            <RowDefinition Height="50" />
+            <RowDefinition Height="45" />
             <RowDefinition Height="20" />
         </Grid.RowDefinitions>
-        <Menu Grid.Row="0" Padding="20 3">
+
+        <!-- Menu Bar -->
+        <Menu Grid.Row="0" Padding="20 3" Background="#F0F0F0">
             <MenuItem x:Name="mnuFile" Header="File">
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>
@@ -37,131 +40,188 @@
                 <MenuItem x:Name="mnuDonation" Header="Donation" Click="mnuDonation_Click" />
             </MenuItem>
         </Menu>
-        <Grid Grid.Row="1">
-            <!-- Password area grid -->
+
+        <!-- Header Area with Title and Account Info -->
+        <Grid Grid.Row="1" Background="#4A90A4">
             <Grid.RowDefinitions>
                 <RowDefinition />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="250" />
-            </Grid.ColumnDefinitions>
-            <Label x:Name="lblGreeting" Content="Community Support System." FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
-            <Label x:Name="lblAccountSettings" Grid.Row="1" Grid.Column="1" FontSize="15" 
-                   Content="Account, Settings, and Info" HorizontalAlignment="Right" 
-                   HorizontalContentAlignment="Center" Width="250" FontWeight="Bold" />
-            <TextBox x:Name="txtSearch" Grid.Column="1" 
-                     VerticalContentAlignment="Center" 
-                     Width="100" Height="25" HorizontalAlignment="Left"
-                     VerticalAlignment="Bottom"/>
-            <Button x:Name="btnSearch" Margin="40 0 0 5" Grid.Column="1"
-                    Content="Search" Click="btnSearch_Click" 
-                    Width="50" Height="20" VerticalAlignment="Bottom"
-                    HorizontalAlignment="Center"/>
-            <Button x:Name="btnLogin" Grid.Row="1" Grid.Column="1" FontSize="10" 
-                   Content="Login" HorizontalAlignment="Right" 
-                   HorizontalContentAlignment="Center" 
-                   Width="50" Height="20" FontWeight="Bold"
-                   VerticalAlignment="Bottom" Margin="0 0 10 5" Click="btnLogin_Click"/>
-        </Grid>
-        <Grid Grid.Row="2"> <!-- nav grid -->
-                <Grid.RowDefinitions>
-                    <RowDefinition />
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="100" />
-                <ColumnDefinition Width="100" />
-                <ColumnDefinition Width="100" />
-                <ColumnDefinition Width="100" />
-                <ColumnDefinition Width="100" />
-                <ColumnDefinition Width="100" />
-                <ColumnDefinition Width="100" />
-                <ColumnDefinition Width="100" />
-                </Grid.ColumnDefinitions>
-            <Button x:Name="btnClient" Margin="0 0 0 0" Grid.Column="0"
-                Content="For Clients" Click="btnForClients_Click" 
-                Width="75" Height="50" VerticalAlignment="Center"
-                HorizontalAlignment="Center"/>
-            <Button x:Name="btnServices" Margin="0 0 0 0" Grid.Column="1"
-                Content="Nearby Services" Click="btnServices_Click" 
-                Width="75" Height="50" VerticalAlignment="Center"
-                HorizontalAlignment="Center"/>
-            <Button x:Name="btnDonate" Margin="0 0 0 0" Grid.Column="2"
-                Content="Where to Donate" Click="btnDonate_Click" 
-                Width="75" Height="50" VerticalAlignment="Center"
-                HorizontalAlignment="Center"/>
-            <Button x:Name="btnHelp" Margin="0 0 0 0" Grid.Column="3"
-                Content="How to Help" Click="btnHelp_Click" 
-                Width="75" Height="50" VerticalAlignment="Center"
-                HorizontalAlignment="Center"/>
-            <Button x:Name="btnProviders" Margin="0 0 0 0" Grid.Column="4"
-                Content="For Providers" Click="btnProviders_Click" 
-                Width="75" Height="50" VerticalAlignment="Center"
-                HorizontalAlignment="Center"/>
-            <Button x:Name="btnAbout" Margin="0 0 0 0" Grid.Column="5"
-                Content="About Us" Click="btnAbout_Click" 
-                Width="75" Height="50" VerticalAlignment="Center"
-                HorizontalAlignment="Center"/>
-        </Grid>
-
-        <Grid Grid.Row="3" UseLayoutRounding="True"> <!-- main features areas -->
-            <Grid.RowDefinitions>
-                <RowDefinition />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
                 <ColumnDefinition Width="300" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Banner/Title Area -->
+            <Border Grid.Column="0" BorderBrush="#2C5F6F" BorderThickness="0,0,1,0" Padding="5">
+                <Label x:Name="lblGreeting" Content="Community Support System." 
+                       FontSize="28" FontWeight="Bold" Foreground="White"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Account Settings Area -->
+            <Border Grid.Column="1" Background="#5AA3B8" Padding="10 5 10 5">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+
+                    <Label x:Name="lblAccountSettings" Grid.Row="0" FontSize="12" 
+                           Content="Accounts, Settings, &amp; Info" 
+                           HorizontalAlignment="Left" Foreground="Black"
+                           FontWeight="Bold" Grid.ColumnSpan="2" Margin="61,0,0,0" />
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" 
+                                HorizontalAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2">
+                        <TextBox x:Name="txtSearch" Width="150" Height="20" 
+                                 VerticalContentAlignment="Center" Margin="0,0,5,0"/>
+                        <Button x:Name="btnSearch" Content="Search" Click="btnSearch_Click" 
+                                Width="60" Height="20" Margin="0,0,5,0"/>
+                        <Button x:Name="btnLogin" Content="Login" Click="btnLogin_Click"
+                                Width="60" Height="20" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Navigation Buttons -->
+        <Border Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="0,1,0,1" Background="White">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="btnClient" Grid.Column="0" Click="btnForClients_Click" 
+                    Width="100" Height="40" Margin="5" 
+                    Background="#E8F4F8" BorderBrush="#4A90A4">
+                    <TextBlock Text="For&#x0a;Clients" TextAlignment="Center" TextWrapping="Wrap"/>
+                </Button>
+
+                <Button x:Name="btnServices" Grid.Column="1" Click="btnServices_Click" 
+                    Width="100" Height="40" Margin="5" 
+                    Background="#E8F4F8" BorderBrush="#4A90A4">
+                    <TextBlock Text="Nearby&#x0a;Services" TextAlignment="Center" TextWrapping="Wrap"/>
+                </Button>
+
+                <Button x:Name="btnDonate" Grid.Column="2" Click="btnDonate_Click" 
+                    Width="100" Height="40" Margin="5" 
+                    Background="#E8F4F8" BorderBrush="#4A90A4">
+                    <TextBlock Text="Where to&#x0a;Donate" TextAlignment="Center" TextWrapping="Wrap"/>
+                </Button>
+
+                <Button x:Name="btnHelp" Grid.Column="3" Click="btnHelp_Click" 
+                    Width="100" Height="40" Margin="5" 
+                    Background="#E8F4F8" BorderBrush="#4A90A4">
+                    <TextBlock Text="How to&#x0a;Help" TextAlignment="Center" TextWrapping="Wrap"/>
+                </Button>
+
+                <Button x:Name="btnProviders" Grid.Column="4" Click="btnProviders_Click" 
+                    Width="100" Height="40" Margin="5" 
+                    Background="#E8F4F8" BorderBrush="#4A90A4">
+                    <TextBlock Text="For&#x0a;Providers" TextAlignment="Center" TextWrapping="Wrap"/>
+                </Button>
+
+                <Button x:Name="btnAbout" Grid.Column="5" Click="btnAbout_Click" 
+                    Width="100" Height="40" Margin="5" 
+                    Background="#E8F4F8" BorderBrush="#4A90A4">
+                    <TextBlock Text="About&#x0a;Us" TextAlignment="Center" TextWrapping="Wrap"/>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Row="3" Background="#F5F5F5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <Grid Grid.Column="0"> <!-- feature list area -->
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="75"/>
-                    <RowDefinition Height="75"/>
-                    <RowDefinition Height="75"/>
-                    <RowDefinition Height="75"/>
-                </Grid.RowDefinitions>
-            </Grid>
-            <Grid Grid.Column="1"> <!-- Actual Features-->
-            </Grid>
-            <Grid Grid.Row="0">
-                <Label x:Name="lblMyAppointments" Grid.Row="0"  FontSize="15"
-                Content="My Appointments" HorizontalAlignment="Center" 
-                HorizontalContentAlignment="Center" 
-                VerticalAlignment="Top" Width="300" Height="75" FontWeight="Bold" />
 
-                <!-- Insert Features Here -->
-            </Grid>
-            <Grid Grid.Row="1">
-                <Label x:Name="lblMyMessages" Grid.Row="1"  FontSize="15"
-                Content="My Messages" HorizontalAlignment="Center" 
-                HorizontalContentAlignment="Center" VerticalAlignment="Top" Margin="0 75 0 0"
-                Width="300" Height="75" FontWeight="Bold" />
-                <!-- Insert Features Here -->
-            </Grid>
-            <Grid Grid.Row="2">
-                <Label x:Name="lblMyFavorites" Grid.Row="2"  FontSize="15"
-                Content="My Favorites" HorizontalAlignment="Center" 
-                HorizontalContentAlignment="Center" VerticalAlignment="Top" Margin="0 150 0 0"
-                Width="300" Height="75" FontWeight="Bold" />
-                <!-- Insert Features Here -->
-            </Grid>
-            <Grid Grid.Row="3">
-                <Label x:Name="lblCalendar" Grid.Row="3"  FontSize="15"
-                Content="Calendar" HorizontalAlignment="Center" 
-                HorizontalContentAlignment="Center" VerticalAlignment="Top" Margin="0 225 0 0"
-                Width="300" Height="75" FontWeight="Bold" />
-                <!-- Insert Features Here -->
-            </Grid>
-            <Grid Grid.Column="1">
-                <!-- Insert Features Here -->
-            </Grid>
+            <!-- Left Sidebar with Sections -->
+            <Border Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="0,0,1,0" 
+                    Background="White">
+                <StackPanel>
+                    <!-- My Appointments Section -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblMyAppointments" Header="My Appointments" IsExpanded="True" 
+                                  FontWeight="Bold" Margin="5">
+                            <StackPanel Margin="10,5,5,5">
+                                <TextBlock Text="No appointments scheduled" 
+                                           FontWeight="Normal" FontStyle="Italic" 
+                                           Foreground="Gray"/>
+                                <!-- Appointment items will go here -->
+                            </StackPanel>
+                        </Expander>
+                    </Border>
 
+                    <!-- My Messages Section -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblMyMessages" Header="My Messages" IsExpanded="False" 
+                                  FontWeight="Bold" Margin="5">
+                            <StackPanel Margin="10,5,5,5">
+                                <TextBlock Text="No new messages" 
+                                           FontWeight="Normal" FontStyle="Italic" 
+                                           Foreground="Gray"/>
+                                <!-- Message items will go here -->
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+
+                    <!-- My Favorites Section -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblMyFavorites" Header="My Favorites" IsExpanded="False" 
+                                  FontWeight="Bold" Margin="5">
+                            <StackPanel Margin="10,5,5,5">
+                                <TextBlock Text="No favorites saved" 
+                                           FontWeight="Normal" FontStyle="Italic" 
+                                           Foreground="Gray"/>
+                                <!-- Favorite items will go here -->
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+
+                    <!-- Calendar Section -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblCalendar" Header="Calendar" IsExpanded="False" 
+                                  FontWeight="Bold" Margin="5">
+                            <StackPanel Margin="10,5,5,5">
+                                <Calendar />
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Main Content Area (Right Side) -->
+            <Border Grid.Column="1" Background="White" Padding="0">
+                <!-- Feature Content Control - Features load here -->
+                <ContentControl x:Name="FeatureContentArea">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="20">
+                            <TextBlock Text="Welcome to the Community Support System" 
+                           FontSize="20" FontWeight="Bold" 
+                           Margin="0,0,0,15"/>
+                            <TextBlock Text="Please log in to access your personalized dashboard and services." 
+                           FontSize="14" TextWrapping="Wrap" 
+                           Foreground="#666666"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </ContentControl>
+            </Border>
         </Grid>
-        <StatusBar Grid.Row="5">
+
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="5" Background="#F0F0F0" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0">
             <StatusBarItem x:Name="statMessage" Padding="20 0">
-                Welcome, Please log in to continue.
+                <TextBlock Text="Welcome. Please log in to continue." Foreground="#555555"/>
             </StatusBarItem>
         </StatusBar>
     </Grid>
-    <!-- End of main window grid -->
 </Window>
