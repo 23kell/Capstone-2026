@@ -11,6 +11,8 @@
     <ProjectReference Include="..\DataAccessInterfaces\DataAccessInterfaces.csproj" />
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
     <ProjectReference Include="..\DataDomain\DataDomain.csproj" />
-  </ItemGroup>
+  </ItemGroup>	
+	
+
 
 </Project>

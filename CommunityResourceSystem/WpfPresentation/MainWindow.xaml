@@ -214,6 +214,7 @@
 
             <!-- Main Content Area (Right Side) -->
             <Border Grid.Column="1" Background="White" Padding="0">
+
                 <!-- Frame to host Pages -->
                 <Frame x:Name="FeatureFrame" NavigationUIVisibility="Hidden" Navigated="FeatureFrame_Navigated">
                     <Frame.Content>
@@ -229,6 +230,7 @@
                         </ScrollViewer>
                     </Frame.Content>
                 </Frame>
+
             </Border>
         </Grid>
 
