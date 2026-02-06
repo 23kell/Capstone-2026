@@ -17,9 +17,9 @@ namespace LogicLayer
     /// Created: 01/28/2026
     /// Summary: This class provides business logic for user authentication,
     ///          password hashing, user retrieval, and role-based login operations.
-    /// Last updated by:
-    /// Last updated: 
-    /// Changes: UserManager Initial Creation.
+    /// Last updated by: Gabriel Dillon
+    /// Last updated: 02/06/2026
+    /// Changes: Added Get User and Get Users functions.
     /// </summary>
     public class UserManager : IUserManager
     {
@@ -168,6 +168,57 @@ namespace LogicLayer
                 throw new ApplicationException("Login Failed, ex");
             }
             return userVM;
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/23/2026
+        Summary:			Logic Layer Method to call the data access method
+					        and return the data received
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/23/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public List<User> GetUsers()
+        {
+            List<User> _users = null;
+            try
+            {
+                _users = _userAccessor.SelectUsers();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Users not found", ex);
+            }
+            return _users;
+        }
+
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/23/2026
+        Summary:			Logic Layer Method to call the data access method
+					        and return the data received
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/23/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public User GetUser(string userID)
+        {
+            User _users = null;
+            try
+            {
+                _users = _userAccessor.GetUser(userID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Users not found", ex);
+            }
+            return _users;
         }
     }
 }

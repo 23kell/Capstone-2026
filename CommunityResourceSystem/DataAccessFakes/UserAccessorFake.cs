@@ -13,15 +13,18 @@ namespace DataAccessFakes
     /// Created: 01/28/2026
     /// Summary: This class creates fake data used for testing user-related 
     ///          functionality without connecting to the database.
-    /// Last updated by:
-    /// Last updated: 
-    /// Changes: UserAccessorFake Initial Creation.
+    /// Last updated by: Gabriel Dillon
+    /// Last updated: 02/06/2026
+    /// Changes: Added fake data for selectusers and Getuser functions and implemented those functions in the fake accessor.
     /// </summary>
     public class UserAccessorFake : IUserAccessor
     {
         List<User> _users = new List<User>();
         List<UserVM> _userVMs = new List<UserVM>();
         string _passwordHash;
+        List<User> _usersData = new List<User>();
+        DateTime dateString = DateTime.Now;
+        DateTime dateString2 = DateTime.Now;
 
         public UserAccessorFake()
         {
@@ -44,6 +47,76 @@ namespace DataAccessFakes
 
             _passwordHash =
                 "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8";
+
+            _usersData.Add(new User()
+            {
+                UserID = "USER01CP2026",
+                Email = "testUser1@email.com",
+                GivenName = "Test Man",
+                FamilyName = "Test Unit",
+                PhoneNumber = "111-222-3333",
+                ZipCode = "11111-2222",
+                IsActive = true,
+                DateTimeout = dateString,
+                CreatedAt = dateString2,
+                MessagesStatus = true
+            });
+
+            _usersData.Add(new User()
+            {
+                UserID = "USER02CP2026",
+                Email = "testUser2@email.com",
+                GivenName = "Test Son",
+                FamilyName = "Test Guy",
+                PhoneNumber = "222-333-4444",
+                ZipCode = "22222-3333",
+                IsActive = true,
+                DateTimeout = dateString,
+                CreatedAt = dateString2,
+                MessagesStatus = true
+            });
+
+            _usersData.Add(new User()
+            {
+                UserID = "USER03CP2026",
+                Email = "testUser3@email.com",
+                GivenName = "Test Mom",
+                FamilyName = "Test Woman",
+                PhoneNumber = "333-444-5555",
+                ZipCode = "33333-4444",
+                IsActive = true,
+                DateTimeout = dateString,
+                CreatedAt = dateString2,
+                MessagesStatus = true
+            });
+
+            _usersData.Add(new User()
+            {
+                UserID = "USER04CP2026",
+                Email = "testUser4@email.com",
+                GivenName = "Test Daughter",
+                FamilyName = "Test Girl",
+                PhoneNumber = "444-555-6666",
+                ZipCode = "44444-5555",
+                IsActive = true,
+                DateTimeout = dateString,
+                CreatedAt = dateString2,
+                MessagesStatus = true
+            });
+
+            _usersData.Add(new User()
+            {
+                UserID = "USER05CP2026",
+                Email = "testUser5@email.com",
+                GivenName = "Test Grandpa",
+                FamilyName = "Test Papa",
+                PhoneNumber = "555-666-7777",
+                ZipCode = "55555-6666",
+                IsActive = true,
+                DateTimeout = dateString,
+                CreatedAt = dateString2,
+                MessagesStatus = true
+            });
         }
         ///<summary>
         /// Creator: Mohmed Ahmed
@@ -122,6 +195,61 @@ namespace DataAccessFakes
                 throw new AggregateException("Email not found");
             }
             return roles;
+        }
+
+
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/23/2026
+        Summary:			Select Users Test Function for fake user data
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/23/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public List<User> SelectUsers()
+        {
+            List<User> users = new List<User>();
+
+            foreach (User testUser in _usersData)
+            {
+                users.Add(testUser);
+            }
+            if (users.Count == 0)
+            {
+                throw new ApplicationException("Users not found");
+            }
+            return users;
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/28/2026
+        Summary:			Select User Test Function for fake user data
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/28/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public User GetUser(string userID)
+        {
+            User _user = null;
+
+            foreach (User testUser in _usersData)
+            {
+                if (testUser.UserID == userID)
+                {
+                    _user = testUser;
+                }
+            }
+            if (_user == null)
+            {
+                throw new ApplicationException();
+            }
+            return _user;
         }
     }
 }

@@ -1,0 +1,341 @@
+﻿using LogicLayer;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using DataDomain;
+
+namespace WpfPresentation.Pages
+{
+    /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Initialization for Select All Users page. This page is used to display the details 
+                            of a selected user from the SelectUsersAdminPage, it retrieves the user details from 
+                            the database and displays them in various data grids, also includes toggle buttons 
+                            to show/hide the different sections of user details for better organization and readability.
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Update Summary
+        <Summary>
+        */
+    public partial class SelectUserAdminPage : Page
+    {
+
+        public ObservableCollection<string> UserAccountInfo { get; set; }
+        private User _detailUser;
+        private UserManager userManager;
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			02/06/2026
+        Summary:			Initialization for Select User page, sets up the user manager and gets the user details to display
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public SelectUserAdminPage(User detailUser)
+        {
+            InitializeComponent();
+
+            // This is an extra precaution
+            if (detailUser == null)
+            {
+                throw new ArgumentNullException(nameof(detailUser));
+            }
+
+            userManager = new UserManager();
+            _detailUser = detailUser;
+            setPageLoadStyling();
+            getUserDetails();
+            this.DataContext = this;
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Method to get the user details from the database and display them on the page, 
+                            also sets the user's given name as the header for the details section
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Update Summary
+        <Summary>
+        */
+        private void getUserDetails()
+        {
+            var userInfo = userManager.GetUser(_detailUser.UserID);
+
+            if (userInfo != null)
+            {
+                UserAccountInfo = new ObservableCollection<string>
+                {
+                    $"User ID: {userInfo.UserID}",
+                    $"Family Name: {userInfo.FamilyName}",
+                    $"Phone Number: {userInfo.PhoneNumber}",
+                    $"Zip Code: {userInfo.ZipCode}",
+                    $"Is Active: {userInfo.IsActive}",
+                    $"Date Timeout: {userInfo.DateTimeout}",
+                    $"Created At: {userInfo.CreatedAt}",
+                    $"Message Status: {userInfo.MessagesStatus}"
+
+                };
+                UserInfoNameTextBlock.Text = userInfo.GivenName;
+            }
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Method to set the initial styling for the page load, collapses all the data 
+                            grids until the user clicks the toggle buttons to view them
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Update Summary
+        <Summary>
+        */
+        private void setPageLoadStyling()
+        {
+            UserInfoDataGrid.Visibility = Visibility.Collapsed;
+            UserPostAndCommentsGrid.Visibility = Visibility.Collapsed;
+            UserTicketsGrid.Visibility = Visibility.Collapsed;
+            VolunteerPastGrid.Visibility = Visibility.Collapsed;
+            OtherPastGrid.Visibility = Visibility.Collapsed;
+            ServicesPastGrid.Visibility = Visibility.Collapsed;
+        }
+
+        //-------------------------Table Toggling Visibility Section -------------------------------
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Method to toggle the visibility of the user info data grid when the corresponding button is clicked, 
+                            checks the current visibility and toggles between visible and collapsed
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Update Summary
+        <Summary>
+        */
+        private void UserInfoToggle_Click(object sender, RoutedEventArgs e)
+        {
+            if (UserInfoDataGrid.Visibility == Visibility.Collapsed)
+            {
+                UserInfoDataGrid.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                UserInfoDataGrid.Visibility = Visibility.Collapsed;
+            }
+        }
+
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Method to toggle the visibility of the user posts and comments data grid when the corresponding button is clicked, 
+                            checks the current visibility and toggles between visible and collapsed
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Update Summary
+        <Summary>
+        */
+        private void UserPostAndCommentsToggle_Click(object sender, RoutedEventArgs e)
+        {
+            if (UserPostAndCommentsGrid.Visibility == Visibility.Collapsed)
+            {
+                UserPostAndCommentsGrid.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                UserPostAndCommentsGrid.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Method to toggle the visibility of the user tickets data grid when the corresponding button is clicked, 
+                            checks the current visibility and toggles between visible and collapsed
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Update Summary
+        <Summary>
+        */
+        private void UserTicketsToggle_Click(object sender, RoutedEventArgs e)
+        {
+            if (UserTicketsGrid.Visibility == Visibility.Collapsed)
+            {
+                UserTicketsGrid.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                UserTicketsGrid.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Method to toggle the visibility of the volunteer past data grid when the corresponding button is clicked, 
+                            checks the current visibility and toggles between visible and collapsed
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Update Summary
+        <Summary>
+        */
+        private void VolunteerPastToggle_Click(object sender, RoutedEventArgs e)
+        {
+            if (VolunteerPastGrid.Visibility == Visibility.Collapsed)
+            {
+                VolunteerPastGrid.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                VolunteerPastGrid.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Method to toggle the visibility of the services past data grid when the corresponding button is clicked, 
+                            checks the current visibility and toggles between visible and collapsed
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Update Summary
+        <Summary>
+        */
+        private void ServicesPastToggle_Click(object sender, RoutedEventArgs e)
+        {
+            if (ServicesPastGrid.Visibility == Visibility.Collapsed)
+            {
+                ServicesPastGrid.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                ServicesPastGrid.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Method to toggle the visibility of the other past data grid when the corresponding button is clicked, 
+                            checks the current visibility and toggles between visible and collapsed
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Update Summary
+        <Summary>
+        */
+        private void OthersToggle_Click(object sender, RoutedEventArgs e)
+        {
+            if (OtherPastGrid.Visibility == Visibility.Collapsed)
+            {
+                OtherPastGrid.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                OtherPastGrid.Visibility = Visibility.Collapsed;
+            }
+        }
+
+
+        //------------------------- End Of Table Toggling Visibility Section -------------------------------
+
+
+        //---------------------TO DO FEATUREs-------------------
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			02/06/2026
+        Summary:			Method to handle the click event of the edit role button, currently a placeholder for 
+                            future feature implementation, will eventually navigate to an 
+                            edit role page for the selected user
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Initial Creation, placeholder for future feature implementation, 
+                            currently shows a message box when the edit role button is clicked
+        <Summary>
+        */
+        private void StackPanel_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            MessageBox.Show("Edit Role Button Clicked");
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			02/06/2026
+        Summary:			Method to handle the click event of the warning symbol button, currently a placeholder for 
+                            future feature implementation, will eventually navigate to a warning details 
+                            page for the selected user
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Initial Creation, placeholder for future feature implementation, 
+                            currently shows a message box when the warning symbol button is clicked
+        <Summary>
+        */
+        private void WarningSymbol_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Warning Symbol Clicked");
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			02/06/2026
+        Summary:			Method to handle the click event of the timeout user button, currently a placeholder for 
+                            future feature implementation, will eventually navigate to a timeout details 
+                            page for the selected user
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Initial Creation, placeholder for future feature implementation, currently shows 
+                            a message box when the timeout user button is clicked
+        <Summary>
+        */
+        private void TimeOutButton_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Timeout User Button Clicked");
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			02/06/2026
+        Summary:			Method to handle the click event of the gear symbol button, currently a placeholder for 
+                            future feature implementation, will eventually navigate to a user settings 
+                            page for the selected user
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		02/06/2026	
+        What Was Changed:	Initial Creation, placeholder for future feature implementation, currently 
+                            shows a message box when the gear symbol button is clicked
+        <Summary>
+        */
+        private void GearIcon_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Gear Symbol Clicked");
+        }
+    }
+}
