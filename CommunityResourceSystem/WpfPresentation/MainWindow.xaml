@@ -211,10 +211,23 @@
                         <Expander x:Name="lblAnnouncements" Header="Announcements" IsExpanded="False" 
                                     FontWeight="Bold" Margin="5">
                             <StackPanel Margin="10,5,5,5">
-                                <TextBlock Text="No favorites saved" 
+                                <TextBlock Text="No Announcements Listed" 
                                            FontWeight="Normal" FontStyle="Italic" 
                                            Foreground="Gray"/>
                                 <!-- Announcement items will go here -->
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+
+                    <!-- Events Section -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblEvents" Header="Events" IsExpanded="False" 
+                                FontWeight="Bold" Margin="5">
+                            <StackPanel Margin="10,5,5,5">
+                                <TextBlock Text="No Events Listed" 
+                                   FontWeight="Normal" FontStyle="Italic" 
+                                   Foreground="Gray"/>
+                                <!-- Event items will go here -->
                             </StackPanel>
                         </Expander>
                     </Border>

@@ -31,7 +31,7 @@ namespace DataAccessLayer
         {
             SqlConnection conn = null;
 
-            string connectionString = "Data Source=GABETHEMEH\\SQL;Initial Catalog=TestProceduresCapstone;Integrated Security=True;Encrypt=True;Trust Server Certificate=True";
+            string connectionString = "Data Source=localhost;Initial Catalog=communityDb;Integrated Security=True;Encrypt=True;Trust Server Certificate=True";
             conn = new SqlConnection(connectionString);
 
             return conn;
