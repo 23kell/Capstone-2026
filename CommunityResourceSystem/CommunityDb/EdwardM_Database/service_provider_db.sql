@@ -33,19 +33,6 @@ GO
 USE [communityDb]
 GO
 
-
--- ============================================================================
--- DROP EXISTING OBJECTS (if script is re-run)
--- ============================================================================
-
-print '' print '*** Dropping ServiceProvider table if exists ***'
-GO
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[ServiceProvider]') AND type in (N'U'))
-BEGIN
-    DROP TABLE [dbo].[ServiceProvider]
-END
-GO
-
 -- ============================================================================
 -- TABLE CREATION
 -- ============================================================================

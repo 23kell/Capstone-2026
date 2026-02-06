@@ -16,7 +16,7 @@ using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
 
-namespace WpfPresentation
+namespace WpfPresentation.Pages
 {
     ///<summary>
     /// Creator: Mohmed Ahmed

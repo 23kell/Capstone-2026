@@ -18,7 +18,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using WpfPresentation.Helpers;
 
-namespace WpfPresentation
+namespace WpfPresentation.Pages
 {
     /// <summary>
     /// Creator: Edward McKeown

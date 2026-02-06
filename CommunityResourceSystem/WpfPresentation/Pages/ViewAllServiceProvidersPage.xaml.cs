@@ -12,7 +12,7 @@ using Microsoft.Data.SqlClient;
 using System.ComponentModel.DataAnnotations;
 using System.Windows.Media;
 
-namespace WpfPresentation
+namespace WpfPresentation.Pages
 {
     /// <summary>
     /// Creator: Edward McKeown

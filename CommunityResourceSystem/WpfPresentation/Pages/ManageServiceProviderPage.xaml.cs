@@ -10,7 +10,8 @@ using LogicLayer;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.Data.SqlClient;
 
-namespace WpfPresentation
+namespace WpfPresentation.Pages
+
 {
     /// <summary>
     /// Creator: Edward McKeown

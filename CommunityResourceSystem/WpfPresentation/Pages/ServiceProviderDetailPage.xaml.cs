@@ -18,7 +18,7 @@ using LogicLayer;
 using Microsoft.Data.SqlClient;
 using WpfPresentation.Helpers;
 
-namespace WpfPresentation
+namespace WpfPresentation.Pages
 {
     /// <summary>
     /// Creator: Edward McKeown

@@ -12,6 +12,7 @@ using Azure.Core;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using WpfPresentation.Pages;
 
 namespace WpfPresentation
 {

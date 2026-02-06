@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace WpfPresentation
+namespace WpfPresentation.Pages
 {
     /// <summary>
     /// Interaction logic for HomePage.xaml

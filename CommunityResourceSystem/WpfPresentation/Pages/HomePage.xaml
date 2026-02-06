@@ -9,7 +9,7 @@
      What was Changed: Home Page Initial Creation.
     </summary>
 -->
-    <Page x:Class="WpfPresentation.HomePage"
+    <Page x:Class="WpfPresentation.Pages.HomePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
