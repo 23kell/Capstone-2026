@@ -58,7 +58,8 @@
                          HorizontalContentAlignment="Left"
                          FontWeight="Bold"
                          Height="30"
-                         Margin="0,0,0,15"/>
+                         Margin="0,0,0,15"
+                        KeyDown="Input_KeyDown"/>
 
                 <!-- Password -->
                 <TextBlock Text="Password"
@@ -72,7 +73,8 @@
                              HorizontalContentAlignment="Left"
                              FontWeight="Bold"
                              Height="30"
-                             Margin="0,0,0,10"/>
+                             Margin="0,0,0,10"
+                             KeyDown="Input_KeyDown"/>
 
                 <!-- Forgot Password -->
                 <TextBlock HorizontalAlignment="Center"

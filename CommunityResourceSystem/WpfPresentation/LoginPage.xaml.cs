@@ -91,5 +91,27 @@ namespace WpfPresentation
                 MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
             }
         }
+
+        ///<summary>
+        /// Creator: Edward McKeown
+        /// Created: 02/03/2026
+        /// Summary: This method handles the KeyDown event for email and password fields.
+        ///          When the Enter key is pressed, it triggers the login process.
+        /// Last updated by:Edward McKeown
+        /// Last updated: Edward McKeown
+        /// Changes: Input_KeyDown Initial Creation.
+        /// </summary>
+        private void Input_KeyDown(object sender, KeyEventArgs e)
+        {
+            // Check if Enter key was pressed
+            if (e.Key == Key.Enter)
+            {
+                // Trigger the login button click
+                btnConfirmLogin_Click(sender, new RoutedEventArgs());
+
+                // Mark the event as handled to prevent default behavior
+                e.Handled = true;
+            }
+        }
     }
 }

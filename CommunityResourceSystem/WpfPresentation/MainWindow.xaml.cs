@@ -16,7 +16,13 @@ using LogicLayerInterfaces;
 namespace WpfPresentation
 {
     /// <summary>
-    /// Interaction logic for MainWindow.xaml
+    /// Creator: Edward McKeown
+    /// Created: 01/23/2026
+    /// Summary: Main window class that provides the primary user interface for the Community Support System,
+    ///          including navigation, authentication, and access to service provider management features.
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 01/31/2026
+    /// What was Changed: Added Service Provider Functionality
     /// </summary>
     public partial class MainWindow : Window
     {
@@ -121,9 +127,162 @@ namespace WpfPresentation
 
         }
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 01/31/2026
+        /// Summary: This method handles the For Providers button click event, checks if the user
+        ///          is authenticated, and displays a context menu with provider management options
+        ///          if the user is logged in. Redirects to the login page if not authenticated.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 01/31/2026
+        /// Changes: Initial Creation.
+        /// </summary>
         private void btnProviders_Click(object sender, RoutedEventArgs e)
         {
+            // Check if user is logged in
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to access provider features.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
 
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Show context menu
+            Button btn = sender as Button;
+            if (btn != null && btn.ContextMenu != null)
+            {
+                btn.ContextMenu.PlacementTarget = btn;
+                btn.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+                btn.ContextMenu.IsOpen = true;
+            }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 01/31/2026
+        /// Summary: This method handles the Create Provider menu item click event, checks if the user
+        ///          is authenticated, sets the current user ID on the create page, and navigates
+        ///          to the ManageServiceProviderPage in CREATE mode.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 01/31/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuCreateProvider_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to create a provider account.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Navigate to Manage page in CREATE mode
+            var createPage = new ManageServiceProviderPage();
+            createPage.CurrentUserId = _accessToken.UserID; // Set the user ID via property
+            FeatureFrame.Navigate(createPage);
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 01/31/2026
+        /// Summary: This method handles the View All Providers menu item click event, checks if the user
+        ///          is authenticated, and navigates to the ViewAllServiceProvidersPage to display the
+        ///          complete list of service providers.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 01/31/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuViewAllProviders_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view providers.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new ViewAllServiceProvidersPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 01/31/2026
+        /// Summary: This method handles the Update Provider menu item click event, checks if the user
+        ///          is authenticated, and navigates to the ViewAllServiceProvidersPage where the user
+        ///          can select a provider to update.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 01/31/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuUpdateProvider_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to update providers.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Navigate to View All page where they can select a provider to update
+            MessageBox.Show(
+                "Please select a provider from the list to update.",
+                "Select Provider",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            FeatureFrame.Navigate(new ViewAllServiceProvidersPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 01/31/2026
+        /// Summary: This method handles the Deactivate Provider menu item click event, checks if the user
+        ///          is authenticated, and navigates to the ViewAllServiceProvidersPage where the user
+        ///          can select a provider to deactivate.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 01/31/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuDeactivateProvider_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to deactivate providers.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Navigate to View All page where they can select a provider to deactivate
+            MessageBox.Show(
+                "Please select a provider from the list to deactivate.",
+                "Select Provider",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            FeatureFrame.Navigate(new ViewAllServiceProvidersPage());
         }
 
         private void btnAbout_Click(object sender, RoutedEventArgs e)

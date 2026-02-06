@@ -127,6 +127,25 @@
                     Width="100" Height="40" Margin="5" 
                     Background="#E8F4F8" BorderBrush="#4A90A4">
                     <TextBlock Text="For&#x0a;Providers" TextAlignment="Center" TextWrapping="Wrap"/>
+
+                    <!-- Add Context Menu -->
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="providersContextMenu">
+                            <MenuItem Header="Create Provider Account" 
+                                  Click="mnuCreateProvider_Click"
+                                  Icon="➕"/>
+                            <MenuItem Header="View/Search All Providers" 
+                                  Click="mnuViewAllProviders_Click"
+                                  Icon="📋"/>
+                            <Separator/>
+                            <MenuItem Header="Update Provider" 
+                                  Click="mnuUpdateProvider_Click"
+                                  Icon="✏️"/>
+                            <MenuItem Header="Deactivate Provider" 
+                                  Click="mnuDeactivateProvider_Click"
+                                  Icon="❌"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
                 </Button>
 
                 <Button x:Name="btnAbout" Grid.Column="5" Click="btnAbout_Click" 
