@@ -1,0 +1,258 @@
+﻿<!---
+    <Summary>
+    Creator: Emilia Keller
+    Created: 01/27/2026     
+    Summary: Page for Creating a Service List item as a admin.
+    Last Updated By: Emilia Keller
+    Last Updated: 01/30/2026
+    What Was Changed: Removed redundant field.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.CreateEditServiceAreaPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation"
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="CreateEditServiceAreaPage">
+
+
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Add A Service List" 
+                   FontSize="20" FontWeight="Bold" 
+                   Foreground="White" x:Name="txbHeader"/>
+        </Border>
+
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+        BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Grid Background="White">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+
+
+
+                        </Grid.RowDefinitions>
+
+
+                        <Grid Grid.Row="0" Grid.ColumnSpan="2">
+
+                            <ToggleButton Name="tgbServiceOverview" Content="Service Overview" Height="50" HorizontalContentAlignment="Left" Click="tgbServiceOverview_Click" ClickMode="Press"/>
+                        </Grid>
+                        <Grid x:Name="grdServiceOverview"  Grid.Row="1" Grid.ColumnSpan="2" >
+
+                            <StackPanel Height="150" >
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="50"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Grid.RowSpan="3" Grid.Column="1">
+                                        <Label HorizontalContentAlignment="Center">Service Description:</Label>
+                                        <TextBox x:Name="txtServiceDescription" MaxLength="400" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Margin="20"></TextBox>
+                                    </Grid>
+                                    <Grid Grid.Row="0" Grid.ColumnSpan="1" Grid.Column="0">
+                                        <Label  VerticalContentAlignment="Top" HorizontalContentAlignment="Center">Service Name:</Label>
+                                        <TextBox x:Name="txtServiceName" MaxLength="250" VerticalContentAlignment="Center" Margin="20,22,20,10"></TextBox>
+                                    </Grid>
+                                    <Grid Grid.Row="1" Grid.ColumnSpan="1" Grid.Column="0">
+                                        <Label  VerticalContentAlignment="Top" HorizontalContentAlignment="Center">Service Available Dates and Times</Label>
+                                        <TextBox x:Name="txtGeneralAvailability" MaxLength="120" VerticalContentAlignment="Center" Margin="20,22,20,10"></TextBox>
+                                    </Grid>
+                                    <Grid Grid.Row="2" Grid.ColumnSpan="1" Grid.Column="0">
+                                        <Label  VerticalContentAlignment="Top" HorizontalContentAlignment="Center">Website Link:</Label>
+                                        <TextBox x:Name="txtWebsiteLink" MaxLength="250" VerticalContentAlignment="Center" Margin="20,22,20,10"></TextBox>
+                                    </Grid>
+                                </Grid>
+
+
+                            </StackPanel>
+                        </Grid>
+                        <Grid Grid.Row="2" Grid.ColumnSpan="2">
+                            <ToggleButton Name="tgbLocationContactInfo" Content="Location and Contact Info" HorizontalContentAlignment="Left" Click="tgbLocationContactInfo_Click" ClickMode="Press"/>
+
+                        </Grid>
+                        <Grid x:Name="grdLocationContactInfo" Grid.Row="3" Grid.ColumnSpan="2"  >
+                            <StackPanel Height="200" Background="#99ff99">
+
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition />
+                                        <ColumnDefinition />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="66"/>
+                                        <RowDefinition Height="66"/>
+                                        <RowDefinition Height="66"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Grid.Row="0" Grid.ColumnSpan="2" >
+                                        <Label HorizontalContentAlignment="Center" Margin="15,0,0,0">Address (if applicable):</Label>
+                                        <TextBox x:Name="txtAddress" MaxLength="100" VerticalContentAlignment="Center" Margin="20,22,20,10"></TextBox>
+                                    </Grid>
+                                    <Grid Grid.Row="1" Grid.Column="0" >
+                                        <Label HorizontalContentAlignment="Left" Margin="15,0,0,0">State/US territory (if applicable):</Label>
+                                        <ComboBox x:Name="cbxState" VerticalContentAlignment="Center" Margin="20,22,20,10">
+                                            <ComboBoxItem Content="Pick A State" IsSelected="True"/>
+                                            <ComboBoxItem Content="Alabama (AL)"/>
+                                            <ComboBoxItem Content="Alaska (AK)"/>
+                                            <ComboBoxItem Content="Arizona (AZ)"/>
+                                            <ComboBoxItem Content="Arkansas (AR)"/>
+                                            <ComboBoxItem Content="American Samoa (AS)"/>
+                                            <ComboBoxItem Content="California (CA)"/>
+                                            <ComboBoxItem Content="Colorado (CO)"/>
+                                            <ComboBoxItem Content="Connecticut (CT)"/>
+                                            <ComboBoxItem Content="Delaware (DE)"/>
+                                            <ComboBoxItem Content="District of Columbia (DC)"/>
+                                            <ComboBoxItem Content="Florida (FL)"/>
+                                            <ComboBoxItem Content="Georgia (GA)"/>
+                                            <ComboBoxItem Content="Guam (GU)"/>
+                                            <ComboBoxItem Content="Hawaii (HI)"/>
+                                            <ComboBoxItem Content="Idaho (ID)"/>
+                                            <ComboBoxItem Content="Illinois (IL)"/>
+                                            <ComboBoxItem Content="Indiana (IN)"/>
+                                            <ComboBoxItem Content="Iowa (IA)"/>
+                                            <ComboBoxItem Content="Kanasas (KS)"/>
+                                            <ComboBoxItem Content="Kentucky (KY)"/>
+                                            <ComboBoxItem Content="Louisiana (KY)"/>
+                                            <ComboBoxItem Content="Maine (ME)"/>
+                                            <ComboBoxItem Content="Maryland (MD)"/>
+                                            <ComboBoxItem Content="Massachusetts (MA)"/>
+                                            <ComboBoxItem Content="Michigan (MI)"/>
+                                            <ComboBoxItem Content="Minnesota (MN)"/>
+                                            <ComboBoxItem Content="Mississippi (MS)"/>
+                                            <ComboBoxItem Content="Missouri (MO)"/>
+                                            <ComboBoxItem Content="Montana (MT)"/>
+                                            <ComboBoxItem Content="Nebraska (NE)"/>
+                                            <ComboBoxItem Content="Nevada (NV)"/>
+                                            <ComboBoxItem Content="New Hampshire (NH)"/>
+                                            <ComboBoxItem Content="New Jersey (NJ)"/>
+                                            <ComboBoxItem Content="New Mexico (NM)"/>
+                                            <ComboBoxItem Content="New York (NY)"/>
+                                            <ComboBoxItem Content="North Carolina (NC)"/>
+                                            <ComboBoxItem Content="North Dakota (ND)"/>
+                                            <ComboBoxItem Content="Northern Mariana Islands (MP)"/>
+                                            <ComboBoxItem Content="Ohio (OH)"/>
+                                            <ComboBoxItem Content="Oklahoma (OK)"/>
+                                            <ComboBoxItem Content="Oregon (OR)"/>
+                                            <ComboBoxItem Content="Pennsylvania (PA)"/>
+                                            <ComboBoxItem Content="Puerto Rico (PR)"/>
+                                            <ComboBoxItem Content="Rhode Island (RI)"/>
+                                            <ComboBoxItem Content="South Carolina (SC)"/>
+                                            <ComboBoxItem Content="South Dakota (SD)"/>
+                                            <ComboBoxItem Content="Tennessee (TN)"/>
+                                            <ComboBoxItem Content="Texas (TX)"/>
+                                            <ComboBoxItem Content="Trust Territories (TT)"/>
+                                            <ComboBoxItem Content="Utah (UT)"/>
+                                            <ComboBoxItem Content="Vermont (VT)"/>
+                                            <ComboBoxItem Content="Virginia (VA)"/>
+                                            <ComboBoxItem Content="Virgin Islands (VI)"/>
+                                            <ComboBoxItem Content="Washington (WA)"/>
+                                            <ComboBoxItem Content="West Virginia (WV)"/>
+                                            <ComboBoxItem Content="Wisconsin (WI)"/>
+                                            <ComboBoxItem Content="Wyoming (WY)"/>
+                                        </ComboBox>
+                                    </Grid>
+                                    <Grid Grid.Row="1" Grid.Column="1" >
+                                        <Label HorizontalContentAlignment="Left" Margin="15,0,0,0">City (if applicable):</Label>
+                                        <TextBox x:Name="txtCity" MaxLength="60" VerticalContentAlignment="Center" Margin="20,22,20,10"></TextBox>
+                                    </Grid>
+
+                                    <Grid Grid.Row="2"  >
+                                        <Label HorizontalContentAlignment="Left" Margin="15,0,0,0">ZipCode (if applicable):</Label>
+                                        <TextBox x:Name="txtZipCode" MaxLength="5" VerticalContentAlignment="Center" Margin="20,22,20,10"></TextBox>
+
+                                    </Grid>
+                                    <Grid Grid.Row="0" Grid.ColumnSpan="2" Grid.Column="2">
+                                        <Label HorizontalContentAlignment="Left" Margin="15,0,0,0">Phone Number (if applicable):</Label>
+                                        <TextBox x:Name="txtPhoneNumber" MaxLength="20" VerticalContentAlignment="Center" Margin="20,22,20,10"></TextBox>
+                                    </Grid>
+                                    <Grid Grid.Row="1" Grid.ColumnSpan="2" Grid.Column="2">
+                                        <Label HorizontalContentAlignment="Left" Margin="15,0,0,0">Contact Email (if applicable):</Label>
+                                        <TextBox x:Name="txtEmail" MaxLength="100" VerticalContentAlignment="Center" Margin="20,22,20,10"></TextBox>
+                                    </Grid>
+                                </Grid>
+
+
+                            </StackPanel>
+                        </Grid>
+                        <Grid Grid.Row="4" Grid.ColumnSpan="2">
+                            <ToggleButton x:Name="tgbElegabilityRequirements" Content="Elegability and Requirements" HorizontalContentAlignment="Left" Click="tgbElegabilityRequirements_Click" ClickMode="Press"/>
+                        </Grid>
+                        <Grid x:Name="grdElegabilityRequirements" Grid.Row="5" Grid.ColumnSpan="2"  >
+                            <StackPanel Height="100" Background="#ffffcc" >
+                                <Grid>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="100"/>
+                                    </Grid.RowDefinitions>
+                                    <Label HorizontalContentAlignment="Left" Margin="15,0,0,0">Requirements/Eligibility to utilize the service:</Label>
+                                    <TextBox x:Name="txtListingRequirements" TextWrapping="Wrap" MaxLength="400" AcceptsReturn="True" VerticalContentAlignment="Top" Margin="20,22,20,10" ></TextBox>
+
+
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+
+                        
+                        <Grid x:Name="grdAdminPanel" Grid.Row="7" Grid.ColumnSpan="2"  >
+                            <StackPanel Height="100"  Background="DarkGray" >
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="100"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Grid.Column="0">
+                                        <Button x:Name="btnCancel" Background="DarkGray"  Margin="20,22,20,10" FontSize="20" FontFamily="Arial Black" Foreground="White" FontWeight="Bold" Click="btnCancel_Click">Cancel</Button>
+                                    </Grid>
+                                        <Grid Grid.Column="1">
+                                        <Button x:Name="btnAddEditServiceList" Background="LimeGreen"  Margin="20,22,20,10" FontSize="20" FontFamily="Arial Black" Foreground="White" FontWeight="Bold" Click="btnAddEditServiceList_Click">Add This Listing</Button>
+                                    </Grid>
+
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

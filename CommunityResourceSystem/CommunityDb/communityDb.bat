@@ -14,6 +14,11 @@ sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
 REM Gabe Dillon DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
 
+REM Emilia Keller DB Additions: Latest 2026-02-6
+sqlcmd -S localhost -E -i EmiliaKeller\EPK_Tables.sql
+sqlcmd -S localhost -E -i EmiliaKeller\EPK_Sample_Data.sql
+sqlcmd -S localhost -E -i EmiliaKeller\EPK_SP.sql
+
 echo .
 echo if no error messages appear, the bd was created 
 echo but you should still check for yourself

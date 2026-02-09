@@ -366,5 +366,22 @@ namespace WpfPresentation
             }
             statMessage.Content = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + ".";
         }
+        private void mnuServiceAreaList_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new ViewListOfServiceAreasPage(_accessToken));
+        }
+
+        private void mnuCreateServiceArea_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null || !_accessToken.Roles.Contains("Admin"))
+            {
+                // go away
+                FeatureFrame?.Navigate(new ViewListOfServiceAreasPage(_accessToken));
+            }
+            else 
+            {
+                FeatureFrame.Navigate(new CreateEditServiceAreaPage(_accessToken));
+            }
+        }
     }
 }
