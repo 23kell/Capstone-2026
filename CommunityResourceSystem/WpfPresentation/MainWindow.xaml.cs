@@ -366,5 +366,25 @@ namespace WpfPresentation
             }
             statMessage.Content = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + ".";
         }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/11/2026
+        /// Summary: Takes the user to their account settings
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 2/11/2026
+        /// Changes: Takes user directly to editing their account
+        /// </summary>
+        private void lblAccountSettings_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("You must be logged in to edit an account");
+            }
+            else
+            {
+                FeatureFrame.Navigate(new AddEditUserAccount(this, _accessToken));
+            }
+        }
     }
 }
