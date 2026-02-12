@@ -1,4 +1,14 @@
-﻿<Page x:Class="WpfPresentation.AddEditUserAccount"
+﻿<!--
+     <summary>
+     Creator: Celeste Brammer
+     Created: 02/10/2026
+     Summary: Handles both creating and editing user accounts.
+     Last Updated By: Celeste Brammer
+     Last Updated: 2/12/2026
+     What was Changed: Added summary comment
+    </summary>
+-->
+    <Page x:Class="WpfPresentation.AddEditUserAccount"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
