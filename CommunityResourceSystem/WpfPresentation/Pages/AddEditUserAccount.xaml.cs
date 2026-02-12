@@ -386,7 +386,7 @@ namespace WpfPresentation
                 txtPhoneNumber.Text = StylizePhoneNumber(_accessToken.PhoneNumber);
                 lblConfirmPassword.Visibility = Visibility.Collapsed;
                 pwdConfirmPassword.Visibility = Visibility.Collapsed;
-                lblPassword.Text = "Enter Current Password";
+                lblPassword.Text = "Enter Current Password*";
             }
         }
 

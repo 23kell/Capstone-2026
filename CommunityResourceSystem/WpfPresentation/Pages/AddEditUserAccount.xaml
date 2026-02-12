@@ -5,7 +5,7 @@
      Summary: Handles both creating and editing user accounts.
      Last Updated By: Celeste Brammer
      Last Updated: 2/12/2026
-     What was Changed: Added summary comment
+     What was Changed: Updated styling to match the rest of the program
     </summary>
 -->
     <Page x:Class="WpfPresentation.AddEditUserAccount"
@@ -19,105 +19,129 @@
       Title="AddEditUserAccount" Loaded="Page_Loaded" KeyDown="Page_KeyDown">
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition/>
-            <ColumnDefinition/>
-        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition/>
-            <RowDefinition Height=".5*"/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
         </Grid.RowDefinitions>
-        <Border Grid.Row="0" Grid.ColumnSpan="2" Background="#4A90A4" Padding="15,10">
-            <TextBlock x:Name="lblAddEditUserTitle" Text="CREATE ACCOUNT" FontSize="20" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
-        </Border>
-        <Grid Grid.Row="2" x:Name="gridGivenName">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock x:Name="lblGivenName" Foreground="#4A90A4" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Given Name*" FontWeight="Bold"/>
-            <TextBox x:Name="txtGivenName" MaxLength="100" Grid.Row="1" MinHeight="20" VerticalAlignment="Bottom" Margin="50,0,50,0" BorderThickness="2" FontWeight="Bold" VerticalContentAlignment="Center"/>
-            <TextBlock x:Name="lblGivenNameError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
-        </Grid>
-        <Grid Grid.Row="3" x:Name="gridFamilyName">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock x:Name="lblFamilyName" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Family Name*" Foreground="#4A90A4" FontWeight="Bold"/>
-            <TextBox x:Name="txtFamilyName" MaxLength="100" Grid.Row="1" MinHeight="20" VerticalAlignment="Bottom" BorderThickness="2" FontWeight="Bold" Margin="50,0,50,0"/>
-            <TextBlock x:Name="lblFamilyNameError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
-        </Grid>
-        <Grid Grid.Row="4" Grid.Column="0" x:Name="gridPhoneNumber">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock  x:Name="lblPhoneNumber" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Phone Number" Foreground="#4A90A4" FontWeight="Bold"/>
-            <TextBox MaxLength="15" x:Name="txtPhoneNumber" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
-            <TextBlock x:Name="lblPhoneNumberError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
-        </Grid>
-        <Grid Grid.Row="5" x:Name="gridZipCode">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock x:Name="lblZipCode" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Zip Code*" Foreground="#4A90A4" FontWeight="Bold"/>
-            <TextBox x:Name="txtZipCode" MaxLength="10" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
-            <TextBlock x:Name="lblZipCodeError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
-        </Grid>
-        <Grid Grid.Row="6" x:Name="gridStreetAddress">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock x:Name="lblStreetAddress" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Street Address" Foreground="#4A90A4" FontWeight="Bold"/>
-            <TextBox x:Name="txtStreetAddress" MaxLength="100" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
-            <TextBlock x:Name="lblStreetAddressError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
-        </Grid>
-        <Grid Grid.Row="2" Grid.Column="1" x:Name="gridEmail">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock x:Name="lblEmail" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Email*" Foreground="#4A90A4" FontWeight="Bold"/>
-            <TextBox x:Name="txtEmail" MaxLength="255" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
-            <TextBlock x:Name="lblEmailError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
-        </Grid>
-        <Grid Grid.Row="3" Grid.Column="1" x:Name="gridPassword">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock x:Name="lblPassword" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Password*"  Foreground="#4A90A4" FontWeight="Bold"/>
-            <PasswordBox x:Name="pwdPassword" MaxLength="254" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
-            <TextBlock x:Name="lblPasswordError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
-        </Grid>
-        <Grid Grid.Row="4" Grid.Column="1" x:Name="gridConfirmPassword">
-            <Grid.RowDefinitions>
-                <RowDefinition/>
-                <RowDefinition/>
-                <RowDefinition/>
-            </Grid.RowDefinitions>
-            <TextBlock x:Name="lblConfirmPassword" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Confirm Password*" Foreground="#4A90A4" FontWeight="Bold"/>
-            <PasswordBox x:Name="pwdConfirmPassword" MaxLength="254" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
-            <TextBlock x:Name="lblConfirmPasswordError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
-        </Grid>
 
-        <Button x:Name="btnSubmit" Grid.Row="7" VerticalAlignment="Center" HorizontalAlignment="Right" MinWidth="150" MinHeight="35" Margin="0,0,20,0" Content="Submit" Background="#4A90A4" Foreground="White" FontWeight="Bold" Click="btnSubmit_Click"/>
-        <Button x:Name="btnCancel" Grid.Row="7" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" MinWidth="150" MinHeight="35" Margin="20,0,0,0" Content="Cancel" Background="#FFD9534F" Foreground="White" FontWeight="Bold" Click="btnCancel_Click"/>
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="CREATE ACCOUNT" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"
+                       x:Name="lblAddEditUserTitle"/>
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition Height=".5*"/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="2" x:Name="gridGivenName">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="lblGivenName" Foreground="#4A90A4" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Given Name*" FontWeight="Bold"/>
+                            <TextBox x:Name="txtGivenName" MaxLength="100" Grid.Row="1" MinHeight="20" VerticalAlignment="Bottom" Margin="50,0,50,0" BorderThickness="2" FontWeight="Bold" VerticalContentAlignment="Center"/>
+                            <TextBlock x:Name="lblGivenNameError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
+                        </Grid>
+                        <Grid Grid.Row="3" x:Name="gridFamilyName">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="lblFamilyName" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Family Name*" Foreground="#4A90A4" FontWeight="Bold"/>
+                            <TextBox x:Name="txtFamilyName" MaxLength="100" Grid.Row="1" MinHeight="20" VerticalAlignment="Bottom" BorderThickness="2" FontWeight="Bold" Margin="50,0,50,0"/>
+                            <TextBlock x:Name="lblFamilyNameError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
+                        </Grid>
+                        <Grid Grid.Row="4" Grid.Column="0" x:Name="gridPhoneNumber">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock  x:Name="lblPhoneNumber" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Phone Number" Foreground="#4A90A4" FontWeight="Bold"/>
+                            <TextBox MaxLength="15" x:Name="txtPhoneNumber" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
+                            <TextBlock x:Name="lblPhoneNumberError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
+                        </Grid>
+                        <Grid Grid.Row="5" x:Name="gridZipCode">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="lblZipCode" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Zip Code*" Foreground="#4A90A4" FontWeight="Bold"/>
+                            <TextBox x:Name="txtZipCode" MaxLength="10" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
+                            <TextBlock x:Name="lblZipCodeError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
+                        </Grid>
+                        <Grid Grid.Row="6" x:Name="gridStreetAddress">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="lblStreetAddress" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Street Address" Foreground="#4A90A4" FontWeight="Bold"/>
+                            <TextBox x:Name="txtStreetAddress" MaxLength="100" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
+                            <TextBlock x:Name="lblStreetAddressError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
+                        </Grid>
+                        <Grid Grid.Row="2" Grid.Column="1" x:Name="gridEmail">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="lblEmail" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Email*" Foreground="#4A90A4" FontWeight="Bold"/>
+                            <TextBox x:Name="txtEmail" MaxLength="255" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
+                            <TextBlock x:Name="lblEmailError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
+                        </Grid>
+                        <Grid Grid.Row="3" Grid.Column="1" x:Name="gridPassword">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="lblPassword" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Password*"  Foreground="#4A90A4" FontWeight="Bold"/>
+                            <PasswordBox x:Name="pwdPassword" MaxLength="254" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
+                            <TextBlock x:Name="lblPasswordError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
+                        </Grid>
+                        <Grid Grid.Row="4" Grid.Column="1" x:Name="gridConfirmPassword">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="lblConfirmPassword" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Confirm Password*" Foreground="#4A90A4" FontWeight="Bold"/>
+                            <PasswordBox x:Name="pwdConfirmPassword" MaxLength="254" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
+                            <TextBlock x:Name="lblConfirmPasswordError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
+                        </Grid>
+
+                        <Button x:Name="btnSubmit" Grid.Row="7" VerticalAlignment="Center" HorizontalAlignment="Right" MinWidth="150" MinHeight="35" Margin="0,0,20,0" Content="Submit" Background="#4A90A4" Foreground="White" FontWeight="Bold" Click="btnSubmit_Click"/>
+                        <Button x:Name="btnCancel" Grid.Row="7" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" MinWidth="150" MinHeight="35" Margin="20,0,0,0" Content="Cancel" Background="#FFD9534F" Foreground="White" FontWeight="Bold" Click="btnCancel_Click"/>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
     </Grid>
 </Page>
