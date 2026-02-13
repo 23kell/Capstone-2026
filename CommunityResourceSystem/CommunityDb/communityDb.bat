@@ -19,6 +19,9 @@ sqlcmd -S localhost -E -i EmiliaKeller\EPK_Tables.sql
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_Sample_Data.sql
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_SP.sql
 
+REM Cameron Bredberg DB Additions: Latest 2026-02-12
+sqlcmd -S localhost -E -i CameronBredberg\course.sql
+
 echo .
 echo if no error messages appear, the bd was created 
 echo but you should still check for yourself

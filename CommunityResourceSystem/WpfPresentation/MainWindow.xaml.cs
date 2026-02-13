@@ -383,5 +383,41 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new CreateEditServiceAreaPage(_accessToken));
             }
         }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-01-29
+        /// Summary: This method navigates to the View All Courses page
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-13
+        /// What Was Changed: Added to cloned project
+        /// </summary>
+        private void mnuViewAllCourses_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new ViewAllCourses());
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-01-29
+        /// Summary: This method navigates to the Add A Course page
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-13
+        /// What Was Changed: Added to cloned project
+        private void mnuAddACourse_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to add a new course.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new AddACourse(_accessToken.UserID));
+        }
     }
 }

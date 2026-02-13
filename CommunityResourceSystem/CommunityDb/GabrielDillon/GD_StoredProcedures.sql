@@ -1,4 +1,4 @@
-USE [dbo].[communityDB]
+USE [communityDB]
 
 /*-------Tables--------*/
 
