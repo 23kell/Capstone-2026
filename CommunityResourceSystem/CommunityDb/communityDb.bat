@@ -34,6 +34,12 @@ sqlcmd -S localhost -E -i HunterJ_Database/create_tables.sql
 sqlcmd -S localhost -E -i HunterJ_Database/add_values.sql
 sqlcmd -S localhost -E -i HunterJ_Database/create_procedures.sql
 
+REM Celeste B DB Additions: Latest 2026-02-06
+sqlcmd -S localhost -E -i CelesteB_Database\create_account_db.sql
+
+REM Celeste B DB Additions: Latest 2026-02-11
+sqlcmd -S localhost -E -i CelesteB_Database\edit_account_db.sql
+
 echo .
 echo if no error messages appear, the bd was created 
 echo but you should still check for yourself

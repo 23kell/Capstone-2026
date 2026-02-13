@@ -16,6 +16,9 @@ namespace LogicLayerTests
     /// Creator: Mohmed Ahmed
     /// Created: 01/29/2026
     /// Summary: This class contains unit tests for the UserManager class.
+    /// Last updated by: Celeste Brammer
+    /// Last updated: 02/06/2026
+    /// Changes: Added tests for creating accounts and validating thos accounts
     /// Last updated by: Gabriel Dilloon
     /// Last updated: 02/20/2026
     /// Changes: Added Select User and Select users tests
@@ -262,7 +265,502 @@ namespace LogicLayerTests
             Assert.AreEqual("User", actualUserVM.Roles[1]);
         }
 
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Ensures that the account gets created when all info is valid
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestCreateAccountSucceedsWithValidInformation()
+        {
+            User user = new User() { Email = "TestEmail@test.com" };
+            string password = "test";
+            string expectedId = new UserAccessorFake().GetFakeAccountList().Count.ToString();
 
+            string actualId = _manager.CreateAccount(user, password);
+
+            Assert.AreEqual(expectedId, actualId);
+        }
+
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Ensures that the account fails to get created
+        ///          with a duplicate email
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestCreateAccountFailsWithDuplicateEmail()
+        {
+            User user = new User()
+            {
+                Email = "Original@test.com"
+            };
+            string password = "test";
+            _manager.CreateAccount(user, password);
+            User dupeUser = new User()
+            {
+                Email = "Original@test.com"
+            };
+            _manager.CreateAccount(dupeUser, password);
+
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Ensures that the account fails to get created
+        ///          with an invalid email pattern
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void TestCreateAccountFailsWithInvalidEmail()
+        {
+            User user = new User() { Email = "InvalidPattern" };
+            string password = "test";
+
+            _manager.CreateAccount(user, password);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that an email is considered valid if it is a valid pattern
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestValidateEmailSucceedsWithValidEmailPattern()
+        {
+            string email = "XxDededepressionxX@gmail.com";
+            bool expectedResult = true;
+
+            bool actualResult = _manager.ValidateEmail(email);
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that an email is considered invalid if it is not a valid pattern
+        ///          Specifically, it looks for an @ symbol, the domain name, and no spaces
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestValidateEmailFailsWithInvalidEmailPattern()
+        {
+            string email = "BadEmail";
+            bool expectedResult = false;
+
+            bool actualResult = _manager.ValidateEmail(email);
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that the CleanPhone method returns the correct output
+        ///          of only numbers
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestCleanPhoneReturnsCorrectNumericValue()
+        {
+            string input = "(111) 111-1111";
+            string expected = "1111111111";
+            string actualResult = _manager.CleanPhone(input);
+            Assert.AreEqual(expected, actualResult);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that the CleanPhone method returns the correct output
+        ///          of only numbers, even when supplied with only numbers
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestCleanPhoneReturnsCorrectNumericValueWhenPassingOnlyNumbers()
+        {
+            string input = "1111111111";
+            string expected = "1111111111";
+            string actualResult = _manager.CleanPhone(input);
+            Assert.AreEqual(expected, actualResult);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that the ValidateInputIsOnlyLetters method returns true
+        ///          when supplied with only letters
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestLetterOnlyValidationReturnsTrueWithOnlyLetters()
+        {
+            const string input = "This should be valid";
+            bool expected = true;
+            bool actual = _manager.ValidateInputIsOnlyLetters(input);
+            Assert.AreEqual(expected, actual);
+
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that the ValidateInputIsOnlyLetters method returns false
+        ///          when supplied with numbers included
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestLetterOnlyValidationReturnsFalseWithNumbers()
+        {
+            const string input = "This shouldn't be valid111";
+            bool expected = false;
+            bool actual = _manager.ValidateInputIsOnlyLetters(input);
+            Assert.AreEqual(expected, actual);
+
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that the ValidateInputIsOnlyLetters method returns true
+        ///          when supplied with only letters and apostrophes
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestLetterOnlyValidationReturnsTrueWithPunctuationIncluded()
+        {
+            const string input = "This should be valid'''";
+            bool expected = true;
+            bool actual = _manager.ValidateInputIsOnlyLetters(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that the ValidateInputIsOnlyLetters method returns false
+        ///          when supplied with emoji inputs
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestLetterOnlyValidationReturnsFlaseWithEmojis()
+        {
+            const string input = "InvalidLOL😂";
+            bool expected = false;
+            bool actual = _manager.ValidateInputIsOnlyLetters(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that the IsDuplicateEmail method returns true
+        ///          if the email is found
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestIsDuplicateEmailReturnsTrueIfEmailIsInTheList()
+        {
+            const string input = "Test1";
+            bool expected = true;
+            bool actual = _manager.IsDuplicateEmail(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that the IsDuplicateEmail method returns false
+        ///          if the email is not found
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestIsDuplicateEmailReturnsFalseIfEmailIsNotInTheList()
+        {
+            const string input = "TestNot";
+            bool expected = false;
+            bool actual = _manager.IsDuplicateEmail(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that IsValidZipCode returns true
+        ///          if given input in the format 11111
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestIsValidZipCodeReturnsTrueIfGivenFiveDigitInput()
+        {
+            const string input = "12345";
+            bool expected = true;
+            bool actual = _manager.IsValidZipCode(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that IsValidZipCode returns true
+        ///          if given input in the format 11111-1111
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestIsValidZipCodeReturnsTrueIfGivenNineDigitInputWithHyphenInTheCorrectSpot()
+        {
+            const string input = "12345-6789";
+            bool expected = true;
+            bool actual = _manager.IsValidZipCode(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that IsValidZipCode returns true
+        ///          if input has hyphen in the wrong spot
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestIsValidZipCodeReturnsFalseIfGivenNineDigitInputWithHyphenInTheWrongSpot()
+        {
+            const string input = "1234-56789";
+            bool expected = false;
+            bool actual = _manager.IsValidZipCode(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that IsValidZipCode returns
+        ///          false if input length is under 5
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestIsValidZipCodeReturnsFalseIfGivenLengthUnderFive()
+        {
+            const string input = "123";
+            bool expected = false;
+            bool actual = _manager.IsValidZipCode(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that IsValidZipCode returns
+        ///          false if input length is over 10
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestIsValidZipCodeReturnsFalseIfGivenLengthOverTen()
+        {
+            const string input = "12345678901";
+            bool expected = false;
+            bool actual = _manager.IsValidZipCode(input);
+            Assert.AreEqual(expected, actual);
+        }
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Tests that IsValidZipCode returns
+        ///          false if input length is between 6 and 9
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        [TestMethod]
+        public void TestIsValidZipCodeReturnsFalseIfGivenLengthBetweenSixAndNine()
+        {
+            const string input = "12345678";
+            bool expected = false;
+            bool actual = _manager.IsValidZipCode(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/11/2026
+        /// Summary: Tests that IsValidStreetAddress returns
+        ///          true with a valid street pattern "101 Test Lane"
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/11/2026
+        /// Changes: Initial creation
+        /// </summary>
+        [TestMethod]
+        public void TestIsValidStreetAddressReturnsTrueWithValidPattern()
+        {
+            const string input = "101 Test Lane";
+            bool expected = true;
+            bool actual = _manager.IsValidStreetAddress(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/11/2026
+        /// Summary: Tests that IsValidStreetAddress returns
+        ///          false with numbers in the wrong spot "Invalid 101 Pattern"
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/11/2026
+        /// Changes: Initial creation
+        /// </summary>
+        [TestMethod]
+        public void TestIsValidStreetAddressReturnsFalseWithoutLeadingNumbers()
+        {
+            const string input = "Invalid 101 Pattern";
+            bool expected = false;
+            bool actual = _manager.IsValidStreetAddress(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/11/2026
+        /// Summary: Tests that IsValidStreetAddress returns
+        ///          false when given empty string
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/11/2026
+        /// Changes: Initial creation
+        /// </summary>
+        [TestMethod]
+        public void TestIsValidStreetAddressReturnsFalseWithEmptyString()
+        {
+            const string input = "";
+            bool expected = false;
+            bool actual = _manager.IsValidStreetAddress(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/11/2026
+        /// Summary: Tests that IsValidStreetAddress returns
+        ///          false with an input of keyboard mashing
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/11/2026
+        /// Changes: Initial creation
+        /// </summary>
+        [TestMethod]
+        public void TestIsValidStreetAddressReturnsFalseWithGibberish()
+        {
+            const string input = "hiyuyhcvbjlikfjdcfjhjydhsxdg";
+            bool expected = false;
+            bool actual = _manager.IsValidStreetAddress(input);
+            Assert.AreEqual(expected, actual);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/11/2026
+        /// Summary: UpdateAccount should return true when supplied with valid info
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/11/2026
+        /// Changes: Initial creation
+        /// </summary>
+        [TestMethod]
+        public void TestUpdateAccountSucceedsWithValidInfo()
+        {
+            User existingUser = new UserAccessorFake().GetFakeAccountList()[0];
+            User editedUser = new User()
+            {
+                UserID = existingUser.UserID,
+                Email = "NewEmail@test.com"
+            };
+            bool expectedResult = true;
+            bool actualResult = _manager.EditAccount(editedUser, existingUser.UserID);
+
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/11/2026
+        /// Summary: UpdateAccount should return false when supplied with an incorrect id
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/11/2026
+        /// Changes: Initial creation
+        /// </summary>
+        [TestMethod]
+        public void TestUpdateAccountFailsWithIncorrectId()
+        {
+            User existingUser = new UserAccessorFake().GetFakeAccountList()[0];
+            User editedUser = new User()
+            {
+                UserID = "Invalid Id",
+                Email = "NewEmail@test.com"
+            };
+            bool expectedResult = false;
+            bool actualResult = _manager.EditAccount(editedUser, existingUser.UserID);
+
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/11/2026
+        /// Summary: UpdateAccount should throw an error when any supplied information is invalid
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/11/2026
+        /// Changes: Initial creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void TestUpdateAccountThrowsArgumentExceptionWithInvalidEmail()
+        {
+            User existingUser = new UserAccessorFake().GetFakeAccountList()[0];
+            User editedUser = new User()
+            {
+                UserID = "Invalid Id",
+                Email = "Invalid"
+            };
+            bool expectedResult = false;
+            bool actualResult = _manager.EditAccount(editedUser, existingUser.UserID);
+		}
 
         /*
         <Summary>
@@ -285,57 +783,6 @@ namespace LogicLayerTests
             Assert.IsNotNull(users);
             Assert.AreEqual(5, users.Count);
         }
-
-
-        //----------------------------------------------------------Test for failure exception ---------------------------------------------------
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/23/2026
-        Summary:			Test method to check for empty user list
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/29/2026	
-        What Was Changed:	Changed for testing. 
-        
-        Use this test when the List<UserAccount> _users is empty in UserAccessorFakes for proper testing
-
-        <Summary>
-        *
-        [TestMethod]
-        public void GetUsersFailsWithEmptyList()
-        {
-            // arrage
-            string expectedMessage = "Users not found";
-            // act
-            var ex = Assert.ThrowsException<ApplicationException>(() =>_userManager.GetUsers());
-            // assert
-            StringAssert.Contains(ex.Message, expectedMessage);
-        }*/
-
-        //----------------------------------------------------------Test for failure exception ---------------------------------------------------
-
-
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/29/2026
-        Summary:			Test method to check for Invalid User Data
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/29/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        *
-        [TestMethod]
-        public void GetUsersFailsWithInvalidData()
-        {
-            // arrage
-            string expectedMessage = "Invalid User found";
-            // act
-            var ex = Assert.ThrowsException<ApplicationException>(() => _userManager.GetUsers());
-            // assert
-            StringAssert.Contains(ex.Message, expectedMessage);
-        }*/
-
 
         /*
         <Summary>

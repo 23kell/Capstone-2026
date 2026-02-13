@@ -100,7 +100,7 @@
                             HorizontalAlignment="Center">
                     <TextBlock Text="Don't have an account? "/>
                     <TextBlock>
-                        <Hyperlink >
+                        <Hyperlink x:Name="lnkSignUp">
                             Sign up
                         </Hyperlink>
                     </TextBlock>

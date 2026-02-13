@@ -407,6 +407,40 @@ namespace WpfPresentation
             }
             statMessage.Content = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + ".";
         }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/10/2026
+        /// Summary: Navigates to the AddEditUserAccount page to let the user sign up     
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 2/10/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuAddAccount_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new AddEditUserAccount(this));
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/11/2026
+        /// Summary: Takes the user to their account settings
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 2/11/2026
+        /// Changes: Takes user directly to editing their account
+        /// </summary>
+        private void mnuEditAccount_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("You must be logged in to edit an account");
+            }
+            else
+            {
+                FeatureFrame.Navigate(new AddEditUserAccount(this, _accessToken));
+            }
+        }
+		
         private void mnuServiceAreaList_Click(object sender, RoutedEventArgs e)
         {
             FeatureFrame.Navigate(new ViewListOfServiceAreasPage(_accessToken));
@@ -560,6 +594,5 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new ViewItemLocations(_accessToken));
             }
         }
-
     }
 }

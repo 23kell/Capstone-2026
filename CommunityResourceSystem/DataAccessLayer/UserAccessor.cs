@@ -17,6 +17,9 @@ namespace DataAccessLayer
     /// Created: 01/28/2026
     /// Summary: This class provides database access functionality for user authentication,
     ///          user retrieval, and role lookup using SQL stored procedures.
+    /// Last updated by: Celeste Brammer
+    /// Last updated: 02/06/2026
+    /// Changes: Added account creation and email retrieval functionality
     /// Last updated by: Gabriel Dillon
     /// Last updated: 02/06/2026
     /// Changes: Added Get User and Get Users functions.
@@ -162,6 +165,105 @@ namespace DataAccessLayer
             return roles;
         }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 1/26/2026
+        /// Summary: Calls the stored procedure to insert an account and returns the new account's GUID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 1/26/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public string InsertUserAccount(User userAccount, string passwordHash)
+        {
+            string id = "";
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_insert_useraccount";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Email", userAccount.Email);
+            cmd.Parameters.AddWithValue("@PasswordHash", passwordHash);
+            cmd.Parameters.AddWithValue("@GivenName", userAccount.GivenName);
+            cmd.Parameters.AddWithValue("@FamilyName", userAccount.FamilyName);
+            if (userAccount.PhoneNumber == null)
+            {
+                cmd.Parameters.AddWithValue("@PhoneNumber", DBNull.Value);
+            }
+            else
+            {
+                cmd.Parameters.AddWithValue("@PhoneNumber", userAccount.PhoneNumber);
+            }
+            if (userAccount.StreetAddress == null)
+            {
+                cmd.Parameters.AddWithValue("@StreetAddress", DBNull.Value);
+            }
+            else
+            {
+                cmd.Parameters.AddWithValue("@StreetAddress", userAccount.StreetAddress);
+            }
+            cmd.Parameters.AddWithValue("@ZipCode", userAccount.ZipCode);
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        id = reader.GetString(0);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return id;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/2/2026
+        /// Summary: Returns a list of emails already in use from the database
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 2/2/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<string> SelectUserAccountEmails()
+        {
+            List<string> emails = new List<string>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_useraccount_emails";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+			
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        emails.Add(reader.GetString(0));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return emails;
+		}
+		
         /*
         <Summary>
         Creator:			Gabriel Dillon
@@ -183,7 +285,7 @@ namespace DataAccessLayer
             {
                 conn.Open();
                 var reader = cmd.ExecuteReader();
-
+			
                 if (reader.HasRows)
                 {
                     while (reader.Read())
@@ -203,7 +305,6 @@ namespace DataAccessLayer
                         });
                     }
                 }
-
             }
             catch (Exception ex)
             {
@@ -213,9 +314,70 @@ namespace DataAccessLayer
             {
                 conn.Close();
             }
-
             return _users;
+        }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 1/26/2026
+        /// Summary: Updates the user account with the information the newUser parameter is supplied
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 1/26/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="newUser">The information the account will be updated to</param>
+        /// <param name="id">The id of the user to change</param>
+        /// <returns>The number of rows affected</returns>
+        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
+        public int UpdateUserAccount(User newUser, string id)
+        {
+            int rows = 0;
+
+            var conn = DBConnection.GetConnection();
+
+            var cmdText = "sp_update_useraccount";
+
+            var cmd = new SqlCommand(cmdText, conn);
+
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@UserAccountId", id);
+            cmd.Parameters.AddWithValue("@NewEmail", newUser.Email);
+            cmd.Parameters.AddWithValue("@NewGivenName", newUser.GivenName);
+            cmd.Parameters.AddWithValue("@NewFamilyName", newUser.FamilyName);
+            if (newUser.PhoneNumber == null)
+            {
+                cmd.Parameters.AddWithValue("@NewPhoneNumber", DBNull.Value);
+            }
+            else
+            {
+                cmd.Parameters.AddWithValue("@NewPhoneNumber", newUser.PhoneNumber);
+            }
+            if (newUser.StreetAddress == null)
+            {
+                cmd.Parameters.AddWithValue("@NewStreetAddress", DBNull.Value);
+            }
+            else
+            {
+                cmd.Parameters.AddWithValue("@NewStreetAddress", newUser.StreetAddress);
+            }
+            cmd.Parameters.AddWithValue("@NewZipCode", newUser.ZipCode);
+
+            try
+            {
+                conn.Open();
+
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+				throw ex;
+			}
+			finally
+			{
+				conn.Close();
+			}
+            return rows;
         }
 
 
@@ -270,10 +432,7 @@ namespace DataAccessLayer
             {
                 conn.Close();
             }
-
             return _user;
-
         }
-        
     }
 }
