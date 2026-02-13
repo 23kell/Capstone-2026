@@ -1,0 +1,79 @@
+﻿<Page x:Class="WpfPresentation.VehicleListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" Loaded="VehicleListPage_Loaded"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="View Vehicles"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="View Registered Vehicles" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+        BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    
+                    <Button Content="Add Vehicle"
+                    Width="150" Height="40" HorizontalAlignment="Left" Margin="10,0,0,15"
+                    Background="#4A90A4" Foreground="White" FontWeight="Bold"
+                    BorderThickness="0" Click="AddVehicle_Click"/>
+
+                    <CheckBox x:Name="chkShowActive"
+                    IsChecked="True"
+                    Content="Show active vehicles"
+                    Checked="chkShowActive_Changed"
+                     Unchecked="chkShowActive_Changed"/>
+
+                    <ItemsControl Name="VehicleList" Margin="10">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#4A90E2" BorderThickness="1" CornerRadius="2" Margin="0,0,0,15" Padding="20">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding}" FontSize="24" FontWeight="Bold" Margin="0,0,5,0"/>
+                                        </StackPanel>
+
+                                        <Button Grid.Column="1" Content="View Details" Width="150" Height="40" Margin="10,0" 
+                                        Background="#4A90A4" Foreground="White" FontWeight="Bold" BorderThickness="0"
+                                        Click="ViewDetails_Click"/>
+
+                                        <Button Content="{Binding ActionButtonText}" Grid.Column="2" Width="100" Height="40" Click="btnRemove_Click"
+                                        Background="{Binding ActionButtonColor}" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+
+                                  
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+</Page>

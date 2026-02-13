@@ -23,6 +23,7 @@
         <Menu Grid.Row="0" Padding="20 3" Background="#F0F0F0">
             <MenuItem x:Name="mnuFile" Header="File">
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
+                <MenuItem x:Name="mnuVehicles" Header="Vehicles" Click="mnuVehicles_Click" />
             </MenuItem>
             <MenuItem x:Name="mnuEdit" Header="Edit">
                 <MenuItem x:Name="mnuChangePassword" Header="Change Password" Click="mnuChangePassword_Click" />

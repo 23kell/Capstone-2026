@@ -206,5 +206,26 @@ namespace WpfPresentation
             }
             statMessage.Content = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + ".";
         }
+
+        ///<summary>
+        /// Creator: Blake Blong
+        /// Created: 02/05/2026
+        /// Summary: Opens the vehicle page associated with the logged in user.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes: 
+        /// </summary>
+        private void mnuVehicles_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("You must be logged in to view vehicles!", "Access denied",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var vehiclePage = new VehicleListPage(new VehicleManager(), _accessToken);
+            this.FeatureFrame.Navigate(vehiclePage);
+        }
     }
 }
