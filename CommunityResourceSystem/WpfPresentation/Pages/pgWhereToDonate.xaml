@@ -1,0 +1,208 @@
+<!--
+    Creator:    Yahya Halim
+    Created:    01/30/2026
+    Summary:    The "Where to Donate" page displays a grid of service provider cards that
+                the user can browse. Each card shows the provider's name, description,
+                address, and phone number with action buttons for "View Details", "Edit"
+                (admin only), and "Donate Now". Clicking "Donate Now" navigates to the
+                Add Donation form pre-filled with the selected provider. Admins can also
+                add new providers via the header button.
+    Last Updated By:    Yahya Halim
+    Last Updated:       02/10/2026
+    What Was Changed:   Redesigned UI with gradient header, modern shadow cards, hover
+                        effects, and polished action buttons.
+-->
+<Page x:Class="WpfPresentation.Pages.pgWhereToDonate"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation"
+      mc:Ignorable="d" 
+      d:DesignHeight="550" d:DesignWidth="850"
+      Title="Where to Donate" Loaded="Page_Loaded" Background="#F0F2F5">
+
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        
+        <!-- Add Provider button style -->
+        <Style x:Key="BtnAddProvider" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#4A90A4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="White" CornerRadius="6" Padding="16,8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E3F2FD"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Card action button -->
+        <Style x:Key="CardActionButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                                CornerRadius="5" Padding="0,6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#D5EEF5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Donate Now button -->
+        <Style x:Key="DonateButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="#4A90A4"
+                                CornerRadius="5" Padding="0,7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3A7A94"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2C5F6F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header with gradient -->
+        <Border Grid.Row="0" Padding="25,18">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#4A90A4" Offset="0"/>
+                    <GradientStop Color="#5AA3B8" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <DockPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Where to Donate" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="Select a provider to start your donation" 
+                               FontSize="12" Foreground="#D0EBF3" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="btnManageDonation" Content="My Donation" 
+                            VerticalAlignment="Center" Margin="0,0,10,0"
+                            Style="{StaticResource BtnAddProvider}"
+                            Click="btnManageDonation_Click"/>
+                    <Button x:Name="btnAddOrganization" Content="+  Add Provider" 
+                            VerticalAlignment="Center"
+                            Visibility="Collapsed" Style="{StaticResource BtnAddProvider}"
+                            Click="btnAddOrganization_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        
+
+        <!-- Provider Cards -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="15">
+            <ItemsControl x:Name="icOrganizations">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="280" MinHeight="230" Margin="12" Background="White" 
+                                CornerRadius="10" BorderBrush="#E8EAED" BorderThickness="1">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="12" Color="#000000" Opacity="0.06" ShadowDepth="2"/>
+                            </Border.Effect>
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="BorderBrush" Value="#4A90A4"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Grid Margin="18">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                
+                                <!-- Provider Name -->
+                                <TextBlock Grid.Row="0" Text="{Binding OrganizationName}" FontSize="17" 
+                                           FontWeight="Bold" Foreground="#2C3E50" TextWrapping="Wrap" 
+                                           Margin="0,0,0,8"/>
+                                
+                                <!-- Description -->
+                                <StackPanel Grid.Row="1" VerticalAlignment="Top">
+                                    <TextBlock Text="{Binding Description}" FontSize="12" Foreground="#7F8C8D" 
+                                               TextWrapping="Wrap"/>
+                                </StackPanel>
+                                
+                                <!-- Footer info + buttons -->
+                                <StackPanel Grid.Row="2">
+                                    <Border BorderBrush="#EEF0F2" BorderThickness="0,1,0,0" Margin="0,8,0,0" Padding="0,8,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Address}" FontSize="11" Foreground="#95A5A6" Margin="0,0,0,2"/>
+                                            <TextBlock Text="{Binding PhoneNumber}" FontSize="11" Foreground="#95A5A6" Margin="0,0,0,10"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <UniformGrid Columns="2" Margin="0,0,0,6">
+                                        <Button x:Name="btnViewDetails" Content="View Details" Height="30" Margin="2"
+                                                Background="#F7F9FA" Foreground="#2C3E50" BorderBrush="#D5D8DC"
+                                                Style="{StaticResource CardActionButton}"
+                                                Click="btnViewDetails_Click" Tag="{Binding}"/>
+                                        <Button x:Name="btnEdit" Content="Edit" Height="30" Margin="2"
+                                                Background="#F7F9FA" Foreground="#5A6C7D" BorderBrush="#D5D8DC"
+                                                Style="{StaticResource CardActionButton}"
+                                                Click="btnEdit_Click" Tag="{Binding}" 
+                                                Visibility="{Binding Path=IsAdmin, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                    </UniformGrid>
+                                    <Button x:Name="btnDonateNow" Content="Donate Now" Height="34" 
+                                            Style="{StaticResource DonateButton}"
+                                            Click="btnDonateNow_Click" Tag="{Binding}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

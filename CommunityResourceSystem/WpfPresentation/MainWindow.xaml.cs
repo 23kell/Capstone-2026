@@ -12,16 +12,26 @@ using Azure.Core;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using WpfPresentation.Features.MODULE;
+using WpfPresentation.Pages;
 
 namespace WpfPresentation
 {
     /// <summary>
-    /// Interaction logic for MainWindow.xaml
+    /// Creator: Edward McKeown
+    /// Created: 01/23/2026
+    /// Summary: Main window class that provides the primary user interface for the Community Support System,
+    ///          including navigation, authentication, and access to service provider management features.
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 01/31/2026
+    /// What was Changed: Added Service Provider Functionality
     /// </summary>
     public partial class MainWindow : Window
     {
         private IUserManager _userManager;
         internal UserVM _accessToken = null;
+        private bool _isBannedMode = false;
+        private IDonationManager _donationManager;
         public MainWindow()
         {
             _userManager = new UserManager();
@@ -52,9 +62,50 @@ namespace WpfPresentation
         {
 
         }
+        ///<summary>
+        /// Creator: Yahya Halim
+        /// Created: 01/29/2026
+        /// Summary: This method handles the Where to Donation button click event and either navigates
+        ///          to the Where to Donation page or logs the current user out depending on the button state.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes:Initial Creation.
+        /// </summary>
+        private void btnDonate_Click(object sender, RoutedEventArgs e)
+        {
 
+            FeatureFrame.Navigate(new pgWhereToDonate(this));
+
+        }
+        ///<summary>
+        /// Creator: Yahya Halim
+        /// Created: 01/29/2026
+        /// Summary: This method handles the Donation Manage button click event and either navigates
+        ///          to the Donation Manager page or logs the current user out depending on the button state.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes:Initial Creation.
+        /// </summary>
         private void mnuDonation_Click(object sender, RoutedEventArgs e)
         {
+            FeatureFrame.Navigate(new pgManageDonations(this));
+        }
+        ///<summary>
+        /// Creator: Yahya Halim
+        /// Created: 01/29/2026
+        /// Summary: This method handles the Ban User Manage button click event and either navigates
+        ///          to the Donation Manager page or logs the current user out depending on the button state.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes:Initial Creation.
+        /// </summary>
+        private void mnuBan_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken.Roles.Contains("Admin"))
+            {
+
+                FeatureFrame.Navigate(new pgManageBans(_accessToken));
+            }
 
         }
 
@@ -111,19 +162,169 @@ namespace WpfPresentation
 
         }
 
-        private void btnDonate_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
+        
 
         private void btnHelp_Click(object sender, RoutedEventArgs e)
         {
 
         }
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 01/31/2026
+        /// Summary: This method handles the For Providers button click event, checks if the user
+        ///          is authenticated, and displays a context menu with provider management options
+        ///          if the user is logged in. Redirects to the login page if not authenticated.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 01/31/2026
+        /// Changes: Initial Creation.
+        /// </summary>
         private void btnProviders_Click(object sender, RoutedEventArgs e)
         {
+            // Check if user is logged in
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to access provider features.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
 
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Show context menu
+            Button btn = sender as Button;
+            if (btn != null && btn.ContextMenu != null)
+            {
+                btn.ContextMenu.PlacementTarget = btn;
+                btn.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+                btn.ContextMenu.IsOpen = true;
+            }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 01/31/2026
+        /// Summary: This method handles the Create Provider menu item click event, checks if the user
+        ///          is authenticated, sets the current user ID on the create page, and navigates
+        ///          to the ManageServiceProviderPage in CREATE mode.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 01/31/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuCreateProvider_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to create a provider account.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Navigate to Manage page in CREATE mode
+            var createPage = new ManageServiceProviderPage();
+            createPage.CurrentUserId = _accessToken.UserID; // Set the user ID via property
+            FeatureFrame.Navigate(createPage);
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 01/31/2026
+        /// Summary: This method handles the View All Providers menu item click event, checks if the user
+        ///          is authenticated, and navigates to the ViewAllServiceProvidersPage to display the
+        ///          complete list of service providers.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 01/31/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuViewAllProviders_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view providers.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new ViewAllServiceProvidersPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 01/31/2026
+        /// Summary: This method handles the Update Provider menu item click event, checks if the user
+        ///          is authenticated, and navigates to the ViewAllServiceProvidersPage where the user
+        ///          can select a provider to update.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 01/31/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuUpdateProvider_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to update providers.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Navigate to View All page where they can select a provider to update
+            MessageBox.Show(
+                "Please select a provider from the list to update.",
+                "Select Provider",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            FeatureFrame.Navigate(new ViewAllServiceProvidersPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 01/31/2026
+        /// Summary: This method handles the Deactivate Provider menu item click event, checks if the user
+        ///          is authenticated, and navigates to the ViewAllServiceProvidersPage where the user
+        ///          can select a provider to deactivate.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 01/31/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuDeactivateProvider_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to deactivate providers.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Navigate to View All page where they can select a provider to deactivate
+            MessageBox.Show(
+                "Please select a provider from the list to deactivate.",
+                "Select Provider",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            FeatureFrame.Navigate(new ViewAllServiceProvidersPage());
         }
 
         private void btnAbout_Click(object sender, RoutedEventArgs e)
@@ -226,6 +427,193 @@ namespace WpfPresentation
 
             var vehiclePage = new VehicleListPage(new VehicleManager(), _accessToken);
             this.FeatureFrame.Navigate(vehiclePage);
+		}
+		
+		///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/10/2026
+        /// Summary: Navigates to the AddEditUserAccount page to let the user sign up     
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 2/10/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuAddAccount_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new AddEditUserAccount(this));
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/11/2026
+        /// Summary: Takes the user to their account settings
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 2/11/2026
+        /// Changes: Takes user directly to editing their account
+        /// </summary>
+        private void mnuEditAccount_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("You must be logged in to edit an account");
+            }
+            else
+            {
+                FeatureFrame.Navigate(new AddEditUserAccount(this, _accessToken));
+            }
+        }
+		
+        private void mnuServiceAreaList_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new ViewListOfServiceAreasPage(_accessToken));
+        }
+
+        private void mnuCreateServiceArea_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null || !_accessToken.Roles.Contains("Admin"))
+            {
+                // go away
+                FeatureFrame?.Navigate(new ViewListOfServiceAreasPage(_accessToken));
+            }
+            else 
+            {
+                FeatureFrame.Navigate(new CreateEditServiceAreaPage(_accessToken));
+            }
+        }
+
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 02/10/2026
+        /// Summary: Sends the user to a create meeting page.
+        /// exists only to allow navigation until it can be properly wired up.
+        /// Last updated by: Lawson Brandenburg
+        /// Last updated: 02/11/2026
+        /// Changes: Added navigation to login page if user is not logged in.
+        /// </summary>
+        private void mnuCreateMeeting_Click(object sender, RoutedEventArgs e)
+        {
+            if(_accessToken == null || !_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show("Login to create a meeting");
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate (new CreateOrEditMeetingPage(_accessToken));
+            }
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 02/10/2026
+        /// Summary: Sends the user to a view meeting detail page.
+        /// exists only to allow navigation until it can be properly wired up.
+        ///Last updated by: Lawson Brandenburg
+        /// Last updated: 02/11/2026
+        /// Changes: Added navigation to login page if user is not logged in.
+        /// </summary>
+        private void mnuViewMeetingDetail_Click(object sender, RoutedEventArgs e)
+        {
+            if(_accessToken == null)
+            {
+                MessageBox.Show("Please login to view meeting details.");
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new ViewDetailMeetingPage());
+		}
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-01-29
+        /// Summary: This method navigates to the View All Courses page
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-13
+        /// What Was Changed: Added to cloned project
+        /// </summary>
+        private void mnuViewAllCourses_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new ViewAllCourses());
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-01-29
+        /// Summary: This method navigates to the Add A Course page
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-13
+        /// What Was Changed: Added to cloned project
+		/// </summary>
+        private void mnuAddACourse_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to add a new course.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new AddACourse(_accessToken.UserID));
+        }
+
+        ///<summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-13
+        /// Summary: Temporary Location for View Perishable Locations
+        /// Last updated by: Hunter Jordan
+        /// Last updated: 2026-02-13
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuPreishableLocation_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view storage locations.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewPerishableLocations(_accessToken));
+            }
+        }
+
+        ///<summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-13
+        /// Summary: Temporary Location for View Item Locations
+        /// Last updated by: Hunter Jordan
+        /// Last updated: 2026-02-13
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuItemLocation_Checked(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view storage locations.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewItemLocations(_accessToken));
+            }
         }
     }
 }

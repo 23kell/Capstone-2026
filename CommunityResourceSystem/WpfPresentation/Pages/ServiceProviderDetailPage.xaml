@@ -1,0 +1,224 @@
+﻿<!--
+     <summary>
+     Creator: Edward McKeown
+     Created: 01/31/2026
+     Summary: XAML page that displays comprehensive details of a single service provider
+              including organization information, contact details, location data, operating
+              hours, and description. Features expandable sections, status badges, and
+              action buttons for editing, contacting, and managing provider activation.
+     Last Updated By: Edward McKeown
+     Last Updated: 01/31/2026
+     What was Changed: Initial Creation.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.ServiceProviderDetailPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="View Service Provider Details"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition />
+            <RowDefinition Height="70"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <Grid>
+                <TextBlock Text="View Service Provider Details" 
+                           FontSize="20" FontWeight="Bold" 
+                           Foreground="White"/>
+                <TextBlock x:Name="txtBackLink" Text="&lt;-- Back to Provider List" 
+                           HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                           Foreground="White" FontSize="12" 
+                           TextDecorations="Underline" Cursor="Hand"
+                           MouseLeftButtonDown="txtBackLink_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Content Area -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+
+                    <!-- Provider Information Expander -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="1" Margin="0,0,0,10">
+
+                        <Grid  Margin="15,0,5,0">
+                            <StackPanel Orientation="Horizontal">
+
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="txtProviderName" 
+                                           Text="Cedar Rapids Food Pantry" 
+                                           FontSize="20" FontWeight="Bold"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                        <Border x:Name="bdrServiceTypeBadge" 
+                                                Background="#FF8C00" 
+                                                CornerRadius="3" Padding="8,3" Margin="0,0,5,0">
+                                            <TextBlock x:Name="txtServiceType" 
+                                                   Text="Walk-in" 
+                                                   Foreground="Black" 
+                                                   FontWeight="Bold" FontSize="10"/>
+                                        </Border>
+                                        <Border x:Name="bdrStatusBadge" 
+                                                Background="#90EE90" 
+                                                CornerRadius="12" Padding="12,5">
+                                            <TextBlock x:Name="txtStatus" 
+                                                   Text="Active" 
+                                                   Foreground="Black" 
+                                                   FontWeight="Bold" FontSize="10"/>
+                                        </Border>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Location & Contact Information Expander -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="1" Margin="0,0,0,10">
+                        <Expander IsExpanded="True">
+                            <Expander.Header>
+                                <Grid  Margin="5,0,5,0">
+                                    <TextBlock Text="● Location &amp; Contact Information" 
+                                               FontWeight="Bold" 
+                                               Padding="10,5" HorizontalAlignment="Left"
+                                               Foreground="#DC143C"/>
+                                </Grid>
+                            </Expander.Header>
+                            <Grid Margin="10,10" Background="White">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Left Column - Contact Details -->
+                                <Border Grid.Column="0" Background="#E8F8E8" 
+                                        BorderBrush="#90EE90" BorderThickness="2" 
+                                        CornerRadius="5" Padding="15">
+                                    <StackPanel>
+                                        <TextBlock x:Name="txtContactName" 
+                                               Text="Contact Name: Dr. Person" 
+                                               FontWeight="Bold" Margin="0,0,0,10"/>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                            <TextBlock Text="📞 " FontSize="14"/>
+                                            <TextBlock Text="Phone:" FontWeight="Bold" Margin="0,0,5,0"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="txtPhone" Text="(319) 555-0101" 
+                                                   Margin="20,0,0,10"/>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                            <TextBlock Text="✉ " FontSize="14"/>
+                                            <TextBlock Text="Email:" FontWeight="Bold" Margin="0,0,5,0"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="txtEmail" 
+                                                   Text="person@crfoodpantry.org" 
+                                                   Margin="20,0,0,10" Foreground="Blue" 
+                                                   TextDecorations="Underline" Cursor="Hand"/>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                            <TextBlock Text="🌐 " FontSize="14"/>
+                                            <TextBlock Text="Website:" FontWeight="Bold" Margin="0,0,5,0"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="txtWebsite" 
+                                                   Text="www.crfoodpantry.org" 
+                                                   Margin="20,0,0,0" Foreground="Blue" 
+                                                   TextDecorations="Underline" Cursor="Hand"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Right Column - Address & Hours -->
+                                <Border Grid.Column="2" Background="#E8F8E8" 
+                                        BorderBrush="#90EE90" BorderThickness="2" 
+                                        CornerRadius="5" Padding="15">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="5,0,0,5">
+                                            <TextBlock Text="● " FontSize="14" Foreground="#DC143C"/>
+                                            <TextBlock Text="Address:" FontWeight="Bold"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="txtAddress" 
+                                                   Text="1234 Main St." 
+                                                   Margin="20,0,0,5"/>
+                                        <TextBlock x:Name="txtCityStateZip" 
+                                                   Text="Cedar Rapids, IA 52402" 
+                                                   Margin="20,0,0,15"/>
+
+                                        <StackPanel Orientation="Horizontal" Margin="5,0,0,10">
+                                            <TextBlock Text="Service Type: " FontWeight="Bold"/>
+                                            <TextBlock x:Name="txtServiceTypeDetail" Text="Appointment"  />
+                                        </StackPanel>
+
+                                        <TextBlock Text="Operating Hours:" 
+                                                   FontWeight="Bold" Margin="5,0,0,5"/>
+                                        <TextBlock x:Name="txtOperatingHours" 
+                                                   Text="Mon - Fri 9am - 5pm, Sat 10am - 2pm" 
+                                                   Margin="20,0,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Expander>
+                    </Border>
+
+                    <!-- Description Expander -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="1" Margin="0,0,0,10">
+                        <Expander IsExpanded="True">
+                            <Expander.Header>
+                                <Grid Margin="5,0,5,0">
+                                    <TextBlock Text="📄 Description" 
+                                               FontWeight="Bold" 
+                                               Padding="10,5" HorizontalAlignment="Left"
+                                               Foreground="#4682B4"/>
+                                </Grid>
+                            </Expander.Header>
+                            <Border Margin="10,10" Background="White" 
+                                    BorderBrush="#DDDDDD" BorderThickness="1" 
+                                    Padding="15">
+                                <TextBlock x:Name="txtDescription" 
+                                           TextWrapping="Wrap"
+                                           Text="The Cedar Rapids Food Pantry provides emergency food assistance to families and individuals in need throughout Linn County. We offer a variety of non-perishable food items, fresh produce when available, and personal hygiene products. No appointment necessary - walk-ins welcome during operating hours."
+                                           LineHeight="20"/>
+                            </Border>
+                        </Expander>
+                    </Border>
+
+                    <!-- Metadata -->
+                    <TextBlock x:Name="txtMetadata" 
+                               Text="Created: Oct 15, 2025 | Last Updated: Jan 20, 2026" 
+                               FontSize="11" Foreground="#999999" 
+                               HorizontalAlignment="Right" Margin="0,10,0,0"/>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="2" Background="#F5F5F5" 
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" 
+                Padding="15,10">
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Right">
+                <Button x:Name="btnContact" Content="Contact" 
+                        Width="100" Height="35" Margin="5"
+                        Background="#28A745" Foreground="White"
+                        FontWeight="Bold" Click="btnContact_Click"/>
+                <Button x:Name="btnEdit" Content="Edit" 
+                        Width="100" Height="35" Margin="5"
+                        Background="#4682B4" Foreground="White"
+                        FontWeight="Bold" Click="btnEdit_Click"/>
+                <Button x:Name="btnDeactivate" Content="Deactivate" 
+                        Width="100" Height="35" Margin="5"
+                        Background="#DC3545" Foreground="White"
+                        FontWeight="Bold" Click="btnDeactivate_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

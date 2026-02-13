@@ -1,0 +1,205 @@
+<!--
+    Creator:    Yahya Halim
+    Created:    01/30/2026
+    Summary:    The Donation Details page displays a read-only view of a single donation
+                record. It shows the Donation ID, Date, Service Provider name, Donor Name,
+                Email, and Description in a clean two-column header layout. Below that, 
+                a "Line Items" section lists each item in the donation with its quantity,
+                description, a "Perishable" badge (if applicable), and a remove button (✕)
+                to delete individual line items. A "Back" button in the footer navigates
+                the user back to the previous page.
+    Last Updated By:    Yahya Halim
+    Last Updated:       02/10/2026
+    What Was Changed:   Redesigned UI with modern card layout, gradient header, styled
+                        field labels, and polished line item cards.
+-->
+<Page x:Class="WpfPresentation.Pages.frmDonationDetails"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="520"
+      Title="Donation Details"
+      Background="#F0F2F5">
+
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#95A5A6"/>
+            <Setter Property="Margin" Value="0,14,0,3"/>
+        </Style>
+        <Style x:Key="ValueText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="#2C3E50"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="LineItemHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#4A90A4"/>
+            <Setter Property="Margin" Value="0,22,0,8"/>
+        </Style>
+
+        <!-- Back button -->
+        <Style x:Key="BtnBack" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#5A6C7D"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="#F7F9FA"
+                                BorderBrush="#D5D8DC" BorderThickness="1"
+                                CornerRadius="6" Padding="18,8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E4E7EB"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Remove line item button -->
+        <Style x:Key="BtnRemove" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="#FFF0F0" CornerRadius="4" 
+                                Padding="5,2" Width="24" Height="24">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FFD5D5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="25,18">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#4A90A4" Offset="0"/>
+                    <GradientStop Color="#5AA3B8" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel>
+                <TextBlock Text="Donation Details" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Review the full details of this donation" 
+                           FontSize="12" Foreground="#D0EBF3" Margin="0,3,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content Card -->
+        <Border Grid.Row="1" Background="White" Margin="20,15,20,10" CornerRadius="10" Padding="0">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="12" Color="#000000" Opacity="0.06" ShadowDepth="2"/>
+            </Border.Effect>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="pnlDetails" Margin="25,15,25,25">
+                    <!-- ID and Date row -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="DONATION ID"/>
+                            <TextBlock x:Name="txtDonationID" Style="{StaticResource ValueText}" Text="DON-XXXX"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="DATE"/>
+                            <TextBlock x:Name="txtDate" Style="{StaticResource ValueText}" Text="01/01/2026"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="SERVICE PROVIDER"/>
+                    <TextBlock x:Name="txtOrganization" Style="{StaticResource ValueText}" Text="—"/>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="DONOR NAME"/>
+                    <TextBlock x:Name="txtDonorName" Style="{StaticResource ValueText}" Text="—"/>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="EMAIL"/>
+                    <TextBlock x:Name="txtEmail" Style="{StaticResource ValueText}" Text="—"/>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="DESCRIPTION"/>
+                    <TextBlock x:Name="txtDescription" Style="{StaticResource ValueText}" Text="—"/>
+
+                    <!-- Line Items -->
+                    <TextBlock Style="{StaticResource LineItemHeader}" Text="Line Items"/>
+                    <Border Background="#F7F9FA" CornerRadius="8" Padding="15" 
+                            BorderBrush="#E8EAED" BorderThickness="1">
+                        <ItemsControl x:Name="icLineItems">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,1" BorderBrush="#EEF0F2" Padding="0,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="40"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <!-- Quantity badge -->
+                                            <Border Background="#E3F2FD" CornerRadius="5" 
+                                                    Width="32" Height="32" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding ItemQuantity}" FontWeight="Bold" 
+                                                           Foreground="#4A90A4" VerticalAlignment="Center"
+                                                           HorizontalAlignment="Center" FontSize="13"/>
+                                            </Border>
+                                            <!-- Description -->
+                                            <TextBlock Grid.Column="1" Text="{Binding LineDescription}" 
+                                                       VerticalAlignment="Center" Margin="12,0" FontSize="13"
+                                                       Foreground="#2C3E50"/>
+                                            <!-- Tags + Remove -->
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Border Background="#FFF3E0" CornerRadius="4" Padding="8,3" 
+                                                        Margin="0,0,8,0" 
+                                                        Visibility="{Binding Perishable, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <TextBlock Text="Perishable" FontSize="10" Foreground="#E67E22" FontWeight="Bold"/>
+                                                </Border>
+                                                <Button x:Name="btnDeleteLine" Content="✕" 
+                                                        Foreground="#E74C3C" FontWeight="Bold" FontSize="10"
+                                                        ToolTip="Remove this item"
+                                                        Style="{StaticResource BtnRemove}"
+                                                        Click="btnDeleteLine_Click" Tag="{Binding}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Padding="20,10,20,15">
+            <Button x:Name="btnClose" Content="←  Back" Width="110" Height="38" 
+                    HorizontalAlignment="Right"
+                    Style="{StaticResource BtnBack}" Click="btnClose_Click"/>
+        </Border>
+    </Grid>
+</Page>

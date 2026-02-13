@@ -1,0 +1,275 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using DataAccessInterfaces;
+using DataDomain;
+using Microsoft.Data.SqlClient;
+
+namespace DataAccessLayer
+{
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-01-26
+    /// Summary: Connects to the database to access the ItemLocation Table
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-01-26
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    public class ItemLocationDataAccess : IItemLocationDataAccess
+    {
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-01-26
+        /// Summary: Inserts a new ItemLocation into CommunityDb
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-02-03
+        /// What Was Changed: Removed a IsFull parameter from the query
+        /// </summary>
+        public int InsertItemLocation(ItemLocation itemLocation)
+        {
+            int count = 0;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_insert_item_location";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@ItemLocationTypeID", System.Data.SqlDbType.NVarChar, 150);
+            cmd.Parameters.Add("@StorageSize", System.Data.SqlDbType.Decimal);
+            cmd.Parameters.Add("@MaxWeight", System.Data.SqlDbType.Decimal);
+
+            cmd.Parameters["@StorageSize"].Precision = 9;
+            cmd.Parameters["@StorageSize"].Scale = 2;
+
+            cmd.Parameters["@MaxWeight"].Precision = 9;
+            cmd.Parameters["@MaxWeight"].Scale = 2;
+
+
+            cmd.Parameters["@ItemLocationTypeID"].Value = itemLocation.ItemLocationTypeID;
+            cmd.Parameters["@StorageSize"].Value = itemLocation.StorageSize;
+            cmd.Parameters["@MaxWeight"].Value = itemLocation.MaxWeight;
+
+            try
+            {
+                conn.Open();
+                count = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return count;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-02
+        /// Summary: Updates the ItemLocation in the
+        /// database with the same ItemLocationID
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-02-03
+        /// What Was Changed: Added Active parameter for the query
+        /// </summary>
+        public int UpdateItemLocation(ItemLocation itemLocation)
+        {
+            int count = 0;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_update_item_location";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@ItemLocationID", System.Data.SqlDbType.Int);
+            cmd.Parameters.Add("@ItemLocationTypeID", System.Data.SqlDbType.NVarChar, 150);
+            cmd.Parameters.Add("@IsFull", System.Data.SqlDbType.Bit);
+            cmd.Parameters.Add("@StorageSize", System.Data.SqlDbType.Decimal);
+            cmd.Parameters.Add("@MaxWeight", System.Data.SqlDbType.Decimal);
+            cmd.Parameters.Add("@Active", System.Data.SqlDbType.Bit);
+
+            cmd.Parameters["@StorageSize"].Precision = 9;
+            cmd.Parameters["@StorageSize"].Scale = 2;
+
+            cmd.Parameters["@MaxWeight"].Precision = 9;
+            cmd.Parameters["@MaxWeight"].Scale = 2;
+
+
+            cmd.Parameters["@ItemLocationID"].Value = itemLocation.ItemLocationID;
+            cmd.Parameters["@ItemLocationTypeID"].Value = itemLocation.ItemLocationTypeID;
+            cmd.Parameters["@IsFull"].Value = itemLocation.IsFull;
+            cmd.Parameters["@StorageSize"].Value = itemLocation.StorageSize;
+            cmd.Parameters["@MaxWeight"].Value = itemLocation.MaxWeight;
+            cmd.Parameters["@Active"].Value = itemLocation.Active;
+
+            try
+            {
+                conn.Open();
+                count = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return count;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-03
+        /// Summary: Sets the Active field to false
+        /// for the ItemLocation with a matching ItemLocationID
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-02-03
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeactivateItemLocation(int itemLocationID)
+        {
+            int count = 0;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_deactivate_item_location";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@ItemLocationID", System.Data.SqlDbType.Int);
+
+            cmd.Parameters["@ItemLocationID"].Value = itemLocationID;
+
+            try
+            {
+                conn.Open();
+                count = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            finally
+            {
+                conn.Close();
+            }
+
+            return count;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-09
+        /// Summary: Returns all rows in ItemLocation as a 
+        /// dictionary with the ItemLocationID as the key,
+        /// and the ItemLocation as the value
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-02-09
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public Dictionary<int, ItemLocation> SelectItemLocations()
+        {
+            Dictionary<int, ItemLocation> results = new Dictionary<int, ItemLocation>();
+            ItemLocation itemLocation = null;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_select_item_locations";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        itemLocation = new ItemLocation()
+                        {
+                            ItemLocationID = reader.GetInt32(0),
+                            ItemLocationTypeID = reader.GetString(1),
+                            IsFull = reader.GetBoolean(2),
+                            StorageSize = reader.GetDecimal(3),
+                            MaxWeight = reader.GetDecimal(4),
+                            Active = reader.GetBoolean(5),
+                        };
+
+                        results.Add(itemLocation.ItemLocationID, itemLocation);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            finally
+            {
+                conn.Close();
+            }
+
+            return results;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-09
+        /// Summary: Returns a Dictionary with the ItemLocationID as the key,
+        /// and the Item as the value. Used to create ItemLocationVMs
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-02-09
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public Dictionary<int, Item> SelectItemLocationComponents()
+        {
+            Dictionary<int, Item> results = new Dictionary<int, Item>();
+            Item item = null;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_select_item_locations_components";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        item = new Item()
+                        {
+                            ItemLocationID = reader.GetInt32(0),
+                            ItemID = reader.GetString(1),
+                            Weight = Convert.ToDouble(reader.GetDecimal(2)),
+                            QtyOnHand = reader.GetInt32(3)
+                        };
+
+                        results.Add((int)item.ItemLocationID, item);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            finally
+            {
+                conn.Close();
+            }
+
+            return results;
+        }
+    }
+}

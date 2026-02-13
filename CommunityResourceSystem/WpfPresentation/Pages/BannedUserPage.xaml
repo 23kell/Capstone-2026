@@ -1,0 +1,141 @@
+<!--
+    Creator:    Yahya Halim
+    Created:    02/06/2026
+    Summary:    This page is displayed when a user with an active ban/restriction logs in.
+                It shows a clear "Account Restricted" message along with the reason for the ban,
+                when the ban will be lifted, and a button to log out. The banned user cannot
+                navigate to any other page while this is displayed. All menus, navigation buttons,
+                and sidebar controls are hidden by MainWindow.ShowBannedUserMode().
+    Last Updated By:    Yahya Halim
+    Last Updated:       02/10/2026
+    What Was Changed:   Redesigned UI with modern card layout, warning icon, and polished styling.
+-->
+<Page x:Class="WpfPresentation.Pages.BannedUserPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:WpfPresentation"
+      mc:Ignorable="d"
+      d:DesignHeight="500" d:DesignWidth="800"
+      Title="Account Restricted" Background="#F0F2F5">
+
+    <Page.Resources>
+        <!-- Styled button template for rounded corners and hover effect -->
+        <Style x:Key="BtnLogout" TargetType="Button">
+            <Setter Property="Background" Value="#4A90A4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="20,10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3A7A94"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2C5F6F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <!-- Background gradient overlay -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F0F2F5" Offset="0"/>
+                <GradientStop Color="#E8EAED" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- Centered Card -->
+        <Border HorizontalAlignment="Center" VerticalAlignment="Center"
+                MaxWidth="520" MinWidth="400"
+                Background="White" CornerRadius="12"
+                Padding="0" Margin="40">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="25" Color="#000000" Opacity="0.12" ShadowDepth="4"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Red accent header bar -->
+                <Border Grid.Row="0" CornerRadius="12,12,0,0" Padding="25,18">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#C0392B" Offset="0"/>
+                            <GradientStop Color="#E74C3C" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="⚠" FontSize="22" Foreground="White" 
+                                   VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <TextBlock Text="ACCOUNT RESTRICTED" FontSize="20" FontWeight="Bold"
+                                   Foreground="White" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Content body -->
+                <StackPanel Grid.Row="1" Margin="30,25,30,30">
+                    <!-- Main message -->
+                    <TextBlock x:Name="txtBannedMessage"
+                               Text="Your account has been restricted by an administrator."
+                               FontSize="16" FontWeight="SemiBold" Foreground="#2C3E50"
+                               TextWrapping="Wrap" TextAlignment="Center"
+                               Margin="0,0,0,25"/>
+
+                    <!-- Reason section -->
+                    <Border Background="#FFF5F5" CornerRadius="8" Padding="18" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="Reason for restriction"
+                                       FontSize="11" FontWeight="Bold" Foreground="#C0392B"
+                                       Margin="0,0,0,6"/>
+                            <TextBlock x:Name="txtBanReason"
+                                       FontSize="14" Foreground="#555" 
+                                       TextWrapping="Wrap" LineHeight="22"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Lift time section -->
+                    <Border Background="#F0F7FA" CornerRadius="8" Padding="18" Margin="0,0,0,25">
+                        <StackPanel>
+                            <TextBlock Text="When will this be lifted?"
+                                       FontSize="11" FontWeight="Bold" Foreground="#4A90A4"
+                                       Margin="0,0,0,6"/>
+                            <TextBlock x:Name="txtLiftTime"
+                                       FontSize="14" Foreground="#555" 
+                                       TextWrapping="Wrap" LineHeight="22"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Contact note -->
+                    <TextBlock Text="If you believe this is an error, please contact a system administrator."
+                               FontSize="12" Foreground="#95A5A6" TextAlignment="Center"
+                               TextWrapping="Wrap" Margin="0,0,0,20"/>
+
+                    <!-- Log Out button -->
+                    <Button x:Name="btnBackToLogin"
+                            Content="Log Out"
+                            Width="180" Height="42"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource BtnLogout}"
+                            Click="btnBackToLogin_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

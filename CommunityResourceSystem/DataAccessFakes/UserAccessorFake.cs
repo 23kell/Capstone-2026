@@ -13,15 +13,22 @@ namespace DataAccessFakes
     /// Created: 01/28/2026
     /// Summary: This class creates fake data used for testing user-related 
     ///          functionality without connecting to the database.
-    /// Last updated by:
-    /// Last updated: 
-    /// Changes: UserAccessorFake Initial Creation.
+    /// Last updated by: Celeste Brammer
+    /// Last updated: 02/06/2026
+    /// Changes: Added fakes for creating an account and retrieving all emails
+    /// Last updated by: Gabriel Dillon
+    /// Last updated: 02/06/2026
+    /// Changes: Added fake data for selectusers and Getuser functions and implemented those functions in the fake accessor.
     /// </summary>
     public class UserAccessorFake : IUserAccessor
     {
         List<User> _users = new List<User>();
         List<UserVM> _userVMs = new List<UserVM>();
         string _passwordHash;
+        public List<string> _emails;
+        List<User> _usersData = new List<User>();
+        DateTime dateString = DateTime.Now;
+        DateTime dateString2 = DateTime.Now;
 
         public UserAccessorFake()
         {
@@ -44,6 +51,81 @@ namespace DataAccessFakes
 
             _passwordHash =
                 "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8";
+
+            _emails = new List<string>()
+            {
+                "Test1",
+                "Test2"
+            };
+            _usersData.Add(new User()
+            {
+                UserID = "USER01CP2026",
+                Email = "testUser1@email.com",
+                GivenName = "Test Man",
+                FamilyName = "Test Unit",
+                PhoneNumber = "111-222-3333",
+                ZipCode = "11111-2222",
+                IsActive = true,
+                DateTimeout = dateString,
+                CreatedAt = dateString2,
+                MessagesStatus = true
+            });
+
+            _usersData.Add(new User()
+            {
+                UserID = "USER02CP2026",
+                Email = "testUser2@email.com",
+                GivenName = "Test Son",
+                FamilyName = "Test Guy",
+                PhoneNumber = "222-333-4444",
+                ZipCode = "22222-3333",
+                IsActive = true,
+                DateTimeout = dateString,
+                CreatedAt = dateString2,
+                MessagesStatus = true
+            });
+
+            _usersData.Add(new User()
+            {
+                UserID = "USER03CP2026",
+                Email = "testUser3@email.com",
+                GivenName = "Test Mom",
+                FamilyName = "Test Woman",
+                PhoneNumber = "333-444-5555",
+                ZipCode = "33333-4444",
+                IsActive = true,
+                DateTimeout = dateString,
+                CreatedAt = dateString2,
+                MessagesStatus = true
+            });
+
+            _usersData.Add(new User()
+            {
+                UserID = "USER04CP2026",
+                Email = "testUser4@email.com",
+                GivenName = "Test Daughter",
+                FamilyName = "Test Girl",
+                PhoneNumber = "444-555-6666",
+                ZipCode = "44444-5555",
+                IsActive = true,
+                DateTimeout = dateString,
+                CreatedAt = dateString2,
+                MessagesStatus = true
+            });
+
+            _usersData.Add(new User()
+            {
+                UserID = "USER05CP2026",
+                Email = "testUser5@email.com",
+                GivenName = "Test Grandpa",
+                FamilyName = "Test Papa",
+                PhoneNumber = "555-666-7777",
+                ZipCode = "55555-6666",
+                IsActive = true,
+                DateTimeout = dateString,
+                CreatedAt = dateString2,
+                MessagesStatus = true
+            });
         }
         ///<summary>
         /// Creator: Mohmed Ahmed
@@ -122,6 +204,151 @@ namespace DataAccessFakes
                 throw new AggregateException("Email not found");
             }
             return roles;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 1/25/2026
+        /// Summary: Replicates how the database would insert a user by returning the id
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 1/25/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <returns>A string representation of the new account's index in the _users list</returns>
+        /// <exception cref="Exception">If the new account's email is already in use by another account's</exception>
+        public string InsertUserAccount(User userAccount, string passwordHash)
+        {
+            string id = "";
+            bool duplicate = false;
+
+            foreach (var user in _users)
+            {
+                if (userAccount.Email.Equals(user.Email))
+                {
+                    duplicate = true;
+                }
+            }
+            if (!duplicate)
+            {
+                id = _users.Count.ToString();
+                userAccount.UserID = id;
+                _users.Add(userAccount);
+            }
+            else
+            {
+                throw new Exception("Duplicate email detected!");
+            }
+
+            return id;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/2/2026
+        /// Summary: Returns the _emails list for testing
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 2/2/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <returns>A list of all test emails</returns>
+        public List<string> SelectUserAccountEmails()
+        {
+            return _emails;
+        }
+
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/06/2026
+        /// Summary: Returns all users in the _users list for testing
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/06/2026
+        /// Changes: Added summary comments
+        /// </summary>
+        public List<User> GetFakeAccountList()
+        {
+            return _users;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 1/25/2026
+        /// Summary: Replicates how the database would insert a user by returning the "rows" affected
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 1/25/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="newUser">The information the account will be updated to</param>
+        /// <param name="id">The id of the user to change</param>
+        /// <returns>The number of rows affected</returns>
+        public int UpdateUserAccount(User newUser, string id)
+        {
+            int rows = 0;
+
+            for (int i = 0; i < _users.Count; i++)
+            {
+                if (_users[i].UserID.Equals(newUser.UserID))
+                {
+                    _users[i] = newUser;
+                    rows++;
+                    break;
+                }
+            }
+
+            return rows;
+		}
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/23/2026
+        Summary:			Select Users Test Function for fake user data
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/23/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public List<User> SelectUsers()
+        {
+            List<User> users = new List<User>();
+
+            foreach (User testUser in _usersData)
+            {
+                users.Add(testUser);
+            }
+            if (users.Count == 0)
+            {
+                throw new ApplicationException("Users not found");
+            }
+            return users;
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/28/2026
+        Summary:			Select User Test Function for fake user data
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/28/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public User GetUser(string userID)
+        {
+            User _user = null;
+
+            foreach (User testUser in _usersData)
+            {
+                if (testUser.UserID == userID)
+                {
+                    _user = testUser;
+                }
+            }
+            if (_user == null)
+            {
+                throw new ApplicationException();
+            }
+            return _user;
         }
     }
 }
