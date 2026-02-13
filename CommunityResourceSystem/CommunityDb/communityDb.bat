@@ -19,7 +19,14 @@ sqlcmd -S localhost -E -i EmiliaKeller\EPK_Tables.sql
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_Sample_Data.sql
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_SP.sql
 
+REM Yahya Halim DB Additions: Latest 2026-02-6
+sqlcmd -S localhost -E -i YahyaHalim\Donation.sql
+sqlcmd -S localhost -E -i YahyaHalim\RestrictedUser.sql
+sqlcmd -S localhost -E -i YahyaHalim\DeactivateDonation.sql
+sqlcmd -S localhost -E -i YahyaHalim\AddBannedRole.sql
+
 echo .
 echo if no error messages appear, the bd was created 
 echo but you should still check for yourself
 pause
+

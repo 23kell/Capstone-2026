@@ -39,8 +39,10 @@
                 <MenuItem x:Name="mnuContactUs" Header="Contact Us" Click="mnuContactUs_Click" />
             </MenuItem>
             <MenuItem x:Name="mnuSupport" Header="Support">
-                <MenuItem x:Name="mnuDonation" Header="Donation" Click="mnuDonation_Click" />
+                <MenuItem x:Name="mnuDonation" Header="My Donation" Click="mnuDonation_Click" />
+                <MenuItem x:Name="mnuBan" Header="User Banned" Click="mnuBan_Click" />
             </MenuItem>
+            
         </Menu>
 
         <!-- Header Area with Title and Account Info -->

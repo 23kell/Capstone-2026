@@ -29,6 +29,8 @@ namespace WpfPresentation
     {
         private IUserManager _userManager;
         internal UserVM _accessToken = null;
+        private bool _isBannedMode = false;
+        private IDonationManager _donationManager;
         public MainWindow()
         {
             _userManager = new UserManager();
@@ -59,9 +61,50 @@ namespace WpfPresentation
         {
 
         }
+        ///<summary>
+        /// Creator: Yahya Halim
+        /// Created: 01/29/2026
+        /// Summary: This method handles the Where to Donation button click event and either navigates
+        ///          to the Where to Donation page or logs the current user out depending on the button state.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes:Initial Creation.
+        /// </summary>
+        private void btnDonate_Click(object sender, RoutedEventArgs e)
+        {
 
+            FeatureFrame.Navigate(new pgWhereToDonate(this));
+
+        }
+        ///<summary>
+        /// Creator: Yahya Halim
+        /// Created: 01/29/2026
+        /// Summary: This method handles the Donation Manage button click event and either navigates
+        ///          to the Donation Manager page or logs the current user out depending on the button state.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes:Initial Creation.
+        /// </summary>
         private void mnuDonation_Click(object sender, RoutedEventArgs e)
         {
+            FeatureFrame.Navigate(new pgManageDonations(this));
+        }
+        ///<summary>
+        /// Creator: Yahya Halim
+        /// Created: 01/29/2026
+        /// Summary: This method handles the Ban User Manage button click event and either navigates
+        ///          to the Donation Manager page or logs the current user out depending on the button state.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes:Initial Creation.
+        /// </summary>
+        private void mnuBan_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken.Roles.Contains("Admin"))
+            {
+
+                FeatureFrame.Navigate(new pgManageBans(_accessToken));
+            }
 
         }
 
@@ -118,10 +161,7 @@ namespace WpfPresentation
 
         }
 
-        private void btnDonate_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
+        
 
         private void btnHelp_Click(object sender, RoutedEventArgs e)
         {
@@ -383,5 +423,7 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new CreateEditServiceAreaPage(_accessToken));
             }
         }
+
+        
     }
 }
