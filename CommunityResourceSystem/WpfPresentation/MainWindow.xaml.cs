@@ -410,6 +410,61 @@ namespace WpfPresentation
             }
             statMessage.Content = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + ".";
         }
+
+        ///<summary>
+        /// Creator: Blake Blong
+        /// Created: 02/05/2026
+        /// Summary: Opens the vehicle page associated with the logged in user.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes: 
+        /// </summary>
+        private void mnuVehicles_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("You must be logged in to view vehicles!", "Access denied",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var vehiclePage = new VehicleListPage(new VehicleManager(), _accessToken);
+            this.FeatureFrame.Navigate(vehiclePage);
+		}
+		
+		///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/10/2026
+        /// Summary: Navigates to the AddEditUserAccount page to let the user sign up     
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 2/10/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuAddAccount_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new AddEditUserAccount(this));
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/11/2026
+        /// Summary: Takes the user to their account settings
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 2/11/2026
+        /// Changes: Takes user directly to editing their account
+        /// </summary>
+        private void mnuEditAccount_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("You must be logged in to edit an account");
+            }
+            else
+            {
+                FeatureFrame.Navigate(new AddEditUserAccount(this, _accessToken));
+            }
+        }
+		
         private void mnuServiceAreaList_Click(object sender, RoutedEventArgs e)
         {
             FeatureFrame.Navigate(new ViewListOfServiceAreasPage(_accessToken));
@@ -554,5 +609,59 @@ namespace WpfPresentation
 
         }
 
+
+        ///<summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-13
+        /// Summary: Temporary Location for View Perishable Locations
+        /// Last updated by: Hunter Jordan
+        /// Last updated: 2026-02-13
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuPreishableLocation_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view storage locations.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewPerishableLocations(_accessToken));
+            }
+        }
+
+        ///<summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-13
+        /// Summary: Temporary Location for View Item Locations
+        /// Last updated by: Hunter Jordan
+        /// Last updated: 2026-02-13
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuItemLocation_Checked(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view storage locations.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewItemLocations(_accessToken));
+            }
+        }
     }
 }

@@ -1,0 +1,94 @@
+﻿<!--
+/// <summary>
+/// Creator: Hunter Jordan
+/// Created: 2026-02-09
+/// Summary: Displays a list of all records
+/// related to PerishableLocations
+/// Last Updated By: Hunter Jordan
+/// Last Updated: 2026-02-09
+/// What Was Changed: Initial Creation
+/// </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.ViewPerishableLocations"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="View Perishable Locations" Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="View Perishable Storage Locations" 
+           FontSize="20" FontWeight="Bold" 
+           Foreground="White"/>
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+    BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="10"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="280"/>
+                            <RowDefinition Height="50"/>
+                        </Grid.RowDefinitions>
+
+                        <!--Data Grid for Storage Locations-->
+                        <DataGrid x:Name="datStorageLocations" Grid.Column="1" Grid.Row="1" Margin="20" SelectionMode="Single" IsReadOnly="True"
+                                AutoGenerateColumns="False" HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Storage Location Type" Width="130" Binding="{Binding PerishableLocationTypeID}"/>
+                                <DataGridTextColumn Header="Perishable Name" Width="130" Binding="{Binding PerishableItemTypeID}"/>
+                                <DataGridTextColumn Header="Expiration Date" Binding="{Binding ExpirationDate}"/>
+                                <DataGridTextColumn Header="Storage Available" Binding="{Binding StorageAvailable}"/>
+                                <DataGridTextColumn Header="Max Weight" Binding="{Binding MaxWeight}"/>
+                                <DataGridTextColumn Header="Storage Size" Binding="{Binding StorageSize}"/>
+                                <DataGridCheckBoxColumn Header="Full" Width="30" Binding="{Binding IsFull}"/>
+                                <DataGridCheckBoxColumn Header="Active" Width="45" Binding="{Binding Active}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!--Add/Edit Buttons-->
+                        <Grid Grid.Column="1" Grid.Row="3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="btnViewLocation" Grid.Column="0" Content="View Available Storage" Width="150" Height="30"
+                                VerticalContentAlignment="Center" Click="btnViewLocation_Click"/>
+                            <Button x:Name="btnAddStorage" Grid.Column="1" Content="Add New Storage Location" Width="150" Height="30"
+                                VerticalContentAlignment="Center" Click="btnAddStorage_Click"/>
+                            <Button x:Name="btnEditStorage" Grid.Column="2" Content="Edit Storage Location" Width="150" Height="30"
+                                VerticalContentAlignment="Center" Click="btnEditStorage_Click"/>
+                            <Button x:Name="btnDeleteStorage" Grid.Column="3" Content="Deactivate Storage Location" Width="160" Height="30"
+                                VerticalContentAlignment="Center" Click="btnDeleteStorage_Click"/>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+</Page>
