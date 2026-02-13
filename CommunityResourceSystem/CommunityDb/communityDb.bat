@@ -30,6 +30,9 @@ sqlcmd -S localhost -E -i LawsonB_Database\LawsonStoredProceduresBuildFile.sql
 REM Cameron Bredberg DB Additions: Latest 2026-02-12
 sqlcmd -S localhost -E -i CameronBredberg\course.sql
 
+REM Robert DB Additions: Latest 2026-02-13
+sqlcmd -S localhost -E -i RobertBiggart\RBAnnouncementsCommunityDB.sql
+
 echo .
 echo if no error messages appear, the bd was created 
 echo but you should still check for yourself

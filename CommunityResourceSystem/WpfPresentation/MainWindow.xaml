@@ -217,11 +217,14 @@
                     <!-- Announcements Section -->
                     <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
                         <Expander x:Name="lblAnnouncements" Header="Announcements" IsExpanded="False" 
-                                    FontWeight="Bold" Margin="5">
+                                                                        FontWeight="Bold" Margin="5">
                             <StackPanel Margin="10,5,5,5">
-                                <TextBlock Text="No Announcements Listed" 
-                                           FontWeight="Normal" FontStyle="Italic" 
-                                           Foreground="Gray"/>
+                                <TextBlock Text="No favorites saved" 
+                                             FontWeight="Normal" FontStyle="Italic" 
+                                             Foreground="Gray"/>
+                                <Button x:Name="btnAnnouncementNavigation"
+                                          Content="Post New Announcement"
+                                          MouseDoubleClick="btnAnnouncementNavigation_MouseDoubleClick"/>
                                 <!-- Announcement items will go here -->
                             </StackPanel>
                         </Expander>

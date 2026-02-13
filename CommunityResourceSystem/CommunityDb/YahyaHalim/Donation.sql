@@ -57,10 +57,7 @@ VALUES
 ('1006', '22222222-2222-2222-2222-222222222222', 'emily.j@communityresource.com', 'Memorial Gift for John Smith', '2024-02-05', '47474747-4747-4747-4747-474747474747', 1),
 ('1007', '55555555-5555-5555-5555-555555555555', 'david.m@communityresource.com', 'Sports Equipment Donation', '2024-01-25', '56565656-5656-5656-5656-565656565656', 1),
 ('1008', '11111111-1111-1111-1111-111111111111', 'john.s@communityresource.com', 'End of Year Charitable Gift', '2023-12-28', '47474747-4747-4747-4747-474747474747', 1),
-('1009', '66666666-6666-6666-6666-666666666666', 'laura.a@communityresource.com', 'Medical Supplies Donation', GETDATE(), '35353535-3535-3535-3535-353535353535', 1), 
-('1010', '33333333-3333-3333-3333-333333333333', 'michael.b@communityresource.com', 'Educational Materials Fund', '2024-02-14', '56565656-5656-5656-5656-565656565656', 1),
-('1011', '88888888-8888-8888-8888-888888888888', 'Good.User@CommunityResource.com', 'Community Garden Seeds', '2024-03-01', '15151515-1515-1515-1515-151515151515', 1),
-('1012', '88888888-8888-8888-8888-888888888888', 'Good.User@CommunityResource.com', 'Youth Center Tech Fund', '2024-03-05', '56565656-5656-5656-5656-565656565656', 1);
+('1009', '66666666-6666-6666-6666-666666666666', 'laura.a@communityresource.com', 'Medical Supplies Donation', GETDATE(), '35353535-3535-3535-3535-353535353535', 1);
 GO
 
 print ''
@@ -93,9 +90,7 @@ VALUES
 ('1001', 1, 'Standard Annual Fund Contribution', 0, 1),
 ('1002', 1, 'Recurring Support Monthly Credit', 0, 1),
 ('1005', 10, 'Winter Jackets', 0, 1),
-('1009', 50, 'First Aid Kits', 0, 1),
-('1011', 25, 'Tomato Seed Packets', 1, 1),
-('1012', 2, 'Laptops', 0, 1);
+('1009', 50, 'First Aid Kits', 0, 1);
 GO
 
 print ''
@@ -411,4 +406,7 @@ AS
 		
 		RETURN @@ROWCOUNT
 	END
+GO
+
+print '' print '*** ENDING YAHYA HALIM'
 GO

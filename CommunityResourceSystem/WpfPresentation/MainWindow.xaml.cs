@@ -32,9 +32,12 @@ namespace WpfPresentation
         internal UserVM _accessToken = null;
         private bool _isBannedMode = false;
         private IDonationManager _donationManager;
+        private IAnnouncementManager _announcementManager;
+
         public MainWindow()
         {
             _userManager = new UserManager();
+            _announcementManager = new AnnouncementManager();
             InitializeComponent();
         }
 
@@ -505,6 +508,50 @@ namespace WpfPresentation
                 return;
             }
             FeatureFrame.Navigate(new AddACourse(_accessToken.UserID));
+        }
+
+
+        /// <summary>
+        /// Creator: Robert Biggart
+        /// Created: 02/08/2026
+        /// Summary: Event Listeiner for Announcement Navigation Double Click
+        /// Last Updated By: Robert Biggart
+        /// Last Updated: 02/08/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnAnnouncementNavigation_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            // Edit Announcment Mock
+
+            // Real Database ID (Delete before shipping)
+            // 466-03bfa9043698
+            Announcement mockExistingAnnouncement = new Announcement()
+            {
+                AnnouncementID = "eeeeeeee-1111-eeee-1111-eeeeeeee1111",
+                AnnouncementTitle = "Faked Announcement (GUI Mock)",
+                AnnouncementDetails = "Details of Faked Announcement (GUI Mock)",
+                AnnouncementType = "Update",
+                Importance = "Low",
+                Location = "Pella, IA",
+                BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
+                EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
+                ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
+                Addressees = "Class 7",
+
+            };
+
+            Announcement existingAnnouncement = _announcementManager.GetAnnouncementByID("6f9612fc-8b82-dd51-b42d-00c04fc924fd");
+
+            // Add Announcement Test
+            //FeatureFrame.Navigate(new AnnouncementAddEditViewPage(_announcementManager));
+
+
+            // Update Announcement Mock
+            // FeatureFrame.Navigate(new AnnouncementAddEditViewPage(_announcementManager, mockExistingAnnouncement));
+            // Update Announcment Test
+            FeatureFrame.Navigate(new AnnouncementAddEditViewPage(_announcementManager, existingAnnouncement));
+
+
         }
 
     }
