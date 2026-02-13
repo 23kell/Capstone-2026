@@ -26,6 +26,8 @@
                 <MenuItem x:Name="mnuCreateServiceArea" Header="Create a Service Area" Click="mnuCreateServiceArea_Click" />
                 <MenuItem x:Name="mnuCreateMeeting" Header="Create a Meeting" Click="mnuCreateMeeting_Click"/>
                 <MenuItem x:Name="mnuViewMeetingDetail" Header="View Details On a Meeting" Click="mnuViewMeetingDetail_Click" />
+                <MenuItem x:Name="mnuViewAllCourses" Header="View All Courses" Click="mnuViewAllCourses_Click" />
+                <MenuItem x:Name="mnuAddACourse" Header="Add A Course" Click="mnuAddACourse_Click" />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>
             <MenuItem x:Name="mnuEdit" Header="Edit">
