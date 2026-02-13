@@ -12,6 +12,7 @@ using Azure.Core;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using WpfPresentation.Features.MODULE;
 using WpfPresentation.Pages;
 
 namespace WpfPresentation
@@ -29,6 +30,8 @@ namespace WpfPresentation
     {
         private IUserManager _userManager;
         internal UserVM _accessToken = null;
+        private bool _isBannedMode = false;
+        private IDonationManager _donationManager;
         public MainWindow()
         {
             _userManager = new UserManager();
@@ -59,9 +62,50 @@ namespace WpfPresentation
         {
 
         }
+        ///<summary>
+        /// Creator: Yahya Halim
+        /// Created: 01/29/2026
+        /// Summary: This method handles the Where to Donation button click event and either navigates
+        ///          to the Where to Donation page or logs the current user out depending on the button state.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes:Initial Creation.
+        /// </summary>
+        private void btnDonate_Click(object sender, RoutedEventArgs e)
+        {
 
+            FeatureFrame.Navigate(new pgWhereToDonate(this));
+
+        }
+        ///<summary>
+        /// Creator: Yahya Halim
+        /// Created: 01/29/2026
+        /// Summary: This method handles the Donation Manage button click event and either navigates
+        ///          to the Donation Manager page or logs the current user out depending on the button state.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes:Initial Creation.
+        /// </summary>
         private void mnuDonation_Click(object sender, RoutedEventArgs e)
         {
+            FeatureFrame.Navigate(new pgManageDonations(this));
+        }
+        ///<summary>
+        /// Creator: Yahya Halim
+        /// Created: 01/29/2026
+        /// Summary: This method handles the Ban User Manage button click event and either navigates
+        ///          to the Donation Manager page or logs the current user out depending on the button state.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes:Initial Creation.
+        /// </summary>
+        private void mnuBan_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken.Roles.Contains("Admin"))
+            {
+
+                FeatureFrame.Navigate(new pgManageBans(_accessToken));
+            }
 
         }
 
@@ -118,10 +162,7 @@ namespace WpfPresentation
 
         }
 
-        private void btnDonate_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
+        
 
         private void btnHelp_Click(object sender, RoutedEventArgs e)
         {
@@ -398,6 +439,106 @@ namespace WpfPresentation
             {
                 FeatureFrame.Navigate(new AddEditUserAccount(this, _accessToken));
             }
+        }
+		
+        private void mnuServiceAreaList_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new ViewListOfServiceAreasPage(_accessToken));
+        }
+
+        private void mnuCreateServiceArea_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null || !_accessToken.Roles.Contains("Admin"))
+            {
+                // go away
+                FeatureFrame?.Navigate(new ViewListOfServiceAreasPage(_accessToken));
+            }
+            else 
+            {
+                FeatureFrame.Navigate(new CreateEditServiceAreaPage(_accessToken));
+            }
+        }
+
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 02/10/2026
+        /// Summary: Sends the user to a create meeting page.
+        /// exists only to allow navigation until it can be properly wired up.
+        /// Last updated by: Lawson Brandenburg
+        /// Last updated: 02/11/2026
+        /// Changes: Added navigation to login page if user is not logged in.
+        /// </summary>
+        private void mnuCreateMeeting_Click(object sender, RoutedEventArgs e)
+        {
+            if(_accessToken == null || !_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show("Login to create a meeting");
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate (new CreateOrEditMeetingPage(_accessToken));
+            }
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 02/10/2026
+        /// Summary: Sends the user to a view meeting detail page.
+        /// exists only to allow navigation until it can be properly wired up.
+        ///Last updated by: Lawson Brandenburg
+        /// Last updated: 02/11/2026
+        /// Changes: Added navigation to login page if user is not logged in.
+        /// </summary>
+        private void mnuViewMeetingDetail_Click(object sender, RoutedEventArgs e)
+        {
+            if(_accessToken == null)
+            {
+                MessageBox.Show("Please login to view meeting details.");
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new ViewDetailMeetingPage());
+		}
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-01-29
+        /// Summary: This method navigates to the View All Courses page
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-13
+        /// What Was Changed: Added to cloned project
+        /// </summary>
+        private void mnuViewAllCourses_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new ViewAllCourses());
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-01-29
+        /// Summary: This method navigates to the Add A Course page
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-13
+        /// What Was Changed: Added to cloned project
+		/// </summary>
+        private void mnuAddACourse_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to add a new course.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new AddACourse(_accessToken.UserID));
         }
     }
 }

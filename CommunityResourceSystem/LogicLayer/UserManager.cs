@@ -22,6 +22,9 @@ namespace LogicLayer
     /// Last updated by: Celeste Brammer
     /// Last updated: 02/06/2026
     /// Changes: Added functionality for creating accounts along with validation
+    /// Last updated by: Gabriel Dillon
+    /// Last updated: 02/06/2026
+    /// Changes: Added Get User and Get Users functions.
     /// </summary>
     public class UserManager : IUserManager
     {
@@ -171,7 +174,7 @@ namespace LogicLayer
             }
             return userVM;
         }
-
+		
         /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 1/25/2026
@@ -422,6 +425,57 @@ namespace LogicLayer
             }
 
             return result;
+		}
+		
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/23/2026
+        Summary:			Logic Layer Method to call the data access method
+					        and return the data received
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/23/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public List<User> GetUsers()
+        {
+            List<User> _users = null;
+            try
+            {
+                _users = _userAccessor.SelectUsers();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Users not found", ex);
+            }
+            return _users;
+        }
+
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/23/2026
+        Summary:			Logic Layer Method to call the data access method
+					        and return the data received
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/23/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public User GetUser(string userID)
+        {
+            User _users = null;
+            try
+            {
+                _users = _userAccessor.GetUser(userID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Users not found", ex);
+            }
+            return _users;
         }
     }
 }

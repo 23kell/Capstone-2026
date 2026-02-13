@@ -12,9 +12,9 @@ namespace LogicLayerInterfaces
     /// Created: 01/27/2026
     /// Summary: This interface contains methods that define business logic operations
     ///          related to the user.
-    /// Last updated by:
-    /// Last updated: 
-    /// Changes: IUserManager Initial Creation.
+    /// Last updated by: Gabriel Dillon
+    /// Last updated: 02/06/2026
+    /// Changes: Added Interface functions for GetUsers and GetUser.
     /// </summary>
     public interface IUserManager
     {
@@ -169,6 +169,27 @@ namespace LogicLayerInterfaces
         /// <exception cref="ApplicationException">Database error</exception>
         /// <exception cref="ArgumentException">If any of the provided fields are invalid</exception>
         public bool EditAccount(User newUser, string id);
+		
+        ///<summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 02/06/2026
+        /// Summary: Get a list of all users in the system. This method is 
+        /// intended for administrative use and may return a large dataset,
+        /// Last updated by: Gabriel Dillon
+        /// Last updated: 02/26/2026
+        /// Changes: GetUsers Initial Creation.
+        /// </summary>
+        List<User> GetUsers();
 
+        ///<summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 02/06/2026
+        /// Summary: Get a user object based on the provided user ID. This method is intended for 
+        /// administrative use and may return sensitive information, so it should be used with caution.
+        /// Last updated by: Gabriel Dillon
+        /// Last updated: 02/26/2026
+        /// Changes: GetUser Initial Creation.
+        /// </summary>
+        User GetUser(string userID);
     }
 }

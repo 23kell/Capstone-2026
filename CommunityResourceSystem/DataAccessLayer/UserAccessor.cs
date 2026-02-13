@@ -20,6 +20,9 @@ namespace DataAccessLayer
     /// Last updated by: Celeste Brammer
     /// Last updated: 02/06/2026
     /// Changes: Added account creation and email retrieval functionality
+    /// Last updated by: Gabriel Dillon
+    /// Last updated: 02/06/2026
+    /// Changes: Added Get User and Get Users functions.
     /// </summary>
     public class UserAccessor : IUserAccessor
     {
@@ -241,6 +244,7 @@ namespace DataAccessLayer
             {
                 conn.Open();
                 var reader = cmd.ExecuteReader();
+			
                 if (reader.HasRows)
                 {
                     while (reader.Read())
@@ -258,6 +262,59 @@ namespace DataAccessLayer
                 conn.Close();
             }
             return emails;
+		}
+		
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/23/2026
+        Summary:			Get's all of the users stored in the database
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/23/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public List<User> SelectUsers()
+        {
+            List<User> _users = new List<User>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_users";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+			
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        _users.Add(new User()
+                        {
+                            UserID = reader.GetString(0),
+                            Email = reader.GetString(1),
+                            GivenName = reader.GetString(2),
+                            FamilyName = reader.GetString(3),
+                            PhoneNumber = reader.GetString(4),
+                            ZipCode = reader.GetString(5),
+                            IsActive = reader.GetBoolean(6),
+                            DateTimeout = reader.GetDateTime(7),
+                            CreatedAt = reader.GetDateTime(8),
+                            MessagesStatus = reader.GetBoolean(9)
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return _users;
         }
 
         /// <summary>
@@ -314,16 +371,68 @@ namespace DataAccessLayer
             }
             catch (Exception ex)
             {
+				throw ex;
+			}
+			finally
+			{
+				conn.Close();
+			}
+            return rows;
+        }
 
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/28/2026
+        Summary:			Get's a single user based on the userID
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/28/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        public User GetUser(string userID)
+        {
+            User _user = new User();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_user";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@UserID", userID);
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    reader.Read();
+                    _user = new User()
+                    {
+                        UserID = reader.GetString(0),
+                        Email = reader.GetString(1),
+                        GivenName = reader.GetString(2),
+                        FamilyName = reader.GetString(3),
+                        PhoneNumber = reader.GetString(4),
+                        ZipCode = reader.GetString(5),
+                        IsActive = reader.GetBoolean(6),
+                        DateTimeout = reader.GetDateTime(7),
+                        CreatedAt = reader.GetDateTime(8),
+                        MessagesStatus = reader.GetBoolean(9)
+                    };
+
+                }
+
+            }
+            catch (Exception ex)
+            {
                 throw ex;
             }
             finally
             {
                 conn.Close();
             }
-
-
-            return rows;
+            return _user;
         }
     }
 }

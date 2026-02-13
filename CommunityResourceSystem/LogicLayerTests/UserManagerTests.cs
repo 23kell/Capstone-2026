@@ -1,12 +1,13 @@
-﻿using System;
+﻿using DataAccessFakes;
+using DataDomain;
+using LogicLayer;
+using LogicLayerInterfaces;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
-using DataAccessFakes;
-using DataDomain;
-using LogicLayer;
 
 
 namespace LogicLayerTests
@@ -18,6 +19,9 @@ namespace LogicLayerTests
     /// Last updated by: Celeste Brammer
     /// Last updated: 02/06/2026
     /// Changes: Added tests for creating accounts and validating thos accounts
+    /// Last updated by: Gabriel Dilloon
+    /// Last updated: 02/20/2026
+    /// Changes: Added Select User and Select users tests
     /// </summary>
     [TestClass]
     public sealed class UserManagerTests
@@ -756,6 +760,85 @@ namespace LogicLayerTests
             };
             bool expectedResult = false;
             bool actualResult = _manager.EditAccount(editedUser, existingUser.UserID);
+		}
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/23/2026
+        Summary:			Test method for success with logic layer select users method
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/29/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        [TestMethod]
+        public void GetUsersSucceedsWithCorrectList()
+        {
+            // arrage
+            List<User> users = new List<User>();
+            // act
+            users = _manager.GetUsers();
+            // assert
+            Assert.IsNotNull(users);
+            Assert.AreEqual(5, users.Count);
+        }
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Test method for success with logic layer get user method
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/29/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        [TestMethod]
+        public void GetUserSucceedsWithCorrectUser()
+        {
+            // arrage
+            string userID = "USER01CP2026";
+            string Email = "testUser1@email.com";
+            User users = new User();
+            // act
+            users = _manager.GetUser(userID);
+            // assert
+            Assert.AreEqual(Email, users.Email);
+        }
+
+
+        /*
+        <Summary>
+        Creator:			Gabriel Dillon
+        Created:			01/29/2026
+        Summary:			Test method to check for no user gotten
+        Last Updated By:	Gabriel Dillon
+        Last Updated:		1/29/2026	
+        What Was Changed:	Initial Creation
+        <Summary>
+        */
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void GetUserFailsWithNoUser()
+        {
+            // arrage
+            string userID = "NONE";
+            User users = new User();
+            // act
+            //users = _userManager.GetUser(userID);
+            // assert
+            // Not Needed Here
+            try
+            {
+                var user = _manager.GetUser(userID);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.GetType().FullName); // see the real exception type
+                Console.WriteLine(ex.Message);
+                throw; // rethrow so MSTest still fails
+            }
         }
     }
 }

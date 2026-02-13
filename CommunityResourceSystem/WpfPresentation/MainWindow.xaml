@@ -22,6 +22,12 @@
         <!-- Menu Bar -->
         <Menu Grid.Row="0" Padding="20 3" Background="#F0F0F0">
             <MenuItem x:Name="mnuFile" Header="File">
+                <MenuItem x:Name="mnuServiceAreaList" Header="Service Areas" Click="mnuServiceAreaList_Click" />
+                <MenuItem x:Name="mnuCreateServiceArea" Header="Create a Service Area" Click="mnuCreateServiceArea_Click" />
+                <MenuItem x:Name="mnuCreateMeeting" Header="Create a Meeting" Click="mnuCreateMeeting_Click"/>
+                <MenuItem x:Name="mnuViewMeetingDetail" Header="View Details On a Meeting" Click="mnuViewMeetingDetail_Click" />
+                <MenuItem x:Name="mnuViewAllCourses" Header="View All Courses" Click="mnuViewAllCourses_Click" />
+                <MenuItem x:Name="mnuAddACourse" Header="Add A Course" Click="mnuAddACourse_Click" />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
                 <MenuItem x:Name="mnuAddAccount" Header="Create Account" Click="mnuAddAccount_Click" />
                 <MenuItem x:Name="mnuEditAccount" Header="Edit Account" Click="mnuEditAccount_Click"/>
@@ -39,8 +45,10 @@
                 <MenuItem x:Name="mnuContactUs" Header="Contact Us" Click="mnuContactUs_Click" />
             </MenuItem>
             <MenuItem x:Name="mnuSupport" Header="Support">
-                <MenuItem x:Name="mnuDonation" Header="Donation" Click="mnuDonation_Click" />
+                <MenuItem x:Name="mnuDonation" Header="My Donation" Click="mnuDonation_Click" />
+                <MenuItem x:Name="mnuBan" Header="User Banned" Click="mnuBan_Click" />
             </MenuItem>
+            
         </Menu>
 
         <!-- Header Area with Title and Account Info -->
@@ -213,10 +221,23 @@
                         <Expander x:Name="lblAnnouncements" Header="Announcements" IsExpanded="False" 
                                     FontWeight="Bold" Margin="5">
                             <StackPanel Margin="10,5,5,5">
-                                <TextBlock Text="No favorites saved" 
+                                <TextBlock Text="No Announcements Listed" 
                                            FontWeight="Normal" FontStyle="Italic" 
                                            Foreground="Gray"/>
                                 <!-- Announcement items will go here -->
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+
+                    <!-- Events Section -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblEvents" Header="Events" IsExpanded="False" 
+                                FontWeight="Bold" Margin="5">
+                            <StackPanel Margin="10,5,5,5">
+                                <TextBlock Text="No Events Listed" 
+                                   FontWeight="Normal" FontStyle="Italic" 
+                                   Foreground="Gray"/>
+                                <!-- Event items will go here -->
                             </StackPanel>
                         </Expander>
                     </Border>

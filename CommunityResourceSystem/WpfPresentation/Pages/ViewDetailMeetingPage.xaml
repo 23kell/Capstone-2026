@@ -1,0 +1,94 @@
+﻿<Page x:Class="WpfPresentation.Pages.ViewDetailMeetingPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="ViewMeetingDetail"
+      Background="White" Loaded="Page_Loaded">
+
+
+    <!--<summary>-->
+    <!--Creator: Lawson Brandenburg-->
+    <!--Created: 1/28/2026-->
+    <!--Summary: The XAML for the Create Meeting page-->
+    <!--</summary>-->
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="View Meeting Details" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- 
+                    ============================================
+                    DEVELOPERS: ADD YOUR FEATURE CONTENT HERE
+                    ============================================
+                    Examples:
+                    - Forms (Labels, TextBoxes, ComboBoxes, DatePickers)
+                    - DataGrids
+                    - Lists
+                    - Charts
+                    ============================================
+                    -->
+
+                    <Label x:Name="lblMeetingName" FontWeight="DemiBold" FontSize="20"/>
+                    <TextBox x:Name="txtMeetingDescription" FontSize="14" IsEnabled="False"/>
+                    <Label x:Name="lblLimitations" FontWeight="DemiBold" Content="Meeting Limitations"/>
+                    <TextBox x:Name="txtMeetingLimitations" IsEnabled="False"/>
+                    <Grid Height="100">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Label x:Name="lblMeetingDate" FontWeight="DemiBold" Grid.Row="0" Grid.Column="0" Content="Meeting Date"/>
+                        <TextBox x:Name="txtMeetingDate" FontWeight="DemiBold" IsEnabled="False" Grid.Row="1" Grid.ColumnSpan="2"/>
+                        <Label x:Name="lblMeetingFrequency" Grid.Row="0" Grid.Column="1" Content="Meeting Frequency" FontWeight="DemiBold"/>
+                        <TextBox x:Name="txtMeetingFrequency" Grid.Row="1" Grid.Column="1" IsEnabled="False" />
+                        <Label x:Name="lblMeetingStartTime" FontWeight="DemiBold" Content="Meeting Start Time" Grid.Row="2" />
+                        <Label x:Name="lblMeetingEndTime" FontWeight="DemiBold" Content="Meeting End Time" Grid.Row="2" Grid.Column="1"/>
+                        <TextBox x:Name="txtMeetingStartTime" IsEnabled="False" Grid.Column="0" Grid.Row="4"/>
+                        <TextBox x:Name="txtMeetingEndTime" IsEnabled="False" Grid.Column="1" Grid.Row="4"/>
+                    </Grid>
+                    <Label x:Name="lblMeetingAddress" Content="Meeting Address" FontWeight="DemiBold"/>
+                    <TextBox x:Name="txtMeetingAddress" IsEnabled="False" />
+                    <Label x:Name="lblMeetingCapacity" FontWeight="DemiBold" Content="Meeting Max Capacity"/>
+                    <TextBox x:Name="txtMeetingCapcity" HorizontalAlignment="Left" IsEnabled="False" VerticalAlignment="Center" Width="125" Height="20" Margin="0 0 0 5"/>
+                    <Grid Height="30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="btnModifyMeeting" Grid.Column="0" Content="Edit Meeting" Click="btnModifyMeeting_Click" />
+                        <Button x:Name="btnDeactivateMeeting" Grid.Column="1" Content="Deactivate Meeting" Click="btnDeactivateMeeting_Click" />
+                        <Button x:Name="btnCancel" Grid.Column="2" Content="Close Meeting" Click="btnCancel_Click" />
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+</Page>

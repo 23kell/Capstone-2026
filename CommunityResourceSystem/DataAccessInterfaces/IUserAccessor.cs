@@ -15,6 +15,9 @@ namespace DataAccessInterfaces
     /// Last updated by: Celeste Brammer
     /// Last updated: 02/06/2026
     /// Changes: Added account creation and email retrieval functionality
+    /// Last updated by: Gabriel Dillon
+    /// Last updated: 02/06/2026
+    /// Changes: Added SelectUsers and GetUser functions to the interface.
     /// </summary>
     public interface IUserAccessor
     {
@@ -48,6 +51,7 @@ namespace DataAccessInterfaces
         /// Changes: SelectRolesByEmail Initial Creation.
         /// </summary>
         List<string> SelectRolesByEmail(string email);
+		
         /// <summary>
         /// Creator:    Celeste Brammer
         /// Created:    1/26/2026
@@ -88,5 +92,27 @@ namespace DataAccessInterfaces
         /// <returns>The number of rows affected</returns>
         /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
         public int UpdateUserAccount(User newUser, string id);
+
+        ///<summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 02/06/2026
+        /// Summary: Get a list of all users in the system. This method is intended for administrative 
+        /// use and may return a large dataset, so it should be used with caution.
+        /// Last updated by: Gabriel Dillon
+        /// Last updated: 02/26/2026
+        /// Changes: SelectUsers Initial Creation.
+        /// </summary>
+        public List<User> SelectUsers();
+
+        ///<summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 02/06/2026
+        /// Summary: Get a user object based on the provided user ID. This method is intended for 
+        /// administrative use and may return sensitive information, so it should be used with caution.
+        /// Last updated by: Gabriel Dillon
+        /// Last updated: 02/26/2026
+        /// Changes: GetUser Initial Creation.
+        /// </summary>
+        public User GetUser(string userID);
     }
 }
