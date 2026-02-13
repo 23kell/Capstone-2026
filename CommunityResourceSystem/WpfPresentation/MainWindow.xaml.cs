@@ -12,6 +12,7 @@ using Azure.Core;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using WpfPresentation.Features.MODULE;
 using WpfPresentation.Pages;
 
 namespace WpfPresentation
@@ -382,6 +383,50 @@ namespace WpfPresentation
             {
                 FeatureFrame.Navigate(new CreateEditServiceAreaPage(_accessToken));
             }
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 02/10/2026
+        /// Summary: Sends the user to a create meeting page.
+        /// exists only to allow navigation until it can be properly wired up.
+        /// Last updated by: Lawson Brandenburg
+        /// Last updated: 02/11/2026
+        /// Changes: Added navigation to login page if user is not logged in.
+        /// </summary>
+        private void mnuCreateMeeting_Click(object sender, RoutedEventArgs e)
+        {
+            if(_accessToken == null || !_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show("Login to create a meeting");
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate (new CreateOrEditMeetingPage(_accessToken));
+            }
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 02/10/2026
+        /// Summary: Sends the user to a view meeting detail page.
+        /// exists only to allow navigation until it can be properly wired up.
+        ///Last updated by: Lawson Brandenburg
+        /// Last updated: 02/11/2026
+        /// Changes: Added navigation to login page if user is not logged in.
+        /// </summary>
+        private void mnuViewMeetingDetail_Click(object sender, RoutedEventArgs e)
+        {
+            if(_accessToken == null)
+            {
+                MessageBox.Show("Please login to view meeting details.");
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new ViewDetailMeetingPage());
         }
     }
 }

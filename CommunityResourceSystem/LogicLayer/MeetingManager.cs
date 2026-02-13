@@ -1,0 +1,134 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using LogicLayerInterfaces;
+using DataDomain;
+using DataAccessLayer;
+using DataAccessInterfaces;
+
+namespace LogicLayer
+{
+    /// <summary>
+    /// Creator: Lawson Brandenburg
+    /// Created: 01/28/2026
+    /// Summary: The manager class for the meeting object.
+    /// Last updated by: Lawson Brandenburg
+    /// Last updated: 01/28/2026
+    /// Changes: Initial Creation.
+    /// </summary>
+    public class MeetingManager : IMeetingManager
+    {
+        private IMeetingAccessor _meetingAccessor;
+        public MeetingManager()
+        {
+            _meetingAccessor = new MeetingAccessor();
+        }
+
+        public MeetingManager(IMeetingAccessor meetingAccessor)
+        {
+            _meetingAccessor = meetingAccessor;
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 01/28/2026
+        /// Summary: A method which takes in a meeting and attempts to insert it
+        /// into the database then returns the ID if successful or throws
+        /// an exception is unsuccessful
+        /// Last updated by: Lawson Brandenburg
+        /// Last updated: 01/28/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        public int AddMeeting(Meeting meeting)
+        {
+            int meetingID;
+
+            try
+            {
+                meetingID = _meetingAccessor.InsertMeeting(meeting);
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Adding a meeting failed. ", ex);
+            }
+
+            return meetingID;
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 02/09/2026 
+        /// Summary: A method to contact the data access and deactivate a meeting.
+        /// Last updated by: Lawson Brandenburg
+        /// Last updated: 02/9/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        public int DeactivateMeetingByID(int id)
+        {
+            int rows;
+
+            try
+            {
+                rows = _meetingAccessor.DeactivateMeetingByID(id);
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Deactivating a meeting failed.");
+            }
+            return rows;
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 02/5/2026
+        /// Summary: A method which returns a list of strings containing all meeting types.
+        /// Last updated by: Lawson Brandenburg
+        /// Last updated: 02/5/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        public List<string> GetAllMeetingTypes()
+        {
+            List<String> meetingTypes;
+
+            try
+            {
+                meetingTypes = _meetingAccessor.SelectAllMeetingTypes();
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Selecting all meeting types failed. " + ex);
+            }
+            return meetingTypes;
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 2/8/2026
+        /// Summary: A method for talking to the accessor to get a meeting by ID and pass it back.
+        /// Last updated by: Lawson Brandenburg
+        /// Last updated: 02/8/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        public Meeting GetAMeetingByID(int id)
+        {
+            Meeting meeting;
+
+            try
+            {
+                meeting = _meetingAccessor.SelectAMeetingByID(id);
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Selecting a meeting by id failed. " + ex);
+            }
+
+            return meeting;
+        }
+    }
+}

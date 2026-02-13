@@ -19,6 +19,11 @@ sqlcmd -S localhost -E -i EmiliaKeller\EPK_Tables.sql
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_Sample_Data.sql
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_SP.sql
 
+
+REM Lawson DB Additions: Latest 2026-02-08
+sqlcmd -S localhost -E -i LawsonB_Database\LawsonTableBuildFiles.sql
+sqlcmd -S localhost -E -i LawsonB_Database\LawsonStoredProceduresBuildFile.sql
+
 echo .
 echo if no error messages appear, the bd was created 
 echo but you should still check for yourself
