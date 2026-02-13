@@ -1,0 +1,218 @@
+﻿<Page x:Class="WpfPresentation.Pages.CreateOrEditMeetingPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="CreateOrEditMeeting"
+      Background="White" Loaded="Page_Loaded">
+
+
+    <!--<summary>-->
+    <!--Creator: Lawson Brandenburg-->
+    <!--Created: 1/28/2026-->
+    <!--Summary: The XAML for the Create Meeting page-->
+    <!--</summary>-->
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Create New Meeting" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- 
+                    ============================================
+                    DEVELOPERS: ADD YOUR FEATURE CONTENT HERE
+                    ============================================
+                    Examples:
+                    - Forms (Labels, TextBoxes, ComboBoxes, DatePickers)
+                    - DataGrids
+                    - Lists
+                    - Charts
+                    ============================================
+                    -->
+                    <Label x:Name="lblMeetingName" Content="Meeting Name" FontWeight="DemiBold"/>
+                    <TextBox x:Name="txtMeetingName" Height="25"/>
+                    <Label x:Name="lblMeetingDescription" Content="Meeting Description" FontWeight="DemiBold"/>
+                    <TextBox x:Name="txtMeetingDescription" Height="40"/>
+                    <Label x:Name="lblLimitations" Content="Limitations" FontWeight="DemiBold"/>
+                    <TextBox x:Name="txtLimitations" Height="25"/>
+                    <Label x:Name="lblMeetingType" Content="Select Meeting Type" FontWeight="DemiBold"/>
+                    <ComboBox x:Name="cmbMeetingType" Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" SelectedIndex="-1">
+                    </ComboBox>
+                    <Label x:Name="lblMeetingDate" Content="Enter date in MM/DD/YYYY" FontWeight="DemiBold"/>
+                    <TextBox x:Name="txtMeetingDate" Height="20" />
+                    <Grid Height="50">
+                        <Grid.ColumnDefinitions >
+                            <ColumnDefinition  />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Label x:Name="lblMeetingStartTime" FontWeight="DemiBold" Content="Start Time" Grid.Row="0" HorizontalContentAlignment="Center" FontSize="10" />
+                        <Label x:Name="lblMeetingEndTime" FontWeight="DemiBold" Content="End Time" Grid.Row="0" Grid.Column="1" HorizontalContentAlignment="Center" FontSize="10" />
+                        <ComboBox x:Name="cmbMeetingStartTime" Grid.Row="1" Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" SelectedIndex="-1">
+                            <ComboBoxItem Content="00:00"/>
+                            <ComboBoxItem Content="00:30"/>
+                            <ComboBoxItem Content="01:00"/>
+                            <ComboBoxItem Content="01:30"/>
+                            <ComboBoxItem Content="02:00"/>
+                            <ComboBoxItem Content="02:30"/>
+                            <ComboBoxItem Content="03:00"/>
+                            <ComboBoxItem Content="03:30"/>
+                            <ComboBoxItem Content="04:00"/>
+                            <ComboBoxItem Content="04:30"/>
+                            <ComboBoxItem Content="05:00"/>
+                            <ComboBoxItem Content="05:30"/>
+                            <ComboBoxItem Content="06:00"/>
+                            <ComboBoxItem Content="06:30"/>
+                            <ComboBoxItem Content="07:00"/>
+                            <ComboBoxItem Content="07:30"/>
+                            <ComboBoxItem Content="08:00"/>
+                            <ComboBoxItem Content="08:30"/>
+                            <ComboBoxItem Content="09:00"/>
+                            <ComboBoxItem Content="09:30"/>
+                            <ComboBoxItem Content="10:00"/>
+                            <ComboBoxItem Content="10:30"/>
+                            <ComboBoxItem Content="11:00"/>
+                            <ComboBoxItem Content="11:30"/>
+                            <ComboBoxItem Content="12:00"/>
+                            <ComboBoxItem Content="12:30"/>
+                            <ComboBoxItem Content="13:00"/>
+                            <ComboBoxItem Content="13:30"/>
+                            <ComboBoxItem Content="14:00"/>
+                            <ComboBoxItem Content="14:30"/>
+                            <ComboBoxItem Content="15:00"/>
+                            <ComboBoxItem Content="15:30"/>
+                            <ComboBoxItem Content="16:00"/>
+                            <ComboBoxItem Content="16:30"/>
+                            <ComboBoxItem Content="17:00"/>
+                            <ComboBoxItem Content="17:30"/>
+                            <ComboBoxItem Content="18:00"/>
+                            <ComboBoxItem Content="18:30"/>
+                            <ComboBoxItem Content="19:00"/>
+                            <ComboBoxItem Content="19:30"/>
+                            <ComboBoxItem Content="20:00"/>
+                            <ComboBoxItem Content="20:30"/>
+                            <ComboBoxItem Content="21:00"/>
+                            <ComboBoxItem Content="21:30"/>
+                            <ComboBoxItem Content="22:00"/>
+                            <ComboBoxItem Content="22:30"/>
+                            <ComboBoxItem Content="23:00"/>
+                            <ComboBoxItem Content="23:30"/>
+                        </ComboBox>
+                        <ComboBox x:Name="cmbMeetingEndTime" Grid.Row="1" Grid.Column="1" Width="200" VerticalAlignment="Center" HorizontalAlignment="Left" SelectedIndex="-1">
+                            <ComboBoxItem Content="00:00"/>
+                            <ComboBoxItem Content="00:30"/>
+                            <ComboBoxItem Content="01:00"/>
+                            <ComboBoxItem Content="01:30"/>
+                            <ComboBoxItem Content="02:00"/>
+                            <ComboBoxItem Content="02:30"/>
+                            <ComboBoxItem Content="03:00"/>
+                            <ComboBoxItem Content="03:30"/>
+                            <ComboBoxItem Content="04:00"/>
+                            <ComboBoxItem Content="04:30"/>
+                            <ComboBoxItem Content="05:00"/>
+                            <ComboBoxItem Content="05:30"/>
+                            <ComboBoxItem Content="06:00"/>
+                            <ComboBoxItem Content="06:30"/>
+                            <ComboBoxItem Content="07:00"/>
+                            <ComboBoxItem Content="07:30"/>
+                            <ComboBoxItem Content="08:00"/>
+                            <ComboBoxItem Content="08:30"/>
+                            <ComboBoxItem Content="09:00"/>
+                            <ComboBoxItem Content="09:30"/>
+                            <ComboBoxItem Content="10:00"/>
+                            <ComboBoxItem Content="10:30"/>
+                            <ComboBoxItem Content="11:00"/>
+                            <ComboBoxItem Content="11:30"/>
+                            <ComboBoxItem Content="12:00"/>
+                            <ComboBoxItem Content="12:30"/>
+                            <ComboBoxItem Content="13:00"/>
+                            <ComboBoxItem Content="13:30"/>
+                            <ComboBoxItem Content="14:00"/>
+                            <ComboBoxItem Content="14:30"/>
+                            <ComboBoxItem Content="15:00"/>
+                            <ComboBoxItem Content="15:30"/>
+                            <ComboBoxItem Content="16:00"/>
+                            <ComboBoxItem Content="16:30"/>
+                            <ComboBoxItem Content="17:00"/>
+                            <ComboBoxItem Content="17:30"/>
+                            <ComboBoxItem Content="18:00"/>
+                            <ComboBoxItem Content="18:30"/>
+                            <ComboBoxItem Content="19:00"/>
+                            <ComboBoxItem Content="19:30"/>
+                            <ComboBoxItem Content="20:00"/>
+                            <ComboBoxItem Content="20:30"/>
+                            <ComboBoxItem Content="21:00"/>
+                            <ComboBoxItem Content="21:30"/>
+                            <ComboBoxItem Content="22:00"/>
+                            <ComboBoxItem Content="22:30"/>
+                            <ComboBoxItem Content="23:00"/>
+                            <ComboBoxItem Content="23:30"/>
+                        </ComboBox>
+                    </Grid>
+                    <Grid Height="50">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Label x:Name="lblMeetingFrequency" Content="Frequency" FontWeight="DemiBold" Grid.Column="0"/>
+                        <Label x:Name="lblMeetingCapacity" Content="Capacity" FontWeight="DemiBold" Grid.Column="1"/>
+                        <ComboBox x:Name="cmbMeetingFrequency" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left" SelectedIndex="-1">
+                            <ComboBoxItem Content="Once" />
+                            <ComboBoxItem Content="Daily" />
+                            <ComboBoxItem Content="Weekly"/>
+                            <ComboBoxItem Content="Monthly"/>
+                        </ComboBox>
+                        <ComboBox x:Name="cmbMeetingCapacity" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" SelectedIndex="-1">
+                        </ComboBox>
+                    </Grid>
+                    <Label x:Name="lblAppointmentLocation" Content="Appointment Location" FontWeight="DemiBold"/>
+                    <TextBox x:Name="txtAppointmentLocation" />
+                    <Label x:Name="lblMeetingNotes" Content="Things To Note" FontWeight="DemiBold"/>
+                    <TextBox x:Name="txtMeetingNotes" Margin="0 0 0 20"/>
+                    <Grid Height="40">
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="btnMeetingAction" Grid.Column="0" Content="Create Meeting" FontWeight="DemiBold" Click="btnMeetingAction_Click" >
+                            <Button.Background>
+                                <SolidColorBrush Color="{DynamicResource {x:Static SystemColors.HighlightColorKey}}"/>
+                            </Button.Background>
+                        </Button>
+                        <Button x:Name="btnCancel" Grid.Column="1" Content="Cancel" FontWeight="DemiBold" Click="btnCancelMeetingCreation_Click"/>
+                    </Grid>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+</Page>
