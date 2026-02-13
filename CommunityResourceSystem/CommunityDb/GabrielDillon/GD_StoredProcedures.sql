@@ -76,7 +76,7 @@ CREATE TABLE [dbo].[UserAccount]
 	[DateTimeout]	[datetime]				    NULL,
 	[CreatedAt]		[datetime]				NOT NULL DEFAULT GETDATE(),
 	[MessagesStatus] [bit]					NOT NULL DEFAULT 1,
-	CONSTRAINT [pk_UserId] PRIMARY KEY([UserId] ASC),
+	CONSTRAINT [pk_UserAccount_UserId] PRIMARY KEY([UserId] ASC),
 	CONSTRAINT [fk_ZipCode] FOREIGN KEY ([ZipCode]) REFERENCES [dbo].[Zip]([ZipCode])
 )
 GO

@@ -41,15 +41,11 @@ sqlcmd -S localhost -E -i HunterJ_Database/create_procedures.sql
 REM Celeste B DB Additions: Latest 2026-02-06
 sqlcmd -S localhost -E -i CelesteB_Database\create_account_db.sql
 
-REM Hunter MohmedA DB Additions: Latest 2026-01-28
-sqlcmd -S localhost -C -E -i MohmedA_Database\CRS-SYS-05_LogIn_And_CRS-SYS-06_LogOut.sql
-
 REM Blake Blong DB Additions: Latest 2026-02-05
 sqlcmd -S localhost -C -E -i BlakeB_Database\vehicles.sql
 
 REM Celeste B DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -E -i CelesteB_Database\edit_account_db.sql
-
 
 echo .
 echo if no error messages appear, the bd was created 
