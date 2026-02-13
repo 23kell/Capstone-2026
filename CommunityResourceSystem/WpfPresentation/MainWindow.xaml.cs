@@ -507,5 +507,59 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new AddACourse(_accessToken.UserID));
         }
 
+        ///<summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-13
+        /// Summary: Temporary Location for View Perishable Locations
+        /// Last updated by: Hunter Jordan
+        /// Last updated: 2026-02-13
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuPreishableLocation_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view storage locations.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewPerishableLocations(_accessToken));
+            }
+        }
+
+        ///<summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-13
+        /// Summary: Temporary Location for View Item Locations
+        /// Last updated by: Hunter Jordan
+        /// Last updated: 2026-02-13
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuItemLocation_Checked(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view storage locations.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewItemLocations(_accessToken));
+            }
+        }
+
     }
 }

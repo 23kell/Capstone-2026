@@ -2,7 +2,6 @@
 
 sqlcmd -S localhost -E -i communityDb.sql
 
-REM Hunter Jordan DB Additions: Latest 2026-01-23
 REM MohmedA DB Additions: Latest 2026-01-28
 sqlcmd -S localhost -E -i MohmedAhmed\CRS-SYS-05_LogIn_And_CRS-SYS-06_LogOut.sql
 
@@ -29,6 +28,11 @@ sqlcmd -S localhost -E -i LawsonB_Database\LawsonStoredProceduresBuildFile.sql
 
 REM Cameron Bredberg DB Additions: Latest 2026-02-12
 sqlcmd -S localhost -E -i CameronBredberg\course.sql
+
+REM Hunter Jordan DB Additions: Latest 2026-01-23
+sqlcmd -S localhost -E -i HunterJ_Database/create_tables.sql
+sqlcmd -S localhost -E -i HunterJ_Database/add_values.sql
+sqlcmd -S localhost -E -i HunterJ_Database/create_procedures.sql
 
 echo .
 echo if no error messages appear, the bd was created 

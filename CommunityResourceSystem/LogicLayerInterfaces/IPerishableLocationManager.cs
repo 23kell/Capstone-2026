@@ -1,0 +1,70 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using DataDomain;
+
+namespace LogicLayerInterfaces
+{
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-01-26
+    /// Summary: Interface to manage PerishableLocation
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-01-26
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    public interface IPerishableLocationManager
+    {
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-01-26   
+        /// Summary: Manager View All interface for PerishableLocations
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-01-26
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<PerishableLocation> GetPerishableLocations();
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-01-26   
+        /// Summary: Manager View All interface for PerishableLocationVMs
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-01-26
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<PerishableLocationVM> GetPerishableLocationVMs();
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-01-26   
+        /// Summary: Manager Add interface for a PerishableLocation
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-01-26
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int AddPerishableLocation(PerishableLocation perishableLocation);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-01-26   
+        /// Summary: Manager Edit interface for a PerishableLocation
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-01-26
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool EditPerishableLocation(PerishableLocation perishableLocation);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-01-26   
+        /// Summary: Manager Deactivate interface for a PerishableLocation
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-01-26
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeactivatePerishableLocation(int perishableLocationID);
+    }
+}
