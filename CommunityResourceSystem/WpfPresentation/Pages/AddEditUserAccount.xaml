@@ -135,6 +135,10 @@
                             <PasswordBox x:Name="pwdConfirmPassword" MaxLength="254" Grid.Row="1" MinHeight="20" BorderThickness="2" FontWeight="Bold" VerticalAlignment="Bottom" Margin="50,0,50,0"/>
                             <TextBlock x:Name="lblConfirmPasswordError" Grid.Row="2" HorizontalAlignment="Center" Foreground="#FFFF7070" FontSize="15" />
                         </Grid>
+                        <TextBlock Text="* Required fields" 
+                                    FontSize="15" FontStyle="Italic" 
+                                    Foreground="#666666" Margin="0,5,0,0"
+                                   Grid.Row="5" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
 
                         <Button x:Name="btnSubmit" Grid.Row="7" VerticalAlignment="Center" HorizontalAlignment="Right" MinWidth="150" MinHeight="35" Margin="0,0,20,0" Content="Submit" Background="#4A90A4" Foreground="White" FontWeight="Bold" Click="btnSubmit_Click"/>
                         <Button x:Name="btnCancel" Grid.Row="7" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" MinWidth="150" MinHeight="35" Margin="20,0,0,0" Content="Cancel" Background="#FFD9534F" Foreground="White" FontWeight="Bold" Click="btnCancel_Click"/>

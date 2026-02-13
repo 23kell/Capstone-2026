@@ -113,18 +113,5 @@ namespace WpfPresentation.Pages
                 e.Handled = true;
             }
         }
-
-        ///<summary>
-        /// Creator: Celeste Brammer
-        /// Created: 02/10/2026
-        /// Summary: Navigates to the AddEditUserAccount page to let the user sign up     
-        /// Last updated by: Celeste Brammer
-        /// Last updated: 2/10/2026
-        /// Changes: Initial Creation.
-        /// </summary>
-        private void lnkSignUp_Click(object sender, RoutedEventArgs e)
-        {
-            _parent.FeatureFrame.Navigate(new AddEditUserAccount(_parent));
-        }
     }
 }

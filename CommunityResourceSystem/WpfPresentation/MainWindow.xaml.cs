@@ -369,13 +369,26 @@ namespace WpfPresentation
 
         ///<summary>
         /// Creator: Celeste Brammer
+        /// Created: 02/10/2026
+        /// Summary: Navigates to the AddEditUserAccount page to let the user sign up     
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 2/10/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuAddAccount_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new AddEditUserAccount(this));
+        }
+
+        ///<summary>
+        /// Creator: Celeste Brammer
         /// Created: 2/11/2026
         /// Summary: Takes the user to their account settings
         /// Last updated by: Celeste Brammer
         /// Last updated: 2/11/2026
         /// Changes: Takes user directly to editing their account
         /// </summary>
-        private void lblAccountSettings_MouseDown(object sender, MouseButtonEventArgs e)
+        private void mnuEditAccount_Click(object sender, RoutedEventArgs e)
         {
             if (_accessToken == null)
             {

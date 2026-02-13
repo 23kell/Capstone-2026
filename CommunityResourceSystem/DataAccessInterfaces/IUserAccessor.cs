@@ -60,7 +60,7 @@ namespace DataAccessInterfaces
         /// <param name="userAccount">The User object used to create an account</param>
         /// <param name="passwordHash">The user's password that's been hashed</param>
         /// <returns>The auto-generated GUID of the created account</returns>
-        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>"
+        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
         public string InsertUserAccount(User userAccount, string passwordHash);
         /// <summary>
         /// Creator:    Celeste Brammer
@@ -72,7 +72,7 @@ namespace DataAccessInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         /// <returns>A list of all emails currently in use by accounts</returns>
-        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>"
+        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
         public List<string> SelectUserAccountEmails();
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace DataAccessInterfaces
         /// <param name="newUser">The information the account will be updated to</param>
         /// <param name="id">The id of the user to change</param>
         /// <returns>The number of rows affected</returns>
-        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>"
+        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
         public int UpdateUserAccount(User newUser, string id);
     }
 }

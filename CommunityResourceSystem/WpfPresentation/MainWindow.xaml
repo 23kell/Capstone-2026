@@ -23,6 +23,8 @@
         <Menu Grid.Row="0" Padding="20 3" Background="#F0F0F0">
             <MenuItem x:Name="mnuFile" Header="File">
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
+                <MenuItem x:Name="mnuAddAccount" Header="Create Account" Click="mnuAddAccount_Click" />
+                <MenuItem x:Name="mnuEditAccount" Header="Edit Account" Click="mnuEditAccount_Click"/>
             </MenuItem>
             <MenuItem x:Name="mnuEdit" Header="Edit">
                 <MenuItem x:Name="mnuChangePassword" Header="Change Password" Click="mnuChangePassword_Click" />
@@ -72,7 +74,7 @@
                     <Label x:Name="lblAccountSettings" Grid.Row="0" FontSize="12" 
                            Content="Accounts, Settings, &amp; Info" 
                            HorizontalAlignment="Left" Foreground="Black"
-                           FontWeight="Bold" Grid.ColumnSpan="2" Margin="61,0,0,0" MouseDown="lblAccountSettings_MouseDown" />
+                           FontWeight="Bold" Grid.ColumnSpan="2" Margin="61,0,0,0"/>
 
                     <StackPanel Grid.Row="1" Orientation="Horizontal" 
                                 HorizontalAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2">

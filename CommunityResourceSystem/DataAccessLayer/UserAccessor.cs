@@ -260,6 +260,18 @@ namespace DataAccessLayer
             return emails;
         }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 1/26/2026
+        /// Summary: Updates the user account with the information the newUser parameter is supplied
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 1/26/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="newUser">The information the account will be updated to</param>
+        /// <param name="id">The id of the user to change</param>
+        /// <returns>The number of rows affected</returns>
+        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
         public int UpdateUserAccount(User newUser, string id)
         {
             int rows = 0;
