@@ -2,14 +2,16 @@
      <summary>
      Creator: Mohmed Ahmed
      Created: 01/29/2026
-     Summary: This page is a blank home page created to test the navigation
-              between the pages when logging in and logging out.
-     Last Updated By: 
-     Last Updated: 
-     What was Changed: Home Page Initial Creation.
+     Summary: This page serves as the default landing page for the Community Support System,
+              displaying a welcome message and quick-access feature cards. Shows a login prompt
+              for unauthenticated users and a personalized dashboard for authenticated users.
+     Last Updated By: Edward McKeown
+     Last Updated: 02/13/2026
+     What was Changed: Added welcome content, feature cards, login prompt, and authenticated
+                       dashboard view with role-based visibility toggling.
     </summary>
 -->
-    <Page x:Class="WpfPresentation.Pages.HomePage"
+<Page x:Class="WpfPresentation.Pages.HomePage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -19,5 +21,175 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="HomePage">
 
-    <Grid/>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30">
+
+            <!-- Welcome Header -->
+            <TextBlock x:Name="txtWelcomeHeader" 
+                       Text="Welcome to the Community Support System" 
+                       FontSize="24" FontWeight="Bold" 
+                       Foreground="#2C5F6F"
+                       Margin="0,0,0,10"/>
+
+            <TextBlock x:Name="txtWelcomeSubtitle"
+                       Text="Connecting community members with charitable services and support." 
+                       FontSize="14" TextWrapping="Wrap" 
+                       Foreground="#666666"
+                       Margin="0,0,0,25"/>
+
+            <!-- Divider -->
+            <Border BorderBrush="#4A90A4" BorderThickness="0,0,0,2" Margin="0,0,0,25" />
+
+            <!-- ============================================ -->
+            <!-- LOGGED OUT SECTION (Visible when not logged in) -->
+            <!-- ============================================ -->
+            <StackPanel x:Name="pnlLoggedOut" Visibility="Visible">
+
+                <!-- Login Prompt -->
+                <Border Background="#E8F4F8" CornerRadius="5" Padding="20" Margin="0,0,0,25"
+                        BorderBrush="#4A90A4" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="🔒 Please log in to access your personalized dashboard and services."
+                                   FontSize="14" TextWrapping="Wrap"
+                                   Foreground="#2C5F6F" FontWeight="SemiBold"/>
+                        <TextBlock Text="Use the Log In button in the upper-right corner to get started."
+                                   FontSize="12" TextWrapping="Wrap"
+                                   Foreground="#555555" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Feature Cards Section -->
+                <TextBlock Text="What We Offer" 
+                           FontSize="18" FontWeight="Bold" 
+                           Foreground="#2C5F6F"
+                           Margin="0,0,0,15"/>
+
+                <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left">
+
+                    <!-- Card: For Clients -->
+                    <Border Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
+                            BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="130">
+                        <StackPanel>
+                            <TextBlock Text="📋 For Clients" FontSize="14" FontWeight="Bold"
+                                       Foreground="#4A90A4" Margin="0,0,0,8"/>
+                            <TextBlock Text="Find and connect with community services tailored to your needs."
+                                       FontSize="12" TextWrapping="Wrap" Foreground="#555555"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card: Nearby Services -->
+                    <Border Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
+                            BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="130">
+                        <StackPanel>
+                            <TextBlock Text="📍 Nearby Services" FontSize="14" FontWeight="Bold"
+                                       Foreground="#4A90A4" Margin="0,0,0,8"/>
+                            <TextBlock Text="Discover charitable services and support providers in your area."
+                                       FontSize="12" TextWrapping="Wrap" Foreground="#555555"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card: Where to Donate -->
+                    <Border Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
+                            BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="130">
+                        <StackPanel>
+                            <TextBlock Text="💝 Where to Donate" FontSize="14" FontWeight="Bold"
+                                       Foreground="#4A90A4" Margin="0,0,0,8"/>
+                            <TextBlock Text="Learn how and where to contribute to those in need."
+                                       FontSize="12" TextWrapping="Wrap" Foreground="#555555"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card: For Providers -->
+                    <Border Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
+                            BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="130">
+                        <StackPanel>
+                            <TextBlock Text="🏢 For Providers" FontSize="14" FontWeight="Bold"
+                                       Foreground="#4A90A4" Margin="0,0,0,8"/>
+                            <TextBlock Text="Register as a service provider and manage your offerings."
+                                       FontSize="12" TextWrapping="Wrap" Foreground="#555555"/>
+                        </StackPanel>
+                    </Border>
+
+                </WrapPanel>
+            </StackPanel>
+
+            <!-- ============================================ -->
+            <!-- LOGGED IN SECTION (Visible when authenticated) -->
+            <!-- ============================================ -->
+            <StackPanel x:Name="pnlLoggedIn" Visibility="Collapsed">
+
+                <!-- Personalized Greeting -->
+                <Border Background="#E8F4F8" CornerRadius="5" Padding="20" Margin="0,0,0,25"
+                        BorderBrush="#4A90A4" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock x:Name="txtGreeting"
+                                   Text="Welcome back!"
+                                   FontSize="16" FontWeight="SemiBold"
+                                   Foreground="#2C5F6F" Margin="0,0,0,5"/>
+                        <TextBlock x:Name="txtRoleInfo"
+                                   Text=""
+                                   FontSize="12" TextWrapping="Wrap"
+                                   Foreground="#555555"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Quick Actions Section -->
+                <TextBlock Text="Quick Actions" 
+                           FontSize="18" FontWeight="Bold" 
+                           Foreground="#2C5F6F"
+                           Margin="0,0,0,15"/>
+
+                <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left">
+
+                    <!-- Card: My Appointments -->
+                    <Border Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
+                            BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="130">
+                        <StackPanel>
+                            <TextBlock Text="📅 My Appointments" FontSize="14" FontWeight="Bold"
+                                       Foreground="#4A90A4" Margin="0,0,0,8"/>
+                            <TextBlock Text="View and manage your upcoming appointments."
+                                       FontSize="12" TextWrapping="Wrap" Foreground="#555555"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card: My Messages -->
+                    <Border Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
+                            BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="130">
+                        <StackPanel>
+                            <TextBlock Text="✉️ My Messages" FontSize="14" FontWeight="Bold"
+                                       Foreground="#4A90A4" Margin="0,0,0,8"/>
+                            <TextBlock Text="Check your inbox for new messages and notifications."
+                                       FontSize="12" TextWrapping="Wrap" Foreground="#555555"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card: Browse Services -->
+                    <Border Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
+                            BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="130">
+                        <StackPanel>
+                            <TextBlock Text="🔍 Browse Services" FontSize="14" FontWeight="Bold"
+                                       Foreground="#4A90A4" Margin="0,0,0,8"/>
+                            <TextBlock Text="Search for community services and support providers."
+                                       FontSize="12" TextWrapping="Wrap" Foreground="#555555"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card: Manage Providers (role-dependent) -->
+                    <Border x:Name="cardManageProviders" 
+                            Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
+                            BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="130"
+                            Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="🏢 Manage Providers" FontSize="14" FontWeight="Bold"
+                                       Foreground="#4A90A4" Margin="0,0,0,8"/>
+                            <TextBlock Text="Create, update, and manage service provider accounts."
+                                       FontSize="12" TextWrapping="Wrap" Foreground="#555555"/>
+                        </StackPanel>
+                    </Border>
+
+                </WrapPanel>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
 </Page>

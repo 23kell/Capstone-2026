@@ -61,10 +61,21 @@ namespace WpfPresentation
 
         }
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 02/09/2026
+        /// Summary: This method handles the About drop down menu click and displays the AboutPage.xaml 
+        /// Last updated by: Edward McKeown
+        /// Last updated: 02/09/2026
+        /// Changes: Initial Creation.
+        /// </summary>
         private void mnuAbout_Click(object sender, RoutedEventArgs e)
         {
-
+            var aboutWindow = new AboutWindow();
+            aboutWindow.Owner = this;
+            aboutWindow.ShowDialog();
         }
+
         ///<summary>
         /// Creator: Yahya Halim
         /// Created: 01/29/2026
@@ -137,14 +148,15 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new LoginPage(this));
             }
         }
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
         /// Summary: This method logs the current user out of the application and resets 
         ///          the UI to its default state.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes: LogOut Initial Creation.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 02/13/2026
+        /// Changes: Clearing navigation history and removing options of go back
         /// </summary>
         public void LogOut()
         {
@@ -152,9 +164,17 @@ namespace WpfPresentation
             btnLogin.Content = "Log In";
             btnLogin.IsDefault = true;
             statMessage.Content = "Welcome. Please Sign in to continue.";
+
+            // Clear navigation history so back button can't reach authenticated pages
             FeatureFrame.Navigate(new HomePage());
+
+            // Remove all back/forward entries
+            while (FeatureFrame.CanGoBack)
+            {
+                FeatureFrame.RemoveBackEntry();
+            }
         }
-       
+
         private void btnForClients_Click(object sender, RoutedEventArgs e)
         {
 
@@ -425,6 +445,7 @@ namespace WpfPresentation
             {
                 MessageBox.Show("You must be logged in to view vehicles!", "Access denied",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
+                FeatureFrame.Navigate(new LoginPage(this));
                 return;
             }
 
@@ -458,6 +479,8 @@ namespace WpfPresentation
             if (_accessToken == null)
             {
                 MessageBox.Show("You must be logged in to edit an account");
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
             }
             else
             {
@@ -662,6 +685,33 @@ namespace WpfPresentation
             {
                 FeatureFrame.Navigate(new ViewItemLocations(_accessToken));
             }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 02/13/2026
+        /// Summary: This method handles the checks if the user
+        ///          is authenticated, and navigates to the SelectUsersAdminPage where the admin
+        ///          can select a User to view details.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 02/13/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuSelectUsersAdminPage_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to Select Users Admin Page.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new SelectUsersAdminPage());
         }
     }
 }

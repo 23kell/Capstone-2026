@@ -29,7 +29,6 @@ sqlcmd -S localhost -E -i LawsonB_Database\LawsonStoredProceduresBuildFile.sql
 REM Cameron Bredberg DB Additions: Latest 2026-02-12
 sqlcmd -S localhost -E -i CameronBredberg\course.sql
 
-
 REM Robert DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i RobertBiggart\RBAnnouncementsCommunityDB.sql
 
