@@ -3,27 +3,6 @@ GO
 USE [communityDb]
 GO
 
-print '' print 'dropping sp_insert_meeting if it exists'
-GO
-DROP PROCEDURE IF EXISTS [dbo].[sp_insert_meeting]
-GO
-
-print '' print 'Dropping sp_select_all_meetingtypes if it exists'
-GO
-DROP PROCEDURE IF EXISTS [dbo].[sp_select_all_meetingtypes]
-GO
-
-print '' print 'Dropping sp_select_a_meeting_by_id if it exists'
-GO
-DROP PROCEDURE IF EXISTS [dbo].[sp_select_a_meeting_by_id]
-GO
-
-print '' print 'Dropping sp_deactivate_meeting_by_id if it exists'
-GO
-DROP PROCEDURE IF EXISTS [dbo].[sp_deactivate_meeting_by_id]
-GO
-
-
 /*
 <Summary>
 Creator: Lawson Brandenburg

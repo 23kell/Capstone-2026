@@ -409,7 +409,7 @@ namespace DataAccessLayer
                         Email = reader.GetString(1),
                         GivenName = reader.GetString(2),
                         FamilyName = reader.GetString(3),
-                        PhoneNumber = reader.GetString(4),
+                        PhoneNumber = reader.IsDBNull(4) ? null : reader.GetString(4),
                         ZipCode = reader.GetString(5),
                         IsActive = reader.GetBoolean(6),
                         DateTimeout = reader.GetDateTime(7),

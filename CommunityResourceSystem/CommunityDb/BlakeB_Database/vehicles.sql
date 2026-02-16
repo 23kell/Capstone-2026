@@ -139,7 +139,6 @@ GO
 print '' print '*** creating procedure sp_select_vehicles_for_user'
 GO
 
-DROP PROCEDURE IF EXISTS [dbo].[sp_select_active_vehicles_for_user]
 GO
 CREATE PROCEDURE [dbo].[sp_select_active_vehicles_for_user]
 	(
@@ -156,7 +155,6 @@ AS
 GO
 
 
-DROP PROCEDURE IF EXISTS [dbo].[sp_select_inactive_vehicles_for_user]
 GO
 CREATE PROCEDURE [dbo].[sp_select_inactive_vehicles_for_user]
 	(

@@ -12,8 +12,6 @@ USE [communityDb]
 GO 
 print 'Creating Procedure sp_insert_servicelist'
 GO
-DROP PROCEDURE IF EXISTS [dbo].[sp_insert_servicelist]
-GO
 /* 
 <summary>
 Creator: 			Emilia Keller
@@ -83,8 +81,6 @@ GO
 
 print 'Creating Procedure sp_select_servicelists_by_active'
 GO
-DROP PROCEDURE IF EXISTS [dbo].[sp_select_servicelists_by_activation]
-GO
 
 /* 
 <summary>
@@ -114,8 +110,6 @@ GO
 
 print 'Creating Procedure sp_set_activation_servicelist'
 GO
-DROP PROCEDURE IF EXISTS [dbo].[sp_set_activation_servicelist]
-GO
 /* 
 <summary>
 Creator: 			Emilia Keller
@@ -142,8 +136,6 @@ GO
 
 
 print 'Creating Procedure sp_select_servicelist_by_id'
-GO
-DROP PROCEDURE IF EXISTS [dbo].[sp_select_servicelist_by_id]
 GO
 
 /* 
@@ -184,8 +176,6 @@ END
 GO
 
 print 'Creating Procedure sp_update_servicelist'
-GO
-DROP PROCEDURE IF EXISTS [dbo].[sp_update_servicelist]
 GO
 /* 
 <summary>

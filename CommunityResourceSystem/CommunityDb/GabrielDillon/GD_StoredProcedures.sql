@@ -69,8 +69,7 @@ Last Updated:		1/23/2026
 What Was Changed:	Initial Creation
 <Summary>
 */
-DROP PROCEDURE IF EXISTS [dbo].[sp_select_users]
-GO
+
 print '' print '*** create procedure sp_select_users'
 GO
 CREATE PROCEDURE [dbo].[sp_select_users]
@@ -95,8 +94,7 @@ What Was Changed:	Initial Creation
 <Summary>
 */
 
-DROP PROCEDURE IF EXISTS [dbo].[sp_select_user]
-GO
+
 print '' print '*** create procedure sp_select_user'
 GO
 CREATE PROCEDURE [dbo].[sp_select_user]
