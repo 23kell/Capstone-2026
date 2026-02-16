@@ -103,7 +103,7 @@ namespace WpfPresentation.Pages
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"Error loading User Accounts data:\n\n{ex.Message}",
+                    $"Error loading User Accounts data:\n\n{ex.Message}" + "\n\n" + ex.InnerException.Message,
                     "Error",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);

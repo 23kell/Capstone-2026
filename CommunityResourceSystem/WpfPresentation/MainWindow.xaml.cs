@@ -51,9 +51,30 @@ namespace WpfPresentation
 
         }
 
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Navigates to a page for a user to change their password
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
         private void mnuChangePassword_Click(object sender, RoutedEventArgs e)
         {
-
+            if(_accessToken == null)
+            {
+                MessageBox.Show(
+                        "Please log in to change password.",
+                        "Authentication Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            } else
+            {
+                FeatureFrame.Navigate(new ChangePassword(_accessToken, _userManager));
+            }
         }
 
         private void mnuPrivacyPolicy_Click(object sender, RoutedEventArgs e)
@@ -687,6 +708,58 @@ namespace WpfPresentation
             }
         }
 
+        ///<summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 02/13/2026
+        /// Summary: Click event that redirects the user to the sponsors page if the user is logged in.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 02/13/2026
+        /// Changes: Ported over to the new clone.
+        /// </summary>
+        private void mnuViewSponsors_Click(object sender, RoutedEventArgs e)
+		{
+            if (_accessToken == null)
+            {
+                MessageBox.Show(		
+                    "Please log in to view sponsors.",
+					"Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+			else
+            {
+                FeatureFrame.Navigate(new SponsorPage());
+            }	
+		}
+		
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Navigates to a page where you can view a list of meetings
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuViewMeetings_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view meetings.",
+					"Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+			            else
+            {
+                FeatureFrame.Navigate(new MeetingList(_accessToken));
+            }
+		}
+		
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 02/13/2026
@@ -710,8 +783,10 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new LoginPage(this));
                 return;
             }
-
-            FeatureFrame.Navigate(new SelectUsersAdminPage());
+            else
+            {
+				FeatureFrame.Navigate(new SelectUsersAdminPage());
+            }
         }
     }
 }

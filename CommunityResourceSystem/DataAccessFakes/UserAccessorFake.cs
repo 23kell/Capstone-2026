@@ -351,5 +351,36 @@ namespace DataAccessFakes
             }
             return _user;
         }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/10/2026
+        /// Summary: Updates the password hash property if a user knows the old password hash
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/10/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdatePasswordHash(string userId, string oldPasswordHash, string newPasswordHash)
+        {
+            int rows = 0;
+
+            try
+            {
+                foreach (var user in _users)
+                {
+                    if (userId == user.UserID && oldPasswordHash == _passwordHash)
+                    {
+                        _passwordHash = newPasswordHash;
+                        rows++;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                throw new ArgumentException("Could not update password");
+            }
+
+            return rows;
+        }
     }
 }

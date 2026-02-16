@@ -43,6 +43,8 @@
                 <MenuItem x:Name="mnuVehicles" Header="Vehicles" Click="mnuVehicles_Click" />
                 <MenuItem x:Name="mnuAddAccount" Header="Create Account" Click="mnuAddAccount_Click" />
                 <MenuItem x:Name="mnuEditAccount" Header="Edit Account" Click="mnuEditAccount_Click"/>
+                <MenuItem x:Name="mnuViewSponsors" Header="View Sponsors" Click="mnuViewSponsors_Click" />
+                <MenuItem x:Name="mnuViewMeetings" Header="View Meetings" Click="mnuViewMeetings_Click"/>
                 <MenuItem x:Name="mnuSelectUsersAdminPage" Header="Select Users Admin Page" Click="mnuSelectUsersAdminPage_Click" />
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />

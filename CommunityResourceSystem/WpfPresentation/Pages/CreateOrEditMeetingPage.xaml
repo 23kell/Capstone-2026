@@ -14,6 +14,9 @@
     <!--Creator: Lawson Brandenburg-->
     <!--Created: 1/28/2026-->
     <!--Summary: The XAML for the Create Meeting page-->
+    <!--Last Updated By: Cooper Wilson-->
+    <!--Last Updated: 02/13/2026-->
+    <!--What Was Changed: Added x:Name to header to access it-->
     <!--</summary>-->
     <Grid>
         <Grid.RowDefinitions>
@@ -26,7 +29,8 @@
 
         <!-- Header Section -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="Create New Meeting" 
+            <TextBlock x:Name="txtHeader"
+                        Text="Create New Meeting" 
                        FontSize="20" FontWeight="Bold" 
                        Foreground="White"/>
         </Border>
