@@ -17,7 +17,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Xml.Linq;
 
-namespace WpfPresentation
+namespace WpfPresentation.Pages
 {
     /// <summary>
     /// Interaction logic for VehicleAddEditPage.xaml

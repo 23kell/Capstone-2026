@@ -101,9 +101,9 @@ namespace DataAccessLayer
                         Email = reader.GetString(1),
                         GivenName = reader.GetString(2),
                         FamilyName = reader.GetString(3),
-                        PhoneNumber = reader.GetString(4),
+                        PhoneNumber = reader.IsDBNull(4) ? null : reader.GetString(4),
                         ZipCode = reader.GetString(5),
-                        StreetAddress = reader.GetString(6),
+                        StreetAddress = reader.IsDBNull(6) ? null : reader.GetString(6),
                         IsActive = reader.GetBoolean(7),
                         DateTimeout = reader.GetDateTime(8),
                         CreatedAt = reader.GetDateTime(9),
@@ -263,17 +263,15 @@ namespace DataAccessLayer
             }
             return emails;
 		}
-		
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/23/2026
-        Summary:			Get's all of the users stored in the database
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/23/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			01/23/2026
+        /// Summary:			Get's all of the users stored in the database
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		1/23/2026	
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
         public List<User> SelectUsers()
         {
             List<User> _users = new List<User>();
@@ -296,7 +294,7 @@ namespace DataAccessLayer
                             Email = reader.GetString(1),
                             GivenName = reader.GetString(2),
                             FamilyName = reader.GetString(3),
-                            PhoneNumber = reader.GetString(4),
+                            PhoneNumber = reader.IsDBNull(4) ? null : reader.GetString(4),
                             ZipCode = reader.GetString(5),
                             IsActive = reader.GetBoolean(6),
                             DateTimeout = reader.GetDateTime(7),
@@ -381,16 +379,14 @@ namespace DataAccessLayer
         }
 
 
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/28/2026
-        Summary:			Get's a single user based on the userID
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/28/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+        ///<Summary>
+        ///Creator:			Gabriel Dillon
+        ///Created:			01/28/2026
+        ///Summary:			Get's a single user based on the userID
+        ///Last Updated By:	Gabriel Dillon
+        ///Last Updated:		1/28/2026	
+        ///What Was Changed:	Initial Creation
+        ///<Summary>
         public User GetUser(string userID)
         {
             User _user = new User();

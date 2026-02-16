@@ -298,16 +298,17 @@ namespace DataAccessFakes
             return rows;
 		}
 
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/23/2026
-        Summary:			Select Users Test Function for fake user data
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/23/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        ///  Created:			01/23/2026
+        /// Summary:			Select Users Test Function for fake user data
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		1/23/2026	
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+
+
         public List<User> SelectUsers()
         {
             List<User> users = new List<User>();
@@ -323,16 +324,16 @@ namespace DataAccessFakes
             return users;
         }
 
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/28/2026
-        Summary:			Select User Test Function for fake user data
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/28/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			01/28/2026
+        /// Summary:			Select User Test Function for fake user data
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		1/28/2026	
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+
         public User GetUser(string userID)
         {
             User _user = null;

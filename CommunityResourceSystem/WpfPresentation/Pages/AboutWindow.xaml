@@ -1,0 +1,663 @@
+﻿<!--
+    Summary:
+    Creator: Edward McKeown
+    Created: 02/09/2026
+    Summary: This window displays information about the Community Support System
+             capstone project (CIS-802-CRF01, Spring 2026, Kirkwood Community College).
+             It describes the project mission, key features, and technology stack
+             (C# WPF, ASP.NET Core, SQL Server, n-tier architecture, SOLID principles, TDD).
+             The window showcases the full-stack development team organized by
+             Scrum Groups 1-5, with Scrum Leaders identified, followed by
+             Project Leadership (Project Manager/Scrum Master and Product Owner).
+             Each developer card includes a circular placeholder for professional headshots.
+             This About page is designed to present the developers as job-ready
+             software professionals to industry leaders at the May 1, 2026 presentation.
+    Last Updated By:Edward McKeown
+    Last Updated: 02/09/2026
+    What was Changed: AboutWindow Initial Creation.
+-->
+<Window x:Class="WpfPresentation.Pages.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfPresentation"
+        mc:Ignorable="d"
+        Title="About Community Support System" 
+        WindowStartupLocation="CenterScreen" 
+        Height="750" Width="950"
+        MinHeight="500" MinWidth="700">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition />
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="20">
+            <StackPanel>
+                <TextBlock Text="About Community Support System" 
+                           FontSize="28" FontWeight="Bold" 
+                           Foreground="White" 
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="Connecting communities in need with charitable service providers" 
+                           FontSize="14" Foreground="#B8DAE5" FontStyle="Italic"
+                           HorizontalAlignment="Center" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Scrollable Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="25">
+            <StackPanel>
+
+                <!-- Mission Banner -->
+                <Border Background="#D1ECF1" BorderBrush="#4A90A4" BorderThickness="2" 
+                        CornerRadius="5" Padding="15" Margin="0,0,0,25">
+                    <TextBlock Text="Empowering communities by connecting people in dire need with pro bono service providers in their region."
+                               FontWeight="Bold" Foreground="#0C5460" TextWrapping="Wrap" TextAlignment="Center" FontSize="14"/>
+                </Border>
+
+                <!-- About the Project -->
+                <TextBlock Text="About the Project" FontSize="20" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,15"/>
+
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,15" LineHeight="24">
+                    The Community Resource Support (CRS) System is a capstone project developed during the Spring 2026 
+                    semester of CIS-802-CRF01 Software Development Capstone at Kirkwood Community College. This system 
+                    serves as a community resource directory designed to connect community members experiencing hardship 
+                    with charitable services from pro bono providers in their geographical region.
+                </TextBlock>
+
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,15" LineHeight="24">
+                    The platform is built as both a C# WPF desktop application and an ASP.NET Core web application, 
+                    backed by SQL Server. Our architecture follows n-tier design principles, SOLID principles, and 
+                    test-driven development practices. Every developer on this team is responsible for full-stack 
+                    development — from database stored procedures and data access layers through business logic to 
+                    presentation UI — ensuring each team member gains experience across the entire technology stack.
+                </TextBlock>
+
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,20" LineHeight="24" FontWeight="SemiBold" Foreground="#2C5F6F">
+                    While the Community Resource Support System demonstrates our technical capabilities, the real 
+                    product is the talented team of developers behind it. This project was built to showcase job-ready 
+                    software professionals prepared to contribute to your organization from day one. We invite 
+                    industry leaders to see not just what we built, but who built it.
+                </TextBlock>
+
+                <!-- What We Offer -->
+                <Border Background="#F8F9FA" Padding="20" CornerRadius="8" Margin="0,0,0,25">
+                    <StackPanel>
+                        <TextBlock Text="Key Features" FontSize="18" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,15"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,15,15">
+                                <TextBlock Text="Service Provider Directory" FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <TextBlock Text="Comprehensive directory of charitable service providers including 
+                                           appointment, walk-in, emergency, classroom, and group services." 
+                                           TextWrapping="Wrap" Foreground="#666666" FontSize="12"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="15,0,0,15">
+                                <TextBlock Text="Appointment Management" FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <TextBlock Text="Schedule and manage appointments with service providers, track 
+                                           upcoming visits, and receive notifications." 
+                                           TextWrapping="Wrap" Foreground="#666666" FontSize="12"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,15,15">
+                                <TextBlock Text="Community Search" FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <TextBlock Text="Search for services by type, location, and availability to find the 
+                                           help you need in your community." 
+                                           TextWrapping="Wrap" Foreground="#666666" FontSize="12"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="15,0,0,15">
+                                <TextBlock Text="Volunteer Coordination" FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <TextBlock Text="Connect volunteers with organizations and/or individuals that need 
+                                           assistance, manage schedules, and track service hours." 
+                                           TextWrapping="Wrap" Foreground="#666666" FontSize="12"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,15,0">
+                                <TextBlock Text="Donation Management" FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <TextBlock Text="Facilitate tangible item donations including food, clothing, and 
+                                           supplies to organizations that distribute them to those in need." 
+                                           TextWrapping="Wrap" Foreground="#666666" FontSize="12"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="2" Grid.Column="1" Margin="15,0,0,0">
+                                <TextBlock Text="Secure Authentication" FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <TextBlock Text="Role-based access control ensures service providers, recipients, 
+                                           volunteers, and administrators each see the features relevant to their role." 
+                                           TextWrapping="Wrap" Foreground="#666666" FontSize="12"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Course Info -->
+                <Border Background="#D4EDDA" BorderBrush="#28A745" BorderThickness="1" 
+                        CornerRadius="8" Padding="20" Margin="0,0,0,25">
+                    <StackPanel>
+                        <TextBlock Text="Capstone Spring 2026" FontSize="18" FontWeight="Bold" Foreground="#155724" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#155724" LineHeight="22">
+                            CIS-802-CRF01 Software Development Capstone — Kirkwood Community College, Cedar Rapids, Iowa. 
+                            This project unites student developers across five Scrum teams to deliver a full-featured 
+                            community resource management platform using Agile methodologies, test-driven development, 
+                            and n-tier architecture principles.
+                        </TextBlock>
+                        <TextBlock Text="Semester: January 12 – May 1, 2026" FontWeight="Bold" Foreground="#155724" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============================================================ -->
+                <!-- DEVELOPMENT TEAM SECTION -->
+                <!-- ============================================================ -->
+                <TextBlock Text="Development Team" FontSize="22" FontWeight="Bold" Foreground="#2C3E50" 
+                           HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <!-- ==================== GROUP 1 ==================== -->
+                <Border Background="#E8F4F8" BorderBrush="#4A90A4" BorderThickness="2" 
+                        CornerRadius="8" Padding="15" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Scrum Group 1" FontSize="16" FontWeight="Bold" 
+                                   Foreground="#4A90A4" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                        <WrapPanel HorizontalAlignment="Center">
+                            <!-- Gabe Dillon - Scrum Leader -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#4A90A4" BorderThickness="2" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#4A90A4" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="GD" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#4A90A4" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Gabe Dillon" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <Border Background="#4A90A4" CornerRadius="3" Padding="6,2" Margin="0,4,0,0">
+                                        <TextBlock Text="Scrum Leader" Foreground="White" 
+                                                   FontSize="10" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                        FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Mohmed Ahmed -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="MA" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Mohmed Ahmed" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Celeste Brammer -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="CB" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Celeste Brammer" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Emilia Keller -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="EK" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Emilia Keller" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ==================== GROUP 2 ==================== -->
+                <Border Background="#FFF8E1" BorderBrush="#FFC107" BorderThickness="2" 
+                        CornerRadius="8" Padding="15" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Scrum Group 2" FontSize="16" FontWeight="Bold" 
+                                   Foreground="#856404" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                        <WrapPanel HorizontalAlignment="Center">
+                            <!-- Ryan Vandenberg - Scrum Leader -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#FFC107" BorderThickness="2" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#FFC107" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="RV" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#856404" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Ryan Vandenberg" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <Border Background="#FFC107" CornerRadius="3" Padding="6,2" Margin="0,4,0,0">
+                                        <TextBlock Text="Scrum Leader" Foreground="White" 
+                                                   FontSize="10" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                        FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Hunter Jordan -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="HJ" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Hunter Jordan" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Camren Munn -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="CM" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Camren Munn" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Cooper Wilson -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="110" Height="110" 
+                                        BorderBrush="#FFC107" BorderThickness="3" 
+                                        CornerRadius="55" Margin="0,0,0,10">
+                                        <Border.Clip>
+                                            <EllipseGeometry Center="55,55" RadiusX="52" RadiusY="52"/>
+                                        </Border.Clip>
+                                        <Image Source="/Images/headshots/wilson_cooper.jpg"
+                                           Width="110" Stretch="UniformToFill"
+                                           Canvas.Top="-15"/>
+                                    </Border>
+                                    <TextBlock Text="Cooper Wilson" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ==================== GROUP 3 ==================== -->
+                <Border Background="#E8F5E9" BorderBrush="#28A745" BorderThickness="2" 
+                        CornerRadius="8" Padding="15" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Scrum Group 3" FontSize="16" FontWeight="Bold" 
+                                   Foreground="#155724" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                        <WrapPanel HorizontalAlignment="Center">
+                            <!-- Abraham Kidane - Scrum Leader -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#28A745" BorderThickness="2" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#28A745" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="AK" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#155724" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Abraham Kidane" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <Border Background="#28A745" CornerRadius="3" Padding="6,2" Margin="0,4,0,0">
+                                        <TextBlock Text="Scrum Leader" Foreground="White" 
+                                                   FontSize="10" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                        FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Asle Hagen -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="AH" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Asle Hagen" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Nicole Shireman -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="NS" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Nicole Shireman" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Caspian Wilson -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="CW" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Caspian Wilson" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ==================== GROUP 4 ==================== -->
+                <Border Background="#F3E5F5" BorderBrush="#9C27B0" BorderThickness="2" 
+                        CornerRadius="8" Padding="15" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Scrum Group 4" FontSize="16" FontWeight="Bold" 
+                                   Foreground="#6A1B9A" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                        <WrapPanel HorizontalAlignment="Center">
+                            <!-- Blake Blong - Scrum Leader -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#9C27B0" BorderThickness="2" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#9C27B0" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="BB" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#6A1B9A" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Blake Blong" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <Border Background="#9C27B0" CornerRadius="3" Padding="6,2" Margin="0,4,0,0">
+                                        <TextBlock Text="Scrum Leader" Foreground="White" 
+                                                   FontSize="10" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                        FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Luke Hackman -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="LH" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Luke Hackman" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Mouftaou Orou Dramani -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="MO" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Mouftaou Orou Dramani" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13" TextWrapping="Wrap" TextAlignment="Center"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Ethan Thompson -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="ET" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Ethan Thompson" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ==================== GROUP 5 ==================== -->
+                <Border Background="#FBE9E7" BorderBrush="#E64A19" BorderThickness="2" 
+                        CornerRadius="8" Padding="15" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Scrum Group 5" FontSize="16" FontWeight="Bold" 
+                                   Foreground="#BF360C" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                        <WrapPanel HorizontalAlignment="Center">
+                            <!-- Robert Biggart - Scrum Leader -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#E64A19" BorderThickness="2" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#E64A19" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="RB" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#BF360C" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Robert Biggart" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <Border Background="#E64A19" CornerRadius="3" Padding="6,2" Margin="0,4,0,0">
+                                        <TextBlock Text="Scrum Leader" Foreground="White" 
+                                                   FontSize="10" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                        FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Lawson Brandenburg -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="LB" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Lawson Brandenburg" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13" TextWrapping="Wrap" TextAlignment="Center"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Yahya Halim -->
+                            <Border Margin="10" Padding="10" Background="White" 
+                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="100" Height="100" CornerRadius="50" 
+                                            BorderBrush="#CCCCCC" BorderThickness="2" 
+                                            Background="#E0E0E0" Margin="0,0,0,8">
+                                        <TextBlock Text="YH" FontSize="28" FontWeight="Bold" 
+                                                   Foreground="#888888" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Yahya Halim" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Developer" Foreground="#666666" 
+                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ==================== PROJECT LEADERSHIP ==================== -->
+                <Border Background="#2C3E50" CornerRadius="8" Padding="20" Margin="0,10,0,25">
+                    <StackPanel>
+                        <TextBlock Text="Project Leadership" FontSize="18" FontWeight="Bold" 
+                                   Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                        <WrapPanel HorizontalAlignment="Center">
+                            <!-- Cameron Bredberg - Project Manager -->
+                            <Border Margin="15" Padding="15" Background="#3D5166" 
+                                    BorderBrush="#4A90A4" BorderThickness="2" CornerRadius="8" Width="180">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="110" Height="110" CornerRadius="55" 
+                                            BorderBrush="#4A90A4" BorderThickness="3" 
+                                            Background="#E0E0E0" Margin="0,0,0,10">
+                                        <TextBlock Text="CB" FontSize="30" FontWeight="Bold" 
+                                                   Foreground="#4A90A4" 
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Cameron Bredberg" FontWeight="Bold" 
+                                               Foreground="White" HorizontalAlignment="Center" FontSize="14"/>
+                                    <Border Background="#4A90A4" CornerRadius="3" Padding="8,3" Margin="0,6,0,0">
+                                        <TextBlock Text="Project Manager&#x0a;Scrum Master" Foreground="White" 
+                                           FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" 
+                                           TextAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Developer" Foreground="#B8DAE5" 
+                                        FontSize="10" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Edward McKeown - Product Owner -->
+                            <Border Margin="15" Padding="15" Background="#3D5166" 
+                                    BorderBrush="#FFC107" BorderThickness="2" CornerRadius="8" Width="180">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Width="110" Height="110" 
+                                        BorderBrush="#FFC107" BorderThickness="3" 
+                                        CornerRadius="55" Margin="0,0,0,10">
+                                        <Border.Clip>
+                                            <EllipseGeometry Center="55,55" RadiusX="52" RadiusY="52"/>
+                                        </Border.Clip>
+                                        <Image Source="/Images/headshots/edward_mckeown.jpg" 
+                                           Width="110" Stretch="UniformToFill"
+                                           Canvas.Top="-15"/>
+                                    </Border>
+                                    <TextBlock Text="Edward McKeown" FontWeight="Bold" 
+                                               Foreground="White" HorizontalAlignment="Center" FontSize="14"/>
+                                    <Border Background="#FFC107" CornerRadius="3" Padding="8,3" Margin="0,6,0,0">
+                                        <TextBlock Text="Product Owner" Foreground="#2C3E50" 
+                                            FontSize="11" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Developer" Foreground="#B8DAE5" 
+                                        FontSize="10" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Footer Info -->
+                <Border Background="#F8F9FA" Padding="20" CornerRadius="8" Margin="0,0,0,15">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="Kirkwood Community College" FontWeight="Bold" HorizontalAlignment="Center" FontSize="14"/>
+                        <TextBlock Text="CIS-802-CRF01 Software Development Capstone" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                        <TextBlock Text="Cedar Rapids, Iowa" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                        <TextBlock Text="Spring 2026" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0" Foreground="#4A90A4"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Footer Tagline -->
+                <Border Background="#2C5F6F" Padding="15" CornerRadius="5">
+                    <TextBlock Text="Community Support System — Connecting those in need with those who serve."
+                               TextWrapping="Wrap" TextAlignment="Center" FontWeight="Bold" Foreground="White"/>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer with Close Button -->
+        <Border Grid.Row="2" Background="#F0F0F0" Padding="10">
+            <Button x:Name="btnClose" Content="Close" Width="100" Height="30" 
+                    HorizontalAlignment="Center" Click="btnClose_Click"/>
+        </Border>
+    </Grid>
+</Window>

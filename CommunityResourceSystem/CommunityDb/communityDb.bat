@@ -29,6 +29,9 @@ sqlcmd -S localhost -E -i LawsonB_Database\LawsonStoredProceduresBuildFile.sql
 REM Cameron Bredberg DB Additions: Latest 2026-02-12
 sqlcmd -S localhost -E -i CameronBredberg\course.sql
 
+REM Robert DB Additions: Latest 2026-02-13
+sqlcmd -S localhost -E -i RobertBiggart\RBAnnouncementsCommunityDB.sql
+
 REM Hunter Jordan DB Additions: Latest 2026-01-23
 sqlcmd -S localhost -E -i HunterJ_Database/create_tables.sql
 sqlcmd -S localhost -E -i HunterJ_Database/add_values.sql
@@ -36,9 +39,6 @@ sqlcmd -S localhost -E -i HunterJ_Database/create_procedures.sql
 
 REM Celeste B DB Additions: Latest 2026-02-06
 sqlcmd -S localhost -E -i CelesteB_Database\create_account_db.sql
-
-REM Hunter MohmedA DB Additions: Latest 2026-01-28
-sqlcmd -S localhost -C -E -i MohmedA_Database\CRS-SYS-05_LogIn_And_CRS-SYS-06_LogOut.sql
 
 REM Blake Blong DB Additions: Latest 2026-02-05
 sqlcmd -S localhost -C -E -i BlakeB_Database\vehicles.sql

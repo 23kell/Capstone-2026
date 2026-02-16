@@ -32,9 +32,12 @@ namespace WpfPresentation
         internal UserVM _accessToken = null;
         private bool _isBannedMode = false;
         private IDonationManager _donationManager;
+        private IAnnouncementManager _announcementManager;
+
         public MainWindow()
         {
             _userManager = new UserManager();
+            _announcementManager = new AnnouncementManager();
             InitializeComponent();
         }
 
@@ -79,10 +82,21 @@ namespace WpfPresentation
 
         }
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 02/09/2026
+        /// Summary: This method handles the About drop down menu click and displays the AboutPage.xaml 
+        /// Last updated by: Edward McKeown
+        /// Last updated: 02/09/2026
+        /// Changes: Initial Creation.
+        /// </summary>
         private void mnuAbout_Click(object sender, RoutedEventArgs e)
         {
-
+            var aboutWindow = new AboutWindow();
+            aboutWindow.Owner = this;
+            aboutWindow.ShowDialog();
         }
+
         ///<summary>
         /// Creator: Yahya Halim
         /// Created: 01/29/2026
@@ -155,14 +169,15 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new LoginPage(this));
             }
         }
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
         /// Summary: This method logs the current user out of the application and resets 
         ///          the UI to its default state.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes: LogOut Initial Creation.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 02/13/2026
+        /// Changes: Clearing navigation history and removing options of go back
         /// </summary>
         public void LogOut()
         {
@@ -170,9 +185,17 @@ namespace WpfPresentation
             btnLogin.Content = "Log In";
             btnLogin.IsDefault = true;
             statMessage.Content = "Welcome. Please Sign in to continue.";
+
+            // Clear navigation history so back button can't reach authenticated pages
             FeatureFrame.Navigate(new HomePage());
+
+            // Remove all back/forward entries
+            while (FeatureFrame.CanGoBack)
+            {
+                FeatureFrame.RemoveBackEntry();
+            }
         }
-       
+
         private void btnForClients_Click(object sender, RoutedEventArgs e)
         {
 
@@ -443,6 +466,7 @@ namespace WpfPresentation
             {
                 MessageBox.Show("You must be logged in to view vehicles!", "Access denied",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
+                FeatureFrame.Navigate(new LoginPage(this));
                 return;
             }
 
@@ -476,6 +500,8 @@ namespace WpfPresentation
             if (_accessToken == null)
             {
                 MessageBox.Show("You must be logged in to edit an account");
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
             }
             else
             {
@@ -583,6 +609,51 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new AddACourse(_accessToken.UserID));
         }
 
+
+        /// <summary>
+        /// Creator: Robert Biggart
+        /// Created: 02/08/2026
+        /// Summary: Event Listeiner for Announcement Navigation Double Click
+        /// Last Updated By: Robert Biggart
+        /// Last Updated: 02/08/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnAnnouncementNavigation_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            // Edit Announcment Mock
+
+            // Real Database ID (Delete before shipping)
+            // 466-03bfa9043698
+            Announcement mockExistingAnnouncement = new Announcement()
+            {
+                AnnouncementID = "eeeeeeee-1111-eeee-1111-eeeeeeee1111",
+                AnnouncementTitle = "Faked Announcement (GUI Mock)",
+                AnnouncementDetails = "Details of Faked Announcement (GUI Mock)",
+                AnnouncementType = "Update",
+                Importance = "Low",
+                Location = "Pella, IA",
+                BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
+                EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
+                ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
+                Addressees = "Class 7",
+
+            };
+
+            Announcement existingAnnouncement = _announcementManager.GetAnnouncementByID("6f9612fc-8b82-dd51-b42d-00c04fc924fd");
+
+            // Add Announcement Test
+            //FeatureFrame.Navigate(new AnnouncementAddEditViewPage(_announcementManager));
+
+
+            // Update Announcement Mock
+            // FeatureFrame.Navigate(new AnnouncementAddEditViewPage(_announcementManager, mockExistingAnnouncement));
+            // Update Announcment Test
+            FeatureFrame.Navigate(new AnnouncementAddEditViewPage(_announcementManager, existingAnnouncement));
+
+
+        }
+
+
         ///<summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-13
@@ -637,7 +708,6 @@ namespace WpfPresentation
             }
         }
 
-
         /// <summary>
         /// Creator: Cooper Wilson
         /// Created: 02/13/2026
@@ -652,6 +722,35 @@ namespace WpfPresentation
             {
                 MessageBox.Show(
                     "Please log in to view meetings.",
+					"Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+			            else
+            {
+                FeatureFrame.Navigate(new MeetingList(_accessToken));
+            }
+		}
+		
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 02/13/2026
+        /// Summary: This method handles the checks if the user
+        ///          is authenticated, and navigates to the SelectUsersAdminPage where the admin
+        ///          can select a User to view details.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 02/13/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuSelectUsersAdminPage_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to Select Users Admin Page.",
                     "Authentication Required",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -660,7 +759,7 @@ namespace WpfPresentation
             }
             else
             {
-                FeatureFrame.Navigate(new MeetingList(_accessToken));
+				FeatureFrame.Navigate(new SelectUsersAdminPage());
             }
         }
     }
