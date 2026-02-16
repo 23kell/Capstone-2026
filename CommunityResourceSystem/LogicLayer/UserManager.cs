@@ -477,5 +477,36 @@ namespace LogicLayer
             }
             return _users;
         }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/03/2026
+        /// Summary: Updates a users password in the database
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/03/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool ResetPassword(string userId, string oldPassword, string newPassword)
+        {
+            bool isUpdated = false;
+
+            try
+            {
+                oldPassword = HashSha256(oldPassword);
+                newPassword = HashSha256(newPassword);
+                isUpdated = (1 ==
+                    _userAccessor.UpdatePasswordHash(userId, oldPassword, newPassword));
+                if (!isUpdated)
+                {
+                    throw new ArgumentException("Bad Username or Password");
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Authentication Failed", ex);
+            }
+
+            return isUpdated;
+        }
     }
 }

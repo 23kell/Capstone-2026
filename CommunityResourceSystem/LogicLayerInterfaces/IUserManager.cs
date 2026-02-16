@@ -191,5 +191,15 @@ namespace LogicLayerInterfaces
         /// Changes: GetUser Initial Creation.
         /// </summary>
         User GetUser(string userID);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/10/2026
+        /// Summary: Method for a user to reset their own password
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/10/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        bool ResetPassword(string userId, string oldPassword, string newPassword);
     }
 }

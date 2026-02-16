@@ -130,5 +130,58 @@ namespace LogicLayer
 
             return meeting;
         }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Gets all meetings by their active status using an IMeetingAccessor
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Meeting> GetMeetingsByActive(bool active = true)
+        {
+            List<Meeting> meetings = null;
+
+            try
+            {
+                meetings = _meetingAccessor.SelectMeetingsByActive(active);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Meetings not found", ex);
+            }
+
+            return meetings;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Updates a meeting
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool EditMeeting(Meeting oldMeeting, Meeting newMeeting)
+        {
+            bool result = false;
+
+            try
+            {
+                result = (1 == _meetingAccessor.UpdateMeeting(oldMeeting, newMeeting));
+                if (result == false)
+                {
+                    throw new ApplicationException("Update failed, bad data or data already altered.");
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Update Failed.", ex);
+            }
+
+            return result;
+        }
     }
 }

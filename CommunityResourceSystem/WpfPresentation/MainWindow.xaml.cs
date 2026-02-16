@@ -48,9 +48,30 @@ namespace WpfPresentation
 
         }
 
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Navigates to a page for a user to change their password
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
         private void mnuChangePassword_Click(object sender, RoutedEventArgs e)
         {
-
+            if(_accessToken == null)
+            {
+                MessageBox.Show(
+                        "Please log in to change password.",
+                        "Authentication Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            } else
+            {
+                FeatureFrame.Navigate(new ChangePassword(_accessToken, _userManager));
+            }
         }
 
         private void mnuPrivacyPolicy_Click(object sender, RoutedEventArgs e)
@@ -613,6 +634,33 @@ namespace WpfPresentation
             else
             {
                 FeatureFrame.Navigate(new ViewItemLocations(_accessToken));
+            }
+        }
+
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Navigates to a page where you can view a list of meetings
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuViewMeetings_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view meetings.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new MeetingList(_accessToken));
             }
         }
     }

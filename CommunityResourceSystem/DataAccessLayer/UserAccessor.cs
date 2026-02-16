@@ -434,5 +434,62 @@ namespace DataAccessLayer
             }
             return _user;
         }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/03/2026
+        /// Summary: Calls the sp to update a users password
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/03/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdatePasswordHash(string userId, string oldPasswordHash, string newPasswordHash)
+        {
+            int rows = 0;
+
+            // ADO.NET needs a connection
+            var conn = DBConnection.GetConnection();
+
+            // Next, we need command
+            var cmdText = "sp_update_user_password";
+
+            // Create a comman object from the connection and command text
+            var cmd = new SqlCommand(cmdText, conn);
+
+            // Set the command type
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            // Add the parameters
+            cmd.Parameters.Add("@UserID", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@OldPasswordHash", SqlDbType.NVarChar, 100);
+            cmd.Parameters.Add("@NewPasswordHash", SqlDbType.NVarChar, 100);
+
+            // Parameter values
+            cmd.Parameters["@UserID"].Value = userId;
+            cmd.Parameters["@OldPasswordHash"].Value = oldPasswordHash;
+            cmd.Parameters["@NewPasswordHash"].Value = newPasswordHash;
+
+
+            // We need to open a connection, execute a command
+            // and capture the results in a try block
+            try
+            {
+                // Open a connection
+                conn.Open();
+
+                // Execute the command and capture the results
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
+        }
     }
 }

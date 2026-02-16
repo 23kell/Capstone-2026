@@ -114,5 +114,15 @@ namespace DataAccessInterfaces
         /// Changes: GetUser Initial Creation.
         /// </summary>
         public User GetUser(string userID);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/10/2026
+        /// Summary: Updates a users passwordhash
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/10/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        int UpdatePasswordHash(string userId, string oldPasswordHash, string newPasswordHash);
     }
 }

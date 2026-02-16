@@ -46,6 +46,10 @@ sqlcmd -S localhost -C -E -i BlakeB_Database\vehicles.sql
 REM Celeste B DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -E -i CelesteB_Database\edit_account_db.sql
 
+REM Cooper Wilson DB Additions: Latest 2026-02-13
+sqlcmd -S localhost -E -i CooperWilson\userSP.sql
+sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
+
 
 echo .
 echo if no error messages appear, the bd was created 
