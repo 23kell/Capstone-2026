@@ -23,9 +23,9 @@ namespace WpfPresentation.Pages
     /// Created: 01/29/2026
     /// Summary: This class represents the login page of the application and 
     ///          handles user authentication.
-    /// Last updated by:
-    /// Last updated: 
-    /// Changes: LoginPage Initial Creation.
+    /// Last updated by: Edward McKeown
+    /// Last updated: 02/13/2026
+    /// Changes: Updated post-login navigation to pass UserVM to HomePage.
     /// </summary>
     public partial class LoginPage : Page
     {
@@ -38,15 +38,17 @@ namespace WpfPresentation.Pages
             _userManager = new UserManager();   
             InitializeComponent();
         }
-        //<summary>
+        ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
         /// Summary: This method handles the login button click event and 
         ///          attempts to authenticate the user.
-        /// when valid credentials are provided.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes: btnConfirmLogin_Click Initial Creation.
+        ///          When valid credentials are provided, navigates to HomePage
+        ///          with the authenticated UserVM so the dashboard displays
+        ///          personalized content.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 02/13/2026
+        /// Changes: Changed HomePage navigation to pass _accessToken.
         /// </summary>
         private void btnConfirmLogin_Click(object sender, RoutedEventArgs e)
         {
@@ -76,10 +78,9 @@ namespace WpfPresentation.Pages
                 if (_accessToken != null)
                 {
                     _parent._accessToken = _accessToken;
-                    MessageBox.Show("Login successful");
 
-                    // Navigate to HomePage 
-                    NavigationService?.Navigate(new HomePage());
+                    // Navigate to HomePage with the authenticated user
+                    NavigationService?.Navigate(new HomePage(_accessToken));
                 }
                 else
                 {
@@ -98,7 +99,7 @@ namespace WpfPresentation.Pages
         /// Summary: This method handles the KeyDown event for email and password fields.
         ///          When the Enter key is pressed, it triggers the login process.
         /// Last updated by:Edward McKeown
-        /// Last updated: Edward McKeown
+        /// Last updated: 02/03/2026
         /// Changes: Input_KeyDown Initial Creation.
         /// </summary>
         private void Input_KeyDown(object sender, KeyEventArgs e)

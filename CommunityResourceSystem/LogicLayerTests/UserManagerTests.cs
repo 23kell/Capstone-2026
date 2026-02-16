@@ -762,16 +762,14 @@ namespace LogicLayerTests
             bool actualResult = _manager.EditAccount(editedUser, existingUser.UserID);
 		}
 
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/23/2026
-        Summary:			Test method for success with logic layer select users method
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/29/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+        ///<Summary>
+        ///Creator:			Gabriel Dillon
+        ///Created:			01/23/2026
+        ///Summary:			Test method for success with logic layer select users method
+        ///Last Updated By:	Gabriel Dillon
+        ///Last Updated:		1/29/2026	
+        ///What Was Changed:	Initial Creation
+        ///<Summary>
         [TestMethod]
         public void GetUsersSucceedsWithCorrectList()
         {
@@ -784,16 +782,14 @@ namespace LogicLayerTests
             Assert.AreEqual(5, users.Count);
         }
 
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/29/2026
-        Summary:			Test method for success with logic layer get user method
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/29/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+        ///<Summary>
+        ///Creator:			Gabriel Dillon
+        ///Created:			01/29/2026
+        ///Summary:			Test method for success with logic layer get user method
+        ///Last Updated By:	Gabriel Dillon
+        ///Last Updated:		1/29/2026	
+        ///What Was Changed:	Initial Creation
+        ///<Summary>
         [TestMethod]
         public void GetUserSucceedsWithCorrectUser()
         {
@@ -808,16 +804,14 @@ namespace LogicLayerTests
         }
 
 
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/29/2026
-        Summary:			Test method to check for no user gotten
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/29/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+        ///<Summary>
+        ///Creator:			Gabriel Dillon
+        ///Created:			01/29/2026
+        ///Summary:			Test method to check for no user gotten
+        ///Last Updated By:	Gabriel Dillon
+        ///Last Updated:		1/29/2026	
+        ///What Was Changed:	Initial Creation
+        ///<Summary>
         [TestMethod]
         [ExpectedException(typeof(ApplicationException))]
         public void GetUserFailsWithNoUser()
@@ -839,6 +833,47 @@ namespace LogicLayerTests
                 Console.WriteLine(ex.Message);
                 throw; // rethrow so MSTest still fails
             }
+        }
+
+        [TestMethod]
+        public void TestUpdateUserPasswordSucceedsWithValidInfo()
+        {
+            // Arrange
+            string userId = "11111111-1111-1111-1111-111111111111";
+            string oldPassword = "password";
+            string newPassword = "newpassword";
+            const bool expectedResult = true;
+            bool actualResult = false;
+            // Act
+            actualResult = _manager.ResetPassword(userId, oldPassword, newPassword);
+            // Assert
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestUpdateUserPasswordFailsWithInvalidId()
+        {
+            // Arrange
+            string userId = "17";
+            string oldPassword = "password";
+            string newPassword = "newpassword";
+            // Act
+            _manager.ResetPassword(userId, oldPassword, newPassword);
+            // Assert
+
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestUpdateUserPasswordFailsWithInvalidOldPassword()
+        {
+            // Arrange
+            string userId = "1";
+            string oldPassword = "invalid";
+            string newPassword = "newpassword";
+            // Act
+            _manager.ResetPassword(userId, oldPassword, newPassword);
+            // Assert
         }
     }
 }

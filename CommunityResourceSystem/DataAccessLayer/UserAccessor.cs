@@ -101,9 +101,9 @@ namespace DataAccessLayer
                         Email = reader.GetString(1),
                         GivenName = reader.GetString(2),
                         FamilyName = reader.GetString(3),
-                        PhoneNumber = reader.GetString(4),
+                        PhoneNumber = reader.IsDBNull(4) ? null : reader.GetString(4),
                         ZipCode = reader.GetString(5),
-                        StreetAddress = reader.GetString(6),
+                        StreetAddress = reader.IsDBNull(6) ? null : reader.GetString(6),
                         IsActive = reader.GetBoolean(7),
                         DateTimeout = reader.GetDateTime(8),
                         CreatedAt = reader.GetDateTime(9),
@@ -263,17 +263,15 @@ namespace DataAccessLayer
             }
             return emails;
 		}
-		
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/23/2026
-        Summary:			Get's all of the users stored in the database
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/23/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			01/23/2026
+        /// Summary:			Get's all of the users stored in the database
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		1/23/2026	
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
         public List<User> SelectUsers()
         {
             List<User> _users = new List<User>();
@@ -296,7 +294,7 @@ namespace DataAccessLayer
                             Email = reader.GetString(1),
                             GivenName = reader.GetString(2),
                             FamilyName = reader.GetString(3),
-                            PhoneNumber = reader.GetString(4),
+                            PhoneNumber = reader.IsDBNull(4) ? null : reader.GetString(4),
                             ZipCode = reader.GetString(5),
                             IsActive = reader.GetBoolean(6),
                             DateTimeout = reader.GetDateTime(7),
@@ -381,16 +379,14 @@ namespace DataAccessLayer
         }
 
 
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/28/2026
-        Summary:			Get's a single user based on the userID
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/28/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+        ///<Summary>
+        ///Creator:			Gabriel Dillon
+        ///Created:			01/28/2026
+        ///Summary:			Get's a single user based on the userID
+        ///Last Updated By:	Gabriel Dillon
+        ///Last Updated:		1/28/2026	
+        ///What Was Changed:	Initial Creation
+        ///<Summary>
         public User GetUser(string userID)
         {
             User _user = new User();
@@ -433,6 +429,63 @@ namespace DataAccessLayer
                 conn.Close();
             }
             return _user;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/03/2026
+        /// Summary: Calls the sp to update a users password
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/03/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdatePasswordHash(string userId, string oldPasswordHash, string newPasswordHash)
+        {
+            int rows = 0;
+
+            // ADO.NET needs a connection
+            var conn = DBConnection.GetConnection();
+
+            // Next, we need command
+            var cmdText = "sp_update_user_password";
+
+            // Create a comman object from the connection and command text
+            var cmd = new SqlCommand(cmdText, conn);
+
+            // Set the command type
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            // Add the parameters
+            cmd.Parameters.Add("@UserID", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@OldPasswordHash", SqlDbType.NVarChar, 100);
+            cmd.Parameters.Add("@NewPasswordHash", SqlDbType.NVarChar, 100);
+
+            // Parameter values
+            cmd.Parameters["@UserID"].Value = userId;
+            cmd.Parameters["@OldPasswordHash"].Value = oldPasswordHash;
+            cmd.Parameters["@NewPasswordHash"].Value = newPasswordHash;
+
+
+            // We need to open a connection, execute a command
+            // and capture the results in a try block
+            try
+            {
+                // Open a connection
+                conn.Open();
+
+                // Execute the command and capture the results
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
         }
     }
 }

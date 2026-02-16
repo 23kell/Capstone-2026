@@ -51,14 +51,15 @@ namespace WpfPresentation.Pages
         /// Created: 02/3/2026
         /// Summary: A constructor which takes in the users access token, the selected meeting object
         /// and their manager for use in editting the given meeting.
-        /// Last updated by: Lawson Brandenburg
-        /// Last updated: 02/3/2026
+        /// Last updated by: Cooper Wilson
+        /// Last updated: 02/13/2026
         /// Changes: Initial Creation.
         public CreateOrEditMeetingPage(IMeetingManager meetingManager, Meeting meeting, UserVM accessToken)
         {
             _accessToken = accessToken;
             _meetingManager = meetingManager;
             _meeting = meeting;
+            _isEdit = true;
             InitializeComponent();
         }
 
@@ -96,9 +97,9 @@ namespace WpfPresentation.Pages
         /// Created: 01/28/2026
         /// Summary: The click event handler for handling actions done with the page
         /// it checks if all fields have been filled then attempts to perform its operation.
-        /// Last updated by: Lawson Brandenburg
-        /// Last updated: 02/11/2026
-        /// Changes: Pops up a message to confirm if the meeting was successfully made.
+        /// Last updated by: Cooper Wilson
+        /// Last updated: 02/13/2026
+        /// Changes: Added functionality to edit a meeting
         /// </summary>
         private void btnMeetingAction_Click(object sender, RoutedEventArgs e)
         {
@@ -135,7 +136,39 @@ namespace WpfPresentation.Pages
                 }
                 MessageBox.Show("Meeting created successfully.");
                 SendUserBack();
-            } 
+            }
+            else if ((string)btnMeetingAction.Content == "Save Changes")
+            {
+                Meeting newMeeting = new Meeting()
+                {
+                    MeetingName = txtMeetingName.Text,
+                    MeetingType = cmbMeetingType.SelectedItem.ToString(),
+                    MeetingAddress = txtAppointmentLocation.Text,
+                    MaxCapacity = (int)cmbMeetingCapacity.SelectedItem,
+                    Limitations = txtLimitations.Text,
+                    MeetingDay = txtMeetingDate.Text,
+                    MeetingDescription = txtMeetingDescription.Text,
+                    MeetingFrequency = cmbMeetingFrequency.Text,
+                    StartTime = TimeOnly.Parse(cmbMeetingStartTime.Text),
+                    EndTime = TimeOnly.Parse(cmbMeetingEndTime.Text),
+                    Active = true,
+                    SponsorID = 100000,
+                    Notes = txtMeetingNotes.Text
+                };
+                try
+                {
+                    bool result = _meetingManager.EditMeeting(_meeting, newMeeting);
+                    if (result == false)
+                    {
+                        MessageBox.Show("Failed to edit meeting");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message + "\n\n" + ex.InnerException.Message);
+                }
+                SendUserBack();
+            }
         }
 
         /// <summary>
@@ -260,8 +293,8 @@ namespace WpfPresentation.Pages
         /// Summary: The method for changing things on the page depending on if it is entered
         /// in edit mode.
         /// Last updated by: Lawson Brandenburg
-        /// Last updated: 01/29/2026
-        /// Changes: Initial Creation.
+        /// Last updated: 02/13/2026
+        /// Changes: Added UI changes when _isEdit is true
         /// </summary>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
@@ -270,11 +303,65 @@ namespace WpfPresentation.Pages
             cmbMeetingType.ItemsSource = _meetingManager.GetAllMeetingTypes();
             if (!_isEdit)
             {
+                txtHeader.Text = "Create New Meeting";
                 btnMeetingAction.Content = "Create Meeting";
-            } else
-            {
-                btnMeetingAction.Content = "Save Changes";
             }
+            else
+            {
+                txtHeader.Text = "Edit Meeting";
+                btnMeetingAction.Content = "Save Changes";
+                FillMeetingInfo();
+            }
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary:  Fills all the user inputs with meeting data
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void FillMeetingInfo()
+        {
+            txtMeetingName.Text = _meeting.MeetingName;
+            foreach (var option in cmbMeetingType.Items)
+            {
+                if (option.ToString() == _meeting.MeetingType)
+                {
+                    cmbMeetingType.SelectedItem = option;
+                }
+            }
+            txtAppointmentLocation.Text = _meeting.MeetingAddress;
+            if (cmbMeetingCapacity.Items.Contains(_meeting.MaxCapacity))
+            {
+                cmbMeetingCapacity.SelectedItem = _meeting.MaxCapacity;
+            }
+            txtLimitations.Text = _meeting.Limitations;
+            txtMeetingDate.Text = _meeting.MeetingDay;
+            txtMeetingDescription.Text = _meeting.MeetingDescription;
+            foreach (ComboBoxItem cmbItem in cmbMeetingFrequency.Items)
+            {
+                if (cmbItem.Content.ToString() == _meeting.MeetingFrequency)
+                {
+                    cmbMeetingFrequency.SelectedItem = cmbItem;
+                }
+            }
+            foreach (ComboBoxItem cmbItem in cmbMeetingStartTime.Items)
+            {
+                if (cmbItem.Content.ToString() == _meeting.StartTime.ToString("HH:mm"))
+                {
+                    cmbMeetingStartTime.SelectedItem = cmbItem;
+                }
+            }
+            foreach (ComboBoxItem cmbItem in cmbMeetingEndTime.Items)
+            {
+                if (cmbItem.Content.ToString() == _meeting.EndTime.ToString("HH:mm"))
+                {
+                    cmbMeetingEndTime.SelectedItem = cmbItem;
+                }
+            }
+            txtMeetingNotes.Text = _meeting.Notes;
         }
     }
 }

@@ -16,9 +16,9 @@ namespace LogicLayerTests
     /// Creator: Lawson Brandenburg
     /// Created: 01/28/2026
     /// Summary: This class is for dealing with creating meetings.
-    /// Last updated by: Lawson Brandenburg
-    /// Last updated: 02/7/2026
-    /// Changes: Added test methods for selecting a detailed view of a meeting.
+    /// Last updated by: Cooper Wilson
+    /// Last updated: 02/13/2026
+    /// Changes: Added test methods updating and retrieving meetings
     /// </summary>
     [TestClass]
     public sealed class MeetingManagerTests
@@ -134,6 +134,48 @@ namespace LogicLayerTests
 
             actualMeetingID = _manager.DeactivateMeetingByID(meetingID);
 
+        }
+
+        public void TestGetMeetingsByActiveGetsAllActiveMeetings()
+        {
+            // Arrange
+            int expectedCount = 3;
+            int actualCount = 0;
+            // Act
+            List<Meeting> meetings = _manager.GetMeetingsByActive();
+            actualCount = meetings.Count;
+            // Assert
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod]
+        public void TestGetMeetingsByActiveGetsAllInactiveMeetings()
+        {
+            // Arrange
+            int expectedCount = 1;
+            int actualCount = 0;
+            bool inactive = false;
+            // Act
+            List<Meeting> meetings = _manager.GetMeetingsByActive(inactive);
+            actualCount = meetings.Count;
+            // Assert
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod]
+        public void TestUpdateMeetingUpdatesMeeting()
+        {
+            // Arrange
+            string expectedResult = "UpdatedName";
+            string actualResult = "";
+            Meeting meetingToUpdate = _manager.GetMeetingsByActive().FirstOrDefault();
+            Meeting updatedMeeting = _manager.GetMeetingsByActive().FirstOrDefault();
+            updatedMeeting.MeetingName = expectedResult;
+            // Act
+            _manager.EditMeeting(meetingToUpdate, updatedMeeting);
+            actualResult = _manager.GetMeetingsByActive().FirstOrDefault().MeetingName;
+            // Assert
+            Assert.AreEqual(expectedResult, actualResult);
         }
     }
 }

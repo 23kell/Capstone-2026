@@ -426,18 +426,16 @@ namespace LogicLayer
 
             return result;
 		}
-		
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/23/2026
-        Summary:			Logic Layer Method to call the data access method
-					        and return the data received
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/23/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			01/23/2026
+        /// Summary:			Logic Layer Method to call the data access method
+        ///			       and return the data received
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		1/23/2026	
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
         public List<User> GetUsers()
         {
             List<User> _users = null;
@@ -453,17 +451,15 @@ namespace LogicLayer
         }
 
 
-        /*
-        <Summary>
-        Creator:			Gabriel Dillon
-        Created:			01/23/2026
-        Summary:			Logic Layer Method to call the data access method
-					        and return the data received
-        Last Updated By:	Gabriel Dillon
-        Last Updated:		1/23/2026	
-        What Was Changed:	Initial Creation
-        <Summary>
-        */
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			01/23/2026
+        /// Summary:			Logic Layer Method to call the data access method
+		///			        and return the data received
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		1/23/2026	
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
         public User GetUser(string userID)
         {
             User _users = null;
@@ -476,6 +472,37 @@ namespace LogicLayer
                 throw new ApplicationException("Users not found", ex);
             }
             return _users;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/03/2026
+        /// Summary: Updates a users password in the database
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/03/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool ResetPassword(string userId, string oldPassword, string newPassword)
+        {
+            bool isUpdated = false;
+
+            try
+            {
+                oldPassword = HashSha256(oldPassword);
+                newPassword = HashSha256(newPassword);
+                isUpdated = (1 ==
+                    _userAccessor.UpdatePasswordHash(userId, oldPassword, newPassword));
+                if (!isUpdated)
+                {
+                    throw new ArgumentException("Bad Username or Password");
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Authentication Failed", ex);
+            }
+
+            return isUpdated;
         }
     }
 }
