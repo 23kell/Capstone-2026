@@ -663,5 +663,31 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new ViewItemLocations(_accessToken));
             }
         }
+
+        ///<summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 02/13/2026
+        /// Summary: Click event that redirects the user to the sponsors page if the user is logged in.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 02/13/2026
+        /// Changes: Ported over to the new clone.
+        /// </summary>
+        private void mnuViewSponsors_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view sponsors.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new SponsorPage());
+            }
+        }
     }
 }

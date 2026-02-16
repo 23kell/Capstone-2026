@@ -233,7 +233,7 @@ CREATE TABLE [dbo].[TempLog]
 	CONSTRAINT [fk_templog_perishablelocationid] 
 		FOREIGN KEY ([PerishableLocationID]) REFERENCES [PerishableLocation]([PerishableLocationID]),
 	CONSTRAINT [fk_templog_userid] 
-		FOREIGN KEY ([UserID]) REFERENCES [User]([UserID])
+		FOREIGN KEY ([UserID]) REFERENCES [dbo].[User]([UserID])
 	
 )
 GO
