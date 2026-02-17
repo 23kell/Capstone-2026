@@ -9,7 +9,7 @@ REM Edward M DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
 
 REM Gabe Dillon DB Additions: Latest 2026-02-6
-REM sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
+sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
 
 REM Emilia Keller DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_Tables.sql
