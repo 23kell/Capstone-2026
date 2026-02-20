@@ -28,6 +28,7 @@ namespace WpfPresentation
     /// </summary>
     public partial class MainWindow : Window
     {
+    
         private IUserManager _userManager;
         internal UserVM _accessToken = null;
         private bool _isBannedMode = false;
@@ -246,6 +247,21 @@ namespace WpfPresentation
                 btn.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
                 btn.ContextMenu.IsOpen = true;
             }
+            /// <summary>
+            /// <Summary>
+            /// Creator: Abraham Kidane
+            /// Created: 02/08/2026
+            /// Summary: Handles the Providers button click by creating a navigation frame, hiding navigation UI, navigating to the ClassProvidersHubPage, and displaying it in the FeatureContentArea.
+            /// Last Updated By: Abraham Kidane
+            /// Last Updated: 02/12/2026
+            /// What Was Changed: Made the method more concise by directly using the existing FeatureFrame for navigation instead of creating a new Frame
+            /// </Summary>
+            /// </summary>
+
+            Frame frame = new Frame();
+            // Navigate in the visible frame (NOT a new Frame)
+            FeatureFrame.NavigationUIVisibility = NavigationUIVisibility.Hidden;
+            FeatureFrame.Navigate(new ClassProvidersHubPage());
         }
 
         /// <summary>
@@ -787,6 +803,53 @@ namespace WpfPresentation
             {
 				FeatureFrame.Navigate(new SelectUsersAdminPage());
             }
+        }
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 02/08/2026
+        /// Summary: Navigates the application back to the Home page by using the shared
+        ///          FeatureFrame, hiding the navigation UI, and loading the HomePage.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: added a helper method to navigate back to the home page and used it in the return button click .
+        /// </Summary>
+        /// </summary>
+        public void NavigateToHome()
+        {
+            FeatureFrame.NavigationUIVisibility = NavigationUIVisibility.Hidden;
+            FeatureFrame.Navigate(new HomePage());   // or your real first page
+        }
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 02/17/2026
+        /// Summary: Handles the File menu click for the Class Providers Hub feature.
+        ///          This method verifies user authentication and navigates to the
+        ///          ClassProvidersHubPage using the shared FeatureFrame for testing
+        ///          and feature access as required by project guidelines.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 02/17/2026
+        /// What Was Changed: Added authentication check and navigation logic for the
+        ///                   Class Providers Hub feature accessible from the File menu.
+        /// </Summary>
+        /// </summary>
+        private void mnuClassProvidersHub_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to access the Class Providers Hub.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new ClassProvidersHubPage());
         }
     }
 }

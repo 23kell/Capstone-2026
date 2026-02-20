@@ -54,6 +54,8 @@ sqlcmd -S localhost -E -i CooperWilson\userSP.sql
 sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
 
 
+REM Abe Kidane DB Additions: Latest 2026-02-16
+sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql
 echo .
 echo if no error messages appear, the bd was created 
 echo but you should still check for yourself
