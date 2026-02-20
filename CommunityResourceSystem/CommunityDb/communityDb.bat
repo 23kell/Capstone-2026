@@ -54,6 +54,8 @@ REM Cooper Wilson DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i CooperWilson\userSP.sql
 sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
 
+REM Asle Hagen DB Additions: Latest 2026-02-20
+sqlcmd -S localhost -E -i AsleHagen\ViewInventory.sql
 
 echo .
 echo if no error messages appear, the bd was created 

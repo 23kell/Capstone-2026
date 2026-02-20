@@ -819,5 +819,31 @@ namespace WpfPresentation
                     "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        /// <summary>
+        /// Creator: Asle Hagen
+        /// Created: 02/20/2026
+        /// Summary: Handles click event for accessing the inventory view
+        /// Last updated by: Asle Hagen
+        /// Last updated: 02/20/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuViewInventory_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to View Inventory.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewInventory());
+            }
+        }
     }
 }
