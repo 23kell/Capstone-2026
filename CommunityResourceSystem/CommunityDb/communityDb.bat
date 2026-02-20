@@ -2,14 +2,15 @@
 
 sqlcmd -S localhost -C -E -i communityDb.sql
 
-REM MohmedA DB Additions: Latest 2026-01-28
-sqlcmd -S localhost -E -i MohmedAhmed\CRS-SYS-05_LogIn_And_CRS-SYS-06_LogOut.sql
+REM MohmedA DB Additions: Latest 2026-02-17
+sqlcmd -S localhost -E -i MohmedAhmed\LogIn_LogOut_db.sql
+sqlcmd -S localhost -E -i MohmedAhmed\Events_db.sql
 
 REM Edward M DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
 
 REM Gabe Dillon DB Additions: Latest 2026-02-6
-REM sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
+sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
 
 REM Emilia Keller DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_Tables.sql
@@ -53,6 +54,8 @@ REM Cooper Wilson DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i CooperWilson\userSP.sql
 sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
 
+REM Asle Hagen DB Additions: Latest 2026-02-20
+sqlcmd -S localhost -E -i AsleHagen\ViewInventory.sql
 
 REM Abe Kidane DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql

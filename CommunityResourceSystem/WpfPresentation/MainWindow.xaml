@@ -47,6 +47,8 @@
                 <MenuItem x:Name="mnuViewMeetings" Header="View Meetings" Click="mnuViewMeetings_Click"/>
                 <MenuItem x:Name="mnuSelectUsersAdminPage" Header="Select Users Admin Page" Click="mnuSelectUsersAdminPage_Click" />
                 <MenuItem x:Name="mnuClassProvidersHub" Header="Class Providers Hub" Click="mnuClassProvidersHub_Click" />
+                <MenuItem x:Name="mnuEvents" Header="Events" Click="mnuEvents_Click" />
+                <MenuItem x:Name="mnuViewInventory" Header="View Inventory" Click="mnuViewInventory_Click"/>
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>

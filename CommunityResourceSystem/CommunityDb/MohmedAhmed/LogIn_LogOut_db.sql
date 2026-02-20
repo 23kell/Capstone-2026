@@ -9,9 +9,12 @@ What Was Changed:	Initial Creation
 <Summary>
 */
 
-print '' print '*** using database communityDb ***'
+print '' print ' Using database communityDb '
 GO
 USE [communityDb]
+GO
+
+print '' print ' Beginning Mohmed Ahmed Log In and Log Out '
 GO
 
 /* ############################ CREATING TABLES ############################# */
@@ -91,21 +94,22 @@ VALUES
 ('Admin', 'System Administrator', 1),
 ('Staff', 'Community Resource Staff', 0),
 ('Volunteer', 'Community Volunteer', 0),
-('Coordinator', 'Program Coordinator', 0),
+('Shipping Clerk', 'Shipping Clerk', 0),
 ('Manager', 'Resource Manager', 0),
-('Guest', 'Guest User', 0)
+('Guest', 'Guest User', 0),
+('Coordinator', 'Resource Coordinator', 0)
 GO
 
 print '' print '*** inserting sample UserRole records ***'
 GO
 INSERT INTO [dbo].[UserRole] ([UserID], [RoleID])
 VALUES
-    ('11111111-1111-1111-1111-111111111111', 'Admin'),        -- John
-    ('22222222-2222-2222-2222-222222222222', 'Guest'),        -- Emily
-    ('33333333-3333-3333-3333-333333333333', 'Volunteer'),    -- Michael
-    ('44444444-4444-4444-4444-444444444444', 'Staff'),        -- Sarah
-    ('55555555-5555-5555-5555-555555555555', 'Coordinator'),  -- David
-    ('66666666-6666-6666-6666-666666666666', 'Manager');      -- Laura
+    ('11111111-1111-1111-1111-111111111111', 'Admin'),          -- John
+    ('22222222-2222-2222-2222-222222222222', 'Guest'),          -- Emily
+    ('33333333-3333-3333-3333-333333333333', 'Volunteer'),      -- Michael
+    ('44444444-4444-4444-4444-444444444444', 'Shipping Clerk'), -- Sarah
+    ('55555555-5555-5555-5555-555555555555', 'Coordinator'),    -- David
+    ('66666666-6666-6666-6666-666666666666', 'Manager');        -- Laura
 GO
 
 /* ####################### CREATING STORED PROCEDURES ####################### */
@@ -166,4 +170,7 @@ AS
 				ON [User].[UserID] = [UserRole].[UserID]
 		WHERE	[User].[Email] = @Email
 	END
+GO
+
+print '' print ' Ending Mohmed Ahmed Log In and Log Out '
 GO

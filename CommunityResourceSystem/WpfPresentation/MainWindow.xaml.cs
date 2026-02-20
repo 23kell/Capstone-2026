@@ -63,7 +63,7 @@ namespace WpfPresentation
         /// </summary>
         private void mnuChangePassword_Click(object sender, RoutedEventArgs e)
         {
-            if(_accessToken == null)
+            if (_accessToken == null)
             {
                 MessageBox.Show(
                         "Please log in to change password.",
@@ -72,7 +72,8 @@ namespace WpfPresentation
                         MessageBoxImage.Information);
                 FeatureFrame.Navigate(new LoginPage(this));
                 return;
-            } else
+            }
+            else
             {
                 FeatureFrame.Navigate(new ChangePassword(_accessToken, _userManager));
             }
@@ -160,7 +161,7 @@ namespace WpfPresentation
         /// </summary>
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
-            
+
             if (btnLogin.Content.ToString().Equals("Log Out"))
             {
                 LogOut();
@@ -207,7 +208,7 @@ namespace WpfPresentation
 
         }
 
-        
+
 
         private void btnHelp_Click(object sender, RoutedEventArgs e)
         {
@@ -488,9 +489,9 @@ namespace WpfPresentation
 
             var vehiclePage = new VehicleListPage(new VehicleManager(), _accessToken);
             this.FeatureFrame.Navigate(vehiclePage);
-		}
-		
-		///<summary>
+        }
+
+        ///<summary>
         /// Creator: Celeste Brammer
         /// Created: 02/10/2026
         /// Summary: Navigates to the AddEditUserAccount page to let the user sign up     
@@ -524,7 +525,7 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new AddEditUserAccount(this, _accessToken));
             }
         }
-		
+
         private void mnuServiceAreaList_Click(object sender, RoutedEventArgs e)
         {
             FeatureFrame.Navigate(new ViewListOfServiceAreasPage(_accessToken));
@@ -537,7 +538,7 @@ namespace WpfPresentation
                 // go away
                 FeatureFrame?.Navigate(new ViewListOfServiceAreasPage(_accessToken));
             }
-            else 
+            else
             {
                 FeatureFrame.Navigate(new CreateEditServiceAreaPage(_accessToken));
             }
@@ -555,7 +556,7 @@ namespace WpfPresentation
         /// </summary>
         private void mnuCreateMeeting_Click(object sender, RoutedEventArgs e)
         {
-            if(_accessToken == null || !_accessToken.Roles.Contains("Admin"))
+            if (_accessToken == null || !_accessToken.Roles.Contains("Admin"))
             {
                 MessageBox.Show("Login to create a meeting");
                 FeatureFrame.Navigate(new LoginPage(this));
@@ -563,7 +564,7 @@ namespace WpfPresentation
             }
             else
             {
-                FeatureFrame.Navigate (new CreateOrEditMeetingPage(_accessToken));
+                FeatureFrame.Navigate(new CreateOrEditMeetingPage(_accessToken));
             }
         }
 
@@ -578,7 +579,7 @@ namespace WpfPresentation
         /// </summary>
         private void mnuViewMeetingDetail_Click(object sender, RoutedEventArgs e)
         {
-            if(_accessToken == null)
+            if (_accessToken == null)
             {
                 MessageBox.Show("Please login to view meeting details.");
                 FeatureFrame.Navigate(new LoginPage(this));
@@ -586,7 +587,7 @@ namespace WpfPresentation
             }
 
             FeatureFrame.Navigate(new ViewDetailMeetingPage());
-		}
+        }
 
         /// <summary>
         /// Creator: Cameron Bredberg
@@ -733,23 +734,23 @@ namespace WpfPresentation
         /// Changes: Ported over to the new clone.
         /// </summary>
         private void mnuViewSponsors_Click(object sender, RoutedEventArgs e)
-		{
+        {
             if (_accessToken == null)
             {
-                MessageBox.Show(		
+                MessageBox.Show(
                     "Please log in to view sponsors.",
-					"Authentication Required",
+                    "Authentication Required",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
                 FeatureFrame.Navigate(new LoginPage(this));
                 return;
             }
-			else
+            else
             {
                 FeatureFrame.Navigate(new SponsorPage());
-            }	
-		}
-		
+            }
+        }
+
         /// <summary>
         /// Creator: Cooper Wilson
         /// Created: 02/13/2026
@@ -764,18 +765,18 @@ namespace WpfPresentation
             {
                 MessageBox.Show(
                     "Please log in to view meetings.",
-					"Authentication Required",
+                    "Authentication Required",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
                 FeatureFrame.Navigate(new LoginPage(this));
                 return;
             }
-			            else
+            else
             {
                 FeatureFrame.Navigate(new MeetingList(_accessToken));
             }
-		}
-		
+        }
+
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 02/13/2026
@@ -801,7 +802,63 @@ namespace WpfPresentation
             }
             else
             {
-				FeatureFrame.Navigate(new SelectUsersAdminPage());
+                FeatureFrame.Navigate(new SelectUsersAdminPage());
+            }
+        }
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 02/17/2026
+        /// Summary: This method handles the Events menu click event. It verifies that the user
+        ///          is logged in by checking the access token and navigates to the EventsPage
+        ///          if authorized. If the user is not logged in, an access denied message is displayed.
+        /// Last updated by:
+        /// Last updated:
+        /// Changes: mnuEvents_Click Initial Creation.
+        /// </summary>
+        private void mnuEvents_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (_accessToken == null)
+                {
+                    MessageBox.Show("You must be logged in to view events.", "Access Denied",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Navigate the Frame to EventsPage
+                FeatureFrame.Navigate(new EventsPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error opening Events Page: " + ex.Message,
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Asle Hagen
+        /// Created: 02/20/2026
+        /// Summary: Handles click event for accessing the inventory view
+        /// Last updated by: Asle Hagen
+        /// Last updated: 02/20/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuViewInventory_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to View Inventory.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewInventory());
             }
         }
         /// <summary>
