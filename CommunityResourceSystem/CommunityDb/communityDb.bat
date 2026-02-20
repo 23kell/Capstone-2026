@@ -2,8 +2,9 @@
 
 sqlcmd -S localhost -C -E -i communityDb.sql
 
-REM MohmedA DB Additions: Latest 2026-01-28
-sqlcmd -S localhost -E -i MohmedAhmed\CRS-SYS-05_LogIn_And_CRS-SYS-06_LogOut.sql
+REM MohmedA DB Additions: Latest 2026-02-17
+sqlcmd -S localhost -E -i MohmedAhmed\LogIn_LogOut_db.sql
+sqlcmd -S localhost -E -i MohmedAhmed\Events_db.sql
 
 REM Edward M DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
