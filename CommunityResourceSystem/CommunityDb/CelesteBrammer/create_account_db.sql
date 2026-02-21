@@ -2,37 +2,9 @@ print '' print 'Starting Celestes create_account_db.sql'
 GO
 USE [communityDb]
 GO
-/*
 
-
-<Summary>
-Creator:			Celeste Brammer
-Created:			1/23/2026
-Summary:			Creation for the UserAccount table
-Last Updated By:	Celeste Brammer
-Last Updated:		1/23/2026
-What Was Changed:	Initial creation
-<Summary>
-
-print '' print '*** creating UserAccount table'
+print '' print '*** Beginning Celeste Brammer ***'
 GO
-CREATE TABLE [UserAccount]
-(
-	[UserAccountId]		[nvarchar](50)	NOT NULL DEFAULT (newid()),
-	[Email]				[nvarchar](255)	NOT NULL UNIQUE,
-	[PasswordHash]		[nvarchar](100)	NOT NULL,
-	[GivenName]			[nvarchar](100)	NOT NULL,
-	[FamilyName]		[nvarchar](100)	NOT NULL,
-	[PhoneNumber]		[nvarchar](20)	NULL,
-	[ZipCode]			[nvarchar](15)	NOT NULL,
-	[IsActive]			[bit]			NOT NULL DEFAULT 1,
-	[DateTimeout]		[datetime]		NULL, Lacking proper documentation; most fields in the data dictionary are blank, so NULL is an assumption
-	[CreatedAt]			[datetime]		NOT NULL DEFAULT GETDATE(),
-	[MessagesStatus]	[bit]			NOT NULL DEFAULT 1,
-	CONSTRAINT [pk_UserAccountId] PRIMARY KEY ([UserAccountId])
-)
-GO
-*/
 
 /*
 <Summary>
@@ -85,5 +57,5 @@ AS
 	END
 GO
 
-print '' print 'End of Celestes create_account_db.sql '
+print '' print '*** Ending Celeste Brammer ***'
 GO

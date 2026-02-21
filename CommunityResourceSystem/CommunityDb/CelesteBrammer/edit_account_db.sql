@@ -3,6 +3,10 @@ GO
 USE [communityDb]
 GO
 
+print '' print '*** Beginning Celeste Brammer ***'
+GO
+
+
 /*
 <Summary>
 Creator:			Celeste Brammer
@@ -41,5 +45,5 @@ AS
 		END
 GO
 
-print '' print 'End of Celestes edit_account_db.sql '
+print '' print '*** Ending of Celeste Brammer ***'
 GO

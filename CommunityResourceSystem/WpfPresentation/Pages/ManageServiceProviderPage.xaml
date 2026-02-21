@@ -216,6 +216,123 @@
                         </Expander>
                     </Border>
 
+                    <!-- Service Specialties / Areas Offered (Pre-fill Profile) -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="1" Margin="0,0,0,10">
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <Grid Margin="5,0,5,0">
+                                    <TextBlock Text="Service Specialties / Areas Offered"
+                           FontWeight="Bold" Padding="10,5" HorizontalAlignment="Left"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel Margin="10,5" Background="White">
+                                <Border Background="#D1ECF1" Padding="8" Margin="0,0,0,8" CornerRadius="3">
+                                    <TextBlock Text="These defaults will pre-fill when creating services."
+                           FontSize="11" Foreground="#0C5460" TextWrapping="Wrap"/>
+                                </Border>
+                                <Label Content="Service Areas (comma-separated)" FontWeight="Bold"
+                   Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtServiceAreas" Height="60" TextWrapping="Wrap"
+                     AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                     TextChanged="Field_Changed"/>
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+
+                    <!-- Eligibility & Requirements (Pre-fill Profile) -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="1" Margin="0,0,0,10">
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <Grid Margin="5,0,5,0">
+                                    <TextBlock Text="Eligibility &amp; Requirements"
+                           FontWeight="Bold" Padding="10,5" HorizontalAlignment="Left"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel Margin="10,5" Background="White">
+                                <Border Background="#D1ECF1" Padding="8" Margin="0,0,0,8" CornerRadius="3">
+                                    <TextBlock Text="These defaults will pre-fill when creating services."
+                           FontSize="11" Foreground="#0C5460" TextWrapping="Wrap"/>
+                                </Border>
+                                <Label Content="Eligibility Requirements (comma-separated)" FontWeight="Bold"
+                   Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtEligibilityRequirements" Height="60" TextWrapping="Wrap"
+                     AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                     TextChanged="Field_Changed"/>
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+
+                    <!-- What to Expect (Pre-fill Profile) -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="1" Margin="0,0,0,10">
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <Grid Margin="5,0,5,0">
+                                    <TextBlock Text="What to Expect"
+                           FontWeight="Bold" Padding="10,5" HorizontalAlignment="Left"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel Margin="10,5" Background="White">
+                                <Border Background="#D1ECF1" Padding="8" Margin="0,0,0,8" CornerRadius="3">
+                                    <TextBlock Text="These defaults will pre-fill when creating services."
+                           FontSize="11" Foreground="#0C5460" TextWrapping="Wrap"/>
+                                </Border>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <Label Content="Before Service/Appointment" FontWeight="Bold"
+                           Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                        <TextBox x:Name="txtBeforeInstructions" Height="60" TextWrapping="Wrap"
+                             AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                             TextChanged="Field_Changed"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <Label Content="During Service/Appointment" FontWeight="Bold"
+                           Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                        <TextBox x:Name="txtDuringInstructions" Height="60" TextWrapping="Wrap"
+                             AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                             TextChanged="Field_Changed"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Label Content="After Service/Appointment" FontWeight="Bold"
+                   Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtAfterInstructions" Height="60" TextWrapping="Wrap"
+                     AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                     TextChanged="Field_Changed"/>
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+
+                    <!-- Access Method & Contact (Pre-fill Profile) -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="1" Margin="0,0,0,10">
+                        <Expander IsExpanded="False">
+                            <Expander.Header>
+                                <Grid Margin="5,0,5,0">
+                                    <TextBlock Text="Access Method &amp; Contact"
+                           FontWeight="Bold" Padding="10,5" HorizontalAlignment="Left"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel Margin="10,5" Background="White">
+                                <Border Background="#D1ECF1" Padding="8" Margin="0,0,0,8" CornerRadius="3">
+                                    <TextBlock Text="These defaults will pre-fill when creating services."
+                           FontSize="11" Foreground="#0C5460" TextWrapping="Wrap"/>
+                                </Border>
+                                <Label Content="Booking Methods Available" FontWeight="Bold"
+                   Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <CheckBox x:Name="chkOnlineBooking" Content="Online Booking" Margin="0,0,0,5"/>
+                                <CheckBox x:Name="chkPhoneCheckIn" Content="Phone check-in available" Margin="0,0,0,5"/>
+                                <CheckBox x:Name="chkOnlineQueueSystem" Content="Online queue system" Margin="0,0,0,8"/>
+                                <Label Content="Recommended Arrival Window" FontWeight="Bold"
+                   Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtRecommendedArrivalWindow" Height="28"
+                     TextChanged="Field_Changed"/>
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+
                     <!-- Required Fields Note -->
                     <TextBlock Text="* Required fields" 
                                FontSize="11" FontStyle="Italic" 

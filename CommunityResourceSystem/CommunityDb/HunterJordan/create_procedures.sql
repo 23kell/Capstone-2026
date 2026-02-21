@@ -332,4 +332,4 @@ AS
 	END
 GO
 
-print '' print 'End Hunter Jordan'
+print '' print '*** Ending Hunter Jordan ***'

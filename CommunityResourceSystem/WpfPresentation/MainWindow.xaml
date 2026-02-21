@@ -49,6 +49,8 @@
                 <MenuItem x:Name="mnuClassProvidersHub" Header="Class Providers Hub" Click="mnuClassProvidersHub_Click" />
                 <MenuItem x:Name="mnuEvents" Header="Events" Click="mnuEvents_Click" />
                 <MenuItem x:Name="mnuViewInventory" Header="View Inventory" Click="mnuViewInventory_Click"/>
+                <MenuItem x:Name="mnuWalkInPeriodListPage" Header="Walk-in period list page" Click="mnuWalkInPeriodListPage_Click" />
+                <MenuItem x:Name="mnuManageWalkInPeriodPage" Header="Manage Walk-in periods" Click="mnuManageWalkInPeriodPage_Click" />
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>
@@ -68,7 +70,7 @@
                 <MenuItem x:Name="mnuDonation" Header="My Donation" Click="mnuDonation_Click" />
                 <MenuItem x:Name="mnuBan" Header="User Banned" Click="mnuBan_Click" />
             </MenuItem>
-            
+
         </Menu>
 
         <!-- Header Area with Title and Account Info -->
@@ -167,13 +169,6 @@
                             <MenuItem Header="View/Search All Providers" 
                                   Click="mnuViewAllProviders_Click"
                                   Icon="📋"/>
-                            <Separator/>
-                            <MenuItem Header="Update Provider" 
-                                  Click="mnuUpdateProvider_Click"
-                                  Icon="✏️"/>
-                            <MenuItem Header="Deactivate Provider" 
-                                  Click="mnuDeactivateProvider_Click"
-                                  Icon="❌"/>
                         </ContextMenu>
                     </Button.ContextMenu>
                 </Button>

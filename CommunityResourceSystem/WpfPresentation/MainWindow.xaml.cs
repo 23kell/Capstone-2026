@@ -908,5 +908,105 @@ namespace WpfPresentation
 
             FeatureFrame.Navigate(new ClassProvidersHubPage());
         }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 02/16/2026
+        /// Summary: Handles the Walk-in Period List menu click event.
+        ///          Checks authentication, looks up the user's provider profile,
+        ///          and navigates to the WalkInPeriodListPage for CRS-SP-14 / CRS-SP-15.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 02/16/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuWalkInPeriodListPage_Click(object sender, RoutedEventArgs e)
+        {
+            if (Object.Equals(_accessToken, null))
+            {
+                MessageBox.Show(
+                    "Please log in to view walk-in periods.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Look up the user's provider ID from ServiceProvider table
+            try
+            {
+                IServiceProviderManager providerManager = new ServiceProviderManager();
+                var providers = providerManager.GetServiceProvidersByUserId(_accessToken.UserID);
+
+                if (Object.Equals(providers, null) || providers.Count.Equals(0))
+                {
+                    MessageBox.Show(
+                        "No service provider profile found for your account.\nPlease create a provider profile first.",
+                        "No Provider Found",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                // If user has one provider, go directly; if multiple, use the first (or let them choose)
+                string providerID = providers[0].ProviderID;
+                FeatureFrame.Navigate(new WalkInPeriodListPage(providerID));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading provider information:\n\n{ex.Message}",
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 02/16/2026
+        /// Summary: Handles the Manage Walk-in Period menu click event.
+        ///          Checks authentication, looks up the user's provider profile,
+        ///          and navigates to the ManageWalkInPeriodPage in Create mode for CRS-SP-13.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 02/16/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuManageWalkInPeriodPage_Click(object sender, RoutedEventArgs e)
+        {
+            if (Object.Equals(_accessToken, null))
+            {
+                MessageBox.Show(
+                    "Please log in to view walk-in periods.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Look up the user's provider ID from ServiceProvider table
+            try
+            {
+                IServiceProviderManager providerManager = new ServiceProviderManager();
+                var providers = providerManager.GetServiceProvidersByUserId(_accessToken.UserID);
+
+                if (Object.Equals(providers, null) || providers.Count.Equals(0))
+                {
+                    MessageBox.Show(
+                        "No service provider profile found for your account.\nPlease create a provider profile first.",
+                        "No Provider Found",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                // If user has one provider, go directly; if multiple, use the first (or let them choose)
+                string providerID = providers[0].ProviderID;
+                FeatureFrame.Navigate(new ManageWalkInPeriodPage(providerID));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading provider information:\n\n{ex.Message}",
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
     }
 }

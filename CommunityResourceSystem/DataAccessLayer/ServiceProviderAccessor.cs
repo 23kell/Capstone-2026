@@ -55,6 +55,15 @@ namespace DataAccessLayer
             cmd.Parameters.AddWithValue("@Description", (object)serviceProvider.Description ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@Website", (object)serviceProvider.Website ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@OperatingHours", (object)serviceProvider.OperatingHours ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@ServiceAreas", (object)serviceProvider.ServiceAreas ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@EligibilityRequirements", (object)serviceProvider.EligibilityRequirements ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@BeforeInstructions", (object)serviceProvider.BeforeInstructions ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@DuringInstructions", (object)serviceProvider.DuringInstructions ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@AfterInstructions", (object)serviceProvider.AfterInstructions ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@OnlineBooking", serviceProvider.OnlineBooking);
+            cmd.Parameters.AddWithValue("@PhoneCheckIn", serviceProvider.PhoneCheckIn);
+            cmd.Parameters.AddWithValue("@OnlineQueueSystem", serviceProvider.OnlineQueueSystem);
+            cmd.Parameters.AddWithValue("@RecommendedArrivalWindow", (object)serviceProvider.RecommendedArrivalWindow ?? DBNull.Value);
             var outputParam = new SqlParameter("@NewProviderID", SqlDbType.NVarChar, 50)
             {
                 Direction = ParameterDirection.Output
@@ -450,6 +459,15 @@ namespace DataAccessLayer
             cmd.Parameters.AddWithValue("@NewDescription", (object)newProvider.Description ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@NewWebsite", (object)newProvider.Website ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@NewOperatingHours", (object)newProvider.OperatingHours ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@NewServiceAreas", (object)newProvider.ServiceAreas ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@NewEligibilityRequirements", (object)newProvider.EligibilityRequirements ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@NewBeforeInstructions", (object)newProvider.BeforeInstructions ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@NewDuringInstructions", (object)newProvider.DuringInstructions ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@NewAfterInstructions", (object)newProvider.AfterInstructions ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@NewOnlineBooking", newProvider.OnlineBooking);
+            cmd.Parameters.AddWithValue("@NewPhoneCheckIn", newProvider.PhoneCheckIn);
+            cmd.Parameters.AddWithValue("@NewOnlineQueueSystem", newProvider.OnlineQueueSystem);
+            cmd.Parameters.AddWithValue("@NewRecommendedArrivalWindow", (object)newProvider.RecommendedArrivalWindow ?? DBNull.Value);
 
             try
             {
@@ -495,9 +513,20 @@ namespace DataAccessLayer
                 Description = reader.IsDBNull(11) ? null : reader.GetString(11),
                 Website = reader.IsDBNull(12) ? null : reader.GetString(12),
                 OperatingHours = reader.IsDBNull(13) ? null : reader.GetString(13),
-                Active = reader.GetBoolean(14),
-                CreatedAt = reader.GetDateTime(15),
-                UpdatedAt = reader.GetDateTime(16)
+                // NEW pre-fill fields (indices 14-22)
+                ServiceAreas = reader.IsDBNull(14) ? null : reader.GetString(14),
+                EligibilityRequirements = reader.IsDBNull(15) ? null : reader.GetString(15),
+                BeforeInstructions = reader.IsDBNull(16) ? null : reader.GetString(16),
+                DuringInstructions = reader.IsDBNull(17) ? null : reader.GetString(17),
+                AfterInstructions = reader.IsDBNull(18) ? null : reader.GetString(18),
+                OnlineBooking = reader.GetBoolean(19),
+                PhoneCheckIn = reader.GetBoolean(20),
+                OnlineQueueSystem = reader.GetBoolean(21),
+                RecommendedArrivalWindow = reader.IsDBNull(22) ? null : reader.GetString(22),
+                // SHIFTED indices (were 14/15/16, now 23/24/25)
+                Active = reader.GetBoolean(23),
+                CreatedAt = reader.GetDateTime(24),
+                UpdatedAt = reader.GetDateTime(25)
             };
         }
     }

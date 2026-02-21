@@ -8,8 +8,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LogicLayerTests
-{
     namespace LogicLayerTests
     {
         /// <summary>
@@ -159,4 +157,4 @@ namespace LogicLayerTests
             }
         }
     }
-}
+
