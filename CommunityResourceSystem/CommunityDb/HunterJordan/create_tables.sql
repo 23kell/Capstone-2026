@@ -4,6 +4,9 @@ GO
 USE [communityDb]
 GO
 
+print '' print '*** Beginning Hunter Jordan ***'
+GO
+
 /*
 <Summary>
 Creator:			Hunter Jordan

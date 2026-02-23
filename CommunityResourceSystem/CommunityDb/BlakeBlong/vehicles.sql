@@ -3,6 +3,9 @@ GO
 USE [communityDb]
 GO
 
+print '' print '*** Beginning Blake Blong ***'
+GO
+
 print '' print '*** creating table Vehicle'
 GO
 CREATE TABLE [dbo].[Vehicle] (
@@ -168,4 +171,8 @@ AS
 		WHERE	[UserID] = @UserID AND
 				[Active] = 0
 	END
+GO
+
+
+print '' print '*** Ending Blake Blong ***'
 GO

@@ -1,0 +1,218 @@
+﻿<!--
+<Summary>
+Creator: Abraham Kidane
+Created: 02/01/2026
+Summary: Defines the UI layout for creating a class section, including inputs for course/section information, section details, placeholder visibility/additional info areas, and buttons to save or return.
+Last Updated By: Abraham Kidane
+Last Updated: 02/11/2026
+What Was Changed: deleted the image buttons
+</Summary>
+-->
+<Page x:Class="WpfPresentation.Pages.CreateSectionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="485"
+      d:DesignWidth="850"
+      Title="CreateSectionPage">
+
+    <Grid Background="White" Margin="6">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOP -->
+        <Grid Grid.Row="0" Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="190"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+
+
+
+            <!-- Right inputs -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Announcement Title -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,6">
+                    <Border Background="#2F74B5" CornerRadius="4" Padding="6">
+                        <TextBlock Text="Announcement Title"
+                       Foreground="White"
+                       FontWeight="Bold"/>
+                    </Border>
+
+                    <TextBox x:Name="txtAnnouncementTitle"
+                          Height="32"
+                          Margin="0,6,0,0"
+                          FontSize="16"/>
+                </StackPanel>
+
+                <!-- Brief Description -->
+                <StackPanel Grid.Row="1">
+                    <Border Background="#2F74B5" CornerRadius="4" Padding="6">
+                        <TextBlock Text="Brief Description"
+                       Foreground="White"
+                       FontWeight="Bold"/>
+                    </Border>
+
+                    <TextBox x:Name="txtBriefDescription"
+                 Height="48"
+                 Margin="0,6,0,0"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"/>
+                </StackPanel>
+
+
+                <!-- Course / Section Identifier -->
+                <Grid Grid.Row="0" Margin="0,0,0,6">
+                    <Border Background="#2F74B5" CornerRadius="4" Padding="6">
+                        <TextBlock Text="Announcement Title"
+                                   Foreground="White"
+                                   FontWeight="Bold"/>
+                    </Border>
+
+                    <TextBox x:Name="txtCourseId"
+                             Grid.Row="1"
+                             Height="32"
+                             Margin="0,6,0,0"
+                             FontSize="16"/>
+                </Grid>
+
+                <!-- Section Summary -->
+                <Grid Grid.Row="1">
+                    <Border Background="#2F74B5" CornerRadius="4" Padding="6">
+                        <TextBlock Text="Brief Description"
+                                   Foreground="White"
+                                   FontWeight="Bold"/>
+                    </Border>
+
+                    <TextBox x:Name="txtSectionSummary"
+                             Grid.Row="1"
+                             Height="48"
+                             Margin="0,6,0,0"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"/>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- MIDDLE -->
+        <Grid Grid.Row="1" Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="260"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    BorderBrush="#D0D0D0"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="6"
+                    Margin="0,0,6,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Background="#2F74B5" CornerRadius="4" Padding="6">
+                        <TextBlock Text="Section Details"
+                                   Foreground="White"
+                                   FontWeight="Bold"/>
+                    </Border>
+
+                    <TextBox x:Name="txtSectionDetails"
+                              Grid.Row="1"
+                              Margin="0,6,0,0"
+                              AcceptsReturn="True"
+                              TextWrapping="Wrap"
+                              VerticalScrollBarVisibility="Auto"
+                              VerticalAlignment="Stretch"
+                              HorizontalAlignment="Stretch"
+                              MinHeight="220"/>
+                </Grid>
+            </Border>
+
+
+
+        </Grid>
+
+        <!-- VISIBILITY (placeholder section)
+        <Border x:Name="brdVisibility"
+                Grid.Row="2"
+                BorderBrush="#D0D0D0"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="6"
+                Margin="0,0,0,6">
+            <TextBlock Text="Section Visibility"
+                       Foreground="Black"
+                       FontWeight="Bold"/>
+        </Border> -->
+
+        <!-- BLUE BAR (placeholder) -->
+        <Border x:Name="brdAdditionalInfoBar"
+                Grid.Row="3"
+                Background="#1E63E9"
+                CornerRadius="4"
+                Padding="6"
+                Margin="0,0,0,6">
+            <TextBlock Foreground="White"
+                       FontWeight="Bold"
+                       FontSize="14"
+                       Text="Add Additional Information"/>
+        </Border>
+
+        <!-- BOTTOM -->
+        <Border Grid.Row="4"
+                BorderBrush="#1E63E9"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="6">
+            <StackPanel>
+                <TextBlock Text="Section Options"
+                           FontSize="14"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,6"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="btnSaveSection"
+                            Grid.Column="0"
+                            Height="34"
+                            Background="#1E63E9"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Click="BtnPost_Click"
+                            Content="Save Section"/>
+
+                    <Button x:Name="btnReturnToProviders"
+                            Grid.Column="2"
+                            Height="34"
+                            Background="#1E63E9"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Click="BtnReturn_Click"
+                            Content="Return"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

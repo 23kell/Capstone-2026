@@ -2,11 +2,15 @@
 
 sqlcmd -S localhost -C -E -i communityDb.sql
 
-REM MohmedA DB Additions: Latest 2026-01-28
-sqlcmd -S localhost -E -i MohmedAhmed\CRS-SYS-05_LogIn_And_CRS-SYS-06_LogOut.sql
+REM MohmedA DB Additions: Latest 2026-02-17
+sqlcmd -S localhost -E -i MohmedAhmed\LogIn_LogOut_db.sql
+sqlcmd -S localhost -E -i MohmedAhmed\Events_db.sql
 
 REM Edward M DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
+
+REM Edward M DB Additions: Latest 2026-02-16
+sqlcmd -S localhost -E -i EdwardMcKeown\walk_in_period_db.sql
 
 REM Gabe Dillon DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
@@ -23,8 +27,8 @@ sqlcmd -S localhost -E -i YahyaHalim\DeactivateDonation.sql
 sqlcmd -S localhost -E -i YahyaHalim\AddBannedRole.sql
 
 REM Lawson DB Additions: Latest 2026-02-08
-sqlcmd -S localhost -E -i LawsonB_Database\LawsonTableBuildFiles.sql
-sqlcmd -S localhost -E -i LawsonB_Database\LawsonStoredProceduresBuildFile.sql
+sqlcmd -S localhost -E -i LawsonBrandenburg\LawsonTableBuildFiles.sql
+sqlcmd -S localhost -E -i LawsonBrandenburg\LawsonStoredProceduresBuildFile.sql
 
 REM Cameron Bredberg DB Additions: Latest 2026-02-12
 sqlcmd -S localhost -E -i CameronBredberg\course.sql
@@ -33,18 +37,18 @@ REM Robert DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i RobertBiggart\RBAnnouncementsCommunityDB.sql
 
 REM Hunter Jordan DB Additions: Latest 2026-01-23
-sqlcmd -S localhost -E -i HunterJ_Database/create_tables.sql
-sqlcmd -S localhost -E -i HunterJ_Database/add_values.sql
-sqlcmd -S localhost -E -i HunterJ_Database/create_procedures.sql
+sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
+sqlcmd -S localhost -E -i HunterJordan/add_values.sql
+sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
 
 REM Celeste B DB Additions: Latest 2026-02-06
-sqlcmd -S localhost -E -i CelesteB_Database\create_account_db.sql
+sqlcmd -S localhost -E -i CelesteBrammer\create_account_db.sql
 
 REM Blake Blong DB Additions: Latest 2026-02-05
-sqlcmd -S localhost -C -E -i BlakeB_Database\vehicles.sql
+sqlcmd -S localhost -C -E -i BlakeBlong\vehicles.sql
 
 REM Celeste B DB Additions: Latest 2026-02-11
-sqlcmd -S localhost -E -i CelesteB_Database\edit_account_db.sql
+sqlcmd -S localhost -E -i CelesteBrammer\edit_account_db.sql
 
 REM Ryan VandenBerg DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -E -i RyanVandenBerg\sponsor.sql
@@ -56,7 +60,11 @@ sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
 REM Camren Munn DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql
 
+REM Asle Hagen DB Additions: Latest 2026-02-20
+sqlcmd -S localhost -E -i AsleHagen\ViewInventory.sql
 
+REM Abe Kidane DB Additions: Latest 2026-02-16
+sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql
 echo .
 echo if no error messages appear, the bd was created 
 echo but you should still check for yourself

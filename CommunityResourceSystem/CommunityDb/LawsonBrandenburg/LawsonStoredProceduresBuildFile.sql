@@ -132,3 +132,6 @@ BEGIN
 	WHERE @MeetingID = [MeetingID]
 END
 GO
+
+print '' print '*** Ending Lawson Brandenburg ***'
+GO

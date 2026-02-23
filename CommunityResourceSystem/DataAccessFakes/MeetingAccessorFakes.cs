@@ -12,9 +12,10 @@ namespace DataAccessFakes
     /// Creator: Lawson Brandenburg
     /// Created: 01/28/2026
     /// Summary: The data access fakes for testing the methods related to meetings.
-    /// Last updated by: Lawson Brandenburg
-    /// Last updated: 02/13/2026
-    /// Changes: Added more meeting fakes and methods for updating and retrieving meetings
+    /// Last updated by: Cooper Wilson
+    /// Last updated: 02/18/2026
+    /// Changes: Updated MeetingDay for each meeting so it fits input requirements for creating or editing a meeting
+    ///          and made meeting types for meeting match from the list of _meetingTypes
     /// </summary>
     public class MeetingAccessorFakes : IMeetingAccessor
     {
@@ -29,7 +30,7 @@ namespace DataAccessFakes
             {
                 MeetingID = 0,
                 MeetingName = "Example1",
-                MeetingType = "Example Type",
+                MeetingType = "AA",
                 MeetingDescription = "Example Description",
                 MeetingAddress = "Example address",
                 MeetingFrequency = "Example frequency",
@@ -47,11 +48,11 @@ namespace DataAccessFakes
             {
                 MeetingID = 200,
                 MeetingName = "Name2",
-                MeetingType = "Type2",
+                MeetingType = "AV",
                 MeetingAddress = "Address2",
                 MaxCapacity = 5,
                 Limitations = "Some",
-                MeetingDay = "yesterday",
+                MeetingDay = "10/15/2026",
                 MeetingDescription = "description2",
                 MeetingFrequency = "once",
                 StartTime = TimeOnly.MinValue,
@@ -65,11 +66,11 @@ namespace DataAccessFakes
             {
                 MeetingID = 300,
                 MeetingName = "Name3",
-                MeetingType = "Type3",
+                MeetingType = "AL",
                 MeetingAddress = "Address3",
                 MaxCapacity = 20,
                 Limitations = "All",
-                MeetingDay = "wednesday",
+                MeetingDay = "06/05/2026",
                 MeetingDescription = "description3",
                 MeetingFrequency = "weekly",
                 StartTime = TimeOnly.MinValue,
@@ -83,11 +84,29 @@ namespace DataAccessFakes
             {
                 MeetingID = 400,
                 MeetingName = "Name4",
-                MeetingType = "Type3",
+                MeetingType = "AA",
                 MeetingAddress = "Address3",
                 MaxCapacity = 20,
                 Limitations = "All",
-                MeetingDay = "wednesday",
+                MeetingDay = "06/04/2026",
+                MeetingDescription = "description3",
+                MeetingFrequency = "weekly",
+                StartTime = TimeOnly.MinValue,
+                EndTime = TimeOnly.MaxValue,
+                Active = true,
+                SponsorID = 100000,
+                Notes = "No notes"
+            });
+
+            _meetings.Add(new Meeting
+            {
+                MeetingID = 500,
+                MeetingName = "Name4",
+                MeetingType = "AA",
+                MeetingAddress = "Address3",
+                MaxCapacity = 20,
+                Limitations = "All",
+                MeetingDay = "06/04/2026",
                 MeetingDescription = "description3",
                 MeetingFrequency = "weekly",
                 StartTime = TimeOnly.MinValue,

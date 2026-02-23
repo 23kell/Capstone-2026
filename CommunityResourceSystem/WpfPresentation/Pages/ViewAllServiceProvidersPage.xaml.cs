@@ -23,8 +23,9 @@ namespace WpfPresentation.Pages
     ///          a two-column grid layout for efficient provider card display with navigation
     ///          to detail pages.
     /// Last Updated By: Edward McKeown
-    /// Last Updated: 01/31/2026
-    /// What was Changed: Initial Creation.
+    /// Last Updated: 02/17/2026
+    /// What was Changed: Added ServiceAreas to display item, data mapping, and search filter
+    ///                    to support searching providers by their service specialties.
     /// </summary>
     public partial class ViewAllServiceProvidersPage : Page
     {
@@ -57,8 +58,8 @@ namespace WpfPresentation.Pages
         ///          Handles validation, database, and unexpected errors with appropriate
         ///          user messages. Populates city filter and displays initial results.
         /// Last updated by: Edward McKeown
-        /// Last updated: 01/31/2026
-        /// Changes: Initial Creation.
+        /// Last updated: 02/17/2026
+        /// Changes: Added ServiceAreas mapping from provider to display item.
         /// </summary>
         private void LoadServiceProviders()
         {
@@ -79,6 +80,7 @@ namespace WpfPresentation.Pages
                     ZipCode = sp.ZipCode,
                     Active = sp.Active,
                     Description = sp.Description,
+                    ServiceAreas = sp.ServiceAreas,
                     ServiceTypeBadgeColor = ServiceProviderUIHelper.GetServiceTypeBadgeColor(sp.ServiceType),
                     StatusText = ServiceProviderUIHelper.GetStatusText(sp.Active),
                     StatusColor = ServiceProviderUIHelper.GetStatusBadgeColor(sp.Active),
@@ -204,8 +206,9 @@ namespace WpfPresentation.Pages
         ///          sequentially starting from all providers and calls DisplayProviders to
         ///          refresh the UI with the filtered results.
         /// Last updated by: Edward McKeown
-        /// Last updated: 01/31/2026
-        /// Changes: Initial Creation.
+        /// Last updated: 02/17/2026
+        /// Changes: Added ServiceAreas to text search filter so users can search
+        ///          by provider service specialties (e.g., "dental", "mental health").
         /// </summary>
         private void ApplyFilters()
         {
@@ -223,7 +226,8 @@ namespace WpfPresentation.Pages
                     p.State.ToLower().Contains(searchText) ||
                     p.Email.ToLower().Contains(searchText) ||
                     p.ServiceType.ToLower().Contains(searchText) ||
-                    (p.Description != null && p.Description.ToLower().Contains(searchText))
+                    (p.Description != null && p.Description.ToLower().Contains(searchText)) ||
+                    (p.ServiceAreas != null && p.ServiceAreas.ToLower().Contains(searchText))
                 ).ToList();
             }
 
@@ -401,8 +405,8 @@ namespace WpfPresentation.Pages
         ///          properties like badge colors and formatted display text for efficient
         ///          data binding to the provider card template.
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 01/31/2026
-        /// What was Changed: Initial Creation.
+        /// Last Updated: 02/17/2026
+        /// What was Changed: Added ServiceAreas property to support search by specialty.
         /// </summary>
         private class ServiceProviderDisplayItem
         {
@@ -418,6 +422,7 @@ namespace WpfPresentation.Pages
             public string ZipCode { get; set; }
             public bool Active { get; set; }
             public string Description { get; set; }
+            public string ServiceAreas { get; set; }
             public SolidColorBrush ServiceTypeBadgeColor { get; set; }
             public string StatusText { get; set; }
             public SolidColorBrush StatusColor { get; set; }
