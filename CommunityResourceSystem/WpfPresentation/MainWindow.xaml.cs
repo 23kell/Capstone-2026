@@ -788,5 +788,34 @@ namespace WpfPresentation
 				FeatureFrame.Navigate(new SelectUsersAdminPage());
             }
         }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 02/19/2026
+        /// Summary: Handles the Requests_Click event. Verifies the user is authenticated and,
+        ///          if logged in, navigates to the ViewAllRequestsRecipientPage to display the
+        ///          logged-in user's requests. If not authenticated, shows a message and redirects
+        ///          the user to the LoginPage.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 02/19/2026
+        /// What Was Changed: Initial Creation (wired up navigation to "My Requests" page).
+        /// </summary>
+
+        private void mnuViewMyRequests_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view your requests.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new ViewAllRequestsRecipientPage(_accessToken.UserID));
+        }
     }
 }
