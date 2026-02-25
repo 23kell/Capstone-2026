@@ -1050,5 +1050,28 @@ namespace WpfPresentation
                     "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        ///<summary>
+        /// Creator: Camren Munn
+        /// Created: 02/13/2026
+        /// Summary: This button brings the user to the manage waste log page.
+        /// Last updated by: Camren Munn
+        /// Last updated: 02/13/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuManageWasteLogs_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to add a new course.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new ManageWasteLogPage());
+        }
     }
 }
