@@ -805,6 +805,48 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new SelectUsersAdminPage());
             }
         }
+
+        private void mnuViewUsersDetails_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "You need to be logged in to access this page");
+                return;
+            }
+            else if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You need to have Admin privileges to access this page");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new SelectUsersAdminPage());
+            }
+
+        }
+
+        private void mnuModifySystemRoles_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "You need to be logged to access this page...");
+                return;
+            }
+            else if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You need to have Admin privileges to access this page...");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ModifySystemRoles());
+            }
+        }
+
         /// <summary>
         /// Creator: Mohmed Ahmed
         /// Created: 02/17/2026

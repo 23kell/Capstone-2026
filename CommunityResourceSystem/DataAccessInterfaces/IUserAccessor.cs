@@ -124,5 +124,16 @@ namespace DataAccessInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         int UpdatePasswordHash(string userId, string oldPasswordHash, string newPasswordHash);
+
+
+        ///<summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 02/06/2026
+        /// Summary: Gets a list of the current systems roles
+        /// Last updated by: Gabriel Dillon
+        /// Last updated: 02/26/2026
+        /// Changes: SelectRoles Initial Creation.
+        /// </summary>
+        public List<string>? SelectRoles();
     }
 }

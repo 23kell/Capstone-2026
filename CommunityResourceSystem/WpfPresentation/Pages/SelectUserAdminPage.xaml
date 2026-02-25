@@ -92,23 +92,7 @@
                                     </TextBlock>
                                 </StackPanel>
 
-                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" MouseLeftButtonDown="StackPanel_MouseLeftButtonDown">
-                                    <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Background="LightGray">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="Edit Role"
-                                                VerticalAlignment="Center"
-                                                HorizontalAlignment="Center"
-                                                Width="55"/>
-                                            <TextBlock Margin="5,0,0,0" FontWeight="Bold">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Setter Property="Text" Value="✍"/>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </StackPanel>
-                                    </Border>
-                                </StackPanel>
+
                             </DockPanel>
 
                         </ToggleButton>
@@ -341,7 +325,7 @@
                                     <ColumnDefinition Width="*" />
                                     <!-- Left: Timeout info -->
                                     <ColumnDefinition Width="Auto"/>
-                                    <!-- Right: Warning + Gear -->
+                                    <!-- Right: User Roles + Modify Role + Warning + Gear -->
                                 </Grid.ColumnDefinitions>
 
                                 <!-- Left side: Timeout properties -->
@@ -358,9 +342,29 @@
 
                                 <!-- Right side: Warn symbol + Gear icon -->
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="1">
+                                    <TextBlock Text="User Roles: " Margin="0,0,10,0" VerticalAlignment="Center" Foreground="Black" Name="txt_userRoles" Loaded="txt_userRoles_Loaded"/>
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,20,0" MouseLeftButtonDown="StackPanel_MouseLeftButtonDown">
+                                        <Border BorderBrush="black" BorderThickness="1" CornerRadius="3" Padding="2" Background="LightGray">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Modify Roles"
+                                                     Name="btnEditRole"    
+                                                     VerticalAlignment="Center"
+                                                     HorizontalAlignment="Center"
+                                                     Width="70" 
+                                                           Foreground="Black"/>
+                                                <TextBlock Margin="5,0,0,0" FontWeight="Bold" Foreground="Black">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Text" Value="✍" />
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
                                     <!-- Warn Symbol -->
                                     <TextBlock Text="⚠" Foreground="Orange" FontSize="16" Margin="0,0,10,0" VerticalAlignment="Center"
-                   MouseLeftButtonUp="WarningSymbol_Click" Cursor="Hand"/>
+                                            MouseLeftButtonUp="WarningSymbol_Click" Cursor="Hand"/>
                                     <!-- Gear icon -->
                                     <Button Content="⚙" Width="30" Click="GearIcon_Click"/>
                                 </StackPanel>
@@ -368,7 +372,9 @@
                         </Border>
 
 
+
                     </Grid>
+                    <Button x:Name="btnBackToUserDetail" Content="Back to User List" Width="150" Margin="5" Click="btnBackToUserDetail_Click" Grid.Row="13" HorizontalAlignment="Left"/>
                 </StackPanel>
             </ScrollViewer>
         </Border>
