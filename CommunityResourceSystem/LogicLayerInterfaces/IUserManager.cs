@@ -201,5 +201,15 @@ namespace LogicLayerInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         bool ResetPassword(string userId, string oldPassword, string newPassword);
+
+        ///<summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 02/12/2026
+        /// Summary: Get all of the system's current role IDs
+        /// Last updated by: Gabriel Dillon
+        /// Last updated: 02/06/2026
+        /// Changes: GetUser Initial Creation.
+        /// </summary>
+        public List<string> GetRoles();
     }
 }

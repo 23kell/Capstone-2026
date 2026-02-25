@@ -487,5 +487,47 @@ namespace DataAccessLayer
 
             return rows;
         }
+
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			01/28/2026
+        /// Summary:			Gets a list of the current systems roles
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		1/28/2026	
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+        public List<string>? SelectRoles()
+        {
+            List<string> _roles = new List<string>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_roles";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        _roles.Add(reader.GetString(0));
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return _roles;
+        }
     }
 }

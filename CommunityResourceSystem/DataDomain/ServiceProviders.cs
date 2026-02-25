@@ -85,6 +85,29 @@ namespace DataDomain
         [StringLength(500, ErrorMessage = "Operating Hours cannot exceed 500 characters")]
         public string OperatingHours { get; set; }
 
+        // Pre-fill Profile Fields (used to auto-populate walk-in period forms)
+        [StringLength(2000, ErrorMessage = "Service Areas cannot exceed 2000 characters")]
+        public string ServiceAreas { get; set; }
+
+        [StringLength(2000, ErrorMessage = "Eligibility Requirements cannot exceed 2000 characters")]
+        public string EligibilityRequirements { get; set; }
+
+        [StringLength(2000, ErrorMessage = "Before Instructions cannot exceed 2000 characters")]
+        public string BeforeInstructions { get; set; }
+
+        [StringLength(2000, ErrorMessage = "During Instructions cannot exceed 2000 characters")]
+        public string DuringInstructions { get; set; }
+
+        [StringLength(2000, ErrorMessage = "After Instructions cannot exceed 2000 characters")]
+        public string AfterInstructions { get; set; }
+
+        public bool OnlineBooking { get; set; }
+        public bool PhoneCheckIn { get; set; }
+        public bool OnlineQueueSystem { get; set; }
+
+        [StringLength(500, ErrorMessage = "Recommended Arrival Window cannot exceed 500 characters")]
+        public string RecommendedArrivalWindow { get; set; }
+
         // Status
         public bool Active { get; set; }
 
@@ -96,6 +119,9 @@ namespace DataDomain
         public ServiceProvider()
         {
             Active = true;
+            OnlineBooking = false;
+            PhoneCheckIn = false;
+            OnlineQueueSystem = false;
             CreatedAt = DateTime.Now;
             UpdatedAt = DateTime.Now;
         }
@@ -116,6 +142,9 @@ namespace DataDomain
             ZipCode = zipCode;
             ServiceType = serviceType;
             Active = true;
+            OnlineBooking = false;
+            PhoneCheckIn = false;
+            OnlineQueueSystem = false;
             CreatedAt = DateTime.Now;
             UpdatedAt = DateTime.Now;
         }
