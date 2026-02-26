@@ -33,7 +33,7 @@ REM Lawson DB Additions: Latest 2026-02-08
 sqlcmd -S localhost -E -i LawsonBrandenburg\LawsonTableBuildFiles.sql
 sqlcmd -S localhost -E -i LawsonBrandenburg\LawsonStoredProceduresBuildFile.sql
 
-REM Cameron Bredberg DB Additions: Latest 2026-02-12
+REM Cameron Bredberg DB Additions: Latest 2026-02-26
 sqlcmd -S localhost -E -i CameronBredberg\course.sql
 
 REM Robert DB Additions: Latest 2026-02-13

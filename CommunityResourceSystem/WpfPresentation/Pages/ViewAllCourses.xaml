@@ -4,16 +4,15 @@
     Created: 2026-01-30
     Summary: A page to display all course in a grid
     Last Updated By: Cameron Bredberg
-    Last Updated: 2026-02-12
-    What Was Changed: Added Summary
+    Last Updated: 2026-02-26
+    What Was Changed: removed enter key functionality from search bar
     </Summary>
 -->
-    <Page x:Class="WpfPresentation.Pages.ViewAllCourses"
+<Page x:Class="WpfPresentation.Pages.ViewAllCourses"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="ViewAllCourses">
@@ -46,13 +45,13 @@
                 <TextBox x:Name="txtSearchCourses" Grid.Column="0" 
                          Height="35" VerticalContentAlignment="Center"
                          FontSize="14" Padding="10,0"
-                         Text="Search by name, type, city, or specialty..."
-                         Foreground="Gray"/>
+                         Text="Search"
+                         Foreground="Gray" />
                 <Button x:Name="btnSearch" Grid.Column="1" 
                         Content="🔍 Search" Width="120" Height="35" 
                         Margin="10,0,0,0"
                         Background="#4682B4" Foreground="White"
-                        FontWeight="Bold"/>
+                        FontWeight="Bold" Click="btnSearch_Click"/>
             </Grid>
         </Border>
         <!-- Filter Controls -->
@@ -73,9 +72,41 @@
 
                 <!-- Filter Label -->
                 <TextBlock Grid.Column="0" Text="Filters:" 
-                           VerticalAlignment="Center" 
-                           FontWeight="Bold" FontSize="12"
-                           Margin="0,0,10,0"/>
+                   VerticalAlignment="Center" 
+                   FontWeight="Bold" FontSize="12"
+                   Margin="0,0,10,0"/>
+
+                <!-- Class Category Filter -->
+                <ComboBox x:Name="cmbCourseCategoryFilter" Grid.Column="1" 
+                  Height="28" VerticalContentAlignment="Center"
+                  FontSize="12" SelectionChanged="cmbCourseCategoryFilter_SelectionChanged">
+                    <ComboBoxItem Content="All Class Categores" IsSelected="True" />
+                    <!-- populate with data -->
+                </ComboBox>
+
+                <!-- Service Provider Filter -->
+                <ComboBox x:Name="cmbServiceProviderFilter" Grid.Column="3" 
+                  Height="28" VerticalContentAlignment="Center"
+                  FontSize="12" SelectionChanged="cmbServiceProviderFilter_SelectionChanged">
+                    <ComboBoxItem Content="All Service Providers" IsSelected="True"/>
+                    <!-- populate with data -->
+                </ComboBox>
+
+                <!-- Status Filter -->
+                <ComboBox x:Name="cmbStatusFilter" Grid.Column="5" 
+                  Height="28" VerticalContentAlignment="Center"
+                  FontSize="12" SelectionChanged="cmbStatusFilter_SelectionChanged">
+                    <ComboBoxItem Content="All Statuses" IsSelected="True"/>
+                    <ComboBoxItem Content="Active Only"/>
+                    <ComboBoxItem Content="Inactive Only"/>
+                </ComboBox>
+
+                <!-- Clear Filters Button -->
+                <Button x:Name="btnClearFilters" Grid.Column="7" 
+                Content="Clear All Filters" Width="80" Height="28" 
+                Foreground="#4682B4" Background="White"
+                BorderBrush="#4682B4" BorderThickness="1"
+                FontWeight="Bold" FontSize="11" Click="btnClearFilters_Click"/>
             </Grid>
         </Border>
 
@@ -87,8 +118,9 @@
                 <ScrollViewer x:Name="scrollCourses" 
                               VerticalScrollBarVisibility="Auto"
                               Visibility="Visible">
-                    <DataGrid x:Name="grdCourseData" ItemsSource="{Binding CourseDisplayItems}" Margin="10" IsReadOnly="True" MouseDoubleClick="GrdCourseData_MouseDoubleClick" >
+                    <DataGrid x:Name="grdCourseData" ItemsSource="{Binding CourseDisplayItems}" Margin="10" IsReadOnly="True" MouseDoubleClick="GrdCourseData_MouseDoubleClick" Loaded="grdCourseData_Loaded" >
                     </DataGrid>
+                    
 
                 </ScrollViewer>
             </Grid>

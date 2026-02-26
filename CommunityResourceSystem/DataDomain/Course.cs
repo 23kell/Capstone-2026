@@ -64,13 +64,13 @@ namespace DataDomain
     /// Created: 2026-01-26
     /// Summary: A View Model for a course that includes the Provider's Name
     /// Last Updated By: Cameron Bredberg
-    /// Last Updated: 2026-01-26
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-02-25
+    /// What Was Changed: Changed to Organization name
     /// </summary>
     public class CourseVM : Course
     {
-        [Display(Name = "Provider Name")]
-        public string ProviderName { get; set; }
+        [Display(Name = "Organization")]
+        public string Organization { get; set; }
     }
 
 

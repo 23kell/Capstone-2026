@@ -599,7 +599,19 @@ namespace WpfPresentation
         /// </summary>
         private void mnuViewAllCourses_Click(object sender, RoutedEventArgs e)
         {
-            FeatureFrame.Navigate(new ViewAllCourses());
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view all courses.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            //// pass the user ID into view all courses
+            FeatureFrame.Navigate(new ViewAllCourses(_accessToken.UserID));
         }
 
         /// <summary>
@@ -824,7 +836,7 @@ namespace WpfPresentation
         if (_accessToken == null)
             {
                 MessageBox.Show(
-                    "Please log in to view your requests.",
+                    "Please log in to view your requests.");
                 return;
             }
             else
@@ -1100,7 +1112,6 @@ namespace WpfPresentation
                 return;
             }
             FeatureFrame.Navigate(new ManageWasteLogPage());
->>>>>>> origin/main
         }
     }
 }
