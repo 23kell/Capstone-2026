@@ -758,8 +758,8 @@ namespace WpfPresentation
             {
                 FeatureFrame.Navigate(new MeetingList(_accessToken));
             }
-		}
-		
+        }
+
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 02/13/2026
@@ -785,8 +785,14 @@ namespace WpfPresentation
             }
             else
             {
-				FeatureFrame.Navigate(new SelectUsersAdminPage());
+                FeatureFrame.Navigate(new SelectUsersAdminPage());
             }
+        }
+
+            private void mnuAccountRecovery_Click(object sender, RoutedEventArgs e)
+            {
+            ModalHost.Content = new AccountRecoveryControl(new PasswordResetTokenManager());
+            ModalHost.Visibility = Visibility.Visible;
         }
     }
 }

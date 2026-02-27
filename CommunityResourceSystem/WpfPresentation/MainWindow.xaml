@@ -60,6 +60,10 @@
             <MenuItem x:Name="mnuHelp" Header="Help">
                 <MenuItem x:Name="mnuAbout" Header="About" Click="mnuAbout_Click" />
                 <MenuItem x:Name="mnuContactUs" Header="Contact Us" Click="mnuContactUs_Click" />
+                <MenuItem x:Name="mnuAccountRecovery"
+                            Header="Account Recovery" 
+                            Click="mnuAccountRecovery_Click" />
+                
             </MenuItem>
             <MenuItem x:Name="mnuSupport" Header="Support">
                 <MenuItem x:Name="mnuDonation" Header="My Donation" Click="mnuDonation_Click" />
@@ -289,5 +293,10 @@
                 <TextBlock Text="Welcome. Please log in to continue." Foreground="#555555"/>
             </StatusBarItem>
         </StatusBar>
+        <!-- Account Recovery Overlay -->
+        <ContentControl x:Name="ModalHost"
+                Grid.RowSpan="6"
+                Visibility="Collapsed"
+                Panel.ZIndex="999"/>
     </Grid>
 </Window>

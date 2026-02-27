@@ -114,5 +114,11 @@ namespace WpfPresentation.Pages
                 e.Handled = true;
             }
         }
+
+        private void forgotPassword_Click(object sender, RoutedEventArgs e)
+        {
+            ModalHost.Content = new AccountRecoveryControl(new PasswordResetTokenManager());
+            ModalHost.Visibility = Visibility.Visible;
+        }
     }
 }
