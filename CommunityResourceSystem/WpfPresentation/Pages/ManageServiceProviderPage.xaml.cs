@@ -244,6 +244,16 @@ namespace WpfPresentation.Pages
             txtWebsite.Text = _originalProvider.Website;
             txtOperatingHours.Text = _originalProvider.OperatingHours;
             txtDescription.Text = _originalProvider.Description;
+            // Pre-fill profile fields
+            txtServiceAreas.Text = _originalProvider.ServiceAreas ?? "";
+            txtEligibilityRequirements.Text = _originalProvider.EligibilityRequirements ?? "";
+            txtBeforeInstructions.Text = _originalProvider.BeforeInstructions ?? "";
+            txtDuringInstructions.Text = _originalProvider.DuringInstructions ?? "";
+            txtAfterInstructions.Text = _originalProvider.AfterInstructions ?? "";
+            chkOnlineBooking.IsChecked = _originalProvider.OnlineBooking;
+            chkPhoneCheckIn.IsChecked = _originalProvider.PhoneCheckIn;
+            chkOnlineQueueSystem.IsChecked = _originalProvider.OnlineQueueSystem;
+            txtRecommendedArrivalWindow.Text = _originalProvider.RecommendedArrivalWindow ?? "";
         }
 
         // ==================== FIELD CHANGE TRACKING ====================
@@ -333,7 +343,16 @@ namespace WpfPresentation.Pages
                     ServiceType = GetSelectedComboBoxText(cmbServiceType),
                     Description = txtDescription.Text.Trim(),
                     Website = txtWebsite.Text.Trim(),
-                    OperatingHours = txtOperatingHours.Text.Trim()
+                    OperatingHours = txtOperatingHours.Text.Trim(),
+                    ServiceAreas = txtServiceAreas.Text.Trim(),
+                    EligibilityRequirements = txtEligibilityRequirements.Text.Trim(),
+                    BeforeInstructions = txtBeforeInstructions.Text.Trim(),
+                    DuringInstructions = txtDuringInstructions.Text.Trim(),
+                    AfterInstructions = txtAfterInstructions.Text.Trim(),
+                    OnlineBooking = chkOnlineBooking.IsChecked ?? false,
+                    PhoneCheckIn = chkPhoneCheckIn.IsChecked ?? false,
+                    OnlineQueueSystem = chkOnlineQueueSystem.IsChecked ?? false,
+                    RecommendedArrivalWindow = txtRecommendedArrivalWindow.Text.Trim(),
                 };
 
                 var createdProvider = _serviceProviderManager.CreateServiceProvider(serviceProvider);
@@ -415,6 +434,15 @@ namespace WpfPresentation.Pages
                     Description = txtDescription.Text.Trim(),
                     Website = txtWebsite.Text.Trim(),
                     OperatingHours = txtOperatingHours.Text.Trim(),
+                    ServiceAreas = txtServiceAreas.Text.Trim(),
+                    EligibilityRequirements = txtEligibilityRequirements.Text.Trim(),
+                    BeforeInstructions = txtBeforeInstructions.Text.Trim(),
+                    DuringInstructions = txtDuringInstructions.Text.Trim(),
+                    AfterInstructions = txtAfterInstructions.Text.Trim(),
+                    OnlineBooking = chkOnlineBooking.IsChecked ?? false,
+                    PhoneCheckIn = chkPhoneCheckIn.IsChecked ?? false,
+                    OnlineQueueSystem = chkOnlineQueueSystem.IsChecked ?? false,
+                    RecommendedArrivalWindow = txtRecommendedArrivalWindow.Text.Trim(),
                     Active = _originalProvider.Active
                 };
 

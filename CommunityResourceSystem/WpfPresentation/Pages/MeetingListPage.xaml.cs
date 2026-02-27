@@ -50,11 +50,42 @@ namespace WpfPresentation.Pages
             _meetings = new List<Meeting>();
             _dataButtons = new List<Button>();
             _accessToken = accessToken;
+            AddFilterOptions();
         }
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             RefreshActiveMeetingData();
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/20/2026
+        /// Summary: Adds options to filters
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/20/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void AddFilterOptions()
+        {
+            // Clearing any old filter options
+            cboFirstFilter.Items.Clear();
+            cboSecondFilter.Items.Clear();
+            try
+            {
+                List<string> meetingTypes = _meetingManager.GetAllMeetingTypes();
+                for (int i = 0; i < meetingTypes.Count; i++)
+                {
+                    ComboBoxItem item = new ComboBoxItem();
+                    item.Content = meetingTypes[i];
+                    cboFirstFilter.Items.Add(item);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Windows.MessageBox.Show("Failed to add options to filters\n\n" + ex.Message);
+            }
+
         }
 
         /// <summary>
@@ -94,9 +125,9 @@ namespace WpfPresentation.Pages
                 grdMeeting.Children.Add(child);
             }
             grdMeeting.RowDefinitions.Add(headerRow);
-            if(_meetings.Count > 0)
+            if (meetings.Count > 0)
             {
-                for (int row = 1; row <= _meetings.Count; row++)
+                for (int row = 1; row <= meetings.Count; row++)
                 {
                     grdMeeting.RowDefinitions.Add(new RowDefinition
                     {
@@ -104,7 +135,7 @@ namespace WpfPresentation.Pages
                     });
                     Label nameLabel = new Label
                     {
-                        Content = _meetings[row - 1].MeetingName,
+                        Content = meetings[row - 1].MeetingName,
                         BorderBrush = Brushes.Black,
                         BorderThickness = new Thickness(0, 0, 0, 1)
                     };
@@ -114,7 +145,7 @@ namespace WpfPresentation.Pages
 
                     Label groupLabel = new Label
                     {
-                        Content = _meetings[row - 1].MeetingType,
+                        Content = meetings[row - 1].MeetingType,
                         BorderBrush = Brushes.Black,
                         BorderThickness = new Thickness(1, 0, 1, 1)
                     };
@@ -124,7 +155,7 @@ namespace WpfPresentation.Pages
 
                     Label descriptionLabel = new Label
                     {
-                        Content = _meetings[row - 1].MeetingDescription,
+                        Content = meetings[row - 1].MeetingDescription,
                         BorderBrush = Brushes.Black,
                         BorderThickness = new Thickness(0, 0, 0, 1)
                     };
@@ -134,7 +165,7 @@ namespace WpfPresentation.Pages
 
                     Label frequencyLabel = new Label
                     {
-                        Content = _meetings[row - 1].MeetingFrequency,
+                        Content = meetings[row - 1].MeetingFrequency,
                         BorderBrush = Brushes.Black,
                         BorderThickness = new Thickness(1, 0, 1, 1)
                     };
@@ -144,7 +175,7 @@ namespace WpfPresentation.Pages
 
                     Label locationLabel = new Label
                     {
-                        Content = _meetings[row - 1].MeetingAddress,
+                        Content = meetings[row - 1].MeetingAddress,
                         BorderBrush = Brushes.Black,
                         BorderThickness = new Thickness(0, 0, 0, 1)
                     };
@@ -154,7 +185,7 @@ namespace WpfPresentation.Pages
 
                     Label timeLabel = new Label
                     {
-                        Content = (_meetings[row - 1].EndTime - _meetings[row - 1].StartTime).TotalMinutes.ToString() + "min",
+                        Content = (meetings[row - 1].EndTime - meetings[row - 1].StartTime).TotalMinutes.ToString() + "min",
                         BorderBrush = Brushes.Black,
                         BorderThickness = new Thickness(1, 0, 1, 1)
                     };
@@ -165,7 +196,7 @@ namespace WpfPresentation.Pages
                     Button viewDetailsButton = new Button
                     {
                         Content = "View Details",
-                        Tag = _meetings[row - 1].MeetingID,
+                        Tag = meetings[row - 1].MeetingID,
                         Margin = new Thickness(10, 0, 10, 0)
                     };
                     viewDetailsButton.Click += DynamicViewDetailsButton_Click;
@@ -184,7 +215,7 @@ namespace WpfPresentation.Pages
                     Button viewAnnouncementsButton = new Button
                     {
                         Content = "View Announcements",
-                        Tag = _meetings[row - 1].MeetingID,
+                        Tag = meetings[row - 1].MeetingID,
                         HorizontalAlignment = HorizontalAlignment.Center,
                         Margin = new Thickness(10, 0, 10, 0)
                     };
@@ -201,7 +232,7 @@ namespace WpfPresentation.Pages
                     Grid.SetRow(viewAnnouncementsLabel, row);
                     grdMeeting.Children.Add(viewAnnouncementsLabel);
                 }
-            } 
+            }
             else
             {
                 grdMeeting.RowDefinitions.Add(new RowDefinition
@@ -218,7 +249,7 @@ namespace WpfPresentation.Pages
                 Grid.SetColumnSpan(noDataLabel, 8);
                 grdMeeting.Children.Add(noDataLabel);
             }
-           
+
         }
 
         /// <summary>
@@ -232,11 +263,11 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void DynamicViewDetailsButton_Click(object sender, RoutedEventArgs e)
         {
-            if(sender is Button btn)
+            if (sender is Button btn)
             {
                 foreach (var button in _dataButtons)
                 {
-                    if(button.Tag == btn.Tag)
+                    if (button.Tag == btn.Tag)
                     {
                         foreach (var meeting in _meetings)
                         {
@@ -270,7 +301,7 @@ namespace WpfPresentation.Pages
                     {
                         foreach (var meeting in _meetings)
                         {
-                            if(meeting.MeetingID == (int)button.Tag)
+                            if (meeting.MeetingID == (int)button.Tag)
                             {
                                 // Not necessary, just shows that the meeting can be passed in to something
                                 System.Windows.MessageBox.Show("View Announcements for meeting: " + meeting.MeetingID);
@@ -280,6 +311,102 @@ namespace WpfPresentation.Pages
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/20/2026
+        /// Summary: Event handler for when someone selects a meeting type to sort by
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/20/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void cboFirstFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // e.Source is System.Windows.Controls.ComboBox // checks to see if it was the user that made the change
+            if (e.Source is System.Windows.Controls.ComboBox)
+            {
+                try
+                {
+                    cboSecondFilter.Items.Clear();
+                    ComboBoxItem firstItem = new ComboBoxItem
+                    {
+                        Content = "Date(Soonest to Furthest)"
+                    };
+                    cboSecondFilter.Items.Add(firstItem);
+                    ComboBoxItem secondItem = new ComboBoxItem
+                    {
+                        Content = "Date(Furthest to Soonest)"
+                    };
+                    cboSecondFilter.Items.Add(secondItem);
+                    cboSecondFilter.SelectedItem = firstItem;
+                }
+                catch (Exception ex)
+                {
+                    System.Windows.MessageBox.Show("Failed to filter meeting\n\n" + ex.Message);
+                }
+            }
+        }
+
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/20/2026
+        /// Summary: Event handler for when someone selects how to sort a meeting type
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/20/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void cboSecondFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // e.Source is System.Windows.Controls.ComboBox // checks to see if it was the user that made the change
+            if (e.Source is System.Windows.Controls.ComboBox && cboSecondFilter.SelectedItem != null)
+            {
+                if(cboFirstFilter.SelectedIndex >= 0)
+                {
+                    try
+                    {
+                        List<Meeting> sortedByType = _meetingManager.SortMeetingsByTypeThenNameAToZ(_meetings, ((ComboBoxItem)cboFirstFilter.SelectedItem).Content.ToString());
+                        if (sortedByType.Count == 0)
+                        {
+                            FillDataGrid(sortedByType);
+                        }
+                        else
+                        {
+                            List<Meeting> sortedByDate = new List<Meeting>();
+                            if (((ComboBoxItem)cboSecondFilter.SelectedItem).Content.ToString().Equals("Date(Soonest to Furthest)"))
+                            {
+                                sortedByDate = _meetingManager.SortMeetingsByDateAscending(sortedByType);
+                            }
+                            else if (((ComboBoxItem)cboSecondFilter.SelectedItem).Content.ToString().Equals("Date(Furthest to Soonest)"))
+                            {
+                                sortedByDate = _meetingManager.SortMeetingsByDateDescending(sortedByType);
+                            }
+                            FillDataGrid(sortedByDate);
+                        }
+
+                    }
+                    catch (Exception ex)
+                    {
+                        System.Windows.MessageBox.Show("Failed to filter meeting\n\n" + ex.Message);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/20/2026
+        /// Summary: Clears any filters on the meetings and refills the data grid
+        ///             with the unsorted list of meetings
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/20/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnClearFilters_Click(object sender, RoutedEventArgs e)
+        {
+            AddFilterOptions();
+            FillDataGrid(_meetings);
         }
     }
 }

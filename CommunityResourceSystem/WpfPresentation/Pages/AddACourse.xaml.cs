@@ -1,20 +1,9 @@
 ﻿using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace WpfPresentation.Pages
 {
@@ -30,50 +19,43 @@ namespace WpfPresentation.Pages
     {
         private ICourseManager _courseManager;
         private IServiceProviderManager _seviceProviderManager;
-        private string _userID;
-
-        /// <summary>
-        /// Creator: Cameron Bredberg
-        /// Created: 2026-02-04
-        /// Summary: Set's the user ID to the current user id
-        /// Last Updated By: Cameron Bredberg
-        /// Last Updated: 2026-02-04
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        public string CurrentUserId
-        {
-            set { _userID = value; }
-        }
+        private string _currentUserID;
+        private Course _course;
 
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-01-26
         /// Summary: Sets the user id and initialized the page
         /// Last Updated By: Cameron Bredberg
-        /// Last Updated: 2026-02-12
-        /// What Was Changed: Set userID to userID
+        /// Last Updated: 2026-02-19
+        /// What Was Changed: added Course curse = null
         /// </summary>
-        /// <param name="userID"></param>
         public AddACourse(string userID)
         {
-             _userID = userID;
+            _currentUserID = userID;
+            _courseManager = new CourseManager();
+            _seviceProviderManager = new ServiceProviderManager();
             InitializeComponent();
         }
 
         /// <summary>
         /// Creator: Cameron Bredberg
-        /// Created: 2026-01-29
-        /// Summary: Focused the mouse on the Course Name text box when the page loads
+        /// Created: 2026-02-17
+        /// Summary: Sets the user id, course to be edited and initializes the page
         /// Last Updated By: Cameron Bredberg
-        /// Last Updated: 2026-02-12
-        /// What Was Changed: Added comments
+        /// Last Updated: 2026-02-17
+        /// What Was Changed: Initial Creation
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        private void Page_Loaded(object sender, RoutedEventArgs e)
+        public AddACourse(string userID, Course course)
         {
-            txtCourseName.Focus();
+            _course = course;
+            _currentUserID = userID;
+            _courseManager = new CourseManager();
+            _seviceProviderManager = new ServiceProviderManager();
+
+            InitializeComponent();
         }
+
 
         /// <summary>
         /// Creator: Cameron Bredberg
@@ -83,15 +65,14 @@ namespace WpfPresentation.Pages
         /// Last Updated: 2026-02-04
         /// What Was Changed: Moved validate input to it's own method
         /// </summary>
-        /// 
-        private void btnSubmit_Click_1(object sender, RoutedEventArgs e)
+        private void btnSubmit_Click(object sender, RoutedEventArgs e)
         {
             Course course = new Course();
             _courseManager = new CourseManager();
             _seviceProviderManager = new ServiceProviderManager();
             List<ServiceProvider> _serviceProviders;
 
-            if(string.IsNullOrWhiteSpace(_userID))
+            if (string.IsNullOrWhiteSpace(_currentUserID))
             {
                 MessageBox.Show(
                     $"Error:\n\n User ID Not Found",
@@ -100,11 +81,12 @@ namespace WpfPresentation.Pages
                     MessageBoxImage.Error);
                 return;
             }
-            // get service provider IDs
+
+            // get service provider IDs needs to be changes
             try
             {
-                //MessageBox.Show(_userID);
-                _serviceProviders =  _seviceProviderManager.GetServiceProvidersByUserId(_userID);
+                //MessageBox.Show(_currentUserID);
+                _serviceProviders = _seviceProviderManager.GetServiceProvidersByUserId(_currentUserID);
                 course.ServiceProviderID = _serviceProviders[0].ProviderID;
             }
             catch (Exception ex)
@@ -120,11 +102,11 @@ namespace WpfPresentation.Pages
                     this.NavigationService.GoBack();
                 }
             }
-            
-            course.CourseName = txtCourseName.Text;
-            course.CourseCategory = txtCourseCategory.Text;
-            course.CourseDescription = txtCourseDescription.Text;
-            course.CourseSyllabus = txtCourseSyllabus.Text;
+
+            course.CourseName = txtCourseName.Text.Trim();
+            course.CourseCategory = txtCourseCategory.Text.Trim();
+            course.CourseDescription = txtCourseDescription.Text.Trim();
+            course.CourseSyllabus = txtCourseSyllabus.Text.Trim();
 
             ValidateInput(course);
 
@@ -133,17 +115,24 @@ namespace WpfPresentation.Pages
                 if (_courseManager.AddNewCourse(course))
                 {
                     MessageBox.Show("Course Added.");
-                    NavigationService.Navigate(new ViewAllCourses());
-                    //(new ViewAllCourses());
+                    NavigationService.Navigate(new ViewAllCourses(_currentUserID));
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
-
-
         }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-17
+        /// Summary: This method loads the information of the course to be updated
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-17
+        /// What Was Changed: Initial creation
+        /// </summary>
+
 
         /// <summary>
         /// Creator: Cameron Bredberg
@@ -165,7 +154,6 @@ namespace WpfPresentation.Pages
                 try
                 {
                     course.CourseCredits = Int32.Parse(txtCourseCredits.Text);
-
                 }
                 catch (Exception ex)
                 {
@@ -191,9 +179,27 @@ namespace WpfPresentation.Pages
                 MessageBox.Show("Course syllabus cannot be empty");
                 return;
             }
+        } // end validateInput
 
 
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-17
+        /// Summary: This method takes the use back to the previous page if it can. 
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-20
+        /// What Was Changed: added back navigation
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.NavigationService.CanGoBack)
+            {
+                this.NavigationService.GoBack();
+            }
         }
 
+        // have provider ID passed in instead of UserID
     }
 }

@@ -41,6 +41,29 @@ namespace DataAccessInterfaces
         List<Course> GetAllCourses();
 
         /// <summary>
+        /// Created: 2026-02-22
+        /// Summary: get list of active courses
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-22
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        List<Course> GetAllActiveCourses();
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-21
+        /// Summary: filter's course list by a specifies input
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-21
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        List<Course> FilterCourses(string serviceProviderID = null,
+                                   string courseName = null,
+                                   string courseCategory = null,
+                                   string searchText = null);
+
+
+        /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-01-26
         /// Summary: Uses the unique course ID to search 
@@ -52,5 +75,52 @@ namespace DataAccessInterfaces
         /// <param name="id"></param>
         /// <returns></returns>
         Course GetCourseByID(int id);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-17
+        /// Summary: Uses the unique course ID to update a course's details
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-17
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="oldCOurse"></param>
+        /// <param name="newCourse"></param>
+        /// <returns></returns>
+        int UpdateCourseByID(Course oldCourse, Course newCourse);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-19
+        /// Summary: gets and returns all of the courses for a user's id
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-19
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns></returns>
+        List<Course> GetCourseListByUserID(int userId);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-20
+        /// Summary: deactivates a course by the course's id
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-20
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        int DeactivateCourseByID(int id);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-21
+        /// Summary: reactivates a course by the course's id
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-21
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        int ReactivateCourseByID(int id);
     }
 }
