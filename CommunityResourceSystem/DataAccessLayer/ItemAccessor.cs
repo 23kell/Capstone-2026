@@ -136,6 +136,64 @@ namespace DataAccessLayer
             }
             return ids;
         }
+
+        /// <summary>
+        /// Creator: Asle Hagen, Caspian Wilson
+        /// Created: 2/27/2026
+        /// Summary: Alternate for getallitems, gets them in a different order to correspond with a stored procedure.
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 2/27/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+
+        public List<string> GetAllItemIDs()
+        {
+            List<string> items = new List<string>();
+
+            // ADO.NET needs a connection
+            var conn = DBConnection.GetConnection();
+
+            // next, we need command
+            var cmdText = "sp_select_all_item_ids";
+
+            // create a command object from the connection and command text 
+            var cmd = new SqlCommand(cmdText, conn);
+
+            //set the command type 
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            // we need to open a connection, execute the command 
+
+            // and capture the results in a try block
+            try
+            {
+                // open connection 
+                conn.Open();
+
+                // execute the command and capture the results
+                // returns select query from database
+                var reader = cmd.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        items.Add(reader.GetString(0));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            finally
+            {
+                // close connection
+                conn.Close();
+            }
+            return items;
+        }
     }
 }
 

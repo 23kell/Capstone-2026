@@ -159,5 +159,30 @@ namespace LogicLayer
             var results = items.Where(i => i.ItemTypeID.Equals(itemType)).ToList();
             return results;
         }
+
+        /// <summary>
+        /// Creator: Asle Hagen, Caspian Wilson
+        /// Created: 2/27/2026
+        /// Summary: Alternate for getallitems, gets them in a different order to correspond with a stored procedure.
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 2/27/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        public List<string> GetAllItemIDs()
+        {
+            List<string> items = null;
+            try
+            {
+                items = _itemAccessor.GetAllItemIDs();
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("List Not Found." + ex);
+            }
+
+            return items;
+        }
+
     }
 }

@@ -1197,6 +1197,35 @@ private void SetUpUI()
             FeatureFrame.Navigate(new ManageWasteLogPage());
         }
 
+        ///<summary>
+        /// Creator: Edward Mkeown, Caspian Wilson
+        /// Created: 02/12/2026
+        /// Summary: This method checks to see if you are logged in first
+        /// then it will direct you to the Receiving Record list if you have proper credentials.
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 
+        /// Changes: LogOut Initial Creation.
+        /// </summary>
+        private void mnuViewReceivingRecordList_Click(object sender, RoutedEventArgs e)
+        {
+            /// Note: This code snippet was originally written by Edward McKeown on 01/31/2026, and modified by Caspian on 02/12/2026
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Login required to view ",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            MessageBox.Show(
+                "Authentication Validated",
+                "Receiving Record List Access Permitted",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            FeatureFrame.Navigate(new ReceivingRecordList(_accessToken));
+        }
+
         /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 02/20/2026
