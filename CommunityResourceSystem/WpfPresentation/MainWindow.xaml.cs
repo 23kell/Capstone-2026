@@ -1113,5 +1113,31 @@ namespace WpfPresentation
             }
             FeatureFrame.Navigate(new ManageWasteLogPage());
         }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/20/2026
+        /// Summary: Navigates to the AcceptedDonationList page to view items
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 02/20/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuAcceptedDonationList_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view items.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new AcceptedDonationList(_accessToken));
+            }
+        }
     }
 }

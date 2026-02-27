@@ -14,10 +14,24 @@ namespace DataAccessInterfaces
     /// Last Updated By: Asle Hagen
     /// Last Updated: 1/29/2026
     /// What was Changed: Initial Creation and creation of GetAllItems
+    /// Last Updated: 2/27/2026
+    /// What was Changed: Created SelectItemTypeNames
     /// </summary>
     public interface IItemAccessor
     {
         public List<Item> GetAllItems();
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/25/2026
+        /// Summary: Returns all unique ItemTypeIDs in the database
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 02/25/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>A list of all ItemTypeIDs</returns>
+        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
+        List<string> SelectItemTypeNames();
 
     }
 }

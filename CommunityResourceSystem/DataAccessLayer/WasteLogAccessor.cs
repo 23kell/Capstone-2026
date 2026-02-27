@@ -153,7 +153,7 @@ namespace DataAccessLayer
         {
             List<Item> items = new List<Item>();
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_select_all_items";
+            var cmdText = "sp_select_all_items_for_create_waste_log";
             var cmd = new Microsoft.Data.SqlClient.SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             try

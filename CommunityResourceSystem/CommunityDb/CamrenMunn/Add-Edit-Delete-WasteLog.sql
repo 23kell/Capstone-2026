@@ -162,9 +162,9 @@ Last Updated: 2/12/2026
 What Was Changed: Initial Creation
 */
 
-PRINT "creating sp_select_all_items"
+PRINT "creating sp_select_all_items_for_create_waste_log"
 GO
- CREATE PROCEDURE [dbo].[sp_select_all_items]
+ CREATE PROCEDURE [dbo].[sp_select_all_items_for_create_waste_log]
    AS
    BEGIN
        SELECT ItemID, ItemLocationID, Weight, Fragile, ItemTypeID, 

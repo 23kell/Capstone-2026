@@ -22,7 +22,8 @@ namespace DataAccessFakes
     
     public class ItemAccessorFake : IItemAccessor
     {
-        List<Item> _itemList = new List<Item>();
+        public List<Item> _itemList = new List<Item>();
+        public List<string> _itemTypes;
 
 
 
@@ -66,9 +67,10 @@ namespace DataAccessFakes
                 QtyReserved = 4,
                 ItemImage = null
             });
-
-            
-
+            _itemTypes = new List<string>();
+            _itemTypes.Add("Test1");
+            _itemTypes.Add("Test2");
+            _itemTypes.Add("Test3");
         }
 
         /// <Summary>
@@ -86,8 +88,19 @@ namespace DataAccessFakes
             return items;
         }
 
-
-        
-        
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/25/2026
+        /// Summary: Mocks the connection with the db and
+        ///          returns _itemTypes
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 02/25/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>A list of ItemTypeIDs as strings</returns>
+        public List<string> SelectItemTypeNames()
+        {
+            return _itemTypes;
+        }
     }
 }

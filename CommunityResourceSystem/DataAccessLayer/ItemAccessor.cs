@@ -95,9 +95,47 @@ namespace DataAccessLayer
             return items;
         }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/25/2026
+        /// Summary: Returns all unique ItemTypeIDs in the database
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 02/25/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>A list of all ItemTypeIDs</returns>
+        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
+        public List<string> SelectItemTypeNames()
+        {
+            List<string> ids = new List<string>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_item_type_names";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
 
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
 
-        
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        ids.Add(reader.GetString(0));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return ids;
+        }
     }
 }
 
