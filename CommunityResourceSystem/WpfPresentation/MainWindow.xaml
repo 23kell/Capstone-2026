@@ -3,9 +3,10 @@
      Creator: Edward McKeown
      Created: 01/16/2026
      Summary: This is the MainWindow.xaml, where all desktop applications begin
-     Last Updated By: Edward McKeown
-     Last Updated: 02/13/2026
-     What was Changed: Added homepage and fixed some errors.
+     Last Updated By: Yahya Halim
+     Last Updated: 02/15/2026
+     What was Changed: Added Emoji.Wpf to buttons and enhanced button styling
+     Fixed: Button visual design with emojis and modern styling
     </summary>
 -->
 <Window x:Name="Community_Support_System" x:Class="WpfPresentation.MainWindow"
@@ -14,23 +15,129 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfPresentation"
+        xmlns:controls="clr-namespace:WpfPresentation.Controls"
+        xmlns:emoji="clr-namespace:Emoji.Wpf;assembly=Emoji.Wpf"
         mc:Ignorable="d"
         Title="Community Support System" Height="700" Width="1100" WindowStartupLocation="CenterScreen" 
         MinWidth="1024" Loaded="Window_Loaded" Closing="Window_Closing">
+
+    <!-- Window Resources for Button Styles -->
+    <Window.Resources>
+        <!-- Modern Button Style with Emoji Support -->
+        <Style x:Key="ModernNavButton" TargetType="Button">
+            <Setter Property="Width" Value="110"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Background" Value="#E8F4F8"/>
+            <Setter Property="BorderBrush" Value="#4A90A4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter x:Name="contentPresenter"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            RecognizesAccessKey="True"
+                                            SnapsToDevicePixels="True"
+                                            Margin="8,4"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#D4EAF2"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#2C5F6F"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#4A90A4" BlurRadius="5" Opacity="0.3" ShadowDepth="2"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#B5D1DD"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#1E3F4A"/>
+                                <Setter TargetName="border" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.98" ScaleY="0.98"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Search Button Style -->
+        <Style x:Key="SearchButtonStyle" TargetType="Button" BasedOn="{StaticResource ModernNavButton}">
+            <Setter Property="Width" Value="60"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Background" Value="#5AA3B8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="#4A90A4"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter x:Name="contentPresenter"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            RecognizesAccessKey="True"
+                                            SnapsToDevicePixels="True"
+                                            Margin="4,2"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#4A90A4"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3A7080"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Login Button Style -->
+        <Style x:Key="LoginButtonStyle" TargetType="Button" BasedOn="{StaticResource SearchButtonStyle}">
+            <Setter Property="Background" Value="#2C5F6F"/>
+            <Setter Property="Width" Value="65"/>
+        </Style>
+
+        <!-- Emoji Style for TextBlock -->
+        <Style x:Key="EmojiTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI Emoji"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
     <Grid>
         <!-- Main Window Grid -->
         <Grid.RowDefinitions>
-            <RowDefinition Height="25" />
-            <RowDefinition Height="70" />
-            <RowDefinition Height="55" />
-            <RowDefinition  />
+            <RowDefinition x:Name="menuRow" Height="25" />
+            <RowDefinition x:Name="headerRow" Height="70" />
+            <RowDefinition x:Name="navRow" Height="65" />
+            <RowDefinition Height="*"  />
             <!-- tabset -->
-            <RowDefinition Height="45" />
-            <RowDefinition Height="20" />
+            <RowDefinition x:Name="tabsetRow" Height="45" />
+            <RowDefinition x:Name="statusRow" Height="20" />
         </Grid.RowDefinitions>
 
         <!-- Menu Bar -->
-        <Menu Grid.Row="0" Padding="20 3" Background="#F0F0F0">
+        <Menu x:Name="mainMenu" Grid.Row="0" Padding="20 3" Background="#F0F0F0">
             <MenuItem x:Name="mnuFile" Header="File">
                 <MenuItem x:Name="mnuServiceAreaList" Header="Service Areas" Click="mnuServiceAreaList_Click" />
                 <MenuItem x:Name="mnuCreateServiceArea" Header="Create a Service Area" Click="mnuCreateServiceArea_Click" />
@@ -62,12 +169,12 @@
             <MenuItem x:Name="mnuSupport" Header="Support">
                 <MenuItem x:Name="mnuDonation" Header="My Donation" Click="mnuDonation_Click" />
                 <MenuItem x:Name="mnuBan" Header="User Banned" Click="mnuBan_Click" />
+                <MenuItem x:Name="mnuDonationApproval" Header="Donation Approval" Click="mnuDonationApproval_Click" />
             </MenuItem>
-            
         </Menu>
 
         <!-- Header Area with Title and Account Info -->
-        <Grid Grid.Row="1" Background="#4A90A4">
+        <Grid x:Name="headerGrid" Grid.Row="1" Background="#4A90A4" Margin="-10,0,10,0">
             <Grid.RowDefinitions>
                 <RowDefinition />
             </Grid.RowDefinitions>
@@ -77,43 +184,54 @@
             </Grid.ColumnDefinitions>
 
             <!-- Banner/Title Area -->
-            <Border Grid.Column="0" BorderBrush="#2C5F6F" BorderThickness="0,0,1,0" Padding="5">
-                <Label x:Name="lblGreeting" Content="Community Support System." 
-                       FontSize="28" FontWeight="Bold" Foreground="White"
-                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Border Grid.Column="0" BorderBrush="#2C5F6F" BorderThickness="0,0,1,0" Padding="5" HorizontalAlignment="Left" Width="800">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="🤝" Style="{StaticResource EmojiTextStyle}" FontSize="32" Margin="0,0,10,0"/>
+                    <Label x:Name="lblGreeting" Content="Community Support System" 
+                           FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Left"
+                           />
+                </StackPanel>
             </Border>
 
             <!-- Account Settings Area -->
-            <Border Grid.Column="1" Background="#5AA3B8" Padding="10 5 10 5">
-                <Grid>
+            <Border Background="#5AA3B8" Padding="10 5 10 5" Margin="0,0,-10,-7" Grid.Column="1" HorizontalAlignment="Right" Width="310">
+                <Grid HorizontalAlignment="Right" Width="270">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="24"/>
                         <RowDefinition />
                     </Grid.RowDefinitions>
 
-                    <Label x:Name="lblAccountSettings" Grid.Row="0" FontSize="12" 
-                           Content="Accounts, Settings, &amp; Info" 
-                           HorizontalAlignment="Left" Foreground="Black"
-                           FontWeight="Bold" Grid.ColumnSpan="2" Margin="61,0,0,0"/>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="61,0,0,0" Width="182">
+                        <TextBlock Text="⚙️" Style="{StaticResource EmojiTextStyle}" FontSize="14" Margin="0,2,5,0"/>
+                        <Label x:Name="lblAccountSettings" FontSize="12" 
+                               Content="Accounts, Settings, &amp; Info" 
+                               Foreground="Black" FontWeight="Bold"/>
+                    </StackPanel>
 
                     <StackPanel Grid.Row="1" Orientation="Horizontal" 
-                                HorizontalAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2">
-                        <TextBox x:Name="txtSearch" Width="150" Height="20" 
-                                 VerticalContentAlignment="Center" Margin="0,0,5,0"/>
+                                HorizontalAlignment="Left" VerticalAlignment="Center" Height="38" Width="315">
+                        <TextBox x:Name="txtSearch" Width="108" Height="28" 
+                                 VerticalContentAlignment="Center"
+                                 BorderBrush="#CCCCCC" BorderThickness="1" />
                         <Button x:Name="btnSearch" Content="Search" Click="btnSearch_Click" 
-                                Width="60" Height="20" Margin="0,0,5,0"/>
-                        <Button x:Name="btnLogin" Content="Login" Click="btnLogin_Click"
-                                Width="60" Height="20" FontWeight="Bold"/>
+                                Style="{StaticResource SearchButtonStyle}"/>
+                        <Button x:Name="btnLogin" Click="btnLogin_Click"
+                                Style="{StaticResource LoginButtonStyle}" Width="85">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🔑" Style="{StaticResource EmojiTextStyle}" FontSize="14" Margin="0,0,5,0"/>
+                                <TextBlock Text="Login" Width="37"/>
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
                 </Grid>
             </Border>
         </Grid>
 
         <!-- Navigation Buttons -->
-        <Border Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="0,1,0,1" Background="White">
+        <Border x:Name="navBar" Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="0,1,0,1" Background="White">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition />
@@ -121,85 +239,126 @@
                     <ColumnDefinition />
                     <ColumnDefinition />
                     <ColumnDefinition />
-                    <ColumnDefinition />
+                    <ColumnDefinition Width="180" />
+                    <!-- Increased width to accommodate notification center -->
                 </Grid.ColumnDefinitions>
 
                 <Button x:Name="btnClient" Grid.Column="0" Click="btnForClients_Click" 
-                    Width="100" Height="40" Margin="5" 
-                    Background="#E8F4F8" BorderBrush="#4A90A4">
-                    <TextBlock Text="For&#x0a;Clients" TextAlignment="Center" TextWrapping="Wrap"/>
+                        Style="{StaticResource ModernNavButton}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="👥" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="For&#x0a;Clients" TextAlignment="Center" LineHeight="18"/>
+                    </StackPanel>
                 </Button>
 
                 <Button x:Name="btnServices" Grid.Column="1" Click="btnServices_Click" 
-                    Width="100" Height="40" Margin="5" 
-                    Background="#E8F4F8" BorderBrush="#4A90A4">
-                    <TextBlock Text="Nearby&#x0a;Services" TextAlignment="Center" TextWrapping="Wrap"/>
+                        Style="{StaticResource ModernNavButton}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="📍" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Nearby&#x0a;Services" TextAlignment="Center" LineHeight="18"/>
+                    </StackPanel>
                 </Button>
 
                 <Button x:Name="btnDonate" Grid.Column="2" Click="btnDonate_Click" 
-                    Width="100" Height="40" Margin="5" 
-                    Background="#E8F4F8" BorderBrush="#4A90A4">
-                    <TextBlock Text="Where to&#x0a;Donate" TextAlignment="Center" TextWrapping="Wrap"/>
+                        Style="{StaticResource ModernNavButton}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="🎁" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Where to&#x0a;Donate" TextAlignment="Center" LineHeight="18"/>
+                    </StackPanel>
                 </Button>
 
                 <Button x:Name="btnHelp" Grid.Column="3" Click="btnHelp_Click" 
-                    Width="100" Height="40" Margin="5" 
-                    Background="#E8F4F8" BorderBrush="#4A90A4">
-                    <TextBlock Text="How to&#x0a;Help" TextAlignment="Center" TextWrapping="Wrap"/>
+                        Style="{StaticResource ModernNavButton}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="🆘" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="How to&#x0a;Help" TextAlignment="Center" LineHeight="18"/>
+                    </StackPanel>
                 </Button>
 
                 <Button x:Name="btnProviders" Grid.Column="4" Click="btnProviders_Click" 
-                    Width="100" Height="40" Margin="5" 
-                    Background="#E8F4F8" BorderBrush="#4A90A4">
-                    <TextBlock Text="For&#x0a;Providers" TextAlignment="Center" TextWrapping="Wrap"/>
+                        Style="{StaticResource ModernNavButton}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="🏢" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="For&#x0a;Providers" TextAlignment="Center" LineHeight="18"/>
+                    </StackPanel>
 
                     <!-- Add Context Menu -->
                     <Button.ContextMenu>
                         <ContextMenu x:Name="providersContextMenu">
-                            <MenuItem Header="Create Provider Account" 
-                                  Click="mnuCreateProvider_Click"
-                                  Icon="➕"/>
-                            <MenuItem Header="View/Search All Providers" 
-                                  Click="mnuViewAllProviders_Click"
-                                  Icon="📋"/>
+                            <MenuItem Header="Create Provider Account" Click="mnuCreateProvider_Click">
+                                <MenuItem.Icon>
+                                    <TextBlock Text="➕" Style="{StaticResource EmojiTextStyle}" FontSize="16"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem Header="View/Search All Providers" Click="mnuViewAllProviders_Click">
+                                <MenuItem.Icon>
+                                    <TextBlock Text="📋" Style="{StaticResource EmojiTextStyle}" FontSize="16"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
                             <Separator/>
-                            <MenuItem Header="Update Provider" 
-                                  Click="mnuUpdateProvider_Click"
-                                  Icon="✏️"/>
-                            <MenuItem Header="Deactivate Provider" 
-                                  Click="mnuDeactivateProvider_Click"
-                                  Icon="❌"/>
+                            <MenuItem Header="Update Provider" Click="mnuUpdateProvider_Click">
+                                <MenuItem.Icon>
+                                    <TextBlock Text="✏️" Style="{StaticResource EmojiTextStyle}" FontSize="16"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+                            <MenuItem Header="Deactivate Provider" Click="mnuDeactivateProvider_Click">
+                                <MenuItem.Icon>
+                                    <TextBlock Text="❌" Style="{StaticResource EmojiTextStyle}" FontSize="16"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
                         </ContextMenu>
                     </Button.ContextMenu>
                 </Button>
 
-                <Button x:Name="btnAbout" Grid.Column="5" Click="btnAbout_Click" 
-                    Width="100" Height="40" Margin="5" 
-                    Background="#E8F4F8" BorderBrush="#4A90A4">
-                    <TextBlock Text="About&#x0a;Us" TextAlignment="Center" TextWrapping="Wrap"/>
-                </Button>
+                <!-- Container for About button and Notification Center -->
+                <Grid Grid.Column="5" Margin="5,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="btnAbout" Grid.Column="0" Click="btnAbout_Click" 
+                            Style="{StaticResource ModernNavButton}" Width="100" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="ℹ️" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
+                            <TextBlock Text="About&#x0a;Us" TextAlignment="Center" LineHeight="18"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Notification Center - Properly positioned -->
+                    <controls:NotificationCenter x:Name="notificationCenter" 
+                        Grid.Column="1"
+                        VerticalAlignment="Center" 
+                        HorizontalAlignment="Center"/>
+                </Grid>
             </Grid>
         </Border>
 
         <!-- Main Content Area -->
         <Grid Grid.Row="3" Background="#F5F5F5">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="250" />
-                <ColumnDefinition />
+                <ColumnDefinition x:Name="sidebarColumn" Width="250" />
+                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
             <!-- Left Sidebar with Sections -->
-            <Border Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="0,0,1,0" 
+            <Border x:Name="sidebarBorder" Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="0,0,1,0" 
                     Background="White">
-                <StackPanel>
+                <StackPanel Margin="0,10,0,0">
                     <!-- My Appointments Section -->
                     <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblMyAppointments" Header="My Appointments" IsExpanded="True" 
+                        <Expander x:Name="lblMyAppointments" IsExpanded="True" 
                                   FontWeight="Bold" Margin="5">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📅" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
+                                    <TextBlock Text="My Appointments"/>
+                                </StackPanel>
+                            </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
                                 <TextBlock Text="No appointments scheduled" 
                                            FontWeight="Normal" FontStyle="Italic" 
-                                           Foreground="Gray"/>
+                                           Foreground="Gray" Margin="5,0"/>
                                 <!-- Appointment items will go here -->
                             </StackPanel>
                         </Expander>
@@ -207,12 +366,18 @@
 
                     <!-- My Messages Section -->
                     <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblMyMessages" Header="My Messages" IsExpanded="False" 
+                        <Expander x:Name="lblMyMessages" IsExpanded="False" 
                                   FontWeight="Bold" Margin="5">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="💬" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
+                                    <TextBlock Text="My Messages"/>
+                                </StackPanel>
+                            </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
                                 <TextBlock Text="No new messages" 
                                            FontWeight="Normal" FontStyle="Italic" 
-                                           Foreground="Gray"/>
+                                           Foreground="Gray" Margin="5,0"/>
                                 <!-- Message items will go here -->
                             </StackPanel>
                         </Expander>
@@ -220,12 +385,18 @@
 
                     <!-- My Favorites Section -->
                     <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblMyFavorites" Header="My Favorites" IsExpanded="False" 
+                        <Expander x:Name="lblMyFavorites" IsExpanded="False" 
                                   FontWeight="Bold" Margin="5">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="❤️" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
+                                    <TextBlock Text="My Favorites"/>
+                                </StackPanel>
+                            </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
                                 <TextBlock Text="No favorites saved" 
                                            FontWeight="Normal" FontStyle="Italic" 
-                                           Foreground="Gray"/>
+                                           Foreground="Gray" Margin="5,0"/>
                                 <!-- Favorite items will go here -->
                             </StackPanel>
                         </Expander>
@@ -233,15 +404,23 @@
 
                     <!-- Announcements Section -->
                     <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblAnnouncements" Header="Announcements" IsExpanded="False" 
-                                                                        FontWeight="Bold" Margin="5">
+                        <Expander x:Name="lblAnnouncements" IsExpanded="False" 
+                                  FontWeight="Bold" Margin="5">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📢" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Announcements"/>
+                                </StackPanel>
+                            </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
-                                <TextBlock Text="No favorites saved" 
-                                             FontWeight="Normal" FontStyle="Italic" 
-                                             Foreground="Gray"/>
+                                <TextBlock Text="No announcements" 
+                                           FontWeight="Normal" FontStyle="Italic" 
+                                           Foreground="Gray" Margin="5,0"/>
                                 <Button x:Name="btnAnnouncementNavigation"
                                           Content="Post New Announcement"
-                                          MouseDoubleClick="btnAnnouncementNavigation_MouseDoubleClick"/>
+                                          MouseDoubleClick="btnAnnouncementNavigation_MouseDoubleClick"
+                                          Margin="5" Padding="8,4" Background="#E8F4F8"
+                                          BorderBrush="#4A90A4" BorderThickness="1" Cursor="Hand"/>
                                 <!-- Announcement items will go here -->
                             </StackPanel>
                         </Expander>
@@ -249,12 +428,18 @@
 
                     <!-- Events Section -->
                     <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblEvents" Header="Events" IsExpanded="False" 
-                                FontWeight="Bold" Margin="5">
+                        <Expander x:Name="lblEvents" IsExpanded="False" 
+                                  FontWeight="Bold" Margin="5">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="🎉" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Events"/>
+                                </StackPanel>
+                            </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
                                 <TextBlock Text="No Events Listed" 
-                                   FontWeight="Normal" FontStyle="Italic" 
-                                   Foreground="Gray"/>
+                                           FontWeight="Normal" FontStyle="Italic" 
+                                           Foreground="Gray" Margin="5,0"/>
                                 <!-- Event items will go here -->
                             </StackPanel>
                         </Expander>
@@ -262,10 +447,16 @@
 
                     <!-- Calendar Section -->
                     <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblCalendar" Header="Calendar" IsExpanded="False" 
+                        <Expander x:Name="lblCalendar" IsExpanded="False" 
                                   FontWeight="Bold" Margin="5">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="🗓️" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Calendar"/>
+                                </StackPanel>
+                            </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
-                                <Calendar />
+                                <Calendar BorderBrush="#CCCCCC" BorderThickness="1"/>
                             </StackPanel>
                         </Expander>
                     </Border>
@@ -274,17 +465,18 @@
 
             <!-- Main Content Area (Right Side) -->
             <Border Grid.Column="1" Background="White" Padding="0">
-
                 <!-- Frame to host Pages -->
                 <Frame x:Name="FeatureFrame" NavigationUIVisibility="Hidden" Navigated="FeatureFrame_Navigated" />
-
             </Border>
         </Grid>
 
         <!-- Status Bar -->
         <StatusBar Grid.Row="5" Background="#F0F0F0" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0">
             <StatusBarItem x:Name="statMessage" Padding="20 0">
-                <TextBlock Text="Welcome. Please log in to continue." Foreground="#555555"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="👋" Style="{StaticResource EmojiTextStyle}" FontSize="14" Margin="0,0,8,0"/>
+                    <TextBlock Text="Welcome. Please log in to continue." Foreground="#555555"/>
+                </StackPanel>
             </StatusBarItem>
         </StatusBar>
     </Grid>

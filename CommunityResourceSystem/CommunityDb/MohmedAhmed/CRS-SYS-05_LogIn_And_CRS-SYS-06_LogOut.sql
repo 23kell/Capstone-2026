@@ -93,7 +93,8 @@ VALUES
 ('Volunteer', 'Community Volunteer', 0),
 ('Coordinator', 'Program Coordinator', 0),
 ('Manager', 'Resource Manager', 0),
-('Guest', 'Guest User', 0)
+('Guest', 'Guest User', 0),
+('Banned', 'Banned User', 0)
 GO
 
 print '' print '*** inserting sample UserRole records ***'

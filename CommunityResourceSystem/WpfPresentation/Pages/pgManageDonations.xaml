@@ -123,6 +123,40 @@
                 </Setter.Value>
             </Setter>
         </Style>
+    <!-- Filter button style -->
+        <Style x:Key="FilterButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="#4A90A4"
+                                CornerRadius="6" Padding="14,7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3A7A94"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ComboBox style -->
+        <Style x:Key="FilterComboBox" TargetType="ComboBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#5A6C7D"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D5D8DC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="MinWidth" Value="120"/>
+        </Style>
     </Page.Resources>
 
     <Grid>
@@ -160,6 +194,21 @@
                           VerticalAlignment="Center" Click="chkSelectAll_Click"
                           FontSize="12" Foreground="#5A6C7D"/>
                 <Border Width="1" Background="#E0E0E0" Margin="5,0,15,0"/>
+                <TextBlock Text="Filter by Status:" VerticalAlignment="Center" Margin="0,0,8,0"
+                          FontSize="12" FontWeight="SemiBold" Foreground="#5A6C7D"/>
+                <ComboBox x:Name="cmbStatusFilter" Style="{StaticResource FilterComboBox}" Margin="0,0,10,0">
+                    <ComboBoxItem Content="All" Tag="All" IsSelected="True"/>
+                    <ComboBoxItem Content="Complete" Tag="Complete"/>
+                    <ComboBoxItem Content="Pending" Tag="Pending"/>
+                    <ComboBoxItem Content="Approved" Tag="Approved"/>
+                    <ComboBoxItem Content="Declined" Tag="Declined"/>
+                    <ComboBoxItem Content="Inactive" Tag="Inactive"/>
+                </ComboBox>
+                <Button x:Name="btnFilter" Content="Filter" Height="30" Margin="3"
+                        Style="{StaticResource FilterButton}" Click="btnFilter_Click"/>
+                <Button x:Name="btnClearFilter" Content="Clear" Height="30" Margin="3"
+                        Style="{StaticResource ToolbarButton}" Click="btnClearFilter_Click"/>
+                <Border Width="1" Background="#E0E0E0" Margin="15,0,15,0"/>
                 <Button x:Name="btnEditSelected" Content="Edit Selected" Height="30" Margin="3"
                         Style="{StaticResource ToolbarButton}" Click="btnEditSelected_Click"/>
                 <Button x:Name="btnDeactivateSelected" Content="Deactivate Selected" Height="30" Margin="3"
@@ -190,63 +239,137 @@
                                         </Style.Triggers>
                                     </Style>
                                 </Border.Style>
-                                <Grid Margin="15,12">
+                                <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="6"/>
                                         <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    
-                                    <!-- Checkbox -->
-                                    <CheckBox x:Name="chkDonation" Grid.Column="0" VerticalAlignment="Top" 
-                                              Margin="0,4,12,0" Tag="{Binding DonationID}"
-                                              Checked="chkDonation_Checked" Unchecked="chkDonation_Unchecked"/>
-                                    
-                                    <!-- Donation info -->
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Top">
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                            <TextBlock Text="{Binding DonationID}" FontWeight="Bold" FontSize="15" 
-                                                       Foreground="#2C3E50"/>
-                                            <Border Background="#E3F2FD" CornerRadius="4" Padding="8,2" Margin="10,0,0,0"
-                                                    VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding DonationDate, StringFormat=MMM/dd/yyyy}" 
-           FontSize="11" Foreground="#4A90A4" FontWeight="SemiBold"/>
-                                            </Border>
+
+                                    <Border x:Name="bdLeftAccent" Grid.Column="0" Background="#4A90A4" CornerRadius="8,0,0,8">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Active}" Value="False">
+                                                        <Setter Property="Background" Value="#C0392B"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+
+                                    <Grid Grid.Column="1" Margin="15,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Checkbox -->
+                                        <CheckBox x:Name="chkDonation" Grid.Column="0" VerticalAlignment="Top" 
+                                                  Margin="0,4,12,0" Tag="{Binding DonationID}"
+                                                  Checked="chkDonation_Checked" Unchecked="chkDonation_Unchecked"/>
+
+                                        <!-- Donation info -->
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                 <TextBlock Text="{Binding DonationID}" FontWeight="Bold" FontSize="15" 
+                                                            Foreground="#2C3E50"/>
+                                                 <Border Background="#FDEDEC" CornerRadius="4" Padding="8,2" Margin="10,0,0,0"
+                                                         VerticalAlignment="Center">
+                                                     <Border.Style>
+                                                         <Style TargetType="Border">
+                                                             <Setter Property="Visibility" Value="Collapsed"/>
+                                                             <Style.Triggers>
+                                                                 <DataTrigger Binding="{Binding Active}" Value="False">
+                                                                     <Setter Property="Visibility" Value="Visible"/>
+                                                                 </DataTrigger>
+                                                             </Style.Triggers>
+                                                         </Style>
+                                                     </Border.Style>
+                                                     <TextBlock Text="Inactive" FontSize="11" Foreground="#C0392B" FontWeight="Bold"/>
+                                                 </Border>
+                                                 <Border Background="#E3F2FD" CornerRadius="4" Padding="8,2" Margin="10,0,0,0"
+                                                         VerticalAlignment="Center">
+                                                     <TextBlock Text="{Binding DonationDate, StringFormat=MMM/dd/yyyy}" 
+                                                                FontSize="11" Foreground="#4A90A4" FontWeight="SemiBold"/>
+                                                 </Border>
+                                             </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                                <TextBlock Text="Donor: " FontWeight="SemiBold" FontSize="12" Foreground="#7F8C8D"/>
+                                                <TextBlock Text="{Binding GivenName}" FontSize="12" Foreground="#34495E"/>
+                                                <TextBlock Text=" " FontSize="12"/>
+                                                <TextBlock Text="{Binding FamilyName}" FontSize="12" Foreground="#34495E"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                                <TextBlock Text="Description: " FontWeight="SemiBold" FontSize="12" Foreground="#7F8C8D"/>
+                                                <TextBlock Text="{Binding DonationDescription}" TextWrapping="Wrap" 
+                                                           MaxWidth="350" FontSize="12" Foreground="#34495E"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                                <TextBlock Text="Email: " FontWeight="SemiBold" FontSize="12" Foreground="#7F8C8D"/>
+                                                <TextBlock Text="{Binding Email}" FontSize="12" Foreground="#34495E"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                                <TextBlock Text="Provider: " FontWeight="SemiBold" FontSize="12" Foreground="#7F8C8D"/>
+                                                <TextBlock Text="{Binding ProviderID}" FontSize="12" Foreground="#34495E"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Handoff: " FontWeight="SemiBold" FontSize="12" Foreground="#7F8C8D"/>
+                                                <TextBlock Text="{Binding HandoffType}" FontSize="12" Foreground="#34495E"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                <TextBlock Text="Status: " FontWeight="SemiBold" FontSize="12" Foreground="#7F8C8D"/>
+                                                <TextBlock Text="{Binding Status}" FontSize="12" FontWeight="Bold">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                                    <Setter Property="Foreground" Value="#F39C12"/> <!-- Orange -->
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                                    <Setter Property="Foreground" Value="#27AE60"/> <!-- Green -->
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Declined">
+                                                                    <Setter Property="Foreground" Value="#C0392B"/> <!-- Red -->
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Deactivated">
+                                                                    <Setter Property="Foreground" Value="#95A5A6"/> <!-- Grey -->
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
-                                            <TextBlock Text="Donor: " FontWeight="SemiBold" FontSize="12" Foreground="#7F8C8D"/>
-                                            <TextBlock Text="{Binding GivenName}" FontSize="12" Foreground="#34495E"/>
-                                            <TextBlock Text=" " FontSize="12"/>
-                                            <TextBlock Text="{Binding FamilyName}" FontSize="12" Foreground="#34495E"/>
+
+                                        <!-- Action buttons column -->
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="15,0,0,0">
+                                            <Button Content="View" Width="70" Height="28" Margin="0,2"
+                                                    Background="#F0F7FA" BorderBrush="#4A90A4" Foreground="#4A90A4"
+                                                    Tag="{Binding DonationID}"
+                                                    Style="{StaticResource CardButton}"
+                                                    Click="btnViewDonationFromCard_Click"/>
+                                            <Button Content="Edit" Width="70" Height="28" Margin="0,2"
+                                                    Tag="{Binding DonationID}"
+                                                    Click="btnEditDonationFromCard_Click">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
+                                                        <Setter Property="Background" Value="#FFF8F0"/>
+                                                        <Setter Property="BorderBrush" Value="#E67E22"/>
+                                                        <Setter Property="Foreground" Value="#E67E22"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
-                                            <TextBlock Text="Description: " FontWeight="SemiBold" FontSize="12" Foreground="#7F8C8D"/>
-                                            <TextBlock Text="{Binding DonationDescription}" TextWrapping="Wrap" 
-                                                       MaxWidth="350" FontSize="12" Foreground="#34495E"/>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
-                                            <TextBlock Text="Email: " FontWeight="SemiBold" FontSize="12" Foreground="#7F8C8D"/>
-                                            <TextBlock Text="{Binding Email}" FontSize="12" Foreground="#34495E"/>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="Provider: " FontWeight="SemiBold" FontSize="12" Foreground="#7F8C8D"/>
-                                            <TextBlock Text="{Binding ProviderID}" FontSize="12" Foreground="#34495E"/>
-                                        </StackPanel>
-                                    </StackPanel>
-                                    
-                                    <!-- Action buttons column -->
-                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="15,0,0,0">
-                                        <Button Content="View" Width="70" Height="28" Margin="0,2"
-                                                Background="#F0F7FA" BorderBrush="#4A90A4" Foreground="#4A90A4"
-                                                Tag="{Binding DonationID}"
-                                                Style="{StaticResource CardButton}"
-                                                Click="btnViewDonationFromCard_Click"/>
-                                        <Button Content="Edit" Width="70" Height="28" Margin="0,2"
-                                                Background="#FFF8F0" BorderBrush="#E67E22" Foreground="#E67E22"
-                                                Tag="{Binding DonationID}"
-                                                Style="{StaticResource CardButton}"
-                                                Click="btnEditDonationFromCard_Click"/>
-                                    </StackPanel>
+                                    </Grid>
                                 </Grid>
                             </Border>
                         </DataTemplate>
@@ -265,8 +388,7 @@
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button x:Name="btnRefresh" Content="↻  Refresh" Width="120" Height="38" Margin="5"
                         Style="{StaticResource SecondaryButton}" Click="btnRefresh_Click"/>
-                <Button x:Name="btnAddDonation" Content="+  Add Donation" Width="150" Height="38" Margin="5"
-                        Style="{StaticResource PrimaryButton}" Click="btnAddDonation_Click"/>
+                
             </StackPanel>
         </Border>
     </Grid>

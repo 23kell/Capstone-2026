@@ -44,6 +44,17 @@ namespace WpfPresentation.Pages
 
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
+            if (_parent == null)
+            {
+                _parent = Window.GetWindow(this) as MainWindow;
+            }
+
+            if (_parent == null)
+            {
+                MessageBox.Show("Navigation error: Parent window not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             // Check if user is banned
             if (_parent._accessToken != null && !string.IsNullOrEmpty(_parent._accessToken.UserID))
             {
@@ -54,11 +65,6 @@ namespace WpfPresentation.Pages
                     _parent.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
                     return;
                 }
-            }
-
-            if (_parent == null)
-            {
-                _parent = Window.GetWindow(this) as MainWindow;
             }
 
             if (_parent._accessToken == null)
@@ -112,6 +118,13 @@ namespace WpfPresentation.Pages
 
         private void btnDonateNow_Click(object sender, RoutedEventArgs e)
         {
+            if (_parent == null || _parent._accessToken == null)
+            {
+                MessageBox.Show("Please log in to donate.", "Log In Required", MessageBoxButton.OK, MessageBoxImage.Information);
+                _parent?.FeatureFrame.Navigate(new LoginPage(_parent));
+                return;
+            }
+
             if (!_parent._accessToken.IsActive)
             {
                 MessageBox.Show("Your account is inactive. Only active users can donate.", "Inactive Account", MessageBoxButton.OK, MessageBoxImage.Warning);

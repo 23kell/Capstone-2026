@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 using DataDomain;
 
 namespace DataAccessInterfaces
@@ -11,9 +7,9 @@ namespace DataAccessInterfaces
     /// Creator: Yahya Halim
     /// Created: 02/08/2026
     /// Summary: Interface for Restricted User data access. Defines contract for database operations related to user bans and restrictions.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/08/2026
-    /// What Was Changed: Enhanced documentation for all methods.
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
     /// </summary>
     public interface IRestrictedUserAccessor
     {

@@ -20,9 +20,9 @@ namespace WpfPresentation.Pages
     /// Created: 02/08/2026
     /// Summary: Code-behind for BannedUserPage. Displays ban message and when the ban will be lifted;
     ///          provides a button to return to the login page. This page is shown to users who have active restrictions/bans.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/08/2026
-    /// What Was Changed: Enhanced documentation for all methods.
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
     /// </summary>
     public partial class BannedUserPage : Page
     {
@@ -61,6 +61,18 @@ namespace WpfPresentation.Pages
                 ? "No reason provided."
                 : primary.RestrictionReason.Trim();
 
+            // Set message based on restriction type
+            if (primary.RestrictionType == "Suspended")
+            {
+                lblHeader.Text = "ACCOUNT SUSPENDED";
+                txtBannedMessage.Text = "Your account has been temporarily suspended.";
+            }
+            else
+            {
+                lblHeader.Text = "ACCOUNT RESTRICTED";
+                txtBannedMessage.Text = "Your account has been restricted by an administrator.";
+            }
+
             if (primary.ExpirationDate.HasValue)
                 txtLiftTime.Text = $"Your ban will be lifted on: {primary.ExpirationDate!.Value:MMMM d, yyyy 'at' h:mm tt}.";
             else
@@ -82,6 +94,7 @@ namespace WpfPresentation.Pages
             if (_parent == null) return;
             try
             {
+                _parent.LogOut();
                 _parent.FeatureFrame?.Navigate(new LoginPage(_parent));
             }
             catch (Exception ex)

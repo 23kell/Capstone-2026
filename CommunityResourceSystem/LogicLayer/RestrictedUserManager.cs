@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 using LogicLayerInterfaces;
 using DataAccessInterfaces;
 using DataAccessLayer;
@@ -19,7 +15,7 @@ namespace LogicLayer
         /// Created: 02/02/2026
         /// Summary: Default constructor using the standard accessor.
         /// Last Updated By: 
-        /// Last Updated: 02/02/2026
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public RestrictedUserManager()
@@ -32,7 +28,7 @@ namespace LogicLayer
         /// Created: 02/02/2026
         /// Summary: Parameterized constructor for dependency injection (tests).
         /// Last Updated By: 
-        /// Last Updated: 02/02/2026
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public RestrictedUserManager(IRestrictedUserAccessor restrictedUserAccessor)
@@ -45,7 +41,7 @@ namespace LogicLayer
         /// Created: 02/02/2026
         /// Summary: Bans a user by inserting a restriction record.
         /// Last Updated By: 
-        /// Last Updated: 02/02/2026
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public int BanUser(RestrictedUser restrictedUser)
@@ -65,7 +61,7 @@ namespace LogicLayer
         /// Created: 02/02/2026
         /// Summary: Retrieves active restrictions for a user.
         /// Last Updated By: 
-        /// Last Updated: 02/02/2026
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<RestrictedUser> GetActiveRestrictions(string userID)
@@ -85,7 +81,7 @@ namespace LogicLayer
         /// Created: 02/02/2026
         /// Summary: Gets details for a specific restriction record.
         /// Last Updated By: 
-        /// Last Updated: 02/02/2026
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public RestrictedUser? GetRestrictionDetails(int restrictedUserID)
@@ -105,7 +101,7 @@ namespace LogicLayer
         /// Created: 02/02/2026
         /// Summary: Gets all restrictions (active and expired) for a user.
         /// Last Updated By: 
-        /// Last Updated: 02/02/2026
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<RestrictedUser> GetUserRestrictions(string userID)
@@ -130,7 +126,7 @@ namespace LogicLayer
         /// Created: 02/02/2026
         /// Summary: Checks if a user is currently restricted.
         /// Last Updated By: 
-        /// Last Updated: 02/02/2026
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool IsUserRestricted(string userID)
@@ -150,7 +146,7 @@ namespace LogicLayer
         /// Created: 02/02/2026
         /// Summary: Lifts a restriction (deletes the record).
         /// Last Updated By: 
-        /// Last Updated: 02/02/2026
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool LiftRestriction(int restrictedUserID)
@@ -170,7 +166,7 @@ namespace LogicLayer
         /// Created: 02/02/2026
         /// Summary: Updates an existing restriction record.
         /// Last Updated By: 
-        /// Last Updated: 02/02/2026
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool UpdateRestriction(RestrictedUser oldRestrictedUser, RestrictedUser newRestrictedUser)

@@ -19,8 +19,8 @@ sqlcmd -S localhost -E -i EmiliaKeller\EPK_SP.sql
 REM Yahya Halim DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i YahyaHalim\Donation.sql
 sqlcmd -S localhost -E -i YahyaHalim\RestrictedUser.sql
-sqlcmd -S localhost -E -i YahyaHalim\DeactivateDonation.sql
-sqlcmd -S localhost -E -i YahyaHalim\AddBannedRole.sql
+sqlcmd -S localhost -E -i YahyaHalim\NotificationCenter.sql
+sqlcmd -S localhost -E -i YahyaHalim\UpdateDonationHandoffType.sql
 
 REM Lawson DB Additions: Latest 2026-02-08
 sqlcmd -S localhost -E -i LawsonB_Database\LawsonTableBuildFiles.sql

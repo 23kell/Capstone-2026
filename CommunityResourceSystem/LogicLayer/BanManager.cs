@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 using LogicLayerInterfaces;
 using DataAccessLayer;
 using DataDomain;
@@ -14,10 +10,9 @@ namespace LogicLayer
     /// Creator: Yahya Halim
     /// Created: 02/08/2026
     /// Summary: Logic layer class for managing user bans and restrictions. Implements IRestrictedUserManager interface.
-    ///          Provides methods for adding, updating, retrieving, and lifting user restrictions/bans.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/08/2026
-    /// What Was Changed: Updated to match donation manager style and implement IRestrictedUserManager interface.
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
     /// </summary>
     public class BanManager : IRestrictedUserManager
     {
@@ -26,7 +21,7 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
+        /// Created: 02/12/2026
         /// Summary: Default constructor using the standard accessor.
         /// Last Updated By: 
         /// Last Updated: 
@@ -40,7 +35,7 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
+        /// Created: 02/12/2026
         /// Summary: Parameterized constructor for dependency injection.
         /// Last Updated By: 
         /// Last Updated: 
@@ -54,7 +49,7 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
+        /// Created: 02/12/2026
         /// Summary: Parameterized constructor for dependency injection with user manager.
         /// Last Updated By: 
         /// Last Updated: 
@@ -68,21 +63,36 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Bans a user by adding a restriction record. The new system uses "Banned" role instead of deactivating users.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/11/2026
-        /// What Was Changed: Updated to work with new "Banned" role system instead of user deactivation.
+        /// Created: 02/12/2026
+        /// Summary: Bans a user by adding a restriction record.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         public int BanUser(RestrictedUser restrictedUser)
         {
             try
             {
+                // Check if user already has an active ban of the same type
+                var activeRestrictions = GetActiveRestrictions(restrictedUser.UserID);
+                var existingBan = activeRestrictions.FirstOrDefault(r => 
+                    r.RestrictionType.Equals(restrictedUser.RestrictionType, StringComparison.OrdinalIgnoreCase));
+                
+                if (existingBan != null)
+                {
+                    throw new InvalidOperationException($"User already has an active {restrictedUser.RestrictionType}. Restriction ID: {existingBan.RestrictedUserID}");
+                }
+
                 var id = _accessor.InsertRestrictedUser(restrictedUser);
                 restrictedUser.RestrictedUserID = id;
                 // In new system, stored procedure handles adding "Banned" role
                 // No need to call DeactivateUser since users remain active with "Banned" role
                 return id;
+            }
+            catch (InvalidOperationException)
+            {
+                // Re-throw InvalidOperationException as-is
+                throw;
             }
             catch (Exception ex)
             {
@@ -92,7 +102,7 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
+        /// Created: 02/12/2026
         /// Summary: Gets details of a specific restriction by ID.
         /// Last Updated By: 
         /// Last Updated: 
@@ -112,7 +122,7 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
+        /// Created: 02/12/2026
         /// Summary: Gets all restrictions for a specific user.
         /// Last Updated By: 
         /// Last Updated: 
@@ -132,7 +142,7 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
+        /// Created: 02/12/2026
         /// Summary: Updates an existing restriction record.
         /// Last Updated By: 
         /// Last Updated: 
@@ -152,11 +162,11 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Lifts (removes) a restriction. The new system uses "Banned" role instead of deactivating users.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/12/2026
-        /// What Was Changed: Modified to return false for not found instead of throwing exception.
+        /// Created: 02/12/2026
+        /// Summary: Lifts (removes) a restriction from a user.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         public bool LiftRestriction(int restrictedUserID)
         {
@@ -186,7 +196,7 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
+        /// Created: 02/12/2026
         /// Summary: Gets active restrictions for a specific user.
         /// Last Updated By: 
         /// Last Updated: 
@@ -206,8 +216,8 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Checks if a user is currently restricted/banned.
+        /// Created: 02/12/2026
+        /// Summary: Checks if a user is currently restricted.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -226,8 +236,8 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Returns all restrictions known to this manager (for admin purposes).
+        /// Created: 02/12/2026
+        /// Summary: Returns all restrictions in the system.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -246,8 +256,8 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Legacy method to add a ban, kept for backward compatibility. Uses BanUser internally.
+        /// Created: 02/12/2026
+        /// Summary: Legacy method to add a ban.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -259,8 +269,8 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Legacy method to update a ban, kept for backward compatibility. Uses UpdateRestriction internally.
+        /// Created: 02/12/2026
+        /// Summary: Legacy method to update a ban.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -276,8 +286,8 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Legacy method to check if user is restricted, kept for backward compatibility. Uses IsUserRestricted internally.
+        /// Created: 02/12/2026
+        /// Summary: Legacy method to check if user is restricted.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation

@@ -1,6 +1,7 @@
 using DataDomain;
 using LogicLayer;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -90,7 +91,7 @@ namespace WpfPresentation.Pages
         /// Summary: Loads active users for the dropdown selection.
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/12/2026
-        /// What Was Changed: Fixed to use GUID UserID from database.
+        /// What Was Changed: Fixed to use GUID UserID from database and exclude banned users.
         /// </summary>
         private void LoadActiveUsers()
         {
@@ -99,9 +100,19 @@ namespace WpfPresentation.Pages
                 var allUsers = _banManager.GetUsersForBan();
                 if (allUsers != null)
                 {
-                    // Filter only active users and exclude current user and already banned users?
+                    // Get all users with active bans to exclude them from dropdown
+                    var bannedUserIds = new HashSet<string>();
+                    foreach (var user in allUsers)
+                    {
+                        if (_banManager.IsUserRestricted(user.UserID))
+                        {
+                            bannedUserIds.Add(user.UserID);
+                        }
+                    }
+
+                    // Filter only active users and exclude already banned users
                     _activeUsers = allUsers
-                        .Where(u => u.IsActive == true)
+                        .Where(u => u.IsActive == true && !bannedUserIds.Contains(u.UserID))
                         .ToList();
 
                     cboUsers.ItemsSource = _activeUsers
@@ -117,7 +128,7 @@ namespace WpfPresentation.Pages
                     cboUsers.DisplayMemberPath = "FullName";
                     cboUsers.SelectedValuePath = "UserID"; // This will store the GUID
 
-                    Console.WriteLine($"Loaded {_activeUsers.Count} active users");
+                    Console.WriteLine($"Loaded {_activeUsers.Count} active users (excluding banned users)");
                 }
             }
             catch (Exception ex)
@@ -143,7 +154,7 @@ namespace WpfPresentation.Pages
                 cboUsers.IsEnabled = true;
                 cboUsers.SelectedIndex = -1;
                 dtpExpiration.SelectedDate = DateTime.Now.AddDays(7); // Default 7 days
-                txtRestrictionType.Text = "Ban";
+                cboRestrictionType.SelectedIndex = 0; // Default to 'Ban'
             }
             else
             {
@@ -163,7 +174,18 @@ namespace WpfPresentation.Pages
                     }
 
                     cboUsers.IsEnabled = false; // Can't change user when editing
-                    txtRestrictionType.Text = _userRestriction.RestrictionType ?? "Ban";
+                    
+                    // Select restriction type in dropdown
+                    string type = _userRestriction.RestrictionType ?? "Ban";
+                    foreach (ComboBoxItem item in cboRestrictionType.Items)
+                    {
+                        if (item.Content.ToString() == type)
+                        {
+                            cboRestrictionType.SelectedItem = item;
+                            break;
+                        }
+                    }
+
                     txtReason.Text = _userRestriction.RestrictionReason ?? string.Empty;
                     dtpExpiration.SelectedDate = _userRestriction.ExpirationDate;
                 }
@@ -214,12 +236,14 @@ namespace WpfPresentation.Pages
             try
             {
                 // Validate inputs
-                if (string.IsNullOrWhiteSpace(txtRestrictionType.Text))
+                if (cboRestrictionType.SelectedItem == null)
                 {
-                    MessageBox.Show("Please enter a restriction type (e.g. Ban).", "Validation Error",
+                    MessageBox.Show("Please select a restriction type.", "Validation Error",
                         MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
+
+                string restrictionType = (cboRestrictionType.SelectedItem as ComboBoxItem).Content.ToString();
 
                 string selectedUserId;
                 if (_isAddMode)
@@ -269,7 +293,7 @@ namespace WpfPresentation.Pages
                     var newRestriction = new RestrictedUser
                     {
                         UserID = selectedUserId,
-                        RestrictionType = txtRestrictionType.Text.Trim(),
+                        RestrictionType = restrictionType,
                         RestrictionReason = string.IsNullOrWhiteSpace(txtReason.Text) ? null : txtReason.Text.Trim(),
                         RestrictedAt = DateTime.Now,
                         RestrictedByUserID = restrictedBy,
@@ -297,6 +321,11 @@ namespace WpfPresentation.Pages
                             MessageBox.Show("Failed to add ban. The stored procedure returned 0.", "Error",
                                 MessageBoxButton.OK, MessageBoxImage.Error);
                         }
+                    }
+                    catch (InvalidOperationException opEx)
+                    {
+                        MessageBox.Show(opEx.Message, "Duplicate Ban Warning", 
+                            MessageBoxButton.OK, MessageBoxImage.Warning);
                     }
                     catch (SqlException sqlEx)
                     {
@@ -348,7 +377,7 @@ namespace WpfPresentation.Pages
                             Active = _userRestriction.Active
                         };
 
-                        _userRestriction.RestrictionType = txtRestrictionType.Text.Trim();
+                        _userRestriction.RestrictionType = restrictionType;
                         _userRestriction.RestrictionReason = string.IsNullOrWhiteSpace(txtReason.Text) ? null : txtReason.Text.Trim();
                         _userRestriction.ExpirationDate = dtpExpiration.SelectedDate;
 

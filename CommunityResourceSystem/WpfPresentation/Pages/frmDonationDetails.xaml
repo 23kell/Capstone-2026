@@ -48,23 +48,47 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="#5A6C7D"/>
+            <Setter Property="Background" Value="#4A90A4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="border" Background="#F7F9FA"
-                                BorderBrush="#D5D8DC" BorderThickness="1"
-                                CornerRadius="6" Padding="18,8">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="3">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#E4E7EB"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3A7A94"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Primary button -->
+        <Style x:Key="BtnPrimary" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Background" Value="#27AE60"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="3">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#229954"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
 
         <!-- Remove line item button -->
@@ -135,6 +159,9 @@
                         </StackPanel>
                     </Grid>
 
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="STATUS"/>
+                    <TextBlock x:Name="txtStatus" Style="{StaticResource ValueText}" Text="Pending" FontWeight="Bold"/>
+
                     <TextBlock Style="{StaticResource FieldLabel}" Text="SERVICE PROVIDER"/>
                     <TextBlock x:Name="txtOrganization" Style="{StaticResource ValueText}" Text="—"/>
 
@@ -146,6 +173,126 @@
 
                     <TextBlock Style="{StaticResource FieldLabel}" Text="DESCRIPTION"/>
                     <TextBlock x:Name="txtDescription" Style="{StaticResource ValueText}" Text="—"/>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="HANDOFF SCHEDULE"/>
+                    <Border x:Name="brdHandoff" CornerRadius="10" Padding="0"
+                            BorderBrush="#E0E4E8" BorderThickness="1" Margin="0,6,0,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#FAFBFC" Offset="0"/>
+                                <GradientStop Color="#F2F4F7" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <StackPanel>
+                            <!-- Handoff Type Badge -->
+                            <Border x:Name="brdHandoffTypeBadge" CornerRadius="10,10,0,0" Padding="14,10">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#4A90A4" Offset="0"/>
+                                        <GradientStop Color="#5BB8D0" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="txtHandoffIcon" Text="📦" FontSize="18" 
+                                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock x:Name="txtHandoffTypeLabel" Text="Drop-off Scheduled" 
+                                               FontSize="14" FontWeight="Bold" Foreground="White" 
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Handoff Details Body -->
+                            <StackPanel Margin="16,12,16,16">
+                                <!-- Date / Time Row -->
+                                <StackPanel x:Name="pnlHandoffDateTime" Visibility="Collapsed">
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="📅  DATE" FontSize="10" FontWeight="Bold" 
+                                                       Foreground="#7F8C8D" Margin="0,0,0,4"/>
+                                            <TextBlock x:Name="txtHandoffDate" Text="—" FontSize="14" 
+                                                       Foreground="#2C3E50" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="🕐  TIME WINDOW" FontSize="10" FontWeight="Bold" 
+                                                       Foreground="#7F8C8D" Margin="0,0,0,4"/>
+                                            <TextBlock x:Name="txtHandoffTime" Text="—" FontSize="14" 
+                                                       Foreground="#2C3E50" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+
+                                <!-- Location Card -->
+                                <Border x:Name="brdHandoffLocation" Background="White" CornerRadius="8" 
+                                        Padding="12" Margin="0,0,0,10" Visibility="Collapsed"
+                                        BorderBrush="#E8EAED" BorderThickness="1">
+                                    <StackPanel>
+                                        <TextBlock x:Name="txtLocationHeader" Text="📍  DELIVERY LOCATION" 
+                                                   FontSize="10" FontWeight="Bold" 
+                                                   Foreground="#7F8C8D" Margin="0,0,0,6"/>
+                                        <TextBlock x:Name="txtProviderName" Text="—" FontSize="14" 
+                                                   Foreground="#2C3E50" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="txtProviderAddress" Text="—" FontSize="12" 
+                                                   Foreground="#5A6C7D" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="txtProviderPhone" Text="" FontSize="12"
+                                                   Foreground="#5A6C7D" Margin="0,2,0,0"/>
+                                        <TextBlock x:Name="txtProviderHours" Text="" FontSize="11" 
+                                                   Foreground="#95A5A6" Margin="0,4,0,0" 
+                                                   FontStyle="Italic" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Handoff Status -->
+                                <StackPanel x:Name="pnlHandoffStatus" Orientation="Horizontal" 
+                                            Margin="0,0,0,10" Visibility="Collapsed">
+                                    <TextBlock Text="Status:  " FontSize="12" Foreground="#7F8C8D" 
+                                               VerticalAlignment="Center"/>
+                                    <Border x:Name="brdHandoffStatus" CornerRadius="4" Padding="10,4">
+                                        <TextBlock x:Name="txtHandoffStatus" Text="Pending" FontSize="12" 
+                                                   FontWeight="Bold"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- No handoff message -->
+                                <TextBlock x:Name="txtNoHandoff" Text="No scheduled handoff." 
+                                           FontSize="13" Foreground="#95A5A6" 
+                                           TextWrapping="Wrap" Visibility="Visible"/>
+
+                                <!-- Instructions -->
+                                <TextBlock x:Name="txtHandoffInstructions" Text="" FontSize="12" 
+                                           Foreground="#5A6C7D" TextWrapping="Wrap" 
+                                           Margin="0,6,0,0" Visibility="Collapsed"/>
+
+                                <!-- Mark Completed Button -->
+                                <Button x:Name="btnMarkHandoffCompleted" Height="36" Width="180"
+                                        HorizontalAlignment="Left" Margin="0,12,0,0"
+                                        Click="btnMarkHandoffCompleted_Click" Cursor="Hand"
+                                        Visibility="Collapsed">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="btnBorder" CornerRadius="8" Padding="16,7"
+                                                    Background="#27AE60">
+                                                <TextBlock Text="✓  Mark Completed" FontSize="13" 
+                                                           FontWeight="SemiBold" Foreground="White"
+                                                           HorizontalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="btnBorder" Property="Background" Value="#219A52"/>
+                                                </Trigger>
+                                                <Trigger Property="IsEnabled" Value="False">
+                                                    <Setter TargetName="btnBorder" Property="Background" Value="#BDC3C7"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
 
                     <!-- Line Items -->
                     <TextBlock Style="{StaticResource LineItemHeader}" Text="Line Items"/>
@@ -197,9 +344,13 @@
 
         <!-- Footer -->
         <Border Grid.Row="2" Padding="20,10,20,15">
-            <Button x:Name="btnClose" Content="←  Back" Width="110" Height="38" 
-                    HorizontalAlignment="Right"
-                    Style="{StaticResource BtnBack}" Click="btnClose_Click"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnEdit" Content="✏️  Edit Donation" Width="140" Height="38" 
+                        Margin="0,0,10,0"
+                        Style="{StaticResource BtnPrimary}" Click="btnEdit_Click"/>
+                <Button x:Name="btnClose" Content="←  Back" Width="110" Height="38" 
+                        Style="{StaticResource BtnBack}" Click="btnClose_Click"/>
+            </StackPanel>
         </Border>
     </Grid>
 </Page>

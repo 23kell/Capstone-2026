@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 using DataDomain;
 
 namespace DataAccessInterfaces
@@ -11,23 +7,13 @@ namespace DataAccessInterfaces
     /// Creator: Yahya Halim
     /// Created: 02/08/2026
     /// Summary: Interface for Donation data access. Defines contract for database operations related to donations.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/08/2026
-    /// What Was Changed: Enhanced documentation for all methods.
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
     /// </summary>
     public interface IDonationAccessor
     {
-        /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Inserts a new donation record into the database.
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        /// <param name="donation">The donation object to insert</param>
-        /// <returns>The ID of the newly inserted donation</returns>
-        string InsertDonation(Donation donation);
+        
 
         /// <summary>
         /// Creator: Yahya Halim
@@ -42,8 +28,9 @@ namespace DataAccessInterfaces
         /// <param name="description">Description of the donation</param>
         /// <param name="donationDate">Date of the donation</param>
         /// <param name="providerID">ID of the service provider receiving the donation</param>
+        /// <param name="handoffType">Type of handoff (Drop-off, Pick-up)</param>
         /// <returns>The ID of the newly inserted donation</returns>
-        string InsertDonationByUserID(string userId, string Email, string description, DateTime donationDate, string providerID);
+        string InsertDonationByUserID(string userId, string Email, string description, DateTime donationDate, string providerID, string handoffType);
 
         /// <summary>
         /// Creator: Yahya Halim
@@ -137,6 +124,19 @@ namespace DataAccessInterfaces
 
         /// <summary>
         /// Creator: Yahya Halim
+        /// Created: 02/15/2026
+        /// Summary: Updates the status of a donation in the database.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="donationID">The ID of the donation to update</param>
+        /// <param name="status">The new status for the donation (Pending, Approved, Declined)</param>
+        /// <returns>The number of rows affected by the update operation</returns>
+        int UpdateDonationStatus(string donationID, string status);
+
+        /// <summary>
+        /// Creator: Yahya Halim
         /// Created: 02/08/2026
         /// Summary: Deletes (deactivates) a donation record from the database.
         /// Last Updated By: 
@@ -182,5 +182,28 @@ namespace DataAccessInterfaces
         /// <param name="userID">The ID of the user to retrieve donation statistics for</param>
         /// <returns>User donation statistics object with aggregated information</returns>
         UserDonationStats SelectAggregatedDonationValueByUserID(string userID);
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/15/2026
+        /// Updated: 02/15/2026
+        /// Summary: Selects all active donations from the database.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <returns>A list of all active donations</returns>
+        List<Donation> SelectAllDonations();
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/23/2026
+        /// Summary: Selects donations by status for filtering and management.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/23/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="status">The status to filter donations by</param>
+        /// <returns>A list of donations with the specified status</returns>
+        List<Donation> SelectDonationsByStatus(string status);
     }
 }
