@@ -895,6 +895,12 @@ private void SetUpUI()
             }
         }
 
+        private void mnuAccountRecovery_Click(object sender, RoutedEventArgs e)
+        {
+            ModalHost.Content = new AccountRecoveryControl(new PasswordResetTokenManager());
+            ModalHost.Visibility = Visibility.Visible;
+        }
+
 
         /// <summary>
         /// Creator: Mouftaou Orou Dramani

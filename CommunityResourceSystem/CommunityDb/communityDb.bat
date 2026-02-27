@@ -60,8 +60,14 @@ REM Cooper Wilson DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i CooperWilson\userSP.sql
 sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
 
+
+REM Luke Hackman DB Additions: Latest 2026-02-18
+sqlcmd -S localhost -E -i LukeH_Database\password_reset_token.sql
+
+
 REM Camren Munn DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql
+
 
 REM Asle Hagen DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -E -i AsleHagen\ViewInventory.sql
