@@ -1,10 +1,11 @@
-﻿using System;
+﻿using DataAccessInterfaces;
+using DataDomain;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DataAccessInterfaces;
-using DataDomain;
 
 namespace DataAccessFakes
 {
@@ -29,6 +30,7 @@ namespace DataAccessFakes
         List<User> _usersData = new List<User>();
         DateTime dateString = DateTime.Now;
         DateTime dateString2 = DateTime.Now;
+        List<string> roles = new List<string>();
 
         public UserAccessorFake()
         {
@@ -126,6 +128,14 @@ namespace DataAccessFakes
                 CreatedAt = dateString2,
                 MessagesStatus = true
             });
+
+            roles.Add("Admin");
+            roles.Add("Staff");
+            roles.Add("Volunteer");
+            roles.Add("Coordinator");
+            roles.Add("Manager");
+            roles.Add("Guest");
+            roles.Add("User");
         }
         ///<summary>
         /// Creator: Mohmed Ahmed
@@ -350,6 +360,61 @@ namespace DataAccessFakes
                 throw new ApplicationException();
             }
             return _user;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/10/2026
+        /// Summary: Updates the password hash property if a user knows the old password hash
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/10/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdatePasswordHash(string userId, string oldPasswordHash, string newPasswordHash)
+        {
+            int rows = 0;
+
+            try
+            {
+                foreach (var user in _users)
+                {
+                    if (userId == user.UserID && oldPasswordHash == _passwordHash)
+                    {
+                        _passwordHash = newPasswordHash;
+                        rows++;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                throw new ArgumentException("Could not update password");
+            }
+
+            return rows;
+        }
+
+
+        // <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			01/28/2026
+        /// Summary:			Gets a list of the current systems roles
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		1/28/2026	
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+        public List<string>? SelectRoles()
+        {
+            List<string> _roles = new List<string>();
+
+            foreach (string role in roles)
+            {
+                _roles.Add(role);
+            }
+            if (_roles.Count == 0)
+            {
+                throw new ApplicationException("Users not found");
+            }
+            return _roles;
         }
     }
 }

@@ -834,5 +834,46 @@ namespace LogicLayerTests
                 throw; // rethrow so MSTest still fails
             }
         }
+
+        [TestMethod]
+        public void TestUpdateUserPasswordSucceedsWithValidInfo()
+        {
+            // Arrange
+            string userId = "11111111-1111-1111-1111-111111111111";
+            string oldPassword = "password";
+            string newPassword = "newpassword";
+            const bool expectedResult = true;
+            bool actualResult = false;
+            // Act
+            actualResult = _manager.ResetPassword(userId, oldPassword, newPassword);
+            // Assert
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestUpdateUserPasswordFailsWithInvalidId()
+        {
+            // Arrange
+            string userId = "17";
+            string oldPassword = "password";
+            string newPassword = "newpassword";
+            // Act
+            _manager.ResetPassword(userId, oldPassword, newPassword);
+            // Assert
+
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestUpdateUserPasswordFailsWithInvalidOldPassword()
+        {
+            // Arrange
+            string userId = "1";
+            string oldPassword = "invalid";
+            string newPassword = "newpassword";
+            // Act
+            _manager.ResetPassword(userId, oldPassword, newPassword);
+            // Assert
+        }
     }
 }

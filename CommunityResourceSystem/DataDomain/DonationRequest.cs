@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataDomain
+{
+    /// <summary>
+    /// Creator: Ethan Thompson
+    /// Created: 02/26/2026
+    /// Summary: Code representation of the DonationRequest table in CommunityDb.
+    ///          Stores the header-level information for a user's donation request,
+    ///          including who made it, its status, pickup/delivery details, and date.
+    /// Last Updated By: Ethan Thompson
+    /// Last Updated: 02/26/2026
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    public class DonationRequest
+    {
+        public int DonationRequestID { get; set; }
+        public string UserID { get; set; }
+        public string StatusID { get; set; }
+        public int PickupDeliveryDetailsID { get; set; }
+        public DateTime RequestDate { get; set; }
+    }
+}

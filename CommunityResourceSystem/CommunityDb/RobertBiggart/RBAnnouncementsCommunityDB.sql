@@ -1,10 +1,7 @@
-print 'ROBERT BIGGART CODE BEGINS'
-GO
 print '' print '*** using communityDb'
 GO
 USE [communityDb]
 GO
-
 
 print '' print '*** Starting Robert Biggarts scripts'
 GO

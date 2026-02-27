@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.Common;
 using System.Linq;
 using System.Text;
@@ -232,6 +233,139 @@ namespace DataAccessLayer
             }
 
             return meeting;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Retrieves all meetings by their active status
+        ///          from the database using sp_select_meetings_by_active
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Meeting> SelectMeetingsByActive(bool active = true)
+        {
+            List<Meeting> meetings = new List<Meeting>();
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_meetings_by_active";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Active", active);
+            try
+            {
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        meetings.Add(new Meeting()
+                        {
+                            MeetingID = reader.GetInt32(0),
+                            MeetingName = reader.GetString(1),
+                            MeetingType = reader.GetString(2),
+                            MeetingDescription = reader.IsDBNull(3) ? null : reader.GetString(3),
+                            MeetingAddress = reader.GetString(4),
+                            MeetingFrequency = reader.IsDBNull(5) ? null : reader.GetString(5),
+                            // SQL time maps to TimeSpan, must convert TimeSpan to TimeOnly
+                            StartTime = TimeOnly.FromTimeSpan(reader.GetTimeSpan(6)),
+                            EndTime = TimeOnly.FromTimeSpan(reader.GetTimeSpan(7)),
+                            MeetingDay = reader.GetString(8),
+                            MaxCapacity = reader.IsDBNull(9) ? 0 : reader.GetInt32(9),
+                            CreatedAt = reader.GetDateTime(10),
+                            UpdatedAt = reader.IsDBNull(11) ? reader.GetDateTime(10) : reader.GetDateTime(11),
+                            Limitations = reader.GetString(12),
+                            Active = reader.GetBoolean(13),
+                            SponsorID = reader.GetInt32(14),
+                            Notes = reader.GetString(15),
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return meetings;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Attempts to update a meeting
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/10/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdateMeeting(Meeting oldMeeting, Meeting newMeeting)
+        {
+            int rows = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_update_meeting";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@MeetingID", oldMeeting.MeetingID);
+            cmd.Parameters.AddWithValue("@NewMeetingName", newMeeting.MeetingName);
+            cmd.Parameters.AddWithValue("@NewMeetingType", newMeeting.MeetingType);
+            cmd.Parameters.AddWithValue("@NewMeetingDescription", newMeeting.MeetingDescription);
+            cmd.Parameters.AddWithValue("@NewMeetingAddress", newMeeting.MeetingAddress);
+            cmd.Parameters.AddWithValue("@NewMeetingFrequency", newMeeting.MeetingFrequency);
+            cmd.Parameters.AddWithValue("@NewStartTime", newMeeting.StartTime);
+            cmd.Parameters.AddWithValue("@NewEndTime", newMeeting.EndTime);
+            cmd.Parameters.AddWithValue("@NewMeetingDay", newMeeting.MeetingDay);
+            cmd.Parameters.AddWithValue("@NewMaxCapacity", newMeeting.MaxCapacity);
+            cmd.Parameters.AddWithValue("@NewUpdatedAt", DateTime.UtcNow);
+            cmd.Parameters.AddWithValue("@NewLimitation", newMeeting.Limitations);
+            cmd.Parameters.AddWithValue("@NewActive", newMeeting.Active);
+            cmd.Parameters.AddWithValue("@NewSponsorID", newMeeting.SponsorID);
+            cmd.Parameters.AddWithValue("@NewNotes", newMeeting.Notes);
+
+            cmd.Parameters.AddWithValue("@OldMeetingName", oldMeeting.MeetingName);
+            cmd.Parameters.AddWithValue("@OldMeetingType", oldMeeting.MeetingType);
+            cmd.Parameters.AddWithValue("@OldMeetingDescription", oldMeeting.MeetingDescription);
+            cmd.Parameters.AddWithValue("@OldMeetingAddress", oldMeeting.MeetingAddress);
+            cmd.Parameters.AddWithValue("@OldMeetingFrequency", oldMeeting.MeetingFrequency);
+            cmd.Parameters.AddWithValue("@OldStartTime", oldMeeting.StartTime);
+            cmd.Parameters.AddWithValue("@OldEndTime", oldMeeting.EndTime);
+            cmd.Parameters.AddWithValue("@OldMeetingDay", oldMeeting.MeetingDay);
+            cmd.Parameters.AddWithValue("@OldMaxCapacity", oldMeeting.MaxCapacity);
+            cmd.Parameters.AddWithValue("@OldCreatedAt", oldMeeting.CreatedAt);
+            cmd.Parameters.AddWithValue("@OldUpdatedAt", oldMeeting.UpdatedAt);
+            cmd.Parameters.AddWithValue("@OldLimitation", oldMeeting.Limitations);
+            cmd.Parameters.AddWithValue("@OldActive", oldMeeting.Active);
+            cmd.Parameters.AddWithValue("@OldSponsorID", oldMeeting.SponsorID);
+            cmd.Parameters.AddWithValue("@OldNotes", oldMeeting.Notes);
+
+
+            // We need to open a connection, execute a command
+            // and capture the results in a try block
+            try
+            {
+                // Open a connection
+                conn.Open();
+
+                // Execute the command and capture the results
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
         }
     }
 }

@@ -1,4 +1,8 @@
-﻿using System.Text;
+﻿using Azure.Core;
+using DataDomain;
+using LogicLayer;
+using LogicLayerInterfaces;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,10 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using Azure.Core;
-using DataDomain;
-using LogicLayer;
-using LogicLayerInterfaces;
+using WpfPresentation.Features.DonationRequest;
 using WpfPresentation.Features.MODULE;
 using WpfPresentation.Pages;
 using WpfPresentation.Controls;
@@ -29,6 +30,7 @@ namespace WpfPresentation
     /// </summary>
     public partial class MainWindow : Window
     {
+    
         private IUserManager _userManager;
         internal UserVM _accessToken = null;
         private bool _isBannedMode = false;
@@ -52,9 +54,31 @@ namespace WpfPresentation
 
         }
 
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Navigates to a page for a user to change their password
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
         private void mnuChangePassword_Click(object sender, RoutedEventArgs e)
         {
-
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                        "Please log in to change password.",
+                        "Authentication Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ChangePassword(_accessToken, _userManager));
+            }
         }
 
         private void mnuPrivacyPolicy_Click(object sender, RoutedEventArgs e)
@@ -159,7 +183,7 @@ namespace WpfPresentation
         /// </summary>
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
-            
+
             if (btnLogin.Content.ToString().Equals("Log Out"))
             {
                 LogOut();
@@ -208,7 +232,7 @@ namespace WpfPresentation
 
         }
 
-        
+
 
         private void btnHelp_Click(object sender, RoutedEventArgs e)
         {
@@ -248,6 +272,21 @@ namespace WpfPresentation
                 btn.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
                 btn.ContextMenu.IsOpen = true;
             }
+            /// <summary>
+            /// <Summary>
+            /// Creator: Abraham Kidane
+            /// Created: 02/08/2026
+            /// Summary: Handles the Providers button click by creating a navigation frame, hiding navigation UI, navigating to the ClassProvidersHubPage, and displaying it in the FeatureContentArea.
+            /// Last Updated By: Abraham Kidane
+            /// Last Updated: 02/12/2026
+            /// What Was Changed: Made the method more concise by directly using the existing FeatureFrame for navigation instead of creating a new Frame
+            /// </Summary>
+            /// </summary>
+
+            Frame frame = new Frame();
+            // Navigate in the visible frame (NOT a new Frame)
+            FeatureFrame.NavigationUIVisibility = NavigationUIVisibility.Hidden;
+            FeatureFrame.Navigate(new ClassProvidersHubPage());
         }
 
         /// <summary>
@@ -501,9 +540,9 @@ private void SetUpUI()
 
             var vehiclePage = new VehicleListPage(new VehicleManager(), _accessToken);
             this.FeatureFrame.Navigate(vehiclePage);
-		}
-		
-		///<summary>
+        }
+
+        ///<summary>
         /// Creator: Celeste Brammer
         /// Created: 02/10/2026
         /// Summary: Navigates to the AddEditUserAccount page to let the user sign up     
@@ -537,7 +576,7 @@ private void SetUpUI()
                 FeatureFrame.Navigate(new AddEditUserAccount(this, _accessToken));
             }
         }
-		
+
         private void mnuServiceAreaList_Click(object sender, RoutedEventArgs e)
         {
             FeatureFrame.Navigate(new ViewListOfServiceAreasPage(_accessToken));
@@ -550,7 +589,7 @@ private void SetUpUI()
                 // go away
                 FeatureFrame?.Navigate(new ViewListOfServiceAreasPage(_accessToken));
             }
-            else 
+            else
             {
                 FeatureFrame.Navigate(new CreateEditServiceAreaPage(_accessToken));
             }
@@ -568,7 +607,7 @@ private void SetUpUI()
         /// </summary>
         private void mnuCreateMeeting_Click(object sender, RoutedEventArgs e)
         {
-            if(_accessToken == null || !_accessToken.Roles.Contains("Admin"))
+            if (_accessToken == null || !_accessToken.Roles.Contains("Admin"))
             {
                 MessageBox.Show("Login to create a meeting");
                 FeatureFrame.Navigate(new LoginPage(this));
@@ -576,7 +615,7 @@ private void SetUpUI()
             }
             else
             {
-                FeatureFrame.Navigate (new CreateOrEditMeetingPage(_accessToken));
+                FeatureFrame.Navigate(new CreateOrEditMeetingPage(_accessToken));
             }
         }
 
@@ -591,7 +630,7 @@ private void SetUpUI()
         /// </summary>
         private void mnuViewMeetingDetail_Click(object sender, RoutedEventArgs e)
         {
-            if(_accessToken == null)
+            if (_accessToken == null)
             {
                 MessageBox.Show("Please login to view meeting details.");
                 FeatureFrame.Navigate(new LoginPage(this));
@@ -599,7 +638,7 @@ private void SetUpUI()
             }
 
             FeatureFrame.Navigate(new ViewDetailMeetingPage());
-		}
+        }
 
         /// <summary>
         /// Creator: Cameron Bredberg
@@ -611,7 +650,19 @@ private void SetUpUI()
         /// </summary>
         private void mnuViewAllCourses_Click(object sender, RoutedEventArgs e)
         {
-            FeatureFrame.Navigate(new ViewAllCourses());
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view all courses.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            //// pass the user ID into view all courses
+            FeatureFrame.Navigate(new ViewAllCourses(_accessToken.UserID));
         }
 
         /// <summary>
@@ -737,6 +788,58 @@ private void SetUpUI()
             }
         }
 
+        ///<summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 02/13/2026
+        /// Summary: Click event that redirects the user to the sponsors page if the user is logged in.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 02/13/2026
+        /// Changes: Ported over to the new clone.
+        /// </summary>
+        private void mnuViewSponsors_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view sponsors.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new SponsorPage());
+            }
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Navigates to a page where you can view a list of meetings
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuViewMeetings_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view meetings.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new MeetingList(_accessToken));
+            }
+        }
+
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/15/2026
@@ -786,8 +889,332 @@ private void SetUpUI()
                 FeatureFrame.Navigate(new LoginPage(this));
                 return;
             }
+            else
+            {
+                FeatureFrame.Navigate(new SelectUsersAdminPage());
+            }
+        }
 
-            FeatureFrame.Navigate(new SelectUsersAdminPage());
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 02/19/2026
+        /// Summary: Handles the Requests_Click event. Verifies the user is authenticated and,
+        ///          if logged in, navigates to the ViewAllRequestsRecipientPage to display the
+        ///          logged-in user's requests. If not authenticated, shows a message and redirects
+        ///          the user to the LoginPage.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 02/19/2026
+        /// What Was Changed: Initial Creation (wired up navigation to "My Requests" page).
+        /// </summary>
+
+        private void mnuViewMyRequests_Click(object sender, RoutedEventArgs e)
+		{
+        if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view your requests.");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new SelectUsersAdminPage());
+            }
+		}
+		private void mnuViewUsersDetails_Click(object sender, RoutedEventArgs e)
+
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "You need to be logged in to access this page");
+                return;
+            }
+            else if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You need to have Admin privileges to access this page");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new SelectUsersAdminPage());
+            }
+
+        }
+
+        private void mnuModifySystemRoles_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "You need to be logged to access this page...");
+                return;
+            }
+            else if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You need to have Admin privileges to access this page...");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ModifySystemRoles());
+            }
+        }
+
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 02/17/2026
+        /// Summary: This method handles the Events menu click event. It verifies that the user
+        ///          is logged in by checking the access token and navigates to the EventsPage
+        ///          if authorized. If the user is not logged in, an access denied message is displayed.
+        /// Last updated by:
+        /// Last updated:
+        /// Changes: mnuEvents_Click Initial Creation.
+        /// </summary>
+        private void mnuEvents_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (_accessToken == null)
+                {
+                    MessageBox.Show("You must be logged in to view events.", "Access Denied",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Navigate the Frame to EventsPage
+                FeatureFrame.Navigate(new EventsPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error opening Events Page: " + ex.Message,
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Asle Hagen
+        /// Created: 02/20/2026
+        /// Summary: Handles click event for accessing the inventory view
+        /// Last updated by: Asle Hagen
+        /// Last updated: 02/20/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void mnuViewInventory_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to View Inventory.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewInventory());
+            }
+        }
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 02/08/2026
+        /// Summary: Navigates the application back to the Home page by using the shared
+        ///          FeatureFrame, hiding the navigation UI, and loading the HomePage.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: added a helper method to navigate back to the home page and used it in the return button click .
+        /// </Summary>
+        /// </summary>
+        public void NavigateToHome()
+        {
+            FeatureFrame.NavigationUIVisibility = NavigationUIVisibility.Hidden;
+            FeatureFrame.Navigate(new HomePage());   // or your real first page
+        }
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 02/17/2026
+        /// Summary: Handles the File menu click for the Class Providers Hub feature.
+        ///          This method verifies user authentication and navigates to the
+        ///          ClassProvidersHubPage using the shared FeatureFrame for testing
+        ///          and feature access as required by project guidelines.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 02/17/2026
+        /// What Was Changed: Added authentication check and navigation logic for the
+        ///                   Class Providers Hub feature accessible from the File menu.
+        /// </Summary>
+        /// </summary>
+        private void mnuClassProvidersHub_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to access the Class Providers Hub.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            
+            FeatureFrame.Navigate(new ClassProvidersHubPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 02/16/2026
+        /// Summary: Handles the Walk-in Period List menu click event.
+        ///          Checks authentication, looks up the user's provider profile,
+        ///          and navigates to the WalkInPeriodListPage for CRS-SP-14 / CRS-SP-15.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 02/16/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuWalkInPeriodListPage_Click(object sender, RoutedEventArgs e)
+        {
+            if (Object.Equals(_accessToken, null))
+            {
+                MessageBox.Show(
+                    "Please log in to view walk-in periods.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Look up the user's provider ID from ServiceProvider table
+            try
+            {
+                IServiceProviderManager providerManager = new ServiceProviderManager();
+                var providers = providerManager.GetServiceProvidersByUserId(_accessToken.UserID);
+
+                if (Object.Equals(providers, null) || providers.Count.Equals(0))
+                {
+                    MessageBox.Show(
+                        "No service provider profile found for your account.\nPlease create a provider profile first.",
+                        "No Provider Found",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                // If user has one provider, go directly; if multiple, use the first (or let them choose)
+                string providerID = providers[0].ProviderID;
+                FeatureFrame.Navigate(new WalkInPeriodListPage(providerID));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading provider information:\n\n{ex.Message}",
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 02/16/2026
+        /// Summary: Handles the Manage Walk-in Period menu click event.
+        ///          Checks authentication, looks up the user's provider profile,
+        ///          and navigates to the ManageWalkInPeriodPage in Create mode for CRS-SP-13.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 02/16/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuManageWalkInPeriodPage_Click(object sender, RoutedEventArgs e)
+        {
+            if (Object.Equals(_accessToken, null))
+            {
+                MessageBox.Show(
+                    "Please log in to view walk-in periods.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            // Look up the user's provider ID from ServiceProvider table
+            try
+            {
+                IServiceProviderManager providerManager = new ServiceProviderManager();
+                var providers = providerManager.GetServiceProvidersByUserId(_accessToken.UserID);
+
+                if (Object.Equals(providers, null) || providers.Count.Equals(0))
+                {
+                    MessageBox.Show(
+                        "No service provider profile found for your account.\nPlease create a provider profile first.",
+                        "No Provider Found",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                // If user has one provider, go directly; if multiple, use the first (or let them choose)
+                string providerID = providers[0].ProviderID;
+                FeatureFrame.Navigate(new ManageWalkInPeriodPage(providerID));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading provider information:\n\n{ex.Message}",
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        ///<summary>
+        /// Creator: Camren Munn
+        /// Created: 02/13/2026
+        /// Summary: This button brings the user to the manage waste log page.
+        /// Last updated by: Camren Munn
+        /// Last updated: 02/13/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuManageWasteLogs_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to add a new course.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new ManageWasteLogPage());
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Handles the Create Donation Request menu item click. Verifies the
+        ///          user is authenticated and navigates to the
+        ///          CreateDonationRequestPage passing the logged-in user's access token.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuCreateDonationRequest_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to create a donation request.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new CreateDonationRequestPage(_accessToken));
         }
 
         /// <summary>

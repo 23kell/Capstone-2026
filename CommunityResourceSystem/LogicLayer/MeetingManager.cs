@@ -7,6 +7,7 @@ using LogicLayerInterfaces;
 using DataDomain;
 using DataAccessLayer;
 using DataAccessInterfaces;
+using System.Linq;
 
 namespace LogicLayer
 {
@@ -129,6 +130,152 @@ namespace LogicLayer
             }
 
             return meeting;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Gets all meetings by their active status using an IMeetingAccessor
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Meeting> GetMeetingsByActive(bool active = true)
+        {
+            List<Meeting> meetings = null;
+
+            try
+            {
+                meetings = _meetingAccessor.SelectMeetingsByActive(active);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Meetings not found", ex);
+            }
+
+            return meetings;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Updates a meeting
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool EditMeeting(Meeting oldMeeting, Meeting newMeeting)
+        {
+            bool result = false;
+
+            try
+            {
+                result = (1 == _meetingAccessor.UpdateMeeting(oldMeeting, newMeeting));
+                if (result == false)
+                {
+                    throw new ApplicationException("Update failed, bad data or data already altered.");
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Update Failed.", ex);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/19/2026
+        /// Summary: Sorts meetings by dates in an ascending order
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/19/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Meeting> SortMeetingsByDateAscending(List<Meeting> meetings)
+        {
+            List<Meeting> sortedMeetings = new List<Meeting>();
+            if (meetings.Count <= 0)
+            {
+                throw new ArgumentException("No meetings found");
+            }
+            else
+            {
+                try
+                {
+                    sortedMeetings = meetings.OrderBy(meeting => DateTime.Parse(meeting.MeetingDay)).ToList();
+                }
+                catch (Exception ex)
+                {
+                    throw new FormatException(ex.Message);
+                }
+            }
+            return sortedMeetings;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/19/2026
+        /// Summary: Sorts meetings by dates in a descending order
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/19/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Meeting> SortMeetingsByDateDescending(List<Meeting> meetings)
+        {
+            List<Meeting> sortedMeetings = new List<Meeting>();
+            if (meetings.Count <= 0)
+            {
+                throw new ArgumentException("No meetings found");
+            }
+            else
+            {
+                try
+                {
+                    sortedMeetings = meetings.OrderByDescending(meeting => DateTime.Parse(meeting.MeetingDay)).ToList();
+                }
+                catch (Exception ex)
+                {
+                    throw new FormatException(ex.Message);
+                }
+            }
+            return sortedMeetings;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/19/2026
+        /// Summary: Sorts meetings by type and then by name alphabetically
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/19/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Meeting> SortMeetingsByTypeThenNameAToZ(List<Meeting> meetings, string meetingType)
+        {
+            List<Meeting> sortedMeetings = new List<Meeting>();
+            if (meetings.Count <= 0)
+            {
+                throw new ArgumentException("No meetings found");
+            }
+            else
+            {
+                try
+                {
+                    if (GetAllMeetingTypes().Contains(meetingType))
+                    {
+                        sortedMeetings = meetings
+                            .OrderBy(meeting => meeting.MeetingName)
+                            .Where(meeting => meeting.MeetingType.Equals(meetingType))
+                            .ToList();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception(ex.Message);
+                }
+            }
+            return sortedMeetings;
         }
     }
 }

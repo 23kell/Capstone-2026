@@ -191,5 +191,25 @@ namespace LogicLayerInterfaces
         /// Changes: GetUser Initial Creation.
         /// </summary>
         User GetUser(string userID);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/10/2026
+        /// Summary: Method for a user to reset their own password
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/10/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        bool ResetPassword(string userId, string oldPassword, string newPassword);
+
+        ///<summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 02/12/2026
+        /// Summary: Get all of the system's current role IDs
+        /// Last updated by: Gabriel Dillon
+        /// Last updated: 02/06/2026
+        /// Changes: GetUser Initial Creation.
+        /// </summary>
+        public List<string> GetRoles();
     }
 }

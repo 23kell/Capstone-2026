@@ -805,5 +805,37 @@ BEGIN
 END
 GO
 
-print '' print '*** Ending Yahya Halim Restricted User scripts'
+
+
+print '' print '*** creating sp_select_user_by_email ***'
 GO
+CREATE OR ALTER PROCEDURE [dbo].[sp_select_user_by_email]
+    (
+        @Email [nvarchar](255)
+    )
+AS
+BEGIN
+    SELECT  [UserID], [Email], [GivenName], [FamilyName], 
+            [PhoneNumber], [ZipCode], [StreetAddress], 
+            [IsActive], [DateTimeout], [CreatedAt], [MessagesStatus]
+    FROM [dbo].[User]
+    WHERE [Email] = @Email;
+END
+GO
+
+print '' print '*** creating sp_select_roles_by_email ***'
+GO
+CREATE OR ALTER PROCEDURE [dbo].[sp_select_roles_by_email]
+    (
+        @Email [nvarchar](255)
+    )
+AS
+BEGIN
+    SELECT R.[RoleID]
+    FROM [dbo].[Role] R
+    JOIN [dbo].[UserRole] UR ON R.[RoleID] = UR.[RoleID]
+    JOIN [dbo].[User] U ON UR.[UserID] = U.[UserID]
+    WHERE U.[Email] = @Email;
+END
+GO
+

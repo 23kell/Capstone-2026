@@ -12,9 +12,10 @@ namespace DataAccessFakes
     /// Creator: Lawson Brandenburg
     /// Created: 01/28/2026
     /// Summary: The data access fakes for testing the methods related to meetings.
-    /// Last updated by: Lawson Brandenburg
-    /// Last updated: 01/28/2026
-    /// Changes: Initial Creation.
+    /// Last updated by: Cooper Wilson
+    /// Last updated: 02/18/2026
+    /// Changes: Updated MeetingDay for each meeting so it fits input requirements for creating or editing a meeting
+    ///          and made meeting types for meeting match from the list of _meetingTypes
     /// </summary>
     public class MeetingAccessorFakes : IMeetingAccessor
     {
@@ -29,7 +30,7 @@ namespace DataAccessFakes
             {
                 MeetingID = 0,
                 MeetingName = "Example1",
-                MeetingType = "Example Type",
+                MeetingType = "AA",
                 MeetingDescription = "Example Description",
                 MeetingAddress = "Example address",
                 MeetingFrequency = "Example frequency",
@@ -42,6 +43,77 @@ namespace DataAccessFakes
                 Active = true,
                 SponsorID = 0,
                 Notes = "None",
+            });
+            _meetings.Add(new Meeting
+            {
+                MeetingID = 200,
+                MeetingName = "Name2",
+                MeetingType = "AV",
+                MeetingAddress = "Address2",
+                MaxCapacity = 5,
+                Limitations = "Some",
+                MeetingDay = "10/15/2026",
+                MeetingDescription = "description2",
+                MeetingFrequency = "once",
+                StartTime = TimeOnly.MinValue,
+                EndTime = TimeOnly.MaxValue,
+                Active = true,
+                SponsorID = 100000,
+                Notes = "No notes"
+            });
+
+            _meetings.Add(new Meeting
+            {
+                MeetingID = 300,
+                MeetingName = "Name3",
+                MeetingType = "AL",
+                MeetingAddress = "Address3",
+                MaxCapacity = 20,
+                Limitations = "All",
+                MeetingDay = "06/05/2026",
+                MeetingDescription = "description3",
+                MeetingFrequency = "weekly",
+                StartTime = TimeOnly.MinValue,
+                EndTime = TimeOnly.MaxValue,
+                Active = true,
+                SponsorID = 100000,
+                Notes = "No notes"
+            });
+
+            _meetings.Add(new Meeting
+            {
+                MeetingID = 400,
+                MeetingName = "Name4",
+                MeetingType = "AA",
+                MeetingAddress = "Address3",
+                MaxCapacity = 20,
+                Limitations = "All",
+                MeetingDay = "06/04/2026",
+                MeetingDescription = "description3",
+                MeetingFrequency = "weekly",
+                StartTime = TimeOnly.MinValue,
+                EndTime = TimeOnly.MaxValue,
+                Active = true,
+                SponsorID = 100000,
+                Notes = "No notes"
+            });
+
+            _meetings.Add(new Meeting
+            {
+                MeetingID = 500,
+                MeetingName = "Name4",
+                MeetingType = "AA",
+                MeetingAddress = "Address3",
+                MaxCapacity = 20,
+                Limitations = "All",
+                MeetingDay = "06/04/2026",
+                MeetingDescription = "description3",
+                MeetingFrequency = "weekly",
+                StartTime = TimeOnly.MinValue,
+                EndTime = TimeOnly.MaxValue,
+                Active = false,
+                SponsorID = 100000,
+                Notes = "No notes"
             });
         }
 
@@ -158,6 +230,57 @@ namespace DataAccessFakes
             }
 
             return meetings;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Updates one of the meetings
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdateMeeting(Meeting oldMeeting, Meeting newMeeting)
+        {
+            int result = 0;
+
+            for (int i = 0; i < _meetings.Count; i++)
+            {
+                if (oldMeeting.MeetingID == _meetings[i].MeetingID)
+                {
+                    _meetings[i] = newMeeting;
+                    result = 1;
+                }
+            }
+            if (result == 0)
+            {
+                throw new Exception("Failed to update");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 02/13/2026
+        /// Summary: Retrieves meetings by their active status
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 02/13/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Meeting> SelectMeetingsByActive(bool active = true)
+        {
+            List<Meeting> activeMeetings = new List<Meeting>();
+
+            for (int i = 0; i < _meetings.Count; i++)
+            {
+                if (_meetings[i].Active == active)
+                {
+                    activeMeetings.Add(_meetings[i]);
+                }
+            }
+
+            return activeMeetings;
         }
     }
 }
