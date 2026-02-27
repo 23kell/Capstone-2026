@@ -1,4 +1,4 @@
-<!--
+﻿<!--
     Creator:    Yahya Halim
     Created:    01/30/2026
     Summary:    The Add/Edit Donation form allows users to create a new donation or edit
@@ -168,11 +168,41 @@
                         </StackPanel>
                         <StackPanel Grid.Column="1">
                             <TextBlock Text="QUANTITY" Style="{StaticResource FormLabel}"/>
-                            <TextBox x:Name="txtQuantity" Style="{StaticResource FormInput}" Text="1"
-                                     TextChanged="Input_Changed"
-                                     PreviewTextInput="TxtQuantity_PreviewTextInput"
-                                     PreviewKeyDown="TxtQuantity_PreviewKeyDown"
-                                     DataObject.Pasting="TxtQuantity_Pasting"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox x:Name="txtQuantity" 
+                 Grid.Column="0"
+                 Style="{StaticResource FormInput}"
+                 TextChanged="Input_Changed"
+                 PreviewTextInput="TxtQuantity_PreviewTextInput"
+                 PreviewKeyDown="TxtQuantity_PreviewKeyDown"
+                 DataObject.Pasting="TxtQuantity_Pasting"/>
+
+                                <StackPanel Grid.Column="1" 
+                    Orientation="Vertical" 
+                    Margin="4,0,0,0">
+                                    <Button x:Name="btnIncreaseQuantity"
+                    Content="▲"
+                    Width="20" 
+                    Height="15"
+                    FontSize="8"
+                    Padding="0"
+                    Margin="0,0,0,2"
+                    Click="BtnIncreaseQuantity_Click" Cursor="ScrollN"/>
+                                    <Button x:Name="btnDecreaseQuantity"
+                    Content="▼"
+                    Width="20" 
+                    Height="15"
+                    FontSize="8"
+                    Padding="0"
+                    Click="BtnDecreaseQuantity_Click" Cursor="ScrollS"/>
+                                </StackPanel>
+                            </Grid>
                         </StackPanel>
                     </Grid>
 

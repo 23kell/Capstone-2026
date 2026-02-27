@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 
 namespace DataDomain
 {
@@ -10,9 +6,9 @@ namespace DataDomain
     /// Creator: Yahya Halim
     /// Created: 02/02/2026
     /// Summary: This class represents a donation made by a user.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/03/2026
-    /// What Was Changed: Updated documentation and fixed nullability warnings.
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
     /// </summary>
     public class Donation
     {
@@ -25,6 +21,9 @@ namespace DataDomain
         public string? DonationDescription { get; set; }
         public DateTime DonationDate { get; set; }
         public bool Active { get; set; } = true;
+        public string Status { get; set; } = "Pending"; // Pending, Approved, Declined
+        public string HandoffType { get; set; } = "Drop-off"; // Drop-off, Pick-up
+        public string? Notes { get; set; }
         public List<DonationLine> DonationLines { get; set; } = new List<DonationLine>();
     }
 
@@ -32,8 +31,8 @@ namespace DataDomain
     /// Creator: Yahya Halim
     /// Created: 02/02/2026
     /// Summary: This class represents a single line item within a donation.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/02/2026
+    /// Last Updated By: 
+    /// Last Updated: 
     /// What Was Changed: Initial Creation
     /// </summary>
     public class DonationLine
@@ -44,6 +43,7 @@ namespace DataDomain
         public string? LineDescription { get; set; }
         public bool Perishable { get; set; }
         public bool Active { get; set; } = true;
+        public string? Notes { get; set; }
     }
 
     /// <summary>
@@ -51,7 +51,7 @@ namespace DataDomain
     /// Created: 02/02/2026
     /// Summary: This class holds aggregated statistics for a user's donations.
     /// Last Updated By: 
-    /// Last Updated: 02/02/2026
+    /// Last Updated: 
     /// What Was Changed: Initial Creation
     /// </summary>
     public class UserDonationStats

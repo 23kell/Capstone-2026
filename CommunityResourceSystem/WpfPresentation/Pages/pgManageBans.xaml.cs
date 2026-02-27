@@ -1,13 +1,3 @@
-/*
-<Summary>
-Creator: 			Yahya Halim 
-Created:			01/26/2026
-Summary:			Manages user bans.
-Last Updated By:	Yahya Halim
-Last Updated:		02/12/2026
-What Was Changed:	Fixed NullReferenceException in Page_Loaded by properly initializing parent reference.
-<Summary>
-*/
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,9 +13,9 @@ namespace WpfPresentation.Pages
     /// Created: 02/08/2026
     /// Summary: Page for managing user bans and restrictions. Allows administrators to view, add, and lift user bans.
     ///          Includes filtering capabilities to view active, expired, or all bans.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/12/2026
-    /// What Was Changed: Fixed NullReferenceException by properly initializing parent and access token.
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
     /// </summary>
     public partial class pgManageBans : Page
     {
@@ -36,11 +26,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Constructor that accepts a parent window for navigation purposes.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/12/2026
-        /// What Was Changed: Added access token parameter to fix null reference issue.
+        /// Created: 02/12/2026
+        /// Summary: Constructor for pgManageBans.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="parent">The parent window that hosts this page</param>
         /// <param name="accessToken">The current user's access token</param>
@@ -54,11 +44,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Constructor that accepts a parent window for navigation purposes (backward compatibility).
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/12/2026
-        /// What Was Changed: Added overload to maintain backward compatibility.
+        /// Created: 02/12/2026
+        /// Summary: Overloaded constructor for pgManageBans.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="parent">The parent window that hosts this page</param>
         public pgManageBans(MainWindow parent)
@@ -71,11 +61,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Default constructor for designer support.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/12/2026
-        /// What Was Changed: Fixed null reference issue by adding designer-only constructor.
+        /// Created: 02/12/2026
+        /// Summary: Default constructor for pgManageBans.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         public pgManageBans()
         {
@@ -85,11 +75,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Legacy constructor for compatibility.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/12/2026
-        /// What Was Changed: Updated to properly set access token.
+        /// Created: 02/12/2026
+        /// Summary: Constructor for pgManageBans with access token.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         public pgManageBans(UserVM? accessToken)
         {
@@ -100,11 +90,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Event handler for when the page is loaded. Sets up the UI and loads ban data.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/13/2026
-        /// What Was Changed: Added auto-refresh when page becomes visible.
+        /// Created: 02/12/2026
+        /// Summary: Event handler for the page loaded event.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="sender">The sender object</param>
         /// <param name="e">Routed event arguments</param>
@@ -118,8 +108,15 @@ namespace WpfPresentation.Pages
                     _parent = Window.GetWindow(this) as MainWindow;
                 }
 
+                if (_parent == null)
+                {
+                    MessageBox.Show("Navigation error: Parent window not found.", "Error",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
                 // Try to get access token from parent if not set
-                if (_accessToken == null && _parent != null)
+                if (_accessToken == null)
                 {
                     _accessToken = _parent._accessToken;
                 }
@@ -151,10 +148,7 @@ namespace WpfPresentation.Pages
                     MessageBox.Show("Please log in to access this page.", "Authentication Required",
                         MessageBoxButton.OK, MessageBoxImage.Information);
 
-                    if (_parent != null)
-                    {
-                        _parent.FeatureFrame.Navigate(new HomePage());
-                    }
+                    _parent.FeatureFrame.Navigate(new LoginPage(_parent));
                     return;
                 }
 
@@ -181,11 +175,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/13/2026
-        /// Summary: Event handler for when the page becomes visible. Auto-refreshes data to show latest changes.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/13/2026
-        /// What Was Changed: Fixed to use correct WPF event handling.
+        /// Created: 02/12/2026
+        /// Summary: Event handler for the VisibilityChanged event.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="sender">The sender object</param>
         /// <param name="e">Dependency property changed event arguments</param>
@@ -208,8 +202,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Loads all ban data from the backend and applies the current filter.
+        /// Created: 02/12/2026
+        /// Summary: Loads data from the logic layer.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -229,8 +223,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Applies the current filter to the ban data based on the selected index in the combo box.
+        /// Created: 02/12/2026
+        /// Summary: Filters the data displayed in the grid.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -241,19 +235,17 @@ namespace WpfPresentation.Pages
 
             List<RestrictedUser> filteredList;
 
-            // 0: Active, 1: Unbanned/Expired, 2: All
+            // 0: Active Bans, 1: Unbanned (Lifted/Expired), 2: All Records
             switch (cboFilter.SelectedIndex)
             {
-                case 0: // Active Bans — must be Active AND not expired
+                case 0: // Active (includes Permanent)
                     filteredList = _allRestrictions
-                        .Where(r => r.Active
-                                    && (r.ExpirationDate == null || r.ExpirationDate > DateTime.Now))
+                        .Where(r => r.Status == "Active" || r.Status == "Permanent")
                         .ToList();
                     break;
-                case 1: // Unbanned / Expired — lifted (Active == false) OR past expiration
+                case 1: // Unbanned (Lifted or Expired)
                     filteredList = _allRestrictions
-                        .Where(r => !r.Active
-                                    || (r.ExpirationDate != null && r.ExpirationDate <= DateTime.Now))
+                        .Where(r => r.Status == "Lifted" || r.Status == "Expired")
                         .ToList();
                     break;
                 default: // All
@@ -266,8 +258,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Event handler for when the filter selection changes. Applies the new filter.
+        /// Created: 02/12/2026
+        /// Summary: Event handler for the filter selection change.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -281,11 +273,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Event handler for the Add Ban button click. Navigates to the add/edit ban page.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/12/2026
-        /// What Was Changed: Added null check for parent.
+        /// Created: 02/12/2026
+        /// Summary: Event handler for the Add Ban button.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="sender">The sender object</param>
         /// <param name="e">Routed event arguments</param>
@@ -304,11 +296,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Event handler for the Lift Ban button click. Confirms and lifts the selected ban.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/13/2026
-        /// What Was Changed: Enhanced auto-refresh functionality and improved user feedback.
+        /// Created: 02/12/2026
+        /// Summary: Event handler for the Lift Ban button.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="sender">The sender object</param>
         /// <param name="e">Routed event arguments</param>
@@ -362,11 +354,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Event handler for double-clicking on a user in the grid. Opens the edit ban page for the selected user.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/12/2026
-        /// What Was Changed: Added null check for parent.
+        /// Created: 02/12/2026
+        /// Summary: Event handler for mouse double click on user list.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="sender">The sender object</param>
         /// <param name="e">Mouse button event arguments</param>

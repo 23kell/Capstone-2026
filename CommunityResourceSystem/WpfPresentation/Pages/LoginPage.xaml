@@ -4,9 +4,10 @@
      Created: 01/29/2026
      Summary: This page allows users to securely log in to the application 
               by entering their email address and password. 
-     Last Updated By: 
+     Last Updated By: Luke Hackman
      Last Updated: 
-     What was Changed: Login Page Initial Creation.
+        2026-02-19 - Added handling for the "forgot password hyperlink."
+                     Added the overlay for the account recovery control.
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.LoginPage"
@@ -81,7 +82,7 @@
                 <!-- Forgot Password -->
                 <TextBlock HorizontalAlignment="Center"
                            Margin="0,0,0,20">
-                    <Hyperlink >
+                    <Hyperlink Click="forgotPassword_Click">
                         Forgot password?
                     </Hyperlink>
                 </TextBlock>
@@ -107,5 +108,11 @@
                 </StackPanel>
             </StackPanel>
         </Border>
+        <!-- Account Recovery Overlay -->
+        <ContentControl x:Name="ModalHost"
+        Grid.RowSpan="6"
+        Visibility="Collapsed"
+        Panel.ZIndex="999"/>
+        
     </Grid>
 </Page>

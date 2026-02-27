@@ -1,10 +1,7 @@
 using DataAccessFakes;
 using DataDomain;
 using LogicLayer;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Linq;
-using System.Collections.Generic;
+
 
 namespace LogicLayerTests
 {
@@ -25,6 +22,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Initializes test dependencies before each test.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestInitialize]
         public void TestSetup()
@@ -37,6 +37,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that BanUser successfully adds a valid restriction.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: Updated test summary to specified format
         /// </summary>
         [TestMethod]
         public void TestBanUser_ValidRestriction_ReturnsRestrictionID()
@@ -72,6 +75,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that BanUser throws ApplicationException when restriction is null.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         [ExpectedException(typeof(ApplicationException))]
@@ -90,6 +96,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that GetRestrictionDetails returns correct restriction for valid ID.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestGetRestrictionDetails_ValidID_ReturnsRestriction()
@@ -114,6 +123,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that GetRestrictionDetails returns null for invalid ID.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestGetRestrictionDetails_InvalidID_ReturnsNull()
@@ -132,6 +144,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that GetUserRestrictions returns all restrictions for a user.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestGetUserRestrictions_ValidUserID_ReturnsAllRestrictions()
@@ -152,6 +167,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that GetUserRestrictions returns empty list for user with no restrictions.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestGetUserRestrictions_UserWithNoRestrictions_ReturnsEmptyList()
@@ -171,12 +189,15 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that GetActiveRestrictions returns only active, non-expired restrictions.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestGetActiveRestrictions_ValidUserID_ReturnsActiveRestrictions()
         {
             // Arrange
-            string userID = "baduser@example.com";
+            string userID = "testuser@example.com";
 
             // Add an expired restriction
             var expiredRestriction = new RestrictedUser
@@ -206,6 +227,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that IsUserRestricted returns true for user with active restriction.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestIsUserRestricted_UserWithActiveRestriction_ReturnsTrue()
@@ -224,6 +248,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that IsUserRestricted returns false for user with no restrictions.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestIsUserRestricted_UserWithNoRestrictions_ReturnsFalse()
@@ -242,6 +269,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that IsUserRestricted returns false for user with expired restriction.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestIsUserRestricted_UserWithExpiredRestriction_ReturnsFalse()
@@ -274,6 +304,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that IsUserRestricted returns false for user with soft-deleted restriction.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestIsUserRestricted_UserWithSoftDeletedRestriction_ReturnsFalse()
@@ -334,6 +367,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that LiftRestriction returns false for invalid restriction ID.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestLiftRestriction_InvalidID_ReturnsFalse()
@@ -402,6 +438,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that UpdateRestriction returns false for non-existent restriction.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestUpdateRestriction_InvalidID_ReturnsFalse()
@@ -430,6 +469,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that permanent bans (null expiration) are always active.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestPermanentBan_NeverExpires_AlwaysActive()
@@ -464,6 +506,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that GetAllRestrictions returns all restrictions regardless of status.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestGetAllRestrictions_ReturnsAllRestrictions()
@@ -508,6 +553,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that a user can have multiple active restrictions.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestMultipleActiveRestrictions_AllAreActive()
@@ -515,7 +563,7 @@ namespace LogicLayerTests
             // Arrange
             string userID = "multiban@example.com";
 
-            // Add multiple restrictions for same user
+            // Add multiple restrictions for same user with different types
             _manager.BanUser(new RestrictedUser
             {
                 UserID = userID,
@@ -532,8 +580,8 @@ namespace LogicLayerTests
             {
                 UserID = userID,
                 RestrictedByUserID = "admin@example.com",
-                RestrictionType = "Ban",
-                RestrictionReason = "Second ban",
+                RestrictionType = "Suspension", // Different type to avoid duplicate prevention
+                RestrictionReason = "Second restriction",
                 RestrictedAt = DateTime.Now,
                 ExpirationDate = DateTime.Now.AddDays(20),
                 RestrictionScope = "Chat",
@@ -548,13 +596,16 @@ namespace LogicLayerTests
             Assert.IsTrue(isRestricted);
             Assert.AreEqual(2, activeRestrictions.Count);
             Assert.IsTrue(activeRestrictions.Any(r => r.RestrictionReason == "First ban"));
-            Assert.IsTrue(activeRestrictions.Any(r => r.RestrictionReason == "Second ban"));
+            Assert.IsTrue(activeRestrictions.Any(r => r.RestrictionReason == "Second restriction"));
         }
 
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests legacy AddBan method for backward compatibility.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestAddBan_LegacyMethod_WorksCorrectly()
@@ -586,6 +637,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests legacy UpdateBan method for backward compatibility.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestUpdateBan_LegacyMethod_WorksCorrectly()
@@ -614,6 +668,9 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests legacy CheckUserRestricted method for backward compatibility.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         [TestMethod]
         public void TestCheckUserRestricted_LegacyMethod_ReturnsCorrectCount()
@@ -626,6 +683,160 @@ namespace LogicLayerTests
 
             // Assert
             Assert.AreEqual(1, result);
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/23/2026
+        /// Summary: Tests that BanUser prevents duplicate bans of the same type for a user.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(InvalidOperationException))]
+        public void TestBanUser_DuplicateBanType_ThrowsInvalidOperationException()
+        {
+            // Arrange
+            string userID = "duplicate@example.com";
+            var firstBan = new RestrictedUser
+            {
+                UserID = userID,
+                RestrictedByUserID = "admin@example.com",
+                RestrictionType = "Ban",
+                RestrictionReason = "First ban",
+                RestrictedAt = DateTime.Now,
+                ExpirationDate = DateTime.Now.AddDays(30),
+                RestrictionScope = "All",
+                Active = true
+            };
+
+            // Add first ban
+            _manager.BanUser(firstBan);
+
+            // Try to add duplicate ban of same type
+            var duplicateBan = new RestrictedUser
+            {
+                UserID = userID,
+                RestrictedByUserID = "admin@example.com",
+                RestrictionType = "Ban",
+                RestrictionReason = "Duplicate ban",
+                RestrictedAt = DateTime.Now,
+                ExpirationDate = DateTime.Now.AddDays(60),
+                RestrictionScope = "All",
+                Active = true
+            };
+
+            // Act
+            _manager.BanUser(duplicateBan);
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/23/2026
+        /// Summary: Tests that BanUser allows different restriction types for same user.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void TestBanUser_DifferentRestrictionTypes_AllowsBoth()
+        {
+            // Arrange
+            string userID = "multirestriction@example.com";
+            var banRestriction = new RestrictedUser
+            {
+                UserID = userID,
+                RestrictedByUserID = "admin@example.com",
+                RestrictionType = "Ban",
+                RestrictionReason = "Ban restriction",
+                RestrictedAt = DateTime.Now,
+                ExpirationDate = DateTime.Now.AddDays(30),
+                RestrictionScope = "All",
+                Active = true
+            };
+
+            var suspensionRestriction = new RestrictedUser
+            {
+                UserID = userID,
+                RestrictedByUserID = "admin@example.com",
+                RestrictionType = "Suspension",
+                RestrictionReason = "Suspension restriction",
+                RestrictedAt = DateTime.Now,
+                ExpirationDate = DateTime.Now.AddDays(15),
+                RestrictionScope = "Forum",
+                Active = true
+            };
+
+            // Act
+            var banId = _manager.BanUser(banRestriction);
+            var suspensionId = _manager.BanUser(suspensionRestriction);
+
+            // Assert
+            Assert.IsTrue(banId > 0);
+            Assert.IsTrue(suspensionId > 0);
+            Assert.AreNotEqual(banId, suspensionId);
+
+            // Verify both restrictions exist
+            var activeRestrictions = _manager.GetActiveRestrictions(userID);
+            Assert.AreEqual(2, activeRestrictions.Count);
+            Assert.IsTrue(activeRestrictions.Any(r => r.RestrictionType == "Ban"));
+            Assert.IsTrue(activeRestrictions.Any(r => r.RestrictionType == "Suspension"));
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/23/2026
+        /// Summary: Tests that BanUser allows same restriction type after previous one is lifted.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void TestBanUser_SameTypeAfterLift_AllowsNewBan()
+        {
+            // Arrange
+            string userID = "reban@example.com";
+            var firstBan = new RestrictedUser
+            {
+                UserID = userID,
+                RestrictedByUserID = "admin@example.com",
+                RestrictionType = "Ban",
+                RestrictionReason = "First ban",
+                RestrictedAt = DateTime.Now,
+                ExpirationDate = DateTime.Now.AddDays(30),
+                RestrictionScope = "All",
+                Active = true
+            };
+
+            // Add first ban and then lift it
+            var banId = _manager.BanUser(firstBan);
+            _manager.LiftRestriction(banId);
+
+            // Try to add new ban of same type after lifting
+            var newBan = new RestrictedUser
+            {
+                UserID = userID,
+                RestrictedByUserID = "admin@example.com",
+                RestrictionType = "Ban",
+                RestrictionReason = "New ban after lift",
+                RestrictedAt = DateTime.Now,
+                ExpirationDate = DateTime.Now.AddDays(60),
+                RestrictionScope = "All",
+                Active = true
+            };
+
+            // Act
+            var newBanId = _manager.BanUser(newBan);
+
+            // Assert
+            Assert.IsTrue(newBanId > 0);
+            Assert.AreNotEqual(banId, newBanId);
+
+            // Verify new ban exists and old one is lifted
+            var activeRestrictions = _manager.GetActiveRestrictions(userID);
+            Assert.AreEqual(1, activeRestrictions.Count);
+            Assert.AreEqual("New ban after lift", activeRestrictions[0].RestrictionReason);
         }
     }
 }

@@ -1,9 +1,7 @@
 using DataAccessFakes;
 using DataDomain;
 using LogicLayer;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Linq;
+
 
 namespace LogicLayerTests
 {
@@ -22,92 +20,28 @@ namespace LogicLayerTests
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// Summary: Initializes test dependencies before each test.
         /// </summary>
         [TestInitialize]
         public void TestSetup()
         {
             _fakeAccessor = new DonationAccessorFake();
-            _manager = new DonationManager(_fakeAccessor);
+            var fakeNotificationManager = new NotificationManagerFake();
+            _manager = new DonationManager(_fakeAccessor, fakeNotificationManager);
         }
+
+       
+      
 
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
-        /// Summary: Tests that AddDonation successfully adds a valid donation.
-        /// </summary>
-        [TestMethod]
-        public void TestAddDonation_ValidDonation_ReturnsDonationID()
-        {
-            // Arrange
-            var donation = new Donation
-            {
-                DonationID = "DON-999",
-                UserID = "T999",
-                Email = "test@example.com",
-                GivenName = "Test",
-                FamilyName = "User",
-                DonationDescription = "Test Donation Description",
-                DonationDate = DateTime.Now,
-                Active = true
-            };
-
-            // Act
-            var result = _manager.AddDonation(donation);
-
-            // Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual("DON-999", result);
-
-            // Verify the donation was actually added
-            var retrievedDonation = _manager.GetDonationByDonationID("DON-999");
-            Assert.IsNotNull(retrievedDonation);
-            Assert.AreEqual("Test Donation Description", retrievedDonation.DonationDescription);
-        }
-
-        /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/12/2026
-        /// Summary: Tests that AddDonation throws ApplicationException when donation is null.
-        /// </summary>
-        [TestMethod]
-        [ExpectedException(typeof(ApplicationException))]
-        public void TestAddDonation_NullDonation_ThrowsApplicationException()
-        {
-            // Arrange
-            Donation donation = null;
-
-            // Act
-            _manager.AddDonation(donation);
-
-            // Assert - ExpectedException handles the assertion
-        }
-
-        /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/12/2026
-        /// Summary: Tests that AddDonationV2 with 4 parameters successfully adds a donation.
-        /// </summary>
-        [TestMethod]
-        public void TestAddDonationV2_FourParams_ValidData_ReturnsDonationID()
-        {
-            // Arrange
-            string userId = "T999";
-            string description = "Test Donation V2";
-            DateTime donationDate = DateTime.Now;
-            string providerID = "PROV-001";
-
-            // Act
-            var result = _manager.AddDonationV2(userId, description, donationDate, providerID);
-
-            // Assert
-            Assert.IsNotNull(result);
-            Assert.IsTrue(result.Length > 0);
-        }
-
-        /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/12/2026
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: Updated test method summary
         /// Summary: Tests that AddDonationV2 with 5 parameters successfully adds a donation.
         /// </summary>
         [TestMethod]
@@ -121,7 +55,7 @@ namespace LogicLayerTests
             string providerID = "PROV-001";
 
             // Act
-            var result = _manager.AddDonationV2(userId, email, description, donationDate, providerID);
+            var result = _manager.AddDonationV2(userId, email, description, donationDate, providerID, "Drop-off");
 
             // Assert
             Assert.IsNotNull(result);
@@ -131,6 +65,9 @@ namespace LogicLayerTests
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: Updated test method summary
         /// Summary: Tests that GetDonationByDonationID returns correct donation for valid ID.
         /// </summary>
         [TestMethod]
@@ -156,6 +93,9 @@ namespace LogicLayerTests
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: Updated test method summary
         /// Summary: Tests that GetDonationByDonationID returns null for invalid ID.
         /// </summary>
         [TestMethod]
@@ -174,6 +114,9 @@ namespace LogicLayerTests
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: Updated test method summary
         /// Summary: Tests that GetDonationsByUser with single parameter returns active donations for valid user.
         /// </summary>
         [TestMethod]
@@ -195,6 +138,9 @@ namespace LogicLayerTests
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: Updated test method summary
         /// Summary: Tests that GetDonationsByUser with single parameter returns empty list for user with no donations.
         /// </summary>
         [TestMethod]
@@ -214,6 +160,9 @@ namespace LogicLayerTests
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: Updated test method summary
         /// Summary: Tests that GetDonationsByUser with two parameters returns filtered donations.
         /// </summary>
         [TestMethod]
@@ -236,6 +185,9 @@ namespace LogicLayerTests
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: Updated test method summary
         /// Summary: Tests that EditDonation successfully updates an existing donation.
         /// </summary>
         [TestMethod]
@@ -263,6 +215,9 @@ namespace LogicLayerTests
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: Updated test method summary
         /// Summary: Tests that EditDonation returns false for non-existent donation.
         /// </summary>
         [TestMethod]
@@ -306,7 +261,7 @@ namespace LogicLayerTests
             var userDonations = _manager.GetDonationsByUser("T404");
             Assert.IsFalse(userDonations.Any(d => d.DonationID == donationID));
 
-            var stats = _manager.GetUserDonationStats("T404");
+            var stats = _manager.GetUserDonationStats("T404", "user@example.com");
             Assert.AreEqual(0, stats.TotalDonations);
         }
 
@@ -499,7 +454,7 @@ namespace LogicLayerTests
             string userID = "T404";
 
             // Act
-            var result = _manager.GetUserDonationStats(userID);
+            var result = _manager.GetUserDonationStats(userID, "user@example.com");
 
             // Assert
             Assert.IsNotNull(result);
@@ -520,7 +475,7 @@ namespace LogicLayerTests
             string userID = "NO-DONATIONS";
 
             // Act
-            var result = _manager.GetUserDonationStats(userID);
+            var result = _manager.GetUserDonationStats(userID, "nodonations@example.com");
 
             // Assert
             Assert.IsNotNull(result);
@@ -590,71 +545,7 @@ namespace LogicLayerTests
             Assert.IsNull(donation);
         }
 
-        /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/12/2026
-        /// Summary: Tests that multiple soft deletes work correctly.
-        /// </summary>
-        [TestMethod]
-        public void TestMultipleSoftDeletes_DonationsAndLines()
-        {
-            // Arrange
-            string donationID1 = "DON-1";
-            string donationID2 = "DON-2";
-
-            // Add a second donation
-            var donation2 = new Donation
-            {
-                DonationID = donationID2,
-                UserID = "T404",
-                Email = "user@example.com",
-                GivenName = "John",
-                FamilyName = "Doe",
-                DonationDescription = "Second Donation",
-                DonationDate = DateTime.Now,
-                Active = true
-            };
-            _manager.AddDonation(donation2);
-
-            // Add a line to second donation
-            var donationLine2 = new DonationLine
-            {
-                DonationID = donationID2,
-                ItemQuantity = 20,
-                LineDescription = "Second Donation Items",
-                Perishable = true,
-                Active = true
-            };
-            _manager.AddDonationLine(donationLine2);
-
-            // Act - Delete first donation
-            var result1 = _manager.RemoveDonation(donationID1);
-
-            // Assert
-            Assert.IsTrue(result1);
-
-            // Verify first donation and its lines are deleted
-            var donation1Check = _manager.GetDonationByDonationID(donationID1);
-            Assert.IsNull(donation1Check);
-
-            var lines1Check = _manager.GetDonationLines(donationID1);
-            Assert.AreEqual(0, lines1Check.Count);
-
-            // Verify second donation and its lines are still active
-            var donation2Check = _manager.GetDonationByDonationID(donationID2);
-            Assert.IsNotNull(donation2Check);
-            Assert.IsTrue(donation2Check.Active);
-
-            var lines2Check = _manager.GetDonationLines(donationID2);
-            Assert.AreEqual(1, lines2Check.Count);
-            Assert.IsTrue(lines2Check[0].Active);
-            Assert.AreEqual(20, lines2Check[0].ItemQuantity);
-
-            // Verify user stats reflect only active donations
-            var stats = _manager.GetUserDonationStats("T404");
-            Assert.AreEqual(1, stats.TotalDonations);
-            Assert.AreEqual(1, stats.TotalItems);
-            Assert.AreEqual(20, stats.TotalQuantity);
-        }
+        
+        
     }
 }

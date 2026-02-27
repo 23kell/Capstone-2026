@@ -2,7 +2,7 @@
 
 USE [communityDb]
 
-PRINT "" PRINT "Using Camren Munn"
+PRINT "" PRINT "*** Using Camren Munn"
 
 
 /*
@@ -66,7 +66,7 @@ GO
 )
 GO*/
 
-PRINT "creating waste logs table"
+PRINT "*** creating waste logs table"
 GO
 	CREATE TABLE [dbo].[ItemWasteLogs](
 		[WasteLogID]	[INT]	IDENTITY(1000, 1)		NOT NULL,
@@ -91,7 +91,7 @@ Last Updated: 1/29/2026
 What Was Changed: Finished Procedure
 */
 
-PRINT "creating sp_add_waste_log"
+PRINT "*** creating sp_add_waste_log"
 GO
 	CREATE PROCEDURE 	[dbo].[sp_add_waste_log](
 		@ItemID				[NVARCHAR](150),
@@ -116,7 +116,7 @@ Last Updated: 1/29/2026
 What Was Changed: Initial Creation
 */
 
-PRINT "creating sp_deactivate_waste_log"
+PRINT "*** creating sp_deactivate_waste_log"
 GO
 	CREATE PROCEDURE	[dbo].[sp_deactivate_waste_log](
 		@WasteLogID			[INT]
@@ -141,7 +141,7 @@ Last Updated: 2/12/2026
 What Was Changed: Initial Creation
 */
 
-PRINT "creating sp_select_all_wastelogs_by_active"
+PRINT "*** creating sp_select_all_wastelogs_by_active"
 GO
 	CREATE PROCEDURE	[dbo].[sp_select_all_wastelogs_by_active]
 	AS
@@ -156,13 +156,13 @@ GO
 <Summary>                                                         
 Creator: Camren Munn
 Created: 2/12/2026
-Summary: A select procedure to procure items for a dropdown table as well as other related items.
+Summary: A select procedure to procure items for a dropdown table used in the create waste log window, specifically items with a qty on hand more than 0.
 Last Updated By: Camren Munn
-Last Updated: 2/12/2026
-What Was Changed: Initial Creation
+Last Updated: 2/27/2026
+What Was Changed: changed the stored procedure name sp_select_all_items as well as made the summary more clear of what this procedure's purpose is
 */
 
-PRINT "creating sp_select_all_items_for_create_waste_log"
+PRINT "*** creating sp_select_all_items_for_create_waste_log"
 GO
  CREATE PROCEDURE [dbo].[sp_select_all_items_for_create_waste_log]
    AS
@@ -186,7 +186,7 @@ What Was Changed: Initial Creation
 */
 
 
-PRINT "Adding sample data for the Item Location Type table"
+PRINT "*** Adding sample data for the Item Location Type table"
 GO
 	INSERT INTO [dbo].[ItemLocationType] (ItemLocationTypeID, Description)
 	VALUES
@@ -195,7 +195,7 @@ GO
 
 GO
 
-PRINT "Adding sample data for the Item Location table"
+PRINT "*** Adding sample data for the Item Location table"
 GO
 	INSERT INTO [dbo].[ItemLocation] (ItemLocationTypeID, StorageSize, MaxWeight)
 	VALUES
@@ -205,7 +205,7 @@ GO
 
 GO
 
-PRINT "Adding sample data for the Item Type table"
+PRINT "*** Adding sample data for the Item Type table"
 GO
 	INSERT INTO [dbo].[ItemType] (ItemTypeID, Description, Requirements)
 	VALUES
@@ -216,7 +216,7 @@ GO
 
 GO
 
-PRINT "Adding sample data for the Item table"
+PRINT "*** Adding sample data for the Item table"
 GO
 	INSERT INTO [dbo].[Item] (ItemID, ItemLocationID, Weight, Fragile, ItemTypeID, AvgValue, QtyOnHand, QtyReserved)
 	VALUES
@@ -241,4 +241,4 @@ GO
 
 GO
 
-PRINT "" PRINT "Ending Camren Munn"
+PRINT "" PRINT "*** Ending Camren Munn"

@@ -1,4 +1,8 @@
-﻿using System.Text;
+﻿using Azure.Core;
+using DataDomain;
+using LogicLayer;
+using LogicLayerInterfaces;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,12 +12,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using Azure.Core;
-using DataDomain;
-using LogicLayer;
-using LogicLayerInterfaces;
+using WpfPresentation.Features.DonationRequest;
 using WpfPresentation.Features.MODULE;
 using WpfPresentation.Pages;
+using WpfPresentation.Controls;
 
 namespace WpfPresentation
 {
@@ -130,20 +132,40 @@ namespace WpfPresentation
         ///<summary>
         /// Creator: Yahya Halim
         /// Created: 01/29/2026
-        /// Summary: This method handles the Ban User Manage button click event and either navigates
-        ///          to the Donation Manager page or logs the current user out depending on the button state.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes:Initial Creation.
+        /// Summary: This method handles the Ban User Manage button click event and checks if the user
+        ///          is an admin before navigating to the ban management page.
+        /// Last updated by: Yahya Halim
+        /// Last updated: 02/14/2026
+        /// Changes: Fixed NullReferenceException and added proper authentication checks.
         /// </summary>
         private void mnuBan_Click(object sender, RoutedEventArgs e)
         {
-            if (_accessToken.Roles.Contains("Admin"))
+            // Check if user is logged in
+            if (_accessToken == null)
             {
+                MessageBox.Show(
+                    "Please log in to access ban management features.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
 
-                FeatureFrame.Navigate(new pgManageBans(_accessToken));
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
             }
 
+            // Check if user has Admin role
+            if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "Access Denied. Admin role required to manage bans.",
+                    "Authorization Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                return;
+            }
+
+            // Navigate to ban management page
+            FeatureFrame.Navigate(new pgManageBans(this));
         }
 
         private void btnSearch_Click(object sender, RoutedEventArgs e)
@@ -187,6 +209,8 @@ namespace WpfPresentation
             btnLogin.Content = "Log In";
             btnLogin.IsDefault = true;
             statMessage.Content = "Welcome. Please Sign in to continue.";
+
+            ResetUIMode();
 
             // Clear navigation history so back button can't reach authenticated pages
             FeatureFrame.Navigate(new HomePage());
@@ -429,24 +453,51 @@ namespace WpfPresentation
                 SetUpUI();
             }
         }
-        ///<summary>
-        /// Creator: Mohmed Ahmed
-        /// Created: 01/29/2026
-        /// Summary: This method configures the user interface based on the authenticated user's roles
-        ///          and displays a personalized welcome message.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes: SetUpUI Initial Creation.
-        /// </summary>
-        private void SetUpUI()
-        {
-            btnLogin.Content = "Log Out";
 
-            if (_accessToken == null || _accessToken.Roles == null || _accessToken.Roles.Count == 0)
-            {
-                statMessage.Content = "No roles assigned.";
-                return;
-            }
+///<summary>
+/// Creator: Mohmed Ahmed
+/// Created: 01/29/2026
+/// Summary: This method configures the user interface based on the authenticated user's roles
+///          and displays a personalized welcome message.
+/// Last updated by:
+/// Last updated: 
+/// Changes: SetUpUI Initial Creation.
+/// </summary>
+private void SetUpUI()
+{
+    btnLogin.Content = "Log Out";
+
+    if (_accessToken == null || _accessToken.Roles == null || _accessToken.Roles.Count == 0)
+    {
+        statMessage.Content = "No roles assigned.";
+        return;
+    }
+
+    if (_accessToken.Roles.Contains("Banned"))
+    {
+        ShowBannedUserMode();
+        return;
+    }
+    else
+    {
+        ResetUIMode();
+    }
+
+    // Check for warnings
+    var banManager = new BanManager();
+    var activeRestrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
+    string warningMessage = "";
+    if (activeRestrictions != null && activeRestrictions.Any(r => r.RestrictionType == "Warning"))
+    {
+        var warning = activeRestrictions.First(r => r.RestrictionType == "Warning");
+        warningMessage = $" [WARNING: {warning.RestrictionReason}]";
+    }
+
+    // Set up notification center for authenticated user
+    if (_accessToken != null)
+    {
+        notificationCenter.SetCurrentUser(_accessToken.UserID);
+    }
 
             string roleList = "";
             for (int i = 0; i < _accessToken.Roles.Count; i++)
@@ -466,10 +517,10 @@ namespace WpfPresentation
                     roleList += "and ";
                 }
             }
-            statMessage.Content = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + ".";
+            statMessage.Content = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + "." + warningMessage;
         }
 
-        ///<summary>
+        /// <summary>
         /// Creator: Blake Blong
         /// Created: 02/05/2026
         /// Summary: Opens the vehicle page associated with the logged in user.
@@ -790,6 +841,32 @@ namespace WpfPresentation
         }
 
         /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/15/2026
+        /// Summary: Navigates to the Donation Approval page for authorized managers.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuDonationApproval_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Please log in to manage donations.", "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            if (!_accessToken.Roles.Contains("Manager") && !_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show("You do not have permission to approve donations.", "Access Denied", MessageBoxButton.OK, MessageBoxImage.Stop);
+                return;
+            }
+
+            FeatureFrame.Navigate(new pgDonationApproval(this));
+        }
+
+        /// <summary>
         /// Creator: Edward McKeown
         /// Created: 02/13/2026
         /// Summary: This method handles the checks if the user
@@ -816,6 +893,12 @@ namespace WpfPresentation
             {
                 FeatureFrame.Navigate(new SelectUsersAdminPage());
             }
+        }
+
+        private void mnuAccountRecovery_Click(object sender, RoutedEventArgs e)
+        {
+            ModalHost.Content = new AccountRecoveryControl(new PasswordResetTokenManager());
+            ModalHost.Visibility = Visibility.Visible;
         }
 
 
@@ -1138,6 +1221,85 @@ namespace WpfPresentation
             {
                 FeatureFrame.Navigate(new AcceptedDonationList(_accessToken));
             }
+        }
+		
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Handles the Create Donation Request menu item click. Verifies the
+        ///          user is authenticated and navigates to the
+        ///          CreateDonationRequestPage passing the logged-in user's access token.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuCreateDonationRequest_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to create a donation request.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+				FeatureFrame.Navigate(new CreateDonationRequestPage(_accessToken));
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/18/2026
+        /// Summary: Hides and disables all navigation, menus, and sidebar controls
+        ///          when a banned user is logged in.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public void ShowBannedUserMode()
+        {
+            _isBannedMode = true;
+            mainMenu.Visibility = Visibility.Collapsed;
+            headerGrid.Visibility = Visibility.Collapsed;
+            navBar.Visibility = Visibility.Collapsed;
+            sidebarBorder.Visibility = Visibility.Collapsed;
+
+            // Adjust layout to give full space to FeatureFrame
+            menuRow.Height = new GridLength(0);
+            headerRow.Height = new GridLength(0);
+            navRow.Height = new GridLength(0);
+            sidebarColumn.Width = new GridLength(0);
+            tabsetRow.Height = new GridLength(0);
+
+            // Update status message
+            statMessage.Content = "Account Restricted. Access to application features is disabled.";
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/18/2026
+        /// Summary: Resets the UI components to their default visible/enabled state.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public void ResetUIMode()
+        {
+            _isBannedMode = false;
+            mainMenu.Visibility = Visibility.Visible;
+            headerGrid.Visibility = Visibility.Visible;
+            navBar.Visibility = Visibility.Visible;
+            sidebarBorder.Visibility = Visibility.Visible;
+
+            // Restore layout sizes
+            menuRow.Height = new GridLength(25);
+            headerRow.Height = new GridLength(70);
+            navRow.Height = new GridLength(65);
+            sidebarColumn.Width = new GridLength(250);
+            tabsetRow.Height = new GridLength(45);
         }
     }
 }

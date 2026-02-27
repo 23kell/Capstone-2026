@@ -144,10 +144,10 @@ namespace DataAccessLayer
          <Summary>                                                         
          Creator: Camren Munn
          Created: 2/12/2026
-         Summary: This method retrieves all Items with a QtyOnHand greater than 0 from the database
+         Summary: This method retrieves all Items with a QtyOnHand greater than 0 from the database. It is specifically used for the Create Waste Log page
          Last Updated By: Camren Munn
-         Last Updated: 2/12/2026
-         What Was Changed: Initial Creation
+         Last Updated: 2/27/2026
+         What Was Changed: cmdText was updated to reflect the new stored procedure name
          */
         public List<Item> GetAllItems()
         {

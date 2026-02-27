@@ -26,8 +26,8 @@ sqlcmd -S localhost -E -i EmiliaKeller\EPK_SP.sql
 REM Yahya Halim DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i YahyaHalim\Donation.sql
 sqlcmd -S localhost -E -i YahyaHalim\RestrictedUser.sql
-sqlcmd -S localhost -E -i YahyaHalim\DeactivateDonation.sql
-sqlcmd -S localhost -E -i YahyaHalim\AddBannedRole.sql
+sqlcmd -S localhost -E -i YahyaHalim\NotificationCenter.sql
+sqlcmd -S localhost -E -i YahyaHalim\UpdateDonationHandoffType.sql
 
 REM Lawson DB Additions: Latest 2026-02-08
 sqlcmd -S localhost -E -i LawsonBrandenburg\LawsonTableBuildFiles.sql
@@ -60,8 +60,14 @@ REM Cooper Wilson DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i CooperWilson\userSP.sql
 sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
 
+
+REM Luke Hackman DB Additions: Latest 2026-02-18
+sqlcmd -S localhost -E -i LukeH_Database\password_reset_token.sql
+
+
 REM Camren Munn DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql
+
 
 REM Asle Hagen DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -E -i AsleHagen\ViewInventory.sql
@@ -72,6 +78,8 @@ sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql
 REM Celeste Brammer DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i CelesteBrammer\view_accepted_donations.sql
 
+REM Ethan Thompson DB Additions: Latest 2026-02-26
+sqlcmd -S localhost -E -i EthanThompson\UC-GRP-39.sql
 echo .
 echo if no error messages appear, the bd was created 
 echo but you should still check for yourself

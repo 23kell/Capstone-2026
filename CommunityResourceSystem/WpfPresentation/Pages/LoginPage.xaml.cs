@@ -79,8 +79,27 @@ namespace WpfPresentation.Pages
                 {
                     _parent._accessToken = _accessToken;
 
-                    // Navigate to HomePage with the authenticated user
-                    NavigationService?.Navigate(new HomePage(_accessToken));
+                    if (_accessToken.Roles.Contains("Banned"))
+                    {
+                        try
+                        {
+                            var banManager = new BanManager();
+                            var restrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
+                            _parent.ShowBannedUserMode();
+                            NavigationService?.Navigate(new BannedUserPage(_parent, restrictions));
+                        }
+                        catch (Exception)
+                        {
+                            // If restriction details fail to load, proceed to banned page with empty list
+                            _parent.ShowBannedUserMode();
+                            NavigationService?.Navigate(new BannedUserPage(_parent, new List<RestrictedUser>()));
+                        }
+                    }
+                    else
+                    {
+                        // Navigate to HomePage with the authenticated user
+                        NavigationService?.Navigate(new HomePage(_accessToken));
+                    }
                 }
                 else
                 {
@@ -113,6 +132,12 @@ namespace WpfPresentation.Pages
                 // Mark the event as handled to prevent default behavior
                 e.Handled = true;
             }
+        }
+
+        private void forgotPassword_Click(object sender, RoutedEventArgs e)
+        {
+            ModalHost.Content = new AccountRecoveryControl(new PasswordResetTokenManager());
+            ModalHost.Visibility = Visibility.Visible;
         }
     }
 }

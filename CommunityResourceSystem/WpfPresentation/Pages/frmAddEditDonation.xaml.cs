@@ -5,6 +5,8 @@ using System.Text.RegularExpressions;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using DataAccessFakes;
+using DataAccessLayer;
 
 namespace WpfPresentation.Pages
 {
@@ -33,6 +35,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Default constructor for adding a new donation.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         public frmAddEditDonation(MainWindow parent)
         {
@@ -51,7 +56,9 @@ namespace WpfPresentation.Pages
             }
 
             InitializeComponent();
-            _donationManager = new DonationManager();
+            var accessor = new DonationAccessor();
+            var notificationManager = new NotificationManager();
+            _donationManager = new DonationManager(accessor, notificationManager);
             _serviceProviderManager = new ServiceProviderManager();
             _isAddMode = true;
             LoadUsers();
@@ -72,6 +79,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
         /// Summary: Constructor for adding a donation to a specific service provider.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         public frmAddEditDonation(ServiceProvider serviceProvider, MainWindow parent) : this(parent)
         {
@@ -83,6 +93,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Constructor for editing an existing donation.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         public frmAddEditDonation(Donation existingDonation, MainWindow parent)
         {
@@ -101,8 +114,10 @@ namespace WpfPresentation.Pages
             }
 
             InitializeComponent();
-            _donationManager = new DonationManager();
-            _organization_manager_init();
+            var accessor = new DonationAccessor();
+            var notificationManager = new NotificationManager();
+            _donationManager = new DonationManager(accessor, notificationManager);
+            _serviceProviderManager = new ServiceProviderManager();
             _existingDonation = existingDonation;
             _isAddMode = false;
             LoadUsers();
@@ -119,6 +134,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/10/2026
         /// Summary: Loads the current user into the dropdown selection.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void LoadUsers()
         {
@@ -140,6 +158,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/10/2026
         /// Summary: Configures the form for editing an existing donation.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void SetupEditMode()
         {
@@ -162,18 +183,15 @@ namespace WpfPresentation.Pages
                     txtNotes.Text = parts[1];
                 }
 
-                // Check for Delivery Type in the main part
-                // The pattern is "... scheduled for {type}..."
-                string mainPart = parts[0];
-                if (mainPart.Contains(" scheduled for Delivery"))
-                {
-                    // finding the ComboBoxItem via index because items are hardcoded content
-                    cboDeliveryType.SelectedIndex = 1;
-                }
-                else
-                {
-                    cboDeliveryType.SelectedIndex = 0;
-                }
+            // Set Delivery Type from property
+            if (_existingDonation.HandoffType == "Pick-up")
+            {
+                cboDeliveryType.SelectedIndex = 0;
+            }
+            else
+            {
+                cboDeliveryType.SelectedIndex = 1;
+            }
             }
 
             // Fetch the line item into the fields
@@ -212,6 +230,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/10/2026
         /// Summary: Handles input changes to update the donation summary.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void Input_Changed(object sender, RoutedEventArgs e)
         {
@@ -223,6 +244,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/10/2026
         /// Summary: Updates the summary text based on current form values.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void UpdateSummary()
         {
@@ -251,6 +275,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/10/2026
         /// Summary: Saves the donation to the database.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
@@ -278,7 +305,16 @@ namespace WpfPresentation.Pages
                 return;
             }
 
-            // 4. Summary/Description Validation
+            // 4. Organization Validation
+            string organization = txtOrganization.Text.Trim();
+            if (!IsValidString(organization, 2, 100))
+            {
+                MessageBox.Show("Please enter a valid organization name (2-100 characters).", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                txtOrganization.Focus();
+                return;
+            }
+
+            // 5. Summary/Description Validation
             // Because Summary is generated, we validate it (length) but focus inputs if failed?
             // Actually, Description max length is 500.
             string description = txtSummary.Text.Trim();
@@ -304,18 +340,66 @@ namespace WpfPresentation.Pages
             {
                 if (_isAddMode)
                 {
-                    string providerID = _serviceProvider?.ProviderID ?? "SP-001"; // Use providerID
+                    string providerID = _serviceProvider?.ProviderID;
+                    if (string.IsNullOrEmpty(providerID))
+                    {
+                        MessageBox.Show("Please select a service provider for your donation on the 'Where to Donate' page.", "Service Provider Required", MessageBoxButton.OK, MessageBoxImage.Information);
+                        
+                        // Navigate back to the "Where to Donate" page to select a provider
+                        _parent.FeatureFrame.Navigate(new pgWhereToDonate(_parent));
+                        return;
+                    }
+                    
+                    string handoffType = (cboDeliveryType.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Drop-off";
+                    // Standardize naming to match DB (Drop-off, Pick-up)
+                    if (handoffType == "Delivery") handoffType = "Drop-off";
+                    if (handoffType == "Pickup") handoffType = "Pick-up";
+
+                    // Validate that the provider exists in the database before creating donation
+                    try
+                    {
+                        var serviceProvider = _serviceProviderManager.GetServiceProviderById(providerID);
+                        if (serviceProvider == null || !serviceProvider.Active)
+                        {
+                            MessageBox.Show("The selected service provider is not valid or is inactive. Please select a different provider.", "Invalid Provider", MessageBoxButton.OK, MessageBoxImage.Warning);
+                            _parent.FeatureFrame.Navigate(new pgWhereToDonate(_parent));
+                            return;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Error validating service provider: {ex.Message}", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+
                     // Adding the donation header
-                    string newId = _donationManager.AddDonationV2(userId, description, DateTime.Now, providerID);
+                    string newId;
+                    try
+                    {
+                        newId = _donationManager.AddDonationV2(userId, _parent._accessToken.Email, description, DateTime.Now, providerID, handoffType);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Error creating donation: {ex.Message}\n\nInner Exception: {ex.InnerException?.Message}", "Database Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
 
                     // Also adding a single donation line so it persists in details
-                    _donationManager.AddDonationLine(new DonationLine
+                    try
                     {
-                        DonationID = newId,
-                        ItemQuantity = quantity,
-                        LineDescription = itemName,
-                        Perishable = chkIsPerishable.IsChecked ?? false
-                    });
+                        _donationManager.AddDonationLine(new DonationLine
+                        {
+                            DonationID = newId,
+                            ItemQuantity = quantity,
+                            LineDescription = itemName,
+                            Perishable = chkIsPerishable.IsChecked ?? false
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Error adding donation line: {ex.Message}", "Database Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
 
                     MessageBox.Show("Donation added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
@@ -359,6 +443,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/10/2026
         /// Summary: Cancels the operation and returns to Donation Management page.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
@@ -369,6 +456,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
         /// Summary: Validates that a string is not null/whitespace and within length bounds.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private bool IsValidString(string? value, int min, int max)
         {
@@ -379,6 +469,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
         /// Summary: Validates that a string can be parsed as a positive integer.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private bool IsValidQuantity(string? value, out int quantity)
         {
@@ -389,6 +482,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/10/2026
         /// Summary: Prevent non-digit characters during typing.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void TxtQuantity_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
@@ -399,6 +495,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/10/2026
         /// Summary: Prevent non-digit characters during Pasting.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void TxtQuantity_Pasting(object sender, DataObjectPastingEventArgs e)
         {
@@ -420,12 +519,87 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/10/2026
         /// Summary: Block space key for quantity field.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void TxtQuantity_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Space)
             {
                 e.Handled = true;
+            }
+        }
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/26/2026
+        /// Summary: Handles increase quantity button click
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void BtnIncreaseQuantity_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (int.TryParse(txtQuantity.Text, out int currentValue))
+                {
+                    // Increase by 1, with a reasonable maximum (you can adjust this)
+                    int newValue = currentValue + 1;
+                    if (newValue <= 9999) // Optional maximum limit
+                    {
+                        txtQuantity.Text = newValue.ToString();
+                    }
+                }
+                else if (string.IsNullOrEmpty(txtQuantity.Text))
+                {
+                    // If empty, set to 1
+                    txtQuantity.Text = "1";
+                }
+
+                // Move focus back to textbox for better UX
+                txtQuantity.Focus();
+                txtQuantity.CaretIndex = txtQuantity.Text.Length;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error adjusting quantity: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/26/2026
+        /// Summary: Handles decrease quantity button click
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void BtnDecreaseQuantity_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (int.TryParse(txtQuantity.Text, out int currentValue))
+                {
+                    // Decrease by 1, but don't go below 1 (since quantity must be positive)
+                    if (currentValue > 1)
+                    {
+                        txtQuantity.Text = (currentValue - 1).ToString();
+                    }
+                }
+                else if (string.IsNullOrEmpty(txtQuantity.Text))
+                {
+                    // If empty, set to 1
+                    txtQuantity.Text = "1";
+                }
+
+                // Move focus back to textbox for better UX
+                txtQuantity.Focus();
+                txtQuantity.CaretIndex = txtQuantity.Text.Length;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error adjusting quantity: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }
