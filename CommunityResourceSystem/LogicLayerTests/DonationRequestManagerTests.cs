@@ -1,0 +1,297 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using DataAccessFakes;
+using DataDomain;
+using LogicLayer;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace LogicLayerTests
+{
+    /// <summary>
+    /// Creator: Ethan Thompson
+    /// Created: 02/26/2026
+    /// Summary: Unit tests for DonationRequestManager using
+    ///          DonationRequestAccessorFake to verify all business logic
+    ///          without hitting the database.
+    /// Last Updated By: Ethan Thompson
+    /// Last Updated: 02/26/2026
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestClass]
+    public class DonationRequestManagerTests
+    {
+        private DonationRequestManager _donationRequestManager;
+        private readonly string _testUserID = "11111111-1111-1111-1111-111111111111";
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Initializes a fresh DonationRequestManager with a
+        ///          DonationRequestAccessorFake before each test runs.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestInitialize]
+        public void TestSetup()
+        {
+            _donationRequestManager = new DonationRequestManager(new DonationRequestAccessorFake());
+        }
+
+        // =============================================
+        // InsertDonationRequest Tests
+        // =============================================
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that InsertDonationRequest returns a valid
+        ///          DonationRequestID greater than zero on valid inputs.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void InsertDonationRequest_ValidInputs_ReturnsNewDonationRequestID()
+        {
+            int result = _donationRequestManager.InsertDonationRequest(
+                _testUserID, "Pending", 1);
+
+            Assert.IsTrue(result > 0);
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that InsertDonationRequest throws ApplicationException
+        ///          when userID is empty.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void InsertDonationRequest_EmptyUserID_ThrowsApplicationException()
+        {
+            _donationRequestManager.InsertDonationRequest("", "Pending", 1);
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that InsertDonationRequest throws ApplicationException
+        ///          when statusID is empty.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void InsertDonationRequest_EmptyStatusID_ThrowsApplicationException()
+        {
+            _donationRequestManager.InsertDonationRequest(_testUserID, "", 1);
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that InsertDonationRequest throws ApplicationException
+        ///          when pickupDeliveryDetailsID is zero or negative.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void InsertDonationRequest_InvalidPickupDeliveryDetailsID_ThrowsApplicationException()
+        {
+            _donationRequestManager.InsertDonationRequest(_testUserID, "Pending", 0);
+        }
+
+        // =============================================
+        // InsertDonationRequestLine Tests
+        // =============================================
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that InsertDonationRequestLine returns 1 on success.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void InsertDonationRequestLine_ValidInputs_ReturnsOne()
+        {
+            int result = _donationRequestManager.InsertDonationRequestLine(
+                10000, "Canned Soup", 4, false, "Pending");
+
+            Assert.AreEqual(1, result);
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that InsertDonationRequestLine throws ApplicationException
+        ///          when itemID is empty.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void InsertDonationRequestLine_EmptyItemID_ThrowsApplicationException()
+        {
+            _donationRequestManager.InsertDonationRequestLine(10000, "", 2, false, "Pending");
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that InsertDonationRequestLine throws ApplicationException
+        ///          when quantity is less than 1.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void InsertDonationRequestLine_ZeroQuantity_ThrowsApplicationException()
+        {
+            _donationRequestManager.InsertDonationRequestLine(
+                10000, "Canned Soup", 0, false, "Pending");
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that InsertDonationRequestLine throws ApplicationException
+        ///          when statusID is empty.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void InsertDonationRequestLine_EmptyStatusID_ThrowsApplicationException()
+        {
+            _donationRequestManager.InsertDonationRequestLine(10000, "Canned Soup", 2, false, "");
+        }
+
+        // =============================================
+        // GetDonationRequestsByUser Tests
+        // =============================================
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that GetDonationRequestsByUser returns a non-empty
+        ///          list for a user who has requests in the fake.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void GetDonationRequestsByUser_ValidUser_ReturnsDonationRequests()
+        {
+            List<DonationRequest> results =
+                _donationRequestManager.GetDonationRequestsByUser(_testUserID);
+
+            Assert.IsTrue(results.Count > 0);
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that GetDonationRequestsByUser returns an empty list
+        ///          for a user who has no requests in the fake.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void GetDonationRequestsByUser_UnknownUser_ReturnsEmptyList()
+        {
+            List<DonationRequest> results =
+                _donationRequestManager.GetDonationRequestsByUser(
+                    "99999999-9999-9999-9999-999999999999");
+
+            Assert.AreEqual(0, results.Count);
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that GetDonationRequestsByUser throws ApplicationException
+        ///          when userID is empty.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void GetDonationRequestsByUser_EmptyUserID_ThrowsApplicationException()
+        {
+            _donationRequestManager.GetDonationRequestsByUser("");
+        }
+
+        // =============================================
+        // GetDonationRequestLinesByRequestID Tests
+        // =============================================
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that GetDonationRequestLinesByRequestID returns the
+        ///          correct number of lines for a request that has lines in the fake.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void GetDonationRequestLinesByRequestID_ValidID_ReturnsLines()
+        {
+            List<DonationRequestLine> results =
+                _donationRequestManager.GetDonationRequestLinesByRequestID(10000);
+
+            Assert.AreEqual(2, results.Count);
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that GetDonationRequestLinesByRequestID returns an
+        ///          empty list for a request that has no lines in the fake.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void GetDonationRequestLinesByRequestID_UnknownID_ReturnsEmptyList()
+        {
+            List<DonationRequestLine> results =
+                _donationRequestManager.GetDonationRequestLinesByRequestID(99999);
+
+            Assert.AreEqual(0, results.Count);
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Tests that GetDonationRequestLinesByRequestID throws
+        ///          ApplicationException when donationRequestID is zero or negative.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void GetDonationRequestLinesByRequestID_InvalidID_ThrowsApplicationException()
+        {
+            _donationRequestManager.GetDonationRequestLinesByRequestID(0);
+        }
+    }
+}

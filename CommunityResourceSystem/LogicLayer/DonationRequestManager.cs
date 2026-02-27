@@ -1,0 +1,221 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using DataAccessInterfaces;
+using DataAccessLayer;
+using DataDomain;
+using LogicLayerInterfaces;
+
+namespace LogicLayer
+{
+    /// <summary>
+    /// Creator: Ethan Thompson
+    /// Created: 02/26/2026
+    /// Summary: Manages all donation request business logic, communicating
+    ///          between the presentation layer and the data access layer.
+    /// Last Updated By: Ethan Thompson
+    /// Last Updated: 02/26/2026
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    public class DonationRequestManager : IDonationRequestManager
+    {
+        private IDonationRequestAccessor _donationRequestAccessor;
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Default constructor that initializes the manager with a
+        ///          real DonationRequestAccessor.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public DonationRequestManager()
+        {
+            _donationRequestAccessor = new DonationRequestAccessor();
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Constructor for dependency injection. Accepts an
+        ///          IDonationRequestAccessor, used for testing with fakes.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="donationRequestAccessor">The accessor to use for data access</param>
+        public DonationRequestManager(IDonationRequestAccessor donationRequestAccessor)
+        {
+            _donationRequestAccessor = donationRequestAccessor;
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Validates inputs and inserts a new donation request header.
+        ///          Throws ApplicationException if userID or statusID are empty,
+        ///          or if pickupDeliveryDetailsID is invalid.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int InsertDonationRequest(string userID, string statusID, int pickupDeliveryDetailsID)
+        {
+            int newDonationRequestID = 0;
+
+            if (string.IsNullOrEmpty(userID))
+            {
+                throw new ApplicationException("User ID cannot be empty.");
+            }
+
+            if (string.IsNullOrEmpty(statusID))
+            {
+                throw new ApplicationException("Status cannot be empty.");
+            }
+
+            if (pickupDeliveryDetailsID <= 0)
+            {
+                throw new ApplicationException("A valid pickup or delivery option must be selected.");
+            }
+
+            try
+            {
+                newDonationRequestID = _donationRequestAccessor.InsertDonationRequest(
+                    userID, statusID, pickupDeliveryDetailsID);
+            }
+            catch (ApplicationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to insert donation request.", ex);
+            }
+
+            return newDonationRequestID;
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Validates inputs and inserts a single line item for a
+        ///          donation request. Throws ApplicationException if itemID is
+        ///          empty, quantity is less than 1, or statusID is empty.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int InsertDonationRequestLine(int donationRequestID, string itemID, int quantity,
+            bool perishable, string statusID)
+        {
+            int rows = 0;
+
+            if (donationRequestID <= 0)
+            {
+                throw new ApplicationException("A valid donation request ID is required.");
+            }
+
+            if (string.IsNullOrEmpty(itemID))
+            {
+                throw new ApplicationException("Item ID cannot be empty.");
+            }
+
+            if (quantity < 1)
+            {
+                throw new ApplicationException("Quantity must be at least 1.");
+            }
+
+            if (string.IsNullOrEmpty(statusID))
+            {
+                throw new ApplicationException("Status cannot be empty.");
+            }
+
+            try
+            {
+                rows = _donationRequestAccessor.InsertDonationRequestLine(
+                    donationRequestID, itemID, quantity, perishable, statusID);
+            }
+            catch (ApplicationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to insert donation request line.", ex);
+            }
+
+            return rows;
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Retrieves all donation requests for the given user.
+        ///          Throws ApplicationException if userID is empty.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<DonationRequest> GetDonationRequestsByUser(string userID)
+        {
+            var donationRequests = new List<DonationRequest>();
+
+            if (string.IsNullOrEmpty(userID))
+            {
+                throw new ApplicationException("User ID cannot be empty.");
+            }
+
+            try
+            {
+                donationRequests = _donationRequestAccessor.GetDonationRequestsByUser(userID);
+            }
+            catch (ApplicationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to retrieve donation requests.", ex);
+            }
+
+            return donationRequests;
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Retrieves all line items for the given donation request.
+        ///          Throws ApplicationException if donationRequestID is invalid.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<DonationRequestLine> GetDonationRequestLinesByRequestID(int donationRequestID)
+        {
+            var lines = new List<DonationRequestLine>();
+
+            if (donationRequestID <= 0)
+            {
+                throw new ApplicationException("A valid donation request ID is required.");
+            }
+
+            try
+            {
+                lines = _donationRequestAccessor.GetDonationRequestLinesByRequestID(donationRequestID);
+            }
+            catch (ApplicationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to retrieve donation request lines.", ex);
+            }
+
+            return lines;
+        }
+    }
+}
