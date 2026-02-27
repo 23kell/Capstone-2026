@@ -6,6 +6,9 @@ REM MohmedA DB Additions: Latest 2026-02-17
 sqlcmd -S localhost -E -i MohmedAhmed\LogIn_LogOut_db.sql
 sqlcmd -S localhost -E -i MohmedAhmed\Events_db.sql
 
+REM Mouftaou Orou Dramani DB Additions: Latest 2026-02-18
+sqlcmd -S localhost -E -i MouftaouO_Database\CRS-SR-04_And_CRS-SR-03_Recipient_Request.sql
+
 REM Edward M DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
 
@@ -30,7 +33,7 @@ REM Lawson DB Additions: Latest 2026-02-08
 sqlcmd -S localhost -E -i LawsonBrandenburg\LawsonTableBuildFiles.sql
 sqlcmd -S localhost -E -i LawsonBrandenburg\LawsonStoredProceduresBuildFile.sql
 
-REM Cameron Bredberg DB Additions: Latest 2026-02-12
+REM Cameron Bredberg DB Additions: Latest 2026-02-26
 sqlcmd -S localhost -E -i CameronBredberg\course.sql
 
 REM Robert DB Additions: Latest 2026-02-13

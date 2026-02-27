@@ -46,6 +46,7 @@ CREATE TABLE [dbo].[Role](
 	[RoleID]		[nvarchar](50)	NOT NULL DEFAULT 'Unassigned',
 	[RoleDescription]	[nvarchar](250)	NOT NULL DEFAULT '',
 	[IsAdmin]			[bit]		NOT NULL DEFAULT 0,
+	[Active]			[bit]		NOT NULL DEFAULT 1,
 	CONSTRAINT [pk_roleid] PRIMARY KEY ([RoleID] ASC)
 )
 GO

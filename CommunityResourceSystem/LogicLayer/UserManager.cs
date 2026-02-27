@@ -504,5 +504,27 @@ namespace LogicLayer
 
             return isUpdated;
         }
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			01/23/2026
+        /// Summary:			Logic Layer Method to get all current system roles
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		1/23/2026	
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+        public List<string> GetRoles()
+        {
+            List<string> _roles = null;
+            try
+            {
+                _roles = _userAccessor.SelectRoles();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Roles not found", ex);
+            }
+            return _roles;
+        }
     }
 }

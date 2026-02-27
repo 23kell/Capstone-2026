@@ -42,6 +42,31 @@ namespace LogicLayerInterfaces
 
         /// <summary>
         /// Creator: Cameron Bredberg
+        /// Created: 2026-02-22
+        /// Summary: returns list of active courses
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-22
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Course> GetAllActiveCourses();
+
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-21
+        /// Summary: returns filtered list of courses
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-21
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <returns></returns>
+        public List<Course> FilterCourses(string serviceProviderID = null,
+                                        string courseName = null,
+                                        string courseCategory = null,
+                                        string searchText = null);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
         /// Created: 2026-01-26
         /// Summary: A method that returns a single course's details by its ID
         /// Last Updated By: Cameron Bredberg
@@ -51,5 +76,36 @@ namespace LogicLayerInterfaces
         /// <param name="courseID"></param>
         /// <returns></returns>
         public Course GetCourseByID(int courseID);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-17
+        /// Summary: A method that update's a course by it's ID and returns the course's ID
+        ///         Returns 0 if unable to update
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-17
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool UpdateCourseByID(Course oldCourse, Course newCourse);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-20
+        /// Summary: A method that deactivates an active course by id
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-20
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeactivateCourseByID(int courseID);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-21
+        /// Summary: A method that reactivates an active course by id
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-21
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool ReactivateCourseByID(int courseID);
     }
 }

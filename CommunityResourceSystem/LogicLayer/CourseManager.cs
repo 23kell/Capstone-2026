@@ -68,23 +68,23 @@ namespace LogicLayer
                 // 
 
                 // validate inputs
-                if(course.CourseName == null || course.CourseName == "")
+                if (course.CourseName == null || course.CourseName == "")
                 {
                     throw new ArgumentException("The course must have a name.");
                 }
-                if(course.CourseCategory == null || course.CourseCategory == "")
+                if (course.CourseCategory == null || course.CourseCategory == "")
                 {
                     throw new ArgumentException("The course must have a category.");
                 }
-                if(course.CourseDescription ==  null || course.CourseDescription == "")
+                if (course.CourseDescription == null || course.CourseDescription == "")
                 {
                     throw new ArgumentException("The course must have a description.");
                 }
-                if(course.CourseSyllabus == null || course.CourseSyllabus == "")
+                if (course.CourseSyllabus == null || course.CourseSyllabus == "")
                 {
                     throw new ArgumentException("The course must have a syllabus.");
                 }
-                if(course.CourseCredits < 0)
+                if (course.CourseCredits < 0)
                 {
                     throw new ArgumentException("The course must have 0 or more credits.");
                 }
@@ -92,7 +92,7 @@ namespace LogicLayer
                 // created at, updated at, active
 
                 // try adding new course via _courseAccessor
-                if(1 == _courseAccessor.InsertCourse(course))
+                if (1 == _courseAccessor.InsertCourse(course))
                 {
                     result = true;
                 }
@@ -106,6 +106,7 @@ namespace LogicLayer
 
             return result;
         }
+
 
         /// <summary>
         /// Creator: Cameron Bredberg
@@ -122,7 +123,7 @@ namespace LogicLayer
             try
             {
                 courses = _courseAccessor.GetAllCourses();
-                if(courses.Count == 0)
+                if (courses.Count == 0)
                 {
                     throw new ApplicationException("Course list is empty");
                 }
@@ -134,6 +135,31 @@ namespace LogicLayer
             }
 
             return courses;
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-21
+        /// Summary: A method to get list of courses filtered by designated category
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-21
+        /// What Was Changed: Initial Creation
+        public List<Course> FilterCourses(string serviceProviderID = null,
+                                        string courseName = null,
+                                        string courseCategory = null,
+                                        string searchText = null)
+        {
+            List<Course> filteredCourses = new List<Course>();
+            try
+            {
+                filteredCourses = _courseAccessor.FilterCourses(serviceProviderID, courseName, courseCategory, searchText);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Data not available\n\n" + ex.Message);
+            }
+
+            return filteredCourses;
         }
 
         /// <summary>
@@ -153,10 +179,125 @@ namespace LogicLayer
             }
             catch (Exception ex)
             {
-
                 throw new ApplicationException("Data not available\n\n" + ex.Message);
             }
             return course;
         }
+
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-17
+        /// Summary: A method that update's a course by it's ID and returns that course
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-17
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool UpdateCourseByID(Course oldCourse, Course newCourse)
+        {
+            bool result = false;
+            try
+            {
+                result = (1 == _courseAccessor.UpdateCourseByID(oldCourse, newCourse));
+                if (!result)
+                {
+                    throw new ApplicationException("Unable to update course " + oldCourse.CourseID
+                                    + ": " + oldCourse.CourseName);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Data not available", ex);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-19
+        /// Summary: A method to deactivate a course by ID
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-20
+        /// What Was Changed: check for nonzero course ID
+        /// </summary>
+        public bool DeactivateCourseByID(int courseID)
+        {
+            bool result = false;
+
+            if (courseID != 0)
+            {
+                try
+                {
+                    result = (1 == _courseAccessor.DeactivateCourseByID(courseID));
+                }
+                catch (Exception)
+                {
+
+                    throw new ApplicationException("Unable to deactivate course");
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-22
+        /// Summary: reactivates a deactive course
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-20
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool ReactivateCourseByID(int courseID)
+        {
+            bool result = false;
+
+            if (courseID != 0)
+            {
+                try
+                {
+                    result = (1 == _courseAccessor.ReactivateCourseByID(courseID));
+                }
+                catch (Exception)
+                {
+
+                    throw new ApplicationException("Unable to reactivate course");
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-21
+        /// Summary: returns list of active courses
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-21
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Course> GetAllActiveCourses()
+        {
+            List<Course> courses = new List<Course>();
+
+            try
+            {
+                courses = _courseAccessor.GetAllActiveCourses();
+                if (courses.Count == 0)
+                {
+                    throw new ApplicationException("There are no active courses");
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Data not available", ex);
+            }
+
+            return courses;
+        }
+
+
+
     }
 }

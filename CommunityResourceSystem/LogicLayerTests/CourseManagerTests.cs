@@ -93,7 +93,7 @@ namespace LogicLayerTests
         public void GetCourseByCourseIDReturnsOneCourse()
         {
             const int expectedCourseID = 1;
-            
+
             Course course = _courseManager.GetCourseByID(1);
 
             Assert.AreEqual(expectedCourseID, course.CourseID);
@@ -104,9 +104,187 @@ namespace LogicLayerTests
         {
             List<Course> courses = null;
             courses = _courseManager.GetAllCourses();
-            Assert.IsNotNull( courses );
+            Assert.IsNotNull(courses);
         }
 
+        [TestMethod()]
+        public void UpdateCourseByIDSucceeds()
+        {
+            const bool expectedResult = true;
+            bool actualResult = false;
+            Course oldCourse = _courseManager.GetCourseByID(1);
+            Course newCourse = new Course
+            {
+                CourseID = 1,
+                ServiceProviderID = "33",
+                CourseName = "Jobbing 101",
+                CourseCategory = "Employment",
+                CourseCredits = 1,
+                CourseDescription = "Employment Description",
+                CourseSyllabus = "Employment Syllabus",
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now,
+                Active = true
+            };
+            actualResult = _courseManager.UpdateCourseByID(oldCourse, newCourse);
+
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        [TestMethod()]
+        [ExpectedException(typeof(ApplicationException))]
+        public void UpdateCourseByIDFailsIfIDsNotMatch()
+        {
+            Course oldCourse = _courseManager.GetCourseByID(1);
+            Course newCourse = new Course
+            {
+                CourseID = 200,
+                ServiceProviderID = "33",
+                CourseName = "Jobbing 101",
+                CourseCategory = "Employment",
+                CourseCredits = 1,
+                CourseDescription = "Employment Description",
+                CourseSyllabus = "Employment Syllabus",
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now,
+                Active = true
+            };
+            _courseManager.UpdateCourseByID(oldCourse, newCourse);
+        }
+
+        [TestMethod()]
+        public void DeactivateAnActiveCourseReturnsTrue()
+        {
+            // arrange
+            const bool expectedValue = true;
+            bool actualValue = false;
+            Course activeCourse = _courseManager.GetCourseByID(1); // active course
+
+            // act
+            actualValue = _courseManager.DeactivateCourseByID(activeCourse.CourseID);
+
+            // assert
+            Assert.AreEqual(expectedValue, actualValue);
+        }
+
+        [TestMethod()]
+        public void DeactivateAnActiveCourseReturnsFalseonDeactivatedCourse()
+        {
+            Course activeCourse = _courseManager.GetCourseByID(3); // deactive course
+
+            Assert.IsFalse(_courseManager.DeactivateCourseByID(activeCourse.CourseID));
+        }
+
+        [TestMethod()]
+        public void DeactivateAnActiveCourseReturnsFalseWithNoCourseID()
+        {
+            Course course = new Course();
+
+            Assert.IsFalse(_courseManager.DeactivateCourseByID(course.CourseID));
+        }
+
+
+        [TestMethod()]
+        public void ReactivateAnActiveCourseReturnsTrue()
+        {
+            // arrange
+            const bool expectedValue = true;
+            bool actualValue = false;
+            Course activeCourse = _courseManager.GetCourseByID(3); // deactive course
+
+            // act
+            actualValue = _courseManager.ReactivateCourseByID(activeCourse.CourseID);
+
+            // assert
+            Assert.AreEqual(expectedValue, actualValue);
+        }
+
+        [TestMethod()]
+        public void ReactivateAnActiveCourseReturnsFalseonActivatedCourse()
+        {
+            Course deactiveCourse = _courseManager.GetCourseByID(1); // active course
+
+            Assert.IsFalse(_courseManager.ReactivateCourseByID(deactiveCourse.CourseID));
+        }
+
+        [TestMethod()]
+        public void ReactivateAnActiveCourseReturnsFalseWithNoCourseID()
+        {
+            Course course = new Course();
+
+            Assert.IsFalse(_courseManager.ReactivateCourseByID(course.CourseID));
+        }
+
+        [TestMethod()]
+        public void FilterCoursesByServiceProviderIDReturnsTrue()
+        {
+            const int expectedCount = 1;
+            int actualCount = 0;
+
+            actualCount = _courseManager.FilterCourses("4").Count();
+
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod()]
+        public void FilterCoursesByCourseNameReturnsTrue()
+        {
+
+            const int expectedCount = 1;
+            int actualCount = 0;
+
+            actualCount = _courseManager.FilterCourses(courseName: "Baking 101").Count();
+
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod()]
+        public void FilterCoursesByCategoryReturnsTrue()
+        {
+
+            const int expectedCount = 1;
+            int actualCount = 0;
+
+            actualCount = _courseManager.FilterCourses(courseCategory: "Cooking").Count();
+
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod()]
+        public void SearchCoursesForKeyWordReturnsAccurateCount()
+        {
+            const int expectedCount = 1;
+            int actualCount = 0;
+
+            actualCount = _courseManager.FilterCourses(searchText: "operator").Count;
+
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod()]
+        public void SearchCoursesWithNoKeywordReturnsAllCourses()
+        {
+            const int expectedCount = 3;
+            int actualCount = 0;
+
+            actualCount = _courseManager.FilterCourses().Count;
+
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod()]
+        public void GetActiveCoursesReturnsAccurateCount()
+        {
+            const int expectedCount = 2;
+            int actualCount = 0;
+
+            actualCount = _courseManager.GetAllActiveCourses().Count();
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+
+
     }
+
 
 }

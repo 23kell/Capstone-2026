@@ -599,7 +599,19 @@ namespace WpfPresentation
         /// </summary>
         private void mnuViewAllCourses_Click(object sender, RoutedEventArgs e)
         {
-            FeatureFrame.Navigate(new ViewAllCourses());
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view all courses.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            //// pass the user ID into view all courses
+            FeatureFrame.Navigate(new ViewAllCourses(_accessToken.UserID));
         }
 
         /// <summary>
@@ -805,6 +817,75 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new SelectUsersAdminPage());
             }
         }
+
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 02/19/2026
+        /// Summary: Handles the Requests_Click event. Verifies the user is authenticated and,
+        ///          if logged in, navigates to the ViewAllRequestsRecipientPage to display the
+        ///          logged-in user's requests. If not authenticated, shows a message and redirects
+        ///          the user to the LoginPage.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 02/19/2026
+        /// What Was Changed: Initial Creation (wired up navigation to "My Requests" page).
+        /// </summary>
+
+        private void mnuViewMyRequests_Click(object sender, RoutedEventArgs e)
+		{
+        if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view your requests.");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new SelectUsersAdminPage());
+            }
+		}
+		private void mnuViewUsersDetails_Click(object sender, RoutedEventArgs e)
+
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "You need to be logged in to access this page");
+                return;
+            }
+            else if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You need to have Admin privileges to access this page");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new SelectUsersAdminPage());
+            }
+
+        }
+
+        private void mnuModifySystemRoles_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "You need to be logged to access this page...");
+                return;
+            }
+            else if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You need to have Admin privileges to access this page...");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ModifySystemRoles());
+            }
+        }
+
         /// <summary>
         /// Creator: Mohmed Ahmed
         /// Created: 02/17/2026
@@ -906,6 +987,7 @@ namespace WpfPresentation
                 return;
             }
 
+            
             FeatureFrame.Navigate(new ClassProvidersHubPage());
         }
 
