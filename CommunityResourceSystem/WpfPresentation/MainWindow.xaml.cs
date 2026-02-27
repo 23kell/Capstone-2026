@@ -1,4 +1,8 @@
-﻿using System.Text;
+﻿using Azure.Core;
+using DataDomain;
+using LogicLayer;
+using LogicLayerInterfaces;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,10 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using Azure.Core;
-using DataDomain;
-using LogicLayer;
-using LogicLayerInterfaces;
+using WpfPresentation.Features.DonationRequest;
 using WpfPresentation.Features.MODULE;
 using WpfPresentation.Pages;
 
@@ -1118,6 +1119,32 @@ namespace WpfPresentation
                 return;
             }
             FeatureFrame.Navigate(new ManageWasteLogPage());
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Handles the Create Donation Request menu item click. Verifies the
+        ///          user is authenticated and navigates to the
+        ///          CreateDonationRequestPage passing the logged-in user's access token.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuCreateDonationRequest_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to create a donation request.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new CreateDonationRequestPage(_accessToken));
         }
     }
 }
