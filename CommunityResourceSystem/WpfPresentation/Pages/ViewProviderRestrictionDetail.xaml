@@ -1,0 +1,110 @@
+﻿<!-- 
+    <Summary>
+    Creator: Lawson Brandenburg
+    Created: 2026-02-22
+    Summary: A page to display a restriction for a given provider on a given user.
+    Last Updated By: Lawson Brandenburg
+    Last Updated: 2026-02-22
+    What Was Changed: Initial Creation
+    </Summary>
+-->
+<Page x:Class="WpfPresentation.Pages.ViewProviderRestrictionDetail"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="View Detailed Restriction"
+      Background="White" Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="FEATURE TITLE HERE" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- 
+                    ============================================
+                    DEVELOPERS: ADD YOUR FEATURE CONTENT HERE
+                    ============================================
+                    Examples:
+                    - Forms (Labels, TextBoxes, ComboBoxes, DatePickers)
+                    - DataGrids
+                    - Lists
+                    - Charts
+                    ============================================
+                    -->
+
+                    <Label x:Name="lblUserFullName" FontSize="20" FontWeight="DemiBold"/>
+                    <Label x:Name="lblUserID" FontSize="14" FontWeight="DemiBold"/>
+                    <Label x:Name="lblRestrictionStatus" FontWeight="DemiBold" FontSize="20"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Label x:Name="lblRestrictionDetails" Content="Restriction Details" FontSize="20" FontWeight="DemiBold" Grid.Column="0"/>
+                        <Label x:Name="lblRestrictionType" Content="Restriction Type:" FontWeight="DemiBold" Grid.Column="0" Grid.Row="1"/>
+                        <TextBlock x:Name="txtRestrictionType" Grid.Column="1" Grid.Row="1"/>
+                        <Label x:Name="lblRestrictionReason" Content="Restriction Reason:" FontWeight="DemiBold" Grid.Column="0" Grid.Row="2"/>
+                        <TextBlock x:Name="txtRestrictionReason"  Grid.Column="1" Grid.Row="2"/>
+                        <Label x:Name="lblDateImplemented" Content="Date Implemented: " FontWeight="DemiBold" Grid.Column="0" Grid.Row="3"/>
+                        <TextBlock x:Name="txtDateImplemented" Grid.Column="1" Grid.Row="3" />
+                        <Label x:Name="lblImplementedBy" Content="Implemented By:" FontWeight="DemiBold"  Grid.Column="0" Grid.Row="4"/>
+                        <TextBlock x:Name="txtImplementedBy"  Grid.Column="1" Grid.Row="4"/>
+                        <Label x:Name="lblRestrictionDuration" Content="Duration:" FontWeight="DemiBold" Grid.Column="0" Grid.Row="5"/>
+                        <TextBlock x:Name="txtRestrictionDuration"  Grid.Column="1" Grid.Row="5"/>
+                    </Grid>
+                    <Label x:Name="lblAddtionalNotes" FontSize="26" FontWeight="DemiBold" Content="Detailed Notes"/>
+                    <TextBlock x:Name="txtAdditionalNotes" Margin="0 0 0 10"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="btnEditRestriction" Content="Edit Restriction" FontWeight="DemiBold" FontSize="18" Grid.Column="0" Click="btnEditRestriction_Click"/>
+                        <Button x:Name="btnBackToList" Content="Back To List" FontWeight="DemiBold" FontSize="18" Grid.Column="1" Click="btnBackToList_Click"/>
+                        <Button x:Name="btnDeactivateRestriction" Content="Deactivate Restriction" FontWeight="DemiBold" FontSize="18" Grid.Column="2" Click="btnDeactivateRestriction_Click"/>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        
+                    </Grid>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+</Page>

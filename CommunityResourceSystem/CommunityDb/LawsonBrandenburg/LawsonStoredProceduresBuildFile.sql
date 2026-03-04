@@ -1,5 +1,3 @@
-print '' print '*** using communityDb'
-GO
 USE [communityDb]
 GO
 
@@ -133,5 +131,305 @@ BEGIN
 END
 GO
 
-print '' print '*** Ending Lawson Brandenburg ***'
+/*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+2/22/2026
+
+Summary:
+	The stored procedure for getting all restrictions from a provider if they are active or inactive.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+2/22/2026
+
+<Summary>
+ */
+print '' print '*** making sp_select_all_restrictions_by_active'
+GO
+CREATE PROCEDURE [dbo].[sp_select_all_restrictions_by_active](
+	@ProviderID		[nvarchar](50),
+	@Active			[bit]
+)
+AS
+BEGIN
+	SELECT [RestrictionID], [GivenName], [FamilyName], [Restriction].[UserID], [RestrictionType], [RestrictionReason], [RestrictionDuration], [Restriction].[CreatedAt], [Active], [AdditionalNotes]
+	FROM [Restriction] JOIN [User] ON [User].[UserID] = [Restriction].[UserID]
+	WHERE [Active] = @Active
+	AND [ProviderID] = @ProviderID
+END
+GO
+
+/*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+2/24/2026
+
+Summary:
+	The stored procedure for selecting a specific restriction by its id.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+2/24/2026
+
+<Summary>
+ */
+print '' print '*** making sp_select_a_restriction_by_id'
+GO
+CREATE PROCEDURE [dbo].[sp_select_a_restriction_by_id](
+	@RestrictionID		[int]
+)
+AS
+BEGIN
+	SELECT [GivenName], [FamilyName], [Restriction].[UserID], [OrganizationName], [RestrictionType], [RestrictionReason], [RestrictionDuration], [Restriction].[CreatedAt], [Restriction].[Active], [AdditionalNotes]
+	FROM [Restriction] JOIN [User] ON [User].[UserID] = [Restriction].[UserID] JOIN [ServiceProvider] ON [ServiceProvider].[ProviderID] = [Restriction].[ProviderID]
+	WHERE [RestrictionID] = @RestrictionID
+END
+GO
+
+/*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+2/26/2026
+
+Summary:
+	The stored procedure for selecting all restrictions on a given user.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+2/26/2026
+
+<Summary>
+ */
+print '' print '*** making sp_select_all_restrictions_by_user'
+GO
+CREATE PROCEDURE [dbo].[sp_select_all_restrictions_by_user](
+	@UserID		[nvarchar](50),
+	@Active		[bit]
+)
+AS
+BEGIN
+	SELECT [ProviderID], [RestrictionType]
+	FROM [Restriction] JOIN [User] ON [User].[UserID] = [Restriction].[UserID]
+	WHERE [Restriction].[UserID] = @UserID
+	AND [Restriction].[Active] = @Active
+END
+GO
+
+/*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+2/28/2026
+
+Summary:
+	The stored procedure for creating a new restriction record.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+2/28/2026
+
+<Summary>
+ */
+print '' print '*** making sp_create_new_provider_restriction'
+GO
+CREATE PROCEDURE [dbo].[sp_create_new_provider_restriction](
+	@ProviderID				[nvarchar](50),
+	@UserID					[nvarchar](50),
+	@RestrictionType		[nvarchar](50),
+	@RestrictionReason		[text],
+	@RestrictionDuration	[datetime],
+	@AdditionalNotes		[text]
+)
+AS
+BEGIN
+	INSERT INTO [dbo].[Restriction]
+	([ProviderID],[UserID],[RestrictionType],[RestrictionReason],[RestrictionDuration],[AdditionalNotes])
+	VALUES (@ProviderID, @UserID, @RestrictionType, @RestrictionReason, @RestrictionDuration, @AdditionalNotes)
+	RETURN SCOPE_IDENTITY()
+END
+GO
+
+/*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+3/01/2026
+
+Summary:
+	The stored procedure for modifying a given restriction.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+3/01/2026
+
+<Summary>
+ */
+print '' print '*** making sp_update_provider_restriction'
+GO
+	CREATE PROCEDURE [dbo].[sp_update_provider_restriction](
+	@RestrictionID			[int],
+	@RestrictionType		[nvarchar](50),
+	@RestrictionReason		[text],
+	@RestrictionDuration	[datetime],
+	@AdditionalNotes		[text]
+)
+AS
+BEGIN
+	UPDATE [dbo].[Restriction]
+	SET
+	[RestrictionType] = @RestrictionType,
+	[RestrictionReason] = @RestrictionReason,
+	[RestrictionDuration] = @RestrictionDuration,
+	[AdditionalNotes] = @AdditionalNotes,
+	[UpdatedAt] = GETDATE()
+	WHERE
+	[RestrictionID] = @RestrictionID
+	
+	RETURN @@ROWCOUNT
+END
+GO
+
+/*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+3/01/2026
+
+Summary:
+	The stored procedure for deactivating a given provider restriction.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+3/01/2026
+
+<Summary>
+ */
+print '' print '*** making sp_deactivate_provider_restriction'
+GO
+CREATE PROCEDURE [dbo].[sp_deactivate_provider_restriction](
+	@RestrictionID	[int]
+)
+AS
+BEGIN
+	UPDATE [dbo].[Restriction]
+	SET [Active] = 0,
+	[UpdatedAt] = GETDATE()
+	WHERE
+	[RestrictionID] = @RestrictionID
+	
+	RETURN @@ROWCOUNT
+END
+GO
+
+/*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+3/02/2026
+
+Summary:
+	The stored procedure for selecting a filtered list of provider restrictions.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+3/02/2026
+
+<Summary>
+ */
+print '' print '*** making sp_get_filtered_list_of_provider_restrictions'
+GO
+CREATE PROCEDURE [dbo].[sp_get_filtered_list_of_provider_restrictions](
+	@RestrictionType	[nvarchar](50),
+	@Active				[bit],
+	@StartDate			[datetime],
+	@EndDate			[datetime],
+	@ProviderID			[nvarchar](50)
+)
+AS
+BEGIN
+	SELECT [RestrictionID], [GivenName], [FamilyName], [Restriction].[UserID], [RestrictionType], [RestrictionReason], [RestrictionDuration], [Restriction].[CreatedAt], [Active], [AdditionalNotes]
+	FROM [Restriction] JOIN [User] ON [User].[UserID] = [Restriction].[UserID]
+	WHERE (@Active IS NULL OR [Active] = @Active)
+	AND [ProviderID] = @ProviderID
+	AND (@RestrictionType IS NULL OR [RestrictionType] = @RestrictionType)
+	AND (@StartDate IS NULL OR [RestrictionDuration] >= @StartDate)
+	AND (@EndDate IS NULL OR [RestrictionDuration] <= @EndDate)
+END
+GO
+
+/*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+3/03/2026
+
+Summary:
+	The stored procedure for selecting a filtered list of provider restrictions.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+3/03/2026
+
+<Summary>
+ */
+print '' print '*** making sp_get_all_expired_restrictions'
+GO
+CREATE PROCEDURE [dbo].[sp_get_all_expired_restrictions]
+AS
+BEGIN
+	SELECT [RestrictionID]
+	FROM [Restriction]
+	WHERE [Active] = 1
+	AND [RestrictionDuration] <= GETDATE()
+END
+GO
+
+/*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+2/23/2026
+
+Summary:
+	The stored procedure for selecting all restriction types.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+2/23/2026
+
+<Summary>
+ */
+print '' print '*** making sp_select_all_restriction_types'
+GO
+CREATE PROCEDURE [dbo].[sp_select_all_restriction_types]
+AS
+BEGIN
+	SELECT [RestrictionType]
+	FROM [RestrictionType]
+END
+GO
+
+print '' print '*** Ending Lawson Brandenburg '
 GO
