@@ -1,7 +1,4 @@
-﻿using DataDomain;
-using LogicLayer;
-using Microsoft.Data.SqlClient;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -16,6 +13,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Azure.Core;
+using DataDomain;
+using LogicLayer;
+using Microsoft.Data.SqlClient;
 
 namespace WpfPresentation.Pages
 {
@@ -40,7 +41,7 @@ namespace WpfPresentation.Pages
         private UserManager userManager;
         private List<string> systemRoles;
         private List<string> userRoles;
-
+        private BanManager _banManager = new BanManager();
         ///<Summary>
         ///Creator:			    Gabriel Dillon
         ///Created:			    02/06/2026
@@ -74,9 +75,9 @@ namespace WpfPresentation.Pages
         ///Created:			   01/29/2026
         ///Summary:			   Method to get the user details from the database and display them on the page, 
         ///                    also sets the user's given name as the header for the details section
-        ///Last Updated By:	   Gabriel Dillon
-        ///Last Updated:	   02/06/2026	
-        ///What Was Changed:   Update Summary
+        ///Last Updated By:	   Emilia Keller
+        ///Last Updated:	   03/04/2026	
+        ///What Was Changed:   Update Summary: Retrieves info about the current banned state of a user and displays it.
         ///<Summary>
         private void getUserDetails()
         {
@@ -96,8 +97,45 @@ namespace WpfPresentation.Pages
                     $"Message Status: {userInfo.MessagesStatus}"
 
                 };
-                UserInfoNameTextBlock.Text = userInfo.GivenName;
+                UserInfoNameTextBlock.Text = userInfo.GivenName; 
             }
+
+            try 
+            {
+                var restrictedUser = _banManager.GetUserRestrictions(userInfo.UserID);
+                if (restrictedUser.Count > 0)
+                {
+                    if (restrictedUser[0] != null && restrictedUser[0].ExpirationDate >= DateTime.Now && restrictedUser[0].RestrictionType == "Ban")
+                    {
+                        txbActiveBan.Text = "Banned";
+                    }
+                    else
+                    {
+                        txbActiveBan.Text = "";
+                        txbBanEndDate.Text = "";
+                    }
+                    if (restrictedUser[0] != null && !restrictedUser[0].ExpirationDate.HasValue && restrictedUser[0].RestrictionType == "Ban")
+                    {
+                        txbBanEndDate.Text = "Permanent Ban";
+                    }
+                    else if (restrictedUser[0].RestrictionType == "Ban")
+                    {
+                        txbBanEndDate.Text = "Expiration Date: " + restrictedUser[0].ExpirationDate.ToString().Substring(0, 8);
+                    }
+                }
+                else
+                {
+                    txbActiveBan.Text = "";
+                    txbBanEndDate.Text = "";
+                }
+            }
+            catch (Exception ex) 
+            {
+                MessageBox.Show(ex.Message);
+            }
+            
+           
+
         }
 
         ///<Summary>
@@ -275,14 +313,16 @@ namespace WpfPresentation.Pages
         ///Summary:			   Method to handle the click event of the warning symbol button, currently a placeholder for 
         ///                    future feature implementation, will eventually navigate to a warning details 
         ///                    page for the selected user
-        ///Last Updated By:	   Gabriel Dillon
-        ///Last Updated:	   02/06/2026	
-        ///What Was Changed:   Initial Creation, placeholder for future feature implementation, 
-        ///                    currently shows a message box when the warning symbol button is clicked
+        ///Last Updated By:	   Emilia Keller
+        ///Last Updated:	   03/03/2026	
+        ///What Was Changed:   Added redirect implementation
         ///<Summary>
         private void WarningSymbol_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Warning Symbol Clicked");
+            MainWindow _parent = Window.GetWindow(this) as MainWindow;
+            UserVM _accessToken = _parent._accessToken;
+            NavigationService?.Navigate(new frmAddEditBan(_parent, _accessToken, _detailUser, true));
+            
         }
 
         ///<Summary>
@@ -291,14 +331,15 @@ namespace WpfPresentation.Pages
         ///Summary:			   Method to handle the click event of the timeout user button, currently a placeholder for 
         ///                    future feature implementation, will eventually navigate to a timeout details 
         ///                    page for the selected user
-        ///Last Updated By:	   Gabriel Dillon
-        ///Last Updated:	   02/06/2026	
-        ///What Was Changed:   Initial Creation, placeholder for future feature implementation, currently shows 
-        ///                    a message box when the timeout user button is clicked
+        ///Last Updated By:	   Emilia Keller
+        ///Last Updated:	   03/03/2026	
+        ///What Was Changed:   Added redirect implementation
         ///<Summary>
         private void TimeOutButton_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Timeout User Button Clicked");
+            MainWindow _parent = Window.GetWindow(this) as MainWindow;
+            UserVM _accessToken = _parent._accessToken;
+            NavigationService?.Navigate(new frmAddEditBan(_parent, _accessToken, _detailUser, false));
         }
 
         ///<Summary>
@@ -327,7 +368,7 @@ namespace WpfPresentation.Pages
         ///<Summary>
         private void btnBackToUserDetail_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.GoBack();
+            NavigationService?.GoBack();
         }
 
         ///<Summary>

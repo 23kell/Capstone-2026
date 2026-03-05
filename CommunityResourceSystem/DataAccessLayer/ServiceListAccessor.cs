@@ -140,6 +140,53 @@ namespace DataAccessLayer
             return _serviceListVMs;
         }
 
+        public List<ServiceListVM> SelectActiveServiceListsForFilter(bool active = true, bool location = false)
+        {
+            List<ServiceListVM> _serviceListVMs = new List<ServiceListVM>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_servicelists_by_activation_with_locations";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@Active", active);
+            cmd.Parameters.AddWithValue("@GetLocations", location);
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                int fields = reader.FieldCount;
+                while (reader.Read())
+                {
+                    _serviceListVMs.Add(new ServiceListVM
+                    {
+                        ServiceListID = reader.GetInt32(0),
+                        ServiceName = reader.GetString(1),
+                        ServiceDescription = reader.GetString(2),
+                        ListingRequirements = reader.GetString(3),
+                        WebsiteLink = reader.GetString(4),
+                        // below turnary operations check using sqldatareader method IsDBNull()
+                        // if provided value is sql null then sets to not provided string or reader get string if not null.
+                        Email = reader.IsDBNull(5) ? "N/A" : reader.GetString(5),
+                        Phone = reader.IsDBNull(6) ? "N/A" : reader.GetString(6),
+                        GeneralAvailability = reader.GetString(7),
+                        // if field count == 8, set to empty to avoid oob index exeption else set values fron database
+                        City = fields == 8 ? "" : reader.GetString(8),
+                        USState = fields == 8 ? "" : reader.GetString(9),
+                        ZipCode = fields == 8 ? "" : reader.GetInt32(10).ToString(),
+                        Address = fields == 8 ? "" : reader.GetString(11),
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return _serviceListVMs;
+        }
+
         /// <summary>
         /// Creator: Emilia Keller
         /// Created: 02/07/2026     
