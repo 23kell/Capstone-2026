@@ -14,9 +14,12 @@ namespace DataAccessFakes
     /// Summary: The data access fake for testing methods related to donation
     ///          requests and donation request lines. Seeds in-memory lists
     ///          in the constructor to simulate the database.
-    /// Last Updated By: Ethan Thompson
-    /// Last Updated: 02/26/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Mohmed Ahmed 
+    /// Last Updated: 03/04/2026
+    /// What Was Changed: Added dummy address values to the two seed DonationRequest objects.
+    ///                   Modified InsertDonationRequest to store the address parameters 
+    ///                   and IsActive in the new DonationRequest object.
+    ///                   Implemented SelectAllDonationRequests.
     /// </summary>
     public class DonationRequestAccessorFake : IDonationRequestAccessor
     {
@@ -39,17 +42,27 @@ namespace DataAccessFakes
             {
                 DonationRequestID = 10000,
                 UserID = "11111111-1111-1111-1111-111111111111",
+                StreetAddress = "123 Main St",
+                City = "Anytown",
+                State = "IA",
+                ZipCode = "12345",
                 StatusID = "Pending",
                 PickupDeliveryDetailsID = 1,
-                RequestDate = new DateTime(2026, 3, 1)
+                RequestDate = new DateTime(2026, 3, 1),
+                IsActive = true
             });
             _donationRequests.Add(new DonationRequest()
             {
                 DonationRequestID = 10001,
                 UserID = "22222222-2222-2222-2222-222222222222",
+                StreetAddress = "456 Oak Ave",
+                City = "Othertown",
+                State = "IA",
+                ZipCode = "54321",
                 StatusID = "Approved",
                 PickupDeliveryDetailsID = 1,
-                RequestDate = new DateTime(2026, 3, 5)
+                RequestDate = new DateTime(2026, 3, 5),
+                IsActive = true
             });
 
             _donationRequestLines.Add(new DonationRequestLine()
@@ -83,11 +96,12 @@ namespace DataAccessFakes
         /// Created: 02/26/2026
         /// Summary: Fakes inserting a new donation request and returns the
         ///          next available fake DonationRequestID.
-        /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Mohmed hmed 
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Updated to match IDonationRequestAccessor changes.
         /// </summary>
-        public int InsertDonationRequest(string userID, string statusID, int pickupDeliveryDetailsID)
+        public int InsertDonationRequest(string userID, string streetAddress, string city, string state,
+            string zipCode, string statusID, int pickupDeliveryDetailsID, bool isActive)
         {
             if (string.IsNullOrEmpty(userID))
             {
@@ -100,9 +114,14 @@ namespace DataAccessFakes
             {
                 DonationRequestID = newID,
                 UserID = userID,
+                StreetAddress = streetAddress,
+                City = city,
+                State = state,
+                ZipCode = zipCode,
                 StatusID = statusID,
                 PickupDeliveryDetailsID = pickupDeliveryDetailsID,
-                RequestDate = DateTime.Now
+                RequestDate = DateTime.Now,
+                IsActive = isActive
             });
 
             return newID;
@@ -188,6 +207,18 @@ namespace DataAccessFakes
             }
 
             return results;
+        }
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/04/2026
+        /// Summary: Fakes retrieving all DonationRequests.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<DonationRequest> SelectAllDonationRequests()
+        {
+            return new List<DonationRequest>(_donationRequests);
         }
     }
 }
