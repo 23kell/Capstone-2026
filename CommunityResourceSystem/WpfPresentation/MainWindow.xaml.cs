@@ -36,17 +36,32 @@ namespace WpfPresentation
         private bool _isBannedMode = false;
         private IDonationManager _donationManager;
         private IAnnouncementManager _announcementManager;
+        private IProviderRestrictionManager _providerRestrictionManager;
 
         public MainWindow()
         {
             _userManager = new UserManager();
             _announcementManager = new AnnouncementManager();
+            _providerRestrictionManager = new ProviderRestrictionManager();
             InitializeComponent();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             LogOut();
+            try
+            {
+                List<ProviderRestriction> expiredRestrictions = _providerRestrictionManager.GetExpiredProviderRestrictions();
+                foreach (var restriction in expiredRestrictions)
+                {
+                    _providerRestrictionManager.DeactivateProviderRestriction(restriction.RestrictionID);
+                }
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show("There was an error disabling some restrictions, " + ex);
+            }
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
@@ -1197,6 +1212,35 @@ private void SetUpUI()
             FeatureFrame.Navigate(new ManageWasteLogPage());
         }
 
+        ///<summary>
+        /// Creator: Edward Mkeown, Caspian Wilson
+        /// Created: 02/12/2026
+        /// Summary: This method checks to see if you are logged in first
+        /// then it will direct you to the Receiving Record list if you have proper credentials.
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 
+        /// Changes: LogOut Initial Creation.
+        /// </summary>
+        private void mnuViewReceivingRecordList_Click(object sender, RoutedEventArgs e)
+        {
+            /// Note: This code snippet was originally written by Edward McKeown on 01/31/2026, and modified by Caspian on 02/12/2026
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Login required to view ",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            MessageBox.Show(
+                "Authentication Validated",
+                "Receiving Record List Access Permitted",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            FeatureFrame.Navigate(new ReceivingRecordList(_accessToken));
+        }
+
         /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 02/20/2026
@@ -1321,10 +1365,58 @@ private void SetUpUI()
                     MessageBoxImage.Information);
                 FeatureFrame.Navigate(new LoginPage(this));
                 return;
-            }
+			}
             else
             {
                 FeatureFrame.Navigate(new CreateReferralRecord(_accessToken));
+            }
+		}
+        /// <summary>
+        /// Creator: Mohmed Ahmed 
+        /// Created: 03/03/2026
+        /// Summary: This method handles the Shipments menu click Shipment. It verifies that the user
+        ///          is logged in by checking the access token and navigates to the ShipmentPage
+        ///          if authorized. If the user is not logged in, an access denied message is displayed.
+        /// Last updated by:
+        /// Last updated:
+        /// Changes: mnuShipment_Click Initial Creation.
+        /// </summary>
+        private void mnuShipment_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (_accessToken == null)
+                {
+                    MessageBox.Show("You must be logged in to view Shipments.", "Access Denied",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                FeatureFrame.Navigate(new ShipmentPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error opening Shipments Page: " + ex.Message,
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void mnuViewAllProviderRestrictions_Click(object sender, RoutedEventArgs e)
+        {
+            string providerID = null;
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to see the View all provider restrictions page.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewAllProviderRestrictions(_accessToken));
             }
         }
     }

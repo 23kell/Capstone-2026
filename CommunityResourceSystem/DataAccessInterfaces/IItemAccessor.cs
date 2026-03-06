@@ -19,6 +19,14 @@ namespace DataAccessInterfaces
     /// </summary>
     public interface IItemAccessor
     {
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 1/29/2026
+        /// Summary: Method for Get All Items
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 2/27/2026
+        /// What was Changed: Initial Creation and creation of GetAllItems
+        /// </summary>
         public List<Item> GetAllItems();
 
         /// <summary>
@@ -33,5 +41,14 @@ namespace DataAccessInterfaces
         /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
         List<string> SelectItemTypeNames();
 
+        /// <summary>
+        /// Creator: Asle Hagen, Caspian Wilson 
+        /// Created: 2/27/2026
+        /// Summary: An alternate to the getallitems method that converts a decimal to a string instead.
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 2/27/2026
+        /// What was Changed: Initial Creation and creation of GetAllItems
+        /// </summary>
+        public List<string> GetAllItemIDs();
     }
 }

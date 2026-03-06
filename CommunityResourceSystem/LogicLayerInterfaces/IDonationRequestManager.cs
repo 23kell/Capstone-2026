@@ -23,16 +23,17 @@ namespace LogicLayerInterfaces
         /// Created: 02/26/2026
         /// Summary: Validates inputs and creates a new donation request header,
         ///          returning the auto-generated DonationRequestID on success.
-        /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Added StreetAddress, City, State, ZipCode, IsActive
         /// </summary>
         /// <param name="userID">The UserID (GUID string) of the requesting user</param>
         /// <param name="statusID">The initial status of the request (e.g. "Pending")</param>
         /// <param name="pickupDeliveryDetailsID">The ID of the pickup/delivery detail record</param>
         /// <returns>The auto-generated DonationRequestID</returns>
-        int InsertDonationRequest(string userID, string statusID, int pickupDeliveryDetailsID);
-
+        int InsertDonationRequest(string userID, string streetAddress, string city,
+            string state, string zipCode, string statusID, int pickupDeliveryDetailsID,
+            bool isActive = true);
         /// <summary>
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
@@ -74,5 +75,13 @@ namespace LogicLayerInterfaces
         /// <param name="donationRequestID">The ID of the donation request</param>
         /// <returns>A list of DonationRequestLine objects for the request</returns>
         List<DonationRequestLine> GetDonationRequestLinesByRequestID(int donationRequestID);
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/04/2026
+        /// Summary: This method defines the retrieval of all AllDonationRequests objects.
+        /// Last updated by: Mohmed Ahmed
+        /// Last updated: 03/04/2026
+        /// Changes: GetAllDonationRequests Initial Creation.
+        List<DonationRequest> GetAllDonationRequests();
     }
 }

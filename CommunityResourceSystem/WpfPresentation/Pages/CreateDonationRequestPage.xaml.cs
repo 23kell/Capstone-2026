@@ -248,15 +248,56 @@ namespace WpfPresentation.Features.DonationRequest
         /// Summary: Validates the request header fields before submitting.
         ///          Shows inline warnings for a missing pickup/delivery selection
         ///          or an empty line items list. Returns true only if all valid.
-        /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Mohmed Ahmed 
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Update validation for the added fields.
         /// </summary>
         /// <returns>True if header fields and at least one line item are present</returns>
         private bool ValidateInputs()
         {
             bool isValid = true;
+            // Validate address fields
+            if (string.IsNullOrWhiteSpace(txtStreetAddress.Text))
+            {
+                lblStreetAddressWarning.Visibility = Visibility.Visible;
+                isValid = false;
+            }
+            else
+            {
+                lblStreetAddressWarning.Visibility = Visibility.Collapsed;
+            }
 
+            if (string.IsNullOrWhiteSpace(txtCity.Text))
+            {
+                lblCityWarning.Visibility = Visibility.Visible;
+                isValid = false;
+            }
+            else
+            {
+                lblCityWarning.Visibility = Visibility.Collapsed;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtState.Text))
+            {
+                lblStateWarning.Visibility = Visibility.Visible;
+                isValid = false;
+            }
+            else
+            {
+                lblStateWarning.Visibility = Visibility.Collapsed;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtZipCode.Text))
+            {
+                lblZipCodeWarning.Visibility = Visibility.Visible;
+                isValid = false;
+            }
+            else
+            {
+                lblZipCodeWarning.Visibility = Visibility.Collapsed;
+            }
+
+            // Validate pickup/delivery selection
             if (cmbPickupDelivery.SelectedItem == null)
             {
                 lblPickupDeliveryWarning.Visibility = Visibility.Visible;
@@ -267,6 +308,7 @@ namespace WpfPresentation.Features.DonationRequest
                 lblPickupDeliveryWarning.Visibility = Visibility.Collapsed;
             }
 
+            // Validate at least one line item
             if (_pendingLines.Count == 0)
             {
                 lblLineItemsWarning.Visibility = Visibility.Visible;
@@ -292,9 +334,9 @@ namespace WpfPresentation.Features.DonationRequest
         ///          then loops through pending line items and inserts each one.
         ///          On full success, refreshes the history grid, resets the form,
         ///          and navigates back to the previous page.
-        /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Mohmed Ahmed 
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Supports manual entry of the four address fields.
         /// </summary>
         private void BtnSubmitDonationRequest_Click(object sender, RoutedEventArgs e)
         {
@@ -311,6 +353,10 @@ namespace WpfPresentation.Features.DonationRequest
                 // Insert the request header first to get the new ID
                 int newDonationRequestID = _donationRequestManager.InsertDonationRequest(
                     _accessToken.UserID,
+                    txtStreetAddress.Text.Trim(),
+                    txtCity.Text.Trim(),
+                    txtState.Text.Trim(),
+                    txtZipCode.Text.Trim(),
                     "Pending",
                     pickupDeliveryDetailsID
                 );
@@ -352,21 +398,38 @@ namespace WpfPresentation.Features.DonationRequest
         /// Created: 02/26/2026
         /// Summary: Resets all form fields and clears the pending line items
         ///          list after a successful donation request submission.
-        /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Extend the reset to the new fields.
         /// </summary>
         private void ResetForm()
         {
+            // Clear address fields
+            txtStreetAddress.Text = string.Empty;
+            txtCity.Text = string.Empty;
+            txtState.Text = string.Empty;
+            txtZipCode.Text = string.Empty;
+
+            // Clear pickup/delivery selection
             cmbPickupDelivery.SelectedItem = null;
 
+            // Clear line items
             _pendingLines.Clear();
             dgLineItems.ItemsSource = null;
 
+            // Reset line item entry row
             txtItemID.Text = _itemIDPlaceholder;
             txtItemID.Foreground = System.Windows.Media.Brushes.Gray;
             txtQuantity.Text = "1";
             chkPerishable.IsChecked = false;
+
+            // Hide all warnings
+            lblStreetAddressWarning.Visibility = Visibility.Collapsed;
+            lblCityWarning.Visibility = Visibility.Collapsed;
+            lblStateWarning.Visibility = Visibility.Collapsed;
+            lblZipCodeWarning.Visibility = Visibility.Collapsed;
+            lblPickupDeliveryWarning.Visibility = Visibility.Collapsed;
+            lblLineItemsWarning.Visibility = Visibility.Collapsed;
         }
     }
 }

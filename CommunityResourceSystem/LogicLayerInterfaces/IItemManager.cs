@@ -68,5 +68,16 @@ namespace LogicLayerInterfaces
         /// <returns>A list of all ItemTypeIDs</returns>
         /// <exception cref="ApplicationException">Database error</exception>
         List<string> GetItemTypeIDs();
+
+        /// <summary>
+        /// Creator: Asle Hagen, Caspian Wilson
+        /// Created: 2/27/2026
+        /// Summary: Alternate for getallitems
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 2/27/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+
+        public List<string> GetAllItemIDs();
     }
 }

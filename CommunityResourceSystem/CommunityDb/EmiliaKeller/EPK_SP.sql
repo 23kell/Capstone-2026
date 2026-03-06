@@ -245,7 +245,42 @@ BEGIN
 END
 GO
 
-
+/* 
+<summary>
+Creator: 			Emilia Keller
+Created: 			02/20/2026     
+Summary: 			Select all servicelists with locations by activation
+Last Updated By: 	Emilia Keller
+Last Updated: 		02/20/2026
+What Was Changed: 	Initial Creation
+</summary>
+*/
+CREATE PROCEDURE [dbo].[sp_select_servicelists_by_activation_with_locations]
+(
+	@Active 				[bit],
+	@GetLocations			[bit]
+)
+AS
+BEGIN
+	IF @GetLocations = 1
+	BEGIN
+		SELECT [ServiceListID], [ServiceName],[ServiceDescription], [ListingRequirements],
+		[WebsiteLink], [Email], [Phone],[GeneralAvailability], [City], [USState], [ZipCode], [Address]
+		FROM [ServiceList]
+		JOIN [Location] ON [ServiceList].[LocationID] = [Location].[LocationID]
+		WHERE [Active] = @Active
+		AND [ServiceList].[LocationID] IS NOT NULL
+	END
+	ELSE
+	BEGIN
+			SELECT [ServiceListID], [ServiceName],[ServiceDescription], [ListingRequirements],
+		[WebsiteLink], [Email], [Phone],[GeneralAvailability]
+			FROM [ServiceList]
+			WHERE [Active] = @Active
+			AND [ServiceList].[LocationID] IS NULL
+	END
+END
+GO
 
 print '' print ' Ending Emilia Keller '
 GO

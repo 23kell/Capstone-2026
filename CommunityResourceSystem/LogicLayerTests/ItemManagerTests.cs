@@ -48,6 +48,7 @@ namespace LogicLayerTests
             // Assert
             Assert.AreEqual(expectedCount, items.Count);
         }
+
         ///<summary>
         /// Creator: Celeste Brammer
         /// Created: 02/20/2026
@@ -540,6 +541,23 @@ namespace LogicLayerTests
             Assert.AreEqual(expected[3].ItemID, actual[3].ItemID);
         }
 
-
+        /// <summary>
+        /// Creator: Asle Hagen, Caspian Wilson
+        /// Created: 2/27/2026
+        /// Summary: Tests get all items alt succeeds
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 02/27/2026
+        /// What was Changed: Removed batch tests, moved to batch manager tests
+        /// </summary>
+        [TestMethod]
+        public void TestGetAllItemIDsSucceeds()
+        {
+            // Arrange
+            int expectedCount = 7;
+            // Act
+            List<string> items = _itemManager.GetAllItemIDs();
+            // Assert
+            Assert.AreEqual(expectedCount, items.Count);
+        }
     }
 }

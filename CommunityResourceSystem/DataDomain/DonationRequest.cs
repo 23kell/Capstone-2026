@@ -20,8 +20,13 @@ namespace DataDomain
     {
         public int DonationRequestID { get; set; }
         public string UserID { get; set; }
+        public string StreetAddress { get; set; }
+        public string City { get; set; }
+        public string State { get; set; }
+        public string ZipCode { get; set; }
         public string StatusID { get; set; }
         public int PickupDeliveryDetailsID { get; set; }
         public DateTime RequestDate { get; set; }
+        public bool IsActive { get; set; }
     }
 }
