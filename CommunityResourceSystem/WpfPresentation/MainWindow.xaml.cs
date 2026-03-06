@@ -1301,5 +1301,31 @@ private void SetUpUI()
             sidebarColumn.Width = new GridLength(250);
             tabsetRow.Height = new GridLength(45);
         }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/04/2026
+        /// Summary: Navigates to the CreateReferral page
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 03/04/2026
+        /// Changes: Initial Creation.
+        /// </summary
+        private void mnuCreateReferral_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to create a referral",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new CreateReferralRecord(_accessToken));
+            }
+        }
     }
 }
