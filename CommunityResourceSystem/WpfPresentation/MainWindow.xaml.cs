@@ -1345,6 +1345,35 @@ private void SetUpUI()
             sidebarColumn.Width = new GridLength(250);
             tabsetRow.Height = new GridLength(45);
         }
+        /// <summary>
+        /// Creator: Mohmed Ahmed 
+        /// Created: 03/03/2026
+        /// Summary: This method handles the Shipments menu click Shipment. It verifies that the user
+        ///          is logged in by checking the access token and navigates to the ShipmentPage
+        ///          if authorized. If the user is not logged in, an access denied message is displayed.
+        /// Last updated by:
+        /// Last updated:
+        /// Changes: mnuShipment_Click Initial Creation.
+        /// </summary>
+        private void mnuShipment_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (_accessToken == null)
+                {
+                    MessageBox.Show("You must be logged in to view Shipments.", "Access Denied",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                FeatureFrame.Navigate(new ShipmentPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error opening Shipments Page: " + ex.Message,
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
 
         private void mnuViewAllProviderRestrictions_Click(object sender, RoutedEventArgs e)
         {
