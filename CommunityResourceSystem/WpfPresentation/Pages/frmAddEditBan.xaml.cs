@@ -18,6 +18,9 @@ namespace WpfPresentation.Pages
         private MainWindow _parent;
         private List<User> _activeUsers;
         private UserVM _accessToken;
+        private User _selectedUser;
+        private bool _isRedirected;
+        private bool _isWarn;
 
         /// <summary>
         /// Creator: Yahya Halim
@@ -52,6 +55,38 @@ namespace WpfPresentation.Pages
 
             InitializeComponent();
             _isAddMode = true;
+            LoadActiveUsers();
+            SetupForm();
+        }
+
+        /// <summary>
+        /// Creator: Emilia Keller
+        /// Created: 03/03/2026
+        /// Summary: Constructor for adding a new restriction (ban) with access token 
+        /// with filled in ban info directed from select user admin page.
+        /// </summary>
+        public frmAddEditBan(MainWindow parent, UserVM accessToken, User userSelected, bool isWarn)
+        {
+            _parent = parent;
+            _accessToken = accessToken ?? parent?._accessToken;
+            _selectedUser = userSelected;
+            _isWarn = isWarn;
+
+            // Check if current user is banned
+            if (_accessToken != null && !string.IsNullOrEmpty(_accessToken.UserID))
+            {
+                var banManager = new BanManager();
+                if (banManager.IsUserRestricted(_accessToken.UserID))
+                {
+                    var activeRestrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
+                    _parent?.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
+                    return;
+                }
+            }
+
+            InitializeComponent();
+            _isAddMode = true;
+            _isRedirected = true;
             LoadActiveUsers();
             SetupForm();
         }
@@ -144,6 +179,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Configures the form based on whether it is in Add or Edit mode.
+        /// Last Changed Date : 03/03/2026
+        /// Updated By: Emilia Keller
+        /// Reason Changed : Added nav functionality from selectuseradminpage.
         /// </summary>
         private void SetupForm()
         {
@@ -188,6 +226,18 @@ namespace WpfPresentation.Pages
 
                     txtReason.Text = _userRestriction.RestrictionReason ?? string.Empty;
                     dtpExpiration.SelectedDate = _userRestriction.ExpirationDate;
+                }
+            }
+            if (_isRedirected) 
+            {
+                cboUsers.SelectedValue = _selectedUser.UserID;
+                if (_isWarn)
+                {
+                    cboRestrictionType.SelectedIndex = 1;
+                }
+                else 
+                {
+                    cboRestrictionType.SelectedIndex = 0;
                 }
             }
         }
@@ -287,124 +337,127 @@ namespace WpfPresentation.Pages
 
                 // Get the admin's UserID (must be a valid GUID)
                 string restrictedBy = GetAdminUserId();
-
-                if (_isAddMode)
-                {
-                    var newRestriction = new RestrictedUser
+                // if statement added to ensure selected user and restricted by user are not the same. - Emilia K
+                
+                    if (_isAddMode)
                     {
-                        UserID = selectedUserId,
-                        RestrictionType = restrictionType,
-                        RestrictionReason = string.IsNullOrWhiteSpace(txtReason.Text) ? null : txtReason.Text.Trim(),
-                        RestrictedAt = DateTime.Now,
-                        RestrictedByUserID = restrictedBy,
-                        ExpirationDate = dtpExpiration.SelectedDate,
-                        RestrictionScope = "All",
-                        Active = true
-                    };
-
-                    try
-                    {
-                        int result = _banManager.BanUser(newRestriction);
-                        if (result > 0)
+                        var newRestriction = new RestrictedUser
                         {
-                            MessageBox.Show($"Ban added successfully for user.\nRestriction ID: {result}", "Success",
-                                MessageBoxButton.OK, MessageBoxImage.Information);
+                            UserID = selectedUserId,
+                            RestrictionType = restrictionType,
+                            RestrictionReason = string.IsNullOrWhiteSpace(txtReason.Text) ? null : txtReason.Text.Trim(),
+                            RestrictedAt = DateTime.Now,
+                            RestrictedByUserID = restrictedBy,
+                            ExpirationDate = dtpExpiration.SelectedDate,
+                            RestrictionScope = "All",
+                            Active = true
+                        };
 
-                            // Navigate back to manage bans page
-                            if (_parent != null)
-                            {
-                                _parent.FeatureFrame.Navigate(new pgManageBans(_parent, _accessToken));
-                            }
-                        }
-                        else
+                        try
                         {
-                            MessageBox.Show("Failed to add ban. The stored procedure returned 0.", "Error",
-                                MessageBoxButton.OK, MessageBoxImage.Error);
-                        }
-                    }
-                    catch (InvalidOperationException opEx)
-                    {
-                        MessageBox.Show(opEx.Message, "Duplicate Ban Warning", 
-                            MessageBoxButton.OK, MessageBoxImage.Warning);
-                    }
-                    catch (SqlException sqlEx)
-                    {
-                        string errorMessage;
-                        if (sqlEx.Message.Contains("FOREIGN KEY"))
-                        {
-                            if (sqlEx.Message.Contains("fk_restricteduser_userid"))
+                            int result = _banManager.BanUser(newRestriction);
+                            if (result > 0)
                             {
-                                errorMessage = $"The selected user (ID: {selectedUserId}) does not exist in the User table.";
-                            }
-                            else if (sqlEx.Message.Contains("fk_restricteduser_restrictedbyuserid"))
-                            {
-                                errorMessage = $"The administrator account (ID: {restrictedBy}) does not exist in the User table.";
+                                MessageBox.Show($"Ban added successfully for user.\nRestriction ID: {result}", "Success",
+                                    MessageBoxButton.OK, MessageBoxImage.Information);
+
+                                // Navigate back to manage bans page
+                                if (_parent != null)
+                                {
+                                    _parent.FeatureFrame.Navigate(new pgManageBans(_parent, _accessToken));
+                                }
                             }
                             else
                             {
-                                errorMessage = "Foreign key constraint violation. Please check that both user and admin accounts exist.";
+                                MessageBox.Show("Failed to add ban. The stored procedure returned 0.", "Error",
+                                    MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
-                        else
+                        catch (InvalidOperationException opEx)
                         {
-                            errorMessage = $"Database error: {sqlEx.Message}";
+                            MessageBox.Show(opEx.Message, "Duplicate Ban Warning",
+                                MessageBoxButton.OK, MessageBoxImage.Warning);
                         }
-                        MessageBox.Show(errorMessage, "Database Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                    catch (Exception ex)
-                    {
-                        string errorMessage = ex.InnerException?.Message ?? ex.Message;
-                        MessageBox.Show($"Error adding ban: {errorMessage}", "Error",
-                            MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                }
-                else
-                {
-                    // Edit mode
-                    try
-                    {
-                        var oldRestriction = new RestrictedUser
+                        catch (SqlException sqlEx)
                         {
-                            RestrictedUserID = _userRestriction.RestrictedUserID,
-                            UserID = _userRestriction.UserID,
-                            RestrictedByUserID = _userRestriction.RestrictedByUserID,
-                            RestrictionType = _userRestriction.RestrictionType,
-                            RestrictionReason = _userRestriction.RestrictionReason,
-                            RestrictedAt = _userRestriction.RestrictedAt,
-                            ExpirationDate = _userRestriction.ExpirationDate,
-                            RestrictionScope = _userRestriction.RestrictionScope,
-                            Email = _userRestriction.Email,
-                            Active = _userRestriction.Active
-                        };
-
-                        _userRestriction.RestrictionType = restrictionType;
-                        _userRestriction.RestrictionReason = string.IsNullOrWhiteSpace(txtReason.Text) ? null : txtReason.Text.Trim();
-                        _userRestriction.ExpirationDate = dtpExpiration.SelectedDate;
-
-                        bool updated = _banManager.UpdateRestriction(oldRestriction, _userRestriction);
-                        if (updated)
-                        {
-                            MessageBox.Show("Ban updated successfully.", "Success",
-                                MessageBoxButton.OK, MessageBoxImage.Information);
-
-                            if (_parent != null)
+                            string errorMessage;
+                            if (sqlEx.Message.Contains("FOREIGN KEY"))
                             {
-                                _parent.FeatureFrame.Navigate(new pgManageBans(_parent, _accessToken));
+                                if (sqlEx.Message.Contains("fk_restricteduser_userid"))
+                                {
+                                    errorMessage = $"The selected user (ID: {selectedUserId}) does not exist in the User table.";
+                                }
+                                else if (sqlEx.Message.Contains("fk_restricteduser_restrictedbyuserid"))
+                                {
+                                    errorMessage = $"The administrator account (ID: {restrictedBy}) does not exist in the User table.";
+                                }
+                                else
+                                {
+                                    errorMessage = "Foreign key constraint violation. Please check that both user and admin accounts exist.";
+                                }
+                            }
+                            else
+                            {
+                                errorMessage = $"Database error: {sqlEx.Message}";
+                            }
+                            MessageBox.Show(errorMessage, "Database Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                        catch (Exception ex)
+                        {
+                            string errorMessage = ex.InnerException?.Message ?? ex.Message;
+                            MessageBox.Show($"Error adding ban: {errorMessage}", "Error",
+                                MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                    }
+                    else
+                    {
+                        // Edit mode
+                        try
+                        {
+                            var oldRestriction = new RestrictedUser
+                            {
+                                RestrictedUserID = _userRestriction.RestrictedUserID,
+                                UserID = _userRestriction.UserID,
+                                RestrictedByUserID = _userRestriction.RestrictedByUserID,
+                                RestrictionType = _userRestriction.RestrictionType,
+                                RestrictionReason = _userRestriction.RestrictionReason,
+                                RestrictedAt = _userRestriction.RestrictedAt,
+                                ExpirationDate = _userRestriction.ExpirationDate,
+                                RestrictionScope = _userRestriction.RestrictionScope,
+                                Email = _userRestriction.Email,
+                                Active = _userRestriction.Active
+                            };
+
+                            _userRestriction.RestrictionType = restrictionType;
+                            _userRestriction.RestrictionReason = string.IsNullOrWhiteSpace(txtReason.Text) ? null : txtReason.Text.Trim();
+                            _userRestriction.ExpirationDate = dtpExpiration.SelectedDate;
+
+                            bool updated = _banManager.UpdateRestriction(oldRestriction, _userRestriction);
+                            if (updated)
+                            {
+                                MessageBox.Show("Ban updated successfully.", "Success",
+                                    MessageBoxButton.OK, MessageBoxImage.Information);
+
+                                if (_parent != null)
+                                {
+                                    _parent.FeatureFrame.Navigate(new pgManageBans(_parent, _accessToken));
+                                }
+                            }
+                            else
+                            {
+                                MessageBox.Show("Failed to update ban. The record may have been modified by another user.",
+                                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
-                        else
+                        catch (Exception ex)
                         {
-                            MessageBox.Show("Failed to update ban. The record may have been modified by another user.",
-                                "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                            string errorMessage = ex.InnerException?.Message ?? ex.Message;
+                            MessageBox.Show($"Error updating ban: {errorMessage}", "Error",
+                                MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
-                    catch (Exception ex)
-                    {
-                        string errorMessage = ex.InnerException?.Message ?? ex.Message;
-                        MessageBox.Show($"Error updating ban: {errorMessage}", "Error",
-                            MessageBoxButton.OK, MessageBoxImage.Error);
-                    }
-                }
+                
+                
             }
             catch (Exception ex)
             {
@@ -448,6 +501,10 @@ namespace WpfPresentation.Pages
             if (_parent != null)
             {
                 _parent.FeatureFrame.Navigate(new pgManageBans(_parent, _accessToken));
+                if (_isRedirected) 
+                {
+                    NavigationService.GoBack();
+                }
             }
         }
     }

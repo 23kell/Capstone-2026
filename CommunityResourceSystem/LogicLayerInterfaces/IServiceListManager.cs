@@ -40,13 +40,23 @@ namespace LogicLayerInterfaces
 
         /// <summary>
         /// Creator: Emilia Keller
+        /// Created: 02/25/2026     
+        /// Summary: Logic List view interface for service list for filtering
+        /// Last Updated By: Emilia Keller
+        /// Last Updated: 02/25/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<ServiceListVM> GetActiveServiceListsWithDetailsForFilters(bool active = true, bool location = false);
+
+        /// <summary>
+        /// Creator: Emilia Keller
         /// Created: 02/03/2026     
         /// Summary: Logic List SetActivation interface for service list
         /// Last Updated By: Emilia Keller
         /// Last Updated: 02/03/2026
         /// What Was Changed: Initial Creation
         /// </summary>
-        public bool SetActvationOnServiceList(int serviceListID,bool setActive = false);
+        public bool SetActvationOnServiceList(int serviceListID, bool setActive = false);
 
 
         /// <summary>

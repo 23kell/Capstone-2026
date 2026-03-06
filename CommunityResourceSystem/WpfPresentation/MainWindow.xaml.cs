@@ -36,17 +36,32 @@ namespace WpfPresentation
         private bool _isBannedMode = false;
         private IDonationManager _donationManager;
         private IAnnouncementManager _announcementManager;
+        private IProviderRestrictionManager _providerRestrictionManager;
 
         public MainWindow()
         {
             _userManager = new UserManager();
             _announcementManager = new AnnouncementManager();
+            _providerRestrictionManager = new ProviderRestrictionManager();
             InitializeComponent();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             LogOut();
+            try
+            {
+                List<ProviderRestriction> expiredRestrictions = _providerRestrictionManager.GetExpiredProviderRestrictions();
+                foreach (var restriction in expiredRestrictions)
+                {
+                    _providerRestrictionManager.DeactivateProviderRestriction(restriction.RestrictionID);
+                }
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show("There was an error disabling some restrictions, " + ex);
+            }
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
@@ -1329,6 +1344,25 @@ private void SetUpUI()
             navRow.Height = new GridLength(65);
             sidebarColumn.Width = new GridLength(250);
             tabsetRow.Height = new GridLength(45);
+        }
+
+        private void mnuViewAllProviderRestrictions_Click(object sender, RoutedEventArgs e)
+        {
+            string providerID = null;
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to see the View all provider restrictions page.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewAllProviderRestrictions(_accessToken));
+            }
         }
     }
 }
