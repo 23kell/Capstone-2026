@@ -4,8 +4,8 @@
      Created: 02/12/2026
      Summary: This is a simple display for Receiving Records
      Last Updated By: Caspian Wilson
-     Last Updated: 02/12/2026
-     What was Changed: Initial Creation. 
+     Last Updated: 03/05/2026
+     What was Changed: Adding Search, Sort, and Filter to the list
     </summary>
 -->
     <Page x:Class="WpfPresentation.ReceivingRecordList"
@@ -23,6 +23,8 @@
         <Grid.RowDefinitions>
             <!-- Header -->
             <RowDefinition Height="50"/>
+            <!-- Sorting Sector -->
+            <RowDefinition Height="35"/>
             <!-- Content Area -->
             <RowDefinition />
             <!-- Content Area -->
@@ -34,8 +36,77 @@
                        FontSize="20" FontWeight="Bold" 
                        Foreground="White"/>
         </Border>
-        
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+        <Border Grid.Row="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="40" />
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="35"/>
+                    <ColumnDefinition Width="105"/>
+                    <ColumnDefinition Width="60" />
+                    <ColumnDefinition Width="35"/>
+                    <ColumnDefinition Width="125"/>
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <!-- Sort Box -->
+                <Grid Grid.Column="1">
+                    <ComboBox x:Name="cmbSort_ReceivingRecords" Height="20" Width="100" VerticalAlignment="Center" SelectionChanged="cmbSort_ReceivingRecords_SelectionChanged" >
+                        <ComboBoxItem x:Name="citByID" Content="Sorting By ID">
+                            
+                        </ComboBoxItem>
+                        <ComboBoxItem x:Name="citSortByDate" Content="Sorting By Date">
+
+                        </ComboBoxItem>
+                        <ComboBoxItem x:Name="citSortByItem" Content="Sorting By Name">
+
+                        </ComboBoxItem>
+                    </ComboBox>
+                </Grid>
+                
+                <!-- Search Icon -->
+                <Grid Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock VerticalAlignment="Top" FontSize="9.04" FontStretch="Condensed" TextWrapping="Wrap">Search by Record Id:</TextBlock>
+                </Grid>
+
+                <!-- Search Box -->
+                <Grid Grid.Column="3" VerticalAlignment="Center" Margin="5,0,0,0">
+                    <TextBox x:Name="tbxReceivingRecordSearch"></TextBox>
+                </Grid>
+
+                <!-- Filter Date Text -->
+                <Grid Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Padding="0,10,0,0">After:</TextBlock>
+                    <TextBlock>Date:</TextBlock>
+                </Grid>
+
+                <!-- Filter Date -->
+                <Grid Grid.Column="5" VerticalAlignment="Center" Height="25" Width="105">
+                    <DatePicker x:Name="dtpDatePicker" BorderBrush="Black" Height="25" ></DatePicker>
+                </Grid>
+
+                <!-- Search Date Button -->
+                <Grid Grid.Column="6" VerticalAlignment="Center" Height="20" Width="50">
+                    <Button x:Name="btnReceivingRecordSearch" Height="20" VerticalAlignment="Top" Click="btnReceivingRecordSearch_Click">Search</Button>
+                </Grid>
+
+                <!-- Filter Donor Text -->
+                <Grid Grid.Column="7" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock FontSize="10.5" >Donor:</TextBlock>
+                </Grid>
+
+                <!-- Filter Donor -->
+                <Grid Grid.Column="8">
+                    <ComboBox x:Name="cmbDonorPicker" Height="20" Width="125" VerticalAlignment="Center" HorizontalAlignment="Center" SelectionChanged="cmbSort_ReceivingRecords_SelectionChanged" ></ComboBox>
+                </Grid>
+
+            </Grid>
+        </Border>
+        <Border Grid.Row="2" BorderBrush="#CCCCCC" 
                 BorderThickness="1" Margin="10" Padding="15">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
@@ -45,11 +116,11 @@
                             <RowDefinition Height="25"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="120"/>
-                            <ColumnDefinition Width="120"/>
-                            <ColumnDefinition Width="120"/>
-                            <ColumnDefinition Width="120"/>
-                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="155"/>
+                            <ColumnDefinition Width="155"/>
+                            <ColumnDefinition Width="80"/>
                             <ColumnDefinition Width="50" />
                             <ColumnDefinition Width="50" />
                             <ColumnDefinition Width="50" />
@@ -108,11 +179,11 @@
                                         <RowDefinition Height="5" />
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="120"/>
-                                        <ColumnDefinition Width="120"/>
-                                        <ColumnDefinition Width="120"/>
-                                        <ColumnDefinition Width="120"/>
-                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="160"/>
+                                        <ColumnDefinition Width="160"/>
+                                        <ColumnDefinition Width="70"/>
                                         <ColumnDefinition Width="50" />
                                         <ColumnDefinition Width="50" />
                                         <ColumnDefinition Width="50" />
@@ -125,10 +196,10 @@
                                         <TextBlock x:Name="ReceivingRecordList_items" Text="{Binding ItemID}" FontSize="12" FontStyle="Italic"></TextBlock>
                                     </Grid>
                                     <Grid Grid.Column="2" Grid.Row="0" x:Name="ReceivingRecordList_donors_column" HorizontalAlignment="Center">
-                                        <TextBlock x:Name="ReceivingRecordList_donors" Text="{Binding DonorID}" FontSize="12" FontStyle="Italic"></TextBlock>
+                                        <TextBlock x:Name="ReceivingRecordList_donors" Text="{Binding DonorID}" FontSize="10" FontStyle="Italic"></TextBlock>
                                     </Grid>
                                     <Grid Grid.Column="3" Grid.Row="0" x:Name="ReceivingRecordList_receivers_column" HorizontalAlignment="Center">
-                                        <TextBlock x:Name="ReceivingRecordList_receivers" Text="{Binding ReceivingUserID}" FontSize="12" FontStyle="Italic"></TextBlock>
+                                        <TextBlock x:Name="ReceivingRecordList_receivers" Text="{Binding ReceivingUserID}" FontSize="10" FontStyle="Italic"></TextBlock>
                                     </Grid>
                                     <Grid Grid.Column="4" Grid.Row="0" x:Name="ReceivingRecordList_dates_column" HorizontalAlignment="Center">
                                         <TextBlock x:Name="ReceivingRecordList_dates" Text="{Binding DateReceived, StringFormat='{}{0:MM/dd/yyyy}'}"  FontSize="12" FontStyle="Italic"></TextBlock>
