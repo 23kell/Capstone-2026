@@ -824,7 +824,7 @@ namespace WpfPresentation
         if (_accessToken == null)
             {
                 MessageBox.Show(
-                    "Please log in to view your requests.",
+                    "Please log in to view your requests.");
                 return;
             }
             else
@@ -1100,7 +1100,30 @@ namespace WpfPresentation
                 return;
             }
             FeatureFrame.Navigate(new ManageWasteLogPage());
->>>>>>> origin/main
+        }
+
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/05/2026
+        /// Summary: Handles click event for viewing donation requests
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuViewDonationRequests_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view donation requests.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new ViewDonationRequestsForUser(_accessToken));
         }
     }
 }

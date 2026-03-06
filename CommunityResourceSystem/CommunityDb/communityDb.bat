@@ -57,8 +57,10 @@ REM Ryan VandenBerg DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -E -i RyanVandenBerg\sponsor.sql
 
 REM Cooper Wilson DB Additions: Latest 2026-02-13
-sqlcmd -S localhost -E -i CooperWilson\userSP.sql
-sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
+sqlcmd -S localhost -E -i CooperWilson\user_SP.sql
+sqlcmd -S localhost -E -i CooperWilson\meeting_SP.sql
+sqlcmd -S localhost -E -i CooperWilson\donation_request_SP.sql
+
 
 REM Camren Munn DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql

@@ -55,6 +55,7 @@
                 <MenuItem x:Name="mnuViewInventory" Header="View Inventory" Click="mnuViewInventory_Click"/>
                 <MenuItem x:Name="mnuWalkInPeriodListPage" Header="Walk-in period list page" Click="mnuWalkInPeriodListPage_Click" />
                 <MenuItem x:Name="mnuManageWalkInPeriodPage" Header="Manage Walk-in periods" Click="mnuManageWalkInPeriodPage_Click" />
+                <MenuItem x:Name="mnuViewDonationRequests" Header="View Donation Requests" Click="mnuViewDonationRequests_Click"/>
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>
