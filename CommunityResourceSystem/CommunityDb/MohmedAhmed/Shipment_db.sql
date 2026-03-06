@@ -37,8 +37,7 @@ GO
 CREATE TABLE [dbo].[PickupDeliveryDetail] (
     [PickupDeliveryDetailID] INT IDENTITY(10000,1) NOT NULL,
     [UserID]                 NVARCHAR(50)          NOT NULL,
-    [StatusID]               NVARCHAR(50)          NOT NULL
-        CONSTRAINT [df_pickupdeliverydetail_status] DEFAULT 'Pending',
+    [StatusID]               NVARCHAR(50)          NOT NULL DEFAULT 'Pending',
     [StreetAddress]          NVARCHAR(150)         NOT NULL,
     [City]                   NVARCHAR(100)         NOT NULL,
     [State]                  NVARCHAR(50)          NOT NULL,
@@ -117,7 +116,7 @@ GO
 INSERT INTO [dbo].[User] ([UserID], [Email], [GivenName], [FamilyName], 
 [PhoneNumber], [ZipCode], [StreetAddress])
 VALUES
-    ('77777777-7777-7777-7777-777777777777', 'Robert.C@CommunityResource.com', 
+    ('eeeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', 'Robert.C@CommunityResource.com', 
 	'Robert', 'Clark', '5155551007', '50311', '707 Grand Ave'),
     ('88888888-8888-8888-8888-888888888888', 'Lisa.M@CommunityResource.com', 
 	'Lisa', 'Martinez', '3195551008', '52404', '808 1st Ave'),
@@ -138,7 +137,7 @@ GO
 INSERT INTO [dbo].[PickupDeliveryDetail] ([UserID], [StatusID], [StreetAddress],
  [City], [State], [ZipCode], [SpecialInstruction])
 VALUES
-    ('77777777-7777-7777-7777-777777777777', 'Pending', '707 Grand Ave', 
+    ('eeeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', 'Pending', '707 Grand Ave', 
 	'Des Moines', 'IA', '50311', 'Ring doorbell'),
     ('88888888-8888-8888-8888-888888888888', 'Approved', '808 1st Ave', 
 	'Cedar Rapids', 'IA', '52404', 'Leave at back door'),
@@ -170,7 +169,7 @@ GO
 INSERT INTO [dbo].[Shipment] ([UserID], [DonationRequestID], [ShipperID], 
 [Instructions], [IsActive], [SendOutTime], [ReceivedTime], [LastRecordedTemp])
 VALUES
-    ('77777777-7777-7777-7777-777777777777', 10000, 1, 
+    ('eeeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', 10000, 1, 
 	'Fragile items - handle with care', 1, '2026-03-02 08:00:00',
 	'2026-03-02 12:30:00', 20.5),
     ('88888888-8888-8888-8888-888888888888', 10001, 2, 
@@ -185,7 +184,7 @@ VALUES
     ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 10004, 5, 
 	'Deliver to back entrance', 1, '2026-03-06 10:00:00', 
 	'2026-03-06 13:15:00', 22.3),
-    ('77777777-7777-7777-7777-777777777777', 10005, 1, 
+    ('eeeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', 10005, 1, 
 	'Electronic equipment', 1, '2026-03-07 11:00:00', 
 	'2026-03-07 14:45:00', 21.0),
     ('88888888-8888-8888-8888-888888888888', 10006, 2, 

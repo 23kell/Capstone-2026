@@ -8,10 +8,9 @@
      information about the user, such as account info, posts and comments, tickets, volunteer history, 
      services history, and other relevant information. It also contains administrative actions that can 
      be taken on the user, such as timing out the user or editing their role.
-     Last Updated By: Gabriel Dillon
-     Last Updated: 02/04/2026
-     What was Changed: Initial Creation. Only the User Info section is fully implemented, 
-    the rest of the sections are placeholders for now. The administrative actions section is also a placeholder for now.
+     Last Updated By: Emilia Keller
+     Last Updated: 03/04/2026
+     What was Changed: Timeout user and warn user implementations added.
     </summary>
 -->
     
@@ -334,10 +333,10 @@
                                     <Button Content="Timeout User" Width="100" Margin="0,0,10,0" Click="TimeOutButton_Click"/>
 
                                     <!-- Active/Inactive Indicator -->
-                                    <TextBlock Text="Active Timeout Here" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="Black"/>
+                                    <TextBlock  x:Name="txbActiveBan" Text="Active Timeout Here" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="Black"/>
 
                                     <!-- Timeout End Date -->
-                                    <TextBlock Text="Date Here" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="Black"/>
+                                    <TextBlock x:Name="txbBanEndDate" Text="Date Here" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="Black"/>
                                 </StackPanel>
 
                                 <!-- Right side: Warn symbol + Gear icon -->

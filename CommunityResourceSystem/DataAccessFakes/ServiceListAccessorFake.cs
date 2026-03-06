@@ -257,7 +257,7 @@ namespace DataAccessFakes
 
             foreach (var slvm in _serviceListVMs)
             {
-                if (slvm.Active == active) 
+                if (slvm.Active == active)
                 {
                     serviceListVMs.Add(new ServiceListVM
                     {
@@ -269,6 +269,69 @@ namespace DataAccessFakes
                     });
                 }
             }
+            return serviceListVMs;
+        }
+
+        /// <summary>
+        /// Creator: Emilia Keller
+        /// Created: 02/27/2026     
+        /// Summary: test select service lists by activation and for filter purposes.
+        /// Last Updated By: Emilia Keller
+        /// Last Updated: 02/27/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<ServiceListVM> SelectActiveServiceListsForFilter(bool active = true, bool location = false)
+        {
+            List<ServiceListVM> serviceListVMs = new List<ServiceListVM>();
+
+            if (!location)
+            {
+                foreach (var slvm in _serviceListVMs)
+                {
+                    if (slvm.Active == active && slvm.City == null &&
+                        slvm.ZipCode == null && slvm.USState == null && slvm.Address == null)
+                    {
+                        serviceListVMs.Add(new ServiceListVM
+                        {
+                            ServiceListID = slvm.ServiceListID,
+                            ServiceName = slvm.ServiceName,
+                            ServiceDescription = slvm.ServiceDescription,
+                            ListingRequirements = slvm.ListingRequirements,
+                            WebsiteLink = slvm.WebsiteLink,
+                            Email = slvm.Email,
+                            Phone = slvm.Phone,
+                            GeneralAvailability = slvm.GeneralAvailability,
+                            Active = slvm.Active
+                        });
+                    }
+                }
+            }
+            else
+            {
+                foreach (var slvm in _serviceListVMs)
+                {
+                    if (slvm.Active == active)
+                    {
+                        serviceListVMs.Add(new ServiceListVM
+                        {
+                            ServiceListID = slvm.ServiceListID,
+                            ServiceName = slvm.ServiceName,
+                            ServiceDescription = slvm.ServiceDescription,
+                            ListingRequirements = slvm.ListingRequirements,
+                            WebsiteLink = slvm.WebsiteLink,
+                            Email = slvm.Email,
+                            Phone = slvm.Phone,
+                            GeneralAvailability = slvm.GeneralAvailability,
+                            Active = slvm.Active,
+                            City = slvm.City,
+                            Address = slvm.Address,
+                            USState = slvm.USState,
+                            ZipCode = slvm.ZipCode,
+                        });
+                    }
+                }
+            }
+
             return serviceListVMs;
         }
 
@@ -288,7 +351,7 @@ namespace DataAccessFakes
             {
                 if (slvm.ServiceListID == serviceListID)
                 {
-                    serviceListVM=(new ServiceListVM
+                    serviceListVM = (new ServiceListVM
                     {
                         ServiceListID = slvm.ServiceListID,
                         ServiceName = slvm.ServiceName,
@@ -304,7 +367,7 @@ namespace DataAccessFakes
                         ZipCode = slvm.ZipCode,
                         Address = slvm.Address
                     });
-                    
+
                 }
             }
             return serviceListVM;
@@ -327,7 +390,7 @@ namespace DataAccessFakes
                 {
                     slvm.Active = deactivate;
                     count++;
-                } 
+                }
             }
             return count;
         }
@@ -437,7 +500,7 @@ namespace DataAccessFakes
                         _serviceListVMOld.Email = serviceListVMNew.Email;
                         _serviceListVMOld.ListingRequirements = serviceListVMNew.ListingRequirements;
                         _serviceListVMOld.GeneralAvailability = serviceListVMNew.GeneralAvailability;
-                        
+
                         result += 2;
                     }
                 }
@@ -447,7 +510,7 @@ namespace DataAccessFakes
                 }
             }
 
-            
+
             return result;
         }
     }

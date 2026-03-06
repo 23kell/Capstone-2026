@@ -35,7 +35,7 @@ BEGIN
         [City]                      NVARCHAR(100)   NOT NULL,
         [State]                     NVARCHAR(50)    NOT NULL,
         [ZipCode]                   NVARCHAR(10)    NOT NULL,
-        [StatusID]                  NVARCHAR(50)    NOT NULL,
+        [StatusID]                  NVARCHAR(50)    NOT NULL DEFAULT 'Pending',
         [PickupDeliveryDetailsID]   INT             NOT NULL,
         [RequestDate]               DATE            NOT NULL    DEFAULT GETDATE(),
         [IsActive]                  BIT             NOT NULL    DEFAULT 1,
