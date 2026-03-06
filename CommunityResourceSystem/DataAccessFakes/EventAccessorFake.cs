@@ -69,6 +69,7 @@ namespace DataAccessFakes
             {
                 newEventId = _events.Max(e => e.EventID) + 1;
             }
+            newEvent.EventID = newEventId;
 
             _events.Add(new EventVM()
             {

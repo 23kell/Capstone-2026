@@ -2,9 +2,10 @@
 
 sqlcmd -S localhost -C -E -i communityDb.sql
 
-REM MohmedA DB Additions: Latest 2026-02-17
+REM MohmedA DB Additions: Latest 2026-03-03
 sqlcmd -S localhost -E -i MohmedAhmed\LogIn_LogOut_db.sql
 sqlcmd -S localhost -E -i MohmedAhmed\Events_db.sql
+sqlcmd -S localhost -E -i MohmedAhmed\Shipment_db.sql
 
 REM Mouftaou Orou Dramani DB Additions: Latest 2026-02-18
 sqlcmd -S localhost -E -i MouftaouO_Database\CRS-SR-04_And_CRS-SR-03_Recipient_Request.sql

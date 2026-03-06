@@ -31,7 +31,9 @@ namespace DataAccessInterfaces
         /// <param name="statusID">The initial status of the request (e.g. "Pending")</param>
         /// <param name="pickupDeliveryDetailsID">The ID of the pickup/delivery detail record</param>
         /// <returns>The auto-generated DonationRequestID</returns>
-        int InsertDonationRequest(string userID, string statusID, int pickupDeliveryDetailsID);
+        int InsertDonationRequest(string userID, string streetAddress, string city,
+        string state, string zipCode, string statusID, int pickupDeliveryDetailsID,
+        bool isActive);
 
         /// <summary>
         /// Creator: Ethan Thompson
@@ -76,5 +78,14 @@ namespace DataAccessInterfaces
         /// <param name="donationRequestID">The ID of the donation request</param>
         /// <returns>A list of DonationRequestLine objects for the request</returns>
         List<DonationRequestLine> GetDonationRequestLinesByRequestID(int donationRequestID);
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/04/2026
+        /// Summary: This method retrieves all Donation Requests records from the database.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// Changes: SelectAllDonationRequests Initial creation.
+        /// </summary>
+        List<DonationRequest> SelectAllDonationRequests();
     }
 }
