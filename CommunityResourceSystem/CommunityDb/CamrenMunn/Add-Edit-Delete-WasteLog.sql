@@ -218,16 +218,17 @@ GO
 
 PRINT "*** Adding sample data for the Item table"
 GO
-	INSERT INTO [dbo].[Item] (ItemID, ItemLocationID, Weight, Fragile, ItemTypeID, AvgValue, QtyOnHand, QtyReserved)
-	VALUES
-		('Sneakers', '10002', '3', '0', 'Shoes', '25', '13', '2'),
-		('Snow Boots', '10000', '8', '0', 'Shoes', '35', '7', '2'),
-		('Trench Coat', '10002', '4', '0', 'Outerwear', '40', '3', '1'),
-		('Winter Coat', '10001', '3', '0', 'Outerwear', '35', '24', '6'),
-		('Jeans', '10002', '5', '0', 'Pants', '30', '56', '21'),
-		('khakis', '10002', '4', '0', 'Pants', '35', '32', '11'),
-		('T-Shirt', '10002', '1', '0', 'Shirts', '10', '112', '54'),
-		('TankTop', '10002', '1', '0', 'Shirts', '5', '98', '37')
+		INSERT INTO [dbo].[Item] (ItemID, ItemLocationID, Weight, Fragile, ItemTypeID, AvgValue, QtyOnHand, QtyReserved)
+VALUES
+    ('Sneakers',     10003, 3, 0, 'Shoes',     25, 13, 2),
+    ('Snow Boots',   10000, 8, 0, 'Shoes',     35,  7, 2),
+    ('Trench Coat',  10004, 4, 0, 'Outerwear', 40,  3, 1),
+    ('Winter Coat',  10001, 3, 0, 'Outerwear', 35, 24, 6),
+    ('Jeans',        10002, 5, 0, 'Pants',     30, 56,21),
+    ('khakis',       10003, 4, 0, 'Pants',     35, 32,11),
+    ('T-Shirt',      10000, 1, 0, 'Shirts',    10,112,54),
+    ('TankTop',      10001, 1, 0, 'Shirts',     5, 98,37)
+GO
 
 GO
 

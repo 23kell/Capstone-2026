@@ -16,6 +16,11 @@ sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
 REM Edward M DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i EdwardMcKeown\walk_in_period_db.sql
 
+REM Hunter Jordan DB Additions: Latest 2026-01-23
+sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
+sqlcmd -S localhost -E -i HunterJordan/add_values.sql
+sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
+
 REM Gabe Dillon DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
 
@@ -39,11 +44,6 @@ sqlcmd -S localhost -E -i CameronBredberg\course.sql
 
 REM Robert DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i RobertBiggart\RBAnnouncementsCommunityDB.sql
-
-REM Hunter Jordan DB Additions: Latest 2026-01-23
-sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
-sqlcmd -S localhost -E -i HunterJordan/add_values.sql
-sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
 
 REM Celeste B DB Additions: Latest 2026-02-06
 sqlcmd -S localhost -E -i CelesteBrammer\create_account_db.sql
