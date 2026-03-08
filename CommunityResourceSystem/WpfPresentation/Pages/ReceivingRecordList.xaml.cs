@@ -1,7 +1,9 @@
 ﻿using Azure.Core;
 using DataDomain;
 using LogicLayer;
+using Microsoft.Data.SqlClient;
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -24,19 +26,78 @@ namespace WpfPresentation
     /// </summary>
     public partial class ReceivingRecordList : Page
     {
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 02/18/2026
+        /// Summary: Default fields 
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/05/2026
+        /// Changes: Adding extra fields needed to make sorting, searching, and filtering work.
+        /// </summary>
         internal UserVM _accessToken;
         List<ReceivingRecord> _receivingRecordList;
+        List<ReceivingRecord> _receivingRecordListWithEmail;
         ReceivingRecordManager _receivingRecordManager;
         UserManager _userManager;
+
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 02/18/2026
+        /// Summary: Default constructor
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/05/2026
+        /// Changes: Adding extra content needed to make sorting, searching, and filtering work.
+        /// </summary>
         public ReceivingRecordList(UserVM accessToken)
+        {
+            try {
+                InitializeComponent();
+                _receivingRecordList = new List<ReceivingRecord>();
+                _receivingRecordManager = new ReceivingRecordManager();
+                _userManager = new UserManager();
+
+                cmbSort_ReceivingRecords.SelectedItem = citByID;
+
+                _receivingRecordList = _receivingRecordManager.RetriveAllReceivingRecords();
+                _receivingRecordListWithEmail = _receivingRecordList;
+                _accessToken = accessToken;
+
+
+                cmbDonorPicker.Items.Add("null");
+                foreach (var i in _receivingRecordList)
+                {
+                        if (!cmbDonorPicker.Items.Cast<string>().Contains(_userManager.GetUser(i.DonorID).Email)){
+                            cmbDonorPicker.Items.Add(_userManager.GetUser(i.DonorID).Email);
+                        }
+                }
+                cmbDonorPicker.SelectedIndex = 0;
+
+                itemsControl_ReceivingRecordList.ItemsSource = _receivingRecordList;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not access database", ex.Message);
+                this.NavigationService.GoBack();
+            }
+        }
+
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/05/2026
+        /// Summary: Constructor made to handle sorting, searching, and filtering 
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/05/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        public ReceivingRecordList(UserVM accessToken, List<ReceivingRecord> newlist)
         {
             InitializeComponent();
             _receivingRecordList = new List<ReceivingRecord>();
             _receivingRecordManager = new ReceivingRecordManager();
             _userManager = new UserManager();
 
-            _receivingRecordList = _receivingRecordManager.RetriveAllReceivingRecords();
-            itemsControl_ReceivingRecordList.ItemsSource = _receivingRecordList;
+            
+            itemsControl_ReceivingRecordList.ItemsSource = newlist;
             _accessToken = accessToken;
         }
 
@@ -50,25 +111,32 @@ namespace WpfPresentation
         /// </summary>
         private void ReceivingRecordList_btn_view_click(object sender, RoutedEventArgs e)
         {
-            /// Note: This code snippet was originally written by Edward McKeown on 01/31/2026, and modified by Caspian on 02/12/2026
-            // Check authentication
-            ReceivingRecord receiving = new ReceivingRecord();
-            Button textBox = (Button)sender;
-            int id = ((ReceivingRecord)textBox.DataContext).ReceivingRecordID;
-            ReceivingRecord rec = new ReceivingRecord();
-            rec = _receivingRecordManager.RetriveReceivingRecord(id);
-            var editPage = new CreateEditReceivingRecord(_accessToken, rec, "view");
-            this.NavigationService.Navigate(editPage);
-            
-        }
+            try {
+                /// Note: This code snippet was originally written by Edward McKeown on 01/31/2026, and modified by Caspian on 02/12/2026
+                // Check authentication
+                ReceivingRecord receiving = new ReceivingRecord();
+                Button textBox = (Button)sender;
+                int id = ((ReceivingRecord)textBox.DataContext).ReceivingRecordID;
+                ReceivingRecord rec = new ReceivingRecord();
+                rec = _receivingRecordManager.RetriveReceivingRecord(id);
+                var editPage = new CreateEditReceivingRecord(_accessToken, rec, "view");
+                this.NavigationService.Navigate(editPage);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not access database", ex.Message);
+                this.NavigationService.GoBack();
+            }
+
+}
 
         ///<summary>
         /// Creator: Edward Mkeown, Caspian Wilson
         /// Created: 02/18/2026
         /// Summary: Enables the Creating of a receiving record.
         /// Last updated by: Caspian Wilson
-        /// Last updated: 
-        /// Changes: LogOut Initial Creation.
+        /// Last updated: 02/18/2026
+        /// Changes: Initial Creation.
         /// </summary>
         private void Btn_Create_Click(object sender, RoutedEventArgs e)
         {
@@ -87,45 +155,189 @@ namespace WpfPresentation
         /// Created: 02/18/2026
         /// Summary: Enables the Updating of a receiving record.
         /// Last updated by: Caspian Wilson
-        /// Last updated: 
-        /// Changes: LogOut Initial Creation.
+        /// Last updated: 02/18/2026
+        /// Changes: Initial Creation.
         /// </summary>
         private void ReceivingRecordList_btn_edit_click(object sender, RoutedEventArgs e)
         {
             /// Note: This code snippet was originally written by Edward McKeown on 01/31/2026, and modified by Caspian on 02/12/2026
             // Check authentication
             // TODO: Add additional check for accesstoken for privleges.
-            ReceivingRecord receiving = new ReceivingRecord();
-            Button textBox = (Button)sender;
-            int id = ((ReceivingRecord)textBox.DataContext).ReceivingRecordID;
-            ReceivingRecord rec = new ReceivingRecord();
-            rec = _receivingRecordManager.RetriveReceivingRecord(id);
-            var editPage = new CreateEditReceivingRecord(_accessToken, rec, "edit");
-            this.NavigationService.Navigate(editPage);
+            try
+            {
+                ReceivingRecord receiving = new ReceivingRecord();
+                Button textBox = (Button)sender;
+                int id = ((ReceivingRecord)textBox.DataContext).ReceivingRecordID;
+                ReceivingRecord rec = new ReceivingRecord();
+                rec = _receivingRecordManager.RetriveReceivingRecord(id);
+                var editPage = new CreateEditReceivingRecord(_accessToken, rec, "edit");
+                this.NavigationService.Navigate(editPage);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not access database", ex.Message);
+                this.NavigationService.GoBack();
+            }
 
         }
-
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 02/18/2026
+        /// Summary: Placeholder
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 02/18/2026
+        /// Changes: Initial Creation
+        /// </summary>
         private void listBox_ReceivingRecordList_Loaded(object sender, RoutedEventArgs e)
         {
  
         }
-
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 02/18/2026
+        /// Summary: Placeholder
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 02/18/2026
+        /// Changes: Initial Creation
+        /// </summary>
         private void listBox_ReceivingRecordList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
 
         }
-
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 02/18/2026
+        /// Summary: Placeholder
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 02/18/2026
+        /// Changes: Initial Creation
+        /// </summary>
         private void ReceivingRecordList_btn_delete_click(object sender, RoutedEventArgs e)
         {
 
         }
-
+        
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 02/28/2026
+        /// Summary: Button designed to allow people to go back.
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 02/28/2026
+        /// Changes: Initial Creation
+        /// </summary>
         private void Btn_GoBack_Click(object sender, RoutedEventArgs e)
         {
             if (NavigationService.CanGoBack)
             {
                 NavigationService.GoBack();
             }
+        }
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/06/2026
+        /// Summary: Sorts, Filters, And Searches the list when needed.
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/06/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void ChangeList()
+        {
+            try
+            {
+                _receivingRecordList = _receivingRecordManager.RetriveAllReceivingRecords();
+
+                foreach (var i in _receivingRecordList)
+                {
+                    i.ReceivingUserID = _userManager.GetUser(i.ReceivingUserID).Email;
+                    i.DonorID = _userManager.GetUser(i.DonorID).Email;
+                }
+
+                List<ReceivingRecord> newlist = new List<ReceivingRecord>();
+
+
+                // Date Filter Sector
+
+                try
+                {
+                    foreach (var r in _receivingRecordList)
+                    {
+                        if (DateTime.Compare(r.DateReceived, dtpDatePicker.SelectedDate ?? DateTime.MinValue) >= 0)
+                        {
+                            newlist.Add(r);
+                        }
+                    }
+                    _receivingRecordList = newlist;
+                }
+                catch (NullReferenceException e) 
+                {
+                    //continue
+                }
+
+                // Donor Filter Selector
+
+                if (cmbDonorPicker.SelectedIndex > 0)
+                {
+
+                    _receivingRecordList = _receivingRecordList.Where(s =>
+                    s.DonorID != null &&
+                    s.DonorID.Equals(_userManager.GetUserByEmail((string)cmbDonorPicker.SelectedItem).Email)).
+                    ToList();
+                }
+
+                // Sort Sector
+                if (cmbSort_ReceivingRecords.SelectedItem.Equals(citSortByItem))
+                {
+                    _receivingRecordList = _receivingRecordList.OrderBy(x => x.ItemID).ToList();
+                }
+                if (cmbSort_ReceivingRecords.SelectedItem.Equals(citSortByDate))
+                {
+                    _receivingRecordList = _receivingRecordList.OrderBy(x => x.DateReceived).ToList();
+                }
+                if (cmbSort_ReceivingRecords.SelectedItem.Equals(citByID))
+                {
+                    _receivingRecordList = _receivingRecordList.OrderBy(x => x.ReceivingRecordID).ToList();
+                }
+
+
+                //Search Sector
+                if (!tbxReceivingRecordSearch.Text.Equals(""))
+                {
+                    _receivingRecordList = _receivingRecordList.Where(s => s.ReceivingRecordID.ToString().StartsWith(tbxReceivingRecordSearch.Text)).ToList();
+                }
+
+                itemsControl_ReceivingRecordList.ItemsSource = _receivingRecordList;
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Could not access database", ex.Message);
+                this.NavigationService.GoBack();
+            }
+        }
+
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/06/2026
+        /// Summary: A method stating to change the list when something is changed in the sorting combobox
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/06/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void cmbSort_ReceivingRecords_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ChangeList();
+        }
+
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/06/2026
+        /// Summary: A method stating to change the list when something is changed in the searching combobox
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/06/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void btnReceivingRecordSearch_Click(object sender, RoutedEventArgs e)
+        {
+            ChangeList();
         }
     }
 }

@@ -85,8 +85,11 @@ sqlcmd -S localhost -E -i CelesteBrammer\view_accepted_donations.sql
 
 REM Ethan Thompson DB Additions: Latest 2026-02-26
 sqlcmd -S localhost -E -i EthanThompson\UC-GRP-39.sql
+
+REM Celeste Brammer DB Additions: Latest 2026-02-16
+sqlcmd -S localhost -E -i CelesteBrammer\create_update_referral_record.sql
 echo .
-echo if no error messages appear, the bd was created 
+echo if no error messages appear, the db was created 
 echo but you should still check for yourself
 pause
 
