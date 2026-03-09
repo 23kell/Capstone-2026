@@ -67,6 +67,16 @@ AS
 	END
 GO
 
+/*
+<Summary>
+Creator:			Ryan VandenBerg
+Created:			03/03/2026
+Summary:			Selects one item from the Sponsor table by id
+Last Updated By:	Ryan VandenBerg
+Last Updated:		03/03/2026
+What Was Changed:	Initial Creation
+<Summary>
+*/
 print '' print '*** creating procedure sp_select_sponsor_by_id ***'
 GO
 CREATE PROCEDURE [dbo].[sp_select_sponsor_by_id]
@@ -80,6 +90,153 @@ AS
 		FROM	[Sponsor]
 		WHERE	[SponsorID] = @SponsorID
 	END
+GO
+
+/*
+<Summary>
+Creator:			Ryan VandenBerg
+Created:			03/03/2026
+Summary:			Inserts a record into the Sponsor table
+Last Updated By:	Ryan VandenBerg
+Last Updated:		03/03/2026
+What Was Changed:	Initial Creation
+<Summary>
+*/
+print '' print '*** creating procedure sp_insert_sponsor ***'
+GO
+CREATE PROCEDURE [dbo].[sp_insert_sponsor]
+(
+    @UserID			[nvarchar](50),
+	@Name			[nvarchar](150),
+    @ContactPerson	[nvarchar](50),
+    @ContactEmail	[nvarchar](50),
+    @ContactPhone	[nvarchar](11),
+    @Description	[nvarchar](500),
+    @Notes			[nvarchar](500),
+    @Image			[VARBINARY](MAX) = NULL,
+	@NewSponsorID	[nvarchar](50)	OUTPUT
+)
+AS
+BEGIN
+	INSERT INTO [dbo].[Sponsor]
+		([UserID], [Name], [ContactPerson], [ContactEmail], 
+		[ContactPhone], [Description], [Notes], [Image])
+	VALUES
+		(@UserID, @Name, @ContactPerson, @ContactEmail,
+			@ContactPhone, @Description, @Notes, @Image)
+			
+	SET @NewSponsorID = (SELECT TOP 1 SponsorID 
+                         FROM [dbo].[Sponsor] 
+                         WHERE UserID = @UserID 
+                           AND ContactEmail = @ContactEmail)
+	RETURN 0
+END
+GO
+
+/*
+<Summary>
+Creator:			Ryan VandenBerg
+Created:			03/03/2026
+Summary:			Updates a record in the Sponsor table
+Last Updated By:	Ryan VandenBerg
+Last Updated:		03/03/2026
+What Was Changed:	Initial Creation
+<Summary>
+*/
+print '' print '*** creating procedure sp_update_sponsor ***'
+GO
+CREATE PROCEDURE [dbo].[sp_update_sponsor]
+(
+	@SponsorID				nvarchar(50),
+	@OldName				nvarchar(150),
+    @OldContactPerson		nvarchar(50),
+    @OldContactEmail		nvarchar(50),
+    @OldContactPhone		nvarchar(11),
+    @OldDescription			nvarchar(500),
+    @OldNotes				nvarchar(500),
+    @OldImage				VARBINARY(MAX) = NULL,
+	@NewName				nvarchar(150),
+    @NewContactPerson		nvarchar(50),
+    @NewContactEmail		nvarchar(50),
+    @NewContactPhone		nvarchar(11),
+    @NewDescription			nvarchar(500),
+    @NewNotes				nvarchar(500),
+    @NewImage				VARBINARY(MAX) = NULL
+)
+AS
+BEGIN
+	UPDATE [dbo].[Sponsor]
+	SET
+		[Name] = @NewName,
+        [ContactPerson] = @NewContactPerson,
+        [ContactEmail] = @NewContactEmail,
+        [ContactPhone] = @NewContactPhone,
+        [Description] = @NewDescription,
+        [Notes] = @NewNotes,
+        [Image] = @NewImage
+	WHERE
+		[SponsorID] = @SponsorID
+        AND [Name] = @OldName
+        AND [ContactPerson] = @OldContactPerson
+        AND [ContactEmail] = @OldContactEmail
+        AND [ContactPhone] = @OldContactPhone
+        AND ([Description] = @OldDescription OR ([Description] IS NULL AND @OldDescription IS NULL))
+        AND ([Notes] = @OldNotes OR ([Notes] IS NULL AND @OldNotes IS NULL))
+		
+	RETURN @@ROWCOUNT
+END
+GO
+
+/*
+<Summary>
+Creator:			Ryan VandenBerg
+Created:			03/03/2026
+Summary:			Deactivates a record from the Sponsor table based on id
+Last Updated By:	Ryan VandenBerg
+Last Updated:		03/03/2026
+What Was Changed:	Initial Creation
+<Summary>
+*/
+print '' print '*** creating procedure sp_deactivate_sponsor ***'
+GO
+CREATE PROCEDURE [dbo].[sp_deactivate_sponsor]
+(
+	@SponsorID		nvarchar(50)
+)
+AS
+BEGIN
+	UPDATE [dbo].[Sponsor]
+	SET [Active] = 0
+	WHERE [SponsorID] = @SponsorID
+	
+	RETURN @@ROWCOUNT
+END
+GO
+
+/*
+<Summary>
+Creator:			Ryan VandenBerg
+Created:			03/03/2026
+Summary:			Activates a record from the Sponsor table based on id
+Last Updated By:	Ryan VandenBerg
+Last Updated:		03/03/2026
+What Was Changed:	Initial Creation
+<Summary>
+*/
+print '' print '*** creating procedure sp_activate_sponsor ***'
+GO
+CREATE PROCEDURE [dbo].[sp_activate_sponsor]
+(
+	@SponsorID		nvarchar(50)
+)
+AS
+BEGIN
+	UPDATE [dbo].[Sponsor]
+	SET [Active] = 1
+	WHERE [SponsorID] = @SponsorID
+	
+	RETURN @@ROWCOUNT
+END
 GO
 
 print '' print 'Ending Ryan VandenBerg'

@@ -814,6 +814,34 @@ private void SetUpUI()
             }
         }
 
+        ///<summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 02/13/2026
+        /// Summary: Click event that redirects the user to the Add/edit sponsors page if the user is logged in.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 02/13/2026
+        /// Changes: Ported over to the new clone.
+        /// </summary>
+        private void mnuAddSponsors_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view sponsors.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                var createPage = new AddEditSponsorPage();
+                createPage.UserId = _accessToken.UserID;
+                FeatureFrame.Navigate(createPage);
+            }
+        }
+
         /// <summary>
         /// Creator: Cooper Wilson
         /// Created: 02/13/2026
