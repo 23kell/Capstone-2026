@@ -34,7 +34,7 @@ VALUES
 ('Eggs', 'Large Grade A Eggs', 3.00, NULL, 0x232425)
 GO
 
-
+/*
 print '' print '*** Inserting PerishableLocationType Data ***'
 GO
 INSERT INTO [dbo].[PerishableLocationType] ([PerishableLocationTypeID], [Description])
@@ -44,6 +44,7 @@ VALUES
 ('COLD-VAULT', 'High-security climate controlled vault'),
 ('DEEP-CHILL', 'Blast chiller zone')
 GO
+*/
 
 
 print '' print '*** Inserting PerishableLocation Data ***'
@@ -66,41 +67,39 @@ INSERT INTO [dbo].[PerishableBatch]
 ([PerishableItemTypeID], [PerishableLocationID], [ItemCount], [Description], [ExpirationDate], [DateObtained], [Weight], [Fragile], [Active])
 VALUES 
 
--- Apple batches
-('Honey Crisp Apple', 10004, 100, 'Red Apple Batch A', '2026-03-01', GETDATE(), 80.00, 0, 1),
-('Honey Crisp Apple', 10004, 120, 'Red Apple Batch B', '2026-03-10', GETDATE(), 95.00, 0, 1),
+-- Apple batches → WALK-IN-FREEZER (10000)
+('Honey Crisp Apple', 10003, 100, 'Red Apple Batch A', '2026-03-01', GETDATE(), 80.00, 0, 1),
+('Honey Crisp Apple', 10003, 120, 'Red Apple Batch B', '2026-03-10', GETDATE(), 95.00, 0, 1),
 
--- Milk batches
-('Milk', 10005, 50, 'Whole Milk Batch A', '2026-02-20', GETDATE(), 52.50, 0, 1),
-('Milk', 10005, 75, 'Whole Milk Batch B', '2026-02-25', GETDATE(), 78.00, 0, 1),
+-- Milk batches → REFRIG-SHELF (10001)
+('Milk', 10004, 50, 'Whole Milk Batch A', '2026-02-20', GETDATE(), 52.50, 0, 1),
+('Milk', 10004, 75, 'Whole Milk Batch B', '2026-02-25', GETDATE(), 78.00, 0, 1),
 
--- Bread batches
+-- Bread batches → COLD-VAULT (10002)
 ('Bread', 10005, 200, 'White Bread Batch A', '2026-02-18', GETDATE(), 120.00, 0, 1),
 ('Bread', 10005, 180, 'Wheat Bread Batch B', '2026-02-19', GETDATE(), 110.00, 0, 1),
 
--- Cheese batches
-('Cheese', 10005, 60, 'Cheddar Block Batch A', '2026-04-01', GETDATE(), 65.00, 0, 1),
-('Cheese', 10005, 80, 'Cheddar Block Batch B', '2026-04-15', GETDATE(), 85.00, 0, 1),
+-- Cheese batches → DEEP-CHILL (10003)
+('Cheese', 10006, 60, 'Cheddar Block Batch A', '2026-04-01', GETDATE(), 65.00, 0, 1),
+('Cheese', 10006, 80, 'Cheddar Block Batch B', '2026-04-15', GETDATE(), 85.00, 0, 1),
 
--- Banana batches
-('Banana', 10005, 150, 'Banana Batch A', '2026-02-22', GETDATE(), 90.00, 0, 1),
-('Banana', 10005, 130, 'Banana Batch B', '2026-02-24', GETDATE(), 85.00, 0, 1),
+-- Banana batches → WALK-IN-FREEZER #2 (10004)
+('Banana', 10007, 150, 'Banana Batch A', '2026-02-22', GETDATE(), 90.00, 0, 1),
+('Banana', 10007, 130, 'Banana Batch B', '2026-02-24', GETDATE(), 85.00, 0, 1),
 
--- Yogurt batches
-('Yogurt', 10005, 90, 'Greek Yogurt Batch A', '2026-03-05', GETDATE(), 60.00, 1, 1),
-('Yogurt', 10005, 110, 'Greek Yogurt Batch B', '2026-03-08', GETDATE(), 75.00, 1, 1),
+-- Yogurt batches → REFRIG-SHELF #2 (10005)
+('Yogurt', 10008, 90, 'Greek Yogurt Batch A', '2026-03-05', GETDATE(), 60.00, 1, 1),
+('Yogurt', 10008, 110, 'Greek Yogurt Batch B', '2026-03-08', GETDATE(), 75.00, 1, 1),
 
--- Lettuce batches
-('Lettuce', 10005, 100, 'Iceberg Lettuce Batch A', '2026-02-21', GETDATE(), 40.00, 1, 1),
-('Lettuce', 10005, 90, 'Iceberg Lettuce Batch B', '2026-02-23', GETDATE(), 35.00, 1, 1),
+-- Lettuce, Chicken, Eggs → reuse existing locations
+('Lettuce', 10003, 100, 'Iceberg Lettuce Batch A', '2026-02-21', GETDATE(), 40.00, 1, 1),
+('Lettuce', 10003, 90,  'Iceberg Lettuce Batch B', '2026-02-23', GETDATE(), 35.00, 1, 1),
 
--- Chicken batches
-('Chicken', 10005, 70, 'Chicken Breast Batch A', '2026-02-17', GETDATE(), 140.00, 0, 1),
-('Chicken', 10005, 85, 'Chicken Breast Batch B', '2026-02-19', GETDATE(), 170.00, 0, 1),
+('Chicken', 10006, 70, 'Chicken Breast Batch A', '2026-02-17', GETDATE(), 140.00, 0, 1),
+('Chicken', 10006, 85, 'Chicken Breast Batch B', '2026-02-19', GETDATE(), 170.00, 0, 1),
 
--- Eggs batches
-('Eggs', 10005, 300, 'Egg Carton Batch A', '2026-03-15', GETDATE(), 180.00, 1, 1),
-('Eggs', 10005, 280, 'Egg Carton Batch B', '2026-03-20', GETDATE(), 170.00, 1, 1)
+('Eggs', 10004, 300, 'Egg Carton Batch A', '2026-03-15', GETDATE(), 180.00, 1, 1),
+('Eggs', 10004, 280, 'Egg Carton Batch B', '2026-03-20', GETDATE(), 170.00, 1, 1)
 
 GO
 

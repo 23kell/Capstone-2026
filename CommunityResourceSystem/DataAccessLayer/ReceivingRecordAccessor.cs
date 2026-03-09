@@ -51,7 +51,14 @@ namespace DataAccessLayer
                 conn.Open();
                 result = cmd.ExecuteNonQuery();
             }
-            catch (Exception) { throw; }
+            catch (Exception) 
+            { 
+                throw; 
+            }
+            finally
+            {
+                conn.Close();
+            }
             return result;
         }
 
@@ -189,7 +196,14 @@ namespace DataAccessLayer
                 conn.Open();
                 result = cmd.ExecuteNonQuery();
             }
-            catch (Exception) { throw; }
+            catch (Exception) 
+            { 
+                throw; 
+            }
+            finally
+            {
+                conn.Close();
+            }
             return result;
         }
     }

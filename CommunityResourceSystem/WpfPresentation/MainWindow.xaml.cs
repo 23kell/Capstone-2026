@@ -36,17 +36,32 @@ namespace WpfPresentation
         private bool _isBannedMode = false;
         private IDonationManager _donationManager;
         private IAnnouncementManager _announcementManager;
+        private IProviderRestrictionManager _providerRestrictionManager;
 
         public MainWindow()
         {
             _userManager = new UserManager();
             _announcementManager = new AnnouncementManager();
+            _providerRestrictionManager = new ProviderRestrictionManager();
             InitializeComponent();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             LogOut();
+            try
+            {
+                List<ProviderRestriction> expiredRestrictions = _providerRestrictionManager.GetExpiredProviderRestrictions();
+                foreach (var restriction in expiredRestrictions)
+                {
+                    _providerRestrictionManager.DeactivateProviderRestriction(restriction.RestrictionID);
+                }
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show("There was an error disabling some restrictions, " + ex);
+            }
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
@@ -1357,6 +1372,80 @@ private void SetUpUI()
             navRow.Height = new GridLength(65);
             sidebarColumn.Width = new GridLength(250);
             tabsetRow.Height = new GridLength(45);
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/04/2026
+        /// Summary: Navigates to the CreateReferral page
+        /// Last updated by: Celeste Brammer
+        /// Last updated: 03/04/2026
+        /// Changes: Initial Creation.
+        /// </summary
+        private void mnuCreateReferral_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to create a referral",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+			}
+            else
+            {
+                FeatureFrame.Navigate(new CreateReferralRecord(_accessToken));
+            }
+		}
+        /// <summary>
+        /// Creator: Mohmed Ahmed 
+        /// Created: 03/03/2026
+        /// Summary: This method handles the Shipments menu click Shipment. It verifies that the user
+        ///          is logged in by checking the access token and navigates to the ShipmentPage
+        ///          if authorized. If the user is not logged in, an access denied message is displayed.
+        /// Last updated by:
+        /// Last updated:
+        /// Changes: mnuShipment_Click Initial Creation.
+        /// </summary>
+        private void mnuShipment_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (_accessToken == null)
+                {
+                    MessageBox.Show("You must be logged in to view Shipments.", "Access Denied",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                FeatureFrame.Navigate(new ShipmentPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error opening Shipments Page: " + ex.Message,
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void mnuViewAllProviderRestrictions_Click(object sender, RoutedEventArgs e)
+        {
+            string providerID = null;
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to see the View all provider restrictions page.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ViewAllProviderRestrictions(_accessToken));
+            }
         }
     }
 }

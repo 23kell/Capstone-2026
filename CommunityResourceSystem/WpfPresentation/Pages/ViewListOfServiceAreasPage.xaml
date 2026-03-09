@@ -40,7 +40,110 @@
             BorderThickness="1" Margin="5" Padding="15">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                    <Label x:Name="lblServiceListEmptyMsg" Content="No Service Listings have yet been added." HorizontalAlignment="Center"  />
+                    
+
+                    <Border x:Name="bdrFilterRow" Grid.Row="2" Background="#FFFFFF" BorderBrush="#CCCCCC" 
+        BorderThickness="0,1" Padding="15,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Filter Label -->
+                            <TextBlock Grid.Column="0" Text="Filters:" 
+                   VerticalAlignment="Center" 
+                   FontWeight="Bold" FontSize="12"
+                   Margin="0,0,10,0"/>
+                            
+
+                            <!-- State Filter -->
+                            <ComboBox x:Name="cmbStateFilter" Grid.Column="3" 
+Height="28" VerticalContentAlignment="Center"
+FontSize="12" SelectionChanged="cmbStateFilter_SelectionChanged">
+                                <ComboBoxItem Content="Filter By State" IsSelected="True"/>
+                                <ComboBoxItem Content="Alabama (AL)"/>
+                                <ComboBoxItem Content="Alaska (AK)"/>
+                                <ComboBoxItem Content="Arizona (AZ)"/>
+                                <ComboBoxItem Content="Arkansas (AR)"/>
+                                <ComboBoxItem Content="American Samoa (AS)"/>
+                                <ComboBoxItem Content="California (CA)"/>
+                                <ComboBoxItem Content="Colorado (CO)"/>
+                                <ComboBoxItem Content="Connecticut (CT)"/>
+                                <ComboBoxItem Content="Delaware (DE)"/>
+                                <ComboBoxItem Content="District of Columbia (DC)"/>
+                                <ComboBoxItem Content="Florida (FL)"/>
+                                <ComboBoxItem Content="Georgia (GA)"/>
+                                <ComboBoxItem Content="Guam (GU)"/>
+                                <ComboBoxItem Content="Hawaii (HI)"/>
+                                <ComboBoxItem Content="Idaho (ID)"/>
+                                <ComboBoxItem Content="Illinois (IL)"/>
+                                <ComboBoxItem Content="Indiana (IN)"/>
+                                <ComboBoxItem Content="Iowa (IA)"/>
+                                <ComboBoxItem Content="Kanasas (KS)"/>
+                                <ComboBoxItem Content="Kentucky (KY)"/>
+                                <ComboBoxItem Content="Louisiana (KY)"/>
+                                <ComboBoxItem Content="Maine (ME)"/>
+                                <ComboBoxItem Content="Maryland (MD)"/>
+                                <ComboBoxItem Content="Massachusetts (MA)"/>
+                                <ComboBoxItem Content="Michigan (MI)"/>
+                                <ComboBoxItem Content="Minnesota (MN)"/>
+                                <ComboBoxItem Content="Mississippi (MS)"/>
+                                <ComboBoxItem Content="Missouri (MO)"/>
+                                <ComboBoxItem Content="Montana (MT)"/>
+                                <ComboBoxItem Content="Nebraska (NE)"/>
+                                <ComboBoxItem Content="Nevada (NV)"/>
+                                <ComboBoxItem Content="New Hampshire (NH)"/>
+                                <ComboBoxItem Content="New Jersey (NJ)"/>
+                                <ComboBoxItem Content="New Mexico (NM)"/>
+                                <ComboBoxItem Content="New York (NY)"/>
+                                <ComboBoxItem Content="North Carolina (NC)"/>
+                                <ComboBoxItem Content="North Dakota (ND)"/>
+                                <ComboBoxItem Content="Northern Mariana Islands (MP)"/>
+                                <ComboBoxItem Content="Ohio (OH)"/>
+                                <ComboBoxItem Content="Oklahoma (OK)"/>
+                                <ComboBoxItem Content="Oregon (OR)"/>
+                                <ComboBoxItem Content="Pennsylvania (PA)"/>
+                                <ComboBoxItem Content="Puerto Rico (PR)"/>
+                                <ComboBoxItem Content="Rhode Island (RI)"/>
+                                <ComboBoxItem Content="South Carolina (SC)"/>
+                                <ComboBoxItem Content="South Dakota (SD)"/>
+                                <ComboBoxItem Content="Tennessee (TN)"/>
+                                <ComboBoxItem Content="Texas (TX)"/>
+                                <ComboBoxItem Content="Trust Territories (TT)"/>
+                                <ComboBoxItem Content="Utah (UT)"/>
+                                <ComboBoxItem Content="Vermont (VT)"/>
+                                <ComboBoxItem Content="Virginia (VA)"/>
+                                <ComboBoxItem Content="Virgin Islands (VI)"/>
+                                <ComboBoxItem Content="Washington (WA)"/>
+                                <ComboBoxItem Content="West Virginia (WV)"/>
+                                <ComboBoxItem Content="Wisconsin (WI)"/>
+                                <ComboBoxItem Content="Wyoming (WY)"/>
+                                <!-- Cities will be populated dynamically from data -->
+                            </ComboBox>
+
+                            <!-- Service Type Filter -->
+                            <ComboBox x:Name="cmbServiceTypeFilter" Grid.Column="1" 
+                  Height="28" VerticalContentAlignment="Center"
+                  FontSize="12" SelectionChanged="cmbServiceTypeFilter_SelectionChanged"
+                        >
+                                <ComboBoxItem Content="All Service Areas" IsSelected="True"/>
+                                <ComboBoxItem Content="Virtual Only"/>
+                                <ComboBoxItem Content="State"/>
+                            </ComboBox>
+
+
+
+                        </Grid>
+                    </Border>
+                    <Label x:Name="lblServiceListEmptyMsg" Content="No Service Listings have yet been added." HorizontalAlignment="Center" Visibility="Collapsed"/>
                     <DataGrid x:Name="datServiceList"  IsReadOnly="True" SelectionMode="Single" Height="280"   >
                         <DataGrid.Resources>
                             <Style TargetType="DataGridRow">

@@ -8,9 +8,11 @@ Summary:            This page allows a logged-in user to submit a new donation
                     Submitted requests default to a Pending status. The page
                     also displays all of the user's past donation requests in
                     a data grid below the form.
-Last Updated By:    Ethan Thompson
-Last Updated:       02/26/2026
-What Was Changed:   Initial Creation
+Last Updated By:    Mohmed Ahmed 
+Last Updated:       03/04/2026
+What Was Changed:   Added a new grid for address fields (Street, City, State, Zip) before the pickup/delivery row.
+                    Included warning labels for each address field.
+                    Adjusted the MaxHeight and MaxWidth to make the page dynamic.
 <Summary>
 -->
 <Page x:Class="WpfPresentation.Features.DonationRequest.CreateDonationRequestPage"
@@ -19,8 +21,7 @@ What Was Changed:   Initial Creation
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
-      d:DesignHeight="485" d:DesignWidth="850"
-      MaxHeight="485" MaxWidth="850"
+      d:DesignHeight="450" d:DesignWidth="800"
       Title="Create Donation Request"
       Background="White">
     <Grid>
@@ -49,6 +50,72 @@ What Was Changed:   Initial Creation
                                FontSize="15" FontWeight="SemiBold"
                                Margin="0,0,0,10"/>
 
+                    <!-- Address Fields -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Row 0: Street Address -->
+                        <StackPanel Grid.Row="0" Grid.ColumnSpan="3">
+                            <TextBlock Text="Street Address"
+                                       FontWeight="SemiBold" Margin="0,0,0,3"/>
+                            <TextBox x:Name="txtStreetAddress"
+                                     Height="28" Padding="5,4"/>
+                            <TextBlock x:Name="lblStreetAddressWarning"
+                                       Text="Street address is required."
+                                       Foreground="Red" FontSize="11"
+                                       Margin="2,2,0,0"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <!-- Row 1: City and State -->
+                        <StackPanel Grid.Row="1" Grid.Column="0">
+                            <TextBlock Text="City"
+                                       FontWeight="SemiBold" Margin="0,0,0,3"/>
+                            <TextBox x:Name="txtCity"
+                                     Height="28" Padding="5,4"/>
+                            <TextBlock x:Name="lblCityWarning"
+                                       Text="City is required."
+                                       Foreground="Red" FontSize="11"
+                                       Margin="2,2,0,0"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="2">
+                            <TextBlock Text="State"
+                                       FontWeight="SemiBold" Margin="0,0,0,3"/>
+                            <TextBox x:Name="txtState"
+                                     Height="28" Padding="5,4"/>
+                            <TextBlock x:Name="lblStateWarning"
+                                       Text="State is required."
+                                       Foreground="Red" FontSize="11"
+                                       Margin="2,2,0,0"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <!-- Row 2: Zip Code (spanning both columns for simplicity) -->
+                        <StackPanel Grid.Row="2" Grid.ColumnSpan="3">
+                            <TextBlock Text="Zip Code"
+                                       FontWeight="SemiBold" Margin="0,0,0,3"/>
+                            <TextBox x:Name="txtZipCode"
+                                     Height="28" Padding="5,4" MaxLength="10"/>
+                            <TextBlock x:Name="lblZipCodeWarning"
+                                       Text="Zip code is required."
+                                       Foreground="Red" FontSize="11"
+                                       Margin="2,2,0,0"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Pickup / Delivery Option & Status -->
                     <Grid Margin="0,0,0,10">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>

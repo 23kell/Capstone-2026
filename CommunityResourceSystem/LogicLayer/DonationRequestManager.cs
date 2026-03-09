@@ -58,17 +58,39 @@ namespace LogicLayer
         /// Summary: Validates inputs and inserts a new donation request header.
         ///          Throws ApplicationException if userID or statusID are empty,
         ///          or if pickupDeliveryDetailsID is invalid.
-        /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Added corresponding header and validations for fields to match IDonationRequestManager changes.
         /// </summary>
-        public int InsertDonationRequest(string userID, string statusID, int pickupDeliveryDetailsID)
+        public int InsertDonationRequest(string userID, string streetAddress, string city,
+            string state, string zipCode, string statusID, int pickupDeliveryDetailsID,
+            bool isActive = true)
         {
             int newDonationRequestID = 0;
 
             if (string.IsNullOrEmpty(userID))
             {
                 throw new ApplicationException("User ID cannot be empty.");
+            }
+
+            if (string.IsNullOrEmpty(streetAddress))
+            {
+                throw new ApplicationException("Street address cannot be empty.");
+            }
+
+            if (string.IsNullOrEmpty(city))
+            {
+                throw new ApplicationException("City cannot be empty.");
+            }
+
+            if (string.IsNullOrEmpty(state))
+            {
+                throw new ApplicationException("State cannot be empty.");
+            }
+
+            if (string.IsNullOrEmpty(zipCode))
+            {
+                throw new ApplicationException("Zip code cannot be empty.");
             }
 
             if (string.IsNullOrEmpty(statusID))
@@ -84,7 +106,8 @@ namespace LogicLayer
             try
             {
                 newDonationRequestID = _donationRequestAccessor.InsertDonationRequest(
-                    userID, statusID, pickupDeliveryDetailsID);
+                    userID, streetAddress, city, state, zipCode,
+                    statusID, pickupDeliveryDetailsID, isActive);
             }
             catch (ApplicationException)
             {
@@ -216,6 +239,33 @@ namespace LogicLayer
             }
 
             return lines;
+        }
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/04/2026
+        /// Summary: This method retrieves all Donation Requests.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// Changes: GetAllDonationRequests Initial creation.
+        /// </summary>
+        public List<DonationRequest> GetAllDonationRequests()
+        {
+            List<DonationRequest> requests = new List<DonationRequest>();
+
+            try
+            {
+                requests = _donationRequestAccessor.SelectAllDonationRequests();
+            }
+            catch (ApplicationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to retrieve all donation requests.", ex);
+            }
+
+            return requests;
         }
     }
 }

@@ -15,9 +15,11 @@ namespace DataAccessLayer
     /// Created: 02/26/2026
     /// Summary: The data access class for donation request and donation request
     ///          line database operations.
-    /// Last Updated By: Ethan Thompson
-    /// Last Updated: 02/26/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Mohmed Ahmed
+    /// Last Updated: 03/04/2026
+    /// What Was Changed: Update Access methods InsertDonationRequest and GetDonationRequestsByUser 
+    ///                   to match the changes to database tables, which allow the Donation requests
+    ///                   and shipments to work together.
     /// </summary>
     public class DonationRequestAccessor : IDonationRequestAccessor
     {
@@ -26,11 +28,14 @@ namespace DataAccessLayer
         /// Created: 02/26/2026
         /// Summary: Calls sp_insert_donation_request to insert a new donation
         ///          request header row and returns the new DonationRequestID.
-        /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Insert a new donation request header, including new fields,
+        ///                   and insert new Parameters.
         /// </summary>
-        public int InsertDonationRequest(string userID, string statusID, int pickupDeliveryDetailsID)
+        public int InsertDonationRequest(string userID, string streetAddress, string city,
+        string state, string zipCode, string statusID, int pickupDeliveryDetailsID,
+        bool isActive)
         {
             int newDonationRequestID = 0;
 
@@ -39,12 +44,22 @@ namespace DataAccessLayer
             cmd.CommandType = CommandType.StoredProcedure;
 
             cmd.Parameters.Add("@UserID", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@StreetAddress", SqlDbType.NVarChar, 150);
+            cmd.Parameters.Add("@City", SqlDbType.NVarChar, 100);
+            cmd.Parameters.Add("@State", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@ZipCode", SqlDbType.NVarChar, 10);
             cmd.Parameters.Add("@StatusID", SqlDbType.NVarChar, 50);
             cmd.Parameters.Add("@PickupDeliveryDetailsID", SqlDbType.Int);
+            cmd.Parameters.Add("@IsActive", SqlDbType.Bit);
 
             cmd.Parameters["@UserID"].Value = userID;
+            cmd.Parameters["@StreetAddress"].Value = streetAddress;
+            cmd.Parameters["@City"].Value = city;
+            cmd.Parameters["@State"].Value = state;
+            cmd.Parameters["@ZipCode"].Value = zipCode;
             cmd.Parameters["@StatusID"].Value = statusID;
             cmd.Parameters["@PickupDeliveryDetailsID"].Value = pickupDeliveryDetailsID;
+            cmd.Parameters["@IsActive"].Value = isActive;
 
             try
             {
@@ -116,8 +131,9 @@ namespace DataAccessLayer
         /// Summary: Calls sp_select_donation_requests_by_user and maps each
         ///          result row to a DonationRequest object.
         /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Insert new fields to be added to donationRequests.
         /// </summary>
         public List<DonationRequest> GetDonationRequestsByUser(string userID)
         {
@@ -141,9 +157,14 @@ namespace DataAccessLayer
                     {
                         DonationRequestID = reader.GetInt32(reader.GetOrdinal("DonationRequestID")),
                         UserID = reader.GetString(reader.GetOrdinal("UserID")),
+                        StreetAddress = reader.GetString(reader.GetOrdinal("StreetAddress")),
+                        City = reader.GetString(reader.GetOrdinal("City")),
+                        State = reader.GetString(reader.GetOrdinal("State")),
+                        ZipCode = reader.GetString(reader.GetOrdinal("ZipCode")),
                         StatusID = reader.GetString(reader.GetOrdinal("StatusID")),
                         PickupDeliveryDetailsID = reader.GetInt32(reader.GetOrdinal("PickupDeliveryDetailsID")),
-                        RequestDate = reader.GetDateTime(reader.GetOrdinal("RequestDate"))
+                        RequestDate = reader.GetDateTime(reader.GetOrdinal("RequestDate")),
+                        IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive"))
                     });
                 }
             }
@@ -206,6 +227,61 @@ namespace DataAccessLayer
             }
 
             return lines;
+        }
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/04/2026
+        /// Summary: This method retrieves all Donation requests from the database 
+        ///          using the sp_select_all_DonationRequests stored procedure.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// Changes: SelectAllDonationRequests Initial creation.
+        /// </summary>
+        public List<DonationRequest> SelectAllDonationRequests()
+        {
+            List<DonationRequest> donationRequests = new List<DonationRequest>();
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_all_DonationRequests";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        donationRequests.Add(new DonationRequest()
+                        {
+                            DonationRequestID = reader.GetInt32(0),
+                            UserID = reader.GetString(1),
+                            StreetAddress = reader.GetString(2),
+                            City = reader.GetString(3),
+                            State = reader.GetString(4),
+                            ZipCode = reader.GetString(5),
+                            StatusID = reader.GetString(6),
+                            PickupDeliveryDetailsID = reader.GetInt32(7),
+                            RequestDate = reader.GetDateTime(8),
+                            IsActive = reader.GetBoolean(9)
+                        });
+                    }
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return donationRequests;
         }
     }
 }

@@ -36,7 +36,7 @@ namespace DataAccessInterfaces
         /// Last Updated: 02/07/2026
         /// What Was Changed: Initial Creation
         /// </summary>
-        public int UpdateServiceList(int serviceListID,ServiceListVM serviceListVm);
+        public int UpdateServiceList(int serviceListID, ServiceListVM serviceListVm);
 
         /// <summary>
         /// Creator: Emilia Keller
@@ -58,6 +58,16 @@ namespace DataAccessInterfaces
         /// </summary>
         public List<ServiceListVM> SelectActiveServiceLists(bool active = true);
 
+        /// <summary>
+        /// Creator: Emilia Keller
+        /// Created: 02/25/2026     
+        /// Summary: Data access select all detail interface for service list 
+        /// with more fields for filter purposes
+        /// Last Updated By: Emilia Keller
+        /// Last Updated: 02/25/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<ServiceListVM> SelectActiveServiceListsForFilter(bool active = true, bool location = false);
         /// <summary>
         /// Creator: Emilia Keller
         /// Created: 02/03/2026     

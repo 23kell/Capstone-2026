@@ -72,7 +72,7 @@ namespace LogicLayer
             ServiceListVM _serviceListVM = serviceListVm;
             try
             {
-                result = (1 <= _serviceListAccessor.UpdateServiceList(serviceListID,_serviceListVM));
+                result = (1 <= _serviceListAccessor.UpdateServiceList(serviceListID, _serviceListVM));
             }
             catch (Exception ex)
             {
@@ -107,6 +107,32 @@ namespace LogicLayer
 
             return serviceListVMs;
         }
+
+        /// <summary>
+        /// Creator: Emilia Keller
+        /// Created: 02/26/2026     
+        /// Summary: get servicelist method sending to data access 
+        /// to retreive list of servicelistVMs for use w/ filters.
+        /// Last Updated By: Emilia Keller
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<ServiceListVM> GetActiveServiceListsWithDetailsForFilters(bool active = true, bool location = false)
+        {
+            List<ServiceListVM> serviceListVMs = null;
+            try
+            {
+                serviceListVMs = _serviceListAccessor.SelectActiveServiceListsForFilter(active, location);
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+
+            return serviceListVMs;
+        }
+
         /// <summary>
         /// Creator: Emilia Keller
         /// Created: 02/08/2026     
@@ -145,7 +171,7 @@ namespace LogicLayer
 
             try
             {
-                result = (1 == _serviceListAccessor.SetActivationOfAServiceList(serviceListID,setActive));
+                result = (1 == _serviceListAccessor.SetActivationOfAServiceList(serviceListID, setActive));
             }
             catch (Exception ex)
             {
