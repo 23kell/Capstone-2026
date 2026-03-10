@@ -25,8 +25,8 @@ namespace WpfPresentation.Pages
     /// Created: 02/13/2026
     /// Summary: Page that displays details for a sponsor.
     /// Last Updated By: Ryan VandenBerg
-    /// Last Updated: 02/13/2026
-    /// What was Changed: SponsorDetailPage Initial Creation.
+    /// Last Updated: 03/02/2026
+    /// What was Changed: Created the functionality for the edit and deactivate buttons.
     /// </summary>
     public partial class SponsorDetailPage : Page
     {
@@ -41,6 +41,11 @@ namespace WpfPresentation.Pages
             _sponsorID = sponsorID;
             _sponsorManager = new SponsorManager();
             LoadSponsorDetails();
+            if (!_currentSponsor.Active)
+            {
+                btnDeactivate.Content = "Activate Sponsor";
+                btnDeactivate.Background = new SolidColorBrush(Color.FromRgb(40, 167, 69));
+            }
         }
 
         /// <summary>
@@ -126,6 +131,100 @@ namespace WpfPresentation.Pages
             // Navigate directly to SponsorPage
             var listPage = new SponsorPage();
             this.NavigationService.Navigate(listPage);
+        }
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 03/03/2026
+        /// Summary: Clicking the edit link will take you to the edit page for the sponsor, 
+        ///          where you can change the details of the sponsor.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 03/03/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void btnEdit_Click(object sender, RoutedEventArgs e)
+        {
+            var editPage = new AddEditSponsorPage(_sponsorID);
+            this.NavigationService.Navigate(editPage);
+        }
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 03/03/2026
+        /// Summary: Clicking the deactivate button will take you to the edit page for the sponsor,
+        ///          where you can change the active status to deactivated.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 03/03/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        private void btnDeactivate_Click(object sender, RoutedEventArgs e)
+        {
+            if (_currentSponsor.Active)
+            {
+                var result = MessageBox.Show(
+                    "Are you sure you want to deactivate this sponsor?",
+                    "Confirm Deactivation",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+                if (result == MessageBoxResult.No)
+                {
+                    return;
+                }
+                try
+                {
+                    _sponsorManager.DeactivateSponsor(_sponsorID);
+
+                    MessageBox.Show(
+                        $"Sponsor '{_currentSponsor.Name}' has been deactivated.",
+                        "Deactivation Successful",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    var newSponsorListPage = new SponsorPage();
+                    this.NavigationService.Navigate(newSponsorListPage);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        $"Error:\n\n{ex.Message}",
+                        "Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                var result = MessageBox.Show(
+                    "Are you sure you want to activate this sponsor?",
+                    "Confirm Activation",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+                if (result == MessageBoxResult.No)
+                {
+                    return;
+                }
+                try
+                {
+                    _sponsorManager.ActivateSponsor(_sponsorID);
+
+                    MessageBox.Show(
+                        $"Sponsor '{_currentSponsor.Name}' has been activated.",
+                        "Activation Successful",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    var newSponsorListPage = new SponsorPage();
+                    this.NavigationService.Navigate(newSponsorListPage);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        $"Error:\n\n{ex.Message}",
+                        "Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                }
+            }
         }
     }
 }

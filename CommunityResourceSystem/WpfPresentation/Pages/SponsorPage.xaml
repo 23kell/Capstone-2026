@@ -6,8 +6,8 @@
     as well as have the option to view a specific sponsor, add a sponsor,
     edit a sponsor, and deactivate a sponsor.
     Last Updated By: Ryan VandenBerg
-    Last Updated: 01/30/26
-    What Was Changed: Initial Creation, as well as the addition of the buttons
+    Last Updated: 03/03/26
+    What Was Changed: Adjusted the layout.
     and data table.
   <Summary>
 -->
@@ -29,7 +29,6 @@
             <RowDefinition Height="50"/>
             <!-- Content Area -->
             <RowDefinition />
-            <!-- Content Area -->
         </Grid.RowDefinitions>
 
         <!-- Header Section -->
@@ -40,8 +39,8 @@
         </Border>
 
         <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
-        <Border Grid.Row="3" BorderBrush="#CCCCCC" 
-                BorderThickness="1" Margin="10" Padding="0">
+        <Border Grid.Row="2" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10,0,10,10" Padding="0">
             <Grid>
                 <!-- Provider List - TWO COLUMN GRID LAYOUT -->
                 <ScrollViewer x:Name="scrollProviders" 
