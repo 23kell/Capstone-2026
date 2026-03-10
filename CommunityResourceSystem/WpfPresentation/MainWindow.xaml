@@ -165,6 +165,8 @@
                 <MenuItem x:Name="mnuManageWalkInPeriodPage" Header="Manage Walk-in periods" Click="mnuManageWalkInPeriodPage_Click" />
                 <MenuItem x:Name="mnuAcceptedDonationList" Header="View All Accepted Donations" Click="mnuAcceptedDonationList_Click" />
                 <MenuItem x:Name="mnuCreateDonationRequest" Header="Create A Donation Request" Click="mnuCreateDonationRequest_Click" />
+                <MenuItem x:Name="mnuAppointmentServices" Header="View Appointment Services" Click="mnuAppointmentServices_Click" />
+                <MenuItem x:Name="mnuCreateAppointmentService" Header="Create Appointment Service" Click="mnuCreateAppointmentService_Click" />
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>

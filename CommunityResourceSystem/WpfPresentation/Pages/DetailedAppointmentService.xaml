@@ -1,0 +1,498 @@
+﻿<!--
+/// <summary>
+/// Creator: Hunter Jordan
+/// Created: 2026-02-17
+/// Summary: Displays a single AppointmentService
+/// Last Updated By: Hunter Jordan
+/// Last Updated: 2026-02-17
+/// What Was Changed: Initial Creation
+/// </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.DetailedAppointmentService"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="Detailed Appointment Service" Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="80"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <StackPanel>
+                <TextBlock x:Name="txtTitle" Text="View Detailed Appointment Information" 
+                    FontSize="20" FontWeight="Bold" 
+                    Foreground="White" />
+                <TextBlock x:Name="txtGoBack" Text="&lt;--Back to List" Padding="0 10" 
+                           Foreground="Blue" MouseLeftButtonDown="txtGoBack_MouseLeftButtonDown"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+
+                    <!--Service Overview-->
+                    <Expander Margin="5" IsExpanded="true">
+                        <Expander.Header>
+                            <Label Content="📋 Service Overview" Padding="8 4" FontWeight="Bold"/>
+                        </Expander.Header>
+                        
+                        <Border Grid.Row="1" Margin="15" Background="#1b3280" CornerRadius="20">
+                                <Border Margin="2" Padding="2" Background="#f4fafe" CornerRadius="20">
+                                    <TextBlock x:Name="txtDescription" Background="Transparent" Padding="20 10" TextWrapping="Wrap"/>
+                                </Border>
+                        </Border>
+                    </Expander>
+                    <!--End Service Overview-->
+
+                    <!--Start Availability and Location-->
+                    <Expander Margin="5" IsExpanded="true">
+                        <Expander.Header>
+                            <Label Content="📅 Availability &amp; Location" Padding="8 4" FontWeight="Bold"/>
+                        </Expander.Header>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <!--Availability Information-->
+                            <Border Grid.Column="0" Margin="15" Background="#999900" CornerRadius="20">
+                                <Border Margin="2" Padding="2" Background="#fff9c4" CornerRadius="20">
+                                    <StackPanel>
+
+                                        <!--Appointment Duration-->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="auto"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Label Grid.Column="0" Content="📅 Appointment Duration:" Padding="20 10 0 5" FontWeight="Bold"/>
+                                            <TextBlock x:Name="txtDuration" Grid.Column="1" Text="60 minutes" 
+                                                   Padding="5 10" TextWrapping="Wrap"/>
+                                        </Grid>
+
+                                        <!--Next Available Time Slot-->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="auto"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Label Grid.Column="0" Content="📅 Next Available:" Padding="20 10 0 5" FontWeight="Bold"/>
+                                            <TextBlock x:Name="txtAvailableDate" Grid.Column="1" Text="Wednesday, September 24th at 2:00 PM" 
+                                                   Padding="5 10" TextWrapping="Wrap"/>
+                                        </Grid>
+
+                                        <!--Booking Method-->
+                                        <StackPanel x:Name="panelBookingMethod">
+                                            <Label Grid.Row="0" Content="Booking Method:" Padding="20 10 0 5" FontWeight="Bold"/>
+                                        </StackPanel>
+
+                                        <!--Advance Notice-->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="auto"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Label Grid.Column="0" Content="Advance Notice:" Padding="20 10 0 5" FontWeight="Bold"/>
+                                            <TextBlock x:Name="txtNotice" Grid.Column="1" Text="24-48 hours preferred" 
+                                                   Padding="5 10" TextWrapping="Wrap"/>
+                                        </Grid>
+
+                                        <!--Current Availability-->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="auto"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Label Grid.Column="0" Content="Spot Remaining: " Padding="20 10 0 5" FontWeight="Bold"/>
+                                            <TextBlock x:Name="txtRemainingSpot" Grid.Column="1" Text="1" 
+                                                   Padding="5 10" TextWrapping="Wrap"/>
+                                        </Grid>
+
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+
+                            <!--Address Information-->
+                            <Border Grid.Column="1" Margin="15" Background="#009900" CornerRadius="20">
+                                <Border Margin="2" Padding="2" Background="#d6f5cc" CornerRadius="20">
+                                    <StackPanel>
+
+                                        <!--Address-->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="auto"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Label Grid.Column="0" Content="📍 Address:" FontWeight="Bold" Padding="20 10 0 5"/>
+                                            <TextBlock x:Name="txtAddress" Grid.Column="1" Text="123 Legal Aid Drive Cedar Rapids, IA 52402"  
+                                                   Padding="5 10" TextWrapping="Wrap"/>
+                                        </Grid>
+
+                                        <!--Phone Number-->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="auto"/>
+                                                <ColumnDefinition />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Label x:Name="lblPhone" Grid.Column="0" Content="📞 Phone:" FontWeight="Bold" Padding="20 10 0 5"/>
+                                            <TextBlock x:Name="txtPhone" Grid.Column="1" Text="(319) 555-LEGAL (5342)" Padding="5 10"/>
+                                        </Grid>
+
+                                        <!--Email-->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="auto"/>
+                                                <ColumnDefinition />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Label x:Name="lblEmail" Grid.Column="0" Content="✉️ Email:" Grid.Row="4" FontWeight="Bold" Padding="20 10 0 5"/>
+                                            <TextBlock x:Name="txtEmail" Grid.Column="1" Text="appointments@cedarlegal.org" Padding="5 10"/>
+                                        </Grid>
+
+                                        <!--Website-->
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="auto"/>
+                                                <ColumnDefinition />
+                                            </Grid.ColumnDefinitions>
+
+                                            <Label x:Name="lblWebsite" Grid.Column="0"  Content="🌐 Website::" FontWeight="Bold" Padding="20 10 0 5"/>
+                                            <TextBlock x:Name="txtWebsite" Grid.Column="1" Text="www.cedarrapidslegalaid.org" Padding="5 10"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+
+                        </Grid>
+                    </Expander>
+                    <!--End Availability and Location-->
+
+                    <!--Start Eligibility and Requirements-->
+                    <Expander Margin="5" IsExpanded="true">
+                        <Expander.Header>
+                            <Label Content="✅ Eligibility &amp; Requirements" Padding="8 4" FontWeight="Bold"/>
+                        </Expander.Header>
+
+                        <Border Grid.Row="1" Margin="15" Background="#999900" CornerRadius="20">
+                            <Border Margin="2" Padding="2" Background="#fffde7" CornerRadius="20">
+                                <StackPanel x:Name="panelEligibility">
+                                    <Label Grid.Row="0" Content="✓ Eligibility Criteria:" Padding="20 10 0 5" Foreground="#f57f17" FontSize="14" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                    </Expander>
+                    <!--End Eligibility and Requirements-->
+
+                    <!--Start Practice Areas-->
+                    <Expander Margin="5" IsExpanded="true">
+                        <Expander.Header>
+                            <Label Content="⚖️ Practice Areas" Padding="8 4" FontWeight="Bold"/>
+                        </Expander.Header>
+
+                        <ItemsControl x:Name="itemPractice">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="2" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="15" Width="300">
+
+                                        <Border Background="#4a90e2" Width="20" HorizontalAlignment="Left" CornerRadius="8"/>
+                                        <Border Margin="2 0 0 0" Background="#f8f8f8" CornerRadius="8"/>
+
+                                        <StackPanel Margin="15 5 0 10">
+                                            <TextBlock Text="{Binding Title}" Foreground="#4a90e2" FontSize="18" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Description}" Foreground="#666666" FontSize="12" Margin="10 10"  TextWrapping="Wrap"/>
+                                        </StackPanel>
+
+                                    </Grid>
+
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Expander>
+                    <!--End Practice Areas-->
+                    
+                    <!--Start What To Expect-->
+                    <Expander Margin="5" IsExpanded="true">
+                        <Expander.Header>
+                            <Label Content="🎯 What to Expect" Padding="8 4" FontWeight="Bold"/>
+                        </Expander.Header>
+                        
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                            <!--Before Appointment-->
+                            <Border Margin="15" Background="#1b3280" CornerRadius="20" Width="230">
+                                <Border Margin="2" Padding="2" Background="#d0e1f2" CornerRadius="20">
+                                    <StackPanel>
+                                        <Label Content="📋" FontSize="32" HorizontalAlignment="Center"/>
+                                        <Label Content="Before Appointment" FontSize="16" Foreground="#1976d2" Padding="10 0"
+                                               HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="txtBeforeExpect" Text="Proivder's information" Padding="5 10"
+                                                HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+
+                            <!--During Appointment-->
+                            <Border Margin="15" Background="#1b3280" CornerRadius="20" Width="230">
+                                <Border Margin="2" Padding="2" Background="#d0e1f2" CornerRadius="20">
+                                    <StackPanel>
+                                        <Label Content="⚖️" FontSize="32" HorizontalAlignment="Center"/>
+                                        <Label Content="During Consultation" FontSize="16" Foreground="#1976d2" Padding="10 0"
+                                               HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="txtDuringExpect" Text="Proivder's information" Padding="5 10"
+                                                HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+
+                            <!--After Appointment-->
+                            <Border Margin="15" Background="#1b3280" CornerRadius="20" Width="230">
+                                <Border Margin="2" Padding="2" Background="#d0e1f2" CornerRadius="20">
+                                    <StackPanel>
+                                        <Label Content="📝" FontSize="32" HorizontalAlignment="Center"/>
+                                        <Label Content="After Appointment" FontSize="16" Foreground="#1976d2" Padding="10 0"
+                                               HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="txtAfterExpect" Text="Proivder's information" Padding="5 10"
+                                                HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                        </StackPanel>
+                    </Expander>
+                    <!--End What To Expect-->
+
+                    <!--Start Special Requirements-->
+                    <Expander x:Name="expNotes" Margin="5" IsExpanded="true">
+                        <Expander.Header>
+                            <Label Content="Special Requirements &amp; Notes" Padding="8 4" FontWeight="Bold"/>
+                        </Expander.Header>
+
+                        <Border Grid.Row="1" Margin="15" Background="#1b3280" CornerRadius="20">
+                            <Border Margin="2" Padding="2" Background="#f4fafe" CornerRadius="20">
+                                <TextBlock x:Name="txtSpecialRequirements" Background="Transparent" Padding="20 10" TextWrapping="Wrap"/>
+                            </Border>
+                        </Border>
+                    </Expander>
+                    <!--End Special Requirements-->
+                    
+                    <!--Start Booking Buttons-->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="btnBook" Grid.Column="0" Content="Book Appointment"
+                                Height="40" Width="200" Margin="10 20" Click="btnBook_Click">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Background" Value="#1f56c6"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontSize" Value="14"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <!--Makes the corners of the button rounded-->
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="3">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+
+                                                <ControlTemplate.Triggers>
+
+                                                    <!--Hover-->
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="#1342a0"/>
+                                                    </Trigger>
+
+                                                    <!--Pressed-->
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="#092f7a"/>
+                                                    </Trigger>
+
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        
+                        <Button x:Name="btnCancel" Grid.Column="1" Content="Cancel" Height="40" Width="100"
+                                Margin="10 20" Click="btnCancel_Click">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Background" Value="#5d5e63"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontSize" Value="14"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <!--Makes the corners of the button rounded-->
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="3">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+
+                                                <ControlTemplate.Triggers>
+
+                                                    <!--Hover-->
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="#2e2e2e"/>
+                                                    </Trigger>
+
+                                                    <!--Pressed-->
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="black"/>
+                                                    </Trigger>
+
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Grid>
+                    <!--End Booking Buttons-->
+
+                    <!--Start Related Services-->
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <Label x:Name="d" Grid.Row="0" Content="RELATED SERVICES" Padding="10 0"
+                                HorizontalContentAlignment="Center" FontSize="16"/>
+
+                        <ItemsControl x:Name="itemRelated" Grid.Row="1">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="3"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Border Margin="15" Background="#009900" CornerRadius="20" 
+                                            Width="230" HorizontalAlignment="Center">
+                                        <Border Margin="2" Background="White" CornerRadius="20">
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition/>
+                                                    <ColumnDefinition Width="85"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition/>
+                                                    <RowDefinition/>
+                                                    <RowDefinition/>
+                                                    <RowDefinition/>
+                                                    <RowDefinition/>
+                                                </Grid.RowDefinitions>
+
+                                                <Border Grid.Row="0" Grid.Column="1" Background="#009900"  CornerRadius="15" Width="80"
+                                                            HorizontalAlignment="Right" VerticalAlignment="Top">
+                                                    <Label Content="{Binding ServiceType}" Foreground="White" 
+                                                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                                                </Border>
+
+                                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding ProviderName}" 
+                                                           Padding="10" TextWrapping="Wrap" FontSize="14"/>
+                                                <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding ServiceName}" 
+                                                           Padding="10 5" TextWrapping="Wrap"/>
+                                                <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding SlotDate, StringFormat='Next Appointment: {0}'}" 
+                                                           Padding="10 5"/>
+                                                
+                                                <Button x:Name="btnViewDetails" Grid.Row="3" Grid.ColumnSpan="2" Content="View Details" 
+                                                        Width="100" Height="30" Margin="0 10" 
+                                                            Click="btnViewDetails_Click">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button">
+                                                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                                            <Setter Property="BorderThickness" Value="0"/>
+                                                            <Setter Property="Background" Value="#5d5e63"/>
+                                                            <Setter Property="Foreground" Value="White"/>
+                                                            <Setter Property="FontSize" Value="14"/>
+                                                            <Setter Property="FontWeight" Value="Bold"/>
+
+                                                            <Setter Property="Template">
+                                                                <Setter.Value>
+                                                                    <!--Makes the corners of the button rounded-->
+                                                                    <ControlTemplate TargetType="Button">
+                                                                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="3">
+                                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                        </Border>
+
+                                                                        <ControlTemplate.Triggers>
+
+                                                                            <!--Hover-->
+                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                <Setter TargetName="border" Property="Background" Value="#2e2e2e"/>
+                                                                            </Trigger>
+
+                                                                            <!--Pressed-->
+                                                                            <Trigger Property="IsPressed" Value="True">
+                                                                                <Setter TargetName="border" Property="Background" Value="black"/>
+                                                                            </Trigger>
+
+                                                                        </ControlTemplate.Triggers>
+                                                                    </ControlTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+
+                                            </Grid>
+
+                                        </Border>
+                                    </Border>
+
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                    <!--End Related Services-->
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

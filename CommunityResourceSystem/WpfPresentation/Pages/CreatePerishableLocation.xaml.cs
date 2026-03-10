@@ -492,8 +492,8 @@ namespace WpfPresentation.Pages
         /// Created: 2026-02-03
         /// Summary: Sends a request to deactivate
         /// the PerishableLocation from the database
-        /// Last Updated: 2026-02-03
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 2026-02-24
+        /// What Was Changed: Changed it so a user can only deactivate locations with no items in them
         /// </summary>
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
@@ -513,6 +513,11 @@ namespace WpfPresentation.Pages
 
             try
             {
+                if (!String.IsNullOrWhiteSpace(_currentLocation.PerishableItemTypeID))
+                {
+                    MessageBox.Show("Can not deactivate a storage location with items still inside.");
+                    return;
+                }
                 int id = _currentLocation.PerishableLocationID;
                 if (_locationManager.DeactivatePerishableLocation(id))
                 {

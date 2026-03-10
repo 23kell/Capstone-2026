@@ -30,7 +30,7 @@ namespace WpfPresentation
     /// </summary>
     public partial class MainWindow : Window
     {
-    
+
         private IUserManager _userManager;
         internal UserVM _accessToken = null;
         private bool _isBannedMode = false;
@@ -454,50 +454,50 @@ namespace WpfPresentation
             }
         }
 
-///<summary>
-/// Creator: Mohmed Ahmed
-/// Created: 01/29/2026
-/// Summary: This method configures the user interface based on the authenticated user's roles
-///          and displays a personalized welcome message.
-/// Last updated by:
-/// Last updated: 
-/// Changes: SetUpUI Initial Creation.
-/// </summary>
-private void SetUpUI()
-{
-    btnLogin.Content = "Log Out";
+        ///<summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 01/29/2026
+        /// Summary: This method configures the user interface based on the authenticated user's roles
+        ///          and displays a personalized welcome message.
+        /// Last updated by:
+        /// Last updated: 
+        /// Changes: SetUpUI Initial Creation.
+        /// </summary>
+        private void SetUpUI()
+        {
+            btnLogin.Content = "Log Out";
 
-    if (_accessToken == null || _accessToken.Roles == null || _accessToken.Roles.Count == 0)
-    {
-        statMessage.Content = "No roles assigned.";
-        return;
-    }
+            if (_accessToken == null || _accessToken.Roles == null || _accessToken.Roles.Count == 0)
+            {
+                statMessage.Content = "No roles assigned.";
+                return;
+            }
 
-    if (_accessToken.Roles.Contains("Banned"))
-    {
-        ShowBannedUserMode();
-        return;
-    }
-    else
-    {
-        ResetUIMode();
-    }
+            if (_accessToken.Roles.Contains("Banned"))
+            {
+                ShowBannedUserMode();
+                return;
+            }
+            else
+            {
+                ResetUIMode();
+            }
 
-    // Check for warnings
-    var banManager = new BanManager();
-    var activeRestrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
-    string warningMessage = "";
-    if (activeRestrictions != null && activeRestrictions.Any(r => r.RestrictionType == "Warning"))
-    {
-        var warning = activeRestrictions.First(r => r.RestrictionType == "Warning");
-        warningMessage = $" [WARNING: {warning.RestrictionReason}]";
-    }
+            // Check for warnings
+            var banManager = new BanManager();
+            var activeRestrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
+            string warningMessage = "";
+            if (activeRestrictions != null && activeRestrictions.Any(r => r.RestrictionType == "Warning"))
+            {
+                var warning = activeRestrictions.First(r => r.RestrictionType == "Warning");
+                warningMessage = $" [WARNING: {warning.RestrictionReason}]";
+            }
 
-    // Set up notification center for authenticated user
-    if (_accessToken != null)
-    {
-        notificationCenter.SetCurrentUser(_accessToken.UserID);
-    }
+            // Set up notification center for authenticated user
+            if (_accessToken != null)
+            {
+                notificationCenter.SetCurrentUser(_accessToken.UserID);
+            }
 
             string roleList = "";
             for (int i = 0; i < _accessToken.Roles.Count; i++)
@@ -915,8 +915,8 @@ private void SetUpUI()
         /// </summary>
 
         private void mnuViewMyRequests_Click(object sender, RoutedEventArgs e)
-		{
-        if (_accessToken == null)
+        {
+            if (_accessToken == null)
             {
                 MessageBox.Show(
                     "Please log in to view your requests.");
@@ -926,8 +926,8 @@ private void SetUpUI()
             {
                 FeatureFrame.Navigate(new SelectUsersAdminPage());
             }
-		}
-		private void mnuViewUsersDetails_Click(object sender, RoutedEventArgs e)
+        }
+        private void mnuViewUsersDetails_Click(object sender, RoutedEventArgs e)
 
         {
             if (_accessToken == null)
@@ -1070,7 +1070,7 @@ private void SetUpUI()
                 return;
             }
 
-            
+
             FeatureFrame.Navigate(new ClassProvidersHubPage());
         }
 
@@ -1251,7 +1251,7 @@ private void SetUpUI()
                 FeatureFrame.Navigate(new AcceptedDonationList(_accessToken));
             }
         }
-		
+
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
         /// Summary: Handles the Create Donation Request menu item click. Verifies the
@@ -1275,7 +1275,7 @@ private void SetUpUI()
             }
             else
             {
-				FeatureFrame.Navigate(new CreateDonationRequestPage(_accessToken));
+                FeatureFrame.Navigate(new CreateDonationRequestPage(_accessToken));
             }
         }
 
@@ -1329,6 +1329,55 @@ private void SetUpUI()
             navRow.Height = new GridLength(65);
             sidebarColumn.Width = new GridLength(250);
             tabsetRow.Height = new GridLength(45);
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-16
+        /// Summary: Temporary Location for View Appointment Services
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-02-16
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuAppointmentServices_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view your appointment slots.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
+            FeatureFrame.Navigate(new ViewAppointmentServices(providers[0]));
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-24
+        /// Summary: Temporary Location for Create an Appointment Service
+        /// Last Updated 2026-02-24
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        private void mnuCreateAppointmentService_Click(object sender, RoutedEventArgs e)
+        {
+            // Check authentication
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to create an appointment.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
+            FeatureFrame.Navigate(new CreateAppointmentServicePage(providers[0].ProviderID));
         }
     }
 }
