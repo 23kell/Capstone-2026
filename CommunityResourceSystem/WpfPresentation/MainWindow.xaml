@@ -152,6 +152,7 @@
                 <MenuItem x:Name="mnuAddAccount" Header="Create Account" Click="mnuAddAccount_Click" />
                 <MenuItem x:Name="mnuEditAccount" Header="Edit Account" Click="mnuEditAccount_Click"/>
                 <MenuItem x:Name="mnuViewSponsors" Header="View Sponsors" Click="mnuViewSponsors_Click" />
+                <MenuItem x:Name="mnuAddSponsors" Header="Add a Sponsor" Click="mnuAddSponsors_Click" />
                 <MenuItem x:Name="mnuViewMeetings" Header="View Meetings" Click="mnuViewMeetings_Click"/>
                 <MenuItem x:Name="mnuViewUsersDetails" Header="View User Details (Admin)" Click="mnuViewUsersDetails_Click"/>
                 <MenuItem x:Name="mnuModifySystemRoles" Header="Modify System Roles (Admin)" Click="mnuModifySystemRoles_Click"/>
@@ -167,6 +168,9 @@
                 <MenuItem x:Name="mnuCreateDonationRequest" Header="Create A Donation Request" Click="mnuCreateDonationRequest_Click" />
                 <MenuItem x:Name="mnuAppointmentServices" Header="View Appointment Services" Click="mnuAppointmentServices_Click" />
                 <MenuItem x:Name="mnuCreateAppointmentService" Header="Create Appointment Service" Click="mnuCreateAppointmentService_Click" />
+                <MenuItem x:Name="mnuCreateReferral" Header="Create Referral" Click="mnuCreateReferral_Click"/>
+                <MenuItem x:Name="mnuShipment" Header="Shipments" Click="mnuShipment_Click" />
+                <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="View All Service Provider Restrictions" Click="mnuViewAllProviderRestrictions_Click" />
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>

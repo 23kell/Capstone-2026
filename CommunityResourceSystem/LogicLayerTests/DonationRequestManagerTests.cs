@@ -25,6 +25,10 @@ namespace LogicLayerTests
     {
         private DonationRequestManager _donationRequestManager;
         private readonly string _testUserID = "11111111-1111-1111-1111-111111111111";
+        private readonly string _validStreet = "123 Main St";
+        private readonly string _validCity = "Anytown";
+        private readonly string _validState = "IA";
+        private readonly string _validZip = "12345";
 
         /// <summary>
         /// Creator: Ethan Thompson
@@ -50,16 +54,16 @@ namespace LogicLayerTests
         /// Created: 02/26/2026
         /// Summary: Tests that InsertDonationRequest returns a valid
         ///          DonationRequestID greater than zero on valid inputs.
-        /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Added address parameters to InsertDonationRequest tests,
+        ///                   added tests for SelectAllDonationRequests.
         /// </summary>
         [TestMethod]
         public void InsertDonationRequest_ValidInputs_ReturnsNewDonationRequestID()
         {
-            int result = _donationRequestManager.InsertDonationRequest(
-                _testUserID, "Pending", 1);
-
+            int result = _donationRequestManager.InsertDonationRequest(_testUserID, _validStreet, _validCity, _validState, _validZip,
+           "Pending", 1);
             Assert.IsTrue(result > 0);
         }
 
@@ -76,7 +80,14 @@ namespace LogicLayerTests
         [ExpectedException(typeof(ApplicationException))]
         public void InsertDonationRequest_EmptyUserID_ThrowsApplicationException()
         {
-            _donationRequestManager.InsertDonationRequest("", "Pending", 1);
+            _donationRequestManager.InsertDonationRequest(
+                "",
+                _validStreet,
+                _validCity,
+                _validState,
+                _validZip,
+                "Pending",
+                1);
         }
 
         /// <summary>
@@ -92,7 +103,14 @@ namespace LogicLayerTests
         [ExpectedException(typeof(ApplicationException))]
         public void InsertDonationRequest_EmptyStatusID_ThrowsApplicationException()
         {
-            _donationRequestManager.InsertDonationRequest(_testUserID, "", 1);
+            _donationRequestManager.InsertDonationRequest(
+                _testUserID,
+                _validStreet,
+                _validCity,
+                _validState,
+                _validZip,
+                "",
+                1);
         }
 
         /// <summary>
@@ -108,8 +126,16 @@ namespace LogicLayerTests
         [ExpectedException(typeof(ApplicationException))]
         public void InsertDonationRequest_InvalidPickupDeliveryDetailsID_ThrowsApplicationException()
         {
-            _donationRequestManager.InsertDonationRequest(_testUserID, "Pending", 0);
+            _donationRequestManager.InsertDonationRequest(
+                _testUserID,
+                _validStreet,
+                _validCity,
+                _validState,
+                _validZip,
+                "Pending",
+                0);
         }
+
 
         // =============================================
         // InsertDonationRequestLine Tests
@@ -200,7 +226,7 @@ namespace LogicLayerTests
             List<DonationRequest> results =
                 _donationRequestManager.GetDonationRequestsByUser(_testUserID);
 
-            Assert.IsTrue(results.Count > 0);
+            Assert.IsTrue(results.Count == 1);
         }
 
         /// <summary>
@@ -292,6 +318,45 @@ namespace LogicLayerTests
         public void GetDonationRequestLinesByRequestID_InvalidID_ThrowsApplicationException()
         {
             _donationRequestManager.GetDonationRequestLinesByRequestID(0);
+        }
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/04/2026
+        /// Summary: Tests that SelectAllDonationRequests returns a non-null list
+        /// containing all donation requests from the fake.
+        /// Last Updated Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void SelectAllDonationRequests_ReturnsAllRequests()
+        {
+            List<DonationRequest> results = _donationRequestManager.GetAllDonationRequests();
+
+            Assert.IsNotNull(results);
+            Assert.IsTrue(results.Count > 0);
+        }
+
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/04/2026
+        /// Summary: Tests that SelectAllDonationRequests does not throw an exception
+        /// when called (basic execution test).
+        /// Last Updated Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void SelectAllDonationRequests_ExecutesWithoutException()
+        {
+            try
+            {
+                var results = _donationRequestManager.GetAllDonationRequests();
+            }
+            catch (Exception)
+            {
+                Assert.Fail("SelectAllDonationRequests threw an unexpected exception.");
+            }
         }
     }
 }

@@ -4,7 +4,7 @@ GO
 USE [communityDb]
 GO
 
-print '' print '*** Beginning Lawson Brandenburg ***'
+print '' print ' *** Beginning Lawson Brandenburg '
 GO
 
 /**********************************/
@@ -27,7 +27,7 @@ Last Updated:
 <Summary>
  */
 
-print '' print '*** Making dummy sponsor table'
+print '' print '*** Making the sponsor table'
 GO
 CREATE TABLE [dbo].[MeetingSponsor] (
 	[MeetingSponsorID]			[int] IDENTITY(100000,1)		NOT NULL		UNIQUE,
@@ -62,7 +62,7 @@ Last Updated:
 
 <Summary>
  */
- print '' print '*** Creating MeetingType table'
+ print '' print '*** Creating the MeetingType table'
  GO
  CREATE TABLE [dbo].[MeetingType](
  [MeetingType]		[nvarchar](50)		NOT NULL	UNIQUE,
@@ -91,7 +91,7 @@ What Was Changed:
 <Summary>
  */
  
- print '' print '*** Creating Meeting table'
+ print '' print '*** Creating the Meeting table'
  GO
  CREATE TABLE [dbo].[Meeting] (
 	[MeetingID]				[int] IDENTITY(100000, 1)			NOT NULL	UNIQUE,
@@ -116,7 +116,69 @@ What Was Changed:
  )
  GO
  
+ 
+ /*
+<Summary>
+Creator: Lawson Brandenburg
 
+Created:
+2/19/2026
+
+Summary:
+	A lookup table for restriction types
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+2/19/2026
+
+<Summary>
+ */
+ print '' print '*** Creating the RestrictionType table'
+ GO
+ CREATE TABLE [dbo].[RestrictionType](
+ [RestrictionType]		[nvarchar](50)		NOT NULL	UNIQUE		DEFAULT 'None',
+ CONSTRAINT [pk_restrictiontype] PRIMARY KEY ([RestrictionType] ASC)
+ )
+ GO
+ 
+  /*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+2/19/2026
+
+Summary:
+	The table for storing information relating to restriction placed on users for Walk-in and appointment services.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+2/19/2026
+
+<Summary>
+ */
+ print '' print '*** Making the Restriction table'
+ GO
+ CREATE TABLE [dbo].[Restriction] (
+	[RestrictionID]				[int] IDENTITY(10000, 1)			NOT NULL	UNIQUE,
+	[ProviderID]				[nvarchar](50)						NOT NULL,
+	[UserID]					[nvarchar](50)						NOT NULL,
+	[RestrictionType]			[nvarchar](50)						NOT NULL,
+	[RestrictionReason]			[text]								NOT NULL,
+	[RestrictionDuration]		[datetime],
+	[AdditionalNotes]			[text]								NOT NULL	DEFAULT 'None',
+	[CreatedAt]					[datetime]										DEFAULT GETDATE(),
+	[UpdatedAt]					[datetime]										DEFAULT GETDATE(),
+	[Active]					[bit]								NOT NULL	DEFAULT 1,
+	CONSTRAINT	[pk_restrictionid]	PRIMARY KEY ([RestrictionID] ASC),
+	CONSTRAINT [fk_restriction_providerid] FOREIGN KEY ([ProviderID]) REFERENCES [ServiceProvider]([ProviderID]),
+	CONSTRAINT [fk_restriction_userid] FOREIGN KEY ([UserID]) REFERENCES [User]([UserID]),
+	CONSTRAINT [fk_restriction_restrictiontype] FOREIGN KEY ([RestrictionType]) REFERENCES [RestrictionType]([RestrictionType])
+ )
+ GO
+ 
  
  
  /* Sample Data */
@@ -177,3 +239,34 @@ VALUES
 	('Example Name','AA', 'Example Description','Example address', 'Once', '12:00:00', '13:00:00', 'Monday', 1, 'Veteran only', 100000, 'Example Note'),
 	('Example Name','AA', 'Example Description','Example address', 'Once', '15:00:00', '16:00:00', 'Monday', 1, 'None', 100001, 'Example Note')
 GO
+
+print '' print '*** inserting sample RestrictionType records'
+GO
+INSERT INTO [dbo].[RestrictionType]
+(
+	[RestrictionType]
+)
+VALUES
+	('Complete'),
+	('Appointment Restricted'),
+	('Walk-In Restricted')
+GO
+
+print '' print '*** inserting sample Restriction records'
+GO
+INSERT INTO [dbo].[Restriction]
+(
+	[ProviderID],
+	[UserID],
+	[RestrictionType],
+	[RestrictionReason],
+	[RestrictionDuration],
+	[AdditionalNotes]
+)
+VALUES
+	('47474747-4747-4747-4747-474747474747', '11111111-1111-1111-1111-111111111111', 'Walk-In Restricted', 'None Provided', '2026-12-30 23:59:59', 'None'),
+	('47474747-4747-4747-4747-474747474747', '11111111-1111-1111-1111-111111111111', 'Walk-In Restricted', 'None Provided', '2025-12-30 23:59:59', 'None'),
+	('56565656-5656-5656-5656-565656565656', '22222222-2222-2222-2222-222222222222', 'Appointment Restricted', 'None Provided', '2027-01-01 00:00:01', 'None'),
+	('56565656-5656-5656-5656-565656565656', '11111111-1111-1111-1111-111111111111', 'Appointment Restricted', 'None Provided', '2027-01-01 00:00:01', 'None')
+GO
+

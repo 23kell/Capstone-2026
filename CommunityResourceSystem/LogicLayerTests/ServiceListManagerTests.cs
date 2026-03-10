@@ -1399,7 +1399,7 @@ public class ServiceListManagerTests
         // act
         actualServiceList = _serviceListManager.GetDetailsForServiceList(expectedServiceListID);
         // assert
-        Assert.AreEqual(0,actualServiceList.ServiceListID);
+        Assert.AreEqual(0, actualServiceList.ServiceListID);
         Assert.IsNull(actualServiceList.ServiceName);
         Assert.IsNull(actualServiceList.ServiceDescription);
         Assert.IsNull(actualServiceList.WebsiteLink);
@@ -1411,5 +1411,84 @@ public class ServiceListManagerTests
         Assert.IsNull(actualServiceList.ZipCode);
         Assert.IsNull(actualServiceList.Address);
         Assert.IsNull(actualServiceList.City);
+    }
+
+
+
+
+
+
+    [TestMethod]
+    public void SelectServiceListVMFilterDetailsGetsActiveWithLocation()
+    {
+        // arrange
+        string expectedServiceName = "NameTest1";
+        string expectedServiceDescription = "DescriptionTest1";
+        string expectedListingRequirements = "ListingRequirements1";
+        string expectedWebsiteLink = "www.website1.com";
+        string expectedEmail = "joanne@company.com";
+        string expectedPhone = "800-555-5551";
+        string expectedGeneralAvailability = "GeneralAvalibility1";
+        bool expectedActive = true;
+        string expectedUSState = "NM";
+        string expectedCity = "Albeuquerque";
+        string expectedZipCode = "52302";
+        string expectedAddress = "308 Negra Arroyo Lane";
+        List<ServiceListVM> actualServiceLists = new List<ServiceListVM>();
+
+        // act
+        actualServiceLists = _serviceListManager.GetActiveServiceListsWithDetailsForFilters(true, true);
+        // assert
+
+        Assert.AreEqual(expectedServiceName, actualServiceLists[0].ServiceName);
+        Assert.AreEqual(expectedServiceDescription, actualServiceLists[0].ServiceDescription);
+        Assert.AreEqual(expectedWebsiteLink, actualServiceLists[0].WebsiteLink);
+        Assert.AreEqual(expectedEmail, actualServiceLists[0].Email);
+        Assert.AreEqual(expectedGeneralAvailability, actualServiceLists[0].GeneralAvailability);
+        Assert.AreEqual(expectedActive, actualServiceLists[0].Active);
+        Assert.AreEqual(expectedPhone, actualServiceLists[0].Phone);
+        Assert.AreEqual(expectedListingRequirements, actualServiceLists[0].ListingRequirements);
+        Assert.AreEqual(expectedUSState, actualServiceLists[0].USState);
+        Assert.AreEqual(expectedCity, actualServiceLists[0].City);
+        Assert.AreEqual(expectedZipCode, actualServiceLists[0].ZipCode);
+        Assert.AreEqual(expectedAddress, actualServiceLists[0].Address);
+        Assert.AreEqual(1, actualServiceLists.Count);
+    }
+
+    [TestMethod]
+    public void SelectServiceListVMFilterDetailsGetsInactiveWithoutLocation()
+    {
+        // arrange
+        string expectedServiceName = "NameTest3";
+        string expectedServiceDescription = "DescriptionTest3";
+        string expectedListingRequirements = "ListingRequirements3";
+        string expectedWebsiteLink = "www.website3.com";
+        string expectedEmail = null;
+        string expectedPhone = null;
+        string expectedGeneralAvailability = "GeneralAvalibility3";
+        bool expectedActive = false;
+        string expectedUSState = null;
+        string expectedCity = null;
+        string expectedZipCode = null;
+        string expectedAddress = null;
+        List<ServiceListVM> actualServiceLists = new List<ServiceListVM>();
+
+        // act
+        actualServiceLists = _serviceListManager.GetActiveServiceListsWithDetailsForFilters(false, false);
+        // assert
+
+        Assert.AreEqual(expectedServiceName, actualServiceLists[0].ServiceName);
+        Assert.AreEqual(expectedServiceDescription, actualServiceLists[0].ServiceDescription);
+        Assert.AreEqual(expectedWebsiteLink, actualServiceLists[0].WebsiteLink);
+        Assert.AreEqual(expectedEmail, actualServiceLists[0].Email);
+        Assert.AreEqual(expectedGeneralAvailability, actualServiceLists[0].GeneralAvailability);
+        Assert.AreEqual(expectedActive, actualServiceLists[0].Active);
+        Assert.AreEqual(expectedPhone, actualServiceLists[0].Phone);
+        Assert.AreEqual(expectedListingRequirements, actualServiceLists[0].ListingRequirements);
+        Assert.AreEqual(expectedUSState, actualServiceLists[0].USState);
+        Assert.AreEqual(expectedCity, actualServiceLists[0].City);
+        Assert.AreEqual(expectedZipCode, actualServiceLists[0].ZipCode);
+        Assert.AreEqual(expectedAddress, actualServiceLists[0].Address);
+        Assert.AreEqual(1, actualServiceLists.Count);
     }
 }

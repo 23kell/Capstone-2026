@@ -13,8 +13,8 @@ Last Updated:		1/29/2026
 Last Change:		Date of Creation
 </Summary>
 */
-print 'CASPIAN WILSON'
-print 'Receiving Record section'
+print '' print '*** CASPIAN WILSON'
+print '' print '*** Receiving Record section'
 print '' print '*** Using database communityDb ***'
 GO
 USE [communityDb]
@@ -27,7 +27,7 @@ Created: 02/27/2026
 Summary: creating the receiving record table.
 Last Updated By: Caspian Wilson
 Last Updated: 02/27/2026 
-What Was Changed: Initial Creation
+What Was Changed: Initial Creation	`
 <Summary>
 */
 
@@ -41,7 +41,7 @@ CREATE TABLE [dbo].[ReceivingRecord] (
 	[ReceivingUserID]		[nvarchar](50)					NOT NULL,
 	[DateReceived]			[date]							NOT NULL DEFAULT GETDATE(),
 	[Notes]					[nvarchar](500)					NULL,
-	[Unit]					[nvarchar](50)					NOT NULL,
+	[Unit]					[nvarchar](50)					NOT NULL DEFAULT 'Each',
 	CONSTRAINT [pk_ReceivingRecordID] PRIMARY KEY([ReceivingRecordID] ASC), 
 	CONSTRAINT [ak_ReceivingRecordID] UNIQUE([ReceivingRecordID] ASC), 
 	CONSTRAINT [fk_PerishableBatchID] FOREIGN KEY([PerishableBatchID]) REFERENCES [PerishableBatch]([PerishableBatchID]), 
@@ -65,7 +65,7 @@ INSERT INTO [dbo].[ReceivingRecord]
 		)
 	VALUES
 		(null, 'Ball Peen Hammer', '33333333-3333-3333-3333-333333333333', '55555555-5555-5555-5555-555555555555', '12-10-25', 'Consumes human flesh and turns oceans into pee', 'funny'),
-		(10001, null, '11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222', '12-12-25', 'E', 'funny')
+		(10001, 'Ball Peen Hammer', '11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222', '12-12-25', 'E', 'funny')
 GO
 
 /*
@@ -121,6 +121,7 @@ GO
 print '' print '*** testing procedure sp_insert_receivingrecord'
 GO
 EXEC sp_insert_receivingrecord null, 'Steel Pickaxe', '44444444-4444-4444-4444-444444444444', '11111111-1111-1111-1111-111111111111', '11-12-23', 'Fills peoples lives with putrid scents', 'e'
+EXEC sp_insert_receivingrecord null, 'Ball Peen Hammer','55555555-5555-5555-5555-555555555555', '44444444-4444-4444-4444-444444444444', '09-02-24', 'Do not eat the blue mushroom', 'urp'
 GO
 
 
@@ -265,3 +266,5 @@ AS
 GO
 
 
+print '' print '*** End of Receiving Record section'
+GO

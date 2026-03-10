@@ -18,9 +18,11 @@ GO
 INSERT INTO [dbo].[PerishableLocationType]
 	([PerishableLocationTypeID],[Description])
 VALUES
-	('Fridge',''),
-	('Freezer',''),
-	('Dry Storage','')
+	('WALK-IN-FREEZER', 'Main industrial freezer unit'),
+	('REFRIG-SHELF', 'Standard refrigerated shelving area'),
+	('COLD-VAULT', 'High-security climate controlled vault'),
+	('DEEP-CHILL', 'Blast chiller zone'),
+	('DRY-STORAGE', 'Standard storage area for dry goods')
 GO
 
 /*
@@ -38,9 +40,9 @@ GO
 INSERT INTO [dbo].[PerishableLocation]
 	([PerishableLocationTypeID],[IsFull],[MaxWeight],[StorageSize],[Active])
 VALUES
-	('Fridge',0,320,89,1),
-	('Fridge',0,100,100,0),
-	('Dry Storage',1,120,40,1)
+	('WALK-IN-FREEZER', 0, 320, 89, 1),
+    ('REFRIG-SHELF',    0, 100, 100, 0),
+    ('DRY-STORAGE',     1, 120, 40, 1)
 GO
 
 /*
