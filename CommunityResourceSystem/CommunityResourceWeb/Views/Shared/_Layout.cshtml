@@ -7,8 +7,11 @@
                     wwwroot/css/site.css. All tag helpers use asp-controller /
                     asp-action (MVC routing) — no asp-page references.
     Last Updated By: Edward McKeown
-    Last Updated:    03/08/2026
-    What Was Changed: Moved all inline CSS to site.css.
+    Last Updated:    03/09/2026
+    What Was Changed: Replaced ASP.NET Core Identity SignInManager references with
+                      User.Identity.IsAuthenticated / User.IsInRole() (cookie auth).
+                      Added banned-user sidebar suppression to mirror WPF ShowBannedUserMode.
+                      User display name now reads from ClaimTypes.Name claim.
 *@
 <!DOCTYPE html>
 <html lang="en">
@@ -56,54 +59,78 @@
             </div>
         </a>
 
-        <!-- Search -->
-        <div class="topbar-search d-none d-md-block">
-            <form asp-controller="Home" asp-action="Search" method="get">
-                <div class="input-group">
-                    <input type="search" name="q"
-                           placeholder="Search service providers, resources…"
-                           value="@ViewData["SearchQuery"]"
-                           autocomplete="off" />
-                    <button type="submit" class="btn-search" aria-label="Search">
-                        <i class="bi bi-search"></i>
-                    </button>
-                </div>
-            </form>
-        </div>
+        <!-- Search — hidden for banned users -->
+        @if (!User.IsInRole("Banned"))
+        {
+            <div class="topbar-search d-none d-md-block">
+                <form asp-controller="Home" asp-action="Search" method="get">
+                    <div class="input-group">
+                        <input type="search" name="q"
+                               placeholder="Search service providers, resources…"
+                               value="@ViewData["SearchQuery"]"
+                               autocomplete="off" />
+                        <button type="submit" class="btn-search" aria-label="Search">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        }
 
         <!-- Action icons + user -->
         <div class="topbar-actions">
-            <button class="btn-icon" title="Notifications" aria-label="Notifications">
-                <i class="bi bi-bell"></i>
-            </button>
-            <button class="btn-icon d-md-none" title="Search" aria-label="Search">
-                <i class="bi bi-search"></i>
-            </button>
+
+            @if (!User.IsInRole("Banned"))
+            {
+                <button class="btn-icon" title="Notifications" aria-label="Notifications">
+                    <i class="bi bi-bell"></i>
+                </button>
+                <button class="btn-icon d-md-none" title="Search" aria-label="Search">
+                    <i class="bi bi-search"></i>
+                </button>
+            }
 
             @if (User.Identity?.IsAuthenticated == true)
             {
+                @* User.Identity.Name is set to "GivenName FamilyName" in AccountController.SignInUserAsync *@
+                var displayName = User.Identity.Name ?? "User";
+                var initial = displayName.Length > 0 ? displayName.Substring(0, 1).ToUpper() : "?";
+
                 <div class="dropdown">
-                    <div class="user-pill" data-bs-toggle="dropdown" aria-expanded="false">
-                        <div class="user-avatar">
-                            @(User.Identity.Name?.Substring(0, 1).ToUpper() ?? "?")
+                    <div class="user-pill @(User.IsInRole("Banned") ? "border border-danger" : "")"
+                         data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="user-avatar" style="@(User.IsInRole("Banned") ? "background:#dc3545;" : "")">
+                            @initial
                         </div>
-                        <span class="d-none d-sm-inline">@User.Identity.Name</span>
+                        <span class="d-none d-sm-inline">@displayName</span>
                         <i class="bi bi-chevron-down" style="font-size:10px; opacity:.6;"></i>
                     </div>
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-                        <li>
-                            <a class="dropdown-item"
-                               asp-controller="Account" asp-action="Profile">
-                                <i class="bi bi-person me-2"></i>My Profile
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item"
-                               asp-controller="Account" asp-action="Settings">
-                                <i class="bi bi-gear me-2"></i>Settings
-                            </a>
-                        </li>
-                        <li><hr class="dropdown-divider" /></li>
+                        @if (!User.IsInRole("Banned"))
+                        {
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-controller="Account" asp-action="Profile">
+                                    <i class="bi bi-person me-2"></i>My Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-controller="Account" asp-action="Settings">
+                                    <i class="bi bi-gear me-2"></i>Settings
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                        }
+                        else
+                        {
+                            <li>
+                                <span class="dropdown-item-text text-danger small px-3 py-1">
+                                    <i class="bi bi-slash-circle me-1"></i>Account Restricted
+                                </span>
+                            </li>
+                            <li><hr class="dropdown-divider" /></li>
+                        }
                         <li>
                             <form asp-controller="Account" asp-action="Logout" method="post">
                                 @Html.AntiForgeryToken()
@@ -127,97 +154,100 @@
     </header>
 
 
-    <!-- ═══ SIDEBAR ══════════════════════════════════════════════════════════ -->
-    <nav id="sidebar" aria-label="Main navigation">
+    <!-- ═══ SIDEBAR — hidden entirely for banned users ══════════════════════ -->
+    @if (!User.IsInRole("Banned"))
+    {
+        <nav id="sidebar" aria-label="Main navigation">
 
-        <span class="nav-section-label">Main</span>
+            <span class="nav-section-label">Main</span>
 
-        <a asp-controller="Home" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Home" ? "active" : "")">
-            <i class="bi bi-house-door"></i> Home
-        </a>
-
-        <a asp-controller="ServiceProvider" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ServiceProviders" ? "active" : "")">
-            <i class="bi bi-building-check"></i> Service Providers
-        </a>
-
-        <a asp-controller="Resource" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Resources" ? "active" : "")">
-            <i class="bi bi-journal-bookmark"></i> Find Resources
-        </a>
-
-        <a asp-controller="Announcement" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Announcements" ? "active" : "")">
-            <i class="bi bi-megaphone"></i> Announcements
-        </a>
-
-        <!-- ── Service Delivery ────────────────────────────────────────── -->
-        <span class="nav-section-label">Services</span>
-
-        <a asp-controller="Appointment" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Appointments" ? "active" : "")">
-            <i class="bi bi-calendar2-check"></i> Appointments
-        </a>
-
-        <a asp-controller="WalkIn" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WalkIn" ? "active" : "")">
-            <i class="bi bi-person-walking"></i> Walk-In Services
-        </a>
-
-        <a asp-controller="Course" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Courses" ? "active" : "")">
-            <i class="bi bi-mortarboard"></i> Courses &amp; Classes
-        </a>
-
-        <a asp-controller="Meeting" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Meetings" ? "active" : "")">
-            <i class="bi bi-people"></i> Group Meetings
-        </a>
-
-        <a asp-controller="Shelter" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Shelters" ? "active" : "")">
-            <i class="bi bi-house-heart"></i> Emergency Shelters
-        </a>
-
-        <!-- ── Community ───────────────────────────────────────────────── -->
-        <span class="nav-section-label">Community</span>
-
-        <a asp-controller="Donation" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Donations" ? "active" : "")">
-            <i class="bi bi-gift"></i> Donations
-        </a>
-
-        <a asp-controller="Volunteer" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Volunteers" ? "active" : "")">
-            <i class="bi bi-hand-thumbs-up"></i> Volunteering
-        </a>
-
-        <!-- ── Admin (role-gated) ──────────────────────────────────────── -->
-        @if (User.IsInRole("Admin"))
-        {
-            <span class="nav-section-label">Administration</span>
-
-            <a asp-controller="Admin" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Admin" ? "active" : "")">
-                <i class="bi bi-shield-lock"></i> Admin Panel
+            <a asp-controller="Home" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Home" ? "active" : "")">
+                <i class="bi bi-house-door"></i> Home
             </a>
 
-            <a asp-controller="Admin" asp-action="Users"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AdminUsers" ? "active" : "")">
-                <i class="bi bi-people-fill"></i> Manage Users
+            <a asp-controller="ServiceProvider" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ServiceProviders" ? "active" : "")">
+                <i class="bi bi-building-check"></i> Service Providers
             </a>
 
-            <a asp-controller="Admin" asp-action="Bans"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AdminBans" ? "active" : "")">
-                <i class="bi bi-slash-circle"></i> Bans &amp; Restrictions
+            <a asp-controller="Resource" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Resources" ? "active" : "")">
+                <i class="bi bi-journal-bookmark"></i> Find Resources
             </a>
-        }
-    </nav>
+
+            <a asp-controller="Announcement" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Announcements" ? "active" : "")">
+                <i class="bi bi-megaphone"></i> Announcements
+            </a>
+
+            <!-- ── Service Delivery ────────────────────────────────────────── -->
+            <span class="nav-section-label">Services</span>
+
+            <a asp-controller="Appointment" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Appointments" ? "active" : "")">
+                <i class="bi bi-calendar2-check"></i> Appointments
+            </a>
+
+            <a asp-controller="WalkIn" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WalkIn" ? "active" : "")">
+                <i class="bi bi-person-walking"></i> Walk-In Services
+            </a>
+
+            <a asp-controller="Course" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Courses" ? "active" : "")">
+                <i class="bi bi-mortarboard"></i> Courses &amp; Classes
+            </a>
+
+            <a asp-controller="Meeting" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Meetings" ? "active" : "")">
+                <i class="bi bi-people"></i> Group Meetings
+            </a>
+
+            <a asp-controller="Shelter" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Shelters" ? "active" : "")">
+                <i class="bi bi-house-heart"></i> Emergency Shelters
+            </a>
+
+            <!-- ── Community ───────────────────────────────────────────────── -->
+            <span class="nav-section-label">Community</span>
+
+            <a asp-controller="Donation" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Donations" ? "active" : "")">
+                <i class="bi bi-gift"></i> Donations
+            </a>
+
+            <a asp-controller="Volunteer" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Volunteers" ? "active" : "")">
+                <i class="bi bi-hand-thumbs-up"></i> Volunteering
+            </a>
+
+            <!-- ── Admin (role-gated) ──────────────────────────────────────── -->
+            @if (User.IsInRole("Admin"))
+            {
+                <span class="nav-section-label">Administration</span>
+
+                <a asp-controller="Admin" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Admin" ? "active" : "")">
+                    <i class="bi bi-shield-lock"></i> Admin Panel
+                </a>
+
+                <a asp-controller="Admin" asp-action="Users"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AdminUsers" ? "active" : "")">
+                    <i class="bi bi-people-fill"></i> Manage Users
+                </a>
+
+                <a asp-controller="Admin" asp-action="Bans"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AdminBans" ? "active" : "")">
+                    <i class="bi bi-slash-circle"></i> Bans &amp; Restrictions
+                </a>
+            }
+        </nav>
+    }
 
 
     <!-- ═══ MAIN CONTENT WRAPPER ═════════════════════════════════════════════ -->
-    <div id="content-wrapper">
+    <div id="content-wrapper" @(User.IsInRole("Banned") ? "style=margin-left:0;" : "")>
         <main id="page-content">
 
             <!-- Flash messages from TempData (success / error / info) -->
@@ -281,13 +311,15 @@
         const sidebar = document.getElementById('sidebar');
 
         sidebarToggle?.addEventListener('click', () => {
-            sidebar.classList.toggle('open');
+            sidebar?.classList.toggle('open');
         });
 
         // Close sidebar when clicking outside on mobile
         document.addEventListener('click', (e) => {
             if (window.innerWidth <= 768
+                && sidebar
                 && !sidebar.contains(e.target)
+                && sidebarToggle
                 && !sidebarToggle.contains(e.target)) {
                 sidebar.classList.remove('open');
             }
