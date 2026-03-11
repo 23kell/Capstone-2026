@@ -1,0 +1,353 @@
+﻿<!--
+/// <summary>
+/// Creator: Hunter Jordan
+/// Created: 2026-02-16
+/// Summary: Displays a list of all records
+/// related to AppointmentServicesVM
+/// Last Updated By: Hunter Jordan
+/// Last Updated: 2026-02-16
+/// What Was Changed: Initial Creation
+/// </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.ViewAppointmentServices"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="View Appointment Services" Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="View List of Appointments" 
+               FontSize="20" FontWeight="Bold" 
+               Foreground="White" />
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+        BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer x:Name="scroller" VerticalScrollBarVisibility="Auto">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition MinHeight="300"/>
+                        <RowDefinition />
+                        <RowDefinition Height="50"/>
+                    </Grid.RowDefinitions>
+
+                    <!--Start Filter Section-->
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="200"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox x:Name="cmbServiceType" Grid.Column="0" Height="30" Margin="15 0" 
+                                      VerticalContentAlignment="Center" SelectionChanged="comboBox_SelectionChanged"/>
+                        <ComboBox x:Name="cmbStatus" Grid.Column="1" Height="30" Margin="15 0"
+                                      VerticalContentAlignment="Center" SelectionChanged="comboBox_SelectionChanged"/>
+                        <TextBlock x:Name="txtClearFilter" Grid.Column="2" Text="Clear Filters" Foreground="Blue"
+                                       VerticalAlignment="Center" HorizontalAlignment="Left" Margin="15 0" 
+                                       MouseLeftButtonDown="txtClearFilter_MouseLeftButtonDown"/>
+                    </Grid>
+                    <!--End Filter Section-->
+
+                    <!--Start List of Appointments-->
+                    <ItemsControl x:Name="itemAppointment" Grid.Row="1">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border x:Name="lstBorder" BorderBrush="DarkBlue" BorderThickness="1"
+                                        Padding="5" Margin="10" CornerRadius="10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition />
+                                            <ColumnDefinition Width="120"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!--Appointment Information-->
+                                        <Grid Grid.Column="0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                                <RowDefinition/>
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Grid.Row="0" Text="{Binding ServiceName}" FontSize="16" FontWeight="Bold" TextWrapping="Wrap"/>
+                                            <TextBlock Grid.Row="1" Text="{Binding ProviderName}" FontSize="14" Foreground="LightBlue" TextWrapping="Wrap"/>
+                                            <TextBlock Grid.Row="2" Text="{Binding DescriptionDisplay}" TextWrapping="Wrap" Margin="3"/>
+
+                                            <Label Grid.Row="3" Content="📅"/>
+                                            <TextBlock Grid.Row="3" Text="{Binding SlotDateTime, StringFormat='Date: {0}'}" Margin="25 5" TextWrapping="Wrap"/>
+
+                                            <Label Grid.Row="4" Content="📍"/>
+                                            <TextBlock Grid.Row="4" Text="{Binding LocationDisplay, StringFormat='Location: {0}'}" Margin="25 5" TextWrapping="Wrap"/>
+
+                                            <Label Grid.Row="5" Content="⏱️"/>
+                                            <TextBlock Grid.Row="5" Text="{Binding DurationDisplay, StringFormat='Duration: {0}'}" Margin="25 5" TextWrapping="Wrap"/>
+                                        </Grid>
+
+                                        <!--Status and Buttons-->
+                                        <Grid Grid.Column="2">
+                                            <StackPanel>
+
+                                                <Border Grid.Row="0" Width="100" Height="30" Margin="5" Background="#99ff99" CornerRadius="10">
+                                                    <Label Grid.Row="0" Content="{Binding StatusDisplay}"  Foreground="#009900" Background="Transparent"
+                                                        FontWeight="Bold" HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+
+
+                                                <Button x:Name="btnDetail" Content="View Details" 
+                                                    Width="100" Height="25" Margin="5 10" Click="btnDetail_Click">
+
+                                                    <Button.Style>
+                                                        <Style TargetType="Button">
+                                                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                                            <Setter Property="BorderThickness" Value="0"/>
+                                                            <Setter Property="Background" Value="#5d5e63"/>
+                                                            <Setter Property="Foreground" Value="White"/>
+                                                            <Setter Property="FontSize" Value="12"/>
+                                                            <Setter Property="FontWeight" Value="Bold"/>
+
+                                                            <Setter Property="Template">
+                                                                <Setter.Value>
+                                                                    <!--Makes the corners of the button rounded-->
+                                                                    <ControlTemplate TargetType="Button">
+                                                                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="3">
+                                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                        </Border>
+
+                                                                        <ControlTemplate.Triggers>
+
+                                                                            <!--Hover-->
+                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                <Setter TargetName="border" Property="Background" Value="#2e2e2e"/>
+                                                                            </Trigger>
+
+                                                                            <!--Pressed-->
+                                                                            <Trigger Property="IsPressed" Value="True">
+                                                                                <Setter TargetName="border" Property="Background" Value="black"/>
+                                                                            </Trigger>
+
+                                                                        </ControlTemplate.Triggers>
+                                                                    </ControlTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+
+                                                <Button x:Name="btnEdit" Content="Edit Information" 
+                                                    Width="100" Height="25" Margin="5" Click="btnEdit_Click">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button">
+                                                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                                            <Setter Property="BorderThickness" Value="0"/>
+                                                            <Setter Property="Background" Value="#8bc068"/>
+                                                            <Setter Property="Foreground" Value="Black"/>
+                                                            <Setter Property="FontSize" Value="12"/>
+                                                            <Setter Property="FontWeight" Value="Bold"/>
+
+                                                            <Setter Property="Template">
+                                                                <Setter.Value>
+                                                                    <!--Makes the corners of the button rounded-->
+                                                                    <ControlTemplate TargetType="Button">
+                                                                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="3">
+                                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                        </Border>
+
+                                                                        <ControlTemplate.Triggers>
+
+                                                                            <!--Hover-->
+                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                <Setter TargetName="border" Property="Background" Value="#68934c"/>
+                                                                            </Trigger>
+
+                                                                            <!--Pressed-->
+                                                                            <Trigger Property="IsPressed" Value="True">
+                                                                                <Setter TargetName="border" Property="Background" Value="#4d7235"/>
+                                                                            </Trigger>
+
+                                                                        </ControlTemplate.Triggers>
+                                                                    </ControlTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+
+                                                <Button x:Name="btnActivate" Content="{Binding DeactivateDisplay}" Width="100" Height="25" 
+                                                        Margin="5 40 5 10" Click="btnActivate_Click">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button">
+                                                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                                            <Setter Property="BorderThickness" Value="0"/>
+                                                            <Setter Property="Background" Value="#ca323b"/>
+                                                            <Setter Property="Foreground" Value="White"/>
+                                                            <Setter Property="FontSize" Value="12"/>
+                                                            <Setter Property="FontWeight" Value="Bold"/>
+
+                                                            <Setter Property="Template">
+                                                                <Setter.Value>
+                                                                    <!--Makes the corners of the button rounded-->
+                                                                    <ControlTemplate TargetType="Button">
+                                                                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="3">
+                                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                        </Border>
+
+                                                                        <ControlTemplate.Triggers>
+
+                                                                            <!--Hover-->
+                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                <Setter TargetName="border" Property="Background" Value="#8f252d"/>
+                                                                            </Trigger>
+
+                                                                            <!--Pressed-->
+                                                                            <Trigger Property="IsPressed" Value="True">
+                                                                                <Setter TargetName="border" Property="Background" Value="#6a1318"/>
+                                                                            </Trigger>
+
+                                                                        </ControlTemplate.Triggers>
+                                                                    </ControlTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+                                            </StackPanel>
+                                        </Grid>
+
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <!--End List of Appointments-->
+
+                    <!--Start Pagination Section-->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="btnPreviosPage" Grid.Column="1" Content="Previous" Height="25" Width="75" 
+                                    HorizontalAlignment="Right" IsEnabled="False" Click="btnPreviosPage_Click">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Background" Value="#5d5e63"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontSize" Value="12"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <!--Makes the corners of the button rounded-->
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="3">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+
+                                                    <!--Hover-->
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="#2e2e2e"/>
+                                                    </Trigger>
+
+                                                    <!--Pressed-->
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="black"/>
+                                                    </Trigger>
+
+                                                    <!--Enabled-->
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter TargetName="border" Property="Background" Value="White"/>
+                                                    </Trigger>
+
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        
+                        <Label x:Name="lblCurrentPage" Grid.Column="2" Content="Page 1 of 3" VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"/>
+
+                        <Button x:Name="btnNextPage" Grid.Column="3" Content="Next" Height="25" Width="75"
+                                    HorizontalAlignment="Left" Click="btnNextPage_Click">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Background" Value="#5d5e63"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontSize" Value="12"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <!--Makes the corners of the button rounded-->
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="3">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+
+                                                    <!--Hover-->
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="#2e2e2e"/>
+                                                    </Trigger>
+
+                                                    <!--Pressed-->
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="black"/>
+                                                    </Trigger>
+
+                                                    <!--Enabled-->
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter TargetName="border" Property="Background" Value="White"/>
+                                                    </Trigger>
+                                                    
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Grid>
+                    <!--End Pagination Section-->
+
+                </Grid>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

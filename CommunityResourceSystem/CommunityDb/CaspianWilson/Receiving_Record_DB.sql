@@ -65,7 +65,7 @@ INSERT INTO [dbo].[ReceivingRecord]
 		)
 	VALUES
 		(null, 'Ball Peen Hammer', '33333333-3333-3333-3333-333333333333', '55555555-5555-5555-5555-555555555555', '12-10-25', 'Consumes human flesh and turns oceans into pee', 'funny'),
-		(10001, 'Ball Peen Hammer', '11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222', '12-12-25', 'E', 'funny')
+		(null, 'Ball Peen Hammer', '11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222', '12-12-25', 'E', 'funny')
 GO
 
 /*

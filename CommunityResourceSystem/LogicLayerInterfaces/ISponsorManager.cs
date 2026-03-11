@@ -36,5 +36,45 @@ namespace LogicLayerInterfaces
         /// Changes: GetSponsorByID Initial Creation.
         /// </summary>
         Sponsor GetSponsorByID(string sponsorid);
+
+        ///<summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 03/03/2026
+        /// Summary: Inserts a sponsor.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 03/03/2026
+        /// Changes: CreateSponsor Initial Creation.
+        /// </summary>
+        Sponsor CreateSponsor(Sponsor sponsor);
+
+        ///<summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 03/03/2026
+        /// Summary: Updates a sponsor.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 03/03/2026
+        /// Changes: UpdateSponsor Initial Creation.
+        /// </summary>
+        Sponsor UpdateSponsor(Sponsor oldSponsor, Sponsor newSponsor);
+
+        ///<summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 03/03/2026
+        /// Summary: Deactivates a sponsor.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 03/03/2026
+        /// Changes: DeactivateSponsor Initial Creation.
+        /// </summary>
+        void DeactivateSponsor(string sponsorID);
+
+        ///<summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 03/03/2026
+        /// Summary: Activates a sponsor.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 03/03/2026
+        /// Changes: ActivateSponsor Initial Creation.
+        /// </summary>
+        void ActivateSponsor(string sponsorID);
     }
 }

@@ -21,19 +21,21 @@ namespace WpfPresentation.Pages
     ///<summary>
     /// Creator: Mohmed Ahmed
     /// Created: 01/29/2026
-    /// Summary: This class represents the login page of the application and 
+    /// Summary: This class represents the login page of the application and
     ///          handles user authentication.
-    /// Last updated by: Lawson Brandenburg
-    /// Last updated: 03/03/2026
-    /// Changes: Updated page to add a list of restrictions to _accessToken.
-    /// </summary>
+    /// Last updated by: Edward McKeown
+    /// Last updated: 03/07/2026
+    /// Changes: Merged Lawson's restriction loading (_providerRestrictionManager,
+    ///          _accessToken.Restrictions) and forgotPassword_Click with
+    ///          Edward's redirect-after-login (pending navigation) logic.
+    ///</summary>
     public partial class LoginPage : Page
     {
         private IUserManager _userManager;
-
         private IProviderRestrictionManager _providerRestrictionManager;
         private UserVM _accessToken = null;
         private MainWindow _parent = null;
+
         public LoginPage(MainWindow parent)
         {
             _parent = parent;
@@ -41,18 +43,20 @@ namespace WpfPresentation.Pages
             _providerRestrictionManager = new ProviderRestrictionManager();
             InitializeComponent();
         }
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
-        /// Summary: This method handles the login button click event and 
-        ///          attempts to authenticate the user.
-        ///          When valid credentials are provided, navigates to HomePage
-        ///          with the authenticated UserVM so the dashboard displays
-        ///          personalized content.
-        /// Last updated by: Lawson Brandenburg
-        /// Last updated: 03/03/2026
-        /// Changes: Changed _accessToken so that it would get a list of restrictions to follow it.
-        /// </summary>
+        /// Summary: Handles the login button click. Validates input, authenticates the user,
+        ///          loads provider restrictions onto the token, then follows one of three paths:
+        ///          (1) Banned user  — show banned mode and navigate to BannedUserPage.
+        ///          (2) Pending navigation exists — clear it and navigate to the stored destination.
+        ///          (3) Normal login — navigate to HomePage.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 03/07/2026
+        /// Changes: Added _providerRestrictionManager restriction loading (Lawson 03/03/2026).
+        ///          Retained redirect-after-login pending navigation path (Edward 03/05/2026).
+        ///</summary>
         private void btnConfirmLogin_Click(object sender, RoutedEventArgs e)
         {
             string email = txtEmail.Text;
@@ -81,8 +85,13 @@ namespace WpfPresentation.Pages
                 if (_accessToken != null)
                 {
                     _parent._accessToken = _accessToken;
-                    _accessToken.Restrictions = _providerRestrictionManager.GetAllProviderRestrictionsByUserID(_accessToken.UserID);
 
+                    // Load provider restrictions onto the token so downstream pages can use them
+                    _accessToken.Restrictions = _providerRestrictionManager
+                        .GetAllProviderRestrictionsByUserID(_accessToken.UserID);
+
+                    // PATH 1 — Banned user: blocked from the app entirely.
+                    //           Pending navigation is intentionally skipped.
                     if (_accessToken.Roles.Contains("Banned"))
                     {
                         try
@@ -94,54 +103,71 @@ namespace WpfPresentation.Pages
                         }
                         catch (Exception)
                         {
-                            // If restriction details fail to load, proceed to banned page with empty list
+                            // If restriction details fail to load, navigate with an empty list
                             _parent.ShowBannedUserMode();
                             NavigationService?.Navigate(new BannedUserPage(_parent, new List<RestrictedUser>()));
                         }
+                        return;
                     }
-                    else
+
+                    // PATH 2 — A page was requested before the user was logged in.
+                    //           Clear the pending factory and navigate to that destination.
+                    if (_parent._pendingNavigation != null)
                     {
-                        // Navigate to HomePage with the authenticated user
-                        NavigationService?.Navigate(new HomePage(_accessToken));
+                        Func<Page> pendingNav = _parent._pendingNavigation;
+                        _parent._pendingNavigation = null;  // clear before invoking
+                        Page destination = pendingNav.Invoke();
+                        NavigationService?.Navigate(destination);
+                        return;
                     }
+
+                    // PATH 3 — Normal login with no pending destination.
+                    NavigationService?.Navigate(new HomePage(_accessToken));
                 }
                 else
                 {
-                    MessageBox.Show("Bad Username or Password");
+                    MessageBox.Show("Bad Username or Password.", "Login Failed",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
+                MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message,
+                    "Login Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
         ///<summary>
         /// Creator: Edward McKeown
         /// Created: 02/03/2026
-        /// Summary: This method handles the KeyDown event for email and password fields.
-        ///          When the Enter key is pressed, it triggers the login process.
-        /// Last updated by:Edward McKeown
+        /// Summary: Handles the KeyDown event for the email and password fields.
+        ///          Pressing Enter triggers the login process.
+        /// Last updated by: Edward McKeown
         /// Last updated: 02/03/2026
-        /// Changes: Input_KeyDown Initial Creation.
-        /// </summary>
+        /// Changes: Initial Creation.
+        ///</summary>
         private void Input_KeyDown(object sender, KeyEventArgs e)
         {
-            // Check if Enter key was pressed
             if (e.Key == Key.Enter)
             {
-                // Trigger the login button click
                 btnConfirmLogin_Click(sender, new RoutedEventArgs());
-
-                // Mark the event as handled to prevent default behavior
                 e.Handled = true;
             }
         }
 
+        ///<summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/05/2026
+        /// Summary: Opens the account recovery modal in the parent MainWindow,
+        ///          allowing the user to reset their password without leaving the login page.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 03/05/2026
+        /// Changes: Initial Creation.
+        ///</summary>
         private void forgotPassword_Click(object sender, RoutedEventArgs e)
         {
-            ModalHost.Content = new AccountRecoveryControl(new PasswordResetTokenManager());
-            ModalHost.Visibility = Visibility.Visible;
+            _parent.ModalHost.Content = new AccountRecoveryControl(new PasswordResetTokenManager());
+            _parent.ModalHost.Visibility = Visibility.Visible;
         }
     }
 }

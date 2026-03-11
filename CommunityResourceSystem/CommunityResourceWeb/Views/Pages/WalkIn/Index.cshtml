@@ -1,0 +1,302 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/07/2026
+    Summary:        MVC Razor view for the Walk-In Period list page. Displays period
+                    cards with capacity bars and status badges. Bound to
+                    WalkInIndexViewModel. CRS-SP-14 / CRS-SP-15.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/07/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model CommunityResourceWeb.Models.WalkInIndexViewModel
+@{
+    ViewData["Title"] = "Walk-In Periods";
+    ViewData["ActivePage"] = "WalkIn";
+}
+
+@section Styles {
+    <style>
+        .period-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            height: 100%;
+            transition: box-shadow 0.15s, border-color 0.15s;
+        }
+
+            .period-card:hover {
+                box-shadow: 0 4px 12px rgba(232,148,26,0.15);
+                border-color: #F0A84D;
+            }
+
+        .period-title {
+            font-family: var(--font-heading);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--crs-dark);
+            margin: 0;
+        }
+
+        .meta-row {
+            font-size: 12.5px;
+            color: var(--crs-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .meta-row i {
+                color: #E8941A;
+            }
+
+        .cap-bar-wrap {
+            background: #F0F2F5;
+            border-radius: 4px;
+            height: 6px;
+            overflow: hidden;
+        }
+
+        .cap-bar {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+
+        .provider-banner {
+            background: var(--crs-accent);
+            border: 1px solid #C8E6EE;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            color: var(--crs-primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--crs-muted);
+        }
+
+            .no-results i {
+                font-size: 40px;
+                color: #CBD5E0;
+                display: block;
+                margin-bottom: 10px;
+            }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                @if (!string.IsNullOrWhiteSpace(Model.ProviderId))
+                {
+                    <li class="breadcrumb-item">
+                        <a asp-controller="ServiceProvider" asp-action="Detail"
+                           asp-route-id="@Model.ProviderId">@Model.ProviderName</a>
+                    </li>
+                }
+                <li class="breadcrumb-item active">Walk-In Periods</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-person-walking me-2" style="color:#E8941A;"></i>Walk-In Periods
+        </h1>
+        <p class="page-subtitle">Scheduled walk-in service windows with live capacity tracking.</p>
+    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
+    {
+        <a asp-controller="WalkIn" asp-action="Create"
+           asp-route-providerId="@Model.ProviderId"
+           class="btn btn-crs-primary">
+            <i class="bi bi-plus-lg me-1"></i> New Period
+        </a>
+    }
+</div>
+
+<!-- Provider Context Banner -->
+@if (!string.IsNullOrWhiteSpace(Model.ProviderName))
+{
+    <div class="provider-banner">
+        <i class="bi bi-building-check" style="font-size:16px;"></i>
+        <span>Showing walk-in periods for <strong>@Model.ProviderName</strong></span>
+        <a asp-controller="WalkIn" asp-action="Index" class="ms-auto" style="font-size:12px;">
+            View all providers
+        </a>
+    </div>
+}
+
+<!-- Flash Messages -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <form asp-controller="WalkIn" asp-action="Index" method="get">
+        <input type="hidden" name="providerId" value="@Model.ProviderId" />
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" style="font-size:12px;">Service Type</label>
+                <select name="serviceTypeFilter" class="form-select form-select-sm">
+                    <option value="">All Types</option>
+                    @foreach (var t in Model.ServiceTypes)
+                    {
+                        <option value="@t" selected="@(Model.ServiceTypeFilter == t ? "selected" : null)">@t</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Urgency</label>
+                <select name="urgencyFilter" class="form-select form-select-sm">
+                    <option value="">Any</option>
+                    <option value="Emergency" selected="@(Model.UrgencyFilter == "Emergency" ? "selected" : null)">Emergency</option>
+                    <option value="High" selected="@(Model.UrgencyFilter == "High" ? "selected" : null)">High</option>
+                    <option value="Standard" selected="@(Model.UrgencyFilter == "Standard" ? "selected" : null)">Standard</option>
+                    <option value="Low" selected="@(Model.UrgencyFilter == "Low" ? "selected" : null)">Low</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" style="font-size:12px;">Date</label>
+                <input type="date" name="dateFilter"
+                       value="@Model.DateFilter?.ToString("yyyy-MM-dd")"
+                       class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Status</label>
+                <select name="activeFilter" class="form-select form-select-sm">
+                    <option value="active" selected="@(Model.ActiveFilter == "active" ? "selected" : null)">Active Only</option>
+                    <option value="inactive" selected="@(Model.ActiveFilter == "inactive" ? "selected" : null)">Inactive</option>
+                    <option value="all" selected="@(Model.ActiveFilter == "all" ? "selected" : null)">All</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-sm w-100 fw-bold"
+                        style="background:#E8941A; color:white; border:none;">
+                    Filter
+                </button>
+                <a asp-controller="WalkIn" asp-action="Index"
+                   asp-route-providerId="@Model.ProviderId"
+                   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<p style="font-size:13px; color:var(--crs-muted); margin-bottom:16px;">
+    Showing <strong>@Model.Periods.Count</strong> period@(Model.Periods.Count != 1 ? "s" : "")
+</p>
+
+<!-- Period Cards -->
+@if (Model.Periods.Any())
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        @foreach (var p in Model.Periods)
+        {
+            var capPct = Math.Min(p.CapacityPercentage, 100);
+            var barColor = capPct >= 100 ? "#EF4444" : capPct >= 80 ? "#F59E0B" : "#10B981";
+            var badgeBg = p.CapacityStatus switch
+            {
+                "AT CAPACITY" => "#FEE2E2",
+                "NEAR CAPACITY" => "#FEF3C7",
+                "ACTIVE NOW" => "#D1FAE5",
+                "UPCOMING" => "#DBEAFE",
+                _ => "#F3F4F6"
+            };
+            var badgeFg = p.CapacityStatus switch
+            {
+                "AT CAPACITY" => "#991B1B",
+                "NEAR CAPACITY" => "#92400E",
+                "ACTIVE NOW" => "#065F46",
+                "UPCOMING" => "#1E40AF",
+                _ => "#6B7280"
+            };
+
+            <div class="col">
+                <div class="period-card">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <h3 class="period-title">@p.ServiceName</h3>
+                        <span class="px-2 py-1 rounded-pill fw-bold"
+                              style="font-size:10.5px; white-space:nowrap;
+                                             background:@badgeBg; color:@badgeFg;">
+                            @p.CapacityStatus
+                        </span>
+                    </div>
+
+                    <span style="font-size:11px; background:#FFF3E0; color:#E65100;
+                                         padding:2px 8px; border-radius:10px; font-weight:600; align-self:flex-start;">
+                        @p.WalkInServiceType
+                    </span>
+
+                    <div class="meta-row"><i class="bi bi-calendar3"></i> @p.ServiceDate.ToString("ddd, MMM d, yyyy")</div>
+                    <div class="meta-row"><i class="bi bi-clock"></i> @p.FormattedTimeRange</div>
+                    <div class="meta-row"><i class="bi bi-geo-alt"></i> @p.AppointmentLocation</div>
+
+                    <!-- Capacity Bar -->
+                    <div>
+                        <div class="d-flex justify-content-between mb-1" style="font-size:11.5px; color:var(--crs-muted);">
+                            <span>@p.CurrentClients / @p.MaxCapacity clients</span>
+                            <span>@p.AvailableSpots available</span>
+                        </div>
+                        <div class="cap-bar-wrap">
+                            <div class="cap-bar" style="width:@capPct%; background:@barColor;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="d-flex gap-2 mt-auto pt-2" style="border-top:1px solid #f0f0f0;">
+                        <a asp-controller="WalkIn" asp-action="Detail" asp-route-id="@p.PeriodID"
+                           class="btn btn-sm btn-crs-outline flex-grow-1">
+                            <i class="bi bi-eye me-1"></i>Details
+                        </a>
+                        @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
+                        {
+                            <a asp-controller="WalkIn" asp-action="Edit" asp-route-id="@p.PeriodID"
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="no-results">
+        <i class="bi bi-person-walking"></i>
+        <p class="fw-semibold mb-1">No walk-in periods found.</p>
+        <p style="font-size:13px;">Try adjusting your filters.</p>
+    </div>
+}

@@ -1,0 +1,247 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/07/2026
+    Summary:        MVC Razor view for the Service Provider list page. Displays provider
+                    cards with integrated search and filter bar. Bound to
+                    ServiceProviderIndexViewModel. CRS-SP-14 / CRS-SP-15.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/07/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model CommunityResourceWeb.Models.ServiceProviderIndexViewModel
+@{
+    ViewData["Title"] = "Service Providers";
+    ViewData["ActivePage"] = "ServiceProviders";
+}
+
+@section Styles {
+    <style>
+        .provider-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            transition: box-shadow 0.15s, border-color 0.15s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .provider-card:hover {
+                box-shadow: 0 4px 12px rgba(74,144,164,0.15);
+                border-color: var(--crs-primary-light);
+            }
+
+        .org-name {
+            font-family: var(--font-heading);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--crs-dark);
+            margin: 0;
+        }
+
+        .service-type-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--crs-accent);
+            color: var(--crs-primary-dark);
+        }
+
+        .meta-row {
+            font-size: 12.5px;
+            color: var(--crs-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .meta-row i {
+                color: var(--crs-primary);
+            }
+
+        .card-footer-row {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--crs-muted);
+        }
+
+            .no-results i {
+                font-size: 40px;
+                color: #CBD5E0;
+                display: block;
+                margin-bottom: 10px;
+            }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item active">Service Providers</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-building-check me-2" style="color:var(--crs-primary)"></i>Service Providers
+        </h1>
+        <p class="page-subtitle">Browse and search organizations offering community services.</p>
+    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+    {
+        <a asp-controller="ServiceProvider" asp-action="Create" class="btn btn-crs-primary">
+            <i class="bi bi-plus-lg me-1"></i> Add Provider
+        </a>
+    }
+</div>
+
+<!-- Flash Messages -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <form asp-controller="ServiceProvider" asp-action="Index" method="get">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" style="font-size:12px;">Search</label>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="searchText" value="@Model.SearchText"
+                           class="form-control" placeholder="Name, contact, service area…" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Service Type</label>
+                <select name="serviceType" class="form-select form-select-sm">
+                    <option value="">All Types</option>
+                    @foreach (var t in Model.ServiceTypes)
+                    {
+                        <option value="@t" selected="@(Model.ServiceType == t ? "selected" : null)">@t</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">City</label>
+                <select name="city" class="form-select form-select-sm">
+                    <option value="">All Cities</option>
+                    @foreach (var c in Model.Cities)
+                    {
+                        <option value="@c" selected="@(Model.City == c ? "selected" : null)">@c</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Status</label>
+                <select name="activeFilter" class="form-select form-select-sm">
+                    <option value="active" selected="@(Model.ActiveFilter == "active" ? "selected" : null)">Active Only</option>
+                    <option value="inactive" selected="@(Model.ActiveFilter == "inactive" ? "selected" : null)">Inactive Only</option>
+                    <option value="all" selected="@(Model.ActiveFilter == "all" ? "selected" : null)">All</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100">Filter</button>
+                <a asp-controller="ServiceProvider" asp-action="Index"
+                   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Results Summary -->
+<p style="font-size:13px; color:var(--crs-muted); margin-bottom:16px;">
+    Showing <strong>@Model.Providers.Count</strong>
+    provider@(Model.Providers.Count != 1 ? "s" : "")
+    @if (!string.IsNullOrWhiteSpace(Model.SearchText))
+    {
+        <span> matching "<em>@Model.SearchText</em>"</span>
+    }
+</p>
+
+<!-- Provider Cards -->
+@if (Model.Providers.Any())
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        @foreach (var p in Model.Providers)
+        {
+            <div class="col">
+                <div class="provider-card">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <h3 class="org-name">@p.OrganizationName</h3>
+                        <span class="px-2 py-1 rounded-pill fw-bold"
+                              style="font-size:10px; white-space:nowrap;
+                                             background:@(p.Active ? "#D1FAE5" : "#FEE2E2");
+                                             color:@(p.Active ? "#065F46" : "#991B1B");">
+                            @(p.Active ? "Active" : "Inactive")
+                        </span>
+                    </div>
+
+                    <div><span class="service-type-badge">@p.ServiceType</span></div>
+
+                    <div class="meta-row"><i class="bi bi-person"></i> @p.ContactName</div>
+                    <div class="meta-row"><i class="bi bi-geo-alt"></i> @p.City, @p.State</div>
+                    <div class="meta-row">
+                        <i class="bi bi-envelope"></i>
+                        <a href="mailto:@p.Email" style="font-size:12.5px;">@p.Email</a>
+                    </div>
+
+                    <div class="card-footer-row">
+                        <span style="font-size:11px; color:#9EAAB5;">ID: @p.ProviderID</span>
+                        <a asp-controller="ServiceProvider" asp-action="Detail"
+                           asp-route-id="@p.ProviderID"
+                           class="btn btn-crs-outline btn-sm">
+                            <i class="bi bi-eye me-1"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="no-results">
+        <i class="bi bi-building-slash"></i>
+        <p class="fw-semibold mb-1">No service providers found.</p>
+        <p style="font-size:13px;">Try adjusting your filters or search terms.</p>
+    </div>
+}
