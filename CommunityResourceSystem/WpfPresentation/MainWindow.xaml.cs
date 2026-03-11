@@ -1035,11 +1035,11 @@ namespace WpfPresentation
                     "Authentication Required",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
-                RequireLoginThenNavigate(() => new ViewAllRequestsRecipientPage(_accessToken));
+                RequireLoginThenNavigate(() => new ViewAllRequestsRecipientPage(_accessToken!.UserID));
                 return;
             }
 
-            FeatureFrame.Navigate(new ViewAllRequestsRecipientPage(_accessToken));
+            FeatureFrame.Navigate(new ViewAllRequestsRecipientPage(_accessToken.UserID));
         }
 
         /// <summary>
