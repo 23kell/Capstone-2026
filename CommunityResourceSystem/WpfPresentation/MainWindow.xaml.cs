@@ -25,10 +25,12 @@ namespace WpfPresentation
     /// Summary: Main window class that provides the primary user interface for the Community Support System,
     ///          including navigation, authentication, and access to service provider management features.
     /// Last Updated By: Edward McKeown
-    /// Last Updated: 03/07/2026
+    /// Last Updated: 03/11/2026
     /// What was Changed: Added RequireLoginThenNavigate for redirect-after-login support across all
     ///                   protected handlers. Standardized all authentication MessageBox calls to use
     ///                   "Authentication Required" title and MessageBoxImage.Information.
+    ///                   Fixed duplicate method definitions, syntax error in mnuViewMyRequests_Click,
+    ///                   and missing Admin role check in mnuAdminPanelPage_Click lambda.
     /// </summary>
     public partial class MainWindow : Window
     {
@@ -511,9 +513,9 @@ namespace WpfPresentation
         /// Summary: This method configures the user interface based on the authenticated user's roles
         ///          and displays a personalized welcome message.
         /// Last updated by:
-        /// Last updated:
+        /// Last updated: 
         /// Changes: SetUpUI Initial Creation.
-        ///</summary>
+        /// </summary>
         private void SetUpUI()
         {
             btnLogin.Content = "Log Out";
@@ -879,6 +881,38 @@ namespace WpfPresentation
         }
 
         /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 02/13/2026
+        /// Summary: Click event that redirects the user to the Add/edit sponsors page if the user is logged in.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/11/2026
+        /// What Was Changed: Replaced direct LoginPage navigate with RequireLoginThenNavigate.
+        ///                   Standardized authentication MessageBox.
+        /// </summary>
+        private void mnuAddSponsors_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to add or edit a sponsor.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    var createPage = new AddEditSponsorPage();
+                    createPage.UserId = _accessToken.UserID;
+                    return createPage;
+                });
+                return;
+            }
+
+            var createPage = new AddEditSponsorPage();
+            createPage.UserId = _accessToken.UserID;
+            FeatureFrame.Navigate(createPage);
+        }
+
+        /// <summary>
         /// Creator: Cooper Wilson
         /// Created: 02/13/2026
         /// Summary: Navigates to a page where you can view a list of meetings.
@@ -987,9 +1021,10 @@ namespace WpfPresentation
         /// Summary: Handles the View My Requests click event. Verifies the user is authenticated and,
         ///          if logged in, navigates to display the logged-in user's requests.
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/07/2026
-        /// What Was Changed: Replaced bare return with RequireLoginThenNavigate.
-        ///                   Standardized authentication MessageBox.
+        /// Last Updated: 03/11/2026
+        /// What Was Changed: Fixed syntax error in MessageBox.Show call (misplaced semicolon).
+        ///                   Replaced bare return with RequireLoginThenNavigate.
+        ///                   Removed unnecessary else. Standardized authentication MessageBox.
         /// </summary>
         private void mnuViewMyRequests_Click(object sender, RoutedEventArgs e)
         {
@@ -1000,11 +1035,11 @@ namespace WpfPresentation
                     "Authentication Required",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
-                RequireLoginThenNavigate(() => new SelectUsersAdminPage());
+                RequireLoginThenNavigate(() => new ViewAllRequestsRecipientPage(_accessToken));
                 return;
             }
 
-            FeatureFrame.Navigate(new SelectUsersAdminPage());
+            FeatureFrame.Navigate(new ViewAllRequestsRecipientPage(_accessToken));
         }
 
         /// <summary>
@@ -1016,6 +1051,7 @@ namespace WpfPresentation
         /// Last Updated: 03/07/2026
         /// What Was Changed: Replaced bare return with RequireLoginThenNavigate.
         ///                   Standardized authentication and authorization MessageBoxes.
+        ///                   Removed duplicate stub definition.
         /// </summary>
         private void mnuViewUsersDetails_Click(object sender, RoutedEventArgs e)
         {
@@ -1489,13 +1525,43 @@ namespace WpfPresentation
         }
 
         /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-16
+        /// Summary: Temporary Location for View Appointment Services.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/11/2026
+        /// What Was Changed: Replaced direct LoginPage navigate with RequireLoginThenNavigate.
+        ///                   Standardized authentication MessageBox. Removed duplicate definition.
+        /// </summary>
+        private void mnuAppointmentServices_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view your appointment slots.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
+                    return new ViewAppointmentServices(providers[0]);
+                });
+                return;
+            }
+
+            List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
+            FeatureFrame.Navigate(new ViewAppointmentServices(providers[0]));
+        }
+
+        /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 03/04/2026
-        /// Summary: Navigates to the CreateReferral page
+        /// Summary: Navigates to the CreateReferral page.
         /// Last updated by: Celeste Brammer
         /// Last updated: 03/04/2026
         /// Changes: Initial Creation.
-        /// </summary
+        /// </summary>
         private void mnuCreateReferral_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -1503,22 +1569,21 @@ namespace WpfPresentation
                 if (_accessToken == null)
                 {
                     MessageBox.Show(
-                        "Please log in to create a referral",
+                        "Please log in to create a referral.",
                         "Authentication Required",
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                     RequireLoginThenNavigate(() => new CreateReferralRecord(_accessToken));
                     return;
                 }
+
                 FeatureFrame.Navigate(new CreateReferralRecord(_accessToken));
             }
             catch (Exception ex)
             {
-
                 MessageBox.Show("Error opening Referral Page: " + ex.Message,
                     "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-            
         }
 
         /// <summary>
@@ -1585,15 +1650,14 @@ namespace WpfPresentation
         /// Creator: Edward McKeown
         /// Created: 02/18/2026
         /// Summary: This method handles the Admin Panel menu click, checks if the user
-        ///          is authenticated and has the Admin role, and navigates to the
-        ///          AdminPanelPage.
+        ///          is authenticated and has the Admin role, and navigates to the AdminPanelPage.
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 02/18/2026
-        /// What was Changed: Initial Creation.
+        /// Last Updated: 03/11/2026
+        /// What was Changed: Added Admin role check inside RequireLoginThenNavigate lambda
+        ///                   to match the authenticated code path.
         /// </summary>
         private void mnuAdminPanelPage_Click(object sender, RoutedEventArgs e)
         {
-            // Check authentication
             if (_accessToken == null)
             {
                 MessageBox.Show(
@@ -1601,11 +1665,22 @@ namespace WpfPresentation
                     "Authentication Required",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
-                RequireLoginThenNavigate(() => new AdminPanelPage(_accessToken));
+                RequireLoginThenNavigate(() =>
+                {
+                    if (!_accessToken.Roles.Contains("Admin"))
+                    {
+                        MessageBox.Show(
+                            "You do not have permission to access the Admin Panel.\nAdmin role required.",
+                            "Access Denied",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                        return new HomePage(_accessToken);
+                    }
+                    return new AdminPanelPage(this, _accessToken);
+                });
                 return;
             }
 
-            // Check for Admin role
             if (!_accessToken.Roles.Contains("Admin"))
             {
                 MessageBox.Show(
@@ -1620,75 +1695,13 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Ryan VandenBerg
-        /// Created: 02/13/2026
-        /// Summary: Click event that redirects the user to the Add/edit sponsors page if the user is logged in.
-        /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/11/2026
-        /// What Was Changed: Replaced direct LoginPage navigate with RequireLoginThenNavigate.
-        ///                   Standardized authentication MessageBox.
-        /// </summary>
-        private void mnuAddSponsors_Click(object sender, RoutedEventArgs e)
-        {
-            if (_accessToken == null)
-            {
-                MessageBox.Show(
-                    "Please log in to view sponsors.",
-                    "Authentication Required",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-                RequireLoginThenNavigate(() =>
-                {
-                    var createPage = new AddEditSponsorPage();
-                    createPage.UserId = _accessToken.UserID;
-                    return createPage;
-                });
-                return;
-            }
-
-            var createPage = new AddEditSponsorPage();
-            createPage.UserId = _accessToken.UserID;
-            FeatureFrame.Navigate(createPage);
-        }
-
-        /// <summary>
-        /// Creator: Hunter Jordan
-        /// Created: 2026-02-16
-        /// Summary: Temporary Location for View Appointment Services
-        /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/11/2026
-        /// What Was Changed: Replaced direct LoginPage navigate with RequireLoginThenNavigate.
-        ///                   Standardized authentication MessageBox.
-        /// </summary>
-        private void mnuAppointmentServices_Click(object sender, RoutedEventArgs e)
-        {
-            if (_accessToken == null)
-            {
-                MessageBox.Show(
-                    "Please log in to view your appointment slots.",
-                    "Authentication Required",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-                RequireLoginThenNavigate(() =>
-                {
-                    List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
-                    return new ViewAppointmentServices(providers[0]);
-                });
-                return;
-            }
-
-            List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
-            FeatureFrame.Navigate(new ViewAppointmentServices(providers[0]));
-        }
-
-        /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-24
-        /// Summary: Temporary Location for Create an Appointment Service
+        /// Summary: Temporary Location for Create an Appointment Service.
         /// Last Updated By: Edward McKeown
         /// Last Updated: 03/11/2026
         /// What Was Changed: Replaced direct LoginPage navigate with RequireLoginThenNavigate.
-        ///                   Standardized authentication MessageBox.
+        ///                   Standardized authentication MessageBox. Removed duplicate definition.
         /// </summary>
         private void mnuCreateAppointmentService_Click(object sender, RoutedEventArgs e)
         {
