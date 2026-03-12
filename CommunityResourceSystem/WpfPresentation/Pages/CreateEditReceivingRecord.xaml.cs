@@ -60,13 +60,14 @@ namespace WpfPresentation.Pages
             InitializeComponent();
 
             try {
-            _perishableBatches = _batchManager.GetAllPerishableBatches();
-            _items = _itemManager.GetAllItemIDs();
-            _users = _userManager.GetUsers();
+                _perishableBatches = _batchManager.GetAllPerishableBatches();
+                _items = _itemManager.GetAllItemIDs();
+                _users = _userManager.GetUsers();
             }
             catch (Exception ex)
             {
-                throw new Exception("Could not reach the database");
+                MessageBox.Show("Could not access database", ex.Message);
+                this.NavigationService.GoBack(); ;
             }
 
 
@@ -120,7 +121,10 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void EnableReadOnly()
         {
+
             // This sector disables the text input abilities and enables the viewing abilities, as well as ensuring the labels are collapsed.
+            txtDisplay_Text.Text = "File in Read Only Mode";
+
             try
             {
                 btn_Submit.Visibility = Visibility.Collapsed;
@@ -174,7 +178,8 @@ namespace WpfPresentation.Pages
             }
             catch (Exception ex)
             {
-                throw new Exception("Could not reach the database");
+                MessageBox.Show("Could not access database", ex.Message);
+                this.NavigationService.GoBack();
             }
         }
 
@@ -188,83 +193,86 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void EnableEdit()
         {
+            txtDisplay_Text.Text = "Leave default and/or blank to leave unchanged";
+
             try {
-            _perishableBatches = _batchManager.GetAllPerishableBatches();
-            _items = _itemManager.GetAllItemIDs();
-            _users = _userManager.GetUsers();
+                _perishableBatches = _batchManager.GetAllPerishableBatches();
+                _items = _itemManager.GetAllItemIDs();
+                _users = _userManager.GetUsers();
 
-            // This sector disables the viewing abilities and enables the text input abilities, as well as ensuring the labels are collapsed.
+                // This sector disables the viewing abilities and enables the text input abilities, as well as ensuring the labels are collapsed.
 
-            ReceivingRecordID_Display.Visibility = Visibility.Visible;
-            ReceivingRecordID_WarningLabel.Visibility = Visibility.Collapsed;
-            ReceivingRecordID_Display_Border.Visibility = Visibility.Visible;
-            ReceivingRecordID_Display.Text = _receivingRecord.ReceivingRecordID.ToString();
+                ReceivingRecordID_Display.Visibility = Visibility.Visible;
+                ReceivingRecordID_WarningLabel.Visibility = Visibility.Collapsed;
+                ReceivingRecordID_Display_Border.Visibility = Visibility.Visible;
+                ReceivingRecordID_Display.Text = _receivingRecord.ReceivingRecordID.ToString();
 
-            PerishableBatchID_Input.Visibility = Visibility.Visible;
-            PerishableBatchID_Display.Visibility = Visibility.Collapsed;
-            PerishableBatchID_Display_Border.Visibility = Visibility.Collapsed;
-            PerishableBatchID_WarningLabel.Visibility = Visibility.Collapsed;
-            foreach (var i in _perishableBatches)
-            {
-                PerishableBatchID_Input.Items.Add(i.PerishableBatchID);
-            }
-            PerishableBatchID_Input.IsTextSearchEnabled = true;
-            PerishableBatchID_Input.Text = _receivingRecord.PerishableBatchID.ToString();
+                PerishableBatchID_Input.Visibility = Visibility.Visible;
+                PerishableBatchID_Display.Visibility = Visibility.Collapsed;
+                PerishableBatchID_Display_Border.Visibility = Visibility.Collapsed;
+                PerishableBatchID_WarningLabel.Visibility = Visibility.Collapsed;
+                foreach (var i in _perishableBatches)
+                {
+                    PerishableBatchID_Input.Items.Add(i.PerishableBatchID);
+                }
+                PerishableBatchID_Input.IsTextSearchEnabled = true;
+                PerishableBatchID_Input.Text = _receivingRecord.PerishableBatchID.ToString();
 
-            ItemID_Input.Visibility = Visibility.Visible;
-            ItemID_Display.Visibility = Visibility.Collapsed;
-            ItemID_Display_Border.Visibility = Visibility.Collapsed;
-            ItemID_WarningLabel.Visibility = Visibility.Collapsed;
-            foreach (var i in _items)
-            {
-                ItemID_Input.Items.Add(i);
-            }
-            ItemID_Input.IsTextSearchEnabled = true;
-            ItemID_Input.Text = _receivingRecord.ItemID;
+                ItemID_Input.Visibility = Visibility.Visible;
+                ItemID_Display.Visibility = Visibility.Collapsed;
+                ItemID_Display_Border.Visibility = Visibility.Collapsed;
+                ItemID_WarningLabel.Visibility = Visibility.Collapsed;
+                foreach (var i in _items)
+                {
+                    ItemID_Input.Items.Add(i);
+                }
+                ItemID_Input.IsTextSearchEnabled = true;
+                ItemID_Input.Text = _receivingRecord.ItemID;
 
-            DonorID_Input.Visibility = Visibility.Visible;
-            DonorID_Display.Visibility = Visibility.Collapsed;
-            DonorID_Display_Border.Visibility = Visibility.Collapsed;
-            DonorID_WarningLabel.Visibility = Visibility.Collapsed;
-            foreach (var i in _users)
-            {
-                DonorID_Input.Items.Add(_userManager.GetUser(i.UserID).Email);
-            }
-            DonorID_Input.IsTextSearchEnabled = true;
-            DonorID_Input.Text = _userManager.GetUser(_receivingRecord.DonorID).Email;
+                DonorID_Input.Visibility = Visibility.Visible;
+                DonorID_Display.Visibility = Visibility.Collapsed;
+                DonorID_Display_Border.Visibility = Visibility.Collapsed;
+                DonorID_WarningLabel.Visibility = Visibility.Collapsed;
+                foreach (var i in _users)
+                {
+                    DonorID_Input.Items.Add(_userManager.GetUser(i.UserID).Email);
+                }
+                DonorID_Input.IsTextSearchEnabled = true;
+                DonorID_Input.Text = _userManager.GetUser(_receivingRecord.DonorID).Email;
 
-            ReceivingUserID_Input.Visibility = Visibility.Visible;
-            ReceivingUserID_Display.Visibility = Visibility.Collapsed;
-            ReceivingUserID_Display_Border.Visibility = Visibility.Collapsed;
-            ReceivingUserID_WarningLabel.Visibility = Visibility.Collapsed;
-            foreach (var i in _users)
-            {
-                ReceivingUserID_Input.Items.Add(_userManager.GetUser(i.UserID).Email);
-            }
-            ReceivingUserID_Input.IsTextSearchEnabled = true;
-            ReceivingUserID_Input.Text = _userManager.GetUser(_receivingRecord.ReceivingUserID).Email;
+                ReceivingUserID_Input.Visibility = Visibility.Visible;
+                ReceivingUserID_Display.Visibility = Visibility.Collapsed;
+                ReceivingUserID_Display_Border.Visibility = Visibility.Collapsed;
+                ReceivingUserID_WarningLabel.Visibility = Visibility.Collapsed;
+                foreach (var i in _users)
+                {
+                    ReceivingUserID_Input.Items.Add(_userManager.GetUser(i.UserID).Email);
+                }
+                ReceivingUserID_Input.IsTextSearchEnabled = true;
+                ReceivingUserID_Input.Text = _userManager.GetUser(_receivingRecord.ReceivingUserID).Email;
 
-            DateReceived_Input.Visibility = Visibility.Visible;
-            DateReceived_Display.Visibility = Visibility.Collapsed;
-            DateReceived_Display_Border.Visibility = Visibility.Collapsed;
-            DateReceived_WarningLabel.Visibility = Visibility.Collapsed;
-            DateReceived_Input.Text = _receivingRecord.DateReceived.ToString();
+                DateReceived_Input.Visibility = Visibility.Visible;
+                DateReceived_Display.Visibility = Visibility.Collapsed;
+                DateReceived_Display_Border.Visibility = Visibility.Collapsed;
+                DateReceived_WarningLabel.Visibility = Visibility.Collapsed;
+                DateReceived_Input.Text = _receivingRecord.DateReceived.ToString();
 
-            Notes_Input.Visibility = Visibility.Visible;
-            Notes_Display.Visibility = Visibility.Collapsed;
-            Notes_Display_Border.Visibility = Visibility.Collapsed;
-            Notes_WarningLabel.Visibility = Visibility.Collapsed;
-            Notes_Input.Text = _receivingRecord.Notes;
+                Notes_Input.Visibility = Visibility.Visible;
+                Notes_Display.Visibility = Visibility.Collapsed;
+                Notes_Display_Border.Visibility = Visibility.Collapsed;
+                Notes_WarningLabel.Visibility = Visibility.Collapsed;
+                Notes_Input.Text = _receivingRecord.Notes;
 
-            Unit_Input.Visibility = Visibility.Visible;
-            Unit_Display.Visibility = Visibility.Collapsed;
-            Unit_Display_Border.Visibility = Visibility.Collapsed;
-            Unit_WarningLabel.Visibility = Visibility.Collapsed;
-            Unit_Input.Text = _receivingRecord.Unit;
+                Unit_Input.Visibility = Visibility.Visible;
+                Unit_Display.Visibility = Visibility.Collapsed;
+                Unit_Display_Border.Visibility = Visibility.Collapsed;
+                Unit_WarningLabel.Visibility = Visibility.Collapsed;
+                Unit_Input.Text = _receivingRecord.Unit;
             }
             catch (Exception ex)
             {
-                throw new Exception("Could not reach the database");
+                MessageBox.Show("Could not access database", ex.Message);
+                this.NavigationService.GoBack();
             }
         }
 
@@ -279,6 +287,8 @@ namespace WpfPresentation.Pages
         private void EnableCreate()
         {
             // This sector disables the viewing abilities and enables the text input abilities, as well as ensuring the labels are collapsed.
+
+            txtDisplay_Text.Text = "Leave blank to leave unchanged";
 
             try {
             ReceivingRecordID_Display.Visibility = Visibility.Visible;
@@ -332,7 +342,7 @@ namespace WpfPresentation.Pages
             DateReceived_Display.Visibility = Visibility.Collapsed;
             DateReceived_Display_Border.Visibility = Visibility.Collapsed;
             DateReceived_WarningLabel.Visibility = Visibility.Collapsed;
-            DateReceived_Input.Text = _receivingRecord.DateReceived.ToString();
+            DateReceived_Input.Text = DateTime.Now.ToString();
 
             Notes_Input.Visibility = Visibility.Visible;
             Notes_Display.Visibility = Visibility.Collapsed;
@@ -348,7 +358,8 @@ namespace WpfPresentation.Pages
             }
             catch (Exception ex)
             {
-                throw new Exception("Could not reach the database");
+                MessageBox.Show("Could not access database", ex.Message);
+                this.NavigationService.GoBack();
             }
         }
 
@@ -366,8 +377,6 @@ namespace WpfPresentation.Pages
         {
             e.Handled = _numbersOnlyRegex.IsMatch(e.Text);
         }
-
-
         /// <summary>
         /// Creator: Caspian Wilson
         /// Created: 02/13/2026   
@@ -380,8 +389,6 @@ namespace WpfPresentation.Pages
         {
             
         }
-
-
         /// <summary>
         /// Creator: Caspian Wilson
         /// Created: 02/13/2026   
@@ -394,9 +401,6 @@ namespace WpfPresentation.Pages
         {
             
         }
-
-        
-
         /// <summary>
         /// Creator: Caspian Wilson
         /// Created: 02/13/2026   
@@ -409,8 +413,6 @@ namespace WpfPresentation.Pages
         {
             
         }
-
-
         /// <summary>
         /// Creator: Caspian Wilson
         /// Created: 02/13/2026   
@@ -423,7 +425,6 @@ namespace WpfPresentation.Pages
         {
            
         }
-
         /// <summary>
         /// Creator: Caspian Wilson
         /// Created: 02/13/2026   
@@ -436,7 +437,6 @@ namespace WpfPresentation.Pages
         {
             
         }
-
         /// <summary>
         /// Creator: Caspian Wilson
         /// Created: 02/13/2026   
@@ -453,7 +453,6 @@ namespace WpfPresentation.Pages
 
             }
         }
-
         /// <summary>
         /// Creator: Caspian Wilson
         /// Created: 02/13/2026   
@@ -470,13 +469,13 @@ namespace WpfPresentation.Pages
             {
                 
                 case "edit":
-                    if (ReceivingUserID_Input.Text.Equals(null))
+                    if (ReceivingUserID_Input.Text == null)
                     {
                         ReceivingUserID_WarningLabel.Visibility = Visibility.Visible;
                         MessageBox.Show("Receiving User ID: Input must not be null");
                         break;
                     }
-                    if (DonorID_Input.Text.Equals(null))
+                    if (DonorID_Input.Text == null)
                     {
                         DonorID_WarningLabel.Visibility = Visibility.Visible;
                         MessageBox.Show("Donor ID: Input must not be null");
@@ -488,7 +487,7 @@ namespace WpfPresentation.Pages
                         MessageBox.Show("Date Received: Input must not be null");
                         break;
                     }
-                    if (Unit_Input.Text.Equals(null))
+                    if (Unit_Input.Text == null)
                     {
                         DonorID_WarningLabel.Visibility = Visibility.Visible;
                         MessageBox.Show("Input must not be null");
@@ -502,10 +501,10 @@ namespace WpfPresentation.Pages
                     }
 
                     //Final Say
-                    if ((!ReceivingUserID_Input.SelectedItem.Equals(null)) &&
-                       (!DonorID_Input.SelectedItem.Equals(null)) &&
-                       (!DateReceived_Input.DisplayDate.Equals(null)) &&
-                       (!Unit_Input.Text.Equals(null)) &&
+                    if ((ReceivingUserID_Input.SelectedItem != null) &&
+                       (DonorID_Input.SelectedItem != null) &&
+                       (DateReceived_Input.DisplayDate != null) &&
+                       (Unit_Input.Text != null) &&
                        (!ReceivingUserID_Input.SelectedItem.Equals(DonorID_Input.SelectedItem)))
                     {
 
@@ -525,33 +524,35 @@ namespace WpfPresentation.Pages
                                 Notes_Input.Text,
                                 Unit_Input.Text);
                             MessageBox.Show("Updated");
-                        } catch (SqlException)
+                            this.NavigationService.GoBack();
+                        } catch (SqlException ex)
                         {
-                            throw;
+                            MessageBox.Show("Could not access database", ex.Message);
+                            this.NavigationService.GoBack();
                         }
                         }
                     break;
 
                 case "create":
-                    if (ReceivingUserID_Input.Text.Equals(null))
+                    if (ReceivingUserID_Input.Text == null)
                     {
                         ReceivingUserID_WarningLabel.Visibility = Visibility.Visible;
                         MessageBox.Show("Receiving User ID: Input must not be null");
                         break;
                     }
-                    if (DonorID_Input.Text.Equals(null))
+                    if (DonorID_Input.Text == null)
                     {
                         DonorID_WarningLabel.Visibility = Visibility.Visible;
                         MessageBox.Show("Donor ID: Input must not be null");
                         break;
                     }
-                    if (DateReceived_Input.DisplayDate.Equals(null))
+                    if (DateReceived_Input.DisplayDate == null)
                     {
                         DateReceived_WarningLabel.Visibility = Visibility.Visible;
                         MessageBox.Show("Date Received: Input must not be null");
                         break;
                     }
-                    if (Unit_Input.Text.Equals(null))
+                    if (Unit_Input.Text == null)
                     {
                         Unit_WarningLabel.Visibility = Visibility.Visible;
                         MessageBox.Show("Unit: Input must not be null");
@@ -565,10 +566,11 @@ namespace WpfPresentation.Pages
                     }
 
                     //Final Say
-                    if ((!ReceivingUserID_Input.SelectedItem.Equals(null)) &&
-                       (!DonorID_Input.SelectedItem.Equals(null)) &&
-                       (!DateReceived_Input.DisplayDate.Equals(null)) &&
-                       (!Unit_Input.Text.Equals(null)) &&
+                    try {
+                    if ((ReceivingUserID_Input.SelectedItem != null) &&
+                       (DonorID_Input.SelectedItem != null) &&
+                       (DateReceived_Input.DisplayDate != null) &&
+                       (Unit_Input.Text != null) &&
                        (!ReceivingUserID_Input.SelectedItem.Equals(DonorID_Input.SelectedItem)))
                     {
 
@@ -585,6 +587,13 @@ namespace WpfPresentation.Pages
                             Notes_Input.Text,
                             Unit_Input.Text);
                         MessageBox.Show("Created!");
+                            this.NavigationService.GoBack();
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Could not access database", ex.Message);
+                        this.NavigationService.GoBack();
                     }
                     break;
             }

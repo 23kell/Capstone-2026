@@ -35,7 +35,7 @@ public sealed class ReceivingRecordTests
     ///<summary>
     /// Creator: Caspian Wilson
     /// Created: 02/06/2026
-    /// Summary: Tests whether the Receiving Record updates properly. 
+    /// Summary: Positive Test: whether the Receiving Record updates properly.
     /// Last updated by: Caspian Wilson
     /// Last updated: 
     /// Changes: 
@@ -45,7 +45,7 @@ public sealed class ReceivingRecordTests
     {
         // arrange
         const int receivingRecordID = 7;
-        const int perishableBatchID = 3;
+        const int perishableBatchID = 10003;
         const string itemID = "Diamond Buzzsaw";
         const string donorID = "Nate";
         const string receivingUserID = "Nodosaurus";
@@ -61,11 +61,37 @@ public sealed class ReceivingRecordTests
         // assert
         Assert.AreEqual(expectedResult, actualResult);
     }
+    ///<summary>
+    /// Creator: Caspian Wilson
+    /// Created: 03/06/2026
+    /// Summary: Negative Test for Update Receiving Record
+    /// Last updated by: Caspian Wilson
+    /// Last updated: 03/06/2026
+    /// Changes: Initial Creation
+    /// </summary>
+    /// 
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ApplicationException))]
+    public void ReceivingRecordNotUpdatesProperly()
+    {
+        // arrange
+
+        int expectedresult = 0;
+        // act
+        int actualResult = _manager.EditReceivingRecord(3, 12, "", "", "", DateTime.Now, "", "");
+
+        // assert
+        Assert.AreEqual(expectedresult, actualResult);
+    }
+
+
 
     ///<summary>
     /// Creator: Caspian Wilson
     /// Created: 02/06/2026
-    /// Summary: Tests whether the Receiving Record creates properly. 
+    /// Summary: Positive Test: whether the Receiving Record creates properly. 
     /// Last updated by: Caspian Wilson
     /// Last updated: 
     /// Changes: 
@@ -74,7 +100,7 @@ public sealed class ReceivingRecordTests
     public void ReceivingRecordCanCreate()
     {
         // arrange
-        const int perishableBatchID = 5;
+        const int perishableBatchID = 10005;
         const string itemID = "Electrum";
         const string donorID = "Lorris";
         const string receivingUserID = "Ptertorra";
@@ -92,8 +118,63 @@ public sealed class ReceivingRecordTests
 
     ///<summary>
     /// Creator: Caspian Wilson
+    /// Created: 03/06/2026
+    /// Summary: Null Test for Insert Receiving Record
+    /// Last updated by: Caspian Wilson
+    /// Last updated: 03/06/2026
+    /// Changes: Initial Creation
+    /// </summary>
+
+
+    [TestMethod]
+    [ExpectedException(typeof(NullReferenceException))]
+    public void ReceivingRecordIsNotNull()
+    {
+        ReceivingRecord receivingRecord = null;
+        bool actualResult = true;
+
+        // assert
+        Assert.AreNotEqual(_manager.AddReceivingRecord(1, receivingRecord.ItemID, receivingRecord.ReceivingUserID, receivingRecord.DonorID, receivingRecord.DateReceived, receivingRecord.Notes, receivingRecord.Unit), actualResult);
+    }
+
+
+
+    ///<summary>
+    /// Creator: Caspian Wilson
+    /// Created: 03/06/2026
+    /// Summary: Negative Test for Insert Receiving Record
+    /// Last updated by: Caspian Wilson
+    /// Last updated: 03/06/2026
+    /// Changes: Initial Creation
+    /// </summary>
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ApplicationException))]
+    public void ReceivingRecordCanFail()
+
+    {
+        // arrange
+        const int perishableBatchID = 5;
+        const string itemID = null;
+        const string donorID = null;
+        const string receivingUserID = null;
+        DateTime dateReceived = new DateTime(1056, 02, 06);
+        const string notes = null;
+        const string unit = null;
+
+        // act
+        bool actualResult = _manager.AddReceivingRecord(perishableBatchID, null, null, null, dateReceived, null, null);
+
+        // assert
+        Assert.IsNull(actualResult);
+    }
+
+
+    ///<summary>
+    /// Creator: Caspian Wilson
     /// Created: 02/06/2026
-    /// Summary: Tests whether the Receiving Record selects properly. 
+    /// Summary: Positive Test: whether the Receiving Record selects properly. 
     /// Last updated by: Caspian Wilson
     /// Last updated: 
     /// Changes: 
@@ -101,20 +182,43 @@ public sealed class ReceivingRecordTests
     [TestMethod]
     public void ReceivingRecordCanSelect()
     {
-    // arrange
-    const string expected = "Silver Ingot";
+        // arrange
+        const string expected = "Silver Ingot";
 
-    // act
-    string actual = _manager.RetriveReceivingRecord(6).ItemID;
+        // act
+        string actual = _manager.RetriveReceivingRecord(6).ItemID;
 
-    // assert
-    Assert.AreEqual(expected, actual);
+        // assert
+        Assert.AreEqual(expected, actual);
     }
+
+
+    ///<summary>
+    /// Creator: Caspian Wilson
+    /// Created: 03/06/2026
+    /// Summary: Negative Test for Select Receiving Record
+    /// Last updated by: Caspian Wilson
+    /// Last updated: 03/06/2026
+    /// Changes: Initial Creation
+    /// </summary>
+    /// 
+
+    [TestMethod]
+    public void ReceivingRecordCanNotSelect()
+    {
+        // arrange
+        const string nope = "E";
+        const string expected = "Silver Ingot";
+        string actual = _manager.RetriveReceivingRecord(6).ItemID;
+
+        Assert.AreNotEqual(nope, actual);
+    }
+
 
     ///<summary>
     /// Creator: Caspian Wilson
     /// Created: 02/06/2026
-    /// Summary: Tests whether the Receiving Record gets lists properly. 
+    /// Summary: Positive Test: whether the Receiving Record gets lists properly. 
     /// Last updated by: Caspian Wilson
     /// Last updated: 
     /// Changes: 
@@ -133,6 +237,34 @@ public sealed class ReceivingRecordTests
         // assert
         Assert.AreEqual(expected, actual);
     }
+
+
+    ///<summary>
+    /// Creator: Caspian Wilson
+    /// Created: 03/06/2026
+    /// Summary: Null Test for Select All Receiving Records
+    /// Last updated by: Caspian Wilson
+    /// Last updated: 03/06/2026
+    /// Changes: Initial Creation
+    /// </summary>
+
+
+    [TestMethod]
+    [ExpectedException(typeof(NullReferenceException))]
+    public void ReceivingRecordCannotRetriveNullList()
+    {
+        // arrange
+        const string expected = "Silver Ingot";
+        List<ReceivingRecord> list = new List<ReceivingRecord>();
+
+        // act
+        list = null;
+        string actual = list[1].ItemID;
+
+        // assert
+        Assert.IsNull(actual);
+    }
+
 }
 
 

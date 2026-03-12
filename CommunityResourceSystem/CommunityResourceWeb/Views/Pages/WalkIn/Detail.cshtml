@@ -1,0 +1,393 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/07/2026
+    Summary:        MVC Razor view for the Walk-In Period detail page. Read-only view
+                    implementing CRS-SP-16. Model is the WalkInPeriod domain object.
+                    Shows capacity bar, Before/During/After instruction cards, access
+                    methods, and eligibility. Authorized users see Edit, Close Early,
+                    and Reactivate action buttons.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/07/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model DataDomain.WalkInPeriod
+@{
+    ViewData["Title"] = Model?.ServiceName ?? "Walk-In Detail";
+    ViewData["ActivePage"] = "WalkIn";
+    var canManage = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider");
+    var capPct = Model != null ? Math.Min(Model.CapacityPercentage, 100) : 0;
+    var barColor = capPct >= 100 ? "#EF4444" : capPct >= 80 ? "#F59E0B" : "#10B981";
+}
+
+@section Styles {
+    <style>
+        .detail-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .detail-section-header {
+            background: #FFF3E0;
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            color: #7C4700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #FFD8A8;
+        }
+
+            .detail-section-header i {
+                color: #E8941A;
+            }
+
+        .detail-section-body {
+            padding: 14px 18px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--crs-muted);
+            margin-bottom: 2px;
+        }
+
+        .field-value {
+            font-size: 14px;
+            color: var(--crs-dark);
+            margin-bottom: 12px;
+        }
+
+        .expect-card {
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .expect-card-header {
+            padding: 8px 14px;
+            font-weight: 700;
+            font-size: 12px;
+            color: white;
+        }
+
+        .expect-card-body {
+            padding: 12px 14px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .cap-bar-wrap {
+            background: #F0F2F5;
+            border-radius: 6px;
+            height: 12px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .cap-bar {
+            height: 100%;
+            border-radius: 6px;
+        }
+
+        .check-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            margin-right: 16px;
+        }
+
+        .bi-check-circle-fill {
+            color: #10B981;
+        }
+
+        .bi-x-circle-fill {
+            color: #EF4444;
+        }
+    </style>
+}
+
+@if (Model == null)
+{
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle me-2"></i>Walk-in period not found.
+        <a asp-controller="WalkIn" asp-action="Index" class="ms-2">← Back to list</a>
+    </div>
+    return;
+}
+
+@{
+    var badgeBg = Model.CapacityStatus switch
+    {
+        "AT CAPACITY" => "#FEE2E2",
+        "NEAR CAPACITY" => "#FEF3C7",
+        "ACTIVE NOW" => "#D1FAE5",
+        "UPCOMING" => "#DBEAFE",
+        _ => "#F3F4F6"
+    };
+    var badgeFg = Model.CapacityStatus switch
+    {
+        "AT CAPACITY" => "#991B1B",
+        "NEAR CAPACITY" => "#92400E",
+        "ACTIVE NOW" => "#065F46",
+        "UPCOMING" => "#1E40AF",
+        _ => "#6B7280"
+    };
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="WalkIn" asp-action="Index"
+                       asp-route-providerId="@Model.ProviderID">Walk-In Periods</a>
+                </li>
+                <li class="breadcrumb-item active">@Model.ServiceName</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">@Model.ServiceName</h1>
+        <p class="page-subtitle">
+            <span class="px-2 py-1 rounded-pill fw-bold"
+                  style="font-size:11px; background:@badgeBg; color:@badgeFg;">
+                <i class="bi bi-circle-fill me-1" style="font-size:7px;"></i>@Model.CapacityStatus
+            </span>
+            <span class="ms-3" style="font-size:12.5px; color:var(--crs-muted);">ID: @Model.PeriodID</span>
+        </p>
+    </div>
+    @if (canManage)
+    {
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-controller="WalkIn" asp-action="Edit" asp-route-id="@Model.PeriodID"
+               class="btn btn-crs-outline btn-sm">
+                <i class="bi bi-pencil me-1"></i>Edit
+            </a>
+            @if (Model.Active)
+            {
+                <form asp-controller="WalkIn" asp-action="CloseEarly" asp-route-id="@Model.PeriodID"
+                      method="post"
+                      onsubmit="return confirm('Close this walk-in period early? This will deactivate it immediately.')">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-door-closed me-1"></i>Close Early
+                    </button>
+                </form>
+            }
+            else
+            {
+                <form asp-controller="WalkIn" asp-action="Activate" asp-route-id="@Model.PeriodID"
+                      method="post"
+                      onsubmit="return confirm('Reactivate this walk-in period?')">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-sm btn-outline-success">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Reactivate
+                    </button>
+                </form>
+            }
+        </div>
+    }
+</div>
+
+<!-- Flash Messages -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-3">
+    <!-- Left Column -->
+    <div class="col-lg-7">
+
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-calendar3"></i> Schedule & Location</div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="field-label">Service Date</p>
+                        <p class="field-value">@Model.ServiceDate.ToString("dddd, MMMM d, yyyy")</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Time</p>
+                        <p class="field-value">
+                            @Model.FormattedTimeRange
+                            <span style="color:var(--crs-muted); font-size:12px;">
+                                (@((int)Model.Duration.TotalHours)h @Model.Duration.Minutes m)
+                            </span>
+                        </p>
+                    </div>
+                    <div class="col-12">
+                        <p class="field-label">Location</p>
+                        <p class="field-value">@Model.AppointmentLocation</p>
+                    </div>
+                    <div class="col-sm-4"><p class="field-label">City</p><p class="field-value">@Model.City</p></div>
+                    <div class="col-sm-4"><p class="field-label">State</p><p class="field-value">@Model.State</p></div>
+                    <div class="col-sm-4"><p class="field-label">Zip</p><p class="field-value">@Model.ZipCode</p></div>
+                    @if (!string.IsNullOrWhiteSpace(Model.RecurringSchedule))
+                    {
+                        <div class="col-12">
+                            <p class="field-label">Recurring Schedule</p>
+                            <p class="field-value">@Model.RecurringSchedule</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-people"></i> Capacity Status</div>
+            <div class="detail-section-body">
+                <div class="d-flex justify-content-between mb-1" style="font-size:13px;">
+                    <span><strong>@Model.CurrentClients</strong> / @Model.MaxCapacity clients</span>
+                    <span style="color:var(--crs-muted);">@Model.AvailableSpots spot@(Model.AvailableSpots != 1 ? "s" : "") available</span>
+                </div>
+                <div class="cap-bar-wrap">
+                    <div class="cap-bar" style="width:@capPct%; background:@barColor;"></div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-sm-4">
+                        <p class="field-label">Simultaneous</p>
+                        <p class="field-value">@Model.SimultaneousClients</p>
+                    </div>
+                    <div class="col-sm-4">
+                        <p class="field-label">Urgency</p>
+                        <p class="field-value">@Model.UrgencyLevel</p>
+                    </div>
+                    <div class="col-sm-4">
+                        <p class="field-label">Total Served</p>
+                        <p class="field-value">@Model.TotalClientsServed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-briefcase"></i> Service Details</div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="field-label">Walk-in Service Type</p>
+                        <p class="field-value">@Model.WalkInServiceType</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Phone</p>
+                        <p class="field-value"><a href="tel:@Model.Phone">@Model.Phone</a></p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Email</p>
+                        <p class="field-value"><a href="mailto:@Model.Email">@Model.Email</a></p>
+                    </div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.ServiceDescription))
+                {
+                    <p class="field-label">Description</p>
+                    <p style="font-size:14px; line-height:1.6; margin:0;">@Model.ServiceDescription</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-lg-5">
+
+        <!-- What to Expect -->
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-info-circle"></i> What to Expect</div>
+            <div class="detail-section-body">
+                <div class="d-flex flex-column gap-2">
+                    @if (!string.IsNullOrWhiteSpace(Model.BeforeInstructions))
+                    {
+                        <div class="expect-card">
+                            <div class="expect-card-header" style="background:#3B82F6;">
+                                <i class="bi bi-arrow-right-circle me-1"></i> Before
+                            </div>
+                            <div class="expect-card-body">
+                                @foreach (var line in Model.BeforeInstructions.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                                {
+                                    <div class="mb-1">• @line.Trim()</div>
+                                }
+                            </div>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.DuringInstructions))
+                    {
+                        <div class="expect-card">
+                            <div class="expect-card-header" style="background:#10B981;">
+                                <i class="bi bi-play-circle me-1"></i> During
+                            </div>
+                            <div class="expect-card-body">
+                                @foreach (var line in Model.DuringInstructions.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                                {
+                                    <div class="mb-1">• @line.Trim()</div>
+                                }
+                            </div>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.AfterInstructions))
+                    {
+                        <div class="expect-card">
+                            <div class="expect-card-header" style="background:#8B5CF6;">
+                                <i class="bi bi-check-circle me-1"></i> After
+                            </div>
+                            <div class="expect-card-body">
+                                @foreach (var line in Model.AfterInstructions.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                                {
+                                    <div class="mb-1">• @line.Trim()</div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-door-open"></i> Access Methods</div>
+            <div class="detail-section-body">
+                <div class="check-item"><i class="bi bi-@(Model.OnlineBooking ? "check-circle-fill" : "x-circle-fill")"></i> Online Booking</div>
+                <div class="check-item"><i class="bi bi-@(Model.PhoneCheckIn ? "check-circle-fill" : "x-circle-fill")"></i> Phone Check-in</div>
+                <div class="check-item"><i class="bi bi-@(Model.OnlineQueueSystem ? "check-circle-fill" : "x-circle-fill")"></i> Online Queue</div>
+                @if (!string.IsNullOrWhiteSpace(Model.RecommendedArrivalWindow))
+                {
+                    <p class="field-label mt-3">Recommended Arrival</p>
+                    <p class="field-value">@Model.RecommendedArrivalWindow</p>
+                }
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.EligibilityRequirements))
+        {
+            <div class="detail-section">
+                <div class="detail-section-header"><i class="bi bi-person-check"></i> Eligibility Requirements</div>
+                <div class="detail-section-body">
+                    @foreach (var req in Model.EligibilityRequirements.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        <div class="check-item mb-1"><i class="bi bi-check-circle-fill"></i> @req.Trim()</div>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.SpecialRequirements))
+        {
+            <div class="detail-section">
+                <div class="detail-section-header"><i class="bi bi-clipboard-check"></i> Special Requirements</div>
+                <div class="detail-section-body" style="font-size:13.5px; line-height:1.55;">
+                    @Model.SpecialRequirements
+                </div>
+            </div>
+        }
+    </div>
+</div>

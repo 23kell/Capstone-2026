@@ -249,16 +249,19 @@ namespace DataAccessLayer
                 {
                     while (reader.Read())
                     {
-                        batch = new PerishableBatch()
+                        if (!results.ContainsKey(reader.GetInt32(0)))
                         {
-                            PerishableLocationID = reader.GetInt32(0),
-                            PerishableItemTypeID = reader.GetString(1),
-                            ItemCount = reader.GetInt32(2),
-                            Weight = reader.GetDecimal(3),
-                            ExpirationDate = reader.GetDateTime(4),
+                            batch = new PerishableBatch()
+                            {
+                                PerishableLocationID = reader.GetInt32(0),
+                                PerishableItemTypeID = reader.GetString(1),
+                                ItemCount = reader.GetInt32(2),
+                                Weight = reader.GetDecimal(3),
+                                ExpirationDate = reader.GetDateTime(4),
 
-                        };
-                        results.Add(batch.PerishableLocationID, batch);
+                            };
+                            results.Add(batch.PerishableLocationID, batch);
+                        }
                     }
                 }
             }

@@ -13,8 +13,8 @@ Last Updated:		2/26/2026
 Last Change:		Date of Creation
 </Summary>
 */
-print 'CASPIAN WILSON'
-print 'Perishable Batch section'
+print '' print '*** CASPIAN WILSON'
+print '' print '*** Perishable Batch section'
 print '' print '*** Using database communityDb ***'
 GO
 USE [communityDb]
@@ -31,7 +31,9 @@ INSERT INTO [dbo].[ItemType]
 		)
 	VALUES
 		('Hammer', 'Tool for hitting in nails and other items', ''),
-		('Pickaxe', 'Tool for mining stone', '')
+		('Pickaxe', 'Tool for mining stone', ''),
+		('Flesh', 'Not edible, will give you disease', '')
+		
 GO
 
 print '' print '*** inserting sample Item Location Types'
@@ -61,8 +63,8 @@ INSERT INTO [dbo].[Item]
 		[ItemImage]		
 		)
 	VALUES
-		('Ball Peen Hammer', 10001, 6.2, 0, 'Hammer', 98.2, 1, 0, null),
-		('Steel Pickaxe', 10000, 15.1, 0, 'Pickaxe', 17.7, 2, 1, null)
+		('Ball Peen Hammer', null , 6.2, 0, 'Hammer', 98.2, 1, 0, null),
+		('Steel Pickaxe', null, 15.1, 0, 'Pickaxe', 17.7, 2, 1, null)
 GO
 
 
@@ -137,6 +139,37 @@ GO
 */
 
 
+
+/*
+Originally Written by Hunter Jordan, Edited by Caspian Wilson
+*/
+print '' print '*** adding to the PerishableLocationType Table ***'
+GO
+INSERT INTO [dbo].[PerishableLocationType]
+	([PerishableLocationTypeID],[Description])
+VALUES
+	('Deep Freezer',''),
+	('Fridgid Fridge',''),
+	('Super Fridge',''),
+	('Great Freezer','')
+GO
+
+/*
+Originally Written by Hunter Jordan, Edited by Caspian Wilson
+*/
+print '' print '*** inserting sample Perishable Locations for Batches'
+GO
+INSERT INTO [dbo].[PerishableLocation]
+	([PerishableLocationTypeID],[IsFull],[MaxWeight],[StorageSize],[Active])
+VALUES
+	('Deep Freezer ',0,1280,60,1),
+	('Fridgid Fridge',0,640,120,0),
+	('Super Fridge',0,640,300,0),
+	('Great Freezer',0,320,160,1)
+GO
+
+
+
 print '' print '*** inserting sample Perishable Batches'
 GO
 INSERT INTO [dbo].[PerishableBatch]
@@ -152,10 +185,10 @@ INSERT INTO [dbo].[PerishableBatch]
 		[Active]				
 		)
 	VALUES
-		('Meat', 10002, 8, 'Various Strips of murdered Cow Flesh', '12-10-26', GETDATE(), 98.3, 1, 1), 
-		('Fruit', 10001, 5, 'Dragon Fruits, assorted', '09-10-27', '04-08-25', 14.2, 0, 1), 
-		('Vegetables', 10003, 3, 'Weird Green Vegetable that glows in the dark', '07-12-26', '07-14-24', 7.2, 0, 1),
-		('Vegetables', 10004, 69, 'Trolololololol', '04-20-69', '06-07-69', 6.9, 1, 0) 
+		('Meat', 10003, 8, 'Various Strips of murdered Cow Flesh', '12-10-26', GETDATE(), 98.3, 1, 1), 
+		('Fruit', 10004, 5, 'Dragon Fruits, assorted', '09-10-27', '04-08-25', 14.2, 0, 1), 
+		('Vegetables', 10005, 3, 'Weird Green Vegetable that glows in the dark', '07-12-26', '07-14-24', 7.2, 0, 1),
+		('Vegetables', 10006, 69, 'Trolololololol', '04-20-69', '06-07-69', 6.9, 1, 0) 
 GO
 
 print '' print '*** create procedure sp_select_all_perishablebatchs'
@@ -175,15 +208,5 @@ AS
 	END
 GO
 
-
-
-
-
-
-
-
-
-
-
-
-
+print '' print '*** End of Perishable Batch section'
+GO

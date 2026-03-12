@@ -128,6 +128,7 @@ namespace WpfPresentation.Pages
                 NavigationService.Navigate(new SponsorDetailPage(selectedItem.SponsorID));
             }
         }
+
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 01/31/2026
