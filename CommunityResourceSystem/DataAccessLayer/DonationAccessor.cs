@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 using DataAccessInterfaces;
 using DataDomain;
 using Microsoft.Data.SqlClient;
@@ -16,8 +12,8 @@ namespace DataAccessLayer
     /// Summary: This class provides database access functionality for donation-related operations,
     ///          including creating, updating, deleting, and retrieving donations and donation lines.
     /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/03/2026
-    /// What Was Changed: Added documentation summary.
+    /// Last Updated: 02/24/2026
+    /// What Was Changed: Fixed all methods to match SQL stored procedure signatures and IDonationAccessor interface.
     /// </summary>
     public class DonationAccessor : IDonationAccessor
     {
@@ -25,16 +21,16 @@ namespace DataAccessLayer
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: This method deactivates a donation from the database by executing the
-        ///          sp_delete_donation_by_id stored procedure instead of hard deletion.
+        ///          sp_soft_delete_donation stored procedure instead of hard deletion.
         /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Updated documentation and renamed from sp_deactivate_donation_by_id to sp_delete_donation_by_id.
+        /// Last Updated: 02/24/2026
+        /// What Was Changed: Fixed stored procedure name to match SQL (sp_soft_delete_donation).
         /// </summary>
         public int DeleteDonation(string donationID)
         {
             int rows = 0;
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_delete_donation_by_id";
+            var cmdText = "sp_soft_delete_donation";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.Parameters.
@@ -135,10 +131,11 @@ namespace DataAccessLayer
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: This method inserts a new donation into the database by executing the
-        ///          sp_insert_donation stored procedure.
+        ///          sp_insert_donation stored procedure. Updated to match the SQL SP signature
+        ///          with Status, HandoffType, and Notes parameters.
         /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Updated documentation and fixed nullability warnings.
+        /// Last Updated: 02/24/2026
+        /// What Was Changed: Added Status, HandoffType, and Notes parameters to match SQL SP.
         /// </summary>
         public string InsertDonation(Donation donation)
         {
@@ -159,12 +156,21 @@ namespace DataAccessLayer
                 Add("@DonationDate", System.Data.SqlDbType.Date);
             cmd.Parameters.
                 Add("@ProviderID", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@Status", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@HandoffType", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@Notes", System.Data.SqlDbType.Text);
             cmd.Parameters["@DonationID"].Value = donation.DonationID;
             cmd.Parameters["@UserID"].Value = donation.UserID;
             cmd.Parameters["@Email"].Value = donation.Email;
-            cmd.Parameters["@DonationDescription"].Value = donation.DonationDescription;
+            cmd.Parameters["@DonationDescription"].Value = (object)donation.DonationDescription ?? DBNull.Value;
             cmd.Parameters["@DonationDate"].Value = donation.DonationDate;
             cmd.Parameters["@ProviderID"].Value = (object)donation.ProviderID ?? DBNull.Value;
+            cmd.Parameters["@Status"].Value = donation.Status ?? "Pending";
+            cmd.Parameters["@HandoffType"].Value = donation.HandoffType ?? "Drop-off";
+            cmd.Parameters["@Notes"].Value = (object)donation.Notes ?? DBNull.Value;
 
             try
             {
@@ -186,18 +192,21 @@ namespace DataAccessLayer
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: This method inserts a new donation with explicit parameters by executing the
-        ///          sp_insert_donation_v2 stored procedure and returns the generated donation ID.
+        ///          sp_insert_donation stored procedure and returns the generated donation ID.
+        ///          Updated to include the handoffType parameter to match the interface.
         /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Updated documentation and fixed nullability warnings.
+        /// Last Updated: 02/24/2026
+        /// What Was Changed: Added handoffType parameter and fixed to use sp_insert_donation with all required params.
         /// </summary>
-        public string InsertDonationByUserID(string userId, string Email, string description, DateTime donationDate, string providerID)
+        public string InsertDonationByUserID(string userId, string Email, string description, DateTime donationDate, string providerID, string handoffType)
         {
             string newID = "DON-" + Guid.NewGuid().ToString();
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_insert_donation_v2";
+            var cmdText = "sp_insert_donation";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.
+                Add("@DonationID", System.Data.SqlDbType.NVarChar, 50);
             cmd.Parameters.
                 Add("@UserID", System.Data.SqlDbType.NVarChar, 50);
             cmd.Parameters.
@@ -208,16 +217,30 @@ namespace DataAccessLayer
                 Add("@DonationDate", System.Data.SqlDbType.Date);
             cmd.Parameters.
                 Add("@ProviderID", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@Status", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@HandoffType", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@Notes", System.Data.SqlDbType.Text);
+            cmd.Parameters["@DonationID"].Value = newID;
             cmd.Parameters["@UserID"].Value = userId;
             cmd.Parameters["@Email"].Value = Email;
-            cmd.Parameters["@DonationDescription"].Value = description;
+            cmd.Parameters["@DonationDescription"].Value = (object)description ?? DBNull.Value;
             cmd.Parameters["@DonationDate"].Value = donationDate;
-            cmd.Parameters["@ProviderID"].Value = providerID;
+            cmd.Parameters["@ProviderID"].Value = (object)providerID ?? DBNull.Value;
+            cmd.Parameters["@Status"].Value = "Pending";
+            cmd.Parameters["@HandoffType"].Value = handoffType ?? "Drop-off";
+            cmd.Parameters["@Notes"].Value = DBNull.Value;
 
             try
             {
                 conn.Open();
-                newID = cmd.ExecuteScalar().ToString();
+                var result = cmd.ExecuteScalar();
+                if (result != null)
+                {
+                    newID = result.ToString();
+                }
             }
             catch (Exception ex)
             {
@@ -234,10 +257,10 @@ namespace DataAccessLayer
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: This method inserts a new donation line into the database by executing the
-        ///          sp_insert_donationline stored procedure.
+        ///          sp_insert_donationline stored procedure. Updated to include Notes parameter.
         /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Updated documentation and fixed nullability warnings.
+        /// Last Updated: 02/24/2026
+        /// What Was Changed: Added Notes parameter to match SQL SP signature.
         /// </summary>
         public int InsertDonationByUserIDLine(DonationLine donationLine)
         {
@@ -254,10 +277,13 @@ namespace DataAccessLayer
                 Add("@LineDescription", System.Data.SqlDbType.NVarChar, 500);
             cmd.Parameters.
                 Add("@Perishable", System.Data.SqlDbType.Bit);
+            cmd.Parameters.
+                Add("@Notes", System.Data.SqlDbType.Text);
             cmd.Parameters["@DonationID"].Value = donationLine.DonationID;
             cmd.Parameters["@ItemQuantity"].Value = donationLine.ItemQuantity;
-            cmd.Parameters["@LineDescription"].Value = donationLine.LineDescription;
+            cmd.Parameters["@LineDescription"].Value = (object)donationLine.LineDescription ?? DBNull.Value;
             cmd.Parameters["@Perishable"].Value = donationLine.Perishable;
+            cmd.Parameters["@Notes"].Value = (object)donationLine.Notes ?? DBNull.Value;
 
             try
             {
@@ -288,7 +314,7 @@ namespace DataAccessLayer
         {
             UserDonationStats stats = new UserDonationStats();
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_select_aggregated_donation_value_by_userID";
+            var cmdText = "sp_select_aggregated_donation_value_by_userid";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.Parameters.
@@ -322,16 +348,16 @@ namespace DataAccessLayer
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: This method retrieves a donation by its ID from the database by executing the
-        ///          sp_select_donation_by_donationid stored procedure.
+        ///          sp_select_donation_by_id stored procedure.
         /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Updated documentation and fixed nullability warnings.
+        /// Last Updated: 02/24/2026
+        /// What Was Changed: Fixed SP name and added Status/HandoffType column reading at indices 9 and 10.
         /// </summary>
         public Donation? SelectDonationByDonationID(string donationID)
         {
             Donation donation = null;
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_select_donation_by_donationid";
+            var cmdText = "sp_select_donation_by_id";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.Parameters.
@@ -344,18 +370,7 @@ namespace DataAccessLayer
                 var reader = cmd.ExecuteReader();
                 if (reader.Read())
                 {
-                    donation = new Donation()
-                    {
-                        DonationID = reader.GetString(0),
-                        UserID = reader.GetString(1),
-                        Email = reader.GetString(2),
-                        GivenName = reader.IsDBNull(3) ? null : reader.GetString(3),
-                        FamilyName = reader.IsDBNull(4) ? null : reader.GetString(4),
-                        DonationDescription = reader.IsDBNull(5) ? null : reader.GetString(5),
-                        DonationDate = GetSafeDateTime(reader, 6),
-                        Active = GetSafeBoolean(reader, 7),
-                        ProviderID = reader.IsDBNull(8) ? null : reader.GetString(8)
-                    };
+                    donation = ReadDonationFromReader(reader);
                 }
             }
             catch (Exception ex)
@@ -375,8 +390,8 @@ namespace DataAccessLayer
         /// Summary: This method retrieves all donations from the database by executing the
         ///          sp_select_all_donations stored procedure.
         /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Updated documentation and fixed nullability warnings.
+        /// Last Updated: 02/24/2026
+        /// What Was Changed: Added Status/HandoffType column reading at indices 9 and 10.
         /// </summary>
         public List<Donation> SelectAllDonations()
         {
@@ -392,18 +407,7 @@ namespace DataAccessLayer
                 var reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
-                    donations.Add(new Donation()
-                    {
-                        DonationID = reader.GetString(0),
-                        UserID = reader.GetString(1),
-                        Email = reader.GetString(2),
-                        GivenName = reader.IsDBNull(3) ? null : reader.GetString(3),
-                        FamilyName = reader.IsDBNull(4) ? null : reader.GetString(4),
-                        DonationDescription = reader.IsDBNull(5) ? null : reader.GetString(5),
-                        DonationDate = GetSafeDateTime(reader, 6),
-                        Active = GetSafeBoolean(reader, 7),
-                        ProviderID = reader.IsDBNull(8) ? null : reader.GetString(8)
-                    });
+                    donations.Add(ReadDonationFromReader(reader));
                 }
             }
             catch (Exception ex)
@@ -423,8 +427,8 @@ namespace DataAccessLayer
         /// Summary: This method retrieves all donations for a specific user by executing the
         ///          sp_select_donations_by_user stored procedure.
         /// Last updated by: Yahya Halim
-        /// Last updated: 02/03/2026
-        /// Changes: Updated documentation and fixed nullability warnings.
+        /// Last updated: 02/24/2026
+        /// Changes: Added Status/HandoffType column reading at indices 9 and 10.
         /// </summary>
         public List<Donation> SelectDonationsByUserID(string userID)
         {
@@ -443,18 +447,7 @@ namespace DataAccessLayer
                 var reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
-                    donations.Add(new Donation()
-                    {
-                        DonationID = reader.GetString(0),
-                        UserID = reader.GetString(1),
-                        Email = reader.GetString(2),
-                        GivenName = reader.IsDBNull(3) ? null : reader.GetString(3),
-                        FamilyName = reader.IsDBNull(4) ? null : reader.GetString(4),
-                        DonationDescription = reader.IsDBNull(5) ? null : reader.GetString(5),
-                        DonationDate = GetSafeDateTime(reader, 6),
-                        Active = GetSafeBoolean(reader, 7),
-                        ProviderID = reader.IsDBNull(8) ? null : reader.GetString(8)
-                    });
+                    donations.Add(ReadDonationFromReader(reader));
                 }
             }
             catch (Exception ex)
@@ -473,9 +466,9 @@ namespace DataAccessLayer
         /// Created: 02/02/2026
         /// Summary: This method retrieves all donations for a specific user with a specific email by executing the
         ///          sp_select_donations_by_user_email stored procedure.
-        /// Last updated by: 
-        /// Last updated: 
-        /// Changes: Initial Creation
+        /// Last updated by: Yahya Halim
+        /// Last updated: 02/24/2026
+        /// Changes: Added Status/HandoffType column reading at indices 9 and 10.
         /// </summary>
         /// <param name="userID">The ID of the user to get donations for</param>
         /// <param name="Email">The email of the user to get donations for</param>
@@ -500,18 +493,7 @@ namespace DataAccessLayer
                 var reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
-                    donations.Add(new Donation()
-                    {
-                        DonationID = reader.GetString(0),
-                        UserID = reader.GetString(1),
-                        Email = reader.GetString(2),
-                        GivenName = reader.IsDBNull(3) ? null : reader.GetString(3),
-                        FamilyName = reader.IsDBNull(4) ? null : reader.GetString(4),
-                        DonationDescription = reader.IsDBNull(5) ? null : reader.GetString(5),
-                        DonationDate = GetSafeDateTime(reader, 6),
-                        Active = GetSafeBoolean(reader, 7),
-                        ProviderID = reader.IsDBNull(8) ? null : reader.GetString(8)
-                    });
+                    donations.Add(ReadDonationFromReader(reader));
                 }
             }
             catch (Exception ex)
@@ -531,8 +513,8 @@ namespace DataAccessLayer
         /// Summary: This method retrieves all donation lines for a specific donation by executing the
         ///          sp_select_donationlines_by_donationid stored procedure.
         /// Last updated by: Yahya Halim
-        /// Last updated: 02/03/2026
-        /// Changes: Updated documentation and fixed nullability warnings.
+        /// Last updated: 02/24/2026
+        /// Changes: Updated to read all 9 columns returned by the SP (including CreatedAt, UpdatedAt, Notes).
         /// </summary>
         public List<DonationLine> SelectDonationLinesByDonationID(string donationID)
         {
@@ -553,12 +535,15 @@ namespace DataAccessLayer
                 {
                     donationLines.Add(new DonationLine()
                     {
-                        DonationLineID = reader.GetInt32(0),
-                        DonationID = reader.GetString(1),
-                        ItemQuantity = reader.GetInt32(2),
-                        LineDescription = reader.IsDBNull(3) ? null : reader.GetString(3),
-                        Perishable = reader.GetBoolean(4),
-                        Active = GetSafeBoolean(reader, 5)
+                        DonationLineID = reader.GetInt32(0),    // DonationLineID
+                        DonationID = reader.GetString(1),       // DonationID
+                        ItemQuantity = reader.GetInt32(2),      // ItemQuantity
+                        LineDescription = reader.IsDBNull(3) ? null : reader.GetString(3), // LineDescription
+                        Perishable = reader.GetBoolean(4),      // Perishable
+                        Active = GetSafeBoolean(reader, 5),     // Active
+                        // Index 6 = CreatedAt (not mapped to domain)
+                        // Index 7 = UpdatedAt (not mapped to domain)
+                        Notes = reader.IsDBNull(8) ? null : reader.GetValue(8).ToString() // Notes (text type)
                     });
                 }
             }
@@ -608,7 +593,7 @@ namespace DataAccessLayer
             cmd.Parameters["@DonationID"].Value = donationID;
             cmd.Parameters["@Email"].Value = Email;
             cmd.Parameters["@UserID"].Value = userID;
-            cmd.Parameters["@OldDescription"].Value = oldDescription;
+            cmd.Parameters["@OldDescription"].Value = (object)oldDescription ?? DBNull.Value;
             cmd.Parameters["@NewDescription"].Value = newDescription;
 
             try
@@ -632,9 +617,9 @@ namespace DataAccessLayer
         /// Created: 02/02/2026
         /// Summary: This method updates an existing donation line in the database by executing the
         ///          sp_update_donationline stored procedure.
-        /// Last updated by: 
-        /// Last updated: 
-        /// Changes: Initial Creation
+        /// Last updated by: Yahya Halim
+        /// Last updated: 02/24/2026
+        /// Changes: Fixed parameters to match SQL SP signature with optimistic concurrency (old + new values).
         /// </summary>
         /// <param name="oldLine">The original donation line</param>
         /// <param name="newLine">The updated donation line</param>
@@ -646,21 +631,49 @@ namespace DataAccessLayer
             var cmdText = "sp_update_donationline";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            // Record Search Key
             cmd.Parameters.
                 Add("@DonationLineID", System.Data.SqlDbType.Int);
-            cmd.Parameters.
-                Add("@DonationID", System.Data.SqlDbType.NVarChar, 50);
+
+            // Existing (old) Values for optimistic concurrency
             cmd.Parameters.
                 Add("@ItemQuantity", System.Data.SqlDbType.Int);
             cmd.Parameters.
                 Add("@LineDescription", System.Data.SqlDbType.NVarChar, 500);
             cmd.Parameters.
                 Add("@Perishable", System.Data.SqlDbType.Bit);
-            cmd.Parameters["@DonationLineID"].Value = newLine.DonationLineID;
-            cmd.Parameters["@DonationID"].Value = newLine.DonationID;
-            cmd.Parameters["@ItemQuantity"].Value = newLine.ItemQuantity;
-            cmd.Parameters["@LineDescription"].Value = newLine.LineDescription;
-            cmd.Parameters["@Perishable"].Value = newLine.Perishable;
+            cmd.Parameters.
+                Add("@Active", System.Data.SqlDbType.Bit);
+            cmd.Parameters.
+                Add("@Notes", System.Data.SqlDbType.Text);
+
+            // New Values
+            cmd.Parameters.
+                Add("@NewItemQuantity", System.Data.SqlDbType.Int);
+            cmd.Parameters.
+                Add("@NewLineDescription", System.Data.SqlDbType.NVarChar, 500);
+            cmd.Parameters.
+                Add("@NewPerishable", System.Data.SqlDbType.Bit);
+            cmd.Parameters.
+                Add("@NewActive", System.Data.SqlDbType.Bit);
+            cmd.Parameters.
+                Add("@NewNotes", System.Data.SqlDbType.Text);
+
+            // Set old values
+            cmd.Parameters["@DonationLineID"].Value = oldLine.DonationLineID;
+            cmd.Parameters["@ItemQuantity"].Value = oldLine.ItemQuantity;
+            cmd.Parameters["@LineDescription"].Value = (object)oldLine.LineDescription ?? DBNull.Value;
+            cmd.Parameters["@Perishable"].Value = oldLine.Perishable;
+            cmd.Parameters["@Active"].Value = oldLine.Active;
+            cmd.Parameters["@Notes"].Value = (object)oldLine.Notes ?? DBNull.Value;
+
+            // Set new values
+            cmd.Parameters["@NewItemQuantity"].Value = newLine.ItemQuantity;
+            cmd.Parameters["@NewLineDescription"].Value = (object)newLine.LineDescription ?? DBNull.Value;
+            cmd.Parameters["@NewPerishable"].Value = newLine.Perishable;
+            cmd.Parameters["@NewActive"].Value = newLine.Active;
+            cmd.Parameters["@NewNotes"].Value = (object)newLine.Notes ?? DBNull.Value;
 
             try
             {
@@ -684,8 +697,8 @@ namespace DataAccessLayer
         /// Summary: This method updates an existing donation in the database by executing the
         ///          sp_update_donation stored procedure.
         /// Last updated by: Yahya Halim
-        /// Last updated: 02/03/2026
-        /// Changes: Updated documentation and fixed nullability warnings.
+        /// Last updated: 02/24/2026
+        /// Changes: Fixed parameters to match SQL SP signature with optimistic concurrency (old + new values).
         /// </summary>
         public int UpdateDonation(Donation oldDonation, Donation newDonation)
         {
@@ -694,33 +707,73 @@ namespace DataAccessLayer
             var cmdText = "sp_update_donation";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            // Record Search Key
             cmd.Parameters.
-                Add("@OldDonationID", System.Data.SqlDbType.NVarChar, 50);
+                Add("@DonationID", System.Data.SqlDbType.NVarChar, 50);
+
+            // Existing (old) values for optimistic concurrency
             cmd.Parameters.
-                Add("@NewDonationID", System.Data.SqlDbType.NVarChar, 50);
+                Add("@UserID", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@Email", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@DonationDescription", System.Data.SqlDbType.NVarChar, 500);
+            cmd.Parameters.
+                Add("@DonationDate", System.Data.SqlDbType.Date);
+            cmd.Parameters.
+                Add("@ProviderID", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@Status", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@HandoffType", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@Active", System.Data.SqlDbType.Bit);
+            cmd.Parameters.
+                Add("@Notes", System.Data.SqlDbType.Text);
+
+            // New values
             cmd.Parameters.
                 Add("@NewUserID", System.Data.SqlDbType.NVarChar, 50);
             cmd.Parameters.
                 Add("@NewEmail", System.Data.SqlDbType.NVarChar, 50);
-            cmd.Parameters.
-                Add("@NewGivenName", System.Data.SqlDbType.NVarChar, 100);
-            cmd.Parameters.
-                Add("@NewFamilyName", System.Data.SqlDbType.NVarChar, 100);
             cmd.Parameters.
                 Add("@NewDonationDescription", System.Data.SqlDbType.NVarChar, 500);
             cmd.Parameters.
                 Add("@NewDonationDate", System.Data.SqlDbType.Date);
             cmd.Parameters.
                 Add("@NewProviderID", System.Data.SqlDbType.NVarChar, 50);
-            cmd.Parameters["@OldDonationID"].Value = oldDonation.DonationID;
-            cmd.Parameters["@NewDonationID"].Value = newDonation.DonationID;
+            cmd.Parameters.
+                Add("@NewStatus", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@NewHandoffType", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@NewActive", System.Data.SqlDbType.Bit);
+            cmd.Parameters.
+                Add("@NewNotes", System.Data.SqlDbType.Text);
+
+            // Set old values
+            cmd.Parameters["@DonationID"].Value = oldDonation.DonationID;
+            cmd.Parameters["@UserID"].Value = oldDonation.UserID;
+            cmd.Parameters["@Email"].Value = (object)oldDonation.Email ?? DBNull.Value;
+            cmd.Parameters["@DonationDescription"].Value = (object)oldDonation.DonationDescription ?? DBNull.Value;
+            cmd.Parameters["@DonationDate"].Value = oldDonation.DonationDate;
+            cmd.Parameters["@ProviderID"].Value = (object)oldDonation.ProviderID ?? DBNull.Value;
+            cmd.Parameters["@Status"].Value = oldDonation.Status ?? "Pending";
+            cmd.Parameters["@HandoffType"].Value = oldDonation.HandoffType ?? "Drop-off";
+            cmd.Parameters["@Active"].Value = oldDonation.Active;
+            cmd.Parameters["@Notes"].Value = (object)oldDonation.Notes ?? DBNull.Value;
+
+            // Set new values
             cmd.Parameters["@NewUserID"].Value = newDonation.UserID;
-            cmd.Parameters["@NewEmail"].Value = newDonation.Email;
-            cmd.Parameters["@NewGivenName"].Value = (object)newDonation.GivenName ?? DBNull.Value;
-            cmd.Parameters["@NewFamilyName"].Value = (object)newDonation.FamilyName ?? DBNull.Value;
+            cmd.Parameters["@NewEmail"].Value = (object)newDonation.Email ?? DBNull.Value;
             cmd.Parameters["@NewDonationDescription"].Value = (object)newDonation.DonationDescription ?? DBNull.Value;
             cmd.Parameters["@NewDonationDate"].Value = newDonation.DonationDate;
             cmd.Parameters["@NewProviderID"].Value = (object)newDonation.ProviderID ?? DBNull.Value;
+            cmd.Parameters["@NewStatus"].Value = newDonation.Status ?? "Pending";
+            cmd.Parameters["@NewHandoffType"].Value = newDonation.HandoffType ?? "Drop-off";
+            cmd.Parameters["@NewActive"].Value = newDonation.Active;
+            cmd.Parameters["@NewNotes"].Value = (object)newDonation.Notes ?? DBNull.Value;
 
             try
             {
@@ -736,6 +789,122 @@ namespace DataAccessLayer
                 conn.Close();
             }
             return rows;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/15/2026
+        /// Summary: Updates the status of a donation by executing the
+        ///          sp_update_donation_status stored procedure.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/24/2026
+        /// What Was Changed: Initial Creation - implemented missing interface method.
+        /// </summary>
+        /// <param name="donationID">The ID of the donation to update</param>
+        /// <param name="status">The new status for the donation (Pending, Approved, Declined, Completed)</param>
+        /// <returns>The number of rows affected by the update</returns>
+        public int UpdateDonationStatus(string donationID, string status)
+        {
+            int rows = 0;
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_update_donation_status";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.
+                Add("@DonationID", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.
+                Add("@Status", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters["@DonationID"].Value = donationID;
+            cmd.Parameters["@Status"].Value = status;
+
+            try
+            {
+                conn.Open();
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return rows;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/23/2026
+        /// Summary: Selects donations by status by executing the
+        ///          sp_select_donations_by_status stored procedure.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/24/2026
+        /// What Was Changed: Initial Creation - implemented missing interface method.
+        /// </summary>
+        /// <param name="status">The status to filter donations by</param>
+        /// <returns>A list of donations with the specified status</returns>
+        public List<Donation> SelectDonationsByStatus(string status)
+        {
+            List<Donation> donations = new List<Donation>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_donations_by_status";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.
+                Add("@Status", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters["@Status"].Value = status;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    donations.Add(ReadDonationFromReader(reader));
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return donations;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/24/2026
+        /// Summary: Helper method to read a Donation object from a SqlDataReader.
+        ///          All SELECT stored procedures return columns in this order:
+        ///          0=DonationID, 1=UserID, 2=Email, 3=GivenName, 4=FamilyName,
+        ///          5=DonationDescription, 6=DonationDate, 7=Active, 8=ProviderID,
+        ///          9=Status, 10=HandoffType
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/24/2026
+        /// What Was Changed: Initial Creation - refactored repeated code into helper.
+        /// </summary>
+        /// <param name="reader">The SqlDataReader positioned at the current row</param>
+        /// <returns>A Donation object populated from the reader</returns>
+        private Donation ReadDonationFromReader(SqlDataReader reader)
+        {
+            return new Donation()
+            {
+                DonationID = reader.GetString(0),
+                UserID = reader.GetString(1),
+                Email = reader.GetString(2),
+                GivenName = reader.IsDBNull(3) ? null : reader.GetString(3),
+                FamilyName = reader.IsDBNull(4) ? null : reader.GetString(4),
+                DonationDescription = reader.IsDBNull(5) ? null : reader.GetString(5),
+                DonationDate = GetSafeDateTime(reader, 6),
+                Active = GetSafeBoolean(reader, 7),
+                ProviderID = reader.IsDBNull(8) ? null : reader.GetString(8),
+                Status = reader.IsDBNull(9) ? "Pending" : reader.GetString(9),
+                HandoffType = reader.IsDBNull(10) ? "Drop-off" : reader.GetString(10)
+            };
         }
 
         /// <summary>

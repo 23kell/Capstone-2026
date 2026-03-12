@@ -23,19 +23,22 @@ namespace WpfPresentation.Pages
     /// Created: 01/29/2026
     /// Summary: This class represents the login page of the application and 
     ///          handles user authentication.
-    /// Last updated by: Edward McKeown
-    /// Last updated: 02/13/2026
-    /// Changes: Updated post-login navigation to pass UserVM to HomePage.
+    /// Last updated by: Lawson Brandenburg
+    /// Last updated: 03/03/2026
+    /// Changes: Updated page to add a list of restrictions to _accessToken.
     /// </summary>
     public partial class LoginPage : Page
     {
         private IUserManager _userManager;
+
+        private IProviderRestrictionManager _providerRestrictionManager;
         private UserVM _accessToken = null;
         private MainWindow _parent = null;
         public LoginPage(MainWindow parent)
         {
             _parent = parent;
-            _userManager = new UserManager();   
+            _userManager = new UserManager();
+            _providerRestrictionManager = new ProviderRestrictionManager();
             InitializeComponent();
         }
         ///<summary>
@@ -46,9 +49,9 @@ namespace WpfPresentation.Pages
         ///          When valid credentials are provided, navigates to HomePage
         ///          with the authenticated UserVM so the dashboard displays
         ///          personalized content.
-        /// Last updated by: Edward McKeown
-        /// Last updated: 02/13/2026
-        /// Changes: Changed HomePage navigation to pass _accessToken.
+        /// Last updated by: Lawson Brandenburg
+        /// Last updated: 03/03/2026
+        /// Changes: Changed _accessToken so that it would get a list of restrictions to follow it.
         /// </summary>
         private void btnConfirmLogin_Click(object sender, RoutedEventArgs e)
         {
@@ -78,9 +81,29 @@ namespace WpfPresentation.Pages
                 if (_accessToken != null)
                 {
                     _parent._accessToken = _accessToken;
+                    _accessToken.Restrictions = _providerRestrictionManager.GetAllProviderRestrictionsByUserID(_accessToken.UserID);
 
-                    // Navigate to HomePage with the authenticated user
-                    NavigationService?.Navigate(new HomePage(_accessToken));
+                    if (_accessToken.Roles.Contains("Banned"))
+                    {
+                        try
+                        {
+                            var banManager = new BanManager();
+                            var restrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
+                            _parent.ShowBannedUserMode();
+                            NavigationService?.Navigate(new BannedUserPage(_parent, restrictions));
+                        }
+                        catch (Exception)
+                        {
+                            // If restriction details fail to load, proceed to banned page with empty list
+                            _parent.ShowBannedUserMode();
+                            NavigationService?.Navigate(new BannedUserPage(_parent, new List<RestrictedUser>()));
+                        }
+                    }
+                    else
+                    {
+                        // Navigate to HomePage with the authenticated user
+                        NavigationService?.Navigate(new HomePage(_accessToken));
+                    }
                 }
                 else
                 {
@@ -113,6 +136,12 @@ namespace WpfPresentation.Pages
                 // Mark the event as handled to prevent default behavior
                 e.Handled = true;
             }
+        }
+
+        private void forgotPassword_Click(object sender, RoutedEventArgs e)
+        {
+            ModalHost.Content = new AccountRecoveryControl(new PasswordResetTokenManager());
+            ModalHost.Visibility = Visibility.Visible;
         }
     }
 }

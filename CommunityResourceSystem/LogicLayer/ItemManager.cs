@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DataAccessInterfaces;
+﻿using DataAccessInterfaces;
 using DataAccessLayer;
 using DataDomain;
 using LogicLayerInterfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace LogicLayer
 {
@@ -58,6 +59,130 @@ namespace LogicLayer
             return items;
         }
 
-        
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/25/2026
+        /// Summary: Returns a list of ItemTypeIDs
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 02/25/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>A list of all ItemTypeIDs</returns>
+        /// <exception cref="ApplicationException">Database error</exception>
+        public List<string> GetItemTypeIDs()
+        {
+            List<string> ids = new List<string>();
+
+            try
+            {
+                ids = _itemAccessor.SelectItemTypeNames();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Item Type retrieval failed.", ex);
+            }
+
+            return ids;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/19/2026
+        /// Summary: Returns an IEnumerable collection of items matching the search criteria
+        ///          Returns all items if search is empty
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 2/19/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="name">The search term</param>
+        /// <param name="items">The IEnumerable collection to search</param>
+        /// <returns>The IEnumerable collection of items matching the search</returns>
+
+        public List<Item> SearchAcceptedDonationsByName(string name, IEnumerable<Item> items)
+        {
+            List<Item> results = new List<Item>();
+            if (name.Equals(""))
+            {
+                results = items.ToList();
+            }
+            else
+            {
+                Regex searchRegex = new Regex(name.ToLower());
+                results = items.Where(i => searchRegex.IsMatch(i.ItemID.ToLower())).ToList();
+            }
+            return results;
+
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/19/2026
+        /// Summary: Returns an IEnumerable collection of items sorted by name
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 2/19/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="items">The IEnumerable collection to sort</param>
+        /// <param name="ascending">Whether to sort in ascending order or not, defaulting to true</param>
+        /// <returns>The IEnumerable collection of sorted items</returns>
+        public List<Item> SortAcceptedDonationsByName(IEnumerable<Item> items, bool ascending = true)
+        {
+            List<Item> results = new List<Item>();
+
+            if (ascending)
+            {
+                var ascendingSort = items.OrderBy(i => i.ItemID).ToList();
+                results = ascendingSort;
+            }
+            else
+            {
+                var descendingSort = items.OrderByDescending(i => i.ItemID).ToList();
+                results = descendingSort;
+            }
+
+            return results;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/19/2026
+        /// Summary: Returns an IEnumerable collection of items matching the specified itemType
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 2/19/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="itemType">The itemType to filter for</param>
+        /// <param name="items">The IEnumerable collection to filter</param>
+        /// <returns>The IEnumerable collection of items with the specified itemType</returns>
+        public List<Item> FilterAcceptedDonationsByItemType(string itemType, IEnumerable<Item> items)
+        {
+            var results = items.Where(i => i.ItemTypeID.Equals(itemType)).ToList();
+            return results;
+        }
+
+        /// <summary>
+        /// Creator: Asle Hagen, Caspian Wilson
+        /// Created: 2/27/2026
+        /// Summary: Alternate for getallitems, gets them in a different order to correspond with a stored procedure.
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 2/27/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        public List<string> GetAllItemIDs()
+        {
+            List<string> items = null;
+            try
+            {
+                items = _itemAccessor.GetAllItemIDs();
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("List Not Found." + ex);
+            }
+
+            return items;
+        }
+
     }
 }

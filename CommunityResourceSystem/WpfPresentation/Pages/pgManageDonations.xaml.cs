@@ -1,13 +1,3 @@
-/*
-<Summary>
-Creator: 			Yahya Halim 
-Created:			01/26/2026
-Summary:			Interaction logic for pgManageDonations.xaml. Allows viewing, editing, and deleting donations.
-Last Updated By:	Yahya Halim
-Last Updated:		02/03/2026
-What Was Changed:	Added documentation summary.
-<Summary>
-*/
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -17,6 +7,8 @@ using LogicLayer;
 using LogicLayerInterfaces;
 using System.Linq;
 using System.Windows.Media;
+using DataAccessFakes;
+using DataAccessLayer;
 
 namespace WpfPresentation.Pages
 {
@@ -24,33 +16,44 @@ namespace WpfPresentation.Pages
     /// Creator: Yahya Halim
     /// Created: 02/03/2026
     /// Summary: Interaction logic for pgManageDonations.xaml. Allows viewing, editing, and deleting donations with selection features.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/03/2026
-    /// What Was Changed: Updated to match XAML with checkbox selection features.
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
     /// </summary>
     public partial class pgManageDonations : Page
     {
         private IDonationManager _donationManager;
         private MainWindow _parent;
         private IServiceProviderManager _serviceProviderManager;
+        private IEnumerable<Donation> _allDonations;
 
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/02/2026
-        /// Summary: Initializes the Manage Donations page.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Now accepts MainWindow to access user context.
+        /// Created: 02/12/2026
+        /// Summary: Constructor for pgManageDonations.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         public pgManageDonations(MainWindow parent)
         {
             _parent = parent;
-            _donationManager = new DonationManager();
+            var accessor = new DonationAccessor();
+            var notificationManager = new NotificationManager();
+            _donationManager = new DonationManager(accessor, notificationManager);
             _serviceProviderManager = new ServiceProviderManager();
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/12/2026
+        /// Summary: Event handler for the page loaded event.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             // Check if user is banned
@@ -76,11 +79,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/02/2026
-        /// Summary: Refreshes the donation list.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Uses current logged in user ID.
+        /// Created: 02/12/2026
+        /// Summary: Core method to refresh the list of donations in the UI.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void refreshList()
         {
@@ -91,23 +94,25 @@ namespace WpfPresentation.Pages
                     string userID = _parent._accessToken.UserID;
                     if (!string.IsNullOrEmpty(userID))
                     {
-                        var donations = _donationManager.GetDonationsByUser(userID);
-                        icDonations.ItemsSource = donations;
+                        _allDonations = _donationManager.GetDonationsByUser(userID);
+                        ApplyFilter();
                         
                         // Debug information
-                        int donationCount = donations?.Count() ?? 0;
+                        int donationCount = _allDonations?.Count() ?? 0;
                         //MessageBox.Show($"Loaded {donationCount} donations for user {userID}"); // Uncomment for debugging
                     }
                     else
                     {
                         MessageBox.Show("User ID is null or empty.");
                         icDonations.ItemsSource = null;
+                        _allDonations = null;
                     }
                 }
                 else
                 {
                     MessageBox.Show("Access token is null.");
                     icDonations.ItemsSource = null;
+                    _allDonations = null;
                 }
             }
             catch (Exception ex)
@@ -118,8 +123,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Event handler for the Select All checkbox click.
+        /// Created: 02/12/2026
+        /// Summary: Handles the Select All checkbox functionality.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -147,8 +152,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Helper method to find a child control of a specific type and name within a parent control.
+        /// Created: 02/12/2026
+        /// Summary: Utility method to find a specific visual child in the WPF tree.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -180,8 +185,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Event handler for when a donation checkbox is checked.
+        /// Created: 02/12/2026
+        /// Summary: Handles item checked event.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -196,8 +201,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Event handler for when a donation checkbox is unchecked.
+        /// Created: 02/12/2026
+        /// Summary: Handles item unchecked event.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -212,8 +217,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Updates the state of the Select All checkbox based on the individual checkboxes.
+        /// Created: 02/12/2026
+        /// Summary: Synchronizes the Select All checkbox with individual item states.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -250,8 +255,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Event handler for the Edit Selected button click.
+        /// Created: 02/12/2026
+        /// Summary: Handles editing of selected donation items.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -283,8 +288,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Event handler for the Deactivate Selected button click.
+        /// Created: 02/12/2026
+        /// Summary: Handles deactivation of multiple selected donation items.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -294,56 +299,64 @@ namespace WpfPresentation.Pages
         private void btnDeactivateSelected_Click(object sender, RoutedEventArgs e)
         {
             var selectedDonations = GetSelectedDonations();
-            
+
             if (selectedDonations.Count == 0)
             {
                 MessageBox.Show("Please select at least one donation to deactivate.", "No Selection", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            var result = MessageBox.Show($"Are you sure you want to deactivate {selectedDonations.Count} donation(s)?", 
+            // Check if any selected donations are approved or completed
+            var restrictedDonations = selectedDonations.Where(d => 
+                d.Status == "Approved" || d.Status == "Completed").ToList();
+            
+            if (restrictedDonations.Count > 0)
+            {
+                string message = restrictedDonations.Count == 1 
+                    ? $"The selected donation ({restrictedDonations[0].DonationID}) is {restrictedDonations[0].Status} and cannot be deactivated."
+                    : $"{restrictedDonations.Count} of the selected donations are Approved or Completed and cannot be deactivated.";
+                
+                MessageBox.Show(message, "Cannot Deactivate Approved/Completed Donations", 
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var result = MessageBox.Show($"Are you sure you want to deactivate {selectedDonations.Count} donation(s)?",
                 "Confirm Deactivation", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
-            if (result == MessageBoxResult.Yes)
+            if (result != MessageBoxResult.Yes)
             {
-                int successCount = 0;
-                foreach (var donation in selectedDonations)
+                return;
+            }
+
+            int successCount = 0;
+            foreach (var donation in selectedDonations)
+            {
+                try
                 {
-                    try
+                    bool success = _donationManager.RemoveDonation(donation.DonationID);
+                    if (success)
                     {
-                        // Use the donation manager to deactivate the donation
-                        // We'll pass the old and new descriptions to update the donation
-                        bool success = _donationManager.EditDonation(
-                            donation.DonationID, 
-                            donation.Email, 
-                            donation.UserID, 
-                            donation.DonationDescription, 
-                            donation.DonationDescription // Same description since we're only deactivating
-                        );
-                        
-                        if (success)
-                        {
-                            successCount++;
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Error deactivating donation {donation.DonationID}: {ex.Message}", 
-                            "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        successCount++;
                     }
                 }
-
-                MessageBox.Show($"Successfully deactivated {successCount} out of {selectedDonations.Count} donation(s).", 
-                    "Deactivation Complete", MessageBoxButton.OK, MessageBoxImage.Information);
-
-                refreshList();
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error deactivating donation {donation.DonationID}: {ex.Message}",
+                        "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
+
+            MessageBox.Show($"Successfully deactivated {successCount} out of {selectedDonations.Count} donation(s).",
+                "Deactivation Complete", MessageBoxButton.OK, MessageBoxImage.Information);
+
+            refreshList();
         }
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Event handler for the Delivery Address button click.
+        /// Created: 02/12/2026
+        /// Summary: Displays delivery address for the selected donation provider.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -393,8 +406,8 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Gets a list of currently selected donations from the UI.
+        /// Created: 02/12/2026
+        /// Summary: Identifies selected donations in the grid.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -426,36 +439,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 01/26/2026
-        /// Summary: Event handler for the Add Donation button click.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Added documentation.
-        /// </summary>
-        private void btnAddDonation_Click(object sender, RoutedEventArgs e)
-        {
-            if (_parent._accessToken == null)
-            {
-                MessageBox.Show("Please log in to donate.");
-                return;
-            }
-            if (!_parent._accessToken.IsActive)
-            {
-                MessageBox.Show("Only active users can donate. Your account appears to be inactive.", "Inactive Account", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            // Using Frame instead of Window as requested
-            _parent.FeatureFrame.Navigate(new frmAddEditDonation(_parent));
-        }
-
-        /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 01/26/2026
+        /// Created: 02/12/2026
         /// Summary: Event handler for the View Details button click.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Added documentation.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void btnViewDetails_Click(object sender, RoutedEventArgs e)
         {
@@ -466,11 +454,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 01/26/2026
-        /// Summary: Event handler for the Edit Donation button click.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Added documentation.
+        /// Created: 02/12/2026
+        /// Summary: Handles the Edit Donation action.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void btnEditDonation_Click(object sender, RoutedEventArgs e)
         {
@@ -491,11 +479,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 01/26/2026
-        /// Summary: Event handler for the Delete Donation button click.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Added documentation.
+        /// Created: 02/12/2026
+        /// Summary: Handles the Delete Donation action.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void btnDeleteDonation_Click(object sender, RoutedEventArgs e)
         {
@@ -513,11 +501,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 01/26/2026
-        /// Summary: Event handler for the Refresh button click.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Added documentation.
+        /// Created: 02/12/2026
+        /// Summary: Refresh button event handler.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void btnRefresh_Click(object sender, RoutedEventArgs e)
         {
@@ -526,11 +514,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 01/26/2026
-        /// Summary: Event handler for the View Donations button click.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Added documentation.
+        /// Created: 02/12/2026
+        /// Summary: Redirects to donation listing view.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void btnViewDonations_Click(object sender, RoutedEventArgs e)
         {
@@ -546,11 +534,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 01/26/2026
-        /// Summary: Event handler for double-clicking on donation data grid.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Added documentation.
+        /// Created: 02/12/2026
+        /// Summary: Data grid double click handler.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void dgDonations_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
@@ -559,11 +547,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 01/26/2026
-        /// Summary: Event handler for the View Donation From Card button click.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Added documentation.
+        /// Created: 02/12/2026
+        /// Summary: Navigation handler for viewing a specific donation card.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void btnViewDonationFromCard_Click(object sender, RoutedEventArgs e)
         {
@@ -586,11 +574,11 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 01/26/2026
-        /// Summary: Event handler for the Edit Donation From Card button click.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Added documentation.
+        /// Created: 02/12/2026
+        /// Summary: Navigation handler for editing a specific donation card.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private void btnEditDonationFromCard_Click(object sender, RoutedEventArgs e)
         {
@@ -620,7 +608,87 @@ namespace WpfPresentation.Pages
                     MessageBox.Show("Could not find the selected donation.");
                 }
             }
+        }
 
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/27/2026
+        /// Summary: Applies the current filter to the donations list.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void ApplyFilter()
+        {
+            if (_allDonations == null)
+            {
+                icDonations.ItemsSource = null;
+                return;
+            }
+
+            var selectedItem = cmbStatusFilter.SelectedItem as ComboBoxItem;
+            if (selectedItem == null)
+            {
+                icDonations.ItemsSource = _allDonations;
+                return;
+            }
+
+            string filterTag = selectedItem.Tag as string;
+            IEnumerable<Donation> filteredDonations;
+
+            switch (filterTag)
+            {
+                case "All":
+                    filteredDonations = _allDonations;
+                    break;
+                case "Complete":
+                    filteredDonations = _allDonations.Where(d => d.Status == "Completed");
+                    break;
+                case "Pending":
+                    filteredDonations = _allDonations.Where(d => d.Status == "Pending");
+                    break;
+                case "Approved":
+                    filteredDonations = _allDonations.Where(d => d.Status == "Approved");
+                    break;
+                case "Declined":
+                    filteredDonations = _allDonations.Where(d => d.Status == "Declined");
+                    break;
+                case "Inactive":
+                    filteredDonations = _allDonations.Where(d => !d.Active);
+                    break;
+                default:
+                    filteredDonations = _allDonations;
+                    break;
+            }
+
+            icDonations.ItemsSource = filteredDonations;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/27/2026
+        /// Summary: Handles the Filter button click event.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnFilter_Click(object sender, RoutedEventArgs e)
+        {
+            ApplyFilter();
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/27/2026
+        /// Summary: Handles the Clear Filter button click event.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnClearFilter_Click(object sender, RoutedEventArgs e)
+        {
+            cmbStatusFilter.SelectedIndex = 0; // Select "All"
+            ApplyFilter();
         }
     }
 }

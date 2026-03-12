@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 using DataDomain;
 
 namespace LogicLayerInterfaces
@@ -11,23 +7,13 @@ namespace LogicLayerInterfaces
     /// Creator: Yahya Halim
     /// Created: 02/08/2026
     /// Summary: Interface for Donation logic manager. Defines contract for donation-related operations.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/08/2026
-    /// What Was Changed: Enhanced documentation for all methods.
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
     /// </summary>
     public interface IDonationManager
     {
-        /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Adds a new donation to the system.
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        /// <param name="donation">The donation object to add</param>
-        /// <returns>The ID of the newly created donation</returns>
-        string AddDonation(Donation donation);
+        
 
         /// <summary>
         /// Creator: Yahya Halim
@@ -37,12 +23,10 @@ namespace LogicLayerInterfaces
         /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
-        /// <param name="userId">The ID of the user making the donation</param>
-        /// <param name="description">Description of the donation</param>
-        /// <param name="donationDate">Date of the donation</param>
         /// <param name="providerID">ID of the service provider receiving the donation</param>
+        /// <param name="handoffType">Type of handoff (Drop-off, Pick-up)</param>
         /// <returns>The ID of the newly created donation</returns>
-        string AddDonationV2(string userId, string description, DateTime donationDate, string providerID);
+        string AddDonation(string userId, string Email,string description, DateTime donationDate, string providerID, string handoffType);
 
         /// <summary>
         /// Creator: Yahya Halim
@@ -52,13 +36,10 @@ namespace LogicLayerInterfaces
         /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
-        /// <param name="userId">The ID of the user making the donation</param>
-        /// <param name="Email">The email of the user making the donation</param>
-        /// <param name="description">Description of the donation</param>
-        /// <param name="donationDate">Date of the donation</param>
         /// <param name="providerID">ID of the service provider receiving the donation</param>
+        /// <param name="handoffType">Type of handoff (Drop-off, Pick-up)</param>
         /// <returns>The ID of the newly created donation</returns>
-        string AddDonationV2(string userId, string Email, string description, DateTime donationDate, string providerID);
+        string AddDonationV2(string userId, string Email, string description, DateTime donationDate, string providerID, string handoffType);
 
         /// <summary>
         /// Creator: Yahya Halim
@@ -152,6 +133,30 @@ namespace LogicLayerInterfaces
 
         /// <summary>
         /// Creator: Yahya Halim
+        /// Created: 02/15/2026
+        /// Summary: Approves a pending donation and notifies the user.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="donationID">The ID of the donation to approve</param>
+        /// <returns>True if the donation was successfully approved</returns>
+        bool ApproveDonation(string donationID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/15/2026
+        /// Summary: Declines a pending donation and notifies the user.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="donationID">The ID of the donation to decline</param>
+        /// <returns>True if the donation was successfully declined</returns>
+        bool DeclineDonation(string donationID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
         /// Created: 02/08/2026
         /// Summary: Removes (deactivates) a donation from the system.
         /// Last Updated By: 
@@ -177,19 +182,7 @@ namespace LogicLayerInterfaces
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/08/2026
-        /// Summary: Gets statistical information about a user's donations.
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        /// <param name="userID">The ID of the user to get stats for</param>
-        /// <returns>User donation statistics object with aggregated information</returns>
-        UserDonationStats GetUserDonationStats(string userID);
-
-        /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Gets statistical information about a user's donations by email.
+        /// Summary: Retrieves aggregated donation stats for a user by ID and email.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -198,5 +191,75 @@ namespace LogicLayerInterfaces
         /// <param name="Email">The email of the user to get stats for</param>
         /// <returns>User donation statistics object with aggregated information</returns>
         UserDonationStats GetUserDonationStats(string userID, string Email);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/15/2026
+        /// Summary: Gets all donations in the system.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <returns>A list of all donations</returns>
+        List<Donation> GetAllDonations();
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/17/2026
+        /// Summary: Completes a donation when it has been delivered or picked up.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="donationID">The ID of the donation to complete</param>
+        /// <returns>True if the donation was successfully completed</returns>
+        bool CompleteDonation(string donationID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/23/2026
+        /// Summary: Gets all pending donations that need manager approval.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <returns>A list of all pending donations awaiting approval</returns>
+        List<Donation> GetPendingDonations();
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/23/2026
+        /// Summary: Gets donations by status for filtering and management.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="status">The status to filter donations by (Pending, Approved, Declined, Completed)</param>
+        /// <returns>A list of donations with the specified status</returns>
+        List<Donation> GetDonationsByStatus(string status);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/23/2026
+        /// Summary: Gets detailed donation information including lines for review.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="donationID">The ID of the donation to get details for</param>
+        /// <returns>A detailed donation object with all associated lines</returns>
+        DonationDetail GetDonationDetail(string donationID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/23/2026
+        /// Summary: Approves multiple donations in batch for efficiency.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="donationIDs">List of donation IDs to approve</param>
+        /// <returns>Dictionary mapping donation IDs to approval results</returns>
+        Dictionary<string, bool> ApproveMultipleDonations(List<string> donationIDs);
     }
 }

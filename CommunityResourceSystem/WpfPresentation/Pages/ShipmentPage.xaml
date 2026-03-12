@@ -1,0 +1,240 @@
+﻿<!--
+    <summary>
+    Creator: Mohmed Ahmed
+    Created: 02/27/2026
+    Summary: This page displays all shipments in a list view with filtering options,
+             search, and date range selection. It allows role-based actions such as
+             creating new shipments or viewing shipment details, and shows shipment statistics.
+    Last Updated By: Mohmed Ahmed
+    Last Updated: 02/27/2026
+    Changes: ShipmentPage Initial creation.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.ShipmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:conv="clr-namespace:WpfPresentation.Converters"
+      mc:Ignorable="d"
+      d:DesignHeight="450"
+      d:DesignWidth="800"
+      Title="Shipment Management"
+      Loaded="Page_Loaded">
+
+   <!-- <Page.Resources>!
+        <conv:BoolToActiveConverter x:Key="BoolToActiveConverter"/>
+        <conv:BoolToColorConverter x:Key="BoolToColorConverter"/>
+   </Page.Resources>  -->
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="Auto"/>
+            <!-- Filters -->
+            <RowDefinition Height="*"/>
+            <!-- Shipment List -->
+            <RowDefinition Height="Auto"/>
+            <!-- Footer -->
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <DockPanel LastChildFill="False">
+                <TextBlock Text="SHIPMENT MANAGEMENT"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           DockPanel.Dock="Left"/>
+                <TextBlock Text="{Binding CurrentDateTime, StringFormat='MMMM dd, yyyy'}"
+                           FontSize="12"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           DockPanel.Dock="Right"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Filters -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="0,0,0,1" Padding="15,10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                <!-- Date Range (Send Out Date) -->
+                <StackPanel Margin="0,0,20,0">
+                    <TextBlock Text="From Date" FontWeight="SemiBold"/>
+                    <DatePicker x:Name="dpFromDate"
+                                SelectedDateChanged="DateFilter_Changed"
+                                Width="140"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,20,0">
+                    <TextBlock Text="To Date" FontWeight="SemiBold"/>
+                    <DatePicker x:Name="dpToDate"
+                                SelectedDateChanged="DateFilter_Changed"
+                                Width="140"/>
+                </StackPanel>
+
+                <!-- Status Filter -->
+                <StackPanel Margin="0,0,20,0">
+                    <TextBlock Text="Status" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cboStatus"
+                              MinWidth="120"
+                              SelectedIndex="0"
+                              SelectionChanged="cboStatus_SelectionChanged">
+                        <ComboBoxItem Content="All Shipments"/>
+                        <ComboBoxItem Content="Active Only"/>
+                        <ComboBoxItem Content="Inactive Only"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Search -->
+                <StackPanel Margin="0,0,20,0">
+                    <TextBlock Text="Search" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtSearch"
+                             MinWidth="150"
+                             Padding="5"
+                             TextChanged="txtSearch_TextChanged"/>
+                </StackPanel>
+
+                <!-- Clear Filters -->
+                <Button Content="Clear Filters"
+                        MinWidth="120"
+                        Height="30"
+                        Margin="0,15,10,0"
+                        Background="#4A90A4"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        FontSize="14"
+                        Click="btnClearFilters_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Shipment DataGrid -->
+        <DataGrid x:Name="dgShipments"
+                  Grid.Row="2"
+                  Margin="20"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto"
+                  RowDetailsVisibilityMode="VisibleWhenSelected"
+                  Background="White"
+                  BorderBrush="#CCCCCC"
+                  BorderThickness="1"
+                  RowHeaderWidth="0"
+                  SelectedCellsChanged="dgShipments_SelectedCellsChanged" FontWeight="Bold">
+            <DataGrid.Columns>
+                <!-- Shipment ID -->
+                <DataGridTextColumn Header="ID" 
+                                    Binding="{Binding ShipmentID}"
+                                    Width="80"/>
+
+                <!-- Requester Name -->
+                <DataGridTextColumn Header="Requester" 
+                                    Binding="{Binding RequesterFullName}"
+                                    Width="150"/>
+
+                <!-- Send Out Date -->
+                <DataGridTextColumn Header="Send Out" 
+                                    Binding="{Binding SendOutTime, StringFormat='MM/dd/yyyy hh:mm tt'}"
+                                    Width="140"/>
+
+                <!-- Received Date -->
+                <DataGridTextColumn Header="Received" 
+                                    Binding="{Binding ReceivedTime, StringFormat='MM/dd/yyyy hh:mm tt'}"
+                                    Width="140"/>
+
+                <!-- Shipper -->
+                <DataGridTextColumn Header="Shipper" 
+                                    Binding="{Binding ShipperName}"
+                                    Width="120"/>
+
+                <!-- Ship To (Full Address) -->
+                <DataGridTemplateColumn Header="Ship To" Width="200">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock TextWrapping="Wrap" MaxHeight="60">
+                                <TextBlock.Text>
+                                    <MultiBinding StringFormat="{}{0}, {1}, {2} {3}">
+                                        <Binding Path="RequestStreetAddress"/>
+                                        <Binding Path="RequestCity"/>
+                                        <Binding Path="RequestState"/>
+                                        <Binding Path="RequestZipCode"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!-- Instructions -->
+                <DataGridTextColumn Header="Instructions" 
+            Binding="{Binding Instructions}"
+            Width="150">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                            <Setter Property="MaxHeight" Value="60"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- Last Temperature -->
+                <DataGridTextColumn Header="Last Temp (°C)" 
+                                    Binding="{Binding LastRecordedTemp, StringFormat={}{0:F1}}"
+                                    Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Footer / Actions -->
+        <Border Grid.Row="3" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="10">
+            <DockPanel LastChildFill="False">
+                <!-- Stats -->
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <TextBlock Text="Total Shipments: " FontWeight="SemiBold"/>
+                    <TextBlock x:Name="txtTotalShipments" FontWeight="Bold" Margin="0,0,20,0"/>
+                    <TextBlock Text="Active: " FontWeight="SemiBold"/>
+                    <TextBlock x:Name="txtActiveShipments" FontWeight="Bold" Margin="0,0,50,0"/>
+                </StackPanel>
+
+                <!-- Buttons -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button x:Name="btnCreateShipment"
+                            Content="Create New Shipment"
+                            MinWidth="160"
+                            Height="40"
+                            Margin="0,0,10,0"
+                            Background="#4A90A4"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            FontSize="14"
+                            Click="btnCreateShipment_Click"/>
+
+                    <Button x:Name="btnViewShipment"
+                            Content="View Shipment Details"
+                            MinWidth="160"
+                            Height="40"
+                            IsEnabled="False"
+                            Background="#CCCCCC"
+                            Foreground="Black"
+                            FontWeight="Bold"
+                            FontSize="14"
+                            Click="btnViewShipment_Click"/>
+
+                    <Button x:Name="btnToggleActive"
+                            Content="Deactivate"
+                            MinWidth="100"
+                            Height="40"
+                            Margin="10,0,0,0"
+                            IsEnabled="False"
+                            Background="#CCCCCC"
+                            Foreground="Black"
+                            FontWeight="Bold"
+                            FontSize="14"
+                            Click="btnToggleActive_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Page>

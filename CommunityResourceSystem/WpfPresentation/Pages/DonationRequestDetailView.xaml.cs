@@ -68,9 +68,9 @@ namespace WpfPresentation.Pages
                         ItemID = requestLine.ItemID,
                         Quantity = requestLine.Quantity,
                         Perishable = requestLine.Perishable == true ? "Yes" : "No",
-                        Status = requestLine.Status,
+                        Status = requestLine.StatusID,
                         StatusColor = 
-                            requestLine.Status == "Approved" || requestLine.Status == "Completed" ?
+                            requestLine.StatusID == "Approved" || requestLine.StatusID == "Completed" ?
                                 ServiceProviderUIHelper.GetStatusBadgeColor(true) :
                                 ServiceProviderUIHelper.GetStatusBadgeColor(false),
                     }).ToList();

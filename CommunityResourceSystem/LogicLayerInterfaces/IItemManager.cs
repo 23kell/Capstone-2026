@@ -20,6 +20,64 @@ namespace LogicLayerInterfaces
     {
         public List<Item> GetAllItems();
 
-        
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/19/2026
+        /// Summary: Returns an IEnumerable collection of items matching the search criteria
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 2/19/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="name">The search term</param>
+        /// <param name="items">The IEnumerable collection to search</param>
+        /// <returns>The IEnumerable collection of items matching the search</returns>
+        List<Item> SearchAcceptedDonationsByName(string name, IEnumerable<Item> items);
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/19/2026
+        /// Summary: Returns an IEnumerable collection of items matching the specified itemType
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 2/19/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="itemType">The itemType to filter for</param>
+        /// <param name="items">The IEnumerable collection to filter</param>
+        /// <returns>The IEnumerable collection of items with the specified itemType</returns>
+        List<Item> FilterAcceptedDonationsByItemType(string itemType, IEnumerable<Item> items);
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/19/2026
+        /// Summary: Returns an IEnumerable collection of items sorted by name
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 2/19/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="items">The IEnumerable collection to sort</param>
+        /// <param name="ascending">Whether to sort in ascending order or not, defaulting to true</param>
+        /// <returns>The IEnumerable collection of sorted items</returns>
+        List<Item> SortAcceptedDonationsByName(IEnumerable<Item> items, bool ascending = true);
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 02/25/2026
+        /// Summary: Returns a list of ItemTypeIDs
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 02/25/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>A list of all ItemTypeIDs</returns>
+        /// <exception cref="ApplicationException">Database error</exception>
+        List<string> GetItemTypeIDs();
+
+        /// <summary>
+        /// Creator: Asle Hagen, Caspian Wilson
+        /// Created: 2/27/2026
+        /// Summary: Alternate for getallitems
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 2/27/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+
+        public List<string> GetAllItemIDs();
     }
 }

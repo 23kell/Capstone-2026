@@ -70,20 +70,20 @@ namespace WpfPresentation.Pages
                     lblRequestsFound.Visibility = Visibility.Hidden;
                     _donationRequests = requests.Select(request => new DonationRequestDisplayItem
                     {
-                        RequestID = request.RequestID,
+                        RequestID = request.DonationRequestID,
                         UserID = request.UserID,
                         StreetAddress = request.StreetAddress,
                         City = request.City,
                         State = request.State,
                         ZipCode = request.ZipCode,
-                        Status = request.Status,
-                        DeliveryDetail = request.DeliveryDetail,
+                        Status = request.StatusID,
+                        DeliveryDetail = request.PickupDeliveryDetailsID,
                         RequestDate = request.RequestDate.ToShortDateString(),
-                        Active = request.Active,
+                        Active = request.IsActive,
                         NumRequestedItems = request.RequestLines.Sum(requestLine => requestLine.Quantity),
-                        StatusText = request.Status,
+                        StatusText = request.StatusID,
                         StatusColor =
-                             request.Status == "Delivered" ?
+                             request.StatusID == "Delivered" ?
                              ServiceProviderUIHelper.GetStatusBadgeColor(true) :
                              ServiceProviderUIHelper.GetStatusBadgeColor(false),
 
@@ -121,7 +121,7 @@ namespace WpfPresentation.Pages
             public string? State { get; set; }
             public string? ZipCode { get; set; }
             public string? Status { get; set; }
-            public PickupDeliveryDetail? DeliveryDetail { get; set; }
+            public int DeliveryDetail { get; set; }
             public string? RequestDate { get; set; }
             public bool Active { get; set; }
             public int NumRequestedItems { get; set; }

@@ -17,6 +17,7 @@ using System.Windows.Shapes;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using WpfPresentation.Pages;
 
 namespace WpfPresentation
 {
@@ -42,7 +43,7 @@ namespace WpfPresentation
             _serviceListManager = new ServiceListManager();
             _userManager = new UserManager();
             _focusNewItem = false;
-            InitializeComponent();  
+            InitializeComponent();
         }
 
         public ViewListOfServiceAreasPage(UserVM accessToken, ServiceListVM serviceListVM)
@@ -53,8 +54,8 @@ namespace WpfPresentation
             _serviceListManager = new ServiceListManager();
             _userManager = new UserManager();
             InitializeComponent();
-            
-            
+
+
         }
 
         /// <summary>
@@ -67,9 +68,9 @@ namespace WpfPresentation
         /// </summary>
         private void FocusServiceList(ServiceListVM serviceListVM, List<ServiceListVM> serviceListVMs)
         {
-            foreach (var slvm in serviceListVMs) 
+            foreach (var slvm in serviceListVMs)
             {
-                if (serviceListVM.ServiceName == slvm.ServiceName && serviceListVM.WebsiteLink == slvm.WebsiteLink) 
+                if (serviceListVM.ServiceName == slvm.ServiceName && serviceListVM.WebsiteLink == slvm.WebsiteLink)
                 {
                     datServiceList.SelectedItem = slvm;
                     datServiceList.ScrollIntoView(datServiceList.SelectedItem);
@@ -83,15 +84,38 @@ namespace WpfPresentation
         /// Created: 02/02/2026     
         /// Summary: Sets up UI to show list of service lists, along side buttons for admin use only.
         /// Last Updated By: Emilia Keller
-        /// Last Updated: 02/07/2026
-        /// What Was Changed: Focus on edited/added record upon insertion/updating of a record
+        /// Last Updated: 02/27/2026
+        /// What Was Changed: Added Filter functionality
         /// </summary>
-        private void SetUpServiceGridUI() 
+        private void SetUpServiceGridUI()
         {
             List<ServiceListVM> _serviceListVMs = new List<ServiceListVM>();
             try
             {
-                _serviceListVMs = _serviceListManager.GetActiveServiceLists(getActiveServiceLists);
+                if (cmbServiceTypeFilter.SelectedValue.ToString() == "System.Windows.Controls.ComboBoxItem: All Service Areas")
+                {
+                    _serviceListVMs = _serviceListManager.GetActiveServiceLists(getActiveServiceLists);
+                }
+                else if (cmbServiceTypeFilter.SelectedValue.ToString() == "System.Windows.Controls.ComboBoxItem: Virtual Only")
+                {
+                    _serviceListVMs = _serviceListManager.GetActiveServiceListsWithDetailsForFilters(getActiveServiceLists, false);
+                }
+                else // state
+                {
+                    if (cmbStateFilter.SelectedValue.ToString() != "System.Windows.Controls.ComboBoxItem: Filter By State")
+                    {
+                        _serviceListVMs = _serviceListManager.GetActiveServiceListsWithDetailsForFilters(getActiveServiceLists, true);
+                        string filterByState = cmbStateFilter.SelectedValue.ToString();
+                        filterByState = filterByState.Substring((filterByState.IndexOf("(") + 1), 2);
+                        _serviceListVMs = _serviceListVMs.Where(x => x.USState == filterByState).ToList();
+                    }
+                    else 
+                    {
+                        _serviceListVMs = _serviceListManager.GetActiveServiceLists(getActiveServiceLists);
+                    }
+                }
+
+
             }
             catch (Exception ex)
             {
@@ -103,16 +127,28 @@ namespace WpfPresentation
             datServiceList.ItemsSource = _serviceListVMs;
             if (_serviceListVMs.Count == 0)
             {
+                if (cmbServiceTypeFilter.SelectedValue.ToString() == "System.Windows.Controls.ComboBoxItem: All Service Areas") 
+                {
+                    bdrFilterRow.Visibility = Visibility.Collapsed;
+                    lblServiceListEmptyMsg.Content = "No Service Listings have yet been added.";
+                }
+                else 
+                {
+                    bdrFilterRow.Visibility = Visibility.Visible;
+                    lblServiceListEmptyMsg.Content = "No Service Listings Under This Filter.";
+                }
+
                 datServiceList.Visibility = Visibility.Hidden;
                 lblServiceListEmptyMsg.Visibility = Visibility.Visible;
             }
             else
             {
+                lblServiceListEmptyMsg.Visibility = Visibility.Collapsed;
                 datServiceList.Visibility = Visibility.Visible;
-                lblServiceListEmptyMsg.Visibility = Visibility.Hidden;
+                lblServiceListEmptyMsg.Visibility = Visibility.Collapsed;
                 datServiceList.Columns[0].Visibility = Visibility.Hidden;
                 datServiceList.Columns[1].Visibility = Visibility.Hidden;
-                
+
                 datServiceList.Columns[2].Visibility = Visibility.Hidden;
                 datServiceList.Columns[3].Visibility = Visibility.Hidden;
                 datServiceList.Columns[4].Visibility = Visibility.Hidden;
@@ -139,9 +175,9 @@ namespace WpfPresentation
                                 btnAddServiceList.Visibility = Visibility.Visible;
                                 btnDeReactivateServiceList.Visibility = Visibility.Visible;
                                 btnSwitchViewActivation.Visibility = Visibility.Visible;
-                                if (_focusNewItem) 
+                                if (_focusNewItem)
                                 {
-                                    FocusServiceList(_serviceListVM,_serviceListVMs);
+                                    FocusServiceList(_serviceListVM, _serviceListVMs);
                                 }
                                 btnEditServiceList.Visibility = Visibility.Visible;
                                 break;
@@ -154,7 +190,7 @@ namespace WpfPresentation
                     }
                 }
             }
-            else 
+            else
             {
                 SetVisabilityNonAdmin();
             }
@@ -188,7 +224,7 @@ namespace WpfPresentation
         /// </summary>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            SetUpServiceGridUI();  
+            SetUpServiceGridUI();
         }
 
         /// <summary>
@@ -203,7 +239,7 @@ namespace WpfPresentation
         /// </summary>
         private void btnSwitchViewActivation_Click(object sender, RoutedEventArgs e)
         {
-            if (getActiveServiceLists) 
+            if (getActiveServiceLists)
             {
                 btnSwitchViewActivation.Content = "View Active Service Lists";
                 btnDeReactivateServiceList.Content = "Reactivate a Service List";
@@ -212,7 +248,7 @@ namespace WpfPresentation
                 lblServiceListEmptyMsg.Content = "No Service Listings have yet been deactivated.";
                 getActiveServiceLists = false;
             }
-            else 
+            else
             {
                 btnSwitchViewActivation.Content = "View Inactive Service Lists";
                 btnDeReactivateServiceList.Content = "Deactivate a Service List";
@@ -243,7 +279,7 @@ namespace WpfPresentation
 
                 if ((string)btnDeReactivateServiceList.Content == "Deactivate a Service List")
                 {
-                    warningMessage = "Are you sure you want to deactivate this service list "+serviceListVM.ServiceName+"?";
+                    warningMessage = "Are you sure you want to deactivate this service list " + serviceListVM.ServiceName + "?";
                 }
                 else
                 {
@@ -252,7 +288,7 @@ namespace WpfPresentation
                 }
 
                 MessageBoxResult isAltered = MessageBox.Show(warningMessage, "Set Activation Confirmation", MessageBoxButton.YesNo);
-                
+
                 if (isAltered == MessageBoxResult.Yes)
                 {
                     try
@@ -268,7 +304,7 @@ namespace WpfPresentation
                         string userMessage = "";
                         if (setActive)
                         {
-                            userMessage = serviceListVM.ServiceName+" reactivated";
+                            userMessage = serviceListVM.ServiceName + " reactivated";
                         }
                         else
                         {
@@ -279,7 +315,7 @@ namespace WpfPresentation
                     }
                 }
             }
-            else 
+            else
             {
                 MessageBox.Show("No Service List Selected.");
             }
@@ -340,20 +376,72 @@ namespace WpfPresentation
                 ServiceListVM _serviceListVM = (ServiceListVM)datServiceList.SelectedItems[0];
                 // get _newServiceList to get all info to edit in edit window.
                 bool setEdit = true;
-                    try
-                    {
-                        _serviceListVM = _serviceListManager.GetDetailsForServiceList(_serviceListVM.ServiceListID);
-                        NavigationService?.Navigate(new CreateEditServiceAreaPage(_accessToken, _serviceListVM, setEdit));
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show(ex.Message);
-                    }
+                try
+                {
+                    _serviceListVM = _serviceListManager.GetDetailsForServiceList(_serviceListVM.ServiceListID);
+                    NavigationService?.Navigate(new CreateEditServiceAreaPage(_accessToken, _serviceListVM, setEdit));
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
             }
             else
             {
                 MessageBox.Show("No Service List Selected to edit.");
             }
+        }
+
+        /// <summary>
+        /// Creator: Emilia Keller
+        /// Created: 02/27/2026     
+        /// Summary: event handler for selecting service type filter
+        /// Last Updated By: Emilia Keller
+        /// Last Updated: 02/27/2026
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        private void cmbServiceTypeFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            List<ServiceListVM> _filteredServiceListVMs = new List<ServiceListVM>();
+            if (cmbServiceTypeFilter.SelectedValue.ToString() == "System.Windows.Controls.ComboBoxItem: State")
+            {
+                if (cmbStateFilter.SelectedValue.ToString() != "System.Windows.Controls.ComboBoxItem: Filter By State")
+                {
+                    SetUpServiceGridUI();
+                }
+                cmbStateFilter.Visibility = Visibility.Visible;
+            }
+            else if (cmbServiceTypeFilter.SelectedValue.ToString() == "System.Windows.Controls.ComboBoxItem: All Service Areas")
+            {
+                if (datServiceList != null)
+                {
+                    SetUpServiceGridUI();
+                }
+                cmbStateFilter.Visibility = Visibility.Hidden;
+            }
+            else  // virtual only
+            {
+
+
+                SetUpServiceGridUI();
+                cmbStateFilter.Visibility = Visibility.Hidden;
+            }
+        }
+
+        /// <summary>
+        /// Creator: Emilia Keller
+        /// Created: 02/27/2026     
+        /// Summary: event handler for selecting filter by state
+        /// Last Updated By: Emilia Keller
+        /// Last Updated: 02/27/2026
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        private void cmbStateFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cmbStateFilter.SelectedValue.ToString() != "System.Windows.Controls.ComboBoxItem: Filter By State")
+            
+                SetUpServiceGridUI();
+            
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+﻿
 
 namespace DataDomain
 {
@@ -6,9 +6,9 @@ namespace DataDomain
     /// Creator: Yahya Halim
     /// Created: 02/08/2026
     /// Summary: This class represents a restricted user record, used for banning and other restrictions.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/12/2026
-    /// What Was Changed: Added GivenName, FamilyName, and PhoneNumber properties for displaying user details.
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
     /// </summary>
     public class RestrictedUser
     {
@@ -25,6 +25,21 @@ namespace DataDomain
         public string? FamilyName { get; set; }
         public string? PhoneNumber { get; set; }
         public bool Active { get; set; } = true;
+        public string? Notes { get; set; }
+
+        /// <summary>
+        /// Gets the current status of the restriction
+        /// </summary>
+        public string Status
+        {
+            get
+            {
+                if (!Active) return "Lifted";
+                if (ExpirationDate.HasValue && ExpirationDate.Value <= DateTime.Now) return "Expired";
+                if (!ExpirationDate.HasValue) return "Permanent";
+                return "Active";
+            }
+        }
 
         /// <summary>
         /// Gets the full name of the user (GivenName + FamilyName)

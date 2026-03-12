@@ -17,9 +17,9 @@ namespace DataAccessFakes
     /// Last updated by: Celeste Brammer
     /// Last updated: 02/06/2026
     /// Changes: Added fakes for creating an account and retrieving all emails
-    /// Last updated by: Gabriel Dillon
-    /// Last updated: 02/06/2026
-    /// Changes: Added fake data for selectusers and Getuser functions and implemented those functions in the fake accessor.
+    /// Last updated by: Luke Hackman
+    /// Last updated: 02/27/2026
+    /// Changes: Added fake user "John"
     /// </summary>
     public class UserAccessorFake : IUserAccessor
     {
@@ -129,6 +129,22 @@ namespace DataAccessFakes
                 MessagesStatus = true
             });
 
+            _users.Add(new User()
+            {
+                UserID = "22222222-2222-2222-2222-222222222222",
+                GivenName = "John",
+                FamilyName = "Smith",
+                Email = "John.S@CommunityResource.com",
+                IsActive = true
+            });
+
+            _userVMs.Add(new UserVM()
+            {
+                UserID = "22222222-2222-2222-2222-222222222222",
+                Email = "John.S@CommunityResource.com",
+                IsActive = true,
+                Roles = new List<string> { "Admin" }
+            });
             roles.Add("Admin");
             roles.Add("Staff");
             roles.Add("Volunteer");

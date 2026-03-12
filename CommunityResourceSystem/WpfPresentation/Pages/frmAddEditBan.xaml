@@ -162,7 +162,16 @@
 
                     <!-- Restriction Type -->
                     <TextBlock Text="RESTRICTION TYPE" Style="{StaticResource FormLabel}"/>
-                    <TextBox x:Name="txtRestrictionType" Style="{StaticResource FormInput}" Text="General Ban"/>
+                    <ComboBox x:Name="cboRestrictionType" Height="34" FontSize="13" Padding="8,5">
+                        <ComboBoxItem Content="Ban" IsSelected="True"/>
+                        <ComboBoxItem Content="Warning"/>
+                        <ComboBoxItem Content="Suspended"/>
+                        <ComboBox.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </ComboBox.Resources>
+                    </ComboBox>
 
                     <!-- Reason -->
                     <TextBlock Text="REASON FOR BAN" Style="{StaticResource FormLabel}"/>

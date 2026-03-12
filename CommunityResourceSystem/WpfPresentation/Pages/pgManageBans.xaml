@@ -8,9 +8,9 @@
                 Actions include: Add New Ban, Lift Ban, and Refresh. Double-clicking a
                 row opens the ban details for editing.
     Last Updated By:    Yahya Halim
-    Last Updated:       02/10/2026
-    What Was Changed:   Redesigned UI with modern card layout, styled DataGrid, gradient header,
-                        and hover-effect action buttons.
+    Last Updated:       02/17/2026
+    What Was Changed:   Optimized card layout to reduce white space and improve small screen visibility.
+                        Removed excessive borders, reduced padding, and made layout more compact.
 -->
 <Page x:Class="WpfPresentation.Pages.pgManageBans"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -23,17 +23,18 @@
       Title="Manage Bans" Loaded="Page_Loaded">
 
     <Page.Resources>
-        <!-- Action button style -->
-        <Style x:Key="ActionButton" TargetType="Button">
+        <!-- Base button style - define first so it can be used as base -->
+        <Style x:Key="BaseButtonStyle" TargetType="Button">
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="32"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="border" Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
-                                CornerRadius="6" Padding="16,8">
+                                CornerRadius="4" Padding="12,6">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -50,102 +51,35 @@
             </Setter>
         </Style>
 
-        <!-- Primary accent button (Add Ban) -->
-        <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="border" Background="#4A90A4"
-                                CornerRadius="6" Padding="18,8">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#3A7A94"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#2C5F6F"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Danger button (Lift Ban - red accent) -->
-        <Style x:Key="DangerButton" TargetType="Button">
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="border" Background="#E67E22"
-                                CornerRadius="6" Padding="18,8">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#D35400"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#BA4A00"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- DataGrid styling -->
-        <Style TargetType="DataGrid">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="RowBackground" Value="White"/>
-            <Setter Property="AlternatingRowBackground" Value="#FAFCFD"/>
-            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
-            <Setter Property="HorizontalGridLinesBrush" Value="#EEF0F2"/>
-            <Setter Property="HeadersVisibility" Value="Column"/>
-            <Setter Property="SelectionUnit" Value="FullRow"/>
-            <Setter Property="CanUserResizeRows" Value="False"/>
-            <Setter Property="RowHeight" Value="40"/>
-        </Style>
-        <Style TargetType="DataGridColumnHeader">
+        <!-- Action button style - based on BaseButtonStyle -->
+        <Style x:Key="ActionButton" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
             <Setter Property="Background" Value="#F7F9FA"/>
+            <Setter Property="BorderBrush" Value="#D5D8DC"/>
             <Setter Property="Foreground" Value="#5A6C7D"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Padding" Value="12,10"/>
-            <Setter Property="BorderBrush" Value="#E8EAED"/>
-            <Setter Property="BorderThickness" Value="0,0,0,2"/>
         </Style>
-        <Style TargetType="DataGridCell">
-            <Setter Property="Padding" Value="12,0"/>
-            <Setter Property="BorderThickness" Value="0"/>
+
+        <!-- Primary accent button (Add Ban) - based on BaseButtonStyle -->
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#4A90A4"/>
+            <Setter Property="BorderBrush" Value="#4A90A4"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <!-- Danger button (Lift Ban) - based on BaseButtonStyle -->
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#E67E22"/>
+            <Setter Property="BorderBrush" Value="#E67E22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <!-- Status Badge Style -->
+        <Style x:Key="StatusBadge" TargetType="Border">
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="Margin" Value="0,0,4,0"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="#2C3E50"/>
-            <Style.Triggers>
-                <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#E3F2FD"/>
-                    <Setter Property="Foreground" Value="#2C3E50"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        <Style TargetType="DataGridRow">
-            <Style.Triggers>
-                <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="#E3F2FD"/>
-                </Trigger>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#F0F7FA"/>
-                </Trigger>
-            </Style.Triggers>
         </Style>
     </Page.Resources>
 
@@ -155,8 +89,8 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Header with gradient -->
-        <Border Grid.Row="0" Padding="25,18">
+        <!-- Header with gradient - reduced padding -->
+        <Border Grid.Row="0" Padding="15,12">
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                     <GradientStop Color="#4A90A4" Offset="0"/>
@@ -165,86 +99,210 @@
             </Border.Background>
             <StackPanel>
                 <TextBlock x:Name="lblTitle" Text="Manage User Bans" 
-                           FontSize="22" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="View, add, and manage user restrictions and bans" 
-                           FontSize="12" Foreground="#D0EBF3" Margin="0,4,0,0"/>
+                           FontSize="20" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="View, add, and manage user restrictions" 
+                           FontSize="11" Foreground="#D0EBF3" Margin="0,2,0,0"/>
             </StackPanel>
         </Border>
 
-        <!-- Main content card -->
-        <Border Grid.Row="1" Background="White" Margin="20" CornerRadius="10" Padding="0">
+        <!-- Main content card - reduced margins -->
+        <Border Grid.Row="1" Background="White" Margin="10" CornerRadius="6" Padding="0">
             <Border.Effect>
-                <DropShadowEffect BlurRadius="15" Color="#000000" Opacity="0.08" ShadowDepth="2"/>
+                <DropShadowEffect BlurRadius="8" Color="#000000" Opacity="0.05" ShadowDepth="1"/>
             </Border.Effect>
-            
-            <TabControl BorderThickness="0" Background="Transparent" Padding="0">
-                <TabControl.Resources>
-                    <Style TargetType="TabItem">
-                        <Setter Property="Padding" Value="18,10"/>
-                        <Setter Property="FontSize" Value="13"/>
-                        <Setter Property="FontWeight" Value="SemiBold"/>
-                        <Setter Property="Foreground" Value="#7F8C8D"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter Property="Foreground" Value="#4A90A4"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </TabControl.Resources>
-                
-                <TabItem Header="  User Bans  ">
-                    <Grid Margin="20">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
 
-                        <!-- Filter bar -->
-                        <Border Grid.Row="0" Background="#F7F9FA" CornerRadius="8" Padding="15" Margin="0,0,0,15">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Filter:" VerticalAlignment="Center" FontWeight="SemiBold"
-                                           Foreground="#5A6C7D" Margin="0,0,10,0" FontSize="13"/>
-                                <ComboBox x:Name="cboFilter" Width="220" Height="30" VerticalAlignment="Center"
-                                          SelectionChanged="cboFilter_SelectionChanged" SelectedIndex="0"
-                                          FontSize="13">
-                                    <ComboBoxItem Content="Active Bans"/>
-                                    <ComboBoxItem Content="Unbanned (Expired)"/>
-                                    <ComboBoxItem Content="All Records"/>
-                                </ComboBox>
-                            </StackPanel>
-                        </Border>
+            <Grid Margin="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-                        <!-- DataGrid -->
-                        <Border Grid.Row="1" CornerRadius="8" BorderBrush="#E8EAED" BorderThickness="1"
-                                ClipToBounds="True">
-                            <DataGrid x:Name="dgUserList" AutoGenerateColumns="False" IsReadOnly="True" 
-                                      MouseDoubleClick="dgUserList_MouseDoubleClick" SelectionMode="Single">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Full Name" Binding="{Binding FullName}" Width="150"/>
-                                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="200"/>
-                                    <DataGridTextColumn Header="Phone Number" Binding="{Binding PhoneNumber}" Width="120"/>
-                                    <DataGridTextColumn Header="Type" Binding="{Binding RestrictionType}" Width="100"/>
-                                    <DataGridTextColumn Header="Reason" Binding="{Binding RestrictionReason}" Width="*"/>
-                                    <DataGridTextColumn Header="Restricted At" Binding="{Binding RestrictedAt, StringFormat={}{0:MM/dd/yyyy}}" Width="100"/>
-                                    <DataGridTextColumn Header="Expires" Binding="{Binding ExpirationDate, StringFormat={}{0:MM/dd/yyyy}}" Width="100"/>
-                                </DataGrid.Columns>
-                            </DataGrid>
-                        </Border>
+                <!-- Filter bar - more compact -->
+                <Border Grid.Row="0" Background="#F7F9FA" CornerRadius="4" Padding="10" Margin="0,0,0,10">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Filter:" VerticalAlignment="Center" FontWeight="SemiBold"
+                                   Foreground="#5A6C7D" Margin="0,0,8,0" FontSize="12"/>
+                        <ComboBox x:Name="cboFilter" Width="180" Height="28" VerticalAlignment="Center"
+                                  SelectionChanged="cboFilter_SelectionChanged" SelectedIndex="0"
+                                  FontSize="12" BorderBrush="#DDE2E5">
+                            <ComboBoxItem Content="Active Bans"/>
+                            <ComboBoxItem Content="Unbanned (Expired)"/>
+                            <ComboBoxItem Content="All Records"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Border>
 
-                        <!-- Action buttons -->
-                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
-                            <Button x:Name="btnRefresh" Content="↻  Refresh" Height="38" Margin="5"
-                                    Background="#F7F9FA" BorderBrush="#D5D8DC" Foreground="#5A6C7D"
-                                    Style="{StaticResource ActionButton}" Click="Page_Loaded"/>
-                            <Button x:Name="btnLiftBan" Content="Lift Ban" Height="38" Margin="5"
-                                    Style="{StaticResource DangerButton}" Click="btnLiftBan_Click"/>
-                            <Button x:Name="btnAddBan" Content="+  Add New Ban" Height="38" Margin="5"
-                                    Style="{StaticResource PrimaryButton}" Click="btnAddBan_Click"/>
-                        </StackPanel>
-                    </Grid>
-                </TabItem>
-            </TabControl>
+                <!-- Ban List - compact card view -->
+                <Border Grid.Row="1" CornerRadius="4" BorderBrush="#E8EAED" BorderThickness="1"
+                        Background="White">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0">
+                        <ListBox x:Name="dgUserList" 
+                                 ItemsSource="{Binding}" 
+                                 SelectionMode="Single"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 MouseDoubleClick="dgUserList_MouseDoubleClick">
+
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Margin" Value="0,0,0,1"/>
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="container" 
+                                                        Background="{TemplateBinding Background}"
+                                                        BorderBrush="#E8EAED" 
+                                                        BorderThickness="0,0,0,1">
+                                                    <ContentPresenter Margin="10,8"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="container" Property="Background" Value="#E3F2FD"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="container" Property="Background" Value="#F5F9FF"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <!-- Compact card design without extra borders -->
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Row 1: User info and badges -->
+                                        <WrapPanel Grid.Row="0" Margin="0,0,0,4">
+                                            <TextBlock Text="{Binding FullName}" FontWeight="Bold" 
+                                                       FontSize="13" Foreground="#2C3E50" 
+                                                       Margin="0,0,8,0" VerticalAlignment="Center"/>
+
+                                            <!-- Restriction Type Badge -->
+                                            <Border Style="{StaticResource StatusBadge}" Background="#E3F2FD">
+                                                <TextBlock Text="{Binding RestrictionType}" FontSize="10" 
+                                                           Foreground="#4A90A4" FontWeight="SemiBold"/>
+                                            </Border>
+
+                                            <!-- Status Badge -->
+                                            <Border CornerRadius="3" Padding="6,2" Margin="0,0,4,0" VerticalAlignment="Center">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="#E8F5E9"/> <!-- Green for Active -->
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Lifted">
+                                                                <Setter Property="Background" Value="#E8EAED"/> <!-- Gray for Lifted -->
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Expired">
+                                                                <Setter Property="Background" Value="#E3F2FD"/> <!-- Blue for Expired -->
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Status}" Value="Permanent">
+                                                                <Setter Property="Background" Value="#FFF3E0"/> <!-- Orange for Permanent -->
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <TextBlock FontSize="10" FontWeight="Bold" Text="{Binding Status}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#27AE60"/> <!-- Green text -->
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Lifted">
+                                                                    <Setter Property="Foreground" Value="#7F8C8D"/> <!-- Gray text -->
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Expired">
+                                                                    <Setter Property="Foreground" Value="#4A90A4"/> <!-- Blue text -->
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Permanent">
+                                                                    <Setter Property="Foreground" Value="#E67E22"/> <!-- Orange text -->
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </Border>
+                                        </WrapPanel>
+
+                                        <!-- Row 2: Details in a compact layout -->
+                                        <WrapPanel Grid.Row="1" Margin="0,0,0,2">
+                                            <!-- Email -->
+                                            <TextBlock FontSize="11" Foreground="#7F8C8D" Margin="0,0,8,0">
+                                                <Run Text="Email:" FontWeight="SemiBold"/>
+                                                <Run Text="{Binding Email}"/>
+                                            </TextBlock>
+
+                                            <!-- Phone (if available) -->
+                                            <TextBlock FontSize="11" Foreground="#7F8C8D" Margin="0,0,8,0">
+                                                <Run Text="Tel:" FontWeight="SemiBold"/>
+                                                <Run Text="{Binding PhoneNumber}"/>
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding PhoneNumber}" Value="{x:Null}">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding PhoneNumber}" Value="">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+
+                                            <!-- Reason (truncated) -->
+                                            <TextBlock FontSize="11" Foreground="#7F8C8D" Margin="0,0,8,0"
+                                                       TextTrimming="CharacterEllipsis" MaxWidth="200">
+                                                <Run Text="Reason:" FontWeight="SemiBold"/>
+                                                <Run Text="{Binding RestrictionReason}"/>
+                                            </TextBlock>
+
+                                            <!-- Dates -->
+                                            <TextBlock FontSize="11" Foreground="#7F8C8D">
+                                                <Run Text="Restricted:" FontWeight="SemiBold"/>
+                                                <Run Text="{Binding RestrictedAt, StringFormat={}{0:MM/dd/yyyy}}"/>
+                                                <Run Text="| Exp:" FontWeight="SemiBold"/>
+                                                <Run>
+                                                    <Run.Style>
+                                                        <Style TargetType="Run">
+                                                            <Setter Property="Text" Value="{Binding ExpirationDate, StringFormat={}{0:MM/dd/yyyy}}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding ExpirationDate}" Value="{x:Null}">
+                                                                    <Setter Property="Text" Value="Never"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Run.Style>
+                                                </Run>
+                                            </TextBlock>
+                                        </WrapPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Action buttons - more compact -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button x:Name="btnRefresh" Content="↻ Refresh" Margin="4"
+                            Style="{StaticResource ActionButton}" Click="Page_Loaded"/>
+                    <Button x:Name="btnLiftBan" Content="Lift Ban" Margin="4"
+                            Style="{StaticResource DangerButton}" Click="btnLiftBan_Click"/>
+                    <Button x:Name="btnAddBan" Content="+ Add Ban" Margin="4"
+                            Style="{StaticResource PrimaryButton}" Click="btnAddBan_Click"/>
+                </StackPanel>
+            </Grid>
         </Border>
     </Grid>
 </Page>

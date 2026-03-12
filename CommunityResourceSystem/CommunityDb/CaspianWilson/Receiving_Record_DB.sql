@@ -1,0 +1,267 @@
+/*
+<Summary>
+Creator:			Caspian Wilson
+
+Created:			1/29/2026
+
+Summary:			Stored Procedures and Creating the Receiving Record Table.
+
+Last Updated by:	Caspian Wilson
+
+Last Updated:		1/29/2026
+
+Last Change:		Date of Creation
+</Summary>
+*/
+print 'CASPIAN WILSON'
+print 'Receiving Record section'
+print '' print '*** Using database communityDb ***'
+GO
+USE [communityDb]
+GO
+
+/*
+<Summary>
+Creator: Caspian Wilson
+Created: 02/27/2026
+Summary: creating the receiving record table.
+Last Updated By: Caspian Wilson
+Last Updated: 02/27/2026 
+What Was Changed: Initial Creation
+<Summary>
+*/
+
+print '' print '*** creating the Receiving Record table'
+GO
+CREATE TABLE [dbo].[ReceivingRecord] (
+	[ReceivingRecordID]		[int] 		 	IDENTITY (1,1)	NOT NULL,
+	[PerishableBatchID]		[int] 							NULL,
+	[ItemID]				[nvarchar](100)					NULL,
+	[DonorID]				[nvarchar](50)					NOT NULL,
+	[ReceivingUserID]		[nvarchar](50)					NOT NULL,
+	[DateReceived]			[date]							NOT NULL DEFAULT GETDATE(),
+	[Notes]					[nvarchar](500)					NULL,
+	[Unit]					[nvarchar](50)					NOT NULL,
+	CONSTRAINT [pk_ReceivingRecordID] PRIMARY KEY([ReceivingRecordID] ASC), 
+	CONSTRAINT [ak_ReceivingRecordID] UNIQUE([ReceivingRecordID] ASC), 
+	CONSTRAINT [fk_PerishableBatchID] FOREIGN KEY([PerishableBatchID]) REFERENCES [PerishableBatch]([PerishableBatchID]), 
+	CONSTRAINT [fk_ItemID] FOREIGN KEY([ItemID]) REFERENCES [Item]([ItemID]), 
+	CONSTRAINT [fk_DonorID] FOREIGN KEY([DonorID]) REFERENCES [User]([UserID]), 
+	CONSTRAINT [fk_ReceivingUserID] FOREIGN KEY([ReceivingUserID]) REFERENCES [User]([UserID])
+)
+GO
+
+print '' print '*** inserting sample Receiving Records'
+GO
+INSERT INTO [dbo].[ReceivingRecord]
+		(
+		[PerishableBatchID], 
+		[ItemID], 
+		[DonorID], 
+		[ReceivingUserID], 
+		[DateReceived], 
+		[Notes], 
+		[Unit]
+		)
+	VALUES
+		(null, 'Ball Peen Hammer', '33333333-3333-3333-3333-333333333333', '55555555-5555-5555-5555-555555555555', '12-10-25', 'Consumes human flesh and turns oceans into pee', 'funny'),
+		(10001, null, '11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222', '12-12-25', 'E', 'funny')
+GO
+
+/*
+<Summary>
+Creator: Caspian Wilson
+Created: 02/27/2026
+Summary: Stored Procedure to insert a receiving record
+Last Updated By: Caspian Wilson
+Last Updated: 02/27/2026 
+What Was Changed: Initial Creation
+<Summary>
+*/
+
+print '' print '*** create procedure sp_insert_receivingrecord'
+GO
+CREATE PROCEDURE [dbo].[sp_insert_receivingrecord]
+	(
+		@PerishableBatchID		[int],
+		@ItemID					[nvarchar](100),
+		@DonorID				[nvarchar](50),
+		@ReceivingUserID		[nvarchar](50),
+		@DateReceived			[date],
+		@Notes					[nvarchar](500),
+		@Unit					[nvarchar](50)
+	)
+AS
+	BEGIN
+		INSERT INTO [dbo].[ReceivingRecord]
+			(
+			[PerishableBatchID], 
+			[ItemID], 
+			[DonorID], 
+			[ReceivingUserID], 
+			[DateReceived], 
+			[Notes], 
+			[Unit]
+			)
+		VALUES
+			(
+			@PerishableBatchID, 
+			@ItemID, 
+			@DonorID, 
+			@ReceivingUserID, 
+			@DateReceived, 
+			@Notes, 
+			@Unit
+			)
+		RETURN SCOPE_IDENTITY()
+	END
+GO
+
+
+print '' print '*** testing procedure sp_insert_receivingrecord'
+GO
+EXEC sp_insert_receivingrecord null, 'Steel Pickaxe', '44444444-4444-4444-4444-444444444444', '11111111-1111-1111-1111-111111111111', '11-12-23', 'Fills peoples lives with putrid scents', 'e'
+GO
+
+
+/*
+<Summary>
+Creator: Caspian Wilson
+Created: 02/27/2026
+Summary: Stored Procedure to select a receiving record by id
+Last Updated By: Caspian Wilson
+Last Updated: 02/27/2026 
+What Was Changed: Initial Creation
+<Summary>
+*/
+
+print '' print '*** create procedure sp_select_receivingrecord_by_id'
+GO
+CREATE PROCEDURE [dbo].[sp_select_receivingrecord_by_id]
+	(
+		@id			[int]
+	)
+AS
+	BEGIN
+		SELECT 	[ReceivingRecordID],
+				[PerishableBatchID], 
+				[ItemID], 
+				[DonorID], 
+				[ReceivingUserID], 
+				[DateReceived], 
+				[Notes], 
+				[Unit]
+		FROM 	[ReceivingRecord]
+		WHERE	[ReceivingRecordID] = @id
+	END
+GO
+
+print '' print '*** create procedure sp_select_all_receivingrecords'
+GO
+CREATE PROCEDURE [dbo].[sp_select_all_receivingrecords]
+AS
+	BEGIN
+		SELECT 	[ReceivingRecordID],
+				[PerishableBatchID], 
+				[ItemID], 
+				[DonorID], 
+				[ReceivingUserID], 
+				[DateReceived], 
+				[Notes], 
+				[Unit]
+		FROM 	[ReceivingRecord]
+	END
+GO
+
+/*
+<Summary>
+Creator: Caspian Wilson
+Created: 02/27/2026
+Summary: Stored Procedure to update receiving records
+Last Updated By: Caspian Wilson
+Last Updated: 02/27/2026 
+What Was Changed: Initial Creation
+<Summary>
+*/
+
+print '' print '*** create procedure sp_update_receivingrecord'
+GO
+CREATE PROCEDURE [dbo].[sp_update_receivingrecord]
+	(
+		@id						[int],
+		@PerishableBatchID		[int],
+		@ItemID					[nvarchar](100),
+		@DonorID				[nvarchar](50),
+		@ReceivingUserID		[nvarchar](50),
+		@DateReceived			[Date],
+		@Notes					[nvarchar](500),
+		@Unit					[nvarchar](50)
+	)
+AS
+	BEGIN
+		UPDATE [dbo].[ReceivingRecord]		
+		SET		[PerishableBatchID]	= @PerishableBatchID,	
+				[ItemID]			= @ItemID,				
+				[DonorID]			= @DonorID,			
+				[ReceivingUserID]	= @ReceivingUserID,	
+				[DateReceived]		= @DateReceived,		
+				[Notes]				= @Notes,				
+				[Unit]				= @Unit
+		WHERE 	[ReceivingRecordID] = @id
+		RETURN @@ROWCOUNT
+	END
+GO
+
+print '' print '*** testing procedure sp_update_receivingrecord_by_id'
+GO
+
+
+EXEC sp_update_receivingrecord 1, 10001, 'Ball Peen Hammer', '55555555-5555-5555-5555-555555555555', '44444444-4444-4444-4444-444444444444', '08-09-21', 'Crying Tears of Poopie', 'e'
+GO
+
+/*
+<Summary>
+Creator: Caspian Wilson
+Created: 02/27/2026
+Summary: Stored Procedure to delete receiving records
+Last Updated By: Caspian Wilson
+Last Updated: 02/27/2026 
+What Was Changed: Initial Creation
+<Summary>
+*/
+
+print '' print '*** create procedure sp_delete_receivingrecord ***'
+GO
+CREATE PROCEDURE [dbo].[sp_delete_receivingrecord]
+    @id int
+AS
+BEGIN
+    DELETE FROM [dbo].[ReceivingRecord]
+    WHERE [ReceivingRecordID] = @id
+    RETURN @@ROWCOUNT
+END
+GO
+
+/*
+<Summary>
+Creator: Caspian Wilson
+Created: 02/27/2026
+Summary: Stored Procedure to get all item IDs
+Last Updated By: Caspian Wilson
+Last Updated: 02/27/2026 
+What Was Changed: Initial Creation
+<Summary>
+*/
+
+print '' print '*** create procedure sp_select_all_item_ids'
+GO
+CREATE PROCEDURE [dbo].[sp_select_all_item_ids]
+AS
+	BEGIN
+		SELECT 		[ItemID]
+		FROM 		[Item]
+		ORDER BY 	[ItemID]
+	END
+GO
+
+

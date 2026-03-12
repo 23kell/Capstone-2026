@@ -8,13 +8,13 @@ using DataDomain;
 namespace DataAccessInterfaces
 {
     /// <summary>
-    /// Creator: Cooper Wilson
-    /// Created: 03/05/2026
-    /// Summary: Interface for getting donation request data
-    ///          from an external source
+    /// Creator: Ethan Thompson
+    /// Created: 02/26/2026
+    /// Summary: Interface for all data access methods related to donation
+    ///          requests and their line items.
     /// Last Updated By: Cooper Wilson
     /// Last Updated: 03/05/2026
-    /// What Was Changed: Initial Creation
+    /// What Was Changed: Added methods for deactivating and viewing donation requests
     /// </summary>
     public interface IDonationRequestAccessor
     {
@@ -45,5 +45,75 @@ namespace DataAccessInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         public int DeactivateDonationRequestByID(int donationRequestID);
+		
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Inserts a new donation request header record and returns
+        ///          the auto-generated DonationRequestID.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="userID">The UserID (GUID string) of the requesting user</param>
+        /// <param name="statusID">The initial status of the request (e.g. "Pending")</param>
+        /// <param name="pickupDeliveryDetailsID">The ID of the pickup/delivery detail record</param>
+        /// <returns>The auto-generated DonationRequestID</returns>
+        int InsertDonationRequest(string userID, string streetAddress, string city,
+        string state, string zipCode, string statusID, int pickupDeliveryDetailsID,
+        bool isActive);
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Inserts a single line item into the DonationRequestLine
+        ///          table for the given donation request.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="donationRequestID">The ID of the parent donation request</param>
+        /// <param name="itemID">The ItemID of the item being requested</param>
+        /// <param name="quantity">The quantity of the item being requested</param>
+        /// <param name="perishable">True if the item is perishable, false otherwise</param>
+        /// <param name="statusID">The initial status of the line item (e.g. "Pending")</param>
+        /// <returns>1 if the insert succeeded, 0 otherwise</returns>
+        int InsertDonationRequestLine(int donationRequestID, string itemID, int quantity,
+            bool perishable, string statusID);
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Retrieves all donation requests belonging to the given
+        ///          user, ordered by most recently requested first.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="userID">The UserID (GUID string) of the user</param>
+        /// <returns>A list of DonationRequest objects for the user</returns>
+        List<DonationRequest> GetDonationRequestsByUser(string userID);
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Retrieves all line items belonging to the given
+        ///          donation request.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <param name="donationRequestID">The ID of the donation request</param>
+        /// <returns>A list of DonationRequestLine objects for the request</returns>
+        List<DonationRequestLine> GetDonationRequestLinesByRequestID(int donationRequestID);
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/04/2026
+        /// Summary: This method retrieves all Donation Requests records from the database.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// Changes: SelectAllDonationRequests Initial creation.
+        /// </summary>
+        List<DonationRequest> SelectAllDonationRequests();
     }
 }
+

@@ -1,0 +1,422 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using DataAccessInterfaces;
+using DataDomain;
+
+namespace DataAccessFakes
+{
+    /// <summary>
+    /// Creator: Ethan Thompson
+    /// Created: 02/26/2026
+    /// Summary: The data access fake for testing methods related to donation
+    ///          requests and donation request lines. Seeds in-memory lists
+    ///          in the constructor to simulate the database.
+    /// Last Updated By: Cooper Wilson
+    /// Last Updated: 03/05/2026
+    /// What Was Changed: Added more fake data as well as methods for deactivating and retrieving donation requests
+    /// </summary>
+    public class DonationRequestAccessorFake : IDonationRequestAccessor
+    {
+        private List<DonationRequest> _donationRequests = new List<DonationRequest>();
+        private List<DonationRequestLine> _donationRequestLines = new List<DonationRequestLine>();
+        private int _nextDonationRequestID = 10002;
+        private List<DonationRequest> _requests = null;
+		
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Constructor that seeds the fake lists with sample data
+        ///          using real GUID strings matching the seeded User table.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Added more fakes including data for pickup delivery details
+        /// </summary>
+        public DonationRequestAccessorFake()
+        {
+            _donationRequests.Add(new DonationRequest()
+            {
+                DonationRequestID = 10000,
+                UserID = "11111111-1111-1111-1111-111111111111",
+                StreetAddress = "123 Main St",
+                City = "Anytown",
+                State = "IA",
+                ZipCode = "12345",
+                StatusID = "Pending",
+                PickupDeliveryDetailsID = 1,
+                RequestDate = new DateTime(2026, 3, 1),
+                IsActive = true
+            });
+            _donationRequests.Add(new DonationRequest()
+            {
+                DonationRequestID = 10001,
+                UserID = "22222222-2222-2222-2222-222222222222",
+                StreetAddress = "456 Oak Ave",
+                City = "Othertown",
+                State = "IA",
+                ZipCode = "54321",
+                StatusID = "Approved",
+                PickupDeliveryDetailsID = 1,
+                RequestDate = new DateTime(2026, 3, 5),
+                IsActive = true
+            });
+
+            _donationRequestLines.Add(new DonationRequestLine()
+            {
+                DonationRequestID = 10000,
+                ItemID = "Canned Beans",
+                Quantity = 3,
+                Perishable = false,
+                StatusID = "Pending"
+            });
+            _donationRequestLines.Add(new DonationRequestLine()
+            {
+                DonationRequestID = 10000,
+                ItemID = "Bread Loaf",
+                Quantity = 2,
+                Perishable = true,
+                StatusID = "Pending"
+            });
+            _donationRequestLines.Add(new DonationRequestLine()
+            {
+                DonationRequestID = 10001,
+                ItemID = "Winter Jacket",
+                Quantity = 1,
+                Perishable = false,
+                StatusID = "Approved"
+            });
+			
+			_requests = new List<DonationRequest>
+            {
+                // Record 1: Robert Clark
+                new DonationRequest
+                {
+                    DonationRequestID = 10000,
+                    UserID = "77777777-7777-7777-7777-777777777777",
+                    StreetAddress = "707 Grand Ave",
+                    City = "Des Moines",
+                    State = "IA",
+                    ZipCode = "50311",
+                    StatusID = "Pending",
+                    RequestDate = new DateTime(2026, 03, 01),
+                    IsActive = true,
+                    PickupDeliveryDetailsID = 10000,
+                    RequestLines = new List<DonationRequestLine>
+                    {
+                        new DonationRequestLine { ItemID = "Dell Laptop", Quantity = 1, Perishable = false, StatusID = "Pending" },
+                        new DonationRequestLine { ItemID = "Plastic Cup", Quantity = 8, Perishable = false, StatusID = "Pending" }
+                    }
+                },
+
+                // Record 2: Lisa Martinez
+                new DonationRequest
+                {
+                    DonationRequestID = 10001,
+                    UserID = "88888888-8888-8888-8888-888888888888",
+                    StreetAddress = "808 1st Ave",
+                    City = "Cedar Rapids",
+                    State = "IA",
+                    ZipCode = "52404",
+                    StatusID = "Approved",
+                    RequestDate = new DateTime(2026, 03, 02),
+                    IsActive = true,
+                    PickupDeliveryDetailsID = 10001,
+                    RequestLines = new List<DonationRequestLine>
+                    {
+                        new DonationRequestLine { ItemID = "HP Laptop", Quantity = 1, Perishable = false, StatusID = "Completed" }
+                    }
+                },
+
+                // Record 3: James Taylor
+                new DonationRequest
+                {
+                    DonationRequestID = 10002,
+                    UserID = "99999999-9999-9999-9999-999999999999",
+                    StreetAddress = "909 Locust St",
+                    City = "Davenport",
+                    State = "IA",
+                    ZipCode = "52803",
+                    StatusID = "Completed",
+                    RequestDate = new DateTime(2026, 03, 03),
+                    IsActive = true,
+                    PickupDeliveryDetailsID = 10002,
+                    RequestLines = new List<DonationRequestLine>
+                    {
+                        new DonationRequestLine { ItemID = "Mug", Quantity = 4, Perishable = false, StatusID = "Pending" }
+                    }
+                },
+
+                // Record 4: Patricia Lewis
+                new DonationRequest
+                {
+                    DonationRequestID = 10003,
+                    UserID = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+                    StreetAddress = "1010 Hamilton Blvd",
+                    City = "Sioux City",
+                    State = "IA",
+                    ZipCode = "51104",
+                    StatusID = "Pending",
+                    RequestDate = new DateTime(2026, 03, 04),
+                    IsActive = true,
+                    PickupDeliveryDetailsID = 10003,
+                    RequestLines = new List<DonationRequestLine>
+                    {
+                        new DonationRequestLine { ItemID = "Plastic Cup", Quantity = 15, Perishable = false, StatusID = "Pending" }
+                    }
+                },
+
+                // Record 5: Charles Harris 1st DonationRequest
+                new DonationRequest
+                {
+                    DonationRequestID = 10004,
+                    UserID = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+                    StreetAddress = "1111 Walnut St",
+                    City = "Des Moines",
+                    State = "IA",
+                    ZipCode = "50312",
+                    StatusID = "InProgress",
+                    RequestDate = new DateTime(2026, 03, 05),
+                    IsActive = true,
+                    PickupDeliveryDetailsID = 10004,
+                    RequestLines = new List<DonationRequestLine>
+                    {
+                        new DonationRequestLine { ItemID = "Mug", Quantity = 3, Perishable = false, StatusID = "Completed" }
+                    }
+                },
+
+                // Record 5: Charles Harris 2nd DonationRequest
+                new DonationRequest
+                {
+                    DonationRequestID = 10005,
+                    UserID = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+                    StreetAddress = "1111 Walnut St",
+                    City = "Des Moines",
+                    State = "IA",
+                    ZipCode = "50312",
+                    StatusID = "InProgress",
+                    RequestDate = new DateTime(2026, 03, 05),
+                    IsActive = true,
+                    PickupDeliveryDetailsID = 10005,
+                    RequestLines = new List<DonationRequestLine>
+                    {
+                        new DonationRequestLine { ItemID = "Mug", Quantity = 3, Perishable = false, StatusID = "Completed" },
+                        new DonationRequestLine { ItemID = "Plastic Cup", Quantity = 15, Perishable = false, StatusID = "Pending" }
+                    }
+                }
+            };
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Fakes inserting a new donation request and returns the
+        ///          next available fake DonationRequestID.
+        /// Last Updated By: Mohmed hmed 
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Updated to match IDonationRequestAccessor changes.
+        /// </summary>
+        public int InsertDonationRequest(string userID, string streetAddress, string city, string state,
+            string zipCode, string statusID, int pickupDeliveryDetailsID, bool isActive)
+        {
+            if (string.IsNullOrEmpty(userID))
+            {
+                throw new ApplicationException("User ID cannot be empty.");
+            }
+
+            int newID = _nextDonationRequestID++;
+
+            _donationRequests.Add(new DonationRequest()
+            {
+                DonationRequestID = newID,
+                UserID = userID,
+                StreetAddress = streetAddress,
+                City = city,
+                State = state,
+                ZipCode = zipCode,
+                StatusID = statusID,
+                PickupDeliveryDetailsID = pickupDeliveryDetailsID,
+                RequestDate = DateTime.Now,
+                IsActive = isActive
+            });
+
+            return newID;
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Fakes inserting a donation request line item into the
+        ///          in-memory list. Returns 1 on success.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int InsertDonationRequestLine(int donationRequestID, string itemID, int quantity,
+            bool perishable, string statusID)
+        {
+            if (string.IsNullOrEmpty(itemID))
+            {
+                throw new ApplicationException("Item ID cannot be empty.");
+            }
+
+            if (quantity < 1)
+            {
+                throw new ApplicationException("Quantity must be at least 1.");
+            }
+
+            _donationRequestLines.Add(new DonationRequestLine()
+            {
+                DonationRequestID = donationRequestID,
+                ItemID = itemID,
+                Quantity = quantity,
+                Perishable = perishable,
+                StatusID = statusID
+            });
+
+            return 1;
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Fakes retrieving all donation requests for the given user
+        ///          by filtering the in-memory list.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<DonationRequest> GetDonationRequestsByUser(string userID)
+        {
+            var results = new List<DonationRequest>();
+
+            foreach (DonationRequest donationRequest in _donationRequests)
+            {
+                if (donationRequest.UserID.Equals(userID))
+                {
+                    results.Add(donationRequest);
+                }
+            }
+
+            return results;
+        }
+
+        /// <summary>
+        /// Creator: Ethan Thompson
+        /// Created: 02/26/2026
+        /// Summary: Fakes retrieving all line items for the given donation
+        ///          request by filtering the in-memory list.
+        /// Last Updated By: Ethan Thompson
+        /// Last Updated: 02/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<DonationRequestLine> GetDonationRequestLinesByRequestID(int donationRequestID)
+        {
+            var results = new List<DonationRequestLine>();
+
+            foreach (DonationRequestLine line in _donationRequestLines)
+            {
+                if (line.DonationRequestID == donationRequestID)
+                {
+                    results.Add(line);
+                }
+            }
+
+            return results;
+        }
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/04/2026
+        /// Summary: Fakes retrieving all DonationRequests.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<DonationRequest> SelectAllDonationRequests()
+        {
+            return new List<DonationRequest>(_donationRequests);
+        }
+		
+		/// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/05/2026
+        /// Summary: Deactivates a donation request
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeactivateDonationRequestByID(int donationRequestID)
+        {
+            int deactivated = 0;
+
+            foreach (var request in _requests)
+            {
+                if(request.DonationRequestID == donationRequestID)
+                {
+                    request.IsActive = false;
+                    deactivated++;
+                }
+            }
+
+            return deactivated;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/05/2026
+        /// Summary: Gets a donation request by it's id.
+        ///          Throws an exception if no donation request with
+        ///          id is found.
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public DonationRequest SelectDonationRequestByID(int donationRequestID)
+        {
+            DonationRequest request = null;
+
+            for (int i = 0; i < _requests.Count; i++)
+            {
+                if (_requests[i].DonationRequestID == donationRequestID)
+                {
+                    request = _requests[i];
+                }
+
+            }
+            if (request == null)
+            {
+                throw new Exception("Donation request with id " + donationRequestID + " not found");
+            }
+            else
+            {
+                return request;
+            }
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/05/2026
+        /// Summary: Gets all of a users donation requests
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<DonationRequest> SelectUserDonationRequests(string userID)
+        {
+            List<DonationRequest> userRequests = null;
+
+            userRequests = _requests.Where(rq => rq.UserID == userID).ToList();
+
+            if (userRequests == null)
+            {
+                throw new Exception("Failed to retrieve users donation requests");
+            }
+            else
+            {
+                return userRequests;
+            }
+        }
+    }
+}

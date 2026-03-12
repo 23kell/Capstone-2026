@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿
 using System.Data;
 using Microsoft.Data.SqlClient;
 using DataAccessInterfaces;
@@ -11,19 +10,19 @@ namespace DataAccessLayer
     /// Creator: Yahya Halim
     /// Created: 02/08/2026
     /// Summary: Data access implementation for Restricted User operations.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/12/2026
-    /// What Was Changed: Fixed Active column handling and updated to use Banned role system.
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
     /// </summary>
     public class RestrictedUserAccessor : IRestrictedUserAccessor
     {
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Inserts a new restricted user record and assigns the Banned role.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/12/2026
-        /// What Was Changed: Updated to work with new Banned role system.
+        /// Created: 02/12/2026
+        /// Summary: Inserts a new restricted user record into the database.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         public int InsertRestrictedUser(RestrictedUser restrictedUser)
         {
@@ -39,6 +38,7 @@ namespace DataAccessLayer
             cmd.Parameters.AddWithValue("@RestrictionReason", (object)restrictedUser.RestrictionReason ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@ExpirationDate", (object)restrictedUser.ExpirationDate ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@RestrictionScope", (object)restrictedUser.RestrictionScope ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Notes", (object)restrictedUser.Notes ?? DBNull.Value);
 
             try
             {
@@ -63,10 +63,10 @@ namespace DataAccessLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Selects a restricted user record by its ID, including Active status.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/08/2026
+        /// Created: 02/12/2026
+        /// Summary: Selects a restricted user record by its ID from the database.
+        /// Last Updated By: 
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public RestrictedUser? SelectRestrictedUserByID(int restrictedUserID)
@@ -100,10 +100,10 @@ namespace DataAccessLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Selects all restricted user records for a specific user.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/08/2026
+        /// Created: 02/12/2026
+        /// Summary: Selects all restricted user records for a specific user from the database.
+        /// Last Updated By: 
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<RestrictedUser> SelectRestrictedUsersByUserID(string userID)
@@ -140,8 +140,8 @@ namespace DataAccessLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Updates an existing restricted user record.
+        /// Created: 02/12/2026
+        /// Summary: Updates an existing restricted user record in the database.
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
@@ -159,11 +159,13 @@ namespace DataAccessLayer
             cmd.Parameters.AddWithValue("@RestrictionReason", (object)newRestrictedUser.RestrictionReason ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@ExpirationDate", (object)newRestrictedUser.ExpirationDate ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@RestrictionScope", (object)newRestrictedUser.RestrictionScope ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@Notes", (object)newRestrictedUser.Notes ?? DBNull.Value);
 
             cmd.Parameters.AddWithValue("@OldRestrictionType", oldRestrictedUser.RestrictionType);
             cmd.Parameters.AddWithValue("@OldRestrictionReason", (object)oldRestrictedUser.RestrictionReason ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@OldExpirationDate", (object)oldRestrictedUser.ExpirationDate ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@OldRestrictionScope", (object)oldRestrictedUser.RestrictionScope ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@OldNotes", (object)oldRestrictedUser.Notes ?? DBNull.Value);
 
             try
             {
@@ -183,17 +185,17 @@ namespace DataAccessLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Soft deletes a restricted user record (sets Active = 0) and removes Banned role if no other active restrictions.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/08/2026
+        /// Created: 02/12/2026
+        /// Summary: Soft deletes a restricted user record in the database.
+        /// Last Updated By: 
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public int DeleteRestrictedUser(int restrictedUserID)
         {
             int rows = 0;
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_delete_restricteduser";
+            var cmdText = "sp_soft_delete_restricteduser";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@RestrictedUserID", restrictedUserID);
@@ -216,10 +218,10 @@ namespace DataAccessLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Selects active restrictions for a specific user (Active = 1 and not expired).
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/08/2026
+        /// Created: 02/12/2026
+        /// Summary: Selects active restrictions for a specific user from the database.
+        /// Last Updated By: 
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<RestrictedUser> SelectActiveRestrictions(string userID)
@@ -256,10 +258,10 @@ namespace DataAccessLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Checks if a user has any active restrictions.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/08/2026
+        /// Created: 02/12/2026
+        /// Summary: Checks if a user has any active restrictions in the database.
+        /// Last Updated By: 
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public int CheckUserRestricted(string userID)
@@ -289,10 +291,10 @@ namespace DataAccessLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
+        /// Created: 02/12/2026
         /// Summary: Selects all restriction records from the database across all users.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/08/2026
+        /// Last Updated By: 
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<RestrictedUser> SelectAllRestrictions()
@@ -328,10 +330,10 @@ namespace DataAccessLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
-        /// Summary: Selects all active restrictions across all users.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/08/2026
+        /// Created: 02/12/2026
+        /// Summary: Selects all active restriction records from the database across all users.
+        /// Last Updated By: 
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<RestrictedUser> SelectActiveRestrictions()
@@ -368,11 +370,11 @@ namespace DataAccessLayer
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/08/2026
+        /// Created: 02/12/2026
         /// Summary: Maps a SqlDataReader to a RestrictedUser object.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/12/2026
-        /// What Was Changed: Added Active column and user detail fields mapping.
+        /// Last Updated By: 
+        /// Last Updated: 
+        /// What Was Changed: Initial Creation
         /// </summary>
         private RestrictedUser MapReaderToRestrictedUser(SqlDataReader reader)
         {
@@ -390,15 +392,16 @@ namespace DataAccessLayer
                 GivenName = reader.IsDBNull(reader.GetOrdinal("GivenName")) ? null : reader.GetString(reader.GetOrdinal("GivenName")),
                 FamilyName = reader.IsDBNull(reader.GetOrdinal("FamilyName")) ? null : reader.GetString(reader.GetOrdinal("FamilyName")),
                 PhoneNumber = reader.IsDBNull(reader.GetOrdinal("PhoneNumber")) ? null : reader.GetString(reader.GetOrdinal("PhoneNumber")),
-                Active = reader.IsDBNull(reader.GetOrdinal("Active")) ? true : reader.GetBoolean(reader.GetOrdinal("Active"))
+                Active = reader.IsDBNull(reader.GetOrdinal("Active")) ? true : reader.GetBoolean(reader.GetOrdinal("Active")),
+                Notes = reader.IsDBNull(reader.GetOrdinal("Notes")) ? null : reader.GetString(reader.GetOrdinal("Notes"))
             };
         }
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Selects all active users for ban management dropdown.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 02/12/2026
+        /// Last Updated By: 
+        /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<User> SelectUsersForBan()
