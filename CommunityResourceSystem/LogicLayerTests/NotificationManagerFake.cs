@@ -65,5 +65,15 @@ namespace LogicLayerTests
         {
             return true;
         }
+
+        public bool CreateReApprovalNotification(string donationID)
+        {
+            return true;
+        }
+
+        public bool CreateDonationReceiptNotification(string receiptID)
+        {
+            return true;
+        }
     }
 }

@@ -16,6 +16,7 @@ namespace DataAccessFakes
     /// Last updated by: Caspian Wilson
     /// Last updated: 03/06/2026
     /// Changes: Initial Creation
+    
     /// </summary>
     public class ReceivingRecordAccessorFake : IReceivingRecordAccessor
     {
@@ -27,7 +28,8 @@ namespace DataAccessFakes
         /// Last updated by: Caspian Wilson
         /// Last updated: 03/06/2026
         /// Changes: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public ReceivingRecordAccessorFake()
         {
             _receivingRecords = new List<ReceivingRecord>();
@@ -41,7 +43,8 @@ namespace DataAccessFakes
                 ReceivingUserID = "Monique",
                 DateReceived = DateTime.Now,
                 Notes = null, 
-                Unit = "110"
+                Unit = "110",
+                Category = "Canned Goods"
             });
             _receivingRecords.Add(new ReceivingRecord()
             {
@@ -52,7 +55,8 @@ namespace DataAccessFakes
                 ReceivingUserID = "Serris",
                 DateReceived = DateTime.Now,
                 Notes = "Fragile in cold enviornments",
-                Unit = "28"
+                Unit = "28",
+                Category = "Frozen Goods"
             });
             _receivingRecords.Add(new ReceivingRecord()
             {
@@ -74,13 +78,14 @@ namespace DataAccessFakes
         /// Last updated by: Caspian Wilson
         /// Last updated: 03/06/2026
         /// Changes: Initial Creation
-        /// </summary>
-        public int InsertReceivingRecord(int perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string notes, string unit)
+        
+    /// </summary>
+        public int InsertReceivingRecord(int? perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string? notes, string unit, string? category)
         {
             int count = 0;
             try
             {
-                if (perishableBatchID >= 10000 && receivingUserID != null && donorID != null)
+                if ((!perishableBatchID.HasValue || perishableBatchID >= 10000) && receivingUserID != null && donorID != null)
                 {
                     _receivingRecords.Add(new ReceivingRecord()
                     {
@@ -91,7 +96,8 @@ namespace DataAccessFakes
                         ReceivingUserID = receivingUserID,
                         DateReceived = dateReceived,
                         Notes = notes,
-                        Unit = unit
+                        Unit = unit,
+                        Category = category
                     });
                     count++;
                     return count;
@@ -116,7 +122,8 @@ namespace DataAccessFakes
         /// Last updated by: Caspian Wilson
         /// Last updated: 03/06/2026
         /// Changes: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<ReceivingRecord> SelectAllReceivingRecords()
         {
             List<ReceivingRecord> records = [.. _receivingRecords];
@@ -133,7 +140,8 @@ namespace DataAccessFakes
         /// Last updated by: Caspian Wilson
         /// Last updated: 03/06/2026
         /// Changes: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public ReceivingRecord SelectReceivingRecord(int id)
         {
             foreach (ReceivingRecord r in _receivingRecords)
@@ -157,14 +165,15 @@ namespace DataAccessFakes
         /// Last updated by: Caspian Wilson
         /// Last updated: 03/06/2026
         /// Changes: Initial Creation
-        /// </summary>
-        public int UpdateReceivingRecord(int domainID, int perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string notes, string unit)
+        
+    /// </summary>
+        public int UpdateReceivingRecord(int receivingRecordID, int? perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string? notes, string unit, string? category)
         {
 
             int count = 0;
             for (int r = 0; r < _receivingRecords.Count; r++)
             {
-                if (_receivingRecords[r].ReceivingRecordID == domainID && perishableBatchID >= 10000 && receivingUserID != null && donorID != null)
+                if (_receivingRecords[r].ReceivingRecordID == receivingRecordID && (!perishableBatchID.HasValue || perishableBatchID >= 10000) && receivingUserID != null && donorID != null)
                 {
                     _receivingRecords[r].PerishableBatchID = perishableBatchID;
                     _receivingRecords[r].ItemID = itemID;
@@ -173,6 +182,7 @@ namespace DataAccessFakes
                     _receivingRecords[r].DateReceived = dateReceived;
                     _receivingRecords[r].Notes = notes;
                     _receivingRecords[r].Unit = unit;
+                    _receivingRecords[r].Category = category;
                     count++;
                 }
             }

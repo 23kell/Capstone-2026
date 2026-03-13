@@ -37,42 +37,52 @@ namespace WpfPresentation.Pages
         /// Summary: Default constructor for adding a new donation.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         public frmAddEditDonation(MainWindow parent)
         {
-            _parent = parent;
-
-            // Check if user is banned
-            if (_parent._accessToken != null && !string.IsNullOrEmpty(_parent._accessToken.UserID))
+            try
             {
-                var banManager = new BanManager();
-                if (banManager.IsUserRestricted(_parent._accessToken.UserID))
+                _parent = parent;
+
+                // Check if user is banned
+                if (_parent._accessToken != null && !string.IsNullOrEmpty(_parent._accessToken.UserID))
                 {
-                    var activeRestrictions = banManager.GetActiveRestrictions(_parent._accessToken.UserID);
-                    _parent.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
-                    return;
+                    var banManager = new BanManager();
+                    if (banManager.IsUserRestricted(_parent._accessToken.UserID))
+                    {
+                        var activeRestrictions = banManager.GetActiveRestrictions(_parent._accessToken.UserID);
+                        _parent.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
+                        return;
+                    }
                 }
+
+                InitializeComponent();
+                var accessor = new DonationAccessor();
+                var notificationManager = new NotificationManager();
+                _donationManager = new DonationManager(accessor, notificationManager);
+                _serviceProviderManager = new ServiceProviderManager();
+                _isAddMode = true;
+                LoadUsers();
+
+                // Default quantity to 1 for new donations
+                if (txtQuantity != null)
+                {
+                    txtQuantity.Text = "1";
+                }
+
+                // Disable IME for numeric-only input
+                InputMethod.SetIsInputMethodEnabled(txtQuantity, false);
+
+                UpdateSummary();
             }
-
-            InitializeComponent();
-            var accessor = new DonationAccessor();
-            var notificationManager = new NotificationManager();
-            _donationManager = new DonationManager(accessor, notificationManager);
-            _serviceProviderManager = new ServiceProviderManager();
-            _isAddMode = true;
-            LoadUsers();
-
-            // Default quantity to 1 for new donations
-            if (txtQuantity != null)
+            catch (Exception ex)
             {
-                txtQuantity.Text = "1";
+                MessageBox.Show("Error initializing donation form: " + ex.Message, 
+                    "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-
-            // Disable IME for numeric-only input
-            InputMethod.SetIsInputMethodEnabled(txtQuantity, false);
-
-            UpdateSummary();
         }
 
         /// <summary>
@@ -81,8 +91,10 @@ namespace WpfPresentation.Pages
         /// Summary: Constructor for adding a donation to a specific service provider.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         public frmAddEditDonation(ServiceProvider serviceProvider, MainWindow parent) : this(parent)
         {
             _serviceProvider = serviceProvider;
@@ -95,33 +107,43 @@ namespace WpfPresentation.Pages
         /// Summary: Constructor for editing an existing donation.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         public frmAddEditDonation(Donation existingDonation, MainWindow parent)
         {
-            _parent = parent;
-
-            // Check if user is banned
-            if (_parent._accessToken != null && !string.IsNullOrEmpty(_parent._accessToken.UserID))
+            try
             {
-                var banManager = new BanManager();
-                if (banManager.IsUserRestricted(_parent._accessToken.UserID))
-                {
-                    var activeRestrictions = banManager.GetActiveRestrictions(_parent._accessToken.UserID);
-                    _parent.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
-                    return;
-                }
-            }
+                _parent = parent;
 
-            InitializeComponent();
-            var accessor = new DonationAccessor();
-            var notificationManager = new NotificationManager();
-            _donationManager = new DonationManager(accessor, notificationManager);
-            _serviceProviderManager = new ServiceProviderManager();
-            _existingDonation = existingDonation;
-            _isAddMode = false;
-            LoadUsers();
-            SetupEditMode();
+                // Check if user is banned
+                if (_parent._accessToken != null && !string.IsNullOrEmpty(_parent._accessToken.UserID))
+                {
+                    var banManager = new BanManager();
+                    if (banManager.IsUserRestricted(_parent._accessToken.UserID))
+                    {
+                        var activeRestrictions = banManager.GetActiveRestrictions(_parent._accessToken.UserID);
+                        _parent.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
+                        return;
+                    }
+                }
+
+                InitializeComponent();
+                var accessor = new DonationAccessor();
+                var notificationManager = new NotificationManager();
+                _donationManager = new DonationManager(accessor, notificationManager);
+                _serviceProviderManager = new ServiceProviderManager();
+                _existingDonation = existingDonation;
+                _isAddMode = false;
+                LoadUsers();
+                SetupEditMode();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error initializing donation form: " + ex.Message, 
+                    "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         // helper to initialize service provider manager
@@ -136,8 +158,10 @@ namespace WpfPresentation.Pages
         /// Summary: Loads the current user into the dropdown selection.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void LoadUsers()
         {
             if (_parent._accessToken != null)
@@ -160,8 +184,10 @@ namespace WpfPresentation.Pages
         /// Summary: Configures the form for editing an existing donation.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void SetupEditMode()
         {
             lblTitle.Text = "Edit Donation";
@@ -173,7 +199,7 @@ namespace WpfPresentation.Pages
             // Populating Summary instead of Description
             txtSummary.Text = _existingDonation.DonationDescription;
 
-            // Attempt to parse Notes and Delivery Type from existing description
+            // Attempt to parse Notes from existing description
             if (!string.IsNullOrEmpty(_existingDonation.DonationDescription))
             {
                 // check for Notes
@@ -182,16 +208,16 @@ namespace WpfPresentation.Pages
                 {
                     txtNotes.Text = parts[1];
                 }
+            }
 
             // Set Delivery Type from property
-            if (_existingDonation.HandoffType == "Pick-up")
+            if (_existingDonation.HandoffType == "Pick-up" || _existingDonation.HandoffType == "Pickup")
             {
                 cboDeliveryType.SelectedIndex = 0;
             }
             else
             {
                 cboDeliveryType.SelectedIndex = 1;
-            }
             }
 
             // Fetch the line item into the fields
@@ -232,8 +258,10 @@ namespace WpfPresentation.Pages
         /// Summary: Handles input changes to update the donation summary.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void Input_Changed(object sender, RoutedEventArgs e)
         {
             if (_suppressDescriptionUpdate) return;
@@ -246,8 +274,10 @@ namespace WpfPresentation.Pages
         /// Summary: Updates the summary text based on current form values.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void UpdateSummary()
         {
             if (txtQuantity == null || cboDeliveryType == null || txtSummary == null || txtItemName == null || txtNotes == null) return;
@@ -277,8 +307,10 @@ namespace WpfPresentation.Pages
         /// Summary: Saves the donation to the database.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
             // 1. User Validation
@@ -402,6 +434,33 @@ namespace WpfPresentation.Pages
                     }
 
                     MessageBox.Show("Donation added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    
+                    // Show donation receipt as pop-up window after successful donation creation
+                    try
+                    {
+                        // Create the receipt page as a pop-up window
+                        var receiptWindow = new Window
+                        {
+                            Title = "Donation Receipt",
+                            Content = new frmDonationReceipt(_parent, newId),
+                            Width = 800,
+                            Height = 700,
+                            WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                            ResizeMode = ResizeMode.CanResize,
+                            ShowInTaskbar = true
+                        };
+                        
+                        receiptWindow.Owner = _parent; // Set owner to center on main window
+                        receiptWindow.ShowDialog(); // Show as modal dialog
+                        
+                        System.Diagnostics.Debug.WriteLine($"Receipt pop-up shown for donation {newId}");
+                    }
+                    catch (Exception popupEx)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Error showing receipt pop-up: {popupEx.Message}");
+                        // If pop-up fails, show a simple message
+                        MessageBox.Show($"Your donation receipt has been generated!\n\nDonation ID: {newId}\n\nYou can access your receipt from the Receipts page.", "Receipt Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
                 }
                 else
                 {
@@ -445,8 +504,10 @@ namespace WpfPresentation.Pages
         /// Summary: Cancels the operation and returns to Donation Management page.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             _parent.FeatureFrame.Navigate(new pgManageDonations(_parent));
@@ -458,8 +519,10 @@ namespace WpfPresentation.Pages
         /// Summary: Validates that a string is not null/whitespace and within length bounds.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private bool IsValidString(string? value, int min, int max)
         {
             return !string.IsNullOrWhiteSpace(value) && value.Length >= min && value.Length <= max;
@@ -471,8 +534,10 @@ namespace WpfPresentation.Pages
         /// Summary: Validates that a string can be parsed as a positive integer.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private bool IsValidQuantity(string? value, out int quantity)
         {
             return int.TryParse(value, out quantity) && quantity > 0;
@@ -484,8 +549,10 @@ namespace WpfPresentation.Pages
         /// Summary: Prevent non-digit characters during typing.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void TxtQuantity_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
             e.Handled = _nonDigitRegex.IsMatch(e.Text);
@@ -497,8 +564,10 @@ namespace WpfPresentation.Pages
         /// Summary: Prevent non-digit characters during Pasting.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void TxtQuantity_Pasting(object sender, DataObjectPastingEventArgs e)
         {
             if (e.DataObject.GetDataPresent(DataFormats.Text))
@@ -521,8 +590,10 @@ namespace WpfPresentation.Pages
         /// Summary: Block space key for quantity field.
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void TxtQuantity_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Space)
@@ -536,8 +607,10 @@ namespace WpfPresentation.Pages
         /// Summary: Handles increase quantity button click
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void BtnIncreaseQuantity_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -573,8 +646,10 @@ namespace WpfPresentation.Pages
         /// Summary: Handles decrease quantity button click
         /// Last Updated By: 
         /// Last Updated: 
-        /// What Was Changed: Initial Creation
-        /// </summary>
+    
+    
+
+    /// </summary>
         private void BtnDecreaseQuantity_Click(object sender, RoutedEventArgs e)
         {
             try

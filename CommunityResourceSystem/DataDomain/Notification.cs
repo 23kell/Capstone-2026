@@ -9,6 +9,7 @@ namespace DataDomain
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public class Notification
     {

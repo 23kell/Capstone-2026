@@ -11,6 +11,7 @@ namespace LogicLayerTests
     /// Last Updated By: Yahya Halim
     /// Last Updated: 02/15/2026
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     [TestClass]
     public class NotificationManagerTests
@@ -25,7 +26,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestInitialize]
         public void TestSetup()
         {
@@ -40,7 +42,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void CreateCompletionNotification_ValidDonationID_ReturnsTrue()
         {
@@ -63,7 +66,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void CreateCompletionNotification_NullDonationID_ThrowsException()
         {
@@ -79,7 +83,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void CreateCompletionNotification_EmptyDonationID_ThrowsException()
         {
@@ -95,7 +100,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void CreateCancellationNotification_ValidDonationID_ReturnsTrue()
         {
@@ -118,7 +124,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void CreateCancellationNotification_NullDonationID_ThrowsException()
         {
@@ -134,7 +141,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void CreateCancellationNotification_EmptyDonationID_ThrowsException()
         {
@@ -150,7 +158,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void GetUserNotifications_ValidUserID_ReturnsNotifications()
         {
@@ -175,7 +184,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
@@ -183,7 +193,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void GetUserNotifications_NullUserID_ThrowsException()
         {
@@ -199,7 +210,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void GetUserNotifications_EmptyUserID_ThrowsException()
         {
@@ -215,7 +227,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void MarkNotificationAsRead_ValidNotificationID_ReturnsTrue()
         {
@@ -239,7 +252,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void MarkNotificationAsRead_NullNotificationID_ThrowsException()
         {
@@ -255,7 +269,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void MarkNotificationAsRead_EmptyNotificationID_ThrowsException()
         {
@@ -271,7 +286,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void GetUnreadNotificationCount_UserWithUnreadNotifications_ReturnsCount()
         {
@@ -297,7 +313,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void GetUnreadNotificationCount_UserWithNoNotifications_ReturnsZero()
         {
@@ -318,7 +335,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void GetUnreadNotificationCount_NullUserID_ThrowsException()
         {
@@ -334,7 +352,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void GetUnreadNotificationCount_EmptyUserID_ThrowsException()
         {

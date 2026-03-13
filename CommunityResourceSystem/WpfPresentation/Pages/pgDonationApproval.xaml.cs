@@ -22,9 +22,9 @@ namespace WpfPresentation.Pages
     /// Creator: Yahya Halim
     /// Created: 02/03/2026
     /// Summary: Page that displays and manages pending donations for approval
-    /// Last Updated By: 
-    /// Last Updated: 
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 03/08/2026
+    /// What Was Changed: Added comprehensive documentation and fixed formatting
     /// </summary>
     public partial class pgDonationApproval : Page
     {
@@ -35,10 +35,11 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
         /// Summary: Initializes the donation approval page and sets up the donation manager
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
+        /// <param name="parent">The main window reference used for navigation</param>
         public pgDonationApproval(MainWindow parent)
         {
             InitializeComponent();
@@ -50,43 +51,139 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Event handler that runs when page loads, refreshes the donation list
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Created: 03/02/2026
+        /// Summary: Event handler that runs when page loads, refreshes both donation lists
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            RefreshList();
+            try
+            {
+                RefreshPendingList();
+                RefreshPausedRescheduledList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading donation approval page: " + ex.Message,
+                    "Load Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         /// <summary>
         /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Retrieves all donations from database and filters to show only pending ones in the data grid
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Created: 03/02/2026
+        /// Summary: Retrieves and displays paused and rescheduled donations
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
-        private void RefreshList()
+        private void RefreshPausedRescheduledList()
         {
             try
             {
+                if (_donationManager == null || dgPausedRescheduledDonations == null)
+                {
+                    return;
+                }
+
                 var allDonations = _donationManager.GetAllDonations();
-                
+
+                // Filter for paused and pending (rescheduled) donations
+                var pausedRescheduledDonations = allDonations?
+                    .Where(d => d != null && !string.IsNullOrEmpty(d.Status) &&
+                               (d.Status.Equals("Paused", StringComparison.OrdinalIgnoreCase) ||
+                                d.Status.Equals("Pending", StringComparison.OrdinalIgnoreCase)))
+                    .ToList() ?? new List<Donation>();
+
+                dgPausedRescheduledDonations.ItemsSource = pausedRescheduledDonations;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading paused/rescheduled donations: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Handles double-click on paused/rescheduled donations grid to view details
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
+        /// </summary>
+        private void dgPausedRescheduledDonations_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            btnViewDetails_Click(sender, e);
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Handles view details button click for paused/rescheduled donations
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
+        /// </summary>
+        private void btnViewDetails_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            if (button != null && button.Tag is string donationID)
+            {
+                try
+                {
+                    if (_donationManager == null || _parent == null)
+                    {
+                        return;
+                    }
+
+                    var allDonations = _donationManager.GetAllDonations();
+                    var donation = allDonations?.FirstOrDefault(d => d.DonationID == donationID);
+
+                    if (donation != null)
+                    {
+                        // Navigate to donation details page
+                        _parent.FeatureFrame.Navigate(new frmDonationDetails(donation, _parent));
+                    }
+                    else
+                    {
+                        MessageBox.Show("Donation not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error viewing donation details: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Refreshes only the pending donations list
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Split from original RefreshList method, added documentation
+        /// </summary>
+        private void RefreshPendingList()
+        {
+            try
+            {
+                if (_donationManager == null || dgPendingDonations == null)
+                {
+                    return;
+                }
+
+                var allDonations = _donationManager.GetAllDonations();
+
                 // Add null check and case-insensitive filtering
                 var pendingDonations = allDonations?
-                    .Where(d => d != null && !string.IsNullOrEmpty(d.Status) && 
+                    .Where(d => d != null && !string.IsNullOrEmpty(d.Status) &&
                                d.Status.Equals("Pending", StringComparison.OrdinalIgnoreCase))
                     .ToList() ?? new List<Donation>();
-                
-                dgPendingDonations.ItemsSource = pendingDonations;
 
-                if (pendingDonations.Count == 0)
-                {
-                    // Optionally show a message or just leave empty
-                }
+                dgPendingDonations.ItemsSource = pendingDonations;
             }
             catch (Exception ex)
             {
@@ -98,15 +195,15 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
         /// Summary: Handles double-click event on donation grid to view donation details
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
         private void dgPendingDonations_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             try
             {
-                if (dgPendingDonations.SelectedItem is Donation selectedDonation)
+                if (dgPendingDonations.SelectedItem is Donation selectedDonation && _parent != null)
                 {
                     // Navigate to donation details page
                     _parent.FeatureFrame.Navigate(new frmDonationDetails(selectedDonation, _parent));
@@ -122,9 +219,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
         /// Summary: Handles approve button click, confirms with user and updates donation status to approved
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
         private void btnApprove_Click(object sender, RoutedEventArgs e)
         {
@@ -135,10 +232,11 @@ namespace WpfPresentation.Pages
                 {
                     try
                     {
-                        if (_donationManager.ApproveDonation(donationID))
+                        if (_donationManager?.ApproveDonation(donationID) == true)
                         {
                             MessageBox.Show("Donation approved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                            RefreshList();
+                            RefreshPendingList();
+                            RefreshPausedRescheduledList(); // Also refresh the other tab
                         }
                         else
                         {
@@ -157,9 +255,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
         /// Summary: Handles decline button click, confirms with user and updates donation status to declined
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
         private void btnDecline_Click(object sender, RoutedEventArgs e)
         {
@@ -170,10 +268,11 @@ namespace WpfPresentation.Pages
                 {
                     try
                     {
-                        if (_donationManager.DeclineDonation(donationID))
+                        if (_donationManager?.DeclineDonation(donationID) == true)
                         {
                             MessageBox.Show("Donation declined.", "Declined", MessageBoxButton.OK, MessageBoxImage.Information);
-                            RefreshList();
+                            RefreshPendingList();
+                            RefreshPausedRescheduledList(); // Also refresh the other tab
                         }
                         else
                         {
@@ -184,6 +283,145 @@ namespace WpfPresentation.Pages
                     {
                         MessageBox.Show("Error declining donation: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Handles filter radio button changes for paused/rescheduled donations
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
+        /// </summary>
+        private void rbFilter_CheckedChanged(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Check if donation manager is initialized
+                if (_donationManager == null)
+                {
+                    return;
+                }
+
+                // Check if radio buttons are initialized
+                if (rbAll == null || rbPaused == null || dgPausedRescheduledDonations == null)
+                {
+                    return;
+                }
+
+                var allDonations = _donationManager.GetAllDonations();
+                IEnumerable<Donation> filteredDonations;
+
+                if (rbAll.IsChecked == true)
+                {
+                    filteredDonations = allDonations?
+                        .Where(d => d != null && !string.IsNullOrEmpty(d.Status) &&
+                                   (d.Status.Equals("Paused", StringComparison.OrdinalIgnoreCase) ||
+                                    d.Status.Equals("Pending", StringComparison.OrdinalIgnoreCase)))
+                        .ToList() ?? new List<Donation>();
+                }
+                else if (rbPaused.IsChecked == true)
+                {
+                    filteredDonations = allDonations?
+                        .Where(d => d != null && !string.IsNullOrEmpty(d.Status) &&
+                                   d.Status.Equals("Paused", StringComparison.OrdinalIgnoreCase))
+                        .ToList() ?? new List<Donation>();
+                }
+                else // rbRescheduled is checked
+                {
+                    filteredDonations = allDonations?
+                        .Where(d => d != null && !string.IsNullOrEmpty(d.Status) &&
+                                   d.Status.Equals("Pending", StringComparison.OrdinalIgnoreCase))
+                        .ToList() ?? new List<Donation>();
+                }
+
+                dgPausedRescheduledDonations.ItemsSource = filteredDonations;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error filtering donations: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Handles edit button click for paused/rescheduled donations
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
+        /// </summary>
+        private void btnEditDonation_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            if (button != null && button.Tag is string donationID)
+            {
+                try
+                {
+                    if (_donationManager == null || _parent == null)
+                    {
+                        return;
+                    }
+
+                    var allDonations = _donationManager.GetAllDonations();
+                    var donation = allDonations?.FirstOrDefault(d => d.DonationID == donationID);
+
+                    if (donation != null)
+                    {
+                        // Navigate to edit donation page
+                        _parent.FeatureFrame.Navigate(new frmAddEditDonation(donation, _parent));
+                    }
+                    else
+                    {
+                        MessageBox.Show("Donation not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error editing donation: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Handles quick approve button click for paused/rescheduled donations
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
+        /// </summary>
+        private void btnQuickApprove_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            if (button != null && button.Tag is string donationID)
+            {
+                try
+                {
+                    if (_donationManager == null)
+                    {
+                        return;
+                    }
+
+                    if (MessageBox.Show("Are you sure you want to approve this donation?", "Confirm Approval", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                    {
+                        if (_donationManager.ApproveDonation(donationID))
+                        {
+                            MessageBox.Show("Donation approved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                            RefreshPendingList();
+                            RefreshPausedRescheduledList(); // Also refresh the other tab
+                        }
+                        else
+                        {
+                            MessageBox.Show("Failed to approve donation.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error approving donation: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }

@@ -1,0 +1,113 @@
+@model IEnumerable<DataDomain.Donation>
+@{
+    ViewData["Title"] = "My Donations";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">My Donations</h1>
+        <p class="page-subtitle">Track your contributions and their status.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-crs-primary">
+        <i class="bi bi-plus-lg me-1"></i> New Donation
+    </a>
+</div>
+
+<div class="crs-card shadow-sm">
+    <div class="crs-card-header">
+        <span>Recent Activity</span>
+        <div class="dropdown">
+            <button class="btn btn-sm btn-link text-muted" data-bs-toggle="dropdown">
+                <i class="bi bi-three-dots"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">All Donations</a></li>
+                <li><a class="dropdown-item" href="#">Pending Only</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#">Export History</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="crs-card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Date</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Handoff</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-semibold">@item.DonationDate.ToShortDateString()</div>
+                                    <div class="text-muted small">@item.DonationID</div>
+                                </td>
+                                <td>@item.DonationDescription</td>
+                                <td>
+                                    <span class="badge rounded-pill 
+                                        @(item.Status == "Approved" ? "bg-success" : 
+                                          item.Status == "Pending" ? "bg-warning text-dark" : 
+                                          item.Status == "Declined" ? "bg-danger" : 
+                                          item.Status == "Paused" ? "bg-secondary" : "bg-info")">
+                                        @item.Status
+                                    </span>
+                                </td>
+                                <td>
+                                    <i class="bi @(item.HandoffType == "Pick-up" ? "bi-truck" : "bi-box-seam") me-1"></i>
+                                    @item.HandoffType
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group">
+                                        <a asp-action="Details" asp-route-id="@item.DonationID" class="btn btn-sm btn-outline-secondary">
+                                            View
+                                        </a>
+                                        @if (item.Status == "Pending" || item.Status == "Paused" || item.Status == "Rescheduled")
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@item.DonationID" class="btn btn-sm btn-outline-primary">
+                                                Edit
+                                            </a>
+                                            @if (item.Status == "Paused")
+                                            {
+                                                <form asp-action="Resume" method="post" class="d-inline">
+                                                    <input type="hidden" name="donationID" value="@item.DonationID" />
+                                                    <input type="hidden" name="reason" value="Resumed from dashboard" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-success">
+                                                        Resume
+                                                    </button>
+                                                </form>
+                                            }
+                                        }
+                                        @if (item.Status == "Completed" || item.Status == "Approved")
+                                        {
+                                            <a asp-action="Receipt" asp-route-id="@item.DonationID" class="btn btn-sm btn-outline-info">
+                                                Receipt
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="py-5 text-center text-muted">
+                                <i class="bi bi-gift fa-3x d-block mb-3 opacity-25"></i>
+                                <p>You haven't made any donations yet.</p>
+                                <a asp-action="Create" class="btn btn-sm btn-crs-outline">Make your first donation</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -24,6 +24,7 @@ namespace WpfPresentation.Pages
 {
     /// <summary>
     /// Interaction logic for CreateEditReceivingRecord.xaml
+    
     /// </summary>
     public partial class CreateEditReceivingRecord : Page
     {
@@ -47,7 +48,8 @@ namespace WpfPresentation.Pages
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/27/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public CreateEditReceivingRecord(UserVM accessToken)
         {
             _accessToken = accessToken;
@@ -82,7 +84,8 @@ namespace WpfPresentation.Pages
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/27/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public CreateEditReceivingRecord(UserVM accessToken, ReceivingRecord receivingRecord, string indicator)
         {
             _accessToken = accessToken;
@@ -115,10 +118,11 @@ namespace WpfPresentation.Pages
         /// Creator: Caspian Wilson
         /// Created: 02/13/2026   
         /// Summary: Disables all input related to adding data, and enables the simple data display cases.
-        /// Last Updated By: Caspian Wilson
-        /// Last Updated: 2/13/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 3/8/2026
+        /// What Was Changed: Added Category field
+        
+    /// </summary>
         private void EnableReadOnly()
         {
 
@@ -175,6 +179,10 @@ namespace WpfPresentation.Pages
                 Unit_Display_Border.Visibility = Visibility.Visible;
                 Unit_WarningLabel.Visibility = Visibility.Collapsed;
                 Unit_Display.Text = _receivingRecord.Unit;
+
+                Category_Input.Visibility = Visibility.Collapsed;
+                pnlCategoryTags.Visibility = Visibility.Collapsed;
+                Category_Input.Text = _receivingRecord.Category;
             }
             catch (Exception ex)
             {
@@ -187,10 +195,11 @@ namespace WpfPresentation.Pages
         /// Creator: Caspian Wilson
         /// Created: 02/27/2026   
         /// Summary: Disables all display related to displaying data, and enables editing data.
-        /// Last Updated By: Caspian Wilson
-        /// Last Updated: 2/27/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 3/8/2026
+        /// What Was Changed: Added Category field
+        
+    /// </summary>
         private void EnableEdit()
         {
             txtDisplay_Text.Text = "Leave default and/or blank to leave unchanged";
@@ -268,6 +277,10 @@ namespace WpfPresentation.Pages
                 Unit_Display_Border.Visibility = Visibility.Collapsed;
                 Unit_WarningLabel.Visibility = Visibility.Collapsed;
                 Unit_Input.Text = _receivingRecord.Unit;
+
+                Category_Input.Visibility = Visibility.Visible;
+                pnlCategoryTags.Visibility = Visibility.Visible;
+                Category_Input.Text = _receivingRecord.Category;
             }
             catch (Exception ex)
             {
@@ -280,10 +293,11 @@ namespace WpfPresentation.Pages
         /// Creator: Caspian Wilson
         /// Created: 02/27/2026   
         /// Summary:  Disables all display related to displaying data, and enables adding data.
-        /// Last Updated By: Caspian Wilson
-        /// Last Updated: 2/27/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 3/8/2026
+        /// What Was Changed: Added Category field
+        
+    /// </summary>
         private void EnableCreate()
         {
             // This sector disables the viewing abilities and enables the text input abilities, as well as ensuring the labels are collapsed.
@@ -355,6 +369,10 @@ namespace WpfPresentation.Pages
             Unit_Display_Border.Visibility = Visibility.Collapsed;
             Unit_WarningLabel.Visibility = Visibility.Collapsed;
             Unit_Input.Text = _receivingRecord.Unit;
+
+            Category_Input.Visibility = Visibility.Visible;
+            pnlCategoryTags.Visibility = Visibility.Visible;
+            Category_Input.Text = _receivingRecord.Category;
             }
             catch (Exception ex)
             {
@@ -369,10 +387,11 @@ namespace WpfPresentation.Pages
         /// Creator: Caspian Wilson
         /// Created: 02/13/2026   
         /// Summary: Simple if condition to detect whether the receiving input contains only numbers, then warning the user.
-        /// Last Updated By: Caspian Wilson
-        /// Last Updated: 2/13/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 3/8/2026
+        /// What Was Changed: Added Category field
+        
+    /// </summary>
         private void PerishableBatchID_Input_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
             e.Handled = _numbersOnlyRegex.IsMatch(e.Text);
@@ -384,7 +403,8 @@ namespace WpfPresentation.Pages
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/13/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private void ItemID_Input_TextChanged(object sender, TextChangedEventArgs args)
         {
             
@@ -396,7 +416,8 @@ namespace WpfPresentation.Pages
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/13/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private void DonorID_Input_TextChanged(object sender, TextChangedEventArgs args)
         {
             
@@ -408,7 +429,8 @@ namespace WpfPresentation.Pages
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/13/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private void ReceivingUserID_Input_TextChanged(object sender, TextChangedEventArgs args)
         {
             
@@ -420,7 +442,8 @@ namespace WpfPresentation.Pages
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/13/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private void Notes_Input_TextChanged(object sender, TextChangedEventArgs args)
         {
            
@@ -432,10 +455,29 @@ namespace WpfPresentation.Pages
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/13/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private void Unit_Input_TextChanged(object sender, TextChangedEventArgs args)
         {
             
+        }
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/08/2026   
+        /// Summary: Placeholder, just in case.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 3/8/2026
+        /// What Was Changed: Added Category field
+        
+    /// </summary>
+
+        private void TagButton_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = sender as Button;
+            if (btn != null)
+            {
+                Category_Input.Text = btn.Content.ToString();
+            }
         }
         /// <summary>
         /// Creator: Caspian Wilson
@@ -444,7 +486,8 @@ namespace WpfPresentation.Pages
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/13/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private void Btn_GoBack_Click(object sender, RoutedEventArgs e)
         {
             if (NavigationService.CanGoBack)
@@ -457,10 +500,11 @@ namespace WpfPresentation.Pages
         /// Creator: Caspian Wilson
         /// Created: 02/13/2026   
         /// Summary: Function for Submit Button
-        /// Last Updated By: Caspian Wilson
-        /// Last Updated: 2/13/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 3/8/2026
+        /// What Was Changed: Added Category field
+        
+    /// </summary>
         private void btn_Submit_Click(object sender, RoutedEventArgs e)
         {
 
@@ -522,7 +566,8 @@ namespace WpfPresentation.Pages
                                 Convert.ToString(_userManager.GetUserByEmail(DonorID_Input.Text).UserID),
                                 DateReceived_Input.DisplayDate,
                                 Notes_Input.Text,
-                                Unit_Input.Text);
+                                Unit_Input.Text,
+                                Category_Input.Text);
                             MessageBox.Show("Updated");
                             this.NavigationService.GoBack();
                         } catch (SqlException ex)
@@ -585,7 +630,8 @@ namespace WpfPresentation.Pages
                             Convert.ToString(_userManager.GetUserByEmail(DonorID_Input.Text).UserID),
                             DateReceived_Input.DisplayDate,
                             Notes_Input.Text,
-                            Unit_Input.Text);
+                            Unit_Input.Text,
+                            Category_Input.Text);
                         MessageBox.Show("Created!");
                             this.NavigationService.GoBack();
                         }

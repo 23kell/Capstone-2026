@@ -10,6 +10,7 @@ namespace DataAccessInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public interface IDonationAccessor
     {
@@ -22,7 +23,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userId">The ID of the user making the donation</param>
         /// <param name="Email">The email of the user making the donation</param>
         /// <param name="description">Description of the donation</param>
@@ -39,7 +41,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationLine">The donation line object to insert</param>
         /// <returns>The ID of the newly inserted donation line</returns>
         int InsertDonationByUserIDLine(DonationLine donationLine);
@@ -51,7 +54,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to retrieve</param>
         /// <returns>The donation object with details, or null if not found</returns>
         Donation? SelectDonationByDonationID(string donationID);
@@ -63,7 +67,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to get lines for</param>
         /// <returns>A list of donation lines for the specified donation</returns>
         List<DonationLine> SelectDonationLinesByDonationID(string donationID);
@@ -75,7 +80,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to retrieve donations for</param>
         /// <returns>A list of donations made by the specified user</returns>
         List<Donation> SelectDonationsByUserID(string userID);
@@ -87,7 +93,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to retrieve donations for</param>
         /// <param name="Email">The email of the user to retrieve donations for</param>
         /// <returns>A list of donations made by the specified user</returns>
@@ -100,7 +107,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to update</param>
         /// <param name="Email">The email associated with the donation</param>
         /// <param name="userID">The ID of the user who made the donation</param>
@@ -116,7 +124,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="oldLine">The original donation line object before changes</param>
         /// <param name="newLine">The updated donation line object with new information</param>
         /// <returns>The number of rows affected by the update operation</returns>
@@ -129,11 +138,24 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to update</param>
         /// <param name="status">The new status for the donation (Pending, Approved, Declined)</param>
         /// <returns>The number of rows affected by the update operation</returns>
         int UpdateDonationStatus(string donationID, string status);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/13/2026
+        /// Summary: Approves a donation and creates an approval notification.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Added donation approval functionality
+        /// </summary>
+        /// <param name="donationID">The ID of the donation to approve</param>
+        /// <returns>Result object with success status and message</returns>
+        DonationOperationResult ApproveDonation(string donationID);
 
         /// <summary>
         /// Creator: Yahya Halim
@@ -142,7 +164,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to delete/deactivate</param>
         /// <returns>The number of rows affected by the delete operation</returns>
         int DeleteDonation(string donationID);
@@ -154,7 +177,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation whose lines to delete/deactivate</param>
         /// <returns>The number of rows affected by the delete operation</returns>
         int DeleteDonationLines(string donationID);
@@ -166,7 +190,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationLineID">The ID of the donation line to delete/deactivate</param>
         /// <returns>The number of rows affected by the delete operation</returns>
         int DeleteDonationLine(int donationLineID);
@@ -178,7 +203,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to retrieve donation statistics for</param>
         /// <returns>User donation statistics object with aggregated information</returns>
         UserDonationStats SelectAggregatedDonationValueByUserID(string userID);
@@ -190,7 +216,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <returns>A list of all active donations</returns>
         List<Donation> SelectAllDonations();
 
@@ -201,9 +228,154 @@ namespace DataAccessInterfaces
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="status">The status to filter donations by</param>
         /// <returns>A list of donations with the specified status</returns>
         List<Donation> SelectDonationsByStatus(string status);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Reschedules a donation to a new date with validation and audit trail.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the donation to reschedule</param>
+        /// <param name="userID">The ID of the user requesting the reschedule</param>
+        /// <param name="newDonationDate">The new scheduled date for the donation</param>
+        /// <param name="reason">Optional reason for rescheduling</param>
+        /// <returns>Result object with success status and message</returns>
+        DonationOperationResult RescheduleDonation(string donationID, string userID, DateTime newDonationDate, string? reason = null);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Pauses a donation by changing status to 'Paused'.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the donation to pause</param>
+        /// <param name="userID">The ID of the user requesting the pause</param>
+        /// <param name="reason">Optional reason for pausing</param>
+        /// <returns>Result object with success status and message</returns>
+        DonationOperationResult PauseDonation(string donationID, string userID, string? reason = null);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Resumes a paused donation by changing status back to 'Pending'.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the donation to resume</param>
+        /// <param name="userID">The ID of the user requesting the resume</param>
+        /// <param name="reason">Optional reason for resuming</param>
+        /// <returns>Result object with success status and message</returns>
+        DonationOperationResult ResumeDonation(string donationID, string userID, string? reason = null);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Gets donations that can be rescheduled (Pending/Approved status and future dates).
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="userID">The ID of the user to get donations for</param>
+        /// <returns>A list of reschedulable donations for the specified user</returns>
+        List<Donation> SelectReschedulableDonationsByUser(string userID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Gets paused donations for a user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="userID">The ID of the user to get paused donations for</param>
+        /// <returns>A list of paused donations for the specified user</returns>
+        List<Donation> SelectPausedDonationsByUser(string userID);
+
+        // Receipt-related methods for UC-DON-19
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Creates a donation receipt record for UC-DON-19.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the completed donation</param>
+        /// <param name="receiptType">Type of receipt ('Digital', 'Print')</param>
+        /// <param name="deliveryMethod">Preferred delivery method ('Email', 'SMS', 'Portal', 'Print')</param>
+        /// <param name="receiptContent">Generated receipt content</param>
+        /// <param name="thankYouMessage">Thank you message content</param>
+        /// <returns>Result object with success status and receipt ID</returns>
+        ReceiptOperationResult CreateDonationReceipt(string donationID, ReceiptType receiptType, DeliveryMethod deliveryMethod, string receiptContent, string? thankYouMessage = null);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Updates the delivery status of a donation receipt.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="receiptID">The ID of the receipt to update</param>
+        /// <param name="deliveryStatus">New delivery status ('Pending', 'Sent', 'Failed', 'Retrying')</param>
+        /// <param name="errorMessage">Error message if delivery failed</param>
+        /// <returns>Result object with success status and message</returns>
+        ReceiptOperationResult UpdateReceiptDeliveryStatus(string receiptID, DeliveryStatus deliveryStatus, string? errorMessage = null);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Retrieves detailed information about a donation receipt including donation details.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="receiptID">The ID of the receipt to retrieve</param>
+        /// <returns>Receipt details with donation information, or null if not found</returns>
+        DonationReceipt? GetReceiptDetails(string receiptID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Retrieves all donation receipts for a specific user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="userID">The ID of the user to retrieve receipts for</param>
+        /// <returns>List of receipts for the user</returns>
+        List<DonationReceipt> GetUserReceipts(string userID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Retrieves all pending receipts that need to be delivered (for automated processing).
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <returns>List of pending receipts that haven't exceeded max retry attempts</returns>
+        List<DonationReceipt> GetPendingReceipts();
     }
 }

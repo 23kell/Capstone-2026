@@ -1,0 +1,314 @@
+@model DataDomain.DonationDetail
+@{
+    ViewData["Title"] = "Donation Details";
+    var donation = Model.Donation;
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <div class="breadcrumb mb-1">
+            <a asp-action="Index" class="text-decoration-none text-muted small">My Donations</a> <span class="mx-2 text-muted small">/</span> <span class="small fw-bold">Details</span>
+        </div>
+        <h1 class="page-title h3 fw-bold mb-0" style="color: var(--crs-dark); font-family: var(--font-heading);">Donation @donation.DonationID</h1>
+        <p class="page-subtitle text-muted small mb-0">Submitted on @donation.DonationDate.ToLongDateString()</p>
+    </div>
+    @if (donation.Status == "Pending" || donation.Status == "Paused" || donation.Status == "Rescheduled")
+    {
+        <a asp-action="Edit" asp-route-id="@donation.DonationID" class="btn btn-sm px-3 rounded-3 fw-bold text-white shadow-sm" style="background: #4A90A4;">
+            <i class="bi bi-pencil-square me-2"></i> Edit Donation
+        </a>
+    }
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Donation Overview -->
+        <div class="crs-card shadow-sm mb-4">
+            <div class="crs-card-header bg-light">
+                <i class="bi bi-info-circle me-2"></i> Overview
+                <span class="badge rounded-pill ms-auto 
+                    @(donation.Status == "Approved" ? "bg-success" : 
+                      donation.Status == "Pending" ? "bg-warning text-dark" : 
+                      donation.Status == "Declined" ? "bg-danger" : 
+                      donation.Status == "Paused" ? "bg-secondary" : "bg-info")">
+                    @donation.Status
+                </span>
+            </div>
+            <div class="crs-card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-7 mb-3 mb-md-0">
+                        <label class="form-label fw-bold text-muted small text-uppercase">Description</label>
+                        <p class="fs-5 mb-0">@donation.DonationDescription</p>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="d-flex flex-column gap-3 border-start ps-4">
+                            <div>
+                                <label class="form-label fw-bold text-muted small text-uppercase mb-1">Facility</label>
+                                <div><i class="bi bi-building me-2 text-primary"></i> Main Community Center</div>
+                            </div>
+                            <div>
+                                <label class="form-label fw-bold text-muted small text-uppercase mb-1">Handoff Method</label>
+                                <div><i class="bi @(donation.HandoffType == "Pick-up" ? "bi-truck" : "bi-box-seam") me-2 text-primary"></i> @donation.HandoffType</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Line Items -->
+        <div class="crs-card shadow-sm mb-4">
+            <div class="crs-card-header">
+                <i class="bi bi-list-ul me-2"></i> Items Included
+                <span class="ms-auto text-muted small">@Model.TotalItemCount units total</span>
+            </div>
+            <div class="crs-card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light-subtle">
+                            <tr>
+                                <th class="ps-4">Item Name</th>
+                                <th>Quantity</th>
+                                <th>Condition</th>
+                                <th class="text-end pe-4">Est. Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.DonationLines != null && Model.DonationLines.Any())
+                            {
+                                @foreach (var line in Model.DonationLines)
+                                {
+                                    <tr>
+                                        <td class="ps-4">@line.LineDescription</td>
+                                        <td>@line.ItemQuantity</td>
+                                        <td>
+                                            @if (line.Perishable) { <span class="badge bg-warning-subtle text-warning-emphasis">Perishable</span> }
+                                            else { <span class="badge bg-light text-dark">Stable</span> }
+                                        </td>
+                                        <td class="text-end pe-4 text-muted fw-mono">$@(line.ItemQuantity * 10).00</td>
+                                    </tr>
+                                }
+                                <tr class="bg-light-subtle fw-bold">
+                                    <td colspan="3" class="ps-4">Estimated Total Value</td>
+                                    <td class="text-end pe-4">$@Model.TotalValue.00</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="py-4 text-center text-muted fst-italic">No line items specified.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Actions -->
+    <div class="col-lg-4">
+        <!-- Status Specific Actions -->
+        @if (donation.Status == "Pending" || donation.Status == "Approved")
+        {
+            <div class="crs-card shadow-sm mb-4 border-primary border-opacity-25 bg-primary bg-opacity-10">
+                <div class="crs-card-header bg-transparent">
+                    <i class="bi bi-clock-history me-2 text-primary"></i> Manage Schedule
+                </div>
+                <div class="crs-card-body">
+                    <p class="small text-muted mb-3">You can reschedule or temporarily pause this donation if your plans have changed.</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-sm btn-crs-primary" data-bs-toggle="modal" data-bs-target="#rescheduleModal">
+                            <i class="bi bi-calendar-event me-2"></i> Reschedule
+                        </button>
+                        @if (donation.Status != "Paused")
+                        {
+                            <button class="btn btn-sm btn-crs-outline" data-bs-toggle="modal" data-bs-target="#pauseModal">
+                                <i class="bi bi-pause-circle me-2"></i> Pause Donation
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-sm btn-success bg-opacity-75" data-bs-toggle="modal" data-bs-target="#resumeModal">
+                                <i class="bi bi-play-circle me-2"></i> Resume Donation
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            @if (donation.Status == "Approved")
+            {
+                <div class="crs-card shadow-sm mb-4 border-info border-opacity-25 bg-info bg-opacity-10">
+                    <div class="crs-card-header bg-transparent">
+                        <i class="bi bi-check2-square me-2 text-info"></i> Delivery Status
+                    </div>
+                    <div class="crs-card-body">
+                        <p class="small text-muted mb-3">Has this donation been @(donation.HandoffType == "Pick-up" ? "picked up" : "delivered")?</p>
+                        <button class="btn btn-sm btn-info w-100 text-white fw-bold" data-bs-toggle="modal" data-bs-target="#completeModal">
+                            Mark as Completed
+                        </button>
+                    </div>
+                </div>
+            }
+        }
+
+        @if (donation.Status == "Completed" || donation.Status == "Approved")
+        {
+            <div class="crs-card shadow-sm mb-4 border-success border-opacity-25 bg-success bg-opacity-10">
+                <div class="crs-card-header bg-transparent">
+                    <i class="bi bi-receipt-cutoff me-2 text-success"></i> Documents
+                </div>
+                <div class="crs-card-body">
+                    <p class="small text-muted mb-3">Download your official tax-deductible donation receipt for your records.</p>
+                    <a asp-action="Receipt" asp-route-id="@donation.DonationID" class="btn btn-sm btn-success w-100">
+                        <i class="bi bi-download me-2"></i> View Tax Receipt
+                    </a>
+                </div>
+            </div>
+        }
+
+        <div class="crs-card shadow-sm mb-4">
+            <div class="crs-card-header">
+                <i class="bi bi-chat-dots me-2"></i> Admin Notes
+            </div>
+            <div class="crs-card-body">
+                @if (!string.IsNullOrEmpty(donation.Notes))
+                {
+                    <blockquote class="blockquote small mb-0">
+                        <p class="mb-0 italic">"@donation.Notes"</p>
+                        <footer class="blockquote-footer mt-1 small">Facility Manager</footer>
+                    </blockquote>
+                }
+                else
+                {
+                    <p class="small text-muted fst-italic mb-0">No notes from manager yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reschedule Modal -->
+<div class="modal fade" id="rescheduleModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="bi bi-calendar-event me-2"></i> Reschedule Donation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="Reschedule" method="post">
+                <div class="modal-body">
+                    <input type="hidden" name="donationID" value="@donation.DonationID" />
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Current Date</label>
+                        <input type="text" class="form-control bg-light" value="@donation.DonationDate.ToShortDateString()" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">New Scheduled Date</label>
+                        <input type="date" name="newDate" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" min="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Reason for Change</label>
+                        <textarea name="reason" class="form-control" placeholder="e.g. Work schedule change" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-crs-primary btn-sm">Update Date</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Pause Modal -->
+<div class="modal fade" id="pauseModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-secondary text-white">
+                <h5 class="modal-title"><i class="bi bi-pause-circle me-2"></i> Pause Donation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="Pause" method="post">
+                <div class="modal-body">
+                    <input type="hidden" name="donationID" value="@donation.DonationID" />
+                    <div class="alert alert-info small d-flex align-items-center gap-2">
+                        <i class="bi bi-info-circle-fill"></i>
+                        <span>Pausing will put your donation on hold. You can resume it later when you're ready.</span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Reason for Pausing</label>
+                        <textarea name="reason" class="form-control" placeholder="e.g. Out of town for a week" rows="2" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-secondary btn-sm">Pause Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Complete Modal -->
+<div class="modal fade" id="completeModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-check2-circle me-2"></i> Complete Donation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="Complete" method="post">
+                <div class="modal-body text-center py-4">
+                    <input type="hidden" name="id" value="@donation.DonationID" />
+                    <div class="mb-3">
+                        <i class="bi @(donation.HandoffType == "Pick-up" ? "bi-truck" : "bi-box-seam") text-info" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Confirm Delivery</h5>
+                    <p class="text-muted">
+                        @(donation.HandoffType == "Pick-up" 
+                            ? "Did someone from our team pick up your donation items?" 
+                            : "Did you drop off your donation at our facility?")
+                    </p>
+                </div>
+                <div class="modal-footer border-0 pb-4 justify-content-center">
+                    <button type="button" class="btn btn-light px-4 rounded-3" data-bs-dismiss="modal">Not yet</button>
+                    <button type="submit" class="btn btn-info text-white px-4 rounded-3 fw-bold shadow-sm">Yes, Completed!</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Resume Modal -->
+<div class="modal fade" id="resumeModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-play-circle me-2"></i> Resume Donation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="Resume" method="post">
+                <div class="modal-body text-center py-4">
+                    <input type="hidden" name="donationID" value="@donation.DonationID" />
+                    <div class="mb-3">
+                        <i class="bi bi-arrow-repeat text-success" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Ready to Resume?</h5>
+                    <p class="text-muted">
+                        This will set your donation status back to <strong>Pending</strong>. 
+                        A manager will review any changes you made.
+                    </p>
+                    <div class="text-start mt-3">
+                        <label class="form-label small fw-bold text-muted text-uppercase">Reason for Resuming (Optional)</label>
+                        <textarea name="reason" class="form-control" placeholder="e.g. Schedule finalized" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pb-4 justify-content-center">
+                    <button type="button" class="btn btn-light px-4 rounded-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success px-4 rounded-3 fw-bold shadow-sm">Resume Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -14,8 +14,8 @@ namespace LogicLayer
     /// Creator: Yahya Halim
     /// Created: 02/15/2026
     /// Summary: Logic layer for notification center functionality (UC-EPK-00, UC-EPK-01).
-    /// Last Updated By: 
-    /// Last Updated: 
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 02/15/2026
     /// What Was Changed: Initial Creation
     /// </summary>
     public class NotificationManager : INotificationManager
@@ -26,8 +26,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Default constructor for NotificationManager.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public NotificationManager()
@@ -39,8 +39,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Parameterized constructor for dependency injection.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public NotificationManager(INotificationAccessor accessor)
@@ -52,8 +52,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Creates a completion notification in the system.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool CreateCompletionNotification(string donationID)
@@ -78,8 +78,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Creates a cancellation notification in the system.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool CreateCancellationNotification(string donationID)
@@ -104,8 +104,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Retrieves all notifications for a specific user.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<Notification> GetUserNotifications(string userID)
@@ -129,8 +129,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Updates a notification's status to read.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool MarkNotificationAsRead(string notificationID)
@@ -154,8 +154,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Returns the count of unread notifications for a user.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public int GetUnreadNotificationCount(string userID)
@@ -180,8 +180,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Creates a notification for a new donation request.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="donationID">The ID of the requested donation</param>
@@ -208,8 +208,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Creates a notification for an approved donation.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="donationID">The ID of the approved donation</param>
@@ -236,8 +236,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Creates a notification for a declined donation.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="donationID">The ID of the declined donation</param>
@@ -264,8 +264,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Creates a reminder notification for donation delivery.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="donationID">The ID of the donation to deliver</param>
@@ -292,8 +292,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Creates a confirmation notification for donation pick-up.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         /// <param name="donationID">The ID of the donation to be picked up</param>
@@ -313,6 +313,86 @@ namespace LogicLayer
             catch (Exception ex)
             {
                 throw new ApplicationException("Could not create pick-up confirmation notification.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Creates a re-approval notification for managers when users edit paused/rescheduled donations.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        /// </summary>
+        /// <param name="donationID">The ID of the edited donation that needs re-approval</param>
+        /// <returns>True if the notification was created successfully</returns>
+        public bool CreateReApprovalNotification(string donationID)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(donationID))
+                {
+                    throw new ArgumentException("Donation ID cannot be null or empty.", nameof(donationID));
+                }
+
+                // For now, we'll use the existing donation request notification method
+                // This creates a notification for managers to review the donation
+                var notificationID = _accessor.InsertDonationRequestNotification(donationID);
+                return !string.IsNullOrEmpty(notificationID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Could not create re-approval notification.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Creates a donation receipt notification for UC-DON-19.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        /// </summary>
+        /// <param name="receiptID">The ID of the generated receipt</param>
+        /// <returns>True if the notification was created successfully</returns>
+        public bool CreateDonationReceiptNotification(string receiptID)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(receiptID))
+                {
+                    throw new ArgumentException("Receipt ID cannot be null or empty.", nameof(receiptID));
+                }
+
+                // Get receipt details to determine the user and donation information
+                var donationAccessor = new DataAccessLayer.DonationAccessor();
+                var receipt = donationAccessor.GetReceiptDetails(receiptID);
+                
+                if (receipt == null)
+                {
+                    throw new InvalidOperationException($"Receipt with ID {receiptID} not found.");
+                }
+
+                // Create a notification for the user about their receipt
+                var notification = new Notification
+                {
+                    NotificationID = Guid.NewGuid().ToString(),
+                    UserID = receipt.UserID,
+                    Title = "Donation Receipt Generated",
+                    Message = $"Your donation receipt has been generated. Receipt ID: {receiptID}. Thank you for your generosity!",
+                    Type = "Receipt",
+                    DonationID = receipt.DonationID,
+                    CreatedAt = DateTime.Now,
+                    IsRead = false
+                };
+
+                var notificationID = _accessor.InsertCompletionNotification(receiptID);
+                return !string.IsNullOrEmpty(notificationID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Could not create donation receipt notification.", ex);
             }
         }
     }

@@ -10,6 +10,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public interface IDonationManager
     {
@@ -22,7 +23,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="providerID">ID of the service provider receiving the donation</param>
         /// <param name="handoffType">Type of handoff (Drop-off, Pick-up)</param>
         /// <returns>The ID of the newly created donation</returns>
@@ -35,7 +37,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="providerID">ID of the service provider receiving the donation</param>
         /// <param name="handoffType">Type of handoff (Drop-off, Pick-up)</param>
         /// <returns>The ID of the newly created donation</returns>
@@ -48,7 +51,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationLine">The donation line object to add</param>
         /// <returns>The ID of the newly created donation line</returns>
         int AddDonationLine(DonationLine donationLine);
@@ -60,7 +64,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to retrieve</param>
         /// <returns>The donation object with details, or null if not found</returns>
         Donation? GetDonationByDonationID(string donationID);
@@ -72,7 +77,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to get lines for</param>
         /// <returns>A list of donation lines for the specified donation</returns>
         List<DonationLine> GetDonationLines(string donationID);
@@ -84,7 +90,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to get donations for</param>
         /// <returns>A list of donations made by the specified user</returns>
         List<Donation> GetDonationsByUser(string userID);
@@ -96,7 +103,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to get donations for</param>
         /// <param name="Email">The email of the user to get donations for</param>
         /// <returns>A list of donations made by the specified user</returns>
@@ -109,7 +117,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to edit</param>
         /// <param name="Email">The email associated with the donation</param>
         /// <param name="userID">The ID of the user who made the donation</param>
@@ -125,7 +134,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="oldLine">The original donation line object before changes</param>
         /// <param name="newLine">The updated donation line object with new information</param>
         /// <returns>True if the edit was successful, false otherwise</returns>
@@ -138,7 +148,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to approve</param>
         /// <returns>True if the donation was successfully approved</returns>
         bool ApproveDonation(string donationID);
@@ -150,7 +161,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to decline</param>
         /// <returns>True if the donation was successfully declined</returns>
         bool DeclineDonation(string donationID);
@@ -162,7 +174,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to remove</param>
         /// <returns>True if the removal was successful, false otherwise</returns>
         bool RemoveDonation(string donationID);
@@ -174,7 +187,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationLineID">The ID of the donation line to remove</param>
         /// <returns>True if the removal was successful, false otherwise</returns>
         bool RemoveDonationLine(int donationLineID);
@@ -186,7 +200,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to get stats for</param>
         /// <param name="Email">The email of the user to get stats for</param>
         /// <returns>User donation statistics object with aggregated information</returns>
@@ -199,7 +214,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <returns>A list of all donations</returns>
         List<Donation> GetAllDonations();
 
@@ -210,7 +226,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to complete</param>
         /// <returns>True if the donation was successfully completed</returns>
         bool CompleteDonation(string donationID);
@@ -222,7 +239,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <returns>A list of all pending donations awaiting approval</returns>
         List<Donation> GetPendingDonations();
 
@@ -233,7 +251,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="status">The status to filter donations by (Pending, Approved, Declined, Completed)</param>
         /// <returns>A list of donations with the specified status</returns>
         List<Donation> GetDonationsByStatus(string status);
@@ -245,7 +264,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to get details for</param>
         /// <returns>A detailed donation object with all associated lines</returns>
         DonationDetail GetDonationDetail(string donationID);
@@ -257,9 +277,163 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationIDs">List of donation IDs to approve</param>
         /// <returns>Dictionary mapping donation IDs to approval results</returns>
         Dictionary<string, bool> ApproveMultipleDonations(List<string> donationIDs);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Reschedules a donation to a new date with validation and audit trail.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the donation to reschedule</param>
+        /// <param name="userID">The ID of the user requesting the reschedule</param>
+        /// <param name="newDonationDate">The new scheduled date for the donation</param>
+        /// <param name="reason">Optional reason for rescheduling</param>
+        /// <returns>Result object with success status and message</returns>
+        DonationOperationResult RescheduleDonation(string donationID, string userID, DateTime newDonationDate, string? reason = null);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Pauses a donation by changing status to 'Paused'.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the donation to pause</param>
+        /// <param name="userID">The ID of the user requesting the pause</param>
+        /// <param name="reason">Optional reason for pausing</param>
+        /// <returns>Result object with success status and message</returns>
+        DonationOperationResult PauseDonation(string donationID, string userID, string? reason = null);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Resumes a paused donation by changing status back to 'Pending'.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the donation to resume</param>
+        /// <param name="userID">The ID of the user requesting the resume</param>
+        /// <param name="reason">Optional reason for resuming</param>
+        /// <returns>Result object with success status and message</returns>
+        DonationOperationResult ResumeDonation(string donationID, string userID, string? reason = null);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Gets donations that can be rescheduled (Pending/Approved status and future dates).
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="userID">The ID of the user to get donations for</param>
+        /// <returns>A list of reschedulable donations for the specified user</returns>
+        List<Donation> GetReschedulableDonationsByUser(string userID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Gets paused donations for a user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="userID">The ID of the user to get paused donations for</param>
+        /// <returns>A list of paused donations for the specified user</returns>
+        List<Donation> GetPausedDonationsByUser(string userID);
+
+        // Receipt-related methods for UC-DON-19
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Automatically generates and sends a donation receipt when a donation is completed.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the completed donation</param>
+        /// <returns>Result object with success status and receipt ID</returns>
+        ReceiptOperationResult GenerateAndSendDonationReceipt(string donationID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Processes pending receipts for automated delivery.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <returns>Number of receipts processed</returns>
+        int ProcessPendingReceipts();
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Retrieves all donation receipts for a specific user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="userID">The ID of the user to retrieve receipts for</param>
+        /// <returns>List of receipts for the user</returns>
+        List<DonationReceipt> GetUserReceipts(string userID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Retrieves detailed information about a donation receipt.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="receiptID">The ID of the receipt to retrieve</param>
+        /// <returns>Receipt details with donation information, or null if not found</returns>
+        DonationReceipt? GetReceiptDetails(string receiptID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Updates the delivery status of a donation receipt.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="receiptID">The ID of the receipt to update</param>
+        /// <param name="deliveryStatus">New delivery status</param>
+        /// <param name="errorMessage">Optional error message if delivery failed</param>
+        /// <returns>Result object with success status and message</returns>
+        ReceiptOperationResult UpdateReceiptDeliveryStatus(string receiptID, DeliveryStatus deliveryStatus, string? errorMessage = null);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/05/2026
+        /// Summary: Gets donation receipt for a specific donation ID.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Initial Creation
+        
+    /// </summary>
+        /// <param name="donationID">The donation ID to get receipt for</param>
+        /// <returns>Donation receipt if found, null otherwise</returns>
+        DonationReceipt? GetDonationReceiptByDonationID(string donationID);
     }
 }

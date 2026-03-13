@@ -11,6 +11,7 @@ namespace DataAccessFakes
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: 
+    
     /// </summary>
     public class DonationAccessorFake : IDonationAccessor
     {
@@ -25,7 +26,8 @@ namespace DataAccessFakes
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public DonationAccessorFake()
         {
             // Initialize with default test data using SECURE ID FORMAT
@@ -172,7 +174,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public void AddFakeDonation(Donation donation)
         {
             var existing = _donations.FirstOrDefault(d => d.DonationID == donation.DonationID);
@@ -190,7 +193,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public void AddFakeDonationLine(DonationLine donationLine)
         {
             var existing = _donationLines.FirstOrDefault(l => l.DonationLineID == donationLine.DonationLineID);
@@ -208,7 +212,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public void ClearFakeData()
         {
             _donations.Clear();
@@ -222,7 +227,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int GetDonationCount()
         {
             return _donations.Count;
@@ -235,7 +241,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int GetDonationCountForUser(string userID)
         {
             return _donations.Count(d => d.UserID == userID);
@@ -250,7 +257,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public string InsertDonationByUserID(string userId, string Email, string description, DateTime donationDate, string providerID, string handoffType)
         {
             if (string.IsNullOrWhiteSpace(userId))
@@ -295,7 +303,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int DeleteDonation(string donationID)
         {
             var donation = _donations.FirstOrDefault(d => d.DonationID == donationID && d.Active);
@@ -314,7 +323,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int DeleteDonationLines(string donationID)
         {
             var lines = _donationLines.Where(l => l.DonationID == donationID && l.Active).ToList();
@@ -334,7 +344,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public string InsertDonationByUserID(Donation donation)
         {
             if (donation == null)
@@ -370,7 +381,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int InsertDonationByUserIDLine(DonationLine donationLine)
         {
             if (donationLine == null)
@@ -391,7 +403,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public UserDonationStats SelectAggregatedDonationValueByUserID(string userID)
         {
             var userDonations = _donations.Where(d => d.UserID == userID && d.Active).ToList();
@@ -411,7 +424,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public Donation? SelectDonationByDonationID(string donationID)
         {
             return _donations.FirstOrDefault(d => d.DonationID == donationID && d.Active);
@@ -424,7 +438,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public List<DonationLine> SelectDonationLinesByDonationID(string donationID)
         {
             return _donationLines.Where(l => l.DonationID == donationID && l.Active).ToList();
@@ -437,7 +452,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public List<Donation> SelectDonationsByUserID(string userID)
         {
             return _donations.Where(d => d.UserID == userID && d.Active).ToList();
@@ -450,7 +466,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public List<Donation> SelectDonationsByUserID(string userID, string Email)
         {
             return _donations.Where(d => d.UserID == userID && d.Email == Email && d.Active).ToList();
@@ -463,7 +480,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int UpdateDonation(string donationID, string Email, string userID, string oldDescription, string newDescription)
         {
             if (string.IsNullOrWhiteSpace(donationID))
@@ -499,7 +517,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int UpdateDonationLine(DonationLine oldLine, DonationLine newLine)
         {
             if (oldLine == null)
@@ -535,7 +554,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int DeleteDonationLine(int donationLineID)
         {
             var line = _donationLines.FirstOrDefault(l => l.DonationLineID == donationLineID && l.Active);
@@ -555,7 +575,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int UpdateDonationStatus(string donationID, string status)
         {
             var donation = _donations.FirstOrDefault(d => d.DonationID == donationID && d.Active);
@@ -569,13 +590,35 @@ namespace DataAccessFakes
 
         /// <summary>
         /// Creator: Yahya Halim
+        /// Created: 03/13/2026
+        /// Summary: Approves a donation and creates an approval notification (fake implementation).
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Added donation approval functionality
+        /// </summary>
+        /// <param name="donationID">The ID of the donation to approve</param>
+        /// <returns>Result object with success status and message</returns>
+        public DonationOperationResult ApproveDonation(string donationID)
+        {
+            var donation = _donations.FirstOrDefault(d => d.DonationID == donationID && d.Active);
+            if (donation != null)
+            {
+                donation.Status = "Approved";
+                return DonationOperationResult.Successful("Donation approved successfully", 1);
+            }
+            return DonationOperationResult.Failed("Donation not found or could not be updated");
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
         /// Created: 02/15/2026
         /// Updated: 02/15/2026
         /// Summary: Selects all active donations.
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public List<Donation> SelectAllDonations()
         {
             return _donations.Where(d => d.Active).ToList();
@@ -588,7 +631,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<Donation> SelectDonationsByStatus(string status)
         {
             return _donations.Where(d => d.Active && d.Status == status).ToList();
@@ -605,7 +649,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private string GenerateTestDonationId()
         {
             const string chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -627,11 +672,395 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private int GenerateTestDonationLineId()
         {
             // Generate a unique ID based on current count plus timestamp
             return _donationLines.Count + 100000 + (DateTime.Now.Millisecond % 1000);
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Fake implementation of reschedule donation method.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the donation to reschedule</param>
+        /// <param name="userID">The ID of the user requesting the reschedule</param>
+        /// <param name="newDonationDate">The new scheduled date for the donation</param>
+        /// <param name="reason">Optional reason for rescheduling</param>
+        /// <returns>Result object with success status and message</returns>
+        public DonationOperationResult RescheduleDonation(string donationID, string userID, DateTime newDonationDate, string? reason = null)
+        {
+            try
+            {
+                var donation = _donations.FirstOrDefault(d => d.DonationID == donationID && d.UserID == userID && d.Active);
+                
+                if (donation == null)
+                {
+                    return DonationOperationResult.Failed("Donation not found or access denied");
+                }
+
+                if (donation.Status != "Pending" && donation.Status != "Approved")
+                {
+                    return DonationOperationResult.Failed("Cannot reschedule completed or cancelled donations");
+                }
+
+                if (newDonationDate < DateTime.Today)
+                {
+                    return DonationOperationResult.Failed("Cannot reschedule to a past date");
+                }
+
+                var oldDate = donation.DonationDate;
+                donation.DonationDate = newDonationDate;
+                
+                // Add reason to notes
+                string rescheduleNote = $"Rescheduled from {oldDate:MM/dd/yyyy}";
+                if (!string.IsNullOrWhiteSpace(reason))
+                {
+                    rescheduleNote += $". Reason: {reason}";
+                }
+                
+                if (string.IsNullOrWhiteSpace(donation.Notes))
+                {
+                    donation.Notes = rescheduleNote;
+                }
+                else
+                {
+                    donation.Notes += "\n" + rescheduleNote;
+                }
+
+                return DonationOperationResult.Successful("Donation successfully rescheduled");
+            }
+            catch (Exception ex)
+            {
+                return DonationOperationResult.Failed($"Error rescheduling donation: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Fake implementation of pause donation method.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the donation to pause</param>
+        /// <param name="userID">The ID of the user requesting the pause</param>
+        /// <param name="reason">Optional reason for pausing</param>
+        /// <returns>Result object with success status and message</returns>
+        public DonationOperationResult PauseDonation(string donationID, string userID, string? reason = null)
+        {
+            try
+            {
+                var donation = _donations.FirstOrDefault(d => d.DonationID == donationID && d.UserID == userID && d.Active);
+                
+                if (donation == null)
+                {
+                    return DonationOperationResult.Failed("Donation not found or access denied");
+                }
+
+                if (donation.Status != "Pending" && donation.Status != "Approved")
+                {
+                    return DonationOperationResult.Failed("Cannot pause completed or cancelled donations");
+                }
+
+                donation.Status = "Paused";
+                
+                // Add reason to notes
+                string pauseNote = "Donation paused";
+                if (!string.IsNullOrWhiteSpace(reason))
+                {
+                    pauseNote += $". Reason: {reason}";
+                }
+                
+                if (string.IsNullOrWhiteSpace(donation.Notes))
+                {
+                    donation.Notes = pauseNote;
+                }
+                else
+                {
+                    donation.Notes += "\n" + pauseNote;
+                }
+
+                return DonationOperationResult.Successful("Donation successfully paused");
+            }
+            catch (Exception ex)
+            {
+                return DonationOperationResult.Failed($"Error pausing donation: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Fake implementation of resume donation method.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the donation to resume</param>
+        /// <param name="userID">The ID of the user requesting the resume</param>
+        /// <param name="reason">Optional reason for resuming</param>
+        /// <returns>Result object with success status and message</returns>
+        public DonationOperationResult ResumeDonation(string donationID, string userID, string? reason = null)
+        {
+            try
+            {
+                var donation = _donations.FirstOrDefault(d => d.DonationID == donationID && d.UserID == userID && d.Active);
+                
+                if (donation == null)
+                {
+                    return DonationOperationResult.Failed("Donation not found or access denied");
+                }
+
+                if (donation.Status != "Paused")
+                {
+                    return DonationOperationResult.Failed("Can only resume paused donations");
+                }
+
+                donation.Status = "Pending";
+                
+                // Add reason to notes
+                string resumeNote = "Donation resumed";
+                if (!string.IsNullOrWhiteSpace(reason))
+                {
+                    resumeNote += $". Reason: {reason}";
+                }
+                
+                if (string.IsNullOrWhiteSpace(donation.Notes))
+                {
+                    donation.Notes = resumeNote;
+                }
+                else
+                {
+                    donation.Notes += "\n" + resumeNote;
+                }
+
+                return DonationOperationResult.Successful("Donation successfully resumed");
+            }
+            catch (Exception ex)
+            {
+                return DonationOperationResult.Failed($"Error resuming donation: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Fake implementation of get reschedulable donations method.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="userID">The ID of the user to get donations for</param>
+        /// <returns>A list of reschedulable donations for the specified user</returns>
+        public List<Donation> SelectReschedulableDonationsByUser(string userID)
+        {
+            return _donations
+                .Where(d => d.UserID == userID && 
+                           d.Active && 
+                           (d.Status == "Pending" || d.Status == "Approved") &&
+                           d.DonationDate >= DateTime.Today)
+                .OrderBy(d => d.DonationDate)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Fake implementation of get paused donations method.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="userID">The ID of the user to get paused donations for</param>
+        /// <returns>A list of paused donations for the specified user</returns>
+        public List<Donation> SelectPausedDonationsByUser(string userID)
+        {
+            return _donations
+                .Where(d => d.UserID == userID && 
+                           d.Active && 
+                           d.Status == "Paused")
+                .OrderBy(d => d.DonationDate)
+                .ToList();
+        }
+
+        // Receipt-related methods for UC-DON-19
+
+        private List<DonationReceipt> _receipts = new List<DonationReceipt>();
+        private int _nextReceiptId = 1;
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Fake implementation of create donation receipt method.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the completed donation</param>
+        /// <param name="receiptType">Type of receipt ('Digital', 'Print')</param>
+        /// <param name="deliveryMethod">Preferred delivery method ('Email', 'SMS', 'Portal', 'Print')</param>
+        /// <param name="receiptContent">Generated receipt content</param>
+        /// <param name="thankYouMessage">Thank you message content</param>
+        /// <returns>Result object with success status and receipt ID</returns>
+        public ReceiptOperationResult CreateDonationReceipt(string donationID, ReceiptType receiptType, DeliveryMethod deliveryMethod, string receiptContent, string? thankYouMessage = null)
+        {
+            try
+            {
+                var receipt = new DonationReceipt
+                {
+                    ReceiptID = $"RCPT_{_nextReceiptId++}",
+                    DonationID = donationID,
+                    UserID = _donations.FirstOrDefault(d => d.DonationID == donationID)?.UserID ?? "USER-1",
+                    ReceiptType = receiptType,
+                    DeliveryMethod = deliveryMethod,
+                    ReceiptContent = receiptContent,
+                    ThankYouMessage = thankYouMessage,
+                    DeliveryStatus = DeliveryStatus.Sent,
+                    CreatedAt = DateTime.Now
+                };
+                _receipts.Add(receipt);
+                return ReceiptOperationResult.Successful("Receipt created successfully", receipt.ReceiptID, 1);
+            }
+            catch (Exception ex)
+            {
+                return ReceiptOperationResult.Failed($"Error creating receipt: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Fake implementation of update receipt delivery status method.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="receiptID">The ID of the receipt to update</param>
+        /// <param name="deliveryStatus">New delivery status ('Pending', 'Sent', 'Failed', 'Retrying')</param>
+        /// <param name="errorMessage">Error message if delivery failed</param>
+        /// <returns>Result object with success status and message</returns>
+        public ReceiptOperationResult UpdateReceiptDeliveryStatus(string receiptID, DeliveryStatus deliveryStatus, string? errorMessage = null)
+        {
+            try
+            {
+                var receipt = _receipts.FirstOrDefault(r => r.ReceiptID == receiptID);
+                if (receipt != null)
+                {
+                    receipt.DeliveryStatus = deliveryStatus;
+                    receipt.SentAt = deliveryStatus == DeliveryStatus.Sent ? DateTime.Now : receipt.SentAt;
+                    receipt.DeliveryAttempts++;
+                    receipt.LastDeliveryAttempt = DateTime.Now;
+                    receipt.ErrorMessage = errorMessage;
+                    return ReceiptOperationResult.Successful("Delivery status updated successfully", receiptID, 1);
+                }
+                return ReceiptOperationResult.Failed("Receipt not found");
+            }
+            catch (Exception ex)
+            {
+                return ReceiptOperationResult.Failed($"Error updating delivery status: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Fake implementation of get receipt details method.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="receiptID">The ID of the receipt to retrieve</param>
+        /// <returns>Receipt details with donation information, or null if not found</returns>
+        public DonationReceipt? GetReceiptDetails(string receiptID)
+        {
+            return _receipts.FirstOrDefault(r => r.ReceiptID == receiptID);
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Fake implementation of get user receipts method.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="userID">The ID of the user to retrieve receipts for</param>
+        /// <returns>List of receipts for the user</returns>
+        public List<DonationReceipt> GetUserReceipts(string userID)
+        {
+            return _receipts.Where(r => r.UserID == userID).ToList();
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Fake implementation of get pending receipts method.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <returns>List of pending receipts that haven't exceeded max retry attempts</returns>
+        public List<DonationReceipt> GetPendingReceipts()
+        {
+            return _receipts
+                .Where(r => r.DeliveryStatus == DeliveryStatus.Pending || 
+                           (r.DeliveryStatus == DeliveryStatus.Failed && r.DeliveryAttempts < r.MaxRetries))
+                .OrderBy(r => r.CreatedAt)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Helper method to add test receipt for testing purposes.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="receipt">The receipt to add to test data</param>
+        public void AddTestReceipt(DonationReceipt receipt)
+        {
+            _receipts.Add(receipt);
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Helper method to add test donation for testing purposes.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="donation">The donation to add to test data</param>
+        public void AddTestDonation(Donation donation)
+        {
+            // Remove existing donation with same ID if it exists
+            var existingDonation = _donations.FirstOrDefault(d => d.DonationID == donation.DonationID);
+            if (existingDonation != null)
+            {
+                _donations.Remove(existingDonation);
+            }
+            
+            _donations.Add(donation);
         }
     }
 }

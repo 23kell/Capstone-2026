@@ -16,8 +16,9 @@ namespace LogicLayer
     /// Summary: Manages all donation request business logic, communicating
     ///          between the presentation layer and the data access layer.
     /// Last Updated By: Ethan Thompson
-    /// Last Updated: 03/06/2026
-    /// What Was Changed: Added methods to deactivate and retrieve donation requests for viewing
+    /// Last Updated: 02/26/2026
+    /// What Was Changed: Initial Creation
+    
     /// </summary>
     public class DonationRequestManager : IDonationRequestManager
     {
@@ -31,7 +32,8 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public DonationRequestManager()
         {
             _donationRequestAccessor = new DonationRequestAccessor();
@@ -45,7 +47,8 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationRequestAccessor">The accessor to use for data access</param>
         public DonationRequestManager(IDonationRequestAccessor donationRequestAccessor)
         {
@@ -53,80 +56,6 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Cooper Wilson
-        /// Created: 03/05/2026
-        /// Summary: Deactivates a donation request
-        /// Last Updated By: Cooper Wilson
-        /// Last Updated: 03/05/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        public bool CancelDonationRequestByID(int donationRequestID)
-        {
-            bool deactivated = false;
-
-            try
-            {
-                deactivated = 
-                    _donationRequestAccessor
-                        .DeactivateDonationRequestByID(donationRequestID)
-                        == 1 ? true : false;
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException("Failed to retrieve donation requests", ex);
-            }
-
-            return deactivated;
-        }
-
-        /// <summary>
-        /// Creator: Cooper Wilson
-        /// Created: 03/05/2026
-        /// Summary: Gets a donation request by it's id
-        /// Last Updated By: Cooper Wilson
-        /// Last Updated: 03/05/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        public DonationRequest GetDonationRequestByID(int donationRequestId)
-        {
-            DonationRequest donationRequest = null;
-
-            try
-            {
-                donationRequest = _donationRequestAccessor.SelectDonationRequestByID(donationRequestId);
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException("Failed to retrieve donation request", ex);
-            }
-
-            return donationRequest;
-        }
-
-        /// <summary>
-        /// Creator: Cooper Wilson
-        /// Created: 03/05/2026
-        /// Summary: Gets all of a users active donation requests
-        /// Last Updated By: Cooper Wilson
-        /// Last Updated: 03/05/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        public List<DonationRequest> GetUserDonationRequests(string userId)
-        {
-            List<DonationRequest> donationRequests = new List<DonationRequest>();
-
-            try
-            {
-                donationRequests = _donationRequestAccessor.SelectUserDonationRequests(userId);
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException("Failed to retrieve donation requests", ex);
-			}
-
-            return donationRequests;
-        }
-
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
         /// Summary: Validates inputs and inserts a new donation request header.
@@ -135,7 +64,8 @@ namespace LogicLayer
         /// Last Updated By: Mohmed Ahmed
         /// Last Updated: 03/04/2026
         /// What Was Changed: Added corresponding header and validations for fields to match IDonationRequestManager changes.
-        /// </summary>
+        
+    /// </summary>
         public int InsertDonationRequest(string userID, string streetAddress, string city,
             string state, string zipCode, string statusID, int pickupDeliveryDetailsID,
             bool isActive = true)
@@ -204,7 +134,8 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int InsertDonationRequestLine(int donationRequestID, string itemID, int quantity,
             bool perishable, string statusID)
         {
@@ -255,7 +186,8 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<DonationRequest> GetDonationRequestsByUser(string userID)
         {
             var donationRequests = new List<DonationRequest>();
@@ -289,7 +221,8 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<DonationRequestLine> GetDonationRequestLinesByRequestID(int donationRequestID)
         {
             var lines = new List<DonationRequestLine>();
@@ -321,7 +254,8 @@ namespace LogicLayer
         /// Last Updated By: Mohmed Ahmed
         /// Last Updated: 03/04/2026
         /// Changes: GetAllDonationRequests Initial creation.
-        /// </summary>
+        
+    /// </summary>
         public List<DonationRequest> GetAllDonationRequests()
         {
             List<DonationRequest> requests = new List<DonationRequest>();
@@ -340,6 +274,85 @@ namespace LogicLayer
             }
 
             return requests;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/13/2026
+        /// Summary: Retrieves a specific donation request by its ID.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Added GetDonationRequestByID method implementation
+        /// </summary>
+        /// <param name="donationRequestID">The ID of the donation request</param>
+        /// <returns>The DonationRequest object with the specified ID</returns>
+        public DonationRequest GetDonationRequestByID(int donationRequestID)
+        {
+            try
+            {
+                return _donationRequestAccessor.SelectDonationRequestByID(donationRequestID);
+            }
+            catch (ApplicationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException($"Failed to retrieve donation request with ID {donationRequestID}.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/13/2026
+        /// Summary: Cancels a donation request by updating its status.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Added CancelDonationRequestByID method implementation
+        /// </summary>
+        /// <param name="donationRequestID">The ID of the donation request to cancel</param>
+        /// <returns>True if cancellation was successful, false otherwise</returns>
+        public bool CancelDonationRequestByID(int donationRequestID)
+        {
+            try
+            {
+                int result = _donationRequestAccessor.DeactivateDonationRequestByID(donationRequestID);
+                return result > 0;
+            }
+            catch (ApplicationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException($"Failed to cancel donation request with ID {donationRequestID}.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/13/2026
+        /// Summary: Retrieves all donation requests for a specific user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Added GetUserDonationRequests method implementation
+        /// </summary>
+        /// <param name="userID">The UserID (GUID string) of the user</param>
+        /// <returns>A list of DonationRequest objects for the user</returns>
+        public List<DonationRequest> GetUserDonationRequests(string userID)
+        {
+            try
+            {
+                return _donationRequestAccessor.GetDonationRequestsByUser(userID);
+            }
+            catch (ApplicationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException($"Failed to retrieve donation requests for user {userID}.", ex);
+            }
         }
     }
 }

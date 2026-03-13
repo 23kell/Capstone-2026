@@ -10,6 +10,7 @@ namespace DataAccessInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public interface INotificationAccessor
     {
@@ -20,7 +21,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the completed donation</param>
         /// <returns>The notification ID if successful, null if not found</returns>
         string? InsertCompletionNotification(string donationID);
@@ -32,7 +34,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the cancelled donation</param>
         /// <returns>The notification ID if successful, null if not found</returns>
         string? InsertCancellationNotification(string donationID);
@@ -44,7 +47,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the requested donation</param>
         /// <returns>The notification ID if successful, null if not found</returns>
         string? InsertDonationRequestNotification(string donationID);
@@ -56,7 +60,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the approved donation</param>
         /// <returns>The notification ID if successful, null if not found</returns>
         string? InsertDonationApprovalNotification(string donationID);
@@ -68,7 +73,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the declined donation</param>
         /// <returns>The notification ID if successful, null if not found</returns>
         string? InsertDonationDeclineNotification(string donationID);
@@ -80,7 +86,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The user ID to get notifications for</param>
         /// <returns>List of notifications for the user</returns>
         List<Notification> SelectNotificationsByUser(string userID);
@@ -92,7 +99,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="notificationID">The notification ID to update</param>
         /// <param name="isRead">The read status</param>
         /// <returns>Number of rows affected</returns>
@@ -105,7 +113,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to deliver</param>
         /// <returns>The notification ID if successful, null if not found</returns>
         string? InsertDeliveryReminderNotification(string donationID);
@@ -117,7 +126,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to be picked up</param>
         /// <returns>The notification ID if successful, null if not found</returns>
         string? InsertPickUpConfirmationNotification(string donationID);

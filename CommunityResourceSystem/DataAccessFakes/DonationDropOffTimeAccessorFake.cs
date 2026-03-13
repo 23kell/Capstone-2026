@@ -11,6 +11,7 @@ namespace DataAccessFakes
     /// Last Updated By: Yahya Halim
     /// Last Updated: 02/23/2026
     /// What Was Changed: 
+    
     /// </summary>
     public class DonationDropOffTimeAccessorFake : IDonationDropOffTimeAccessor
     {
@@ -77,7 +78,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public void AddFakeDropOffTime(DonationDropOffTime dropOffTime)
         {
             if (dropOffTime == null)
@@ -118,7 +120,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public void ClearFakeData()
         {
             DropOffTimesByUser.Clear();
@@ -135,7 +138,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int GetDropOffTimeCount()
         {
             return DropOffTimeByID.Count;
@@ -148,7 +152,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int GetDropOffTimeCountForUser(string userID)
         {
             return DropOffTimesByUser.ContainsKey(userID) ? DropOffTimesByUser[userID].Count : 0;
@@ -163,7 +168,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
 
         public List<DonationDropOffTime> SelectDropOffTimesByUserID(string userID)
         {
@@ -186,7 +192,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public DonationDropOffTime? SelectDropOffTimeByID(string dropOffTimeID, string userID)
         {
             if (string.IsNullOrWhiteSpace(dropOffTimeID))
@@ -214,7 +221,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int DeleteDropOffTime(string dropOffTimeID, string userID)
         {
             if (string.IsNullOrWhiteSpace(dropOffTimeID))
@@ -243,7 +251,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int InsertDropOffTime(DonationDropOffTime dropOffTime)
         {
             if (dropOffTime == null)
@@ -283,7 +292,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public DonationDropOffTime? SelectDropOffTimeByDonationID(string donationID, string userID)
         {
             if (string.IsNullOrWhiteSpace(donationID))
@@ -338,7 +348,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private string GenerateTestDropOffTimeId()
         {
             const string chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -361,6 +372,7 @@ namespace DataAccessFakes
     /// Last Updated By: Yahya Halim
     /// Last Updated: 02/23/2026
     /// What Was Changed: 
+    
     /// </summary>
     public class NotificationAccessorFake : INotificationAccessor
     {
@@ -386,7 +398,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public void AddFakeNotification(string userID, Notification notification)
         {
             if (string.IsNullOrWhiteSpace(userID))
@@ -413,7 +426,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public void ClearFakeData()
         {
             NotificationsByUser.Clear();
@@ -427,7 +441,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int GetNotificationCount()
         {
             return NotificationsByUser.Values.Sum(list => list.Count);
@@ -440,7 +455,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int GetNotificationCountForUser(string userID)
         {
             return NotificationsByUser.ContainsKey(userID) ? NotificationsByUser[userID].Count : 0;

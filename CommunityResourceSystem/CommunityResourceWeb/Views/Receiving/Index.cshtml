@@ -1,0 +1,77 @@
+@model IEnumerable<DataDomain.ReceivingRecord>
+@{
+    ViewData["Title"] = "Receiving Records";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Receiving Records</h1>
+        <p class="page-subtitle">Manage incoming goods and donations</p>
+    </div>
+    <a asp-action="Create" class="btn btn-crs-primary">
+        <i class="bi bi-plus-lg me-2"></i>New Receipt
+    </a>
+</div>
+
+<div class="crs-card">
+    <div class="crs-card-header">
+        <span>Recent Activity</span>
+    </div>
+    <div class="crs-card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Category</th>
+                        <th>Donor</th>
+                        <th>User</th>
+                        <th>Date</th>
+                        <th>Unit</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.ReceivingRecordID</td>
+                                <td><strong>@item.ItemID</strong></td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.Category))
+                                    {
+                                        <span class="badge bg-info text-dark">@item.Category</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">None</span>
+                                    }
+                                </td>
+                                <td>@item.DonorID</td>
+                                <td>@item.ReceivingUserID</td>
+                                <td>@item.DateReceived.ToShortDateString()</td>
+                                <td>@item.Unit</td>
+                                <td class="text-end">
+                                    <a asp-action="Edit" asp-route-id="@item.ReceivingRecordID" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-4 text-muted">
+                                No receiving records found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

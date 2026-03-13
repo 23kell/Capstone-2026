@@ -17,6 +17,7 @@ namespace LogicLayer
     /// Last Updated By: Caspian Wilson
     /// Last Updated: 2/27/2026
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public class ReceivingRecordManager : IReceivingRecordManager
     {
@@ -27,7 +28,8 @@ namespace LogicLayer
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/27/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public IReceivingRecordAccessor _recordAccessor;
         public ReceivingRecordManager()
         {
@@ -47,14 +49,15 @@ namespace LogicLayer
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/27/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
-        public bool AddReceivingRecord(int perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string notes, string unit)
+        
+    /// </summary>
+        public bool AddReceivingRecord(int? perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string? notes, string unit, string? category)
         {
             bool result = false;
 
             try
             {
-                result = (1 == _recordAccessor.InsertReceivingRecord(perishableBatchID, itemID, receivingUserID, donorID, dateReceived, notes, unit));
+                result = (1 == _recordAccessor.InsertReceivingRecord(perishableBatchID, itemID, receivingUserID, donorID, dateReceived, notes, unit, category));
                 if (!result)
                 {
                     throw new ApplicationException("Duplicate record found.");
@@ -76,14 +79,15 @@ namespace LogicLayer
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/27/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
-        public int EditReceivingRecord(int receivingRecordID, int perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string notes, string unit)
+        
+    /// </summary>
+        public int EditReceivingRecord(int domainID, int? perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string? notes, string unit, string? category)
         {
             int result = 0;
 
             try
             {
-                result = (_recordAccessor.UpdateReceivingRecord(receivingRecordID, perishableBatchID, itemID, receivingUserID, donorID, dateReceived, notes, unit));
+                result = (_recordAccessor.UpdateReceivingRecord(domainID, perishableBatchID, itemID, receivingUserID, donorID, dateReceived, notes, unit, category));
                 if (result == 0)
                 {
                     throw new ApplicationException("Duplicate record found.");
@@ -104,7 +108,8 @@ namespace LogicLayer
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/27/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
 
         public List<ReceivingRecord> RetriveAllReceivingRecords()
         {
@@ -130,7 +135,8 @@ namespace LogicLayer
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/27/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
 
         public ReceivingRecord RetriveReceivingRecord(int id)
         {

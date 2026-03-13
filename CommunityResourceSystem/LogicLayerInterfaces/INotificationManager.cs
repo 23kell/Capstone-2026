@@ -10,6 +10,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public interface INotificationManager
     {
@@ -20,6 +21,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
         /// <param name="donationID">The ID of the completed donation</param>
         /// <returns>True if the notification was created successfully</returns>
@@ -32,6 +34,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
         /// <param name="donationID">The ID of the cancelled donation</param>
         /// <returns>True if the notification was created successfully</returns>
@@ -44,6 +47,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
         /// <param name="donationID">The ID of the requested donation</param>
         /// <returns>True if the notification was created successfully</returns>
@@ -56,6 +60,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
         /// <param name="donationID">The ID of the approved donation</param>
         /// <returns>True if the notification was created successfully</returns>
@@ -68,10 +73,24 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
         /// <param name="donationID">The ID of the declined donation</param>
         /// <returns>True if the notification was created successfully</returns>
         bool CreateDonationDeclineNotification(string donationID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/02/2026
+        /// Summary: Creates a re-approval notification for managers when users edit paused/rescheduled donations.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation - Pause/Reschedule Feature
+        
+    /// </summary>
+        /// <param name="donationID">The ID of the edited donation that needs re-approval</param>
+        /// <returns>True if the notification was created successfully</returns>
+        bool CreateReApprovalNotification(string donationID);
 
         /// <summary>
         /// Creator: Yahya Halim
@@ -80,6 +99,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
         /// <param name="userID">The user ID to get notifications for</param>
         /// <returns>List of notifications for the user</returns>
@@ -92,6 +112,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
         /// <param name="notificationID">The notification ID to mark as read</param>
         /// <returns>True if the update was successful</returns>
@@ -104,6 +125,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
         /// <param name="userID">The user ID to get unread count for</param>
         /// <returns>Number of unread notifications</returns>
@@ -116,7 +138,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to deliver</param>
         /// <returns>True if the notification was created successfully</returns>
         bool CreateDeliveryReminderNotification(string donationID);
@@ -128,9 +151,23 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">The ID of the donation to be picked up</param>
         /// <returns>True if the notification was created successfully</returns>
         bool CreatePickUpConfirmationNotification(string donationID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/04/2026
+        /// Summary: Creates a donation receipt notification for UC-DON-19.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial Creation - Donation Receipt Feature
+        
+    /// </summary>
+        /// <param name="receiptID">The ID of the generated receipt</param>
+        /// <returns>True if the notification was created successfully</returns>
+        bool CreateDonationReceiptNotification(string receiptID);
     }
 }

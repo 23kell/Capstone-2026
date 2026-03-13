@@ -14,6 +14,8 @@
 
 using LogicLayer;
 using LogicLayerInterfaces;
+using DataAccessLayer;
+using DataAccessInterfaces;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace CommunityResourceWeb
@@ -53,10 +55,26 @@ namespace CommunityResourceWeb
                     options.Cookie.SameSite = SameSiteMode.Lax;
                 });
 
+            // ── CRS Data Access Layer Services ───────────────────────────────
+            builder.Services.AddScoped<IUserAccessor, UserAccessor>();
+            builder.Services.AddScoped<IServiceProviderAccessor, ServiceProviderAccessor>();
+            builder.Services.AddScoped<IWalkInPeriodAccessor, WalkInPeriodAccessor>();
+            builder.Services.AddScoped<IDonationAccessor, DonationAccessor>();
+            builder.Services.AddScoped<IRestrictedUserAccessor, RestrictedUserAccessor>();
+            builder.Services.AddScoped<IReceivingRecordAccessor, ReceivingRecordAccessor>();
+            builder.Services.AddScoped<INotificationAccessor, NotificationAccessor>();
+            builder.Services.AddScoped<IBatchAccessor, BatchAccessor>();
+
             // ── CRS Logic Layer Services ──────────────────────────────────────
             builder.Services.AddScoped<IUserManager, UserManager>();
             builder.Services.AddScoped<IServiceProviderManager, ServiceProviderManager>();
             builder.Services.AddScoped<IWalkInPeriodManager, WalkInPeriodManager>();
+            // Missing service registrations for controllers
+            builder.Services.AddScoped<IDonationManager, DonationManager>();
+            builder.Services.AddScoped<IRestrictedUserManager, RestrictedUserManager>();
+            builder.Services.AddScoped<IReceivingRecordManager, ReceivingRecordManager>();
+            builder.Services.AddScoped<INotificationManager, NotificationManager>();
+            builder.Services.AddScoped<IBatchManager, BatchManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();

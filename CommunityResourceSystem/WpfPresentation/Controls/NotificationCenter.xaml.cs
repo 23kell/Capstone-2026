@@ -27,6 +27,7 @@ namespace WpfPresentation.Controls
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public partial class NotificationCenter : UserControl
     {
@@ -40,7 +41,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public NotificationCenter()
         {
             InitializeComponent();
@@ -58,7 +60,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The current user's ID</param>
         public void SetCurrentUser(string userID)
         {
@@ -73,7 +76,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private void LoadNotifications()
         {
             try
@@ -127,7 +131,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="notifications">List of notifications</param>
         private void UpdateNotificationCount(List<Notification> notifications)
         {
@@ -151,7 +156,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private void btnNotificationCenter_Click(object sender, RoutedEventArgs e)
         {
             if (popupNotifications.IsOpen)
@@ -172,7 +178,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private void btnMarkAllAsRead_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -210,7 +217,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public ICommand MarkAsReadCommand
         {
             get { return new RelayCommand<string>(MarkAsRead); }
@@ -223,7 +231,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="notificationID">The notification ID to mark as read</param>
         private void MarkAsRead(string notificationID)
         {
@@ -258,7 +267,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public ICommand ConfirmPickUpCommand
         {
             get { return new RelayCommand<string>(ConfirmPickUp); }
@@ -271,7 +281,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public ICommand MarkDeliveredCommand
         {
             get { return new RelayCommand<string>(MarkDelivered); }
@@ -321,7 +332,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public void RefreshNotifications()
         {
             LoadNotifications();
@@ -335,6 +347,7 @@ namespace WpfPresentation.Controls
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public class RelayCommand<T> : ICommand
     {
