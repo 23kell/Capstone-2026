@@ -7,6 +7,14 @@ using DataDomain;
 
 namespace LogicLayerInterfaces
 {
+    /// <Summary>
+    /// Creator:			Gabriel Dillon
+    /// Created:			02/14/2026
+    /// Summary:			Interface for the RoleManager
+    /// Last Updated By:	Gabriel Dillon
+    /// Last Updated:		02/14/2026
+    /// What Was Changed:	Initial Creation
+    /// <Summary>
     public interface IRoleManager
     {
         /// <Summary>
@@ -71,24 +79,36 @@ namespace LogicLayerInterfaces
 
 
         ///<summary>
-        /// Creator: Gabriel Dillon
-        /// Created: 02/20/2026
-        /// Summary: Get a specific roles details
-        /// Last updated by: Gabriel Dillon
-        /// Last updated: 02/20/2026
-        /// Changes: GetUser Initial Creation.
+        /// Creator:            Gabriel Dillon
+        /// Created:            02/20/2026
+        /// Summary:            Get a specific roles details
+        /// Last updated by:    Gabriel Dillon
+        /// Last updated:       02/20/2026
+        /// Changes:            GetUser Initial Creation.
         /// </summary>
         public Role GetRoleDetails(string roleID);
 
         ///<summary>
-        /// Creator: Gabriel Dillon
-        /// Created: 02/20/2026
-        /// Summary: Get all of the users that are assigned to a specific role.
-        /// Last updated by: Gabriel Dillon
-        /// Last updated: 02/20/2026
-        /// Changes: GetUser Initial Creation.
+        /// Creator:            Gabriel Dillon
+        /// Created:            02/20/2026
+        /// Summary:            Get all of the users that are assigned to a specific role.
+        /// Last updated by:    Gabriel Dillon
+        /// Last updated:       02/20/2026
+        /// Changes:            GetUser Initial Creation.
         /// </summary>
         public List<User> GetUsersByRole(string roleID);
+
+        ///<summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 03/07/2026
+        /// Summary: Insert a default role for a user
+        /// Last updated by: Gabriel Dillon
+        /// Last updated: 03/07/2026
+        /// Changes: GetUser Initial Creation.
+        /// </summary>
+        public bool InsertDefaultUserRole(string userID);
     }
 }
+
+
 

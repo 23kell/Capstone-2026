@@ -1746,5 +1746,34 @@ namespace WpfPresentation
             List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
             FeatureFrame.Navigate(new CreateAppointmentServicePage(providers[0].ProviderID));
         }
+
+
+        /// <summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 03/06/2026
+        /// Summary: This method handles the navigation to the modify dependency groups page. It checks if the user is authentic
+        /// Last Updated By: Gabriel Dillon
+        /// Last Updated: 03/06/2026
+        /// What was Changed: Initial Creation.
+        /// </summary>
+        private void mnuModifyDependencyGroups_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "You need to be logged to access this page...");
+                return;
+            }
+            else if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You need to have Admin privileges to access this page...");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ModifyDependencyGroups());
+            }
+        }
     }
 }

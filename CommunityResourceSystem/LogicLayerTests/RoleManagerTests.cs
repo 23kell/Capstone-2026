@@ -1386,5 +1386,142 @@ namespace LogicLayerTests
             // Assert
             // NOT NEEDED
         }
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			03/07/2026
+        /// Summary:			Test method for checking insert default user assignment succeeds
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		03/07/2026
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+        [TestMethod]
+        public void InsertDefaultUserRoleSucceeds()
+        {
+            // Arrange
+            var expected = true;
+            var actual = false;
+            var userID = "5";
+
+            // Act
+            actual = _roleManager.InsertDefaultUserRole(userID);
+
+            // Assert
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			03/07/2026
+        /// Summary:			Test method for checking failure for Duplicate Record for insert default user id
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		03/07/2026
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException), "InsertDefaultUserRole procedure failed")]
+        public void InsertDefaultUserRoleFailsWithDuplicateRecord()
+        {
+            // Arrange
+            var actual = false;
+            var userID = "1";
+
+            // Act
+            actual = _roleManager.InsertDefaultUserRole(userID);
+
+            // Assert
+            // Not needed
+        }
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			03/07/2026
+        /// Summary:			Test method for checking failure for nonexisting user id for insert default user id
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		03/07/2026
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException), "InsertDefaultUserRole procedure failed")]
+        public void InsertDefaultUserRoleFailsWithNonexistingUserID()
+        {
+            // Arrange
+            var actual = false;
+            var userID = "NOT A USER ID";
+
+            // Act
+            actual = _roleManager.InsertDefaultUserRole(userID);
+
+            // Assert
+            // Not needed
+        }
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			03/07/2026
+        /// Summary:			Test method for checking insert default user assignment null user id
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		03/07/2026
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException), "User ID argument for insert default user role is invalid")]
+        public void InsertDefaultUserRoleFailsWithNullUserID()
+        {
+            // Arrange
+            var actual = false;
+
+            // Act
+            actual = _roleManager.InsertDefaultUserRole(null);
+
+            // Assert
+            // Not needed
+        }
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			03/07/2026
+        /// Summary:			Test method for checking insert default user assignment fails for empty user id
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		03/07/2026
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException), "User ID argument for insert default user role is invalid")]
+        public void InsertDefaultUserRoleFailsWithEmptyUserID()
+        {
+            // Arrange
+            var actual = false;
+            var userID = "";
+
+            // Act
+            actual = _roleManager.InsertDefaultUserRole(userID);
+
+            // Assert
+            // Not needed
+        }
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			03/07/2026
+        /// Summary:			Test method for checking insert default user assignment fails with too long user id
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		03/07/2026
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException), "User ID argument for insert default user role is invalid")]
+        public void InsertDefaultUserRoleFailsWithTooLongUserID()
+        {
+            // Arrange
+            var actual = false;
+            var userID = "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd";
+
+            // Act
+            actual = _roleManager.InsertDefaultUserRole(userID);
+
+            // Assert
+            // Not needed
+        }
     }
 }
