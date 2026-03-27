@@ -29,6 +29,15 @@ namespace LogicLayerTests
             _volunteerManager = new VolunteerManager(new VolunteerAccessorFake());
         }
 
+        /// <summary>
+        /// Creator:			Celeste Brammer
+        /// Created:			3/25/2026
+        /// Summary:			Tests that GetVolunteerByUserID returns volunteer data
+        ///                     that matches the user id
+        /// Last Updated By:	Celeste Brammer
+        /// Last Updated:		3/25/2026
+        /// What Was Changed:	Initial creation
+        /// </summary>
         [TestMethod]
         public void GetVolunteerByUserIDGetsCorrectVolunteerData()
         {
@@ -40,12 +49,21 @@ namespace LogicLayerTests
             Assert.AreEqual(expectedVolunteerId, actual.VolunteerID);
 
         }
+
+        /// <summary>
+        /// Creator:			Celeste Brammer
+        /// Created:			3/25/2026
+        /// Summary:			Tests that GetVolunteerByUserID throws an exception
+        ///                     when the user is not signed up as a volunteer
+        /// Last Updated By:	Celeste Brammer
+        /// Last Updated:		3/25/2026
+        /// What Was Changed:	Initial creation
+        /// </summary>
         [TestMethod]
         [ExpectedException(typeof(AuthenticationException))]
         public void GetVolunteerByUserIDThrowsErrorWithInvalidUserID()
         {
             string expectedUserId = "NotVolunteer";
-            int expectedVolunteerId = 0;
             Volunteer actual = _volunteerManager.GetVolunteerByUserID(expectedUserId);
         }
     }
