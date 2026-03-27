@@ -8,10 +8,26 @@ using System.Threading.Tasks;
 
 namespace DataAccessFakes
 {
+
+    ///<summary>
+    /// Creator: Caspian Wilson
+    /// Created: 03/06/2026
+    /// Summary: Tests related to Receiving Records
+    /// Last updated by: Caspian Wilson
+    /// Last updated: 03/06/2026
+    /// Changes: Initial Creation
+    /// </summary>
     public class ReceivingRecordAccessorFake : IReceivingRecordAccessor
     {
         private List<ReceivingRecord> _receivingRecords;
-
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/06/2026
+        /// Summary: Tests related to Receiving Records
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/06/2026
+        /// Changes: Initial Creation
+        /// </summary>
         public ReceivingRecordAccessorFake()
         {
             _receivingRecords = new List<ReceivingRecord>();
@@ -19,7 +35,7 @@ namespace DataAccessFakes
             _receivingRecords.Add(new ReceivingRecord() 
             {
                 ReceivingRecordID = 5,
-                PerishableBatchID = 3,
+                PerishableBatchID = 10019,
                 ItemID = "Iron Ingot",
                 DonorID = "Harold",
                 ReceivingUserID = "Monique",
@@ -30,7 +46,7 @@ namespace DataAccessFakes
             _receivingRecords.Add(new ReceivingRecord()
             {
                 ReceivingRecordID = 6,
-                PerishableBatchID = 3,
+                PerishableBatchID = 10002,
                 ItemID = "Silver Ingot",
                 DonorID = "Donothan",
                 ReceivingUserID = "Serris",
@@ -41,7 +57,7 @@ namespace DataAccessFakes
             _receivingRecords.Add(new ReceivingRecord()
             {
                 ReceivingRecordID = 7,
-                PerishableBatchID = 4,
+                PerishableBatchID = 10001,
                 ItemID = "Bronze Chestplate",
                 DonorID = "Harold",
                 ReceivingUserID = "Serris",
@@ -51,24 +67,39 @@ namespace DataAccessFakes
             });
         }
 
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/06/2026
+        /// Summary:  Test initialize for Insert Receiving Record
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/06/2026
+        /// Changes: Initial Creation
+        /// </summary>
         public int InsertReceivingRecord(int perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string notes, string unit)
         {
             int count = 0;
             try
             {
-                _receivingRecords.Add(new ReceivingRecord()
+                if (perishableBatchID >= 10000 && receivingUserID != null && donorID != null)
                 {
-                    ReceivingRecordID = _receivingRecords.Count,
-                    PerishableBatchID = perishableBatchID,
-                    ItemID =itemID,
-                    DonorID = donorID,
-                    ReceivingUserID = receivingUserID,
-                    DateReceived = dateReceived,
-                    Notes = notes,
-                    Unit = unit
-                });
-                count++;
-                return count;
+                    _receivingRecords.Add(new ReceivingRecord()
+                    {
+                        ReceivingRecordID = _receivingRecords.Count,
+                        PerishableBatchID = perishableBatchID,
+                        ItemID = itemID,
+                        DonorID = donorID,
+                        ReceivingUserID = receivingUserID,
+                        DateReceived = dateReceived,
+                        Notes = notes,
+                        Unit = unit
+                    });
+                    count++;
+                    return count;
+                }
+                else
+                {
+                    throw new ArgumentException("Perishable Batch ID Cannot be less than 10000");
+                }
             }
             catch (Exception e)
             {
@@ -76,12 +107,33 @@ namespace DataAccessFakes
             }
         }
 
+      
+
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/06/2026
+        /// Summary: Test for Select All Receiving Records
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/06/2026
+        /// Changes: Initial Creation
+        /// </summary>
         public List<ReceivingRecord> SelectAllReceivingRecords()
         {
             List<ReceivingRecord> records = [.. _receivingRecords];
             return records;
         }
 
+      
+
+
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/06/2026
+        /// Summary: Test for Select Receiving Record
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/06/2026
+        /// Changes: Initial Creation
+        /// </summary>
         public ReceivingRecord SelectReceivingRecord(int id)
         {
             foreach (ReceivingRecord r in _receivingRecords)
@@ -94,12 +146,25 @@ namespace DataAccessFakes
             throw new ArgumentException("Receiving record not found.");
         }
 
+
+
+
+
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/06/2026
+        /// Summary: Test for Update Receiving Record
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/06/2026
+        /// Changes: Initial Creation
+        /// </summary>
         public int UpdateReceivingRecord(int domainID, int perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string notes, string unit)
         {
+
             int count = 0;
             for (int r = 0; r < _receivingRecords.Count; r++)
             {
-                if (_receivingRecords[r].ReceivingRecordID == domainID)
+                if (_receivingRecords[r].ReceivingRecordID == domainID && perishableBatchID >= 10000 && receivingUserID != null && donorID != null)
                 {
                     _receivingRecords[r].PerishableBatchID = perishableBatchID;
                     _receivingRecords[r].ItemID = itemID;
@@ -117,5 +182,7 @@ namespace DataAccessFakes
             }
             return count;
         }
+
+        
     }
 }

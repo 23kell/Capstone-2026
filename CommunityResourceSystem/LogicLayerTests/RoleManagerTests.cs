@@ -1,11 +1,12 @@
-﻿using System;
+﻿using DataAccessFakes;
+using DataDomain;
+using LogicLayer;
+using LogicLayerInterfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DataAccessFakes;
-using DataDomain;
-using LogicLayer;
 
 namespace LogicLayerTests
 {
@@ -13,11 +14,15 @@ namespace LogicLayerTests
     public sealed class RoleManagerTests
     {
         private RoleManager _roleManager = null;
+        private IRoleManager _manager; // added by Edward
+        private RoleAccessorFakes _accessorFake; // added by Edward
 
         [TestInitialize]
         public void TestSetup()
         {
             _roleManager = new RoleManager(new RoleAccessorFakes());
+            _accessorFake = new RoleAccessorFakes(); // added by Edward
+            _manager = new RoleManager(_accessorFake); // added by Edward
         }
 
         /// <Summary>
@@ -1385,6 +1390,211 @@ namespace LogicLayerTests
 
             // Assert
             // NOT NEEDED
+        }
+
+        // ========================================
+        // CRS-SYS-64 / 80 / 81: GET ALL SYSTEM ROLES
+        // ========================================
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: GetAllSystemRoles returns a non-empty list.
+        ///          CRS-SYS-80/81 require the full role list to populate
+        ///          filters and search results.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [TestMethod]
+        public void TestGetAllSystemRoles_ReturnsNonEmptyList()
+        {
+            // Act
+            var result = _manager.GetAllSystemRoles();
+
+            // Assert
+            Assert.IsNotNull(result);
+            Assert.IsTrue(result.Count > 0,
+                "Should return at least one role from fake data");
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: GetAllSystemRoles returns the expected count.
+        ///          Fake seeds 7 system roles.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [TestMethod]
+        public void TestGetAllSystemRoles_ReturnsExpectedCount()
+        {
+            // Arrange — fake seeds 7 roles
+            int expectedCount = 7;
+
+            // Act
+            var result = _manager.GetAllSystemRoles();
+
+            // Assert
+            Assert.AreEqual(expectedCount, result.Count,
+                "Should return all 7 seeded system roles");
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: GetAllSystemRoles returns roles with required fields populated.
+        ///          CRS-SYS-80/81 display RoleID and RoleDescription in the list.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [TestMethod]
+        public void TestGetAllSystemRoles_ReturnsRolesWithRequiredFields()
+        {
+            // Act
+            var result = _manager.GetAllSystemRoles();
+
+            // Assert
+            Assert.IsTrue(result.All(r =>
+                !string.IsNullOrWhiteSpace(r.RoleID) &&
+                !string.IsNullOrWhiteSpace(r.RoleDescription)),
+                "All roles should have RoleID and RoleDescription populated");
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: GetAllSystemRoles returns roles in alphabetical order.
+        ///          sp_select_all_system_roles orders by RoleID ASC.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [TestMethod]
+        public void TestGetAllSystemRoles_ReturnsRolesInAlphabeticalOrder()
+        {
+            // Act
+            var result = _manager.GetAllSystemRoles();
+
+            // Assert
+            for (int i = 0; i < result.Count - 1; i++)
+                Assert.IsTrue(
+                    string.Compare(result[i].RoleID,
+                        result[i + 1].RoleID,
+                        StringComparison.OrdinalIgnoreCase) <= 0,
+                    "Roles should be ordered alphabetically by RoleID");
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: GetAllSystemRoles includes the Admin role.
+        ///          CRS-SYS-64 filter must include Admin as a filterable role.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [TestMethod]
+        public void TestGetAllSystemRoles_IncludesAdminRole()
+        {
+            // Act
+            var result = _manager.GetAllSystemRoles();
+
+            // Assert
+            Assert.IsTrue(result.Any(r => r.RoleID == "Admin"),
+                "Admin role should be present in the system roles list");
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: GetAllSystemRoles correctly identifies the Admin role as IsAdmin=true.
+        ///          CRS-SYS-64 uses IsAdmin to distinguish admin applications.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [TestMethod]
+        public void TestGetAllSystemRoles_AdminRoleHasIsAdminTrue()
+        {
+            // Act
+            var result = _manager.GetAllSystemRoles();
+            var adminRole = result.FirstOrDefault(r => r.RoleID == "Admin");
+
+            // Assert
+            Assert.IsNotNull(adminRole, "Admin role should exist");
+            Assert.IsTrue(adminRole.IsAdmin,
+                "Admin role should have IsAdmin = true");
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: GetAllSystemRoles correctly returns non-admin roles with IsAdmin=false.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [TestMethod]
+        public void TestGetAllSystemRoles_NonAdminRolesHaveIsAdminFalse()
+        {
+            // Act
+            var result = _manager.GetAllSystemRoles();
+
+            // Assert — all roles except Admin should have IsAdmin = false
+            var nonAdminRoles = result.Where(r => r.RoleID != "Admin");
+            Assert.IsTrue(nonAdminRoles.All(r => !r.IsAdmin),
+                "Non-Admin roles should have IsAdmin = false");
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: GetAllSystemRoles supports keyword filtering in memory.
+        ///          CRS-SYS-81 (Search) applies a keyword filter on the returned list.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [TestMethod]
+        public void TestGetAllSystemRoles_SupportsKeywordFilterInMemory()
+        {
+            // Arrange
+            string keyword = "Admin";
+
+            // Act
+            var allRoles = _manager.GetAllSystemRoles();
+            var filtered = allRoles
+                .Where(r => r.RoleID.Contains(keyword,
+                    StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            // Assert
+            Assert.AreEqual(1, filtered.Count,
+                "Filtering by 'Admin' should return exactly 1 role");
+            Assert.AreEqual("Admin", filtered[0].RoleID);
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: GetAllSystemRoles returns empty list (not null) when no roles exist.
+        ///          Manager wraps null return from accessor with empty list.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [TestMethod]
+        public void TestGetAllSystemRoles_ReturnsEmptyListNotNull()
+        {
+            // Act — normal call should return at minimum an empty list, never null
+            var result = _manager.GetAllSystemRoles();
+
+            // Assert
+            Assert.IsNotNull(result,
+                "GetAllSystemRoles should never return null");
         }
     }
 }

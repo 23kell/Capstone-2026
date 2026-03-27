@@ -193,17 +193,20 @@ namespace DataAccessLayer
                 {
                     while (reader.Read())
                     {
-                        itemLocation = new ItemLocation()
+                        if (!results.ContainsKey(reader.GetInt32(0)))
                         {
-                            ItemLocationID = reader.GetInt32(0),
-                            ItemLocationTypeID = reader.GetString(1),
-                            IsFull = reader.GetBoolean(2),
-                            StorageSize = reader.GetDecimal(3),
-                            MaxWeight = reader.GetDecimal(4),
-                            Active = reader.GetBoolean(5),
-                        };
+                            itemLocation = new ItemLocation()
+                            {
+                                ItemLocationID = reader.GetInt32(0),
+                                ItemLocationTypeID = reader.GetString(1),
+                                IsFull = reader.GetBoolean(2),
+                                StorageSize = reader.GetDecimal(3),
+                                MaxWeight = reader.GetDecimal(4),
+                                Active = reader.GetBoolean(5),
+                            };
 
-                        results.Add(itemLocation.ItemLocationID, itemLocation);
+                            results.Add(itemLocation.ItemLocationID, itemLocation);
+                        }
                     }
                 }
             }
@@ -251,15 +254,17 @@ namespace DataAccessLayer
                 {
                     while (reader.Read())
                     {
-                        item = new Item()
+                        if (!results.ContainsKey(reader.GetInt32(0)))
                         {
+                            item = new Item()
+							{
                             ItemLocationID = reader.GetInt32(0),
                             ItemID = reader.GetString(1),
                             Weight = reader.GetDecimal(2),
                             QtyOnHand = reader.GetInt32(3)
-                        };
-
-                        results.Add((int)item.ItemLocationID, item);
+							};
+                            results.Add((int)item.ItemLocationID, item);
+                        }
                     }
                 }
             }

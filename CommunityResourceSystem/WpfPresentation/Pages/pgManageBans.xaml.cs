@@ -13,9 +13,9 @@ namespace WpfPresentation.Pages
     /// Created: 02/08/2026
     /// Summary: Page for managing user bans and restrictions. Allows administrators to view, add, and lift user bans.
     ///          Includes filtering capabilities to view active, expired, or all bans.
-    /// Last Updated By: 
-    /// Last Updated: 
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 03/07/2026
+    /// What Was Changed: Replaced direct LoginPage navigate with _parent.RequireLoginThenNavigate in Page_Loaded.
     /// </summary>
     public partial class pgManageBans : Page
     {
@@ -32,8 +32,6 @@ namespace WpfPresentation.Pages
         /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
-        /// <param name="parent">The parent window that hosts this page</param>
-        /// <param name="accessToken">The current user's access token</param>
         public pgManageBans(MainWindow parent, UserVM accessToken)
         {
             _parent = parent;
@@ -50,7 +48,6 @@ namespace WpfPresentation.Pages
         /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
-        /// <param name="parent">The parent window that hosts this page</param>
         public pgManageBans(MainWindow parent)
         {
             _parent = parent;
@@ -91,13 +88,14 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
-        /// Summary: Event handler for the page loaded event.
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Summary: Event handler for the page loaded event. Checks for banned users and verifies
+        ///          that the user is authenticated and has the Admin role. If not authenticated,
+        ///          stores this page as the pending destination and redirects to login.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/07/2026
+        /// What Was Changed: Replaced direct LoginPage navigate with _parent.RequireLoginThenNavigate.
+        ///                   Standardized authentication MessageBox.
         /// </summary>
-        /// <param name="sender">The sender object</param>
-        /// <param name="e">Routed event arguments</param>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             try
@@ -134,7 +132,6 @@ namespace WpfPresentation.Pages
                         }
                         else
                         {
-                            // Fallback if no parent is available
                             MessageBox.Show("You are currently banned from accessing this system.",
                                 "Account Restricted", MessageBoxButton.OK, MessageBoxImage.Warning);
                         }
@@ -142,25 +139,27 @@ namespace WpfPresentation.Pages
                     }
                 }
 
-                // Check admin authorization
+                // Check authentication — redirect to login and return here after
                 if (_accessToken == null)
                 {
-                    MessageBox.Show("Please log in to access this page.", "Authentication Required",
-                        MessageBoxButton.OK, MessageBoxImage.Information);
-
-                    _parent.FeatureFrame.Navigate(new LoginPage(_parent));
+                    MessageBox.Show(
+                        "Please log in to access ban management.",
+                        "Authentication Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                    _parent.RequireLoginThenNavigate(() => new pgManageBans(_parent));
                     return;
                 }
 
+                // Check admin authorization
                 if (!_accessToken.Roles.Contains("Admin"))
                 {
-                    MessageBox.Show("Access Denied. Admin role required.", "Authorization Error",
-                        MessageBoxButton.OK, MessageBoxImage.Error);
-
-                    if (_parent != null)
-                    {
-                        _parent.FeatureFrame.Navigate(new HomePage());
-                    }
+                    MessageBox.Show(
+                        "Access denied. Admin role required to manage bans.",
+                        "Authorization Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                    _parent.FeatureFrame.Navigate(new HomePage(_accessToken));
                     return;
                 }
 
@@ -181,8 +180,6 @@ namespace WpfPresentation.Pages
         /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
-        /// <param name="sender">The sender object</param>
-        /// <param name="e">Dependency property changed event arguments</param>
         private void OnVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             // Auto-refresh when page becomes visible (e.g., returning from add/edit ban page)
@@ -194,7 +191,6 @@ namespace WpfPresentation.Pages
                 }
                 catch (Exception ex)
                 {
-                    // Silently handle refresh errors to avoid disrupting user experience
                     System.Diagnostics.Debug.WriteLine($"Auto-refresh error: {ex.Message}");
                 }
             }
@@ -264,8 +260,6 @@ namespace WpfPresentation.Pages
         /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
-        /// <param name="sender">The sender object</param>
-        /// <param name="e">Selection changed event arguments</param>
         private void cboFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ApplyFilter();
@@ -279,8 +273,6 @@ namespace WpfPresentation.Pages
         /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
-        /// <param name="sender">The sender object</param>
-        /// <param name="e">Routed event arguments</param>
         private void btnAddBan_Click(object sender, RoutedEventArgs e)
         {
             if (_parent != null)
@@ -302,8 +294,6 @@ namespace WpfPresentation.Pages
         /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
-        /// <param name="sender">The sender object</param>
-        /// <param name="e">Routed event arguments</param>
         private void btnLiftBan_Click(object sender, RoutedEventArgs e)
         {
             if (dgUserList.SelectedItem is RestrictedUser selectedRestriction)
@@ -319,13 +309,13 @@ namespace WpfPresentation.Pages
                         {
                             MessageBox.Show("Ban lifted successfully.", "Success",
                                 MessageBoxButton.OK, MessageBoxImage.Information);
-                            
+
                             // Auto-refresh: Switch filter to "Unbanned/Expired" so admin sees the user moved there
                             cboFilter.SelectedIndex = 1;
-                            
+
                             // Force complete data refresh to ensure latest state
                             LoadData();
-                            
+
                             // Clear selection to prevent confusion
                             dgUserList.SelectedItem = null;
                         }
@@ -333,8 +323,7 @@ namespace WpfPresentation.Pages
                         {
                             MessageBox.Show("Could not lift ban. The restriction may have already been lifted.",
                                 "Operation Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
-                            
-                            // Still refresh to show current state
+
                             LoadData();
                         }
                     }
@@ -360,8 +349,6 @@ namespace WpfPresentation.Pages
         /// Last Updated: 
         /// What Was Changed: Initial Creation
         /// </summary>
-        /// <param name="sender">The sender object</param>
-        /// <param name="e">Mouse button event arguments</param>
         private void dgUserList_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             if (dgUserList.SelectedItem is RestrictedUser selectedRestriction)

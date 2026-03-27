@@ -19,8 +19,8 @@ namespace LogicLayer
     /// 		Uses DataAnnotations for validation
     /// 		Throws exceptions for error conditions - caller handles presentation
     /// Last updated by: Edward McKeown
-	/// Last updated: 02/03/2026
-	/// Changes: Initial Creation.
+	/// Last updated: 03/27/2026
+	/// Changes: Added try/catch blocks around all data access calls.
 	/// </summary>
     public class ServiceProviderManager : IServiceProviderManager
     {
@@ -64,8 +64,8 @@ namespace LogicLayer
 		/// Created: 02/03/2026
         /// Summary: Creates a new service provider with validation
         /// Last updated by: Edward McKeown
-		/// Last updated: 02/03/2026
-		/// Changes: Initial Creation.
+		/// Last updated: 03/27/2026
+		/// Changes: Added try/catch block around data access calls.
 		/// </summary>
         public ServiceProvider CreateServiceProvider(ServiceProvider serviceProvider)
         {
@@ -102,17 +102,28 @@ namespace LogicLayer
             serviceProvider.UpdatedAt = DateTime.Now;
             serviceProvider.Active = true;
 
-            // Call data access layer
-            string newProviderID = _serviceProviderAccessor.InsertServiceProvider(serviceProvider);
-
-            if(string.IsNullOrWhiteSpace(newProviderID))
+            try
             {
-                throw new InvalidOperationException(
-                    "Failed to create service provider. Database insert failed.");
-            }
+                // Call data access layer
+                string newProviderID = _serviceProviderAccessor.InsertServiceProvider(serviceProvider);
 
-            // Retrieve and return the newly created provider
-            return _serviceProviderAccessor.SelectServiceProviderById(newProviderID);
+                if (string.IsNullOrWhiteSpace(newProviderID))
+                {
+                    throw new InvalidOperationException(
+                        "Failed to create service provider. Database insert failed.");
+                }
+
+                // Retrieve and return the newly created provider
+                return _serviceProviderAccessor.SelectServiceProviderById(newProviderID);
+            }
+            catch (InvalidOperationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Could not create service provider.", ex);
+            }
         }
 
         #endregion
@@ -124,12 +135,20 @@ namespace LogicLayer
 		/// Created: 02/03/2026
         /// Summary: Retrieves all service providers
         /// Last updated by: Edward McKeown
-		/// Last updated: 02/03/2026
-		/// Changes: Initial Creation.
+		/// Last updated: 03/27/2026
+		/// Changes: Added try/catch block around data access call.
 		/// </summary>
         public List<ServiceProvider> GetAllServiceProviders()
         {
-            return _serviceProviderAccessor.SelectAllServiceProviders();
+            try
+            {
+                return _serviceProviderAccessor.SelectAllServiceProviders()
+                       ?? new List<ServiceProvider>();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Could not retrieve service providers.", ex);
+            }
         }
 
         /// <summary>
@@ -137,8 +156,8 @@ namespace LogicLayer
 		/// Created: 02/03/2026
         /// Summary: Retrieves filtered service providers
         /// Last updated by: Edward McKeown
-		/// Last updated: 02/03/2026
-		/// Changes: Initial Creation.
+		/// Last updated: 03/27/2026
+		/// Changes: Added try/catch block around data access call.
 		/// </summary>
         public List<ServiceProvider> GetFilteredServiceProviders(
             string serviceType = null,
@@ -146,8 +165,16 @@ namespace LogicLayer
             string state = null,
             bool? active = null)
         {
-            return _serviceProviderAccessor.SelectFilteredServiceProviders(
-                serviceType, city, state, active);
+            try
+            {
+                return _serviceProviderAccessor.SelectFilteredServiceProviders(
+                    serviceType, city, state, active)
+                       ?? new List<ServiceProvider>();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Could not retrieve filtered service providers.", ex);
+            }
         }
 
         /// <summary>
@@ -155,8 +182,8 @@ namespace LogicLayer
 		/// Created: 02/03/2026
         /// Summary: Retrieves a single service provider by ID
         /// Last updated by: Edward McKeown
-		/// Last updated: 02/03/2026
-		/// Changes: Initial Creation.
+		/// Last updated: 03/27/2026
+		/// Changes: Added try/catch block around data access call.
 		/// </summary>
         public ServiceProvider GetServiceProviderById(string providerID)
         {
@@ -166,15 +193,27 @@ namespace LogicLayer
                     "Provider ID cannot be null or empty", nameof(providerID));
             }
 
-            var provider = _serviceProviderAccessor.SelectServiceProviderById(providerID);
-
-            if (provider == null)
+            try
             {
-                throw new InvalidOperationException(
-                    $"Service provider with ID {providerID} not found");
-            }
+                var provider = _serviceProviderAccessor.SelectServiceProviderById(providerID);
 
-            return provider;
+                if (provider == null)
+                {
+                    throw new InvalidOperationException(
+                        $"Service provider with ID {providerID} not found");
+                }
+
+                return provider;
+            }
+            catch (InvalidOperationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(
+                    $"Could not retrieve service provider with ID {providerID}.", ex);
+            }
         }
 
         /// <summary>
@@ -184,8 +223,8 @@ namespace LogicLayer
         /// 		DEPRECATED: Use GetServiceProvidersByUserId for multi-provider scenarios
         /// 		Returns null if user has no provider account (valid scenario)
         /// Last updated by: Edward McKeown
-		/// Last updated: 02/03/2026
-		/// Changes: Initial Creation.
+		/// Last updated: 03/27/2026
+		/// Changes: Added try/catch block around data access call.
 		/// </summary>
         [Obsolete("Use GetServiceProvidersByUserId for multi-provider support")]
         public ServiceProvider GetServiceProviderByUserId(string userID)
@@ -196,9 +235,17 @@ namespace LogicLayer
                     "User ID cannot be null or empty", nameof(userID));
             }
 
-            // Note: Returning null is valid - not all users have provider accounts
-            // This method is deprecated - returns only first provider if multiple exist
-            return _serviceProviderAccessor.SelectServiceProviderByUserId(userID);
+            try
+            {
+                // Note: Returning null is valid - not all users have provider accounts
+                // This method is deprecated - returns only first provider if multiple exist
+                return _serviceProviderAccessor.SelectServiceProviderByUserId(userID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(
+                    $"Could not retrieve service provider for user ID {userID}.", ex);
+            }
         }
 
         /// <summary>
@@ -207,8 +254,8 @@ namespace LogicLayer
         /// Summary: Retrieves ALL service providers for a specific user
         /// 		MULTI-PROVIDER: Returns list of all providers managed by this user
         /// Last updated by: Edward McKeown
-		/// Last updated: 02/03/2026
-		/// Changes: Initial Creation.
+		/// Last updated: 03/27/2026
+		/// Changes: Added try/catch block around data access call.
 		/// </summary>
         public List<ServiceProvider> GetServiceProvidersByUserId(string userID)
         {
@@ -218,8 +265,17 @@ namespace LogicLayer
                     "User ID cannot be null or empty", nameof(userID));
             }
 
-            // NEW: Returns list of all providers for this user
-            return _serviceProviderAccessor.SelectServiceProvidersByUserId(userID);
+            try
+            {
+                // NEW: Returns list of all providers for this user
+                return _serviceProviderAccessor.SelectServiceProvidersByUserId(userID)
+                       ?? new List<ServiceProvider>();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(
+                    $"Could not retrieve service providers for user ID {userID}.", ex);
+            }
         }
 
         #endregion
@@ -233,8 +289,8 @@ namespace LogicLayer
 		/// Created: 02/03/2026
         /// Summary: Updates an existing service provider with validation and concurrency control
         /// Last updated by: Edward McKeown
-		/// Last updated: 02/03/2026
-		/// Changes: Initial Creation.
+		/// Last updated: 03/27/2026
+		/// Changes: Added try/catch block around data access calls.
 		/// </summary>
         public ServiceProvider UpdateServiceProvider(
             ServiceProvider oldProvider,
@@ -270,18 +326,29 @@ namespace LogicLayer
             // Update timestamp
             updatedProvider.UpdatedAt = DateTime.Now;
 
-            // Call data access layer with optimistic concurrency
-            int rowsAffected = _serviceProviderAccessor.UpdateServiceProvider(
-                oldProvider, updatedProvider);
-
-            if (rowsAffected == 0)
+            try
             {
-                throw new InvalidOperationException(
-                    "Update failed due to concurrency conflict. The record has been modified by another user. Please reload and try again.");
-            }
+                // Call data access layer with optimistic concurrency
+                int rowsAffected = _serviceProviderAccessor.UpdateServiceProvider(
+                    oldProvider, updatedProvider);
 
-            // Retrieve and return updated provider
-            return _serviceProviderAccessor.SelectServiceProviderById(updatedProvider.ProviderID);
+                if (rowsAffected == 0)
+                {
+                    throw new InvalidOperationException(
+                        "Update failed due to concurrency conflict. The record has been modified by another user. Please reload and try again.");
+                }
+
+                // Retrieve and return updated provider
+                return _serviceProviderAccessor.SelectServiceProviderById(updatedProvider.ProviderID);
+            }
+            catch (InvalidOperationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Could not update service provider.", ex);
+            }
         }
 
         #endregion
@@ -293,8 +360,8 @@ namespace LogicLayer
 		/// Created: 02/03/2026
         /// Summary: Deactivates a service provider
         /// Last updated by: Edward McKeown
-		/// Last updated: 02/03/2026
-		/// Changes: Initial Creation.
+		/// Last updated: 03/27/2026
+		/// Changes: Added try/catch block around data access calls.
 		/// </summary>
         public void DeactivateServiceProvider(string providerID, string reason, string notes)
         {
@@ -310,41 +377,53 @@ namespace LogicLayer
                     "Reason for deactivation is required", nameof(reason));
             }
 
-            // Verify provider exists
-            var provider = _serviceProviderAccessor.SelectServiceProviderById(providerID);
-            if (provider == null)
+            try
             {
-                throw new InvalidOperationException(
-                    $"Service provider with ID {providerID} not found");
-            }
+                // Verify provider exists
+                var provider = _serviceProviderAccessor.SelectServiceProviderById(providerID);
+                if (provider == null)
+                {
+                    throw new InvalidOperationException(
+                        $"Service provider with ID {providerID} not found");
+                }
 
-            if (!provider.Active)
+                if (!provider.Active)
+                {
+                    throw new InvalidOperationException(
+                        $"Service provider '{provider.OrganizationName}' (ID: {providerID}) is already deactivated");
+                }
+
+                // TODO: Future enhancement - Check for active appointments
+                // if (HasActiveAppointments(providerID))
+                // {
+                //     throw new InvalidOperationException(
+                //         "Cannot deactivate provider with active appointments");
+                // }
+
+                // TODO: Future enhancement - Log deactivation to audit table
+                // LogDeactivation(providerID, reason, notes);
+
+                // Call data access layer
+                int rowsAffected = _serviceProviderAccessor.DeactivateServiceProviderByID(providerID);
+
+                if (rowsAffected == 0)
+                {
+                    throw new InvalidOperationException(
+                        $"Failed to deactivate service provider with ID {providerID}");
+                }
+
+                // TODO: Future enhancement - Send notification to provider
+                // SendDeactivationNotification(provider, reason);
+            }
+            catch (InvalidOperationException)
             {
-                throw new InvalidOperationException(
-                    $"Service provider '{provider.OrganizationName}' (ID: {providerID}) is already deactivated");
+                throw;
             }
-
-            // TODO: Future enhancement - Check for active appointments
-            // if (HasActiveAppointments(providerID))
-            // {
-            //     throw new InvalidOperationException(
-            //         "Cannot deactivate provider with active appointments");
-            // }
-
-            // TODO: Future enhancement - Log deactivation to audit table
-            // LogDeactivation(providerID, reason, notes);
-
-            // Call data access layer
-            int rowsAffected = _serviceProviderAccessor.DeactivateServiceProviderByID(providerID);
-
-            if (rowsAffected == 0)
+            catch (Exception ex)
             {
-                throw new InvalidOperationException(
-                    $"Failed to deactivate service provider with ID {providerID}");
+                throw new ApplicationException(
+                    $"Could not deactivate service provider with ID {providerID}.", ex);
             }
-
-            // TODO: Future enhancement - Send notification to provider
-            // SendDeactivationNotification(provider, reason);
         }
 
         /// <summary>
@@ -352,8 +431,8 @@ namespace LogicLayer
 		/// Created: 02/03/2026
         /// Summary: Reactivates a service provider
         /// Last updated by: Edward McKeown
-		/// Last updated: 02/03/2026
-		/// Changes: Initial Creation.
+		/// Last updated: 03/27/2026
+		/// Changes: Added try/catch block around data access calls.
 		/// </summary>
         public void ActivateServiceProvider(string providerID)
         {
@@ -363,31 +442,43 @@ namespace LogicLayer
                     "Provider ID cannot be null or empty", nameof(providerID));
             }
 
-            // Verify provider exists
-            var provider = _serviceProviderAccessor.SelectServiceProviderById(providerID);
-            if (provider == null)
+            try
             {
-                throw new InvalidOperationException(
-                    $"Service provider with ID {providerID} not found");
-            }
+                // Verify provider exists
+                var provider = _serviceProviderAccessor.SelectServiceProviderById(providerID);
+                if (provider == null)
+                {
+                    throw new InvalidOperationException(
+                        $"Service provider with ID {providerID} not found");
+                }
 
-            if (provider.Active)
+                if (provider.Active)
+                {
+                    throw new InvalidOperationException(
+                        $"Service provider '{provider.OrganizationName}' (ID: {providerID}) is already active");
+                }
+
+                // Call data access layer
+                int rowsAffected = _serviceProviderAccessor.ActivateServiceProviderByID(providerID);
+
+                if (rowsAffected == 0)
+                {
+                    throw new InvalidOperationException(
+                        $"Failed to reactivate service provider with ID {providerID}");
+                }
+
+                // TODO: Future enhancement - Send notification to provider
+                // SendReactivationNotification(provider);
+            }
+            catch (InvalidOperationException)
             {
-                throw new InvalidOperationException(
-                    $"Service provider '{provider.OrganizationName}' (ID: {providerID}) is already active");
+                throw;
             }
-
-            // Call data access layer
-            int rowsAffected = _serviceProviderAccessor.ActivateServiceProviderByID(providerID);
-
-            if (rowsAffected == 0)
+            catch (Exception ex)
             {
-                throw new InvalidOperationException(
-                    $"Failed to reactivate service provider with ID {providerID}");
+                throw new ApplicationException(
+                    $"Could not reactivate service provider with ID {providerID}.", ex);
             }
-
-            // TODO: Future enhancement - Send notification to provider
-            // SendReactivationNotification(provider);
         }
 
         #endregion

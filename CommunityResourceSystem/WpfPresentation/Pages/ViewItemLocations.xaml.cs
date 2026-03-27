@@ -1,4 +1,5 @@
 ﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,6 +16,7 @@ using System.Windows.Shapes;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using Microsoft.IdentityModel.Tokens;
 
 namespace WpfPresentation.Pages
 {
@@ -123,8 +125,8 @@ namespace WpfPresentation.Pages
         /// Summary: Asks for conformation to deactivate the record
         /// if approved it deactivates the record otherwise returns
         /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-02-09
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 2026-02-24
+        /// What Was Changed: Changed it so a user can only deactivate locations with no items in them
         /// </summary>
         private void btnDeleteStorage_Click(object sender, RoutedEventArgs e)
         {
@@ -145,6 +147,13 @@ namespace WpfPresentation.Pages
 
             try
             {
+                
+                if (!String.IsNullOrWhiteSpace(_currentLocation.ItemID))
+                {
+                    MessageBox.Show("Can not deactivate a storage location with items still inside.");
+                    return;
+                }
+
                 int id = _currentLocation.ItemLocationID;
                 if (_locationManager.DeactivateItemLocation(id))
                 {

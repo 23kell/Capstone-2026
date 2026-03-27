@@ -1,5 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -8,11 +7,23 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="wwwroot\images\events\bingo.png" />
+    <Content Remove="wwwroot\images\events\food.png" />
+    <Content Remove="wwwroot\images\events\health.png" />
+    <Content Remove="wwwroot\images\events\park.png" />
+    <Content Remove="wwwroot\images\events\school.png" />
+    <Content Remove="wwwroot\images\events\tutoring.png" />
+    <Content Remove="wwwroot\images\headshots\edward_mckeown.jpg" />
+    <Content Remove="wwwroot\images\headshots\wilson_cooper.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.23" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.23" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.23" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.23" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.23" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.23" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,4 +32,21 @@
     <ProjectReference Include="..\LogicLayer\LogicLayer.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="wwwroot\images\events\bingo.png" />
+    <None Include="wwwroot\images\events\food.png" />
+    <None Include="wwwroot\images\events\health.png" />
+    <None Include="wwwroot\images\events\park.png" />
+    <None Include="wwwroot\images\events\school.png" />
+    <None Include="wwwroot\images\events\tutoring.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="wwwroot\images\headshots\edward_mckeown.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="wwwroot\images\headshots\wilson_cooper.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
 </Project>

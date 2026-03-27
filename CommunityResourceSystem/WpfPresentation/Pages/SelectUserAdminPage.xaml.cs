@@ -1,4 +1,5 @@
-﻿using DataDomain;
+﻿using Azure.Core;
+using DataDomain;
 using LogicLayer;
 using Microsoft.Data.SqlClient;
 using System;
@@ -16,11 +17,12 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace WpfPresentation.Pages
 {
 
-    
+
     ///<Summary>
     ///Creator:			Gabriel Dillon
     ///Created:			01/29/2026
@@ -38,9 +40,15 @@ namespace WpfPresentation.Pages
         public ObservableCollection<string> UserAccountInfo { get; set; }
         private User _detailUser;
         private UserManager userManager;
+        private DependencyGroupManager _dependencyGroupManager;
         private List<string> systemRoles;
         private List<string> userRoles;
+        private List<DependencyGroup> systemDependencyGroups;
+        private List<UserClaim> userDependencyGroups;
+        private BanManager _banManager = new BanManager();
 
+        private DispatcherTimer _rolesPopupTimer;
+        private DispatcherTimer _groupsPopupTimer;
         ///<Summary>
         ///Creator:			    Gabriel Dillon
         ///Created:			    02/06/2026
@@ -60,12 +68,24 @@ namespace WpfPresentation.Pages
             }
 
             userManager = new UserManager();
+            _dependencyGroupManager = new DependencyGroupManager();
             _detailUser = detailUser;
             setPageLoadStyling();
             getUserDetails();
             userRoles = userManager.GetUserRoles(_detailUser.Email);
-            txt_userRoles.Text = "User Roles: " + string.Join(", ", userRoles);
+            userDependencyGroups = _dependencyGroupManager.GetSingleUserClaims(_detailUser.UserID);
             systemRoles = userManager.GetRoles();
+            systemDependencyGroups = _dependencyGroupManager.GetAllDependencyGroups();
+
+            _rolesPopupTimer = new DispatcherTimer();
+            _rolesPopupTimer.Interval = TimeSpan.FromMilliseconds(200);
+            _rolesPopupTimer.Tick += RolesPopupTimer_Tick;
+
+            _groupsPopupTimer = new DispatcherTimer();
+            _groupsPopupTimer.Interval = TimeSpan.FromMilliseconds(200);
+            _groupsPopupTimer.Tick += GroupsPopupTimer_Tick;
+
+
             this.DataContext = this;
         }
 
@@ -74,9 +94,9 @@ namespace WpfPresentation.Pages
         ///Created:			   01/29/2026
         ///Summary:			   Method to get the user details from the database and display them on the page, 
         ///                    also sets the user's given name as the header for the details section
-        ///Last Updated By:	   Gabriel Dillon
-        ///Last Updated:	   02/06/2026	
-        ///What Was Changed:   Update Summary
+        ///Last Updated By:	   Emilia Keller
+        ///Last Updated:	   03/04/2026	
+        ///What Was Changed:   Update Summary: Retrieves info about the current banned state of a user and displays it.
         ///<Summary>
         private void getUserDetails()
         {
@@ -98,6 +118,43 @@ namespace WpfPresentation.Pages
                 };
                 UserInfoNameTextBlock.Text = userInfo.GivenName;
             }
+
+            try
+            {
+                var restrictedUser = _banManager.GetUserRestrictions(userInfo.UserID);
+                if (restrictedUser.Count > 0)
+                {
+                    if (restrictedUser[0] != null && restrictedUser[0].ExpirationDate >= DateTime.Now && restrictedUser[0].RestrictionType == "Ban")
+                    {
+                        txbActiveBan.Text = "Banned";
+                    }
+                    else
+                    {
+                        txbActiveBan.Text = "";
+                        txbBanEndDate.Text = "";
+                    }
+                    if (restrictedUser[0] != null && !restrictedUser[0].ExpirationDate.HasValue && restrictedUser[0].RestrictionType == "Ban")
+                    {
+                        txbBanEndDate.Text = "Permanent Ban";
+                    }
+                    else if (restrictedUser[0].RestrictionType == "Ban")
+                    {
+                        txbBanEndDate.Text = "Expiration Date: " + restrictedUser[0].ExpirationDate.ToString().Substring(0, 8);
+                    }
+                }
+                else
+                {
+                    txbActiveBan.Text = "";
+                    txbBanEndDate.Text = "";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+
+
+
         }
 
         ///<Summary>
@@ -143,7 +200,7 @@ namespace WpfPresentation.Pages
         }
 
 
-        
+
         ///<Summary>
         ///Creator:			   Gabriel Dillon
         ///Created:			   01/29/2026
@@ -252,7 +309,7 @@ namespace WpfPresentation.Pages
 
         //------------------------- End Of Table Toggling Visibility Section -------------------------------
 
-        
+
         ///<Summary>
         ///Creator:			   Gabriel Dillon
         ///Created:			   02/06/2026
@@ -275,14 +332,16 @@ namespace WpfPresentation.Pages
         ///Summary:			   Method to handle the click event of the warning symbol button, currently a placeholder for 
         ///                    future feature implementation, will eventually navigate to a warning details 
         ///                    page for the selected user
-        ///Last Updated By:	   Gabriel Dillon
-        ///Last Updated:	   02/06/2026	
-        ///What Was Changed:   Initial Creation, placeholder for future feature implementation, 
-        ///                    currently shows a message box when the warning symbol button is clicked
+        ///Last Updated By:	   Emilia Keller
+        ///Last Updated:	   03/03/2026	
+        ///What Was Changed:   Added redirect implementation
         ///<Summary>
         private void WarningSymbol_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Warning Symbol Clicked");
+            MainWindow _parent = Window.GetWindow(this) as MainWindow;
+            UserVM _accessToken = _parent._accessToken;
+            NavigationService?.Navigate(new frmAddEditBan(_parent, _accessToken, _detailUser, true));
+
         }
 
         ///<Summary>
@@ -291,14 +350,15 @@ namespace WpfPresentation.Pages
         ///Summary:			   Method to handle the click event of the timeout user button, currently a placeholder for 
         ///                    future feature implementation, will eventually navigate to a timeout details 
         ///                    page for the selected user
-        ///Last Updated By:	   Gabriel Dillon
-        ///Last Updated:	   02/06/2026	
-        ///What Was Changed:   Initial Creation, placeholder for future feature implementation, currently shows 
-        ///                    a message box when the timeout user button is clicked
+        ///Last Updated By:	   Emilia Keller
+        ///Last Updated:	   03/03/2026	
+        ///What Was Changed:   Added redirect implementation
         ///<Summary>
         private void TimeOutButton_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Timeout User Button Clicked");
+            MainWindow _parent = Window.GetWindow(this) as MainWindow;
+            UserVM _accessToken = _parent._accessToken;
+            NavigationService?.Navigate(new frmAddEditBan(_parent, _accessToken, _detailUser, false));
         }
 
         ///<Summary>
@@ -327,7 +387,7 @@ namespace WpfPresentation.Pages
         ///<Summary>
         private void btnBackToUserDetail_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.GoBack();
+            NavigationService?.GoBack();
         }
 
         ///<Summary>
@@ -340,8 +400,90 @@ namespace WpfPresentation.Pages
         ///<Summary>
         private void txt_userRoles_Loaded(object sender, RoutedEventArgs e)
         {
-            userRoles = userManager.GetUserRoles(_detailUser.Email);
-            txt_userRoles.Text = "User Roles: " + string.Join(", ", userRoles);
+            // Fetch data
+            var roles = userManager.GetUserRoles(_detailUser.Email);
+
+            if (roles != null && roles.Any())
+            {
+                lstUserRoles.ItemsSource = roles;
+                lstUserRoles.FontStyle = FontStyles.Normal;
+                lstUserRoles.Foreground = Brushes.Black;
+            }
+            else
+            {
+                // Explicitly show "None" if list is empty
+                lstUserRoles.ItemsSource = new List<string> { "None" };
+                lstUserRoles.FontStyle = FontStyles.Italic;
+                lstUserRoles.Foreground = Brushes.Gray;
+            }
+        }
+
+        private void txt_userDependencyGroups_Loaded(object sender, RoutedEventArgs e)
+        {
+            // Fetch data
+            var groups = _dependencyGroupManager.GetSingleUserClaims(_detailUser.UserID);
+
+            if (groups != null && groups.Any())
+            {
+                lstUserGroups.ItemsSource = groups.Select(g => g.DependencyGroupID).ToList();
+                lstUserGroups.FontStyle = FontStyles.Normal;
+                lstUserGroups.Foreground = Brushes.Black;
+            }
+            else
+            {
+                lstUserGroups.ItemsSource = new List<string> { "None" };
+                lstUserGroups.FontStyle = FontStyles.Italic;
+                lstUserGroups.Foreground = Brushes.Gray;
+            }
+        }
+
+        private void StackPanel_MouseLeftButtonDown_1(object sender, MouseButtonEventArgs e)
+        {
+            NavigationService.Navigate(new EditUserDependencyGroups(_detailUser, userDependencyGroups, systemDependencyGroups));
+        }
+
+
+        // Ensure the Click events trigger the Popups
+        private void txt_userRoles_Click(object sender, MouseButtonEventArgs e)
+        {
+            popupUserRoles.IsOpen = true;
+        }
+
+        private void txt_userDependencyGroups_Click(object sender, MouseButtonEventArgs e)
+        {
+            popupUserGroups.IsOpen = true;
+        }
+
+        private void popupUserRoles_MouseLeave(object sender, MouseEventArgs e)
+        {
+            _rolesPopupTimer.Start();
+        }
+
+        private void popupUserRoles_MouseEnter(object sender, MouseEventArgs e)
+        {
+            _rolesPopupTimer.Stop();
+        }
+
+        private void popupUserGroups_MouseLeave(object sender, MouseEventArgs e)
+        {
+            _groupsPopupTimer.Start();
+        }
+
+        private void popupUserGroups_MouseEnter(object sender, MouseEventArgs e)
+        {
+            _groupsPopupTimer.Stop();
+        }
+
+        private void RolesPopupTimer_Tick(object sender, EventArgs e)
+        {
+            _rolesPopupTimer.Stop();
+            popupUserRoles.IsOpen = false;
+        }
+
+        private void GroupsPopupTimer_Tick(object sender, EventArgs e)
+        {
+            _groupsPopupTimer.Stop();
+            popupUserGroups.IsOpen = false;
         }
     }
 }

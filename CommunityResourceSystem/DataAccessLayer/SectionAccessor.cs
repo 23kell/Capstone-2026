@@ -1,13 +1,14 @@
-﻿using DataDomain;
+﻿using DataAccessInterfaces;
+using DataDomain;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Data.SqlClient;
-using System.Data;
-using DataAccessInterfaces;
+using static System.Collections.Specialized.BitVector32;
 
 namespace DataAccessLayer
 {
@@ -117,7 +118,7 @@ namespace DataAccessLayer
                         SectionRequest section = new SectionRequest();
 
                         section.SectionId = reader.GetString(0);
-                        section.CourseId = reader.GetString(1);
+                        section.CourseId = reader.GetInt32(1);
 
 
                         if (!reader.IsDBNull(2))
@@ -138,7 +139,7 @@ namespace DataAccessLayer
             return sections;
         }
 
-      
+
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
@@ -201,5 +202,57 @@ namespace DataAccessLayer
 
             return rowsAffected;
         }
+
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 03/24/2026
+        /// Summary: Returns a list of sections for a specific course ID
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 03/24/2026
+        /// What Was Changed: Initial Creation 
+        /// </summary>
+        public List<SectionRequest> SelectSectionsForCourseID(int id)
+        {
+            List<SectionRequest> sections = new List<SectionRequest>();
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_select_sections_for_course", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add("@CourseID", SqlDbType.Int);
+            cmd.Parameters["@CourseID"].Value = id;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    SectionRequest scr = new SectionRequest();
+
+                    scr.SectionId = reader.GetString(0);
+                    scr.CourseId = reader.GetInt32(1);
+                    scr.UserCapacity = reader.GetInt32(2);
+                    scr.IsOnlineOnly = reader.GetBoolean(3);
+                    scr.SectionStartDate = reader.GetDateTime(4);
+                    scr.SectionEndDate = reader.GetDateTime(5);
+                    scr.LastDayToDrop = reader.IsDBNull(6) ? DateTime.MaxValue : reader.GetDateTime(6);
+                    scr.SectionSummary = reader.IsDBNull(7) ? null : reader.GetString(7);
+                    scr.SectionDetails = reader.IsDBNull(8) ? null : reader.GetString(8);
+                    scr.Active = reader.GetBoolean(9);
+
+                    sections.Add(scr);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return sections;
+        }
+
     }
 }

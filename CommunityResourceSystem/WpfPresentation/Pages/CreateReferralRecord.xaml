@@ -1,0 +1,174 @@
+﻿<!--
+     <summary>
+     Creator: Celeste Brammer
+     Created: 3/4/2026
+     Summary: XAML page for creating a referral
+     Last Updated By: Celeste Brammer
+     Last Updated: 3/4/2026
+     What was Changed: Initial Creation.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.CreateReferralRecord"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="CreateReferralRecord"
+      Background="White">
+    <Grid>
+            <Grid.RowDefinitions>
+                <!-- Header -->
+                <RowDefinition Height="50"/>
+                <!-- Content Area -->
+                <RowDefinition />
+                <!-- Content Area -->
+            </Grid.RowDefinitions>
+
+            <!-- Header Section -->
+            <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+                <TextBlock Text="Create New Referral" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"
+                       x:Name="lblPageTitle"/>
+            </Border>
+
+            <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+            <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="15">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <StackPanel x:Name="stackBasicInfo">
+                            <StackPanel>
+                            <Label FontWeight="ExtraBold" 
+                           Foreground="#4A90A4">Basic Information</Label>
+                            </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <Label FontWeight="Bold" 
+                           Foreground="#4A90A4" Margin="10,0,10,0">Requested Service Provider *</Label>
+                                <ComboBox x:Name="cboProvider" Margin="10,0,10,0">
+                                    <ComboBoxItem Selector.IsSelected="True">--Please Select a Provider--</ComboBoxItem>
+                                </ComboBox>
+                                <TextBlock x:Name="txtProviderError" Foreground="#FFFF7070" FontSize="10" Margin="10,0,10,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <Label FontWeight="Bold" 
+                           Foreground="#4A90A4" Margin="10,0,10,0">Priority Level</Label>
+                                <ComboBox x:Name="cboPriority" Margin="10,0,10,0">
+                                    <ComboBoxItem>Low</ComboBoxItem>
+                                    <ComboBoxItem Selector.IsSelected="True">Normal</ComboBoxItem>
+                                    <ComboBoxItem>Urgent</ComboBoxItem>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                        
+                        <StackPanel x:Name="stackReferralDetails">
+                        <Label FontWeight="ExtraBold" 
+                           Foreground="#4A90A4">Referral Details</Label>
+                        <Label FontWeight="Bold" 
+                           Foreground="#4A90A4" Margin="10,0,10,0">Request Title *</Label>
+                        <TextBox x:Name="txtReferralTitle" VerticalContentAlignment="Center" Margin="10,0,10,0"></TextBox>
+                        <TextBlock x:Name="txtReferralTitleError" Foreground="#FFFF7070" FontSize="10" Margin="10,0,10,0"/>
+
+                        <Label FontWeight="Bold" 
+                           Foreground="#4A90A4" Margin="10,0,10,0">Request Description</Label>
+                        <TextBox x:Name="txtReferralDescription" VerticalContentAlignment="Top" Margin="10,0,10,0" Height="100" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
+                        <TextBlock x:Name="txtReferralDescriptionError" Foreground="#FFFF7070" FontSize="10" Margin="10,0,10,0"/>
+
+                        <Label FontWeight="Bold" 
+                           Foreground="#4A90A4" Margin="10,0,10,0">Contact Information</Label>
+                        <Label>The following information is about the person you are referring</Label>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <Label FontWeight="Bold" 
+                           Foreground="#4A90A4" Margin="10,0,10,0">Given Name *</Label>
+                                <TextBox x:Name="txtGivenName" VerticalContentAlignment="Center" Margin="10,0,10,0"></TextBox>
+                                <TextBlock x:Name="txtGivenNameError" Foreground="#FFFF7070" FontSize="10" Margin="10,0,10,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <Label FontWeight="Bold" 
+                           Foreground="#4A90A4" Margin="10,0,10,0">Family Name *</Label>
+                                <TextBox x:Name="txtFamilyName" VerticalContentAlignment="Center" Margin="10,0,10,0"></TextBox>
+                                <TextBlock x:Name="txtFamilyNameError" Foreground="#FFFF7070" FontSize="10" Margin="10,0,10,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <Label FontWeight="Bold" 
+                           Foreground="#4A90A4" Margin="10,0,10,0">Preferred Contact Method</Label>
+                        <ComboBox x:Name="cboContactMethod">
+                            <ComboBoxItem IsSelected="True">No Preference</ComboBoxItem>
+                            <ComboBoxItem>E-Mail</ComboBoxItem>
+                            <ComboBoxItem>Phone</ComboBoxItem>
+                        </ComboBox>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <Label x:Name="lblEmail" FontWeight="Bold" 
+                           Foreground="#4A90A4" Margin="10,0,10,0">E-Mail Address</Label>
+                                <TextBox x:Name="txtEmail" VerticalContentAlignment="Center" Margin="10,0,10,0"></TextBox>
+                                <TextBlock x:Name="txtEmailError" Foreground="#FFFF7070" FontSize="10" Margin="10,0,10,0"/>
+                            </StackPanel>
+                            <Label Grid.Column="1" VerticalAlignment="Center">and/or</Label>
+                            <StackPanel Grid.Column="2">
+                                <Label x:Name="lblPhone" FontWeight="Bold" 
+                           Foreground="#4A90A4" Margin="10,0,10,0">Phone Number</Label>
+                                <TextBox x:Name="txtPhone" VerticalContentAlignment="Center" Margin="10,0,10,0"></TextBox>
+                                <TextBlock x:Name="txtPhoneError" Foreground="#FFFF7070" FontSize="10" Margin="10,0,10,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <Label FontWeight="Bold" 
+   Foreground="#4A90A4" Margin="10,0,10,0">Special Considerations</Label>
+                        <TextBox x:Name="txtConsiderations" VerticalContentAlignment="Top" Margin="10,0,10,0" Height="100" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
+                        <TextBlock x:Name="txtConsiderationsError" Foreground="#FFFF7070" FontSize="10" Margin="10,0,10,0"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <Label HorizontalAlignment="Center">Veteran</Label>
+                                <CheckBox x:Name="chkVeteran" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <Label HorizontalAlignment="Center">Senior Citizen (65+)</Label>
+                                <CheckBox x:Name="chkSenior" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <Label HorizontalAlignment="Center">Person with Disability</Label>
+                                <CheckBox x:Name="chkDisability" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+
+                    </StackPanel>
+                    <Grid Margin="0,30,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button x:Name="btnSubmit" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Right" MinWidth="150" MinHeight="35" Margin="0,0,20,0" Content="Submit" Background="#4A90A4" Foreground="White" FontWeight="Bold" Click="btnSubmit_Click" />
+                        <Button x:Name="btnCancel" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" MinWidth="150" MinHeight="35" Margin="20,0,0,0" Content="Cancel" Background="#FFD9534F" Foreground="White" FontWeight="Bold" Click="btnCancel_Click" />
+                    </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Page>

@@ -17,7 +17,7 @@ namespace DataDomain
     /// </summary>
     public class Course
     {
-        [Required(ErrorMessage = "Please enter a Course ID")]
+        // can't be changed so display as a label
         [Display(Name = "Course ID")]
         public int CourseID { get; set; }
 
@@ -31,7 +31,7 @@ namespace DataDomain
 
         [Required(ErrorMessage = "Please enter a Course Category")]
         [Display(Name = "Course Category")]
-        public string CourseCategory {  get; set; }
+        public string CourseCategory { get; set; }
 
         [Required(ErrorMessage = "Please enter a Course Credits")]
         [Display(Name = "Course Credits")]
@@ -55,7 +55,7 @@ namespace DataDomain
         [Required(ErrorMessage = "Please enter True or False")]
         [Display(Name = "Active")]
         public bool Active { get; set; }
-        
+
 
     }
 
@@ -64,14 +64,15 @@ namespace DataDomain
     /// Created: 2026-01-26
     /// Summary: A View Model for a course that includes the Provider's Name
     /// Last Updated By: Cameron Bredberg
-    /// Last Updated: 2026-02-25
-    /// What Was Changed: Changed to Organization name
+    /// Last Updated: 2026-03-24
+    /// What Was Changed: Removed additional fields
     /// </summary>
     public class CourseVM : Course
     {
+        // not required because cannot be edited
         [Display(Name = "Organization")]
-        public string Organization { get; set; }
-    }
+        public string Organization { get; set; } = String.Empty;
 
+    }
 
 }

@@ -1,0 +1,127 @@
+﻿<!-- 
+    <Summary>
+    Creator: Lawson Brandenburg
+    Created: 2026-02-24
+    Summary: A page to create or edit a restriction.
+    Last Updated By: Lawson Brandenburg
+    Last Updated: 2026-02-24
+    What Was Changed: Initial Creation
+    </Summary>
+-->
+<Page x:Class="WpfPresentation.Pages.CreateOrEditProviderRestriction"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="View Detailed Restriction"
+      Background="White" Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Create Or Edit Provider Restriction" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- 
+                    ============================================
+                    DEVELOPERS: ADD YOUR FEATURE CONTENT HERE
+                    ============================================
+                    Examples:
+                    - Forms (Labels, TextBoxes, ComboBoxes, DatePickers)
+                    - DataGrids
+                    - Lists
+                    - Charts
+                    ============================================
+                    -->
+                    <Label x:Name="lblAddOrEditRestrictionTitle" FontSize="26" FontWeight="DemiBold" HorizontalAlignment="Center"/>
+                    <Label x:Name="lblPageDescription" Content="Prevent a user from accessing your services." />
+                    <Line Stroke="Black" StrokeThickness="10" Visibility="Visible"/>
+                    <Label x:Name="lblSearchTitle" Content="Search for users by Email" FontSize="24" FontWeight="DemiBold"/>
+                    <TextBox x:Name="txtUserSearchBox" />
+                    <Button x:Name="btnSearch" Content="Search" HorizontalAlignment="Left" Click="btnSearch_Click"/>
+                    <Grid x:Name="grdUserSearchResult" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Label x:Name="lblUserFullName" Content="Name" FontWeight="DemiBold" Grid.Column="0" Grid.Row="0"/>
+                        <TextBox x:Name="txtUserFullName" Grid.Column="0" Grid.Row="1"/>
+                        <Label x:Name="lblUserEmail" Content="Email" FontWeight="DemiBold" Grid.Column="0" Grid.Row="2" />
+                        <TextBox x:Name="txtUserEmail" Grid.Column="0" Grid.Row="3" />
+                        <Label x:Name="lblUserID" Content="User-ID" FontWeight="DemiBold"  Grid.Column="1" Grid.Row="0" />
+                        <TextBox  x:Name="txtUserID" Grid.Column="1" Grid.Row="1"/>
+                        <Label x:Name="lblAccountStatus" Content="Account Status" FontWeight="DemiBold" Grid.Column="1" Grid.Row="2" />
+                        <TextBox x:Name="txtAccountStatus" Grid.Column="1" Grid.Row="3" />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                    <Label x:Name="lblRestrictionType" Content="Select a restriction type." FontSize="14" FontWeight="DemiBold" Grid.Column="0" Grid.Row="0"/>
+                    <ComboBox x:Name="cmbRestrictionTypes" HorizontalAlignment="Left" SelectedIndex="0" Grid.Column="0" Grid.Row="1"/>
+                    <Label x:Name="lblProviderName" Content="Please select which provider this restriction is assigned to" FontSize="14" FontWeight="DemiBold" Grid.Column="1" Grid.Row="0"/>
+                    <ComboBox x:Name="cmbProviderNames" HorizontalAlignment="Left" SelectedIndex="-1" Grid.Column="1" Grid.Row="1"/>
+                    </Grid>
+                    <Label x:Name="lblRestrictionReason" Content="Reason for restriction" FontWeight="DemiBold"/>
+                    <TextBox x:Name="txtRestrictionReason" Height="60"/>
+                    <Label Margin="0 0 0 10" Content="Provide specific, factual information about behaviors or incidents." FontStyle="Italic"/>
+                    <Label x:Name="lblRestrictionDuration" Content="Restriction Duration" FontWeight="DemiBold"/>
+                    <ComboBox x:Name="cmbRestrictionDuration" HorizontalAlignment="Left" SelectedIndex="-1" SelectionChanged="cmbRestrictionDuration_SelectionChanged" >
+                        <ComboBoxItem Content="Permanent" />
+                        <ComboBoxItem Content="Until date"/>
+                    </ComboBox>
+                    <Label x:Name="lblRestrictionDurationEntry" Content="Enter date for ban expire or review" Visibility="Hidden"/>
+                    <xctk:DateTimePicker x:Name="datePkrRestrictionDuration"
+                    Width="150"
+                    HorizontalAlignment="Left"
+                    FontSize="11"
+                    Format="Custom" 
+                    FormatString="MMM dd, yyyy HH:mm" 
+                    Visibility="Hidden" />
+                    <Label Content="Restrictions can be reviewed or modified at any time." FontStyle="Italic"/>
+                    <Label x:Name="lblAdditionalNotes" Content="Additional Notes (Optional)" FontWeight="DemiBold"/>
+                    <TextBox x:Name="txtAdditonalNotes" Height="60"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="btnRestrictionAction" Grid.Column="0" Content="Add Restriction" Click="btnRestrictionAction_Click"/>
+                        <Button x:Name="btnCancelRestriction" Grid.Column="1" Content="Cancel" Click="btnCancelRestriction_Click"/>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+</Page>

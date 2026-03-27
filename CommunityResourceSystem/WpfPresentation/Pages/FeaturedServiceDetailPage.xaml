@@ -1,0 +1,206 @@
+﻿<!--
+     <summary>
+     Creator: Edward McKeown
+     Created: 03/20/2026
+     Summary: XAML detail page for a single featured service listing.
+              Displays full ServiceListVM data including description, requirements,
+              availability, contact info, and location. Linked from FeaturedServicesPage
+              card click. Includes a Create Account CTA and Back to Services button.
+              Design mirrors WalkInPeriodDetailPage: teal header, bordered section
+              cards, gray-background footer.
+     Last Updated By: Edward McKeown
+     Last Updated: 03/20/2026
+     What Was Changed: Initial Creation.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.FeaturedServiceDetailPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="Featured Service Detail"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition />
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <!-- ═══ HEADER ════════════════════════════════════════════════════════ -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <Grid>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="txtServiceName"
+                               Text="Service Name"
+                               FontSize="18" FontWeight="Bold"
+                               Foreground="White"/>
+                    <TextBlock x:Name="txtBreadcrumb"
+                               Text="Featured Services / Detail"
+                               Foreground="#D1ECF1" FontSize="11"
+                               Margin="0,2,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ═══ CONTENT ═══════════════════════════════════════════════════════ -->
+        <Border Grid.Row="1" Margin="10,5,10,5">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="5">
+
+                    <!-- ─── Description ──────────────────────────────────────── -->
+                    <Border BorderBrush="#DDDDDD" BorderThickness="1"
+                            CornerRadius="4" Padding="15"
+                            Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="About This Service"
+                                       FontSize="14" FontWeight="Bold"
+                                       Foreground="#2C3E50"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock x:Name="txtDescription"
+                                       FontSize="12" TextWrapping="Wrap"
+                                       Foreground="#333333"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ─── Availability & Contact (Side by Side) ────────────── -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Availability -->
+                        <Border Grid.Column="0"
+                                BorderBrush="#DDDDDD" BorderThickness="1"
+                                CornerRadius="4" Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="General Availability"
+                                           FontSize="14" FontWeight="Bold"
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+                                <TextBlock Text="HOURS / SCHEDULE"
+                                           FontSize="10" FontWeight="Bold"
+                                           Foreground="Gray"/>
+                                <TextBlock x:Name="txtAvailability"
+                                           FontSize="12" TextWrapping="Wrap"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Contact -->
+                        <Border Grid.Column="2"
+                                BorderBrush="#DDDDDD" BorderThickness="1"
+                                CornerRadius="4" Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="Contact Information"
+                                           FontSize="14" FontWeight="Bold"
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+                                <TextBlock Text="PHONE"
+                                           FontSize="10" FontWeight="Bold"
+                                           Foreground="Gray"/>
+                                <TextBlock x:Name="txtPhone"
+                                           FontSize="12" Margin="0,3,0,8"/>
+                                <TextBlock Text="EMAIL"
+                                           FontSize="10" FontWeight="Bold"
+                                           Foreground="Gray"/>
+                                <TextBlock x:Name="txtEmail"
+                                           FontSize="12" Margin="0,3,0,8"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="WEBSITE"
+                                           FontSize="10" FontWeight="Bold"
+                                           Foreground="Gray"/>
+                                <TextBlock x:Name="txtWebsite"
+                                           FontSize="12" Margin="0,3,0,0"
+                                           Foreground="#4A90A4"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- ─── Requirements ─────────────────────────────────────── -->
+                    <Border BorderBrush="#C3E6CB" BorderThickness="1"
+                            CornerRadius="4" Padding="15"
+                            Margin="0,0,0,12"
+                            Background="#F0FBF3">
+                        <StackPanel>
+                            <TextBlock Text="✓  Listing Requirements"
+                                       FontSize="14" FontWeight="Bold"
+                                       Foreground="#155724"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock x:Name="txtRequirements"
+                                       FontSize="12" TextWrapping="Wrap"
+                                       Foreground="#333333"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ─── Location ─────────────────────────────────────────── -->
+                    <Border x:Name="bdrLocation"
+                            BorderBrush="#DDDDDD" BorderThickness="1"
+                            CornerRadius="4" Padding="15"
+                            Margin="0,0,0,12"
+                            Background="#F8FFFE"
+                            Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="Location"
+                                       FontSize="14" FontWeight="Bold"
+                                       Foreground="#2C3E50"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock x:Name="txtLocation"
+                                       FontSize="12" TextWrapping="Wrap"
+                                       Foreground="#333333"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ─── Create Account CTA ───────────────────────────────── -->
+                    <Border BorderBrush="#BEE5EB" BorderThickness="1"
+                            CornerRadius="4" Padding="15"
+                            Margin="0,0,0,12"
+                            Background="#F0F9FB">
+                        <StackPanel>
+                            <TextBlock
+                                Text="Want to access this service?"
+                                FontSize="13" FontWeight="Bold"
+                                Foreground="#0C5460"
+                                Margin="0,0,0,6"/>
+                            <TextBlock
+                                Text="Create a free account to connect with this service provider and track your requests."
+                                FontSize="12" TextWrapping="Wrap"
+                                Foreground="#333333"
+                                Margin="0,0,0,10"/>
+                            <Button x:Name="btnCreateAccount"
+                                    Content="Create Account"
+                                    Width="140" Height="32"
+                                    HorizontalAlignment="Left"
+                                    Background="#4A90A4" Foreground="White"
+                                    FontWeight="Bold" BorderThickness="0"
+                                    Click="btnCreateAccount_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
+        <Border Grid.Row="2" Background="#F5F5F5"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Padding="15,8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center">
+                <Button x:Name="btnBack"
+                        Content="← Back to Services"
+                        Width="150" Height="32"
+                        Background="#2C3E50" Foreground="White"
+                        FontWeight="Bold" BorderThickness="0"
+                        Click="btnBack_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

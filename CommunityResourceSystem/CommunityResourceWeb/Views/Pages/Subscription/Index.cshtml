@@ -1,0 +1,197 @@
+﻿@* ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/20/2026
+   Summary:        Subscription management page for CRS-SR-42.
+                   Two-panel layout: Available Groups (left) and My Subscriptions
+                   (right). Subscribe/Unsubscribe via POST forms.
+                   Requires authentication.
+   Last Updated By: Edward McKeown
+   Last Updated:   03/20/2026
+   What Was Changed: Initial Creation.
+   ============================================================================ *@
+
+@model CommunityResourceWeb.Models.SubscriptionViewModel
+@{
+    ViewData["Title"] = "My Subscriptions";
+    ViewData["ActivePage"] = "Subscription";
+}
+
+<style>
+    .sub-header {
+        background: #4A90A4;
+        color: #fff;
+        padding: 1rem 1.25rem .85rem;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
+    }
+
+        .sub-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 2px;
+        }
+
+    .panel-card {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 1rem 1.1rem;
+        background: #fff;
+    }
+
+        .panel-card.subscribed {
+            border-color: #c3e6cb;
+            background: #f0fbf3;
+        }
+
+        .panel-card h5 {
+            font-size: .95rem;
+            font-weight: 600;
+            margin-bottom: .85rem;
+        }
+
+            .panel-card h5.text-success {
+                color: #155724;
+            }
+
+    .group-item {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: .5rem .75rem;
+        margin-bottom: .4rem;
+        font-size: .875rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+    }
+
+        .group-item:last-child {
+            margin-bottom: 0;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 2rem;
+        color: #888;
+        font-size: .875rem;
+    }
+</style>
+
+<div class="sub-header">
+    <h2><i class="bi bi-bell me-2"></i>Announcement Subscriptions</h2>
+    <small>Select the groups you want to receive announcements from</small>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-3">
+
+    @* ── Left panel: Available Groups ─────────────────────────────────────── *@
+    <div class="col-md-6">
+        <div class="panel-card h-100">
+            <h5>
+                <i class="bi bi-plus-circle me-2 text-primary"></i>
+                Available Groups
+            </h5>
+            <p class="text-muted mb-3" style="font-size:.82rem;">
+                Click Subscribe to add a group to your preferences.
+            </p>
+
+            @if (Model.AvailableGroups.Count == 0)
+            {
+                <div class="empty-state">
+                    <i class="bi bi-check-all"
+                       style="font-size:1.5rem;color:#4A90A4;"></i>
+                    <p class="mt-2 mb-0">
+                        You are subscribed to all available groups.
+                    </p>
+                </div>
+            }
+            else
+            {
+                foreach (var group in Model.AvailableGroups)
+                {
+                    <div class="group-item">
+                        <span><i class="bi bi-people me-2 text-muted"></i>@group</span>
+                        <form asp-action="Subscribe" asp-controller="Subscription"
+                              method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="addressees" value="@group" />
+                            <button type="submit"
+                                    class="btn btn-sm btn-crs-primary"
+                                    style="font-size:.75rem;padding:3px 10px;">
+                                Subscribe
+                            </button>
+                        </form>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    @* ── Right panel: My Subscriptions ────────────────────────────────────── *@
+    <div class="col-md-6">
+        <div class="panel-card subscribed h-100">
+            <h5 class="text-success">
+                <i class="bi bi-bell-fill me-2"></i>
+                My Subscriptions
+                <span class="badge bg-success ms-2"
+                      style="font-size:.72rem;font-weight:500;">
+                    @Model.MySubscriptions.Count
+                </span>
+            </h5>
+            <p class="text-muted mb-3" style="font-size:.82rem;">
+                Click Unsubscribe to remove a group from your preferences.
+            </p>
+
+            @if (Model.MySubscriptions.Count == 0)
+            {
+                <div class="empty-state">
+                    <i class="bi bi-bell-slash"
+                       style="font-size:1.5rem;color:#888;"></i>
+                    <p class="mt-2 mb-0">
+                        You have no active subscriptions yet.
+                    </p>
+                </div>
+            }
+            else
+            {
+                foreach (var group in Model.MySubscriptions)
+                {
+                    <div class="group-item">
+                        <span>
+                            <i class="bi bi-check-circle-fill me-2"
+                               style="color:#28A745;"></i>
+                            @group
+                        </span>
+                        <form asp-action="Unsubscribe" asp-controller="Subscription"
+                              method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="addressees" value="@group" />
+                            <button type="submit"
+                                    class="btn btn-sm btn-outline-danger"
+                                    style="font-size:.75rem;padding:3px 10px;"
+                                    onclick="return confirm('Unsubscribe from this group?')">
+                                Unsubscribe
+                            </button>
+                        </form>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+</div>

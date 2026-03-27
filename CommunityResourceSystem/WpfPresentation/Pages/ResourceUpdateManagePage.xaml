@@ -1,0 +1,194 @@
+﻿<!--
+     <summary>
+     Creator: Edward McKeown
+     Created: 03/21/2026
+     Summary: Combined WPF page for CRS-SP-44/48/49 — Create, Edit, and
+              Deactivate resource updates. Three page states:
+                Create    — blank form, Save button
+                Edit      — pre-populated form, Save button
+                Deactivate— confirmation panel, Confirm/Cancel buttons
+              Staff/Admin only. Navigated to from ResourceUpdateDetailPage
+              or via "Create New Update" button on the list page.
+     Last Updated By: Edward McKeown
+     Last Updated: 03/21/2026
+     What Was Changed: Initial Creation.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.ResourceUpdateManagePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="Manage Resource Update"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="55"/>
+            <RowDefinition />
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,0">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="txtPageTitle"
+                           FontSize="18" FontWeight="Bold" Foreground="White"/>
+                <TextBlock x:Name="txtPageSubtitle"
+                           FontSize="11" Foreground="#D1ECF1" Margin="0,2,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content area — switches between form and deactivate panel -->
+        <Grid Grid.Row="1" Margin="15,10,15,5">
+
+            <!-- ── Form panel (Create + Edit) ──────────────────────────────── -->
+            <StackPanel x:Name="pnlForm" Visibility="Visible">
+
+                <!-- Service List selector (Create only) -->
+                <Grid x:Name="gridServiceList" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130"/>
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Service / Program *"
+                               VerticalAlignment="Center"
+                               FontSize="12" Foreground="#2C3E50"/>
+                    <ComboBox x:Name="cmbServiceList" Grid.Column="1"
+                              Height="30" VerticalContentAlignment="Center"
+                              FontSize="12" DisplayMemberPath="ServiceName"
+                              SelectedValuePath="ServiceListID"/>
+                </Grid>
+
+                <!-- Update Type -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130"/>
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Update Type *"
+                               VerticalAlignment="Center"
+                               FontSize="12" Foreground="#2C3E50"/>
+                    <ComboBox x:Name="cmbUpdateType" Grid.Column="1"
+                              Height="30" VerticalContentAlignment="Center"
+                              FontSize="12">
+                        <ComboBoxItem Content="General Update" IsSelected="True"/>
+                        <ComboBoxItem Content="Program Change"/>
+                        <ComboBoxItem Content="New Service"/>
+                        <ComboBoxItem Content="Schedule Change"/>
+                        <ComboBoxItem Content="Cancellation"/>
+                        <ComboBoxItem Content="Emergency Notice"/>
+                    </ComboBox>
+                </Grid>
+
+                <!-- Title -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130"/>
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Title *"
+                               VerticalAlignment="Center"
+                               FontSize="12" Foreground="#2C3E50"/>
+                    <TextBox x:Name="txtTitle" Grid.Column="1"
+                             Height="30" VerticalContentAlignment="Center"
+                             FontSize="12" Padding="6,0"
+                             MaxLength="200"
+                             BorderBrush="#CCCCCC" BorderThickness="1"/>
+                </Grid>
+
+                <!-- Body -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="130"/>
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Body *"
+                               VerticalAlignment="Top" Margin="0,6,0,0"
+                               FontSize="12" Foreground="#2C3E50"/>
+                    <TextBox x:Name="txtBody" Grid.Column="1"
+                             Height="170"
+                             FontSize="12" Padding="6"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             BorderBrush="#CCCCCC" BorderThickness="1"/>
+                </Grid>
+
+            </StackPanel>
+
+            <!-- ── Deactivate confirmation panel (CRS-SP-49) ───────────────── -->
+            <Border x:Name="pnlDeactivate"
+                    Visibility="Collapsed"
+                    Background="#FFF3CD"
+                    BorderBrush="#FFEEBA" BorderThickness="1.5"
+                    CornerRadius="6" Padding="25"
+                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                    MinWidth="450">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock Text="Confirm Deactivation"
+                               FontSize="16" FontWeight="Bold"
+                               Foreground="#856404"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,10"/>
+                    <TextBlock x:Name="txtDeactivateMessage"
+                               FontSize="13" Foreground="#856404"
+                               TextWrapping="Wrap" TextAlignment="Center"
+                               Margin="0,0,0,20"/>
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center">
+                        <Button x:Name="btnConfirmDeactivate"
+                                Content="CONFIRM DEACTIVATION"
+                                Height="36" Padding="16,0"
+                                Background="#C0392B" Foreground="White"
+                                FontWeight="Bold" BorderThickness="0"
+                                Margin="0,0,12,0"
+                                Click="btnConfirmDeactivate_Click"/>
+                        <Button x:Name="btnCancelDeactivate"
+                                Content="CANCEL DEACTIVATION"
+                                Height="36" Padding="16,0"
+                                Background="#6C757D" Foreground="White"
+                                FontWeight="Bold" BorderThickness="0"
+                                Click="btnCancelDeactivate_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#F5F5F5"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Padding="15,8">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button x:Name="btnDeactivate"
+                            Content="Deactivate This Update"
+                            Height="30" Padding="12,0"
+                            Background="#C0392B" Foreground="White"
+                            FontWeight="Bold" BorderThickness="0"
+                            Visibility="Collapsed"
+                            Click="btnDeactivate_Click"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnSave"
+                            Content="Save Update"
+                            Height="30" Padding="12,0" Margin="0,0,8,0"
+                            Background="#4A90A4" Foreground="White"
+                            FontWeight="Bold" BorderThickness="0"
+                            Click="btnSave_Click"/>
+                    <Button x:Name="btnCancel"
+                            Content="Cancel"
+                            Width="80" Height="30"
+                            Background="#2C3E50" Foreground="White"
+                            FontWeight="Bold" BorderThickness="0"
+                            Click="btnCancel_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+    </Grid>
+</Page>

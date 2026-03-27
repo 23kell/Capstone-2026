@@ -1,4 +1,4 @@
-﻿using DataAccessInterfaces;
+using DataAccessInterfaces;
 using DataDomain;
 using System;
 using System.Collections.Generic;
@@ -79,7 +79,6 @@ namespace DataAccessFakes
             _itemTypes.Add("Test3");
 
 
-
             /// <summary>
             /// Creator: Nicole Shireman
             /// Created: 3/22/2026
@@ -114,8 +113,6 @@ namespace DataAccessFakes
                 ItemImage = null,
                 IsActive = false
             });
-
-
 
 
             /// <Summary>

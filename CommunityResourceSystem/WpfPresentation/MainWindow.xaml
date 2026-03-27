@@ -3,9 +3,9 @@
      Creator: Edward McKeown
      Created: 01/16/2026
      Summary: This is the MainWindow.xaml, where all desktop applications begin
-     Last Updated By: Yahya Halim
-     Last Updated: 02/15/2026
-     What was Changed: Added Emoji.Wpf to buttons and enhanced button styling
+     Last Updated By: Edward McKeown
+     Last Updated: 03/27/2026
+     What was Changed: Adding new features
      Fixed: Button visual design with emojis and modern styling
     </summary>
 -->
@@ -143,6 +143,7 @@
                 <MenuItem x:Name="mnuCreateServiceArea" Header="Create a Service Area" Click="mnuCreateServiceArea_Click" />
                 <MenuItem x:Name="mnuCreateMeeting" Header="Create a Meeting" Click="mnuCreateMeeting_Click"/>
                 <MenuItem x:Name="mnuViewMeetingDetail" Header="View Details On a Meeting" Click="mnuViewMeetingDetail_Click" />
+                <MenuItem x:Name="mnuViewAllEducation" Header="View Education List" Click="mnuViewAllEducation_Click" />
                 <MenuItem x:Name="mnuViewAllCourses" Header="View All Courses" Click="mnuViewAllCourses_Click" />
                 <MenuItem x:Name="mnuAddACourse" Header="Add A Course" Click="mnuAddACourse_Click" />
                 <MenuItem x:Name="mnuItemLocation" Header="Item Storage Locations" Click="mnuItemLocation_Checked" Checked="mnuItemLocation_Checked" />
@@ -152,9 +153,11 @@
                 <MenuItem x:Name="mnuAddAccount" Header="Create Account" Click="mnuAddAccount_Click" />
                 <MenuItem x:Name="mnuEditAccount" Header="Edit Account" Click="mnuEditAccount_Click"/>
                 <MenuItem x:Name="mnuViewSponsors" Header="View Sponsors" Click="mnuViewSponsors_Click" />
+                <MenuItem x:Name="mnuAddSponsors" Header="Add a Sponsor" Click="mnuAddSponsors_Click" />
                 <MenuItem x:Name="mnuViewMeetings" Header="View Meetings" Click="mnuViewMeetings_Click"/>
                 <MenuItem x:Name="mnuViewUsersDetails" Header="View User Details (Admin)" Click="mnuViewUsersDetails_Click"/>
                 <MenuItem x:Name="mnuModifySystemRoles" Header="Modify System Roles (Admin)" Click="mnuModifySystemRoles_Click"/>
+                <MenuItem x:Name="mnuModifyDependencyGroups" Header="Modify Dependency Groups (Admin)" Click="mnuModifyDependencyGroups_Click"/>
                 <MenuItem x:Name="mnuSelectUsersAdminPage" Header="Select Users Admin Page" Click="mnuSelectUsersAdminPage_Click" />
                 <MenuItem x:Name="mnuViewMyRequests" Header="My Requests" Click="mnuViewMyRequests_Click" />
                 <MenuItem x:Name="mnuManageWasteLogs" Header="Manage Waste Logs" Click="mnuManageWasteLogs_Click" ></MenuItem>
@@ -163,8 +166,22 @@
                 <MenuItem x:Name="mnuViewInventory" Header="View Inventory" Click="mnuViewInventory_Click"/>
                 <MenuItem x:Name="mnuWalkInPeriodListPage" Header="Walk-in period list page" Click="mnuWalkInPeriodListPage_Click" />
                 <MenuItem x:Name="mnuManageWalkInPeriodPage" Header="Manage Walk-in periods" Click="mnuManageWalkInPeriodPage_Click" />
+                <MenuItem x:Name="mnuViewDonationRequests" Header="View Donation Requests" Click="mnuViewDonationRequests_Click"/>
                 <MenuItem x:Name="mnuAcceptedDonationList" Header="View All Accepted Donations" Click="mnuAcceptedDonationList_Click" />
                 <MenuItem x:Name="mnuCreateDonationRequest" Header="Create A Donation Request" Click="mnuCreateDonationRequest_Click" />
+                <MenuItem x:Name="mnuAppointmentServices" Header="View Appointment Services" Click="mnuAppointmentServices_Click" />
+                <MenuItem x:Name="mnuCreateAppointmentService" Header="Create Appointment Service" Click="mnuCreateAppointmentService_Click" />
+                <MenuItem x:Name="mnuCreateReferral" Header="Create Referral" Click="mnuCreateReferral_Click"/>
+                <MenuItem x:Name="mnuShipment" Header="Shipments" Click="mnuShipment_Click" />
+                <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="View All Service Provider Restrictions" Click="mnuViewAllProviderRestrictions_Click" />
+                <MenuItem x:Name="mnuAdminPanelPage" Header="Manage Admin Panel" Click="mnuAdminPanelPage_Click" />
+                <MenuItem x:Name="mnuWalkInSearch" Header="Find Walk-In Services" Click="mnuWalkInSearch_Click" />
+                <MenuItem x:Name="mnuFeaturedServices" Header="Featured Services" Click="mnuFeaturedServices_Click" />
+                <MenuItem x:Name="mnuMyReferrals" Header="My Referrals" Click="mnuMyReferrals_Click"/>
+                <MenuItem x:Name="mnuSystemRoles" Header="System Roles (Admin)" Click="mnuSystemRoles_Click"/>
+                <MenuItem x:Name="mnuAnnouncementSubscription" Header="Subscribe to Announcements" Click="mnuAnnouncementSubscription_Click"/>
+                <MenuItem x:Name="mnuResourceUpdates" Header="Resource Updates" Click="mnuResourceUpdates_Click"/>
+                <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>

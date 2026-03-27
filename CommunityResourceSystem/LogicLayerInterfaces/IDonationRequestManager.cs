@@ -13,26 +13,95 @@ namespace LogicLayerInterfaces
     /// Summary: Interface for all business logic methods related to donation
     ///          requests and their line items.
     /// Last Updated By: Ethan Thompson
-    /// Last Updated: 02/26/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 03/06/2026
+    /// What Was Changed: Added methods to deactivate and retrieve donation requests
     /// </summary>
     public interface IDonationRequestManager
     {
         /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/05/2026
+        /// Summary: Gets a users donation requests
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<DonationRequest> GetUserDonationRequests(string userId);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/05/2026
+        /// Summary: Gets a donation request by its id
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public DonationRequest GetDonationRequestByID(int donationRequestId);
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/05/2026
+        /// Summary: Deactivates a donation request
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool CancelDonationRequestByID(int donationRequestID);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Gets a pickup delivery detail by id
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PickupDeliveryDetail GetPickupDeliveryDetailByID(int pickupDeliveryDetailID);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a donation request
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool UpdateDonationRequest(DonationRequest updatedDonationRequest, DonationRequest oldDonationRequest);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Deletes a donation request line by id
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeleteDonationRequestLines(List<DonationRequestLine> donationRequestLines);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a pickup delivery detail
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool UpdatePickupDeliveryDetail(PickupDeliveryDetail updatedDetail, PickupDeliveryDetail oldDetail);
+
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
         /// Summary: Validates inputs and creates a new donation request header,
         ///          returning the auto-generated DonationRequestID on success.
-        /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Added StreetAddress, City, State, ZipCode, IsActive
         /// </summary>
         /// <param name="userID">The UserID (GUID string) of the requesting user</param>
         /// <param name="statusID">The initial status of the request (e.g. "Pending")</param>
         /// <param name="pickupDeliveryDetailsID">The ID of the pickup/delivery detail record</param>
         /// <returns>The auto-generated DonationRequestID</returns>
-        int InsertDonationRequest(string userID, string statusID, int pickupDeliveryDetailsID);
-
+        int InsertDonationRequest(string userID, string streetAddress, string city,
+            string state, string zipCode, string statusID, int pickupDeliveryDetailsID,
+            bool isActive = true);
         /// <summary>
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
@@ -74,5 +143,14 @@ namespace LogicLayerInterfaces
         /// <param name="donationRequestID">The ID of the donation request</param>
         /// <returns>A list of DonationRequestLine objects for the request</returns>
         List<DonationRequestLine> GetDonationRequestLinesByRequestID(int donationRequestID);
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/04/2026
+        /// Summary: This method defines the retrieval of all AllDonationRequests objects.
+        /// Last updated by: Mohmed Ahmed
+        /// Last updated: 03/04/2026
+        /// Changes: GetAllDonationRequests Initial Creation.
+        List<DonationRequest> GetAllDonationRequests();
     }
 }
+
