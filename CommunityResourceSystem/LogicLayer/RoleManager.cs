@@ -11,6 +11,14 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace LogicLayer
 {
+    /// <Summary>
+    /// Creator:			Gabriel Dillon
+    /// Created:			02/14/2026
+    /// Summary:			The role manager class for handling the business logic related to user roles and system roles
+    /// Last Updated By:	Gabriel Dillon
+    /// Last Updated:		02/14/2026
+    /// What Was Changed:	Initial Creation
+    /// <Summary>
     public class RoleManager : IRoleManager
     {
         private IRoleAccessor _roleAccessor;
@@ -290,6 +298,34 @@ namespace LogicLayer
                 throw new ApplicationException("GetUsersWithRole procedure failed", ex);
             }
             return users;
+        }
+
+        ///<summary>
+        /// Creator:            Gabriel Dillon
+        /// Created:            03/07/2026
+        /// Summary:            Method for inserting an assigned for a user with a basic role id
+        /// Last updated by:    Gabriel Dillon
+        /// Last updated:       03/07/2026
+        /// Changes:            Initial Creation.
+        /// </summary>
+        public bool InsertDefaultUserRole(string userID)
+        {
+            bool result = false;
+
+            if (userID.IsNullOrEmpty() || userID.Trim().Length > 50)
+            {
+                throw new ArgumentException("User ID argument for insert default user role is invalid");
+            }
+
+            try
+            {
+                result = 1 == _roleAccessor.InsertDefaultUserRole(userID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("InsertDefaultUserRole procedure failed", ex);
+            }
+            return result;
         }
     }
 }

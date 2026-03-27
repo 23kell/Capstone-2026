@@ -143,6 +143,7 @@
                 <MenuItem x:Name="mnuCreateServiceArea" Header="Create a Service Area" Click="mnuCreateServiceArea_Click" />
                 <MenuItem x:Name="mnuCreateMeeting" Header="Create a Meeting" Click="mnuCreateMeeting_Click"/>
                 <MenuItem x:Name="mnuViewMeetingDetail" Header="View Details On a Meeting" Click="mnuViewMeetingDetail_Click" />
+                <MenuItem x:Name="mnuViewAllEducation" Header="View Education List" Click="mnuViewAllEducation_Click" />
                 <MenuItem x:Name="mnuViewAllCourses" Header="View All Courses" Click="mnuViewAllCourses_Click" />
                 <MenuItem x:Name="mnuAddACourse" Header="Add A Course" Click="mnuAddACourse_Click" />
                 <MenuItem x:Name="mnuItemLocation" Header="Item Storage Locations" Click="mnuItemLocation_Checked" Checked="mnuItemLocation_Checked" />
@@ -156,6 +157,7 @@
                 <MenuItem x:Name="mnuViewMeetings" Header="View Meetings" Click="mnuViewMeetings_Click"/>
                 <MenuItem x:Name="mnuViewUsersDetails" Header="View User Details (Admin)" Click="mnuViewUsersDetails_Click"/>
                 <MenuItem x:Name="mnuModifySystemRoles" Header="Modify System Roles (Admin)" Click="mnuModifySystemRoles_Click"/>
+                <MenuItem x:Name="mnuModifyDependencyGroups" Header="Modify Dependency Groups (Admin)" Click="mnuModifyDependencyGroups_Click"/>
                 <MenuItem x:Name="mnuSelectUsersAdminPage" Header="Select Users Admin Page" Click="mnuSelectUsersAdminPage_Click" />
                 <MenuItem x:Name="mnuViewMyRequests" Header="My Requests" Click="mnuViewMyRequests_Click" />
                 <MenuItem x:Name="mnuManageWasteLogs" Header="Manage Waste Logs" Click="mnuManageWasteLogs_Click" ></MenuItem>
@@ -173,6 +175,7 @@
                 <MenuItem x:Name="mnuShipment" Header="Shipments" Click="mnuShipment_Click" />
                 <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="View All Service Provider Restrictions" Click="mnuViewAllProviderRestrictions_Click" />
                 <MenuItem x:Name="mnuAdminPanelPage" Header="Manage Admin Panel" Click="mnuAdminPanelPage_Click" />
+                <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>

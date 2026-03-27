@@ -8,6 +8,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Net.Http.Headers;
 
 namespace DataAccessLayer
 {
@@ -24,7 +25,7 @@ namespace DataAccessLayer
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-01-26
-        /// Summary: A method to retrieve a list of courses fromteh database
+        /// Summary: A method to retrieve a list of activeCoursesVM fromteh database
         /// Last Updated By: Cameron Bredberg
         /// Last Updated: 2026-02-17
         /// What Was Changed: Added conn.Close();
@@ -248,7 +249,7 @@ namespace DataAccessLayer
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-02-19
-        /// Summary: gets and returns all of the courses for a user's id
+        /// Summary: gets and returns all of the activeCoursesVM for a user's id
         /// Last Updated By: Cameron Bredberg
         /// Last Updated: 2026-02-19
         /// What Was Changed: Initial Creation
@@ -440,7 +441,7 @@ namespace DataAccessLayer
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-02-22
-        /// Summary: returns list of active courses
+        /// Summary: returns list of active activeCoursesVM
         /// Last Updated By: Cameron Bredberg
         /// Last Updated: 2026-02-22
         /// What Was Changed: Initial Creation
@@ -486,6 +487,140 @@ namespace DataAccessLayer
             return courses;
         }
 
+        /// <summary>
+        /// Created: 2026-02-22
+        /// Summary: get View Model List of activeCoursesVM with organization's name
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-22
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<CourseVM> GetAllCoursesVM()
+        {
+            List<CourseVM> courses = new List<CourseVM>();
 
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_select_all_courses_vm", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    CourseVM crs = new CourseVM();
+
+                    crs.CourseID = reader.GetInt32(0);
+                    crs.Organization = reader.GetString(1);
+                    crs.CourseName = reader.GetString(2);
+                    crs.CourseCategory = reader.GetString(3);
+                    crs.CourseDescription = reader.GetString(4);
+                    crs.CourseSyllabus = reader.GetString(5);
+                    crs.CourseCredits = reader.GetInt32(6);
+
+                    courses.Add(crs);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return courses;
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03-10
+        /// Summary: returns a view model list of active courses
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-10
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<CourseVM> GetAllActiveCoursesViewModel()
+        {
+            List<CourseVM> courses = new List<CourseVM>();
+
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_select_all_courses_vm", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    CourseVM crs = new CourseVM();
+
+                    crs.CourseID = reader.GetInt32(0);
+                    crs.Organization = reader.GetString(1);
+                    crs.CourseName = reader.GetString(2);
+                    crs.CourseCategory = reader.GetString(3);
+                    crs.CourseDescription = reader.GetString(4);
+                    crs.CourseSyllabus = reader.GetString(5);
+                    crs.CourseCredits = reader.GetInt32(6);
+
+                    courses.Add(crs);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return courses;
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03-12
+        /// Summary: returns view model details of a course given its ID
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-12
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public CourseVM GetCourseVMByID(int id)
+        {
+            CourseVM courseVM = new CourseVM();
+
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_select_course_vm_by_id", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@CourseID", SqlDbType.Int);
+            cmd.Parameters["@CourseID"].Value = id;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                if (reader.HasRows && reader.Read())
+                {
+                    courseVM.CourseID = reader.GetInt32(0);
+                    courseVM.Organization = reader.GetString(1);
+                    courseVM.CourseName = reader.GetString(2);
+                    courseVM.CourseCategory = reader.GetString(3);
+                    courseVM.CourseDescription = reader.GetString(4);
+                    courseVM.CourseSyllabus = reader.GetString(5);
+                    courseVM.CourseCredits = reader.GetInt32(6);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return courseVM;
+        }
     }
 }

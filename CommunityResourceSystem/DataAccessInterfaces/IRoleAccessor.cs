@@ -9,6 +9,14 @@ using System.Threading.Tasks;
 
 namespace DataAccessInterfaces
 {
+    /// <Summary>
+    /// Creator:			Gabriel Dillon
+    /// Created:			02/14/2026
+    /// Summary:			Interface for the RoleAccessor
+    /// Last Updated By:	Gabriel Dillon
+    /// Last Updated:		02/14/2026
+    /// What Was Changed:	Initial Creation
+    /// <Summary>
     public interface IRoleAccessor
     {
 
@@ -91,6 +99,16 @@ namespace DataAccessInterfaces
         /// What Was Changed:	Initial Creation
         /// <Summary>
         public List<User>? GetUsersWithRole(string roleID);
+
+        ///<summary>
+        /// Creator:            Gabriel Dillon
+        /// Created:            03/07/2026
+        /// Summary:            Insert a default role for a user
+        /// Last updated by:    Gabriel Dillon
+        /// Last updated:       03/07/2026
+        /// Changes:            GetUser Initial Creation.
+        /// </summary>
+        public int InsertDefaultUserRole(string userID);
     }
 }
 
