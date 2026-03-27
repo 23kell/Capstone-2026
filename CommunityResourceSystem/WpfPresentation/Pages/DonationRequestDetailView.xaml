@@ -114,7 +114,19 @@
                 </ItemsControl>
             </ScrollViewer>
         </Border>
-        
+
+        <!--Edit Order Button-->
+        <Button x:Name="btnEdit"
+                Grid.Row="2"
+                Width="110px"
+                Margin="0 5px 150px 8px"
+                HorizontalAlignment="Right"
+                Background="Yellow"
+                FontSize="14"
+                FontWeight="SemiBold" Click="btnEdit_Click">
+            Edit Request
+        </Button>
+
         <!--Cancel Order Button-->
         <Button x:Name="btnCancel"
                 Grid.Row="2"

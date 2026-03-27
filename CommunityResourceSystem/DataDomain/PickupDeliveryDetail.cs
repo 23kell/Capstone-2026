@@ -6,6 +6,14 @@ using System.Threading.Tasks;
 
 namespace DataDomain
 {
+    /// <summary>
+    /// Creator: Cooper Wilson
+    /// Created: 03/06/2026
+    /// Summary: This class represents shipping information
+    /// Last Updated By: 
+    /// Last Updated: 
+    /// What Was Changed: Initial Creation
+    /// </summary>
     public class PickupDeliveryDetail
     {
         public int PickupDeliveryDetailID { get; set; }
