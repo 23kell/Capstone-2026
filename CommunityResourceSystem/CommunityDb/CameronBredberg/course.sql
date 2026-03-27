@@ -1,41 +1,9 @@
 USE [communityDb]
 GO
 
-print '' print '*** Cameron Bredberg Folder Begins ***'
+print '' print '*** Cameron Bredberg Course File Begins ***'
 GO
 
-/*
-<Summary>
-Creator: Cameron Bredberg
-Created: 2026-01-28
-Summary: Dummy Service Provider Table
-Last Updated By: Cameron Bredberg
-Last Updated: 2026-01-28
-What Was Changed: Initial Creation
-<Summary>
-*/
-
-/*
-print '' print '*** creating dummy service provider table'
-GO
-CREATE TABLE [dbo].[ServiceProvider] (
-	[ServiceProviderID]	[int] IDENTITY(1000000, 1)	NOT NULL,
-	[GivenName]			[nvarchar](50)				NOT NULL,
-	[FamilyName]		[nvarchar](100)				NOT NULL,
-	
-	CONSTRAINT [pk_serviceproviderid] PRIMARY KEY([ServiceProviderID] ASC)
-)
-GO
-
-print '' print '*** inserting service provider  test records'
-GO
-INSERT INTO [dbo].[ServiceProvider]
-		([GivenName], [FamilyName])
-	VALUES
-        ('Joanne', 'Romas'),
-        ('Xander', 'Smith')
-GO
-*/
 
 /*
 <Summary>
@@ -271,19 +239,19 @@ BEGIN
 END
 GO
 
-print '' print '*** Creating sp_select_courses_with_provider_org_name'
+print '' print '*** Creating sp_select_all_courses_vm'
 GO
-CREATE PROCEDURE [dbo].[sp_select_courses_with_provider_org_name]
+CREATE PROCEDURE [dbo].[sp_select_all_courses_vm]
 AS
 BEGIN
 	SELECT
-		 [CourseID], [ServiceProviderID], [CourseName], [CourseCategory], 
-            [CourseDescription], [CourseSyllabus], [CourseCredits], [Course].[CreatedAt], 
-			[Course].[UpdatedAt], [Course].[Active], [ServiceProvider].[OrganizationName]
+		 [CourseID], [ServiceProvider].[OrganizationName], [CourseName], [CourseCategory], 
+            [CourseDescription], [CourseSyllabus], [CourseCredits]
 	FROM [dbo].[Course]
 		JOIN [dbo].[ServiceProvider]
 			ON [Course].[ServiceProviderID] = [ServiceProvider].[ProviderID]
-		ORDER BY [CourseName] ASC
+	WHERE [Course].[Active] = 1
+	ORDER BY [CourseName] ASC
 END
 GO
 
@@ -343,9 +311,26 @@ BEGIN
 END
 GO
 
+print '' print '*** creating procedure sp_select_course_vm_by_id'
+GO
+CREATE PROCEDURE [dbo].[sp_select_course_vm_by_id]
+(
+    @CourseID [int]
+)
+AS
+	BEGIN
+		SELECT  [CourseID], [OrganizationName], [CourseName], [CourseCategory], 
+            [CourseDescription], [CourseSyllabus], [CourseCredits]
+		FROM     [dbo].[Course]
+				JOIN [dbo].[ServiceProvider]
+			ON [Course].[ServiceProviderID] = [ServiceProvider].[ProviderID]
+        WHERE   [CourseID] = @CourseID
+	END
+GO
 
 
 
 
-print '' print '*** Cameron Bredberg Folder Ends ***'
+
+print '' print '*** Cameron Bredberg Course File Ends ***'
 GO

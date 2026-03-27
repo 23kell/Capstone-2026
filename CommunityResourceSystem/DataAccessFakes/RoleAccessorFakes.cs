@@ -67,7 +67,7 @@ namespace DataAccessFakes
             _userRoles.Add(new UserVM()
             {
                 UserID = "1",
-                Roles = new List<string> { "Admin" }
+                Roles = new List<string> { "Admin", "Basic" }
             });
             _userRoles.Add(new UserVM()
             {
@@ -146,6 +146,7 @@ namespace DataAccessFakes
             validRoles.Add("Guest");
             validRoles.Add("ServiceProvider");
             validRoles.Add("Unassigned");
+            validRoles.Add("Basic");
         }
 
 
@@ -381,6 +382,48 @@ namespace DataAccessFakes
             }
             return usersWithRole;
         }
+
+        /// <Summary>
+        /// Creator:			Gabriel Dillon
+        /// Created:			03/07/2026
+        /// Summary:			Method for inserting a default
+        /// Last Updated By:	Gabriel Dillon
+        /// Last Updated:		02/20/2026
+        /// What Was Changed:	Initial Creation
+        /// <Summary>
+        public int InsertDefaultUserRole(string userID)
+        {
+            if (!_userRoles.Any(ur => ur.UserID == userID))
+            {
+                throw new ArgumentException("User ID does not exist for addUserRoleAssignment");
+            }
+            var valid = true;
+            var result = 0;
+            foreach (var assignment in _userRoles)
+            {
+                if (assignment.UserID == userID && assignment.Roles.Contains("Basic"))
+                {
+                    valid = false;
+                    throw new ArgumentException("User Role association already exists");
+                }
+            }
+            if (valid)
+            {
+                _userRoles.Add(new UserVM()
+                {
+                    UserID = userID,
+                    Roles = new List<string>() { "Basic" }
+                });
+                result++;
+            }
+            else
+            {
+                throw new ArgumentException("This user already has this role assigned.");
+            }
+
+            return result;
+        }
     }
 }
+
 

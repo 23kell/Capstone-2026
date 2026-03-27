@@ -728,6 +728,20 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new ViewDetailMeetingPage());
         }
 
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03/2026
+        /// Summary: This method navigates to the Education List
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 03/07/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuViewAllEducation_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new EducationList());
+        }
+
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-01-29
@@ -1782,7 +1796,7 @@ namespace WpfPresentation
                     }
                     catch (Exception ex)
                     {
-                        if(ex.InnerException != null)
+                        if (ex.InnerException != null)
                         {
                             MessageBox.Show(ex.Message + "\n\n" + ex.InnerException.Message);
                         }
@@ -1795,7 +1809,6 @@ namespace WpfPresentation
                 });
                 return;
             }
-
             try
             {
                 var volunteer = _volunteerManager.GetVolunteerByUserID(_accessToken.UserID);
@@ -1805,6 +1818,33 @@ namespace WpfPresentation
             {
                 MessageBox.Show("You must be a volunteer to view this page");
                 FeatureFrame.Navigate(new HomePage(_accessToken));
+            }
+        }
+        /// <summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 03/06/2026
+        /// Summary: This method handles the navigation to the modify dependency groups page. It checks if the user is authentic
+        /// Last Updated By: Gabriel Dillon
+        /// Last Updated: 03/06/2026
+        /// What was Changed: Initial Creation.
+        /// </summary>
+        private void mnuModifyDependencyGroups_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                "You need to be logged to access this page...");
+                return;
+            }
+            else if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You need to have Admin privileges to access this page...");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ModifyDependencyGroups());
             }
         }
     }

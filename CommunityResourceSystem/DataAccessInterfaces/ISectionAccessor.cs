@@ -54,5 +54,15 @@ namespace DataAccessInterfaces
         /// </Summary>
         /// </summary>
         List<SectionRequest> SelectSections();
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 03/24/2026
+        /// Summary: Retrieves a list of all sections for a course ID
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 03/24/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        List<SectionRequest> SelectSectionsForCourseID(int id);
     }
 }
