@@ -157,6 +157,7 @@
                 <MenuItem x:Name="mnuViewMeetings" Header="View Meetings" Click="mnuViewMeetings_Click"/>
                 <MenuItem x:Name="mnuViewUsersDetails" Header="View User Details (Admin)" Click="mnuViewUsersDetails_Click"/>
                 <MenuItem x:Name="mnuModifySystemRoles" Header="Modify System Roles (Admin)" Click="mnuModifySystemRoles_Click"/>
+                <MenuItem x:Name="mnuModifyDependencyGroups" Header="Modify Dependency Groups (Admin)" Click="mnuModifyDependencyGroups_Click"/>
                 <MenuItem x:Name="mnuSelectUsersAdminPage" Header="Select Users Admin Page" Click="mnuSelectUsersAdminPage_Click" />
                 <MenuItem x:Name="mnuViewMyRequests" Header="My Requests" Click="mnuViewMyRequests_Click" />
                 <MenuItem x:Name="mnuManageWasteLogs" Header="Manage Waste Logs" Click="mnuManageWasteLogs_Click" ></MenuItem>

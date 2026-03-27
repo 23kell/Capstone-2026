@@ -42,6 +42,8 @@ namespace DataDomain
     {
         public List<String> Roles { get; set; }
 
+        public List<String> Claims { get; set; }
+
         public List<ProviderRestrictionVM>? Restrictions { get; set; }
     }
 }

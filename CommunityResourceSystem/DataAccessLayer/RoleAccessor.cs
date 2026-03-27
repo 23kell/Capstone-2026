@@ -10,6 +10,14 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer
 {
+    /// <Summary>
+    /// Creator:			Gabriel Dillon
+    /// Created:			02/14/2026
+    /// Summary:			Accessor for the Role table and user role relationships in the database
+    /// Last Updated By:	Gabriel Dillon
+    /// Last Updated:		02/14/2026
+    /// What Was Changed:	Initial Creation
+    /// <Summary>
     public class RoleAccessor : IRoleAccessor
     {
         /// <Summary>
@@ -327,6 +335,39 @@ namespace DataAccessLayer
             }
 
             return users;
+        }
+
+        ///<summary>
+        /// Creator:            Gabriel Dillon
+        /// Created:            03/07/2026
+        /// Summary:            Insert a default role for a user
+        /// Last updated by:    Gabriel Dillon
+        /// Last updated:       03/07/2026
+        /// Changes:            GetUser Initial Creation.
+        /// </summary>
+        public int InsertDefaultUserRole(string userID)
+        {
+            int count = 0;
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_insert_default_userrole";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.Add("@userID", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters["@userID"].Value = userID;
+            try
+            {
+                conn.Open();
+                count = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return count;
         }
     }
 }
