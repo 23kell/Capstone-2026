@@ -7,7 +7,7 @@
                     Replaces the default site.css scaffolded by Visual Studio.
     Last Updated By: Edward McKeown
     Last Updated:    03/08/2026
-    What Was Changed: Initial Creation — extracted from _Layout.cshtml inline styles.
+    What Was Changed: Initial Creation ? extracted from _Layout.cshtml inline styles.
 */
 
 /* ??? CSS Variables ???????????????????????????????????????????????????????? */
@@ -148,6 +148,7 @@ a {
         display: flex;
         align-items: center;
         gap: 6px;
+        flex-shrink: 0;
     }
 
         #topbar .topbar-actions .btn-icon {
@@ -433,7 +434,7 @@ a {
     cursor: pointer;
 }
 
-/* ??? Responsive ??????????????????????????????????????????????????????????? */
+/* --- Responsive ---------------------------------------------------------- */
 @media (max-width: 768px) {
     #sidebar-toggle {
         display: flex;
@@ -456,4 +457,27 @@ a {
     #page-content {
         padding: 20px 16px;
     }
+
+    /* Hide brand subtitle on small screens to free up topbar space */
+    #topbar .brand-sub {
+        display: none;
+    }
+
+    /* Shrink brand text slightly on small screens */
+    #topbar .brand-text {
+        font-size: 14px;
+    }
+
+    /* Ensure login button is always fully visible */
+    #topbar .topbar-actions {
+        flex-shrink: 0;
+        gap: 4px;
+    }
+
+        #topbar .topbar-actions .btn-crs-primary {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+            font-size: 12px !important;
+            white-space: nowrap;
+        }
 }

@@ -1,0 +1,82 @@
+﻿@* ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/21/2026
+   Summary:        Deactivation confirmation page for CRS-SP-49.
+                   Matches Lawson's wireframe — title shown, two buttons:
+                   CONFIRM DEACTIVATION (red) and CANCEL DEACTIVATION (grey).
+   Last Updated By: Edward McKeown
+   Last Updated:   03/21/2026
+   What Was Changed: Initial Creation.
+   ============================================================================ *@
+
+@model CommunityResourceWeb.Models.ResourceUpdateDeactivateViewModel
+@{
+    ViewData["Title"] = "Deactivate Resource Update";
+    ViewData["ActivePage"] = "ResourceUpdates";
+}
+
+<style>
+    .ru-deactivate-header {
+        background: #C0392B;
+        color: #fff;
+        padding: 1rem 1.25rem;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
+    }
+
+        .ru-deactivate-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 2px;
+        }
+
+    .confirm-panel {
+        background: #fff3cd;
+        border: 1.5px solid #ffc107;
+        border-radius: 8px;
+        padding: 2rem;
+        text-align: center;
+    }
+</style>
+
+<div class="ru-deactivate-header">
+    <h2><i class="bi bi-trash me-2"></i>Deactivate Resource Update</h2>
+    <small>CRS-SP-49 — remove a program communication from view</small>
+</div>
+
+<div class="confirm-panel">
+    <p style="font-size:.95rem;font-weight:600;color:#856404;margin-bottom:.5rem;">
+        CONFIRM DEACTIVATION OF RESOURCE LISTING
+    </p>
+    <p style="font-size:1.1rem;font-weight:700;color:#2C3E50;margin-bottom:.35rem;">
+        "@Model.UpdateTitle"
+    </p>
+    <p class="text-muted mb-1" style="font-size:.85rem;">
+        @Model.ServiceName &nbsp;·&nbsp; @Model.UpdateType
+        &nbsp;·&nbsp; @Model.DateLabel
+    </p>
+    <p class="text-muted mb-4" style="font-size:.82rem;">
+        This update will be marked as inactive and will no longer appear
+        to subscribers. The record is preserved for audit purposes.
+    </p>
+
+    <div class="d-flex gap-3 justify-content-center">
+        <form asp-action="DeactivateConfirmed"
+              asp-controller="ResourceUpdate"
+              method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.ResourceUpdateID" />
+            <button type="submit" class="btn btn-danger px-4"
+                    style="font-weight:700;letter-spacing:.5px;">
+                CONFIRM DEACTIVATION
+            </button>
+        </form>
+
+        <a asp-action="Edit" asp-controller="ResourceUpdate"
+           asp-route-id="@Model.ResourceUpdateID"
+           class="btn btn-secondary px-4"
+           style="font-weight:700;letter-spacing:.5px;">
+            CANCEL DEACTIVATION
+        </a>
+    </div>
+</div>

@@ -12,9 +12,14 @@ sqlcmd -S localhost -E -i MouftaouO_Database\CRS-SR-04_And_CRS-SR-03_Recipient_R
 
 REM Edward M DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
-
 REM Edward M DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i EdwardMcKeown\walk_in_period_db.sql
+REM Edward M DB Additions: Latest 2026-03-20
+sqlcmd -S localhost -E -i EdwardMcKeown\referral_select_SPs.sql
+sqlcmd -S localhost -E -i EdwardMcKeown\role_select_all_SP.sql
+sqlcmd -S localhost -E -i EdwardMcKeown\announcement_subscription_db.sql
+sqlcmd -S localhost -E -i EdwardMcKeown\announcement_subscription_sample_data.sql
+
 
 REM Hunter Jordan DB Additions: Latest 2026-01-23
 sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
@@ -28,6 +33,9 @@ REM Emilia Keller DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_Tables.sql
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_Sample_Data.sql
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_SP.sql
+
+REM Edward M DB Additions: Latest 2026-03-21: needed after Emilia's Tables
+sqlcmd -S localhost -E -i EdwardMcKeown\resource_update_db.sql
 
 REM Yahya Halim DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i YahyaHalim\Donation.sql
