@@ -1,0 +1,233 @@
+﻿@*
+    Creator: Cameron Bredberg w/ assist from Google's Antigravity
+    Created: 03/18/2026
+    Summary: Show CourseVM as cards similar to ServiceProvider page
+            Used Antigravity to figure out the Styles and page sections
+    Last Updated By: Cameron Bredberg
+    Last Updated: 03/20/2026
+    What Was Changed: Fixed styling errors. Added CourseName to title
+*@
+
+@model IEnumerable<DataDomain.CourseVM>
+
+@{
+    ViewData["Title"] = "Education";
+    ViewData["ActivePage"] = "Education";
+
+    var searchText = ViewBag.SearchText as string;
+    var courseCategory = ViewBag.CourseCategory as string;
+    var organization = ViewBag.Organization as string;
+    var sortBy = ViewBag.SortBy as string ?? "CourseName";
+    var courseCategories = ViewBag.CourseCategories as List<string> ?? new List<string>();
+    var organizations = ViewBag.Organizations as List<string> ?? new List<string>();
+    var sortOptions = ViewBag.SortOptions as List<string> ?? new List<string>();
+}
+
+@section Styles {
+    <style>
+        .course-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            transition: box-shadow 0.15s, border-color 0.15s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .course-card:hover {
+                box-shadow: 0 4px 12px rgba(74,144,164,0.15);
+                border-color: var(--crs-primary-light);
+            }
+
+        .course-name {
+            font-family: var(--font-heading);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--crs-dark);
+            margin: 0;
+        }
+
+        .category-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--crs-accent);
+            color: var(--crs-primary-dark);
+        }
+
+        .meta-row {
+            font-size: 12.5px;
+            color: var(--crs-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .meta-row i {
+                color: var(--crs-primary);
+            }
+
+        .card-footer-row {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--crs-muted);
+        }
+
+            .no-results i {
+                font-size: 40px;
+                color: #CBD5E0;
+                display: block;
+                margin-bottom: 10px;
+            }
+
+        .course-desc {
+            font-size: 12.5px;
+            color: var(--crs-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item active">Education</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-mortarboard me-2" style="color:var(--crs-primary)"></i>Education
+        </h1>
+        <p class="page-subtitle">Browse available courses and classes.</p>
+    </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <form asp-controller="Education" asp-action="Index" method="get">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" style="font-size:12px;">Search</label>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="searchText" value="@searchText"
+                           class="form-control" placeholder="Course name or description…" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Category</label>
+                <select name="courseCategory" class="form-select form-select-sm">
+                    <option value="">All Categories</option>
+                    @foreach (var cat in courseCategories)
+                    {
+                        <option value="@cat" selected="@(courseCategory == cat ? "selected" : null)">
+                            @cat
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Organization</label>
+                <select name="organization" class="form-select form-select-sm">
+                    <option value="">All Organizations</option>
+                    @foreach (var org in organizations)
+                    {
+                        <option value="@org" selected="@(organization == org ? "selected" : null)">
+                            @org
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Sort By</label>
+                <select name="sortBy" class="form-select form-select-sm">
+                    @foreach (var opt in sortOptions)
+                    {
+                        <option value="@opt" selected="@(sortBy == opt ? "selected" : null)">
+                            @opt
+                        </option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100">Filter</button>
+                <a asp-controller="Education" asp-action="Index"
+                   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+<!-- Course Cards check to make sure there is a model first -->
+@if (Model.Any())
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        @foreach (var course in Model)
+        {
+            <div class="col">
+                <div class="course-card">
+                    <h3 class="course-name">@course.CourseName</h3>
+
+                    <div><span class="category-badge">@course.CourseCategory</span></div>
+
+                    <div class="meta-row"><i class="bi bi-building"></i> @course.Organization</div>
+                    <div class="meta-row"><i class="bi bi-award"></i> @course.CourseCredits Credit@(course.CourseCredits != 1 ? "s" : "")</div>
+                    <!-- Only display description if there is one -->
+                    @if (!string.IsNullOrWhiteSpace(course.CourseDescription))
+                    {
+                        <p class="course-desc">@course.CourseDescription</p>
+                    }
+
+                    <div class="card-footer-row">
+                        <span style="font-size:11px; color:#9EAAB5;">ID: @course.CourseID</span>
+                        <a asp-controller="Education" asp-action="Details"
+                           asp-route-id="@course.CourseID"
+                           class="btn btn-crs-outline btn-sm">
+                            <i class="bi bi-eye me-1"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="no-results">
+        <i class="bi bi-mortarboard"></i>
+        <p class="fw-semibold mb-1">No courses found.</p>
+        <p style="font-size:13px;">Try adjusting your filters or search terms.</p>
+    </div>
+}

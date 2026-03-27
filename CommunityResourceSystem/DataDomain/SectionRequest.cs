@@ -19,7 +19,7 @@ namespace DataDomain
     public class SectionRequest
     {
         public string SectionId { get; set; }
-        public string CourseId { get; set; }
+        public int CourseId { get; set; }
         public string SectionSummary { get; set; }
         public string SectionDetails { get; set; }
         public bool IsOnlineOnly { get; set; }
@@ -28,6 +28,6 @@ namespace DataDomain
         public DateTime LastDayToDrop { get; set; }
         public int UserCapacity { get; set; }
         public bool Active { get; set; }
-       
+
     }
 }

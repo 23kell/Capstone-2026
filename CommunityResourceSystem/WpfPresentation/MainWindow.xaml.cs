@@ -725,6 +725,20 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new ViewDetailMeetingPage());
         }
 
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03/2026
+        /// Summary: This method navigates to the Education List
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 03/07/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuViewAllEducation_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new EducationList());
+        }
+
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-01-29
