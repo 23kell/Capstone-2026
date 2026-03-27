@@ -213,6 +213,66 @@ namespace CommunityResourceWeb.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/27/2026
+        /// Summary: Presents an empty account creation form
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [HttpGet]
+        public IActionResult Register(bool confirmPasswordFailed = false)
+        {
+            ViewBag.ConfirmPasswordFailed = confirmPasswordFailed;
+            return View();
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/27/2026
+        /// Summary: Creates a user account, and if valid, logs them in automatically
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [HttpPost]
+        public IActionResult Register(AccountViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                User user = new User()
+                {
+                    Email = model.Email,
+                    GivenName = model.GivenName,
+                    FamilyName = model.FamilyName,
+                    PhoneNumber = model.PhoneNumber == null ? null : _userManager.CleanPhone(model.PhoneNumber),
+                    ZipCode = model.ZipCode,
+                    StreetAddress = model.StreetAddress
+                };
+                try
+                {
+                    if (_userManager.IsDuplicateEmail(user.Email))
+                    {
+                        TempData["ErrorMessage"] = "The Email you provided is already in use. If this is your email, please login";
+                        return View(model);
+                    }
+                    _userManager.CreateAccount(user, _userManager.HashSha256(model.Password));
+                    TempData["SuccessMessage"] = "Successfully created account! Please log in to continue";
+                    return RedirectToAction(nameof(Login));
+                }
+                catch (Exception ex)
+                {
+                    TempData["ErrorMessage"] = ex.Message;
+                    return RedirectToAction("Index", "Home");
+                }
+            }
+            else
+            {
+                return View(model);
+            }
+        }
+
         // =====================================================================
         // Private Helpers
         // =====================================================================

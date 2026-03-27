@@ -1,0 +1,49 @@
+﻿/// Creator:        Celeste Brammer
+/// Created:        03/27/2026
+/// Summary:        View model for the account creation form. Carries all info,
+///                 including password, from the form
+/// Last Updated By: Celeste Brammer
+/// Last Updated:    03/27/2026
+/// What Was Changed: Initial Creation.
+using System.ComponentModel.DataAnnotations;
+
+namespace CommunityResourceWeb.Models
+{
+    public class AccountViewModel
+    {
+        [Required(ErrorMessage = "Given Name is required.")]
+        [Display(Name = "Given Name")]
+        public string GivenName { get; set; }
+
+        [Required(ErrorMessage = "Family Name is required.")]
+        [Display(Name = "Family Name")]
+        public string FamilyName { get; set; }
+
+        [Display(Name = "Phone Number")]
+        [RegularExpression("^(\\+\\d{1,2}\\s?)?\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}$", ErrorMessage = "Please enter a valid phone number")]
+        public string? PhoneNumber { get; set; }
+
+        [Display(Name = "ZIP Code")]
+        [Required(ErrorMessage = "ZIP Code is required")]
+        [RegularExpression("^[0-9]{5}$|^[0-9]{5}-[0-9]{4}$", ErrorMessage = "Please enter a valid ZIP code")]
+        public string ZipCode { get; set; }
+
+        [Display(Name = "Street Address")]
+        [RegularExpression("^\\d+ [a-zA-Z. ]+", ErrorMessage = "Invalid street address (Enter in the pattern \"101 Example Road\")")]
+        public string? StreetAddress { get; set; }
+
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+        [Display(Name = "Email Address")]
+        public string Email { get; set; }
+        // Password is hashed when sent to manager menthods
+        [Required(ErrorMessage = "Password is required.")]
+        [Display(Name = "Password")]
+        public string Password { get; set; }
+
+        [Required(ErrorMessage = "Please confirm your password")]
+        [Compare(nameof(Password), ErrorMessage = "Passwords do not match")]
+        [Display(Name = "Confirm Password")]
+        public string ConfirmPassword { get; set; }
+    }
+}

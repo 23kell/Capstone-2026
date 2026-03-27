@@ -55,8 +55,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Exception = ex;
-                return RedirectToAction("Error", "Home");
+                TempData["ErrorMessage"] = ex.Message;
+                return RedirectToAction("Index", "Home");
             }
         }
 
@@ -96,8 +96,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Exception = ex;
-                return RedirectToAction("Error", "Home");
+                TempData["ErrorMessage"] = ex.Message;
+                return RedirectToAction("Index", "Home");
             }
         }
 
@@ -129,8 +129,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Exception = ex;
-                return RedirectToAction("Error", "Home");
+                TempData["ErrorMessage"] = ex.Message;
+                return RedirectToAction("Index", "Home");
             }
         }
 
@@ -171,8 +171,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Exception = ex;
-                return RedirectToAction("Error", "Home");
+                TempData["ErrorMessage"] = ex.Message;
+                return RedirectToAction("Index", "Home");
             }
         }
     }
