@@ -1,0 +1,53 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/09/2026
+    Summary:        Account-restricted page displayed when a banned user logs in.
+                    Mirrors the WPF BannedUserPage.xaml — all navigation is hidden
+                    by _Layout.cshtml's User.IsInRole("Banned") checks, and this page
+                    shows only the restriction notice and a logout button.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/09/2026
+    What Was Changed: Initial Creation.
+*@
+@{
+    ViewData["Title"] = "Account Restricted";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container d-flex justify-content-center align-items-start pt-5">
+    <div class="card shadow-sm text-center" style="width:100%; max-width:520px;
+                                                    border-top: 4px solid #dc3545;">
+        <div class="card-body p-5">
+
+            <div style="width:72px; height:72px; background:#f8d7da;
+                        border-radius:50%; display:inline-flex;
+                        align-items:center; justify-content:center; margin-bottom:20px;">
+                <i class="bi bi-slash-circle" style="font-size:32px; color:#dc3545;"></i>
+            </div>
+
+            <h2 class="h4 mb-2" style="font-family:var(--font-heading); color:var(--crs-dark);">
+                Account Restricted
+            </h2>
+
+            <p class="text-muted mb-1">
+                @if (TempData["BannedUserName"] != null)
+                {
+                    <span>Hello, <strong>@TempData["BannedUserName"]</strong>.</span>
+                }
+            </p>
+
+            <p class="mb-4 text-muted">
+                Your account has been restricted and you cannot access application features.
+                If you believe this is an error, please contact your administrator.
+            </p>
+
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger px-4">
+                    <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>

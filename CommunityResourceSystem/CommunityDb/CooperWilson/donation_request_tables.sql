@@ -1,0 +1,185 @@
+print '' print '*** using communityDb'
+GO
+USE [communityDb]
+GO
+print '' print '*** Beginning Cooper Wilson '
+GO
+
+print '' print '*** Creating Status table ***'
+GO
+
+CREATE TABLE [dbo].[Status] (
+    [StatusID]    NVARCHAR(50)   NOT NULL,
+    [Description] NVARCHAR(255)  NULL,
+    CONSTRAINT [pk_status] PRIMARY KEY ([StatusID] ASC)
+);
+GO
+
+print '' print '*** Creating PickupDeliveryDetail table ***'
+GO
+
+CREATE TABLE [dbo].[PickupDeliveryDetail] (
+    [PickupDeliveryDetailID] INT IDENTITY(10000,1) NOT NULL,
+    [UserID]                 NVARCHAR(50)          NOT NULL,
+    [StatusID]               NVARCHAR(50)          NOT NULL
+        CONSTRAINT [df_pickupdeliverydetail_status] DEFAULT 'Pending',
+    [StreetAddress]          NVARCHAR(150)         NOT NULL,
+    [City]                   NVARCHAR(100)         NOT NULL,
+    [State]                  NVARCHAR(50)          NOT NULL,
+    [ZipCode]                NVARCHAR(10)          NOT NULL,
+    [SpecialInstruction]     NVARCHAR(500)         NOT NULL DEFAULT '',
+
+    CONSTRAINT [pk_pickupdeliverydetail] PRIMARY KEY ([PickupDeliveryDetailID] ASC),
+    CONSTRAINT [fk_pickupdeliverydetail_user] FOREIGN KEY ([UserID])
+        REFERENCES [dbo].[User] ([UserID]),
+    CONSTRAINT [fk_pickupdeliverydetail_status] FOREIGN KEY ([StatusID])
+        REFERENCES [dbo].[Status] ([StatusID])
+);
+GO
+
+print '' print '*** Creating DonationRequest table ***'
+GO
+
+CREATE TABLE [dbo].[DonationRequest] (
+    [DonationRequestID]       INT IDENTITY(10000,1)    NOT NULL,
+    [UserID]                  NVARCHAR(50)             NOT NULL,
+    [StreetAddress]           NVARCHAR(150)            NOT NULL,
+    [City]                    NVARCHAR(100)            NOT NULL,
+    [State]                   NVARCHAR(50)             NOT NULL,
+    [ZipCode]                 NVARCHAR(10)             NOT NULL,
+    [StatusID]                NVARCHAR(50)             NOT NULL DEFAULT 'Pending',
+    [PickupDeliveryDetailID]  INT                      NOT NULL,
+    [RequestDate]             DATE                	   NOT NULL DEFAULT GETDATE(),
+    [IsActive]                BIT                      NOT NULL DEFAULT 1,
+    CONSTRAINT [pk_donationrequest] PRIMARY KEY ([DonationRequestID] ASC),
+    CONSTRAINT [fk_donationrequest_user] FOREIGN KEY ([UserID]) 
+        REFERENCES [dbo].[User] ([UserID]),
+    CONSTRAINT [fk_donationrequest_status] FOREIGN KEY ([StatusID]) 
+        REFERENCES [dbo].[Status] ([StatusID]),
+	CONSTRAINT [fk_donationrequest_pickupdelivery] FOREIGN KEY ([PickupDeliveryDetailID])
+		REFERENCES [dbo].[PickupDeliveryDetail]([PickupDeliveryDetailID])
+);
+GO
+
+print '' print '*** Creating DonationRequestLine table ***';
+GO
+
+CREATE TABLE [dbo].[DonationRequestLine] (
+    [DonationRequestLineID] INT IDENTITY(10000,1)        NOT NULL,
+	[DonationRequestID]     INT                          NOT NULL,
+    [ItemID]        		NVARCHAR(150)                NOT NULL,
+    [Quantity]      		INT                          NOT NULL,
+    [Perishable]    		BIT                          NOT NULL DEFAULT 0,
+    [StatusID]      		NVARCHAR(50)                 NOT NULL DEFAULT 'Pending',
+    CONSTRAINT [pk_donationrequestline] PRIMARY KEY ([DonationRequestLineID] ASC),
+    CONSTRAINT [fk_donationrequestline_status] FOREIGN KEY ([StatusID]) 
+        REFERENCES [dbo].[Status] ([StatusID]),
+    CONSTRAINT [fk_donationrequestline_donationrequest] FOREIGN KEY ([DonationRequestID]) 
+        REFERENCES [dbo].[DonationRequest] ([DonationRequestID])
+);
+GO
+
+
+
+print '' print '*** Inserting Status values ***'
+GO
+INSERT INTO [dbo].[Status] ([StatusID], [Description])
+VALUES
+    ('Pending', 'Request is pending review'),
+    ('Approved', 'Request has been approved'),
+    ('InProgress', 'Request is in progress'),
+    ('Completed', 'Request has been completed'),
+    ('Cancelled', 'Request was cancelled'),
+    ('Delivered', 'Shipment delivered'),
+    ('InTransit', 'Shipment in transit');
+
+
+print '' print '*** Inserting additional User records (Requesters)***'
+GO
+INSERT INTO [dbo].[User] ([UserID], [Email], [GivenName], [FamilyName], 
+[PhoneNumber], [ZipCode], [StreetAddress])
+VALUES
+    ('77777777-7777-7777-7777-777777777777', 'Robert.C@CommunityResource.com', 
+	'Robert', 'Clark', '5155551007', '50311', '707 Grand Ave'),
+    ('88888888-8888-8888-8888-888888888888', 'Lisa.M@CommunityResource.com', 
+	'Lisa', 'Martinez', '3195551008', '52404', '808 1st Ave'),
+    ('99999999-9999-9999-9999-999999999999', 'James.T@CommunityResource.com', 
+	'James', 'Taylor', '5635551009', '52803', '909 Locust St'),
+    ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Patricia.L@CommunityResource.com',
+	'Patricia', 'Lewis', '7125551010', '51104', '1010 Hamilton Blvd'),
+    ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'Charles.H@CommunityResource.com', 
+	'Charles', 'Harris', '5155551011', '50312', '1111 Walnut St'),
+	('cccccccc-cccc-cccc-cccc-cccccccccccc', 'Angela.W@CommunityResource.com',
+	'Angela','Walker','6415551012','50010','1200 Main St'),
+	('dddddddd-dddd-dddd-dddd-dddddddddddd', 'Brian.S@CommunityResource.com',
+     'Brian','Scott','3195551013','52240','450 Oak Ave');
+GO
+
+print '' print '*** Inserting PickupDeliveryDetail records ***'
+GO
+INSERT INTO [dbo].[PickupDeliveryDetail] ([UserID], [StatusID], [StreetAddress],
+ [City], [State], [ZipCode], [SpecialInstruction])
+VALUES
+    ('77777777-7777-7777-7777-777777777777', 'Pending', '707 Grand Ave', 
+	'Des Moines', 'IA', '50311', 'Ring doorbell'),
+    ('88888888-8888-8888-8888-888888888888', 'Approved', '808 1st Ave', 
+	'Cedar Rapids', 'IA', '52404', 'Leave at back door'),
+    ('99999999-9999-9999-9999-999999999999', 'Completed', '909 Locust St', 
+	'Davenport', 'IA', '52803', 'Call when arriving'),
+    ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Pending', '1010 Hamilton Blvd', 
+	'Sioux City', 'IA', '51104', 'Gate code 1234'),
+    ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'InProgress', '1111 Walnut St', 
+	'Des Moines', 'IA', '50312', 'Apartment 3B'),
+	('cccccccc-cccc-cccc-cccc-cccccccccccc','Pending','1200 Main St',
+     'Ames','IA','50010','Call before arrival'),
+	('dddddddd-dddd-dddd-dddd-dddddddddddd','Approved','450 Oak Ave',
+     'Iowa City','IA','52240','Leave at front desk');
+GO
+	
+
+print '' print '*** inserting sample DonationRequest data ***'
+GO
+INSERT INTO [dbo].[DonationRequest]
+	([UserID], [StreetAddress], [City], [State], [ZipCode], [StatusID], 
+	[PickupDeliveryDetailID], [RequestDate], [IsActive])
+VALUES
+	 ('77777777-7777-7777-7777-777777777777', '707 Grand Ave', 'Des Moines',
+	 'IA', '50311', 'Pending', 10000, '2026-03-01', 1),
+	('88888888-8888-8888-8888-888888888888', '808 1st Ave', 'Cedar Rapids',
+	 'IA', '52404', 'Approved', 10001, '2026-03-02', 1),
+	('99999999-9999-9999-9999-999999999999', '909 Locust St', 'Davenport',
+	 'IA', '52803', 'Completed', 10002, '2026-03-03', 1),
+	('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '1010 Hamilton Blvd', 'Sioux City',
+	 'IA', '51104', 'Pending', 10003, '2026-03-04', 1),
+	('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '1111 Walnut St', 'Des Moines',
+	 'IA', '50312', 'InProgress', 10004, '2026-03-05', 1),
+	('cccccccc-cccc-cccc-cccc-cccccccccccc', '1200 Main St', 'Ames',
+	 'IA', '50010', 'Pending', 10005, '2026-03-06', 1),
+	('dddddddd-dddd-dddd-dddd-dddddddddddd', '450 Oak Ave', 'Iowa City',
+	 'IA', '52240', 'Approved', 10006, '2026-03-07', 1);
+
+
+print '' print '*** inserting sample DonationRequestLine records ***'
+GO
+INSERT INTO [dbo].[DonationRequestLine]
+(
+	[DonationRequestID],  
+	[ItemID],             
+	[Quantity],           
+	[Perishable],         
+	[StatusID]
+)
+VALUES
+(10000, 'Dell Laptop', 1, 0, 'Pending'),
+(10001, 'HP Laptop', 1, 0, 'Completed'),
+(10002, 'Mug', 4, 0, 'Pending'),
+(10003, 'Plastic Cup', 15, 0, 'Pending'),
+(10004, 'Mug', 3, 0, 'Completed'),
+(10005, 'Dell Laptop', 1, 0, 'Cancelled'),
+(10006, 'Mug', 2, 0, 'Pending'),
+(10000, 'Plastic Cup', 8, 0, 'Pending')
+
+print '' print '*** Ending Cooper Wilson'
+GO
+
+

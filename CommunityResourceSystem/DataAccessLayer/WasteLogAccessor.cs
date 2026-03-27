@@ -148,6 +148,10 @@ namespace DataAccessLayer
          Last Updated By: Camren Munn
          Last Updated: 2/27/2026
          What Was Changed: cmdText was updated to reflect the new stored procedure name
+
+        Updated By: Nicole Shireman
+        Updated On: 2026-03-07
+        What Was Changed: Updated Weight and AvgValue because they are both type decimal - GetDecimal(), etc.
          */
         public List<Item> GetAllItems()
         {
@@ -166,10 +170,10 @@ namespace DataAccessLayer
                     {
                         ItemID = reader.GetString(0),
                         ItemLocationID = reader.IsDBNull(1) ? null : reader.GetInt32(1),
-                        Weight = Convert.ToDouble(reader.GetDecimal(2)),
+                        Weight = reader.GetDecimal(2),
                         IsFragile = reader.GetBoolean(3),
                         ItemTypeID = reader.GetString(4),
-                        AvgValue = reader.IsDBNull(5) ? null : Convert.ToDouble(reader.GetDecimal(5)),
+                        AvgValue = reader.IsDBNull(5) ? null : reader.GetDecimal(5),
                         QtyOnHand = reader.GetInt32(6),
                         QtyReserved = reader.IsDBNull(7) ? null : reader.GetInt32(7)
                     });

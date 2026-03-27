@@ -2,9 +2,10 @@
 
 sqlcmd -S localhost -C -E -i communityDb.sql
 
-REM MohmedA DB Additions: Latest 2026-02-17
+REM MohmedA DB Additions: Latest 2026-03-03
 sqlcmd -S localhost -E -i MohmedAhmed\LogIn_LogOut_db.sql
 sqlcmd -S localhost -E -i MohmedAhmed\Events_db.sql
+sqlcmd -S localhost -E -i MohmedAhmed\Shipment_db.sql
 
 REM Mouftaou Orou Dramani DB Additions: Latest 2026-02-18
 sqlcmd -S localhost -E -i MouftaouO_Database\CRS-SR-04_And_CRS-SR-03_Recipient_Request.sql
@@ -14,6 +15,11 @@ sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
 
 REM Edward M DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i EdwardMcKeown\walk_in_period_db.sql
+
+REM Hunter Jordan DB Additions: Latest 2026-01-23
+sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
+sqlcmd -S localhost -E -i HunterJordan/add_values.sql
+sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
 
 REM Gabe Dillon DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
@@ -39,11 +45,6 @@ sqlcmd -S localhost -E -i CameronBredberg\course.sql
 REM Robert DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i RobertBiggart\RBAnnouncementsCommunityDB.sql
 
-REM Hunter Jordan DB Additions: Latest 2026-01-23
-sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
-sqlcmd -S localhost -E -i HunterJordan/add_values.sql
-sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
-
 REM Celeste B DB Additions: Latest 2026-02-06
 sqlcmd -S localhost -E -i CelesteBrammer\create_account_db.sql
 
@@ -53,12 +54,17 @@ sqlcmd -S localhost -C -E -i BlakeBlong\vehicles.sql
 REM Celeste B DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -E -i CelesteBrammer\edit_account_db.sql
 
+REM Nicole Shireman DB Additions: Latest 2026-02-20
+sqlcmd -S localhost -E -i NicoleShireman\acceptableDonationItems.sql
+
 REM Ryan VandenBerg DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -E -i RyanVandenBerg\sponsor.sql
 
 REM Cooper Wilson DB Additions: Latest 2026-02-13
-sqlcmd -S localhost -E -i CooperWilson\userSP.sql
-sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
+sqlcmd -S localhost -E -i CooperWilson\user_SP.sql
+sqlcmd -S localhost -E -i CooperWilson\meeting_SP.sql
+sqlcmd -S localhost -E -i CooperWilson\donation_request_SP.sql
+
 
 
 REM Luke Hackman DB Additions: Latest 2026-02-18
@@ -84,8 +90,11 @@ sqlcmd -S localhost -E -i CelesteBrammer\view_accepted_donations.sql
 
 REM Ethan Thompson DB Additions: Latest 2026-02-26
 sqlcmd -S localhost -E -i EthanThompson\UC-GRP-39.sql
+
+REM Celeste Brammer DB Additions: Latest 2026-02-16
+sqlcmd -S localhost -E -i CelesteBrammer\create_update_referral_record.sql
 echo .
-echo if no error messages appear, the bd was created 
+echo if no error messages appear, the db was created 
 echo but you should still check for yourself
 pause
 

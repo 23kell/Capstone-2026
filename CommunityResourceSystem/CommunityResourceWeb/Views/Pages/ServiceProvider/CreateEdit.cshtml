@@ -1,0 +1,285 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/07/2026
+    Summary:        MVC Razor view for the unified Create/Edit service provider form.
+                    Model is ServiceProviderFormViewModel. IsEditMode is derived from
+                    ProviderID presence on the model, which controls the page title,
+                    breadcrumb, and submit button label. Posts to Create or Edit action
+                    depending on which controller action rendered the view.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/07/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model CommunityResourceWeb.Models.ServiceProviderFormViewModel
+@{
+    ViewData["Title"] = Model.IsEditMode ? "Edit Service Provider" : "Add Service Provider";
+    ViewData["ActivePage"] = "ServiceProviders";
+    var formAction = Model.IsEditMode ? "Edit" : "Create";
+}
+
+@section Styles {
+    <style>
+        .form-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .form-section-header {
+            background: var(--crs-accent);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--crs-primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #C8E6EE;
+        }
+
+        .form-section-body {
+            padding: 18px;
+        }
+
+        .req {
+            color: #DC2626;
+        }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="ServiceProvider" asp-action="Index">Service Providers</a>
+                </li>
+                @if (Model.IsEditMode)
+                {
+                    <li class="breadcrumb-item">
+                        <a asp-controller="ServiceProvider" asp-action="Detail"
+                           asp-route-id="@Model.ProviderID">@Model.OrganizationName</a>
+                    </li>
+                }
+                <li class="breadcrumb-item active">@(Model.IsEditMode ? "Edit" : "Add Provider")</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-@(Model.IsEditMode ? "pencil-square" : "plus-circle") me-2"
+               style="color:var(--crs-primary)"></i>
+            @(Model.IsEditMode ? "Edit Service Provider" : "Add Service Provider")
+        </h1>
+        @if (Model.IsEditMode)
+        {
+            <p class="page-subtitle" style="font-size:12.5px; color:var(--crs-muted);">
+                ID: @Model.ProviderID
+            </p>
+        }
+    </div>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        Please correct the errors below before submitting.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<form asp-controller="ServiceProvider" asp-action="@formAction" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ProviderID" />
+    <input type="hidden" asp-for="UserID" />
+
+    <div class="row g-3">
+        <!-- Left Column -->
+        <div class="col-lg-8">
+
+            <div class="form-section">
+                <div class="form-section-header"><i class="bi bi-building"></i> Organization Information</div>
+                <div class="form-section-body">
+                    <div class="mb-3">
+                        <label asp-for="OrganizationName" class="form-label fw-semibold">
+                            Organization Name <span class="req">*</span>
+                        </label>
+                        <input asp-for="OrganizationName" class="form-control" />
+                        <span asp-validation-for="OrganizationName" class="text-danger small"></span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label asp-for="ContactName" class="form-label fw-semibold">
+                                Contact Name <span class="req">*</span>
+                            </label>
+                            <input asp-for="ContactName" class="form-control" />
+                            <span asp-validation-for="ContactName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="ServiceType" class="form-label fw-semibold">
+                                Service Type <span class="req">*</span>
+                            </label>
+                            <select asp-for="ServiceType" class="form-select">
+                                <option value="">-- Select --</option>
+                                <option>Appointment</option>
+                                <option>Walk-in</option>
+                                <option>Emergency</option>
+                                <option>Classroom</option>
+                                <option>Group</option>
+                            </select>
+                            <span asp-validation-for="ServiceType" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Email" class="form-label fw-semibold">
+                                Email <span class="req">*</span>
+                            </label>
+                            <input asp-for="Email" type="email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="PhoneNumber" class="form-label fw-semibold">
+                                Phone <span class="req">*</span>
+                            </label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="(319) 555-0100" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Website" class="form-label fw-semibold">Website</label>
+                            <input asp-for="Website" class="form-control" placeholder="https://www.example.org" />
+                            <span asp-validation-for="Website" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-header"><i class="bi bi-geo-alt"></i> Location</div>
+                <div class="form-section-body">
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label fw-semibold">
+                            Street Address <span class="req">*</span>
+                        </label>
+                        <input asp-for="Address" class="form-control" />
+                        <span asp-validation-for="Address" class="text-danger small"></span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-sm-5">
+                            <label asp-for="City" class="form-label fw-semibold">City <span class="req">*</span></label>
+                            <input asp-for="City" class="form-control" />
+                            <span asp-validation-for="City" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-3">
+                            <label asp-for="State" class="form-label fw-semibold">State <span class="req">*</span></label>
+                            <input asp-for="State" class="form-control" maxlength="2" placeholder="IA" />
+                            <span asp-validation-for="State" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-4">
+                            <label asp-for="ZipCode" class="form-label fw-semibold">Zip <span class="req">*</span></label>
+                            <input asp-for="ZipCode" class="form-control" placeholder="52401" />
+                            <span asp-validation-for="ZipCode" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-header"><i class="bi bi-file-text"></i> Details</div>
+                <div class="form-section-body">
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-semibold">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    </div>
+                    <div>
+                        <label asp-for="OperatingHours" class="form-label fw-semibold">Operating Hours</label>
+                        <textarea asp-for="OperatingHours" class="form-control" rows="2"
+                                  placeholder="e.g. Mon–Fri 8am–5pm"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+
+            <div class="form-section">
+                <div class="form-section-header"><i class="bi bi-list-check"></i> Service Profile</div>
+                <div class="form-section-body">
+                    <p style="font-size:11.5px; color:var(--crs-muted);">These fields pre-fill Walk-in Period forms.</p>
+                    <div class="mb-3">
+                        <label asp-for="ServiceAreas" class="form-label fw-semibold">Service Areas</label>
+                        <textarea asp-for="ServiceAreas" class="form-control" rows="2"
+                                  placeholder="Comma-separated, e.g. Food,Housing,Health"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="EligibilityRequirements" class="form-label fw-semibold">Eligibility Requirements</label>
+                        <textarea asp-for="EligibilityRequirements" class="form-control" rows="2"
+                                  placeholder="Comma-separated"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="BeforeInstructions" class="form-label fw-semibold">Before Instructions</label>
+                        <textarea asp-for="BeforeInstructions" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="DuringInstructions" class="form-label fw-semibold">During Instructions</label>
+                        <textarea asp-for="DuringInstructions" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div>
+                        <label asp-for="AfterInstructions" class="form-label fw-semibold">After Instructions</label>
+                        <textarea asp-for="AfterInstructions" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-header"><i class="bi bi-door-open"></i> Access Methods</div>
+                <div class="form-section-body">
+                    <div class="form-check mb-2">
+                        <input asp-for="OnlineBooking" class="form-check-input" type="checkbox" />
+                        <label asp-for="OnlineBooking" class="form-check-label">Online Booking</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input asp-for="PhoneCheckIn" class="form-check-input" type="checkbox" />
+                        <label asp-for="PhoneCheckIn" class="form-check-label">Phone Check-in</label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input asp-for="OnlineQueueSystem" class="form-check-input" type="checkbox" />
+                        <label asp-for="OnlineQueueSystem" class="form-check-label">Online Queue System</label>
+                    </div>
+                    <div>
+                        <label asp-for="RecommendedArrivalWindow" class="form-label fw-semibold">Recommended Arrival Window</label>
+                        <input asp-for="RecommendedArrivalWindow" class="form-control"
+                               placeholder="e.g. Arrive 15 min early" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary flex-grow-1">
+                    <i class="bi bi-@(Model.IsEditMode ? "save" : "plus-lg") me-1"></i>
+                    @(Model.IsEditMode ? "Save Changes" : "Create Provider")
+                </button>
+                @if (Model.IsEditMode)
+                {
+                    <a asp-controller="ServiceProvider" asp-action="Detail"
+                       asp-route-id="@Model.ProviderID"
+                       class="btn btn-outline-secondary">Cancel</a>
+                }
+                else
+                {
+                    <a asp-controller="ServiceProvider" asp-action="Index"
+                       class="btn btn-outline-secondary">Cancel</a>
+                }
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

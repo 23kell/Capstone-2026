@@ -16,13 +16,11 @@ Created:
 Summary:
 	The Tables for A Section
 
-Last Updated By: Abe Kidane
-
+Last Updated By: Cameron Bredberg
 Last Updated:
-02/20/2026
-
+03/25/2026
 What Was Changed:
-	Rebuilt so it does not use ALTER TABLE
+	Changed UserCapacity from nvarchar to int and updated data and procedures to match
 <Summary>
 */
 /*****************************************************************/
@@ -33,10 +31,10 @@ IF OBJECT_ID('dbo.Section', 'U') IS NULL
 BEGIN
 	CREATE TABLE [dbo].[Section] (
 		[SectionID]				nvarchar(50)	NOT NULL	DEFAULT LOWER(CONVERT(nvarchar(50), NEWID())),
-		[CourseID]				nvarchar(50)	NOT NULL,
+		[CourseID]				int				NOT NULL,
 		[InstructorID]			nvarchar(50)	NULL,
 		[LocationID]			nvarchar(50)	NULL,
-		[UserCapacity]			nvarchar(50)	NULL		DEFAULT '30',
+		[UserCapacity]			int				NULL		DEFAULT 30,
 		[IsOnlineOnly]			bit				NOT NULL	DEFAULT 0,
 		[SectionStartDate]		date			NOT NULL,
 		[SectionEndDate]		date			NOT NULL,
@@ -65,8 +63,10 @@ BEGIN
 		[CreatedAt]				datetime		NULL		DEFAULT GETDATE(),
 		[UpdatedAt]				datetime		NULL		DEFAULT GETDATE(),
 		[Active]				bit				NOT NULL	DEFAULT 1,
-
-		CONSTRAINT [pk_sectionid] PRIMARY KEY([SectionID] ASC)
+		
+		CONSTRAINT [pk_sectionid] PRIMARY KEY([SectionID] ASC),
+	CONSTRAINT [fk_course_courseid] FOREIGN KEY([CourseID])
+		REFERENCES [Course]([CourseID])
 	)
 END
 GO
@@ -97,10 +97,10 @@ BEGIN
 	VALUES
 	(
 		'Nvar-Sec1',
-		'Nvar-Course1',
+		100001,
 		'Nvar-Inst1',
 		'Nvar-Loc1',
-		'30',
+		30,
 		0,
 		'2026-02-02',
 		'2026-05-15',
@@ -139,10 +139,10 @@ BEGIN
 	VALUES
 	(
 		'Nvar-Sec2',
-		'Nvar-Course2',
+		100002,
 		NULL,
 		'Nvar-Loc2',
-		'25',
+		25,
 		1,
 		'2026-03-01',
 		'2026-06-01',
@@ -191,10 +191,10 @@ EXEC(N'
 ALTER PROCEDURE [dbo].[sp_insert_section]
 (
 	@SectionID				nvarchar(50),
-	@CourseID				nvarchar(50),
+	@CourseID				int,
 	@InstructorID			nvarchar(50) = NULL,
 	@LocationID				nvarchar(50) = NULL,
-	@UserCapacity			nvarchar(50) = NULL,
+	@UserCapacity			int,
 	@IsOnlineOnly			bit,
 	@SectionStartDate		date,
 	@SectionEndDate			date,
@@ -327,10 +327,10 @@ EXEC(N'
 ALTER PROCEDURE [dbo].[sp_update_section_by_id]
 (
 	@SectionID				nvarchar(50),
-	@CourseID				nvarchar(50),
+	@CourseID				int,
 	@InstructorID			nvarchar(50) = NULL,
 	@LocationID				nvarchar(50) = NULL,
-	@UserCapacity			nvarchar(50) = NULL,
+	@UserCapacity			int,
 	@IsOnlineOnly			bit,
 	@SectionStartDate		date,
 	@SectionEndDate			date,

@@ -4,9 +4,6 @@ GO
 USE [communityDb]
 GO
 
-print '' print '*** Beginning Hunter Jordan ***'
-GO
-
 /*
 <Summary>
 Creator:			Hunter Jordan
@@ -118,6 +115,7 @@ CREATE TABLE [dbo].[ItemType]
 	[ItemTypeID]				[nvarchar](150)	NOT NULL,
 	[Description]				[nvarchar](500)	NULL,
 	[Requirements]				[nvarchar](500)	NULL,
+	[Active]					[bit]			NOT NULL	DEFAULT 1,
 	
 	CONSTRAINT [pk_itemtype_itemtypeid] PRIMARY KEY ([ItemTypeID] ASC)
 )
@@ -236,7 +234,65 @@ CREATE TABLE [dbo].[TempLog]
 	CONSTRAINT [fk_templog_perishablelocationid] 
 		FOREIGN KEY ([PerishableLocationID]) REFERENCES [PerishableLocation]([PerishableLocationID]),
 	CONSTRAINT [fk_templog_userid] 
-		FOREIGN KEY ([UserID]) REFERENCES [dbo].[User]([UserID])
+		FOREIGN KEY ([UserID]) REFERENCES [User]([UserID])
 	
+)
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-02-16
+Summary:			Creation for AppointmentService
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-02-25
+What Was Changed:	Added Location, Audit, and Booking fields
+					Removed BookingMethods
+</Summary>
+*/
+print '' print '*** creating AppointmentService Table ***'
+GO
+CREATE TABLE [dbo].[AppointmentService]
+(
+	[AppointmentSlotID]			[int]				NOT NULL	IDENTITY(1,1),
+	[ProviderID]				[nvarchar](50)		NOT NULL,
+	[ServiceName]				[nvarchar](100)		NOT NULL,
+	[ServiceDescription]		[nvarchar](2000)	NOT NULL,
+	[SlotDate]					[date]				NOT NULL,
+	[SlotTime]					[time]				NOT NULL,
+	[DurationMinutes]			[int]				NOT NULL,
+	[ServiceType]				[nvarchar](100)		NOT NULL,
+	[Capacity]					[int]				NOT NULL,
+	[BookedCount]				[int]				NOT NULL,
+	[Status]					[nvarchar](50)		NOT NULL	DEFAULT 'Available',
+	[StreetAddress]				[nvarchar](500)		NOT NULL,
+	[City]						[nvarchar](100)		NOT NULL,
+	[State]						[nvarchar](50)		NOT NULL,
+	[ZipCode]					[nvarchar](15)		NOT NULL,
+	[Phone]						[nvarchar](15)		NULL,
+	[Email]						[nvarchar](250)		NULL,
+	[Website]					[nvarchar](250)		NULL,
+	[ServiceSpecialties]		[nvarchar](2000)	NOT NULL,
+	[Requirements]				[nvarchar](2000)	NOT NULL,
+	[BeforeInstructions]		[nvarchar](2000)	NOT NULL,
+	[DuringInstructions]		[nvarchar](2000)	NOT NULL,
+	[AfterInstructions]			[nvarchar](2000)	NOT NULL,
+	[OnlineBooking]				[bit]				NOT NULL	DEFAULT 0,
+	[PhoneCheckIn]				[bit]				NOT NULL	DEFAULT 0,
+	[OnlineQueueSystem]			[bit]				NOT NULL	DEFAULT 0,
+	[AdvanceNotice]				[nvarchar](500)		NOT NULL,
+	[SpecialRequirements]		[nvarchar](2000)	NULL,
+	[DeactivationReason]		[nvarchar](100)		NULL,
+	[DeactivationNotes]			[nvarchar](2000)	NULL,
+	[DeactivationTiming]		[nvarchar](50)		NULL,
+	[ModificationReason]		[nvarchar](2000)	NULL,
+	[Active]					[bit]				NOT NULL	DEFAULT 1,
+	[CreatedAt]					[datetime]			NOT NULL	DEFAULT GETDATE(),
+	[UpdatedAt]					[datetime]			NOT NULL	DEFAULT GETDATE(),
+	[DeactivatedAt]				[datetime]			NULL,
+
+	CONSTRAINT [pk_appointmentservice_appointmentslotid] PRIMARY KEY ([AppointmentSlotID]),
+	CONSTRAINT [fk_appointmentservice_userid] FOREIGN KEY ([ProviderID]) 
+		REFERENCES [ServiceProvider]([ProviderID]) ON UPDATE CASCADE
 )
 GO

@@ -1,0 +1,46 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/09/2026
+    Summary:        Displayed when an authenticated user attempts to access a resource
+                    they do not have the required role for. Mirrors the WPF "Authorization
+                    Error" MessageBox pattern (e.g., "Admin role required to manage bans").
+                    ASP.NET Core redirects here automatically when [Authorize(Roles = "...")]
+                    rejects an authenticated user.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/09/2026
+    What Was Changed: Initial Creation.
+*@
+@{
+    ViewData["Title"] = "Access Denied";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container d-flex justify-content-center align-items-start pt-5">
+    <div class="card shadow-sm text-center" style="width:100%; max-width:520px;
+                                                    border-top: 4px solid var(--crs-primary);">
+        <div class="card-body p-5">
+
+            <div style="width:72px; height:72px; background:var(--crs-accent);
+                        border-radius:50%; display:inline-flex;
+                        align-items:center; justify-content:center; margin-bottom:20px;">
+                <i class="bi bi-shield-x" style="font-size:32px; color:var(--crs-primary);"></i>
+            </div>
+
+            <h2 class="h4 mb-2" style="font-family:var(--font-heading); color:var(--crs-dark);">
+                Access Denied
+            </h2>
+
+            <p class="text-muted mb-4">
+                You don't have permission to view this page. This area requires a
+                different role. If you believe this is an error, please contact
+                your administrator.
+            </p>
+
+            <a asp-controller="Home" asp-action="Index" class="btn px-4"
+               style="background:var(--crs-primary); color:#fff; font-weight:600;">
+                <i class="bi bi-house-door me-1"></i> Return to Home
+            </a>
+
+        </div>
+    </div>
+</div>

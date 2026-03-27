@@ -10,7 +10,7 @@ What Was Changed: 	Added set activation and get service lists by activation
 */
 USE [communityDb]
 GO 
-print 'Creating Procedure sp_insert_servicelist'
+print'' print '*** Creating Procedure sp_insert_servicelist'
 GO
 /* 
 <summary>
@@ -79,7 +79,7 @@ GO
 
 
 
-print 'Creating Procedure sp_select_servicelists_by_active'
+print'' print '*** Creating Procedure sp_select_servicelists_by_active'
 GO
 
 /* 
@@ -108,7 +108,7 @@ GO
 
 
 
-print 'Creating Procedure sp_set_activation_servicelist'
+print'' print '*** Creating Procedure sp_set_activation_servicelist'
 GO
 /* 
 <summary>
@@ -135,7 +135,7 @@ END
 GO
 
 
-print 'Creating Procedure sp_select_servicelist_by_id'
+print'' print '*** Creating Procedure sp_select_servicelist_by_id'
 GO
 
 /* 
@@ -175,7 +175,7 @@ BEGIN
 END
 GO
 
-print 'Creating Procedure sp_update_servicelist'
+print'' print '*** Creating Procedure sp_update_servicelist'
 GO
 /* 
 <summary>
@@ -246,6 +246,45 @@ END
 GO
 
 
+
+print'' print '*** Creating Procedure sp_select_servicelists_by_activation_with_locations'
+GO
+/* 
+<summary>
+Creator: 			Emilia Keller
+Created: 			02/20/2026     
+Summary: 			Select all servicelists with locations by activation
+Last Updated By: 	Emilia Keller
+Last Updated: 		02/20/2026
+What Was Changed: 	Initial Creation
+</summary>
+*/
+CREATE PROCEDURE [dbo].[sp_select_servicelists_by_activation_with_locations]
+(
+	@Active 				[bit],
+	@GetLocations			[bit]
+)
+AS
+BEGIN
+	IF @GetLocations = 1
+	BEGIN
+		SELECT [ServiceListID], [ServiceName],[ServiceDescription], [ListingRequirements],
+		[WebsiteLink], [Email], [Phone],[GeneralAvailability], [City], [USState], [ZipCode], [Address]
+		FROM [ServiceList]
+		JOIN [Location] ON [ServiceList].[LocationID] = [Location].[LocationID]
+		WHERE [Active] = @Active
+		AND [ServiceList].[LocationID] IS NOT NULL
+	END
+	ELSE
+	BEGIN
+			SELECT [ServiceListID], [ServiceName],[ServiceDescription], [ListingRequirements],
+		[WebsiteLink], [Email], [Phone],[GeneralAvailability]
+			FROM [ServiceList]
+			WHERE [Active] = @Active
+			AND [ServiceList].[LocationID] IS NULL
+	END
+END
+GO
 
 print '' print ' Ending Emilia Keller '
 GO

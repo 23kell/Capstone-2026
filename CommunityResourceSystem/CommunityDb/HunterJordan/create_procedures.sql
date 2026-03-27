@@ -332,4 +332,454 @@ AS
 	END
 GO
 
-print '' print '*** Ending Hunter Jordan ***'
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-02-16
+Summary:			Returns fields used to display a 
+					card about an AppointmentService
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-02-16
+What Was Changed:	Initial Creation
+</Summary>
+*/
+print '' print '*** creating sp_select_appointment_service_by_provider_paginated ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_appointment_service_by_provider_paginated]
+(
+	@ProviderID			[nvarchar](50),
+	@Status				[nvarchar](50) = NULL,
+	@ServiceType		[nvarchar](100) = NULL,
+	@PageNumber			[int] = 1,
+	@PageSize			[int] = 20
+)
+AS
+	BEGIN	
+		SELECT	/*AppointmentServiceVM Fields*/
+				[AppointmentService].[AppointmentSlotID],
+				[AppointmentService].[ServiceName],
+				[ServiceProvider].[OrganizationName],
+				[AppointmentService].[ServiceDescription],
+				[AppointmentService].[SlotDate],
+				[AppointmentService].[SlotTime],
+				[AppointmentService].[StreetAddress],
+				[AppointmentService].[City],
+				[AppointmentService].[State],
+				[AppointmentService].[ZipCode],
+				[AppointmentService].[DurationMinutes],
+				[AppointmentService].[Status],
+				[AppointmentService].[Active],
+				
+				/*PaginatedList Components*/
+				COUNT([AppointmentSlotID]) OVER() AS TotalCount,
+				@PageNumber AS PageNumber, 
+				@PageSize AS PageSize,
+				CEILING(1.0 *  COUNT([AppointmentSlotID]) OVER() / @PageSize) AS TotalPages
+				
+		FROM	[AppointmentService] JOIN [ServiceProvider] 
+					ON [AppointmentService].[ProviderID] = [ServiceProvider].[ProviderID]
+		WHERE	[AppointmentService].[ProviderID] = @ProviderID
+			AND (@Status IS NULL OR [Status] = @Status)
+			AND (@ServiceType IS NULL OR [AppointmentService].[ServiceType] = @ServiceType)
+			
+		/*Pagination*/
+		ORDER BY [SlotDate] DESC
+		OFFSET	@PageSize * (@PageNumber - 1) ROWS
+		FETCH NEXT @PageSize ROWS ONLY;
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-02-16
+Summary:			Returns all distinct servicetypes
+					an appointment provider has
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-02-16
+What Was Changed:	Initial Creation
+</Summary>
+*/
+print '' print '*** creating sp_select_appointment_service_types_by_providerid ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_appointment_service_types_by_providerid]
+(
+	@ProviderID			[nvarchar](50)
+)
+AS
+	BEGIN	
+		SELECT DISTINCT	[ServiceType]
+		FROM			[AppointmentService]
+		WHERE			[ProviderID] = @ProviderID
+		ORDER BY		[ServiceType] DESC;
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-02-16
+Summary:			Returns all distinct servicetypes
+					an appointment provider has
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-02-16
+What Was Changed:	Initial Creation
+</Summary>
+*/
+print '' print '*** creating sp_select_appointment_service_statuses ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_appointment_service_statuses]
+AS
+	BEGIN	
+		SELECT DISTINCT	[Status]
+		FROM			[AppointmentService]
+		ORDER BY		[Status] DESC;
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-02-17
+Summary:			Returns all fields from AppointmentService
+					Where the IDs match
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-02-25
+What Was Changed:	Updated the select statement to return the new
+					Location, Audit, and Booking fields
+</Summary>
+*/
+print '' print '*** creating sp_select_appointment_service_by_id ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_appointment_service_by_id]
+(
+	@AppointmentSlotID	[int]
+)
+AS
+	BEGIN
+		SELECT	[AppointmentSlotID],
+				[ProviderID],
+				[ServiceName],
+				[ServiceDescription],
+				[SlotDate],
+				[SlotTime],
+				[DurationMinutes],
+				[ServiceType],
+				[Capacity],
+				[BookedCount],
+				[Status],
+				[StreetAddress],
+				[City],
+				[State],
+				[ZipCode],
+				[Phone],
+				[Email],
+				[Website],
+				[ServiceSpecialties],
+				[Requirements],
+				[BeforeInstructions],
+				[DuringInstructions],
+				[AfterInstructions],
+				[OnlineBooking],
+				[PhoneCheckIn],
+				[OnlineQueueSystem],
+				[AdvanceNotice],
+				[SpecialRequirements],
+				[DeactivationReason],
+				[DeactivationNotes],
+				[DeactivationTiming],
+				[ModificationReason],
+				[Active],
+				[CreatedAt],
+				[UpdatedAt],
+				[DeactivatedAt]
+		FROM 	[AppointmentService]
+		WHERE	[AppointmentSlotID] = @AppointmentSlotID;
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-02-17
+Summary:			Returns the AppointmentServices
+					that have the same service type,
+					are Available and the date hasn't past
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-02-17
+What Was Changed:	Initial Creation
+</Summary>
+*/
+print '' print '*** creating sp_select_related_appointment_services ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_related_appointment_services]
+(
+	@ServiceType		[nvarchar](100),
+	@AppointmentSlotID	[int]
+)
+AS
+	BEGIN
+		SELECT	[AppointmentService].[AppointmentSlotID],
+				[AppointmentService].[ServiceName],
+				[AppointmentService].[ServiceType],
+				[AppointmentService].[SlotDate],
+				[ServiceProvider].[OrganizationName]
+		FROM	[AppointmentService] JOIN [ServiceProvider] 
+					ON [AppointmentService].[ProviderID] = [ServiceProvider].[ProviderID]
+		WHERE	[Status] = 'Available'
+			AND [AppointmentService].[ServiceType] = @ServiceType
+			AND [SlotDate] >=  GETDATE()
+			AND	[AppointmentService].[Active] = 1
+			AND [AppointmentSlotID] != @AppointmentSlotID
+		ORDER BY [SlotDate] DESC
+		OFFSET 0 ROWS
+		FETCH NEXT 3 ROWS ONLY;
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-02-26
+Summary:			Returns all distinct servicetypes
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-02-26
+What Was Changed:	Initial Creation
+</Summary>
+*/
+print '' print '*** creating sp_select_appointment_service_types ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_appointment_service_types]
+AS
+	BEGIN
+		SELECT DISTINCT	[ServiceType]
+		FROM			[AppointmentService]
+		ORDER BY		[ServiceType] DESC;
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-02-27
+Summary:			Inserts a new Appointment Service to
+					AppointmentService
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-02-27
+What Was Changed:	Initial Creation
+</Summary>
+*/
+print '' print '*** creating sp_insert_appointment_service ***'
+GO
+CREATE PROCEDURE [dbo].[sp_insert_appointment_service]
+(
+	@ProviderID					[nvarchar](50),
+	@ServiceName				[nvarchar](100),
+	@ServiceDescription			[nvarchar](2000),
+	@SlotDate					[date],
+	@SlotTime					[time],
+	@DurationMinutes			[int],
+	@ServiceType				[nvarchar](100),
+	@Capacity					[int],
+	@BookedCount				[int],
+	@StreetAddress				[nvarchar](500),
+	@City						[nvarchar](100),
+	@State						[nvarchar](50),
+	@ZipCode					[nvarchar](15),
+	@Phone						[nvarchar](15),
+	@Email						[nvarchar](250),
+	@Website					[nvarchar](250),
+	@ServiceSpecialties			[nvarchar](2000),
+	@Requirements				[nvarchar](2000),
+	@BeforeInstructions			[nvarchar](2000),
+	@DuringInstructions			[nvarchar](2000),
+	@AfterInstructions			[nvarchar](2000),
+	@OnlineBooking				[bit],
+	@PhoneCheckIn				[bit],
+	@OnlineQueueSystem			[bit],
+	@AdvanceNotice				[nvarchar](500),
+	@SpecialRequirements		[nvarchar](2000)
+)
+AS
+	BEGIN
+		INSERT INTO	[AppointmentService]
+			([ProviderID],[ServiceName],[ServiceDescription],[SlotDate],[SlotTime],
+			 [DurationMinutes],[ServiceType],[Capacity],[BookedCount],[StreetAddress],
+			 [City],[State],[ZipCode],[Phone],[Email],
+			 [Website],[ServiceSpecialties],[Requirements],[BeforeInstructions],[DuringInstructions],
+			 [AfterInstructions],[OnlineBooking],[PhoneCheckIn],[OnlineQueueSystem],[AdvanceNotice],
+			 [SpecialRequirements],[DeactivationReason],[DeactivationNotes],[DeactivationTiming],[ModificationReason],
+			 [DeactivatedAt])
+		VALUES
+			(@ProviderID,@ServiceName,@ServiceDescription,@SlotDate,@SlotTime,
+			 @DurationMinutes,@ServiceType,@Capacity,@BookedCount,@StreetAddress,
+			 @City,@State,@ZipCode,@Phone,@Email,
+			 @Website,@ServiceSpecialties,@Requirements,@BeforeInstructions,@DuringInstructions,
+			 @AfterInstructions,@OnlineBooking,@PhoneCheckIn,@OnlineQueueSystem,@AdvanceNotice,
+			 @SpecialRequirements, NULL,NULL,NULL,NULL,NULL);
+		SELECT SCOPE_IDENTITY();
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-03-03
+Summary:			Updates an Appointment Service
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-03-03
+What Was Changed:	Initial Creation
+</Summary>
+*/
+print '' print '*** creating sp_update_appointment_service ***'
+GO
+CREATE PROCEDURE [dbo].[sp_update_appointment_service]
+(
+	@AppointmentSlotID		[int],
+	@ProviderID				[nvarchar](50),
+	@OldServiceName			[nvarchar](100),
+	@OldServiceType			[nvarchar](100),
+	@OldSlotDate				[date],
+	@OldSlotTime				[time],
+	
+	@NewServiceName				[nvarchar](100),
+	@NewServiceDescription		[nvarchar](2000),
+	@NewSlotDate				[date],
+	@NewSlotTime				[time],
+	@NewDurationMinutes			[int],
+	@NewServiceType				[nvarchar](100),
+	@NewCapacity				[int],
+	@NewBookedCount				[int],
+	@NewStatus					[nvarchar](50),
+	@NewStreetAddress			[nvarchar](500),
+	@NewCity					[nvarchar](100),
+	@NewState					[nvarchar](50),
+	@NewZipCode					[nvarchar](15),
+	@NewPhone					[nvarchar](15),
+	@NewEmail					[nvarchar](250),
+	@NewWebsite					[nvarchar](250),
+	@NewServiceSpecialties		[nvarchar](2000),
+	@NewRequirements			[nvarchar](2000),
+	@NewBeforeInstructions		[nvarchar](2000),
+	@NewDuringInstructions		[nvarchar](2000),
+	@NewAfterInstructions		[nvarchar](2000),
+	@NewOnlineBooking			[bit],
+	@NewPhoneCheckIn			[bit],
+	@NewOnlineQueueSystem		[bit],
+	@NewAdvanceNotice			[nvarchar](500),
+	@NewSpecialRequirements		[nvarchar](2000),
+	@NewModificationReason		[nvarchar](2000)
+)
+AS
+	BEGIN
+		UPDATE	[dbo].[AppointmentService]
+		SET		[ServiceName] = @NewServiceName,
+				[ServiceDescription]	 = @NewServiceDescription,
+				[SlotDate]				 = @NewSlotDate,
+				[SlotTime]				 = @NewSlotTime,
+				[DurationMinutes]		 = @NewDurationMinutes,
+				[ServiceType]			 = @NewServiceType,
+				[Capacity]				 = @NewCapacity,
+				[BookedCount]			 = @NewBookedCount,
+				[Status]				 = @NewStatus,
+				[StreetAddress]			 = @NewStreetAddress,
+				[City]					 = @NewCity,
+				[State]					 = @NewState,
+				[ZipCode]				 = @NewZipCode,
+				[Phone]					 = @NewPhone,
+				[Email]					 = @NewEmail,
+				[Website]				 = @NewWebsite,
+				[ServiceSpecialties]	 = @NewServiceSpecialties,
+				[Requirements]			 = @NewRequirements,
+				[BeforeInstructions]	 = @NewBeforeInstructions,
+				[DuringInstructions]	 = @NewDuringInstructions,
+				[AfterInstructions]		 = @NewAfterInstructions,
+				[OnlineBooking]			 = @NewOnlineBooking,
+				[PhoneCheckIn]			 = @NewPhoneCheckIn,
+				[OnlineQueueSystem]		 = @NewOnlineQueueSystem,
+				[AdvanceNotice]			 = @NewAdvanceNotice,
+				[SpecialRequirements]	 = @NewSpecialRequirements,
+				[ModificationReason]	 = @NewModificationReason,
+				[UpdatedAt]				 = GETDATE()
+		WHERE	[AppointmentSlotID] = @AppointmentSlotID
+			AND	[ProviderID] = @ProviderID
+			AND	[ServiceName] = @OldServiceName
+			AND	[ServiceType] = @OldServiceType
+			AND	[SlotDate] = @OldSlotDate
+			AND	[SlotTime] = @OldSlotTime
+			
+		RETURN @@ROWCOUNT;
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-03-03
+Summary:			Deactivates an Appointment Service
+					at the AppointmentSlotID
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-03-03
+What Was Changed:	Initial Creation
+</Summary>
+*/
+print '' print '*** creating sp_deactivate_appointment_service ***'
+GO
+CREATE PROCEDURE [dbo].[sp_deactivate_appointment_service]
+(
+	@AppointmentSlotID      [nvarchar](50),
+    @DeactivationReason     [nvarchar](100),
+    @DeactivationNotes      [nvarchar](2000)	= NULL,
+    @DeactivationTiming     [nvarchar](50)		= 'Immediate'
+)
+AS
+	BEGIN
+		UPDATE	[dbo].[AppointmentService]
+		SET		[Active] = 0,
+				[Status] = 'Inactive',
+				[DeactivationReason] = @DeactivationReason,
+				[DeactivationNotes] = @DeactivationNotes,
+				[DeactivationTiming] = @DeactivationTiming,
+				[DeactivatedAt] = GETDATE()
+		WHERE	[AppointmentSlotID] = @AppointmentSlotID
+			AND	[Active] = 1;
+			
+		RETURN @@ROWCOUNT;
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-03-03
+Summary:			Reactivates an Appointment Service
+					at the AppointmentSlotID
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-03-03
+What Was Changed:	Initial Creation
+</Summary>
+*/
+print '' print '*** creating sp_reactivate_appointment_service ***'
+GO
+CREATE PROCEDURE [dbo].[sp_reactivate_appointment_service]
+(
+	@AppointmentSlotID      [nvarchar](50)
+)
+AS
+	BEGIN
+		UPDATE	[dbo].[AppointmentService]
+		SET		[Active] = 1,
+				[Status] = 'Available',
+				[DeactivationReason] = NULL,
+				[DeactivationNotes] = NULL,
+				[DeactivationTiming] = NULL,
+				[DeactivatedAt] = NULL,
+				[UpdatedAt] = GETDATE()
+		WHERE	[AppointmentSlotID] = @AppointmentSlotID
+			AND	[Active] = 0;
+			
+		RETURN @@ROWCOUNT;
+	END
+GO
+
+print '' print 'End Hunter Jordan'

@@ -99,7 +99,8 @@ VALUES
 ('Manager', 'Resource Manager', 0),
 ('Guest', 'Guest User', 0),
 ('Banned', 'Banned User', 0),
-('Coordinator', 'Resource Coordinator', 0);
+('Coordinator', 'Resource Coordinator', 0),
+('Basic', 'Normal User', 0);
 GO
 
 print '' print '*** inserting sample UserRole records ***'

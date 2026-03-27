@@ -1,0 +1,286 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/07/2026
+    Summary:        MVC Razor view for the Service Provider detail page. Read-only view
+                    displaying full provider info. Model is the ServiceProvider domain
+                    object. Admin/Manager users see Edit and Deactivate/Activate buttons.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/07/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model DataDomain.ServiceProvider
+@{
+    ViewData["Title"] = Model?.OrganizationName ?? "Provider Detail";
+    ViewData["ActivePage"] = "ServiceProviders";
+    var isAdmin = User.IsInRole("Admin") || User.IsInRole("Manager");
+}
+
+@section Styles {
+    <style>
+        .detail-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .detail-section-header {
+            background: var(--crs-accent);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--crs-primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #C8E6EE;
+        }
+
+        .detail-section-body {
+            padding: 14px 18px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--crs-muted);
+            margin-bottom: 2px;
+        }
+
+        .field-value {
+            font-size: 14px;
+            color: var(--crs-dark);
+            margin-bottom: 12px;
+        }
+
+        .check-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            margin-right: 16px;
+        }
+
+        .bi-check-circle-fill {
+            color: #10B981;
+        }
+
+        .bi-x-circle-fill {
+            color: #EF4444;
+        }
+    </style>
+}
+
+@if (Model == null)
+{
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle me-2"></i>Provider not found.
+        <a asp-controller="ServiceProvider" asp-action="Index" class="ms-2">← Back to list</a>
+    </div>
+    return;
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="ServiceProvider" asp-action="Index">Service Providers</a></li>
+                <li class="breadcrumb-item active">@Model.OrganizationName</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">@Model.OrganizationName</h1>
+        <p class="page-subtitle">
+            <span class="px-2 py-1 rounded-pill fw-bold"
+                  style="font-size:11px;
+                         background:@(Model.Active ? "#D1FAE5" : "#FEE2E2");
+                         color:@(Model.Active ? "#065F46" : "#991B1B");">
+                <i class="bi bi-@(Model.Active ? "check-circle-fill" : "x-circle-fill") me-1"></i>
+                @(Model.Active ? "Active" : "Inactive")
+            </span>
+            <span class="ms-3" style="font-size:12.5px; color:var(--crs-muted);">ID: @Model.ProviderID</span>
+        </p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        @if (Model.ServiceType == "Walk-in")
+        {
+            <a asp-controller="WalkIn" asp-action="Index" asp-route-providerId="@Model.ProviderID"
+               class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-person-walking me-1"></i>Walk-in Periods
+            </a>
+        }
+        @if (isAdmin)
+        {
+            <a asp-controller="ServiceProvider" asp-action="Edit" asp-route-id="@Model.ProviderID"
+               class="btn btn-crs-outline btn-sm">
+                <i class="bi bi-pencil me-1"></i>Edit
+            </a>
+            <form asp-controller="ServiceProvider"
+                  asp-action="@(Model.Active ? "Deactivate" : "Activate")"
+                  asp-route-id="@Model.ProviderID"
+                  method="post"
+                  onsubmit="return confirm('@(Model.Active ? "Deactivate this provider?" : "Reactivate this provider?")')">
+                @Html.AntiForgeryToken()
+                <button type="submit"
+                        class="btn btn-sm @(Model.Active ? "btn-outline-danger" : "btn-outline-success")">
+                    <i class="bi bi-@(Model.Active ? "slash-circle" : "check-circle") me-1"></i>
+                    @(Model.Active ? "Deactivate" : "Reactivate")
+                </button>
+            </form>
+        }
+    </div>
+</div>
+
+<!-- Flash Messages -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-3">
+    <!-- Left Column -->
+    <div class="col-lg-7">
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-building"></i> Organization Information</div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="field-label">Contact Name</p>
+                        <p class="field-value">@Model.ContactName</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Service Type</p>
+                        <p class="field-value">
+                            <span style="background:var(--crs-accent); color:var(--crs-primary-dark);
+                                         font-size:12px; font-weight:600; padding:2px 8px; border-radius:10px;">
+                                @Model.ServiceType
+                            </span>
+                        </p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Email</p>
+                        <p class="field-value"><a href="mailto:@Model.Email">@Model.Email</a></p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Phone</p>
+                        <p class="field-value"><a href="tel:@Model.PhoneNumber">@Model.PhoneNumber</a></p>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Website))
+                    {
+                        <div class="col-12">
+                            <p class="field-label">Website</p>
+                            <p class="field-value">
+                                <a href="@Model.Website" target="_blank" rel="noopener noreferrer">
+                                    @Model.Website <i class="bi bi-box-arrow-up-right" style="font-size:11px;"></i>
+                                </a>
+                            </p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-geo-alt"></i> Location</div>
+            <div class="detail-section-body">
+                <p class="field-label">Street Address</p>
+                <p class="field-value">@Model.Address</p>
+                <div class="row">
+                    <div class="col-sm-4"><p class="field-label">City</p><p class="field-value">@Model.City</p></div>
+                    <div class="col-sm-4"><p class="field-label">State</p><p class="field-value">@Model.State</p></div>
+                    <div class="col-sm-4"><p class="field-label">Zip Code</p><p class="field-value">@Model.ZipCode</p></div>
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <div class="detail-section">
+                <div class="detail-section-header"><i class="bi bi-file-text"></i> Description</div>
+                <div class="detail-section-body">
+                    <p style="font-size:14px; line-height:1.6; margin:0;">@Model.Description</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-lg-5">
+        @if (!string.IsNullOrWhiteSpace(Model.OperatingHours))
+        {
+            <div class="detail-section">
+                <div class="detail-section-header"><i class="bi bi-clock"></i> Operating Hours</div>
+                <div class="detail-section-body">
+                    <p style="font-size:14px; white-space:pre-line; margin:0;">@Model.OperatingHours</p>
+                </div>
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.ServiceAreas))
+        {
+            <div class="detail-section">
+                <div class="detail-section-header"><i class="bi bi-list-check"></i> Service Areas</div>
+                <div class="detail-section-body">
+                    @foreach (var area in Model.ServiceAreas.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        <span class="badge bg-light text-dark border me-1 mb-1" style="font-size:12px;">@area.Trim()</span>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.EligibilityRequirements))
+        {
+            <div class="detail-section">
+                <div class="detail-section-header"><i class="bi bi-person-check"></i> Eligibility Requirements</div>
+                <div class="detail-section-body">
+                    @foreach (var req in Model.EligibilityRequirements.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        <div class="check-item mb-1"><i class="bi bi-check-circle-fill"></i> @req.Trim()</div>
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-door-open"></i> Access Methods</div>
+            <div class="detail-section-body">
+                <div class="check-item"><i class="bi bi-@(Model.OnlineBooking ? "check-circle-fill" : "x-circle-fill")"></i> Online Booking</div>
+                <div class="check-item"><i class="bi bi-@(Model.PhoneCheckIn ? "check-circle-fill" : "x-circle-fill")"></i> Phone Check-in</div>
+                <div class="check-item"><i class="bi bi-@(Model.OnlineQueueSystem ? "check-circle-fill" : "x-circle-fill")"></i> Online Queue</div>
+                @if (!string.IsNullOrWhiteSpace(Model.RecommendedArrivalWindow))
+                {
+                    <p class="field-label mt-3">Recommended Arrival</p>
+                    <p class="field-value">@Model.RecommendedArrivalWindow</p>
+                }
+            </div>
+        </div>
+
+        @if (isAdmin)
+        {
+            <div class="detail-section">
+                <div class="detail-section-header"><i class="bi bi-info-circle"></i> Record Info</div>
+                <div class="detail-section-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <p class="field-label">Created</p>
+                            <p class="field-value" style="font-size:12.5px;">@Model.CreatedAt.ToString("MM/dd/yyyy")</p>
+                        </div>
+                        <div class="col-6">
+                            <p class="field-label">Last Updated</p>
+                            <p class="field-value" style="font-size:12.5px;">@Model.UpdatedAt.ToString("MM/dd/yyyy")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

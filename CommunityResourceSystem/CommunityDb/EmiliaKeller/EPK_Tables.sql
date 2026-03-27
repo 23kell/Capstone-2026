@@ -11,10 +11,10 @@ Last Updated: 		01/27/2026
 What Was Changed: 	Initial Creation
 </summary>
 */
-print '' print ' Beginning Emilia Keller '
+print'' print '*** Beginning Emilia Keller '
 GO
 
-print 'Creating Location Table'
+print'' print '*** Creating Location Table'
 
 CREATE TABLE [dbo].[Location] (
 	[LocationID]			[int] IDENTITY(10000, 1) 		NOT NULL,
@@ -37,7 +37,7 @@ Last Updated: 		01/30/2026
 What Was Changed: 	Removed unneeded field RedirectLink
 </summary>
 */ 
-print 'Creating ServiceList Table'
+print'' print '*** Creating ServiceList Table'
 GO
 
 CREATE TABLE [dbo].[ServiceList] (

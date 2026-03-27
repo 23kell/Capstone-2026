@@ -47,8 +47,10 @@
                 BorderThickness="0,1" Padding="15,10">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
                             </Grid.ColumnDefinitions>
 
                             <TextBox x:Name="txtSearch" Grid.Column="0" 
@@ -56,11 +58,24 @@
                          FontSize="14" Padding="10,0"
                          Text="Search by name..."
                          Foreground="Gray" GotFocus="txtSearch_GotFocus" LostFocus="txtSearch_LostFocus"/>
+                            
                             <Button x:Name="btnSearch" Grid.Column="1" 
                         Content="🔍 Search" Width="120" Height="35" 
                         Margin="10,0,0,0"
                         Background="#4682B4" Foreground="White"
                         FontWeight="Bold" Click="btnSearch_Click"/>
+                            
+                            <Button x:Name="btnAddItem" Grid.Column="2" 
+                        Content="Add Item" 
+                        Margin="10,0,0,0"
+                        Background="Green" Foreground="White"
+                        FontWeight="Bold" Click="btnAddItem_Click" />
+
+                            <Button x:Name="btnViewEditDeactivateItemDetail" Grid.Column="3" 
+                        Content="View/Edit Item"  
+                        Margin="10,0,0,0"
+                        Background="DarkSlateBlue" Foreground="White"
+                        FontWeight="Bold" Click="btnViewEditDeactivateItemDetail_Click"  />
                         </Grid>
                     </Border>
                     <!-- Filter Controls -->

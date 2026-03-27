@@ -1,0 +1,94 @@
+﻿// Creator:        Edward McKeown
+// Created:        03/09/2026
+// Summary:        Application entry point for the CRS ASP.NET Core MVC web application.
+//                 Configures cookie-based authentication using the CRS UserManager/UserAccessor
+//                 (ADO.NET / SQL Server) instead of ASP.NET Core Identity. The cookie auth
+//                 scheme mirrors the WPF redirect-after-login pattern: protected actions
+//                 automatically append ?returnUrl=... and the AccountController honors it
+//                 after a successful CRS login.
+// Last Updated By: Edward McKeown
+// Last Updated:    03/09/2026
+// What Was Changed: Replaced ASP.NET Core Identity with CRS cookie auth. Added session
+//                   middleware. Registered IUserManager, IWalkInPeriodManager, and
+//                   IServiceProviderManager for DI. Added UseAuthentication() to pipeline.
+
+using LogicLayer;
+using LogicLayerInterfaces;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
+namespace CommunityResourceWeb
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            // ── MVC + Razor Pages ─────────────────────────────────────────────
+            builder.Services.AddControllersWithViews();
+            builder.Services.AddRazorPages();
+
+            // ── Session (used for optional UserVM caching) ────────────────────
+            builder.Services.AddDistributedMemoryCache();
+            builder.Services.AddSession(options =>
+            {
+                options.IdleTimeout = TimeSpan.FromHours(8);
+                options.Cookie.HttpOnly = true;
+                options.Cookie.IsEssential = true;
+            });
+
+            // ── CRS Cookie Authentication ─────────────────────────────────────
+            //   Mirrors the WPF redirect-after-login pattern:
+            //   [Authorize] on a controller action → redirect to /Account/Login?returnUrl=...
+            //   After successful login → AccountController redirects back to returnUrl.
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+                .AddCookie(options =>
+                {
+                    options.LoginPath = "/Account/Login";
+                    options.LogoutPath = "/Account/Logout";
+                    options.AccessDeniedPath = "/Account/AccessDenied";
+                    options.SlidingExpiration = true;
+                    options.ExpireTimeSpan = TimeSpan.FromHours(8);
+                    options.Cookie.HttpOnly = true;
+                    options.Cookie.SameSite = SameSiteMode.Lax;
+                });
+
+            // ── CRS Logic Layer Services ──────────────────────────────────────
+            builder.Services.AddScoped<IUserManager, UserManager>();
+            builder.Services.AddScoped<IServiceProviderManager, ServiceProviderManager>();
+            builder.Services.AddScoped<IWalkInPeriodManager, WalkInPeriodManager>();
+
+            // ─────────────────────────────────────────────────────────────────
+            var app = builder.Build();
+
+            // ── HTTP Pipeline ─────────────────────────────────────────────────
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+            else
+            {
+                app.UseExceptionHandler("/Home/Error");
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            app.UseStaticFiles();
+
+            app.UseRouting();
+
+            app.UseSession();
+
+            // UseAuthentication MUST come before UseAuthorization
+            app.UseAuthentication();
+            app.UseAuthorization();
+
+            app.MapControllerRoute(
+                name: "default",
+                pattern: "{controller=Home}/{action=Index}/{id?}");
+            app.MapRazorPages();
+
+            app.Run();
+        }
+    }
+}
