@@ -5,6 +5,9 @@
 /// Last Updated By: Mouftaou Orou Dramani
 /// Last Updated: 01/29/2026
 /// What Was Changed: Initial Creation
+/// Last Updated By: Celeste Brammer
+/// Last Updated: 03/13/2026
+/// What Was Changed: Added tests for the GetRequestsByVolunteerID and CancelRequestSignup methods
 /// </summary>
 
 using LogicLayer;
@@ -367,6 +370,78 @@ namespace LogicLayerTests
         {
             Assert.ThrowsException<ArgumentNullException>(() =>
                 _requestManager.UpdateRequest(null!));
+        }
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Tests that GetRequestsByVolunteerID returns a list
+        ///          of requests with the supplied volunteer id assigned
+        ///          to them
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        [TestMethod]
+        public void TestGetRequestsByVolunteerIDReturnsCorrectList()
+        {
+            int volunteerId = 1000000;
+            int expectedCount = 1;
+            List<Request> actualList = _requestManager.GetRequestsByVolunteerID(volunteerId);
+            Assert.AreEqual(expectedCount, actualList.Count);
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Tests that GetRequestsByVolunteerID returns an empty
+        ///          list when no requests match the supplied volunteer id
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        [TestMethod]
+        public void TestGetRequestsByVolunteerIDReturnsEmptyListWithInvalidID()
+        {
+            int volunteerId = 0;
+            int expectedCount = 0;
+            List<Request> actualList = _requestManager.GetRequestsByVolunteerID(volunteerId);
+            Assert.AreEqual(expectedCount, actualList.Count);
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Tests that CancelRequestSignup returns true
+        ///          when the request id matches a request in the data
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        [TestMethod]
+        public void TestCancelRequestSignupReturnsTrueWithValidRequestID()
+        {
+            int requestId = 100000;
+            bool expected = true;
+            bool actual = _requestManager.CancelRequestSignup(requestId);
+            Assert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Tests that CancelRequestSignup returns false
+        ///          when the request id matches no requests in the data
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        [TestMethod]
+        public void TestCancelRequestSignupReturnsFalseWhenRequestIDNotFound()
+        {
+            int requestId = 0;
+            bool expected = false;
+            bool actual = _requestManager.CancelRequestSignup(requestId);
+            Assert.AreEqual(expected, actual);
         }
     }
 }

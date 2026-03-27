@@ -72,9 +72,18 @@ namespace DataAccessInterfaces
         /// Last Updated: 2026-02-12
         /// What Was Changed: Added Comments
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
         Course GetCourseByID(int id);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03-12
+        /// Summary: Uses the unique course ID to search 
+        ///     the database and return that course's view model details
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-12
+        /// What Was Changed: Added Comments
+        /// </summary>
+        CourseVM GetCourseVMByID(int id);
 
         /// <summary>
         /// Creator: Cameron Bredberg
@@ -122,5 +131,24 @@ namespace DataAccessInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         int ReactivateCourseByID(int id);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03-10
+        /// Summary: returns a view model list of all courses
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-10
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<CourseVM> GetAllCoursesVM();
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-22
+        /// Summary: returns a view model list of courses which includes organization name
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-22
+        /// </summary>
+        public List<CourseVM> GetAllActiveCoursesViewModel();
     }
 }

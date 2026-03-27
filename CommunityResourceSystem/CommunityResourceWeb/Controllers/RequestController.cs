@@ -1,0 +1,179 @@
+﻿using LogicLayerInterfaces;
+using LogicLayer;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.IdentityModel.Tokens;
+using DataDomain;
+
+namespace CommunityResourceWeb.Controllers
+{
+    /// <summary>
+    /// Creator: Celeste Brammer
+    /// Created: 03/24/2026
+    /// Summary: Controller for handling Request objects
+    /// Last Updated By: Celeste Brammer
+    /// Last Updated: 03/24/2026
+    /// What Was Changed: Initial creation
+    /// </summary>
+    [Authorize]
+    public class RequestController : Controller
+    {
+        IRequestManager _requestManager;
+        IVolunteerManager _volunteerManager;
+
+        public RequestController()
+        {
+            _requestManager = new RequestManager();
+            _volunteerManager = new VolunteerManager();
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/24/2026
+        /// Summary: Shows a list of requests a user has accepted
+        ///          Route of request/acceptedrequest
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/24/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        [HttpGet]
+        [Authorize(Roles = "Admin,Volunteer")]
+        public ActionResult AcceptedRequests()
+        {
+            var userID = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+            try
+            {
+                var volunteer = _volunteerManager.GetVolunteerByUserID(userID);
+                List<Request> requests = new List<Request>();
+                if (volunteer != null)
+                {
+                    requests = _requestManager.GetRequestsByVolunteerID(volunteer.VolunteerID);
+                }
+                return View("~/Views/Pages/Request/AcceptedRequests.cshtml", requests);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Exception = ex;
+                return RedirectToAction("Error", "Home");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/26/2026
+        /// Summary: Shows a filtered list based on search term
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        [HttpGet]
+        [Authorize(Roles = "Admin,Volunteer")]
+        public ActionResult SearchAcceptedRequests(string searchText)
+        {
+            if (searchText.IsNullOrEmpty())
+            {
+                return RedirectToAction(nameof(AcceptedRequests));
+            }
+            var search = searchText.ToLower();
+            var userID = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+            try
+            {
+                var volunteer = _volunteerManager.GetVolunteerByUserID(userID);
+                List<Request> requests = new List<Request>();
+                if (volunteer != null)
+                {
+                    requests = _requestManager.GetRequestsByVolunteerID(volunteer.VolunteerID);
+                }
+                var filteredRequests = requests.Where(r =>
+                    (r.RequestDescription ?? "").ToLower().Contains(search) ||
+                    (r.RequestTypeID ?? "").ToLower().Contains(search) ||
+                    (r.StartAddress ?? "").ToLower().Contains(search)
+                ).ToList();
+                ViewBag.SearchText = searchText;
+                return View("~/Views/Pages/Request/AcceptedRequests.cshtml", filteredRequests);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Exception = ex;
+                return RedirectToAction("Error", "Home");
+            }
+        }
+
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/24/2026
+        /// Summary: Shows details of a user's accepted request
+        ///          Route of request/acceptedrequestdetails/{requestId}
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/24/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        [HttpGet]
+        [Authorize(Roles = "Admin,Volunteer")]
+        public ActionResult AcceptedRequestDetails(int id)
+        {
+            var userID = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+            try
+            {
+                var request = _requestManager.GetRequestDetails(id);
+                var volunteer = _volunteerManager.GetVolunteerByUserID(userID);
+                // if user has not accepted this request, kick them back to the list
+                if (request.VolunteerID != volunteer.VolunteerID)
+                {
+                    return RedirectToAction(nameof(AcceptedRequests));
+                }
+                return View("~/Views/Pages/Request/AcceptedRequestDetails.cshtml", request);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Exception = ex;
+                return RedirectToAction("Error", "Home");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/24/2026
+        /// Summary: Retracts a user's signup and sends them to the
+        ///          AcceptedRequests controller
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/24/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        [HttpPost]
+        [Authorize(Roles = "Admin,Volunteer")]
+        public ActionResult RetractSignup(int id)
+        {
+            var userID = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+            try
+            {
+                var request = _requestManager.GetRequestDetails(id);
+                var volunteer = _volunteerManager.GetVolunteerByUserID(userID);
+                // if user has not accepted this request, don't let them cancel it
+                if (request.VolunteerID != volunteer.VolunteerID)
+                {
+                    return RedirectToAction(nameof(AcceptedRequests));
+                }
+
+                if (_requestManager.CancelRequestSignup(id))
+                {
+                    TempData["SuccessMessage"] = "Successfully retracted your request assignment!";
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = "Failed to retract your request assignment";
+                }
+                return RedirectToAction(nameof(AcceptedRequests));
+
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Exception = ex;
+                return RedirectToAction("Error", "Home");
+            }
+        }
+    }
+}

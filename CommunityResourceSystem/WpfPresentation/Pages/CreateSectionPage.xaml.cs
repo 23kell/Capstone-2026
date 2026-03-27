@@ -2,7 +2,7 @@
 using DataDomain;
 using LogicLayer;
 using LogicLayer;
-using LogicLayerInterfaces.Managers;
+using LogicLayerInterfaces;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
@@ -74,7 +74,7 @@ namespace WpfPresentation.Pages
                 SectionRequest request = new SectionRequest();
 
                 // text fields
-                request.CourseId = txtCourseId.Text;
+                request.CourseId = Int32.Parse(txtCourseId.Text);
                 request.SectionSummary = txtSectionSummary.Text;
                 request.SectionDetails = txtSectionDetails.Text;
 
@@ -183,7 +183,7 @@ namespace WpfPresentation.Pages
 
             _sectionToEdit = section;
 
-            txtCourseId.Text = section.CourseId;
+            txtCourseId.Text = section.CourseId.ToString();
             txtSectionSummary.Text = section.SectionSummary;
             txtSectionDetails.Text = section.SectionDetails;
 
