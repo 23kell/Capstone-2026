@@ -173,6 +173,7 @@
                 <MenuItem x:Name="mnuShipment" Header="Shipments" Click="mnuShipment_Click" />
                 <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="View All Service Provider Restrictions" Click="mnuViewAllProviderRestrictions_Click" />
                 <MenuItem x:Name="mnuAdminPanelPage" Header="Manage Admin Panel" Click="mnuAdminPanelPage_Click" />
+                <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>

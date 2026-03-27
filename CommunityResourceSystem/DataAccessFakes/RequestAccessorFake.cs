@@ -5,6 +5,9 @@
 /// Last Updated By: Mouftaou Orou Dramani
 /// Last Updated: 02/05/2026
 /// What Was Changed: Add the View all requests feature.
+/// Last Updated By: Celeste Brammer
+/// Last Updated: 03/13/2026
+/// What Was Changed: Added the SelectRequestsByVolunteerID and RetractVolunteerRequestSignup methods
 /// </summary>
 
 using System;
@@ -212,6 +215,53 @@ namespace DataAccessFakes
             return _requests.Where(r => r.Active).OrderByDescending(r => r.DateCreated).ToList();
         }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Returns all Requests with the specified VolunteerID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public List<Request> SelectRequestsByVolunteerID(int volunteerID)
+        {
+            List<Request> requests = new List<Request>();
+
+            foreach (var r in _requests)
+            {
+                if(r.VolunteerID == volunteerID)
+                {
+                    requests.Add(r);
+                }
+            }
+
+            return requests;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Retracts a Volunteer's signup by changing the VolunteerID to 0
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public int RetractVolunteerRequestSignup(int requestID)
+        {
+            int rows = 0;
+
+            for (int i = 0; i < _requests.Count; i++)
+            {
+                if (_requests[i].RequestID == requestID)
+                {
+                    _requests[i].VolunteerID = 0;
+                    rows++;
+                    break;
+                }
+            }
+
+            return rows;
+        }
     }
 
 }

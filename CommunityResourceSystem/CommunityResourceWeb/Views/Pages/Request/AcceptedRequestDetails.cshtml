@@ -1,0 +1,132 @@
+﻿@model DataDomain.Request
+
+@{
+    ViewData["Title"] = "Accepted Requests";
+    ViewData["ActivePage"] = "AcceptedRequests";
+}
+@section Styles {
+    <style>
+        .detail-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .detail-section-header {
+            background: var(--crs-accent);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--crs-primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #C8E6EE;
+        }
+
+        .detail-section-body {
+            padding: 14px 18px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--crs-muted);
+            margin-bottom: 2px;
+        }
+
+        .field-value {
+            font-size: 14px;
+            color: var(--crs-dark);
+            margin-bottom: 12px;
+        }
+
+        .check-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            margin-right: 16px;
+        }
+
+        .bi-check-circle-fill {
+            color: #10B981;
+        }
+
+        .bi-x-circle-fill {
+            color: #EF4444;
+        }
+
+        .card-footer-row {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+    </style>
+}
+<div class="page-header">
+    <h1 class="page-title">
+        Request Details
+    </h1>
+</div>
+
+
+<div class="col-lg-7">
+    <div class="detail-section">
+        <div class="detail-section-body">
+            <div class="row">
+                <div class="col-sm-6">
+                    <p class="field-label">Request Type</p>
+                    <p class="field-value">
+                        <span style="background:var(--crs-accent); color:var(--crs-primary-dark);
+                                         font-size:12px; font-weight:600; padding:2px 8px; border-radius:10px;">
+                            @Model.RequestTypeID
+                        </span>
+                    </p>
+                </div>
+                    <div>
+                        <p class="field-label">Description</p>
+                        <p class="field-value">@Model.RequestDescription</p>
+                    </div>
+                <div class="col-sm-6">
+                    <p class="field-label">Start Time</p>
+                    <p class="field-value">@Model.StartDateTime.ToShortDateString() @Model.StartDateTime.ToShortTimeString()</p>
+                    <p class="field-label">Starting Address</p>
+                    <p class="field-value">@Model.StartAddress</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="field-label">End Time</p>
+                    <p class="field-value">@Model.EndDateTime.ToShortDateString() @Model.EndDateTime.ToShortTimeString()</p>
+                    <p class="field-label">Ending Address</p>
+                    <p class="field-value">@Model.EndAddress</p>
+                </div>
+                <div class="card-footer-row">
+                    <a asp-action="AcceptedRequests"
+                       class="btn btn-crs-outline btn-lg">
+                        Back to List
+                    </a>
+                    <form asp-controller="Request" asp-action="RetractSignup" asp-route-id="@Model.RequestID"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to retract your assignment?\nThis action cannot be undone!')">
+
+                        @Html.AntiForgeryToken()
+                        <button type="submit"
+                                class="btn btn-lg btn-outline-danger">
+                            <i class="bi bi-slash-circle me-1"></i>
+                            Cancel
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

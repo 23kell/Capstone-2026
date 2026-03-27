@@ -90,6 +90,9 @@ sqlcmd -S localhost -E -i EthanThompson\UC-GRP-39.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i CelesteBrammer\create_update_referral_record.sql
+REM Celeste Brammer DB Additions: Latest 2026-02-13
+sqlcmd -S localhost -E -i CelesteBrammer\view_and_retract_from_accepted_requests.sql
+
 echo .
 echo if no error messages appear, the db was created 
 echo but you should still check for yourself

@@ -5,6 +5,9 @@
 /// Last Updated By: Mouftaou Orou Dramani
 /// Last Updated: 01/29/2026
 /// What Was Changed: Initial Creation
+/// Last Updated By: Celeste Brammer
+/// Last Updated: 03/13/2026
+/// What Was Changed: Added tests for the GetRequestsByVolunteerID and CancelRequestSignup methods
 /// </summary>
 
 using LogicLayer;
@@ -367,6 +370,41 @@ namespace LogicLayerTests
         {
             Assert.ThrowsException<ArgumentNullException>(() =>
                 _requestManager.UpdateRequest(null!));
+        }
+
+        [TestMethod]
+        public void TestGetRequestsByVolunteerIDReturnsCorrectList()
+        {
+            int volunteerId = 1000000;
+            int expectedCount = 1;
+            List<Request> actualList = _requestManager.GetRequestsByVolunteerID(volunteerId);
+            Assert.AreEqual(expectedCount, actualList.Count);
+        }
+
+        [TestMethod]
+        public void TestGetRequestsByVolunteerIDReturnsEmptyListWithInvalidID()
+        {
+            int volunteerId = 0;
+            int expectedCount = 0;
+            List<Request> actualList = _requestManager.GetRequestsByVolunteerID(volunteerId);
+            Assert.AreEqual(expectedCount, actualList.Count);
+        }
+
+        [TestMethod]
+        public void TestCancelRequestSignupReturnsTrueWithValidRequestID()
+        {
+            int requestId = 100000;
+            bool expected = true;
+            bool actual = _requestManager.CancelRequestSignup(requestId);
+            Assert.AreEqual(expected, actual);
+        }
+        [TestMethod]
+        public void TestCancelRequestSignupReturnsFalseWhenRequestIDNotFound()
+        {
+            int requestId = 0;
+            bool expected = false;
+            bool actual = _requestManager.CancelRequestSignup(requestId);
+            Assert.AreEqual(expected, actual);
         }
     }
 }

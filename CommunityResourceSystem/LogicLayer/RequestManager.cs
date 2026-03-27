@@ -7,6 +7,9 @@ using DataAccessLayer;
 /// Last Updated By: Mouftaou Orou Dramani
 /// Last Updated: 02/05/2026
 /// What Was Changed: Add the View all requests feature.
+/// Last Updated By: Celeste Brammer
+/// Last Updated: 03/13/2026
+/// What Was Changed: Added the GetRequestsByVolunteerID and CancelRequestSignup methods
 /// </summary>
 using DataDomain;
 using LogicLayerInterfaces;
@@ -303,7 +306,54 @@ namespace LogicLayer
                 throw new ArgumentException("End date/time must be after Start date/time.");
         }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Returns all Requests with the specified VolunteerID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public List<Request> GetRequestsByVolunteerID(int volunteerID)
+        {
+            List<Request> requests = new List<Request>();
 
+            try
+            {
+                requests = _requestAccessor.SelectRequestsByVolunteerID(volunteerID);
+            }
+            catch (Exception ex)
+            {
 
+                throw new ApplicationException("Request retrieval failed.", ex);
+            }
+
+            return requests;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Retracts a Volunteer's signup by changing the VolunteerID to 0
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public bool CancelRequestSignup(int requestID)
+        {
+            bool success = false;
+
+            try
+            {
+                success = 1 == _requestAccessor.RetractVolunteerRequestSignup(requestID);
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Failed to cancel signup.", ex);
+            }
+
+            return success;
+        }
     }
 }

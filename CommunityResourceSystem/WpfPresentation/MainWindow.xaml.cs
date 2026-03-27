@@ -16,6 +16,7 @@ using WpfPresentation.Features.DonationRequest;
 using WpfPresentation.Features.MODULE;
 using WpfPresentation.Pages;
 using WpfPresentation.Controls;
+using System.Security.Authentication;
 
 namespace WpfPresentation
 {
@@ -40,6 +41,7 @@ namespace WpfPresentation
         private IDonationManager _donationManager;
         private IAnnouncementManager _announcementManager;
         private IProviderRestrictionManager _providerRestrictionManager;
+        private IVolunteerManager _volunteerManager;
 
         /// <summary>
         /// Creator: Edward McKeown
@@ -64,6 +66,7 @@ namespace WpfPresentation
             _userManager = new UserManager();
             _announcementManager = new AnnouncementManager();
             _providerRestrictionManager = new ProviderRestrictionManager();
+            _volunteerManager = new VolunteerManager();
             InitializeComponent();
         }
 
@@ -1745,6 +1748,64 @@ namespace WpfPresentation
 
             List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
             FeatureFrame.Navigate(new CreateAppointmentServicePage(providers[0].ProviderID));
+        }
+
+        /// <summary>
+        /// Creator:			Celeste Brammer
+        /// Created:			3/25/2026
+        /// Summary:			Navigates user to view their accepted requests, only if the user
+        ///                     is a volunteer
+        /// Last Updated By:	Celeste Brammer
+        /// Last Updated:		3/25/2026
+        /// What Was Changed:	Initial creation
+        /// </summary>
+        private void mnuAcceptedRequestList_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view accepted requests.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    try
+                    {
+                        var volunteer = _volunteerManager.GetVolunteerByUserID(_accessToken.UserID);
+                        return new ViewAcceptedRequestList(_accessToken, volunteer);
+                    }
+                    catch (AuthenticationException ex)
+                    {
+                        MessageBox.Show("You must be a volunteer to view this page");
+                        return new HomePage(_accessToken);
+                    }
+                    catch (Exception ex)
+                    {
+                        if(ex.InnerException != null)
+                        {
+                            MessageBox.Show(ex.Message + "\n\n" + ex.InnerException.Message);
+                        }
+                        else
+                        {
+                            MessageBox.Show(ex.Message);
+                        }
+                        return new HomePage(_accessToken);
+                    }
+                });
+                return;
+            }
+
+            try
+            {
+                var volunteer = _volunteerManager.GetVolunteerByUserID(_accessToken.UserID);
+                FeatureFrame.Navigate(new ViewAcceptedRequestList(_accessToken, volunteer));
+            }
+            catch (AuthenticationException ex)
+            {
+                MessageBox.Show("You must be a volunteer to view this page");
+                FeatureFrame.Navigate(new HomePage(_accessToken));
+            }
         }
     }
 }

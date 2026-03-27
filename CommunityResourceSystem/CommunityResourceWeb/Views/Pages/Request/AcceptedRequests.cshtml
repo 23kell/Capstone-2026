@@ -1,0 +1,158 @@
+﻿@model IEnumerable<DataDomain.Request>
+
+@{
+    ViewData["Title"] = "Accepted Requests";
+    ViewData["ActivePage"] = "AcceptedRequests";
+}
+@section Styles {
+    <style>
+        .provider-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            transition: box-shadow 0.15s, border-color 0.15s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .provider-card:hover {
+                box-shadow: 0 4px 12px rgba(74,144,164,0.15);
+                border-color: var(--crs-primary-light);
+            }
+
+
+        .meta-row {
+            font-size: 12.5px;
+            color: var(--crs-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .meta-row i {
+                color: var(--crs-primary);
+            }
+
+        .card-footer-row {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--crs-muted);
+        }
+
+            .no-results i {
+                font-size: 40px;
+                color: #CBD5E0;
+                display: block;
+                margin-bottom: 10px;
+            }
+
+        .search-bar-button-div{
+            padding: 1em 0;
+        }
+
+        textarea{
+            word-wrap: normal;
+        }
+    </style>
+}
+<div class="page-header">
+    <div>
+        <h1 class="page-title">
+            Accepted Requests
+        </h1>
+        <p class="page-subtitle">View the list of requests you have accepted.</p>
+    </div>
+</div>
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <form asp-controller="Request" asp-action="SearchAcceptedRequests" method="get">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" style="font-size:12px;">Search</label>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="searchText" value="@(ViewBag.SearchText != null ? ViewBag.SearchText : "")"
+                    class="form-control" placeholder="Search by description, type, or address..." />
+                </div>
+            <div class="col-md-2 d-flex gap-2 search-bar-button-div">
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100">Filter</button>
+                    <a asp-controller="Request" asp-action="AcceptedRequests"
+                   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+            </div>
+            </div>
+        </div>
+    </form>
+</div>
+@if (Model.Any())
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        @foreach (var r in Model)
+        {
+            <div class="col">
+                <div class="provider-card">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <span class="px-2 py-1 rounded-pill fw-bold"
+                              style="font-size:10px; white-space:nowrap;
+                                                     background:@(r.Active ? "#D1FAE5" : "#FEE2E2");
+                                                     color:@(r.Active ? "#065F46" : "#991B1B");">
+                            @(r.Active ? "Active" : "Inactive")
+                        </span>
+                    </div>
+
+                    <div class="meta-row">@r.RequestDescription</div>
+                    <div class="meta-row">@r.StartDateTime.ToShortDateString() @r.StartDateTime.ToShortTimeString()</div>
+                    <div class="meta-row"><i class="bi bi-geo-alt"></i> @r.StartAddress</div>
+
+                    <div class="card-footer-row">
+                        <span style="font-size:11px; color:#9EAAB5;">ID: @r.RequestID</span>
+                        <a asp-controller="Request" asp-action="AcceptedRequestDetails"
+                           asp-route-id="@r.RequestID"
+                           class="btn btn-crs-outline btn-sm">
+                            <i class="bi bi-eye me-1"></i>View Details
+                        </a>
+                        <form asp-controller="Request" asp-action="RetractSignup" asp-route-id="@r.RequestID"
+                            method="post"
+                            onsubmit="return confirm('Are you sure you want to retract your assignment?\nThis action cannot be undone!')">
+
+                               @Html.AntiForgeryToken()
+                               <button type="submit"
+                                       class="btn btn-sm btn-outline-danger">
+                                   <i class="bi bi-slash-circle me-1"></i>
+                                   Cancel
+                               </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="no-results">
+        <p class="fw-semibold mb-1">No requests found.</p>
+        <p style="font-size:13px;">If you signed up for requests, try adjusting your filters or search terms to see them.</p>
+    </div>
+}
