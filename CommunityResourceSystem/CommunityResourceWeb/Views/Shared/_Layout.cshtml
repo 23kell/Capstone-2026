@@ -221,7 +221,13 @@
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Volunteers" ? "active" : "")">
                 <i class="bi bi-hand-thumbs-up"></i> Volunteering
             </a>
+            <!-- ── Temp Dev Access ─────────────────────────────────────────── -->
+            <span class="nav-section-label">Dev Access</span>
 
+            <a asp-controller="ServiceList" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Service List" ? "active" : "")">
+                <i class="bi bi-tools"></i> Service List
+            </a>
             <!-- ── Admin (role-gated) ──────────────────────────────────────── -->
             @if (User.IsInRole("Admin"))
             {

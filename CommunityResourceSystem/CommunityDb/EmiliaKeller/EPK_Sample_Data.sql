@@ -1,7 +1,7 @@
 USE [communityDb]
 
 
-print 'inserting sample location records for service lists'
+print'' print '*** inserting sample location records for service lists'
 GO
 INSERT INTO [dbo].[Location]
 		([City],[USState], [ZipCode], [Address])
@@ -259,7 +259,7 @@ INSERT INTO [dbo].[Location]
         ('Kansas City', 'MO', 64160, '64748 Almo Parkway')
 GO		
 
-print 'inserting sample service list records'
+print'' print '*** inserting sample service list records'
 GO
 	INSERT INTO [ServiceList]
 		([LocationID], [ServiceName], [ServiceDescription], [ListingRequirements], [WebsiteLink], [Email], [Phone], [GeneralAvailability], [Active])
