@@ -5,6 +5,9 @@
 /// Last Updated By: Mouftaou Orou Dramani
 /// Last Updated: 02/05/2026
 /// What Was Changed: Add the View all requests feature.
+/// Last Updated By: Celeste Brammer
+/// Last Updated: 03/13/2026
+/// What Was Changed: Added the SelectRequestsByVolunteerID and RetractVolunteerRequestSignup methods
 /// </summary>
 
 using System;
@@ -73,7 +76,27 @@ namespace DataAccessInterfaces
        /// </summary>
        /// <param name="request">The request object containing updated values</param>
        /// <returns>The number of rows affected (1 if updated, 0 if not found or not updateable)</returns>
-        int UpdateRequest(Request request);    
+        int UpdateRequest(Request request);
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Returns all Requests with the specified VolunteerID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        List<Request> SelectRequestsByVolunteerID(int volunteerID);
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Retracts a Volunteer's signup by changing the VolunteerID to 0
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        int RetractVolunteerRequestSignup(int requestID);
     }
 
 }

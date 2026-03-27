@@ -282,7 +282,33 @@ namespace LogicLayerTests
             Assert.AreEqual(expectedCount, actualCount);
         }
 
+        // get all course VM
+        [TestMethod()]
+        public void GetCourseVMListReturnsAccurateCount()
+        {
+            const int expectedCount = 2;
+            int actualCount = 0;
+            actualCount = _courseManager.GetAllActiveCoursesVM().Count();
+            Assert.AreEqual(expectedCount, actualCount);
+        }
 
+        // get course VM by id
+        [TestMethod()]
+        public void GetCourseVMByIDReturnsAccurateCourse()
+        {
+            const int expectedID = 1;
+            int actualID = 0;
+            actualID = _courseManager.GetCourseVMByID(expectedID).CourseID;
+            Assert.AreEqual(expectedID, actualID);
+        }
+
+        [TestMethod()]
+        public void GetCoureVMByIDReturnsNullWithBadID()
+        {
+            Assert.IsNull(_courseManager.GetCourseVMByID(0));
+        }
+
+        
 
     }
 

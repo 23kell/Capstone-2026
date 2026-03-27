@@ -143,6 +143,7 @@
                 <MenuItem x:Name="mnuCreateServiceArea" Header="Create a Service Area" Click="mnuCreateServiceArea_Click" />
                 <MenuItem x:Name="mnuCreateMeeting" Header="Create a Meeting" Click="mnuCreateMeeting_Click"/>
                 <MenuItem x:Name="mnuViewMeetingDetail" Header="View Details On a Meeting" Click="mnuViewMeetingDetail_Click" />
+                <MenuItem x:Name="mnuViewAllEducation" Header="View Education List" Click="mnuViewAllEducation_Click" />
                 <MenuItem x:Name="mnuViewAllCourses" Header="View All Courses" Click="mnuViewAllCourses_Click" />
                 <MenuItem x:Name="mnuAddACourse" Header="Add A Course" Click="mnuAddACourse_Click" />
                 <MenuItem x:Name="mnuItemLocation" Header="Item Storage Locations" Click="mnuItemLocation_Checked" Checked="mnuItemLocation_Checked" />
@@ -180,6 +181,7 @@
                 <MenuItem x:Name="mnuSystemRoles" Header="System Roles (Admin)" Click="mnuSystemRoles_Click"/>
                 <MenuItem x:Name="mnuAnnouncementSubscription" Header="Subscribe to Announcements" Click="mnuAnnouncementSubscription_Click"/>
                 <MenuItem x:Name="mnuResourceUpdates" Header="Resource Updates" Click="mnuResourceUpdates_Click"/>
+                <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>

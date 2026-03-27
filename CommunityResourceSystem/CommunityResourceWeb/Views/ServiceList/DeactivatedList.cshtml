@@ -1,0 +1,203 @@
+﻿@model IEnumerable<DataDomain.ServiceListVM>
+
+@{
+    ViewData["Title"] = "DeactivatedList";
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <h1>View Inactive Service Lists</h1>
+
+<p>
+    <a asp-action="Create">Create New</a> | <a asp-action="Index">View Active</a>
+
+</p>
+    <div class="filter-bar">
+        <form id="filterForm" asp-controller="ServiceList" asp-action="Index" method="get">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-2">
+                    <select id="serviceType" name="serviceType" class="form-select form-select-sm">
+                        <option value="">All Service Lists</option>
+                        <option value="Virtual">Virtual Only</option>
+                        <option value="State">Filter By State</option>
+                    </select>
+                </div>
+                <div class="col-md-2" id="stateContainer" style="display: none;">
+                    <label class="form-label fw-semibold" style="font-size:12px;">State</label>
+                    <select id="stateSelect" name="state" class="form-select form-select-sm">
+                        <option value="">Filter By State</option>
+                        <option value="AL">Alabama (AL)</option>
+                        <option value="AK">Alaska (AK)</option>
+                        <option value="AZ">Arizona (AZ)</option>
+                        <option value="AR">Arkansas (AR)</option>
+                        <option value="AS">American Samoa (AS)</option>
+                        <option value="CA">California (CA)</option>
+                        <option value="CO">Colorado (CO)</option>
+                        <option value="CT">Connecticut (CT)</option>
+                        <option value="DE">Delaware (DE)</option>
+                        <option value="DC">District of Columbia (DC)</option>
+                        <option value="FL">Florida (FL)</option>
+                        <option value="GA">Georgia (GA)</option>
+                        <option value="GU">Guam (GU)</option>
+                        <option value="HI">Hawaii (HI)</option>
+                        <option value="ID">Idaho (ID)</option>
+                        <option value="IL">Illinois (IL)</option>
+                        <option value="IN">Indiana (IN)</option>
+                        <option value="IA">Iowa (IA)</option>
+                        <option value="KS">Kanasas (KS)</option>
+                        <option value="KY">Kentucky (KY)</option>
+                        <option value="KY">Louisiana (KY)</option>
+                        <option value="ME">Maine (ME)</option>
+                        <option value="MD">Maryland (MD)</option>
+                        <option value="MA">Massachusetts (MA)</option>
+                        <option value="MI">Michigan (MI)</option>
+                        <option value="MN">Minnesota (MN)</option>
+                        <option value="MS">Mississippi (MS)</option>
+                        <option value="MO">Missouri (MO)</option>
+                        <option value="MT">Montana (MT)</option>
+                        <option value="NE">Nebraska (NE)</option>
+                        <option value="NV">Nevada (NV)</option>
+                        <option value="NH">New Hampshire (NH)</option>
+                        <option value="NJ">New Jersey (NJ)</option>
+                        <option value="NM">New Mexico (NM)</option>
+                        <option value="NY">New York (NY)</option>
+                        <option value="NC">North Carolina (NC)</option>
+                        <option value="ND">North Dakota (ND)</option>
+                        <option value="MP">Northern Mariana Islands (MP)</option>
+                        <option value="OH">Ohio (OH)</option>
+                        <option value="OK">Oklahoma (OK)</option>
+                        <option value="OR">Oregon (OR)</option>
+                        <option value="PA">Pennsylvania (PA)</option>
+                        <option value="PR">Puerto Rico (PR)</option>
+                        <option value="RI">Rhode Island (RI)</option>
+                        <option value="SC">South Carolina (SC)</option>
+                        <option value="SD">South Dakota (SD)</option>
+                        <option value="TN">Tennessee (TN)</option>
+                        <option value="TX">Texas (TX)</option>
+                        <option value="TT">Trust Territories (TT)</option>
+                        <option value="UT">Utah (UT)</option>
+                        <option value="VT">Vermont (VT)</option>
+                        <option value="VA">Virginia (VA)</option>
+                        <option value="VI">Virgin Islands (VI)</option>
+                        <option value="WA">Washington (WA)</option>
+                        <option value="WV">West Virginia (WV)</option>
+                        <option value="WI">Wisconsin (WI)</option>
+                        <option value="WY">Wyoming (WY)</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-crs-primary btn-sm w-100">Filter</button>
+                    <a asp-controller="ServiceList" asp-action="Index"
+                       class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+                </div>
+            </div>
+        </form>
+    </div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ServiceListID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ServiceName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.WebsiteLink)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Phone)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ServiceListID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ServiceName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.WebsiteLink)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Phone)
+            </td>
+            <td>
+                    @Html.ActionLink("Reactivate", "Reactivate", new { id = item.ServiceListID }) |
+                    @Html.ActionLink("Edit", "Edit", new { id = item.ServiceListID }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.ServiceListID })
+                    
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+}
+else
+{
+<h3>You are not authorized to view this page.</h3>
+
+}
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // FIXED: Look for 'serviceType' instead of 'serviceTypeSelect'
+            const serviceTypeSelect = document.getElementById('serviceType');
+            const stateContainer = document.getElementById('stateContainer');
+            const stateSelect = document.getElementById('stateSelect');
+            const filterForm = document.getElementById('filterForm');
+
+            // ADDED: Retain selected values after the page reloads
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentServiceType = urlParams.get('serviceType');
+            const currentState = urlParams.get('state');
+
+            if (currentServiceType) {
+                serviceTypeSelect.value = currentServiceType;
+            }
+            if (currentState) {
+                stateSelect.value = currentState;
+            }
+
+            // Function to check if we should show the State dropdown
+            function toggleStateDropdown() {
+                if (serviceTypeSelect.value === 'State') {
+                    stateContainer.style.display = 'block';
+                } else {
+                    stateContainer.style.display = 'none';
+                    stateSelect.value = ''; // Reset the state value if hidden
+                }
+            }
+
+            // 1. Run on initial page load
+            toggleStateDropdown();
+
+            // 2. Listen for changes on the first dropdown
+            serviceTypeSelect.addEventListener('change', function () {
+                toggleStateDropdown();
+
+                // Auto-submit if not "State"
+                if (this.value !== 'State') {
+                    filterForm.submit();
+                }
+            });
+
+            // 3. Auto-submit when they finally select a specific state
+            stateSelect.addEventListener('change', function () {
+                if (this.value !== '') {
+                    filterForm.submit();
+                }
+            });
+        });
+    </script>
+}

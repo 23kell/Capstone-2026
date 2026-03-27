@@ -1,5 +1,7 @@
 ﻿using DataAccessInterfaces;
+using DataAccessLayer;
 using DataDomain;
+using LogicLayerInterfaces;
 using System;
 using System.Collections.Generic;
 
@@ -9,21 +11,22 @@ namespace LogicLayer
     /// <Summary>
     /// Creator: Abraham Kidane
     /// Created: 02/01/2026
-    /// Summary: Manages Section business logic by validating input, applying default values, and calling ISectionAccessor to create and update Section records.
-    /// Last Updated By: Abraham Kidane
-    /// Last Updated: 02/16/2026
-    /// What Was Changed: moved to new repo
+    /// Summary: Manages Section business logic by validating input, applying default values, and calling ISectionManager to create and update Section records.
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 2026-03-20
+    /// What Was Changed: Implemented ISectionManager, added using DataAccessLayer
     /// </Summary>
     /// </summary>
-    public class SectionManager
+    public class SectionManager : ISectionManager
     {
-        private ISectionAccessor sectionAccessor;
+        private ISectionAccessor _sectionAccessor;
 
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/01/2026
-        /// Summary: Initializes a SectionManager using the provided ISectionAccessor dependency for data access.
+        /// Summary: Initializes a SectionManager using the provided 
+        /// ISectionManager dependency for data access.
         /// Last Updated By: Abraham Kidane
         /// Last Updated: 02/16/2026
         /// What Was Changed: moved to new repo
@@ -31,14 +34,29 @@ namespace LogicLayer
         /// </summary>
         public SectionManager(ISectionAccessor accessor)
         {
-            sectionAccessor = accessor;
+            _sectionAccessor = accessor;
+        }
+
+        /// <summary>
+        /// Creator:Cameron Bredberg
+        /// Created: 03/20/2026
+        /// Summary: A default constructor
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-20
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public SectionManager()
+        {
+            _sectionAccessor = new SectionAccessor();
         }
 
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/02/2026
-        /// Summary: Validates the provided SectionRequest, applies default values, attempts to insert the section using the data accessor, and returns any validation or insert errors.
+        /// Summary: Validates the provided SectionRequest, applies default values, 
+        /// attempts to insert the section using the data accessor, 
+        /// and returns any validation or insert errors.
         /// Last Updated By: Abraham Kidane
         /// Last Updated: 02/20/2026
         /// What Was Changed: added try catch and validation for Create Section
@@ -56,7 +74,7 @@ namespace LogicLayer
 
             try
             {
-                int rows = sectionAccessor.InsertSection(request);
+                int rows = _sectionAccessor.InsertSection(request);
                 if (rows == 0)
                 {
                     return new string[] { "Insert failed." };
@@ -66,7 +84,7 @@ namespace LogicLayer
             }
             catch (Exception ex)
             {
-              
+
                 return new string[] { "Insert failed: " + ex.Message };
             }
         }
@@ -75,7 +93,8 @@ namespace LogicLayer
         /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/04/2026
-        /// Summary: Validates required fields in a SectionRequest and returns an array of error messages when validation fails.
+        /// Summary: Validates required fields in a SectionRequest and 
+        /// returns an array of error messages when validation fails.
         /// Last Updated By: Abraham Kidane
         /// Last Updated: 02/04/2026
         /// What Was Changed: Initial Creation
@@ -91,7 +110,7 @@ namespace LogicLayer
                 return errors.ToArray();
             }
 
-            if (string.IsNullOrWhiteSpace(request.CourseId))
+            if (request.CourseId == 0)
             {
                 errors.Add("Course ID is required.");
             }
@@ -113,7 +132,8 @@ namespace LogicLayer
         /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/04/2026
-        /// Summary: Applies default values to a SectionRequest when fields are missing, including generating a SectionId, setting capacity, marking active, and setting default dates.
+        /// Summary: Applies default values to a SectionRequest when fields are missing, 
+        /// including generating a SectionId, setting capacity, marking active, and setting default dates.
         /// Last Updated By: Abraham Kidane
         /// Last Updated: 02/04/2026
         /// What Was Changed: Initial Creation
@@ -153,7 +173,8 @@ namespace LogicLayer
         /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/07/2026
-        /// Summary: Validates the provided SectionRequest for update requirements, then calls the data accessor to update the section and returns any validation or update errors.
+        /// Summary: Validates the provided SectionRequest for update requirements, 
+        /// then calls the data accessor to update the section and returns any validation or update errors.
         /// Last Updated By: Abraham Kidane
         /// Last Updated: 02/07/2026
         /// What Was Changed: added try catch and validation for Update Section
@@ -183,7 +204,7 @@ namespace LogicLayer
 
             try
             {
-                int rows = sectionAccessor.UpdateSection(request);
+                int rows = _sectionAccessor.UpdateSection(request);
                 if (rows == 0)
                 {
                     return new string[] { "Update failed." };
@@ -195,6 +216,84 @@ namespace LogicLayer
             {
                 return new string[] { "Update failed: " + ex.Message };
             }
+        }
+
+        /// <summary>
+        /// Creator:Cameron Bredberg
+        /// Created: 03/20/2026
+        /// Summary: Throws an exception
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-20
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int InsertSection(SectionRequest request)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Creator:Cameron Bredberg
+        /// Created: 03/20/2026
+        /// Summary: throws an exception
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-20
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<SectionRequest> SelectSections()
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Creator:Cameron Bredberg
+        /// Created: 03/20/2026
+        /// Summary: Retrieves the list of sections for courses/classes
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-20
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<SectionRequest> GetSectionList()
+        {
+            List<SectionRequest> sections = new List<SectionRequest>();
+            try
+            {
+                sections = _sectionAccessor.SelectSections();
+                if (sections.Count == 0)
+                {
+                    throw new ApplicationException("Section list is empty");
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Data not available", ex);
+            }
+            return sections;
+        }
+
+        /// <summary>
+        /// Creator:Cameron Bredberg
+        /// Created: 2026-03-24
+        /// Summary: Retrieves the list of sections for a course ID
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-24
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<SectionRequest> GetSectionsForCourseID(int id)
+        {
+            List<SectionRequest> sections = new List<SectionRequest>();
+
+            try
+            {
+                sections = _sectionAccessor.SelectSectionsForCourseID(id);
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Data not available", ex);
+            }
+
+            return sections;
         }
     }
 }
