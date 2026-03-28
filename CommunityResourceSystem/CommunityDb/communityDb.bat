@@ -26,11 +26,6 @@ sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
 sqlcmd -S localhost -E -i HunterJordan/add_values.sql
 sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
 
-REM Hunter Jordan DB Additions: Latest 2026-01-23
-sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
-sqlcmd -S localhost -E -i HunterJordan/add_values.sql
-sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
-
 REM Gabe Dillon DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
 

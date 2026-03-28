@@ -25,8 +25,6 @@ GO
 
 print '' print '*** calling stored procedure sp_alter_ItemType_table_include_Active ***'
 GO
-EXEC sp_alter_ItemType_table_include_Active;
-GO
 
 /*
 <Summary>
@@ -49,8 +47,6 @@ AS
 GO
 
 print '' print '*** calling stored procedure sp_alter_Item_table_include_Active ***'
-GO
-EXEC sp_alter_Item_table_include_Active;
 GO
 
 

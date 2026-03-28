@@ -133,7 +133,7 @@
 </div>
 
 @* ── Search + Filter Bar ─────────────────────────────────────────────────── *@
-<form method="get" asp-action="Index" asp-controller="ServiceList"
+<form method="get" asp-action="FeaturedServices" asp-controller="ServiceList"
       class="fs-filter-bar">
 
     <input type="text"
@@ -162,7 +162,7 @@
     @if (!string.IsNullOrWhiteSpace(Model.SearchText) ||
         !string.IsNullOrWhiteSpace(Model.LocationFilter))
     {
-        <a asp-action="Index" asp-controller="ServiceList"
+        <a asp-action="FeaturedServices" asp-controller="ServiceList"
            class="btn btn-outline-secondary">
             Clear
         </a>
@@ -209,7 +209,7 @@
         <i class="bi bi-journal-x" style="font-size:2rem; color:#856404;"></i>
         <h5 class="mt-3">No Featured Services Found</h5>
         <p>No services match your search criteria.</p>
-        <a asp-action="Index" asp-controller="ServiceList"
+        <a asp-action="FeaturedServices" asp-controller="ServiceList"
            class="btn btn-warning btn-sm">Clear Filters</a>
     </div>
 }
@@ -219,7 +219,7 @@ else
         @foreach (var card in Model.ServiceCards)
         {
             <div class="col">
-                <a asp-action="Detail"
+                <a asp-action="FeaturedDetail"
                    asp-controller="ServiceList"
                    asp-route-id="@card.ServiceListID"
                    class="text-decoration-none">
@@ -266,7 +266,7 @@ else
         @* Previous *@
         @if (Model.HasPreviousPage)
         {
-            <a asp-action="Index" asp-controller="ServiceList"
+            <a asp-action="FeaturedServices" asp-controller="ServiceList"
                asp-route-searchText="@Model.SearchText"
                asp-route-locationFilter="@Model.LocationFilter"
                asp-route-page="@(Model.CurrentPage - 1)"
@@ -292,7 +292,7 @@ else
             else if (i == 1 || i == Model.TotalPages ||
             (i >= Model.CurrentPage - 1 && i <= Model.CurrentPage + 1))
             {
-                <a asp-action="Index" asp-controller="ServiceList"
+                <a asp-action="FeaturedServices" asp-controller="ServiceList"
                    asp-route-searchText="@Model.SearchText"
                    asp-route-locationFilter="@Model.LocationFilter"
                    asp-route-page="@i"
@@ -308,7 +308,7 @@ else
         @* Next *@
         @if (Model.HasNextPage)
         {
-            <a asp-action="Index" asp-controller="ServiceList"
+            <a asp-action="FeaturedServices" asp-controller="ServiceList"
                asp-route-searchText="@Model.SearchText"
                asp-route-locationFilter="@Model.LocationFilter"
                asp-route-page="@(Model.CurrentPage + 1)"

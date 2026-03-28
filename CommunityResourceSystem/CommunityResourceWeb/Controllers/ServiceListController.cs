@@ -36,16 +36,11 @@ namespace CommunityResourceWeb.Controllers
 
         private const int PageSize = 10;
 
-        public ServiceListController()
-        {
-            _serviceListManager = new ServiceListManager();
-        }
-
         public ServiceListController(
             IServiceListManager serviceListManager,
             ILogger<ServiceListController> logger)
         {
-            _serviceListManager = serviceListManager;
+            _serviceListManager = serviceListManager ?? new ServiceListManager();
             _logger = logger;
         }
 
@@ -407,7 +402,7 @@ namespace CommunityResourceWeb.Controllers
         /// What Was Changed: Added server-side pagination.
         /// </summary>
         [HttpGet]
-        public IActionResult Index(
+        public IActionResult FeaturedServices(
             string searchText,
             string locationFilter,
             int page = 1)
@@ -478,7 +473,7 @@ namespace CommunityResourceWeb.Controllers
         /// What Was Changed: Initial Creation.
         /// </summary>
         [HttpGet]
-        public IActionResult Detail(int id)
+        public IActionResult FeaturedDetail(int id)
         {
             try
             {
