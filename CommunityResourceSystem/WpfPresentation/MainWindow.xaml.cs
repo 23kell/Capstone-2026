@@ -1981,5 +1981,28 @@ namespace WpfPresentation
             }
             FeatureFrame.Navigate(new ResourceUpdateListPage(_accessToken));
         }
+
+        ///<summary>
+        /// Creator: Camren Munn
+        /// Created: 03/21/2026
+        /// Summary: This button brings the user to the manage Ship To Page.
+        /// Last updated by: Camren Munn
+        /// Last updated: 03/21/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuManageShipTo_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to Manage Your Shipping Addresses",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new ManageShipTo(_accessToken));
+        }
     }
 }

@@ -81,6 +81,8 @@ sqlcmd -S localhost -E -i LukeH_Database\password_reset_token.sql
 
 REM Camren Munn DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql
+sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-ShipToInfo.sql
+
 
 
 REM Asle Hagen DB Additions: Latest 2026-02-20
