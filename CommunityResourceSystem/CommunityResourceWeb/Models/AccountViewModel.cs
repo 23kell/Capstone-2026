@@ -33,7 +33,7 @@ namespace CommunityResourceWeb.Models
         public string? StreetAddress { get; set; }
 
         [Required(ErrorMessage = "Email is required.")]
-        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+        [RegularExpression("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$", ErrorMessage = "Please enter a valid Email address")]
         [Display(Name = "Email Address")]
         public string Email { get; set; }
         // Password is hashed when sent to manager menthods

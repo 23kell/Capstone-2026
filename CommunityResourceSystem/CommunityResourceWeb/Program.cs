@@ -57,6 +57,8 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IUserManager, UserManager>();
             builder.Services.AddScoped<IServiceProviderManager, ServiceProviderManager>();
             builder.Services.AddScoped<IWalkInPeriodManager, WalkInPeriodManager>();
+            builder.Services.AddScoped<IVolunteerManager, VolunteerManager>();
+            builder.Services.AddScoped<IRequestManager, RequestManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();
