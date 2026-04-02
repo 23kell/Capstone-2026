@@ -1,4 +1,12 @@
-﻿@model CommunityResourceWeb.Models.AccountViewModel
+﻿@*
+    Creator:        Celeste Brammer
+    Created:        03/30/2026
+    Summary:        Webpage for both creating and editing an account
+    Last Updated By: Celeste Brammer
+    Last Updated:    03/30/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.AccountViewModel
 
 @{
     bool isEdit = ViewBag.IsEdit == null ? false : (bool)ViewBag.IsEdit;
@@ -38,7 +46,7 @@
 
 <div class="page-header">
     <div>
-        <h1>@(isEdit ? "Edit Profile" : "Register")</h1>
+        <h1>@(isEdit ? "Edit Profile" : "Register Your Account")</h1>
     </div>
 </div>
 
@@ -51,17 +59,19 @@
                 <div class="form-section-header">Login Information</div>
                 <div class="form-section-body">
                     <div class="form-group">
-                        <label asp-for="Email" class="control-label"></label>
+                        <label asp-for="Email" class="control-label">
+                            Email <span class="req">*</span>
+                        </label>
                         <input asp-for="Email" class="form-control" autocomplete="off" />
                         <span asp-validation-for="Email" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="Password" class="control-label" hidden=@isEdit></label>
+                        <label asp-for="Password" class="control-label" hidden=@isEdit>Password <span class="req">*</span></label>
                         <input asp-for="Password" asp-for="ConfirmPassword" type="password" autocomplete="off" class="form-control" hidden=@isEdit value="@(isEdit ? "placeholder" : "")">
                         <span asp-validation-for="Password" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="ConfirmPassword" class="control-label" hidden=@isEdit"></label>
+                        <label asp-for="ConfirmPassword" class="control-label" hidden=@isEdit">Confirm Password<span class="req">*</span></label>
                         <input asp-for="ConfirmPassword" type="password" autocomplete="off" class="form-control" hidden=@isEdit value="@(isEdit ? "placeholder" : "")"/>
                         <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                     </div>
@@ -72,12 +82,12 @@
                 <div class="form-section-header">Contact Information</div>
                 <div class="form-section-body">
                     <div class="form-group">
-                        <label asp-for="GivenName" class="control-label"></label>
+                        <label asp-for="GivenName" class="control-label">Given Name <span class="req">*</span></label>
                         <input asp-for="GivenName" class="form-control" autocomplete="off" />
                         <span asp-validation-for="GivenName" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="FamilyName" class="control-label"></label>
+                        <label asp-for="FamilyName" class="control-label">Family Name <span class="req">*</span></label>
                         <input asp-for="FamilyName" class="form-control" autocomplete="off" />
                         <span asp-validation-for="FamilyName" class="text-danger"></span>
                     </div>
@@ -87,7 +97,7 @@
                         <span asp-validation-for="PhoneNumber" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="ZipCode" class="control-label"></label>
+                        <label asp-for="ZipCode" class="control-label">Zip Code <span class="req">*</span></label>
                         <input asp-for="ZipCode" class="form-control" autocomplete="off" placeholder="12345 or 12345-6789" />
                         <span asp-validation-for="ZipCode" class="text-danger"></span>
                     </div>

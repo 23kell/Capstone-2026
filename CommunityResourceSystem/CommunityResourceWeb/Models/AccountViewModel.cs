@@ -13,10 +13,12 @@ namespace CommunityResourceWeb.Models
     {
         [Required(ErrorMessage = "Given Name is required.")]
         [Display(Name = "Given Name")]
+        [StringLength(100, ErrorMessage = "Given Name cannot exceed 100 characters")]
         public string GivenName { get; set; }
 
         [Required(ErrorMessage = "Family Name is required.")]
         [Display(Name = "Family Name")]
+        [StringLength(100, ErrorMessage = "Family Name cannot exceed 100 characters")]
         public string FamilyName { get; set; }
 
         [Display(Name = "Phone Number")]
@@ -30,10 +32,12 @@ namespace CommunityResourceWeb.Models
 
         [Display(Name = "Street Address")]
         [RegularExpression("^\\d+ [a-zA-Z. ]+", ErrorMessage = "Invalid street address (Enter in the pattern \"101 Example Road\")")]
+        [StringLength(100, ErrorMessage = "Street Address cannot exceed 100 characters")]
         public string? StreetAddress { get; set; }
 
         [Required(ErrorMessage = "Email is required.")]
         [RegularExpression("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$", ErrorMessage = "Please enter a valid Email address")]
+        [StringLength(255, ErrorMessage = "Given Name cannot exceed 255 characters")]
         [Display(Name = "Email Address")]
         public string Email { get; set; }
         // Password is hashed when sent to manager menthods

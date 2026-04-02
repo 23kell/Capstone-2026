@@ -11,6 +11,9 @@
 // Last Updated By: Edward McKeown
 // Last Updated:    03/09/2026
 // What Was Changed: Initial Creation.
+// Last Updated By: Celeste Brammer
+// Last Updated:    03/30/2026
+// What Was Changed: Added functionality for creating and editing accounts
 
 using CommunityResourceWeb.Models;
 using DataDomain;
@@ -309,6 +312,15 @@ namespace CommunityResourceWeb.Controllers
             }
         }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/31/2026
+        /// Summary: Updates the user's account if input is valid
+        ///          and re-signs in the user to get the updated information
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/31/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
         [HttpPost]
         [Authorize]
         public async Task<IActionResult> Edit(AccountViewModel model)
@@ -331,7 +343,7 @@ namespace CommunityResourceWeb.Controllers
                     User oldDetails = _userManager.GetUser(userID);
                     if (!newUser.Email.Equals(oldDetails.Email) && _userManager.IsDuplicateEmail(newUser.Email))
                     {
-                        TempData["ErrorMessage"] = "The Email you provided is already in use.";
+                        TempData["ErrorMessage"] = "The Email you provided is already in use by another user.";
                         ViewBag.IsEdit = true;
                         return View("Register", model);
                     }
@@ -380,25 +392,7 @@ namespace CommunityResourceWeb.Controllers
             }
         }
 
-        /// <summary>
-        /// Creator: Celeste Brammer
-        /// Created: 2/11/2026
-        /// Summary: Stylizes the phone number output so it's not just a wall of numbers
-        /// Last Updated By: Celeste Brammer
-        /// Last Updated: 3/31/2026
-        /// What Was Changed: Copied over from the WpfPresentation layer
-        /// </summary>
-        private string StylizePhoneNumber(string? phoneNumber)
-        {
-            string output = "";
-            if (phoneNumber != null)
-            {
-                string firstPart = "(" + phoneNumber.Substring(0, 3) + ") ";
-                string secondPart = phoneNumber.Substring(3, 3) + "-" + phoneNumber.Substring(6, 4);
-                output = firstPart + secondPart;
-            }
-            return output;
-        }
+       
 
 // =====================================================================
 // Private Helpers
@@ -446,6 +440,25 @@ private async Task SignInUserAsync(UserVM userVM)
                     IsPersistent = false,   // session cookie — cleared when browser closes
                     AllowRefresh = true
                 });
+        }
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/11/2026
+        /// Summary: Stylizes the phone number output so it's not just a wall of numbers
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 3/31/2026
+        /// What Was Changed: Copied over from the WpfPresentation layer
+        /// </summary>
+        private string StylizePhoneNumber(string? phoneNumber)
+        {
+            string output = "";
+            if (phoneNumber != null)
+            {
+                string firstPart = "(" + phoneNumber.Substring(0, 3) + ") ";
+                string secondPart = phoneNumber.Substring(3, 3) + "-" + phoneNumber.Substring(6, 4);
+                output = firstPart + secondPart;
+            }
+            return output;
         }
     }
 }
