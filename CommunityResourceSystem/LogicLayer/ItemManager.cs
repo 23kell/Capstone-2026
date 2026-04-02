@@ -184,5 +184,146 @@ namespace LogicLayer
             return items;
         }
 
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/08/2026
+        /// Summary: Adds a new item type to the list
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public bool AddNewItemType(ItemType itemType)
+        {
+            bool added = false;
+            int rowsAffected = 0;
+
+            try
+            {
+                rowsAffected = _itemAccessor.InsertNewItemType(itemType);
+                if (rowsAffected == 1)
+                {
+                    added = true;
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Item Type Not Added." + ex);
+            }
+            return added;
+        }
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/08/2026
+        /// Summary: Adds a new item to the list
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public bool AddNewItem(Item item)
+        {
+            bool added = false;
+            int rowsAffected = 0;
+
+            try
+            {
+                rowsAffected = _itemAccessor.InsertNewItem(item);
+                if (rowsAffected == 1)
+                {
+                    added = true;
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Item Not Added." + ex);
+            }
+            return added;
+
+        }
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/22/2026
+        /// Summary: Gets an item by the ID
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/22/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public Item GetItemByID(string id)
+        {
+            Item item = null;
+            
+
+            try
+            {
+                item = _itemAccessor.SelectItemByID(id);
+              }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Item Not Found." + ex);
+            }
+            return item;
+        }
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/22/2026
+        /// Summary: Deactivate or Reactivate an item by ID
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/22/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public bool DeactivateReactivateItemByID(string id, bool newActiveStatus)
+        {
+            bool updated = false;
+            int rowsAffected = 0;
+
+            try
+            {
+                rowsAffected = _itemAccessor.DeactivateReactivateItemByID(id, newActiveStatus);
+                if (rowsAffected == 1)
+                {
+                    updated = true;
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Item Not Updated." + ex);
+            }
+            return updated;
+        }
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/22/2026
+        /// Summary: Update an item by the ID
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/22/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public bool UpdateItemByID(string id, Item oldItem, Item newItem)
+        {
+            bool updated = false;
+            int rowsAffected = 0;
+
+            try
+            {
+                rowsAffected = _itemAccessor.UpdateItemByID(id, oldItem, newItem);
+                if (rowsAffected == 1)
+                {
+                    updated = true;
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Item Not Updated." + ex);
+            }
+            return updated;
+        }
     }
 }

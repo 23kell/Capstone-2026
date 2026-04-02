@@ -1847,5 +1847,162 @@ namespace WpfPresentation
                 FeatureFrame.Navigate(new ModifyDependencyGroups());
             }
         }
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/19/2026
+        /// Summary: Handles the Find Walk-In Services menu click event.
+        ///          Navigates to WalkInSearchPage (CRS-SR-05 / CRS-SR-06).
+        ///          No login required — public browse page for people
+        ///          seeking immediate help.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuWalkInSearch_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new WalkInSearchPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: Handles the Featured Services menu click event.
+        ///          Navigates to FeaturedServicesPage (CRS-SYS-02).
+        ///          No login required — guest-facing page.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuFeaturedServices_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new FeaturedServicesPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: Handles the My Referrals menu click event. Navigates to
+        ///          ReferralListPage showing all referrals submitted by the
+        ///          logged-in user. Implements CRS-SYS-56.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuMyReferrals_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view your referrals.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new ReferralListPage(_accessToken));
+                return;
+            }
+            FeatureFrame.Navigate(new ReferralListPage(_accessToken));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: Handles the System Roles menu click event. Verifies the user
+        ///          is logged in and has the Admin role before navigating to
+        ///          RoleListPage (CRS-SYS-64, CRS-SYS-80, CRS-SYS-81).
+        ///          Non-admin users receive an Access Denied message.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuSystemRoles_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Please log in to access System Roles.",
+                    "Authentication Required", MessageBoxButton.OK, MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new RoleListPage());
+                return;
+            }
+            if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show("You must be an Admin to access System Roles.",
+                    "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            FeatureFrame.Navigate(new RoleListPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: Handles the Announcement Subscription menu click event.
+        ///          Navigates to SubscribeAnnouncementsPage where the logged-in
+        ///          Referral Recipient can manage their announcement group
+        ///          preferences. Implements CRS-SR-42 (Subscribe for Announcements).
+        ///          Login required — subscription preferences are user-specific.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuAnnouncementSubscription_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Please log in to access Announcement Subscriptions.",
+                    "Authentication Required", MessageBoxButton.OK, MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new SubscribeAnnouncementsPage(_accessToken));
+                return;
+            }
+            FeatureFrame.Navigate(new SubscribeAnnouncementsPage(_accessToken));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/21/2026
+        /// Summary: Navigates to ResourceUpdateListPage (CRS-SP-45/46/47/44/48/49).
+        ///          Login required — Non-provider service coordinator.
+        ///          Staff/Admin users will additionally see Create, Edit, and
+        ///          Deactivate controls once the page loads.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/21/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuResourceUpdates_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view resource updates.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new ResourceUpdateListPage(_accessToken));
+                return;
+            }
+            FeatureFrame.Navigate(new ResourceUpdateListPage(_accessToken));
+        }
+
+        ///<summary>
+        /// Creator: Camren Munn
+        /// Created: 03/21/2026
+        /// Summary: This button brings the user to the manage Ship To Page.
+        /// Last updated by: Camren Munn
+        /// Last updated: 03/21/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuManageShipTo_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to Manage Your Shipping Addresses",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new ManageShipTo(_accessToken));
+        }
     }
 }

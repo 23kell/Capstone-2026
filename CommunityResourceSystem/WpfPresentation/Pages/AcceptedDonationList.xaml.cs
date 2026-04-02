@@ -310,5 +310,63 @@ namespace WpfPresentation.Pages
         {
             btnClearFilters_Click(sender, e);
         }
+
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/04/2026
+        /// Summary: btnAddItem_Click to add a new item to the acceptable donations list
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        private void btnAddItem_Click(object sender, RoutedEventArgs e)
+        {
+            AddAcceptedDonationItem addAcceptedDonationItemPage = new AddAcceptedDonationItem(_accessToken, _itemManager);
+            this.NavigationService.Navigate(addAcceptedDonationItemPage);
+        }
+
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/04/2026
+        /// Summary: btnViewEditDeactivateItemDetail_Click to view the detail, edit and deactivate an item on the acceptable donation list
+        /// Last Updated: 03/04/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        private void btnViewEditDeactivateItemDetail_Click(object sender, RoutedEventArgs e)
+        {
+            if(gridItems.SelectedItem != null)
+            {
+                try
+                {
+                    Item selectedItem = (Item)gridItems.SelectedItem;
+                    Item itemToViewEdit = _itemManager.GetItemByID(selectedItem.ItemID);
+
+                    EditDeactivateAcceptableDonationItem editDeactivateAcceptableDonationItem = new EditDeactivateAcceptableDonationItem(_accessToken, _itemManager, itemToViewEdit);
+                    this.NavigationService.Navigate(editDeactivateAcceptableDonationItem);
+
+                }
+                catch (Exception ex)
+                {
+                    if (ex.InnerException != null)
+                    {
+                        MessageBox.Show(ex.Message + "\n\n" + ex.InnerException.Message);
+                    }
+                    else
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("You must select an item to view it.", "Select an Item",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+        }
+
+
     }
 }

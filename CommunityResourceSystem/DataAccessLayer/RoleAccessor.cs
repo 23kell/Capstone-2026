@@ -3,30 +3,27 @@ using DataDomain;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DataAccessLayer
 {
-    /// <Summary>
-    /// Creator:			Gabriel Dillon
-    /// Created:			02/14/2026
-    /// Summary:			Accessor for the Role table and user role relationships in the database
-    /// Last Updated By:	Gabriel Dillon
-    /// Last Updated:		02/14/2026
-    /// What Was Changed:	Initial Creation
-    /// <Summary>
+    /// <summary>
+    /// Creator:            Gabriel Dillon
+    /// Created:            02/14/2026
+    /// Summary:            Data access class for Role operations.
+    /// Last Updated By:    Edward McKeown
+    /// Last Updated:       03/20/2026
+    /// What Was Changed:   Added SelectAllSystemRoles to support
+    ///                     CRS-SYS-64, CRS-SYS-80, and CRS-SYS-81.
+    /// </summary>
     public class RoleAccessor : IRoleAccessor
     {
         /// <Summary>
-        /// Creator:			Gabriel Dillon
-        /// Created:			02/14/2026
-        /// Summary:			Method for adding a new user role relationship
-        /// Last Updated By:	Gabriel Dillon
-        /// Last Updated:		02/14/2026
-        /// What Was Changed:	Initial Creation
+        /// Creator:            Gabriel Dillon
+        /// Created:            02/14/2026
+        /// Summary:            Method for adding a new user role relationship
+        /// Last Updated By:    Gabriel Dillon
+        /// Last Updated:       02/14/2026
+        /// What Was Changed:   Initial Creation
         /// <Summary>
         public int AddUserRoleAssignment(string userID, string roleID)
         {
@@ -44,28 +41,27 @@ namespace DataAccessLayer
                 conn.Open();
                 count = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
-            {
-                throw ex;
+            catch (Exception ex) 
+            { 
+                throw ex; 
             }
-            finally
-            {
-                conn.Close();
+            finally 
+            { 
+                conn.Close(); 
             }
             return count;
         }
 
         /// <Summary>
-        /// Creator:			Gabriel Dillon
-        /// Created:			02/14/2026
-        /// Summary:			Method for updating a user role relationship with replaceing the role with a new one
-        /// Last Updated By:	Gabriel Dillon
-        /// Last Updated:		02/14/2026
-        /// What Was Changed:	Initial Creation
+        /// Creator:            Gabriel Dillon
+        /// Created:            02/14/2026
+        /// Summary:            Method for updating a user role relationship
+        /// Last Updated By:    Gabriel Dillon
+        /// Last Updated:       02/14/2026
+        /// What Was Changed:   Initial Creation
         /// <Summary>
         public int EditUserRole(string userID, string oldRoleID, string newRoleID)
         {
-
             int count = 0;
             var conn = DBConnection.GetConnection();
             var cmdText = "sp_update_role_of_user";
@@ -82,24 +78,24 @@ namespace DataAccessLayer
                 conn.Open();
                 count = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
-            {
-                throw ex;
+            catch (Exception ex) 
+            { 
+                throw ex; 
             }
-            finally
-            {
-                conn.Close();
+            finally 
+            { 
+                conn.Close(); 
             }
             return count;
         }
 
         /// <Summary>
-        /// Creator:			Gabriel Dillon
-        /// Created:			02/14/2026
-        /// Summary:			Method for removing a user role relationship
-        /// Last Updated By:	Gabriel Dillon
-        /// Last Updated:		02/14/2026
-        /// What Was Changed:	Initial Creation
+        /// Creator:            Gabriel Dillon
+        /// Created:            02/14/2026
+        /// Summary:            Method for removing a user role relationship
+        /// Last Updated By:    Gabriel Dillon
+        /// Last Updated:       02/14/2026
+        /// What Was Changed:   Initial Creation
         /// <Summary>
         public int DeleteUserRoleAssignment(string userID, string roleID)
         {
@@ -117,24 +113,24 @@ namespace DataAccessLayer
                 conn.Open();
                 count = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
-            {
-                throw ex;
+            catch (Exception ex) 
+            { 
+                throw ex; 
             }
-            finally
-            {
-                conn.Close();
+            finally 
+            { 
+                conn.Close(); 
             }
             return count;
         }
 
         /// <Summary>
-        /// Creator:			Gabriel Dillon
-        /// Created:			02/14/2026
-        /// Summary:			Method for adding a new role to the system
-        /// Last Updated By:	Gabriel Dillon
-        /// Last Updated:		02/14/2026
-        /// What Was Changed:	Initial Creation
+        /// Creator:            Gabriel Dillon
+        /// Created:            02/14/2026
+        /// Summary:            Method for adding a new role to the system
+        /// Last Updated By:    Gabriel Dillon
+        /// Last Updated:       02/14/2026
+        /// What Was Changed:   Initial Creation
         /// <Summary>
         public int AddNewSystemRole(string roleID, string roleDescription, bool isAdmin)
         {
@@ -154,24 +150,24 @@ namespace DataAccessLayer
                 conn.Open();
                 count = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
-            {
-                throw ex;
+            catch (Exception ex) 
+            { 
+                throw ex; 
             }
-            finally
-            {
-                conn.Close();
+            finally 
+            { 
+                conn.Close(); 
             }
             return count;
         }
 
         /// <Summary>
-        /// Creator:			Gabriel Dillon
-        /// Created:			02/14/2026
-        /// Summary:			Method for deactivating an existing role in the system
-        /// Last Updated By:	Gabriel Dillon
-        /// Last Updated:		02/14/2026
-        /// What Was Changed:	Initial Creation
+        /// Creator:            Gabriel Dillon
+        /// Created:            02/14/2026
+        /// Summary:            Method for deactivating an existing role in the system
+        /// Last Updated By:    Gabriel Dillon
+        /// Last Updated:       02/14/2026
+        /// What Was Changed:   Initial Creation
         /// <Summary>
         public int DeactivateSystemRole(string roleID)
         {
@@ -187,25 +183,24 @@ namespace DataAccessLayer
                 conn.Open();
                 count = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
-            {
-                throw ex;
+            catch (Exception ex) 
+            { 
+                throw ex; 
             }
-            finally
-            {
-                conn.Close();
+            finally 
+            { 
+                conn.Close(); 
             }
             return count;
         }
 
-
         /// <Summary>
-        /// Creator:			Gabriel Dillon
-        /// Created:			02/14/2026
-        /// Summary:			Method for reactivating an existing role in the system
-        /// Last Updated By:	Gabriel Dillon
-        /// Last Updated:		02/14/2026
-        /// What Was Changed:	Initial Creation
+        /// Creator:            Gabriel Dillon
+        /// Created:            02/14/2026
+        /// Summary:            Method for reactivating an existing role in the system
+        /// Last Updated By:    Gabriel Dillon
+        /// Last Updated:       02/14/2026
+        /// What Was Changed:   Initial Creation
         /// <Summary>
         public int ReactivateSystemRole(string roleID)
         {
@@ -221,29 +216,28 @@ namespace DataAccessLayer
                 conn.Open();
                 count = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
-            {
-                throw ex;
+            catch (Exception ex) 
+            { 
+                throw ex; 
             }
-            finally
-            {
-                conn.Close();
+            finally 
+            { 
+                conn.Close(); 
             }
             return count;
         }
 
         /// <Summary>
-        /// Creator:			Gabriel Dillon
-        /// Created:			02/21/2026
-        /// Summary:			Method for getting a specific role record with the given roleID
-        /// Last Updated By:	Gabriel Dillon
-        /// Last Updated:		02/21/2026
-        /// What Was Changed:	Initial Creation
+        /// Creator:            Gabriel Dillon
+        /// Created:            02/21/2026
+        /// Summary:            Method for getting a specific role record by roleID
+        /// Last Updated By:    Gabriel Dillon
+        /// Last Updated:       02/21/2026
+        /// What Was Changed:   Initial Creation
         /// <Summary>
         public Role GetRoleDetails(string roleID)
         {
-            Role users = new Role();
-
+            Role role = new Role();
             var conn = DBConnection.GetConnection();
             var cmdText = "sp_select_role_details";
             var cmd = new SqlCommand(cmdText, conn);
@@ -254,11 +248,10 @@ namespace DataAccessLayer
             {
                 conn.Open();
                 var reader = cmd.ExecuteReader();
-
                 if (reader.HasRows)
                 {
                     reader.Read();
-                    users = new Role()
+                    role = new Role()
                     {
                         RoleID = reader.GetString(0),
                         RoleDescription = reader.GetString(1),
@@ -266,32 +259,29 @@ namespace DataAccessLayer
                         Active = reader.GetBoolean(3)
                     };
                 }
-
             }
-            catch (Exception ex)
-            {
-                throw ex;
+            catch (Exception ex) 
+            { 
+                throw ex; 
             }
-            finally
-            {
-                conn.Close();
+            finally 
+            { 
+                conn.Close(); 
             }
-
-            return users;
+            return role;
         }
 
         /// <Summary>
-        /// Creator:			Gabriel Dillon
-        /// Created:			02/21/2026
-        /// Summary:			Method for getting a list of Users with a specified role with the given roleID
-        /// Last Updated By:	Gabriel Dillon
-        /// Last Updated:		02/21/2026
-        /// What Was Changed:	Initial Creation
+        /// Creator:            Gabriel Dillon
+        /// Created:            02/21/2026
+        /// Summary:            Method for getting a list of Users with a specified roleID
+        /// Last Updated By:    Gabriel Dillon
+        /// Last Updated:       02/21/2026
+        /// What Was Changed:   Initial Creation
         /// <Summary>
         public List<User>? GetUsersWithRole(string roleID)
         {
-            List<User> users = new List<User>();
-
+            var users = new List<User>();
             var conn = DBConnection.GetConnection();
             var cmdText = "sp_select_users_by_role";
             var cmd = new SqlCommand(cmdText, conn);
@@ -302,11 +292,8 @@ namespace DataAccessLayer
             {
                 conn.Open();
                 var reader = cmd.ExecuteReader();
-
                 if (reader.HasRows)
-                {
                     while (reader.Read())
-                    {
                         users.Add(new User()
                         {
                             UserID = reader.GetString(0),
@@ -321,54 +308,58 @@ namespace DataAccessLayer
                             CreatedAt = reader.GetDateTime(9),
                             MessagesStatus = reader.GetBoolean(10)
                         });
-                    }
-                }
-
             }
-            catch (Exception ex)
-            {
-                throw ex;
+            catch (Exception ex) 
+            { 
+                throw ex; 
             }
-            finally
-            {
-                conn.Close();
+            finally 
+            { 
+                conn.Close(); 
             }
-
             return users;
         }
 
-        ///<summary>
-        /// Creator:            Gabriel Dillon
-        /// Created:            03/07/2026
-        /// Summary:            Insert a default role for a user
-        /// Last updated by:    Gabriel Dillon
-        /// Last updated:       03/07/2026
-        /// Changes:            GetUser Initial Creation.
+        /// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/20/2026
+        /// Summary:            Retrieves all system roles with full details ordered
+        ///                     alphabetically. Calls sp_select_all_system_roles.
+        ///                     Used by CRS-SYS-64, CRS-SYS-80, CRS-SYS-81.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/20/2026
+        /// What Was Changed:   Initial Creation
         /// </summary>
-        public int InsertDefaultUserRole(string userID)
+        public List<SystemRole> SelectAllSystemRoles()
         {
-            int count = 0;
+            var roles = new List<SystemRole>();
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_insert_default_userrole";
+            var cmdText = "sp_select_all_system_roles";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
-            cmd.Parameters.Add("@userID", System.Data.SqlDbType.NVarChar, 50);
-            cmd.Parameters["@userID"].Value = userID;
             try
             {
                 conn.Open();
-                count = cmd.ExecuteNonQuery();
+                var reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                    while (reader.Read())
+                        roles.Add(new SystemRole()
+                        {
+                            RoleID = reader.GetString(reader.GetOrdinal("RoleID")),
+                            RoleDescription = reader.GetString(reader.GetOrdinal("RoleDescription")),
+                            IsAdmin = reader.GetBoolean(reader.GetOrdinal("IsAdmin")),
+                            RoleActive = reader.GetBoolean(reader.GetOrdinal("Active"))
+                        });
             }
-            catch (Exception ex)
-            {
-                throw ex;
+            catch (Exception ex) 
+            { 
+                throw ex; 
             }
-            finally
-            {
-                conn.Close();
+            finally 
+            { 
+                conn.Close(); 
             }
-            return count;
+            return roles;
         }
     }
 }
-

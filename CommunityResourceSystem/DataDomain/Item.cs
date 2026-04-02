@@ -13,17 +13,22 @@ namespace DataDomain
     /// Last Updated By: Hunter Jordan
     /// Last Updated: 2026-02-09
     /// What Was Changed: Initial Creation
+    /// 
+    /// Updated By: Nicole Shireman
+    /// Updated On: 2026-03-07
+    /// What Was Changed: Changed Weight and AvgValue to type decimal to align with the data dictionary
     /// </summary>
     public class Item
     {
         public string ItemID { get; set; }
         public int? ItemLocationID { get; set; }
-        public double Weight { get; set; }
+        public decimal Weight { get; set; }
         public bool IsFragile { get; set; }
         public string ItemTypeID { get; set; }
-        public double? AvgValue { get; set; }
+        public decimal? AvgValue { get; set; }
         public int QtyOnHand { get; set; }
         public int? QtyReserved { get; set; }
         public byte[]? ItemImage { get; set; }
+        public bool IsActive { get; set; }
     }
 }

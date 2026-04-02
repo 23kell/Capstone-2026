@@ -177,9 +177,14 @@
                 <i class="bi bi-building-check"></i> Service Providers
             </a>
 
-            <a asp-controller="Resource" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Resources" ? "active" : "")">
-                <i class="bi bi-journal-bookmark"></i> Find Resources
+            <a asp-controller="ServiceList" asp-action="FeaturedServices"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Services" ? "active" : "")">
+                <i class="bi bi-journal-bookmark"></i> Featured Services
+            </a>
+
+            <a asp-controller="Subscription" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Subscription" ? "active" : "")">
+                <i class="bi bi-bell"></i> My Subscriptions
             </a>
 
             <a asp-controller="Announcement" asp-action="Index"
@@ -198,6 +203,11 @@
             <a asp-controller="WalkIn" asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WalkIn" ? "active" : "")">
                 <i class="bi bi-person-walking"></i> Walk-In Services
+            </a>
+			
+            <a asp-controller="WalkInPublic" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WalkInPublic" ? "active" : "")">
+                <i class="bi bi-search"></i> Find Walk-In Services
             </a>
 
             <a asp-controller="Courses" asp-action="Index"
@@ -227,14 +237,39 @@
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Volunteers" ? "active" : "")">
                 <i class="bi bi-hand-thumbs-up"></i> Volunteering
             </a>
+
+            <!-- ── Staff ───────────────────────────────────────────────────── -->
+            @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Guest"))
+            {
+                <span class="nav-section-label">Staff</span>
+
+                <a asp-controller="Referral" asp-action="Create"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Referral" ? "active" : "")">
+                    <i class="bi bi-person-lines-fill"></i> Create Referral
+                </a>
+
+                <a asp-controller="Referral" asp-action="MyReferrals"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "MyReferrals" ? "active" : "")">
+                    <i class="bi bi-list-ul"></i> My Referrals
+                </a>
+
+                <a asp-controller="ResourceUpdate" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ResourceUpdates" ? "active" : "")">
+                    <i class="bi bi-newspaper"></i> Resource Updates
+                </a>
+            }
+			
             <!-- ── Temp Dev Access ─────────────────────────────────────────── -->
             <span class="nav-section-label">Dev Access</span>
-
             <a asp-controller="Request" asp-action="AcceptedRequests"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AcceptedRequests" ? "active" : "")">
                 <i class="bi bi-tools"></i> Your Accepted Requests
             </a>
-
+            <a asp-controller="ServiceList" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Service List" ? "active" : "")">
+                <i class="bi bi-tools"></i> Service List
+            </a>
+			
             <!-- ── Admin (role-gated) ──────────────────────────────────────── -->
             @if (User.IsInRole("Admin"))
             {
@@ -248,6 +283,11 @@
                 <a asp-controller="Admin" asp-action="Users"
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AdminUsers" ? "active" : "")">
                     <i class="bi bi-people-fill"></i> Manage Users
+                </a>
+
+                <a asp-controller="Role" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Roles" ? "active" : "")">
+                    <i class="bi bi-shield-check"></i> System Roles
                 </a>
 
                 <a asp-controller="Admin" asp-action="Bans"

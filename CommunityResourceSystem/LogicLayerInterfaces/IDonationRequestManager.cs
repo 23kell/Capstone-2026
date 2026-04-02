@@ -47,6 +47,46 @@ namespace LogicLayerInterfaces
         /// </summary>
         public bool CancelDonationRequestByID(int donationRequestID);
 
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Gets a pickup delivery detail by id
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PickupDeliveryDetail GetPickupDeliveryDetailByID(int pickupDeliveryDetailID);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a donation request
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool UpdateDonationRequest(DonationRequest updatedDonationRequest, DonationRequest oldDonationRequest);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Deletes a donation request line by id
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeleteDonationRequestLines(List<DonationRequestLine> donationRequestLines);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a pickup delivery detail
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool UpdatePickupDeliveryDetail(PickupDeliveryDetail updatedDetail, PickupDeliveryDetail oldDetail);
+
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
         /// Summary: Validates inputs and creates a new donation request header,
