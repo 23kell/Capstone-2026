@@ -42,6 +42,7 @@ namespace CommunityResourceWeb.Controllers
     {
         private readonly IUserManager _userManager;
         private readonly ILogger<AccountController> _logger;
+        private readonly IUserSettingsManager _userSettingsManager;
 
         /// <summary>
         /// Creator: Edward McKeown
@@ -51,9 +52,13 @@ namespace CommunityResourceWeb.Controllers
         /// Last Updated: 03/09/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        public AccountController(IUserManager userManager, ILogger<AccountController> logger)
+        public AccountController(
+            IUserManager userManager,
+            IUserSettingsManager userSettingsManager,
+            ILogger<AccountController> logger)
         {
             _userManager = userManager;
+            _userSettingsManager = userSettingsManager;
             _logger = logger;
         }
 
@@ -163,10 +168,14 @@ namespace CommunityResourceWeb.Controllers
         /// Created: 03/09/2026
         /// Summary: POST — Signs the user out by clearing the auth cookie, then
         ///          redirects to the home page. Mirrors WPF MainWindow.LogOut().
+        ///          Also clears the crs-theme and crs-font-size appearance cookies
+        ///          (CRS-SYS-103) so the next page load always starts in the
+        ///          default light/medium state regardless of what the previous
+        ///          user had saved.
         ///          Route: POST /Account/Logout
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/09/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Added CRS-SYS-103 cookie clearing on logout.
         /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -174,6 +183,17 @@ namespace CommunityResourceWeb.Controllers
         {
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             _logger.LogInformation("User logged out.");
+
+            // CRS-SYS-103: Clear appearance preference cookies on logout so the
+            // next user (or a fresh session) always starts with light/medium defaults.
+            // The next authenticated user's preferences are re-applied from the
+            // database when they visit Settings or when the head script reads their
+            // cookie (which won't exist until they log in and save preferences).
+            Response.Cookies.Delete("crs-theme",
+                new Microsoft.AspNetCore.Http.CookieOptions { Path = "/" });
+            Response.Cookies.Delete("crs-font-size",
+                new Microsoft.AspNetCore.Http.CookieOptions { Path = "/" });
+
             return RedirectToAction("Index", "Home");
         }
 
@@ -268,7 +288,7 @@ namespace CommunityResourceWeb.Controllers
                 }
                 catch (Exception ex)
                 {
-                    TempData["ErrorMessage"] = ex.Message;
+                    TempData["ErrorMessage"] = "Failed to create account";
                     return RedirectToAction("Index", "Home");
                 }
             }
@@ -307,7 +327,7 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = ex.Message;
+                TempData["ErrorMessage"] = "Failed to get profile details";
                 return RedirectToAction("Index", "Home");
             }
         }
@@ -381,7 +401,7 @@ namespace CommunityResourceWeb.Controllers
                 }
                 catch (Exception ex)
                 {
-                    TempData["ErrorMessage"] = ex.Message;
+                    TempData["ErrorMessage"] = "Failed to save changes";
                     return RedirectToAction("Index", "Home");
                 }
             }
@@ -394,24 +414,24 @@ namespace CommunityResourceWeb.Controllers
 
        
 
-// =====================================================================
-// Private Helpers
-// =====================================================================
+		// =====================================================================
+		// Private Helpers
+		// =====================================================================
 
-/// <summary>
-/// Creator: Edward McKeown
-/// Created: 03/09/2026
-/// Summary: Builds a ClaimsPrincipal from a UserVM and signs the user in
-///          with the CRS cookie authentication scheme. Roles from UserVM
-///          are stored as individual ClaimTypes.Role claims so that
-///          [Authorize(Roles = "...")] and User.IsInRole() work throughout
-///          the application without additional middleware.
-/// Last Updated By: Edward McKeown
-/// Last Updated: 03/09/2026
-/// What Was Changed: Initial Creation.
-/// </summary>
-/// <param name="userVM">The authenticated user's view model from CRS UserManager.</param>
-private async Task SignInUserAsync(UserVM userVM)
+		/// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/09/2026
+        /// Summary: Builds a ClaimsPrincipal from a UserVM and signs the user in
+        ///          with the CRS cookie authentication scheme. Roles from UserVM
+        ///          are stored as individual ClaimTypes.Role claims so that
+        ///          [Authorize(Roles = "...")] and User.IsInRole() work throughout
+        ///          the application without additional middleware.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/09/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        /// <param name="userVM">The authenticated user's view model from CRS UserManager.</param>
+        private async Task SignInUserAsync(UserVM userVM)
         {
             var claims = new List<Claim>
             {
@@ -441,6 +461,102 @@ private async Task SignInUserAsync(UserVM userVM)
                     AllowRefresh = true
                 });
         }
+
+
+        // =====================================================================
+        // SETTINGS — GET
+        // =====================================================================
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: GET — Loads the settings page for the currently authenticated
+        ///          user (CRS-SYS-103). Retrieves or creates default settings via
+        ///          IUserSettingsManager and passes them to the Settings view.
+        ///          Route: GET /Account/Settings
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [HttpGet]
+        [Authorize]
+        public IActionResult Settings()
+        {
+            var userID = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            try
+            {
+                var settings = _userSettingsManager.GetOrCreateUserSettings(userID);
+                var vm = new UserSettingsViewModel
+                {
+                    MessagesOptIn = settings.MessagesOptIn,
+                    Theme = settings.Theme,
+                    FontSize = settings.FontSize
+                };
+                ViewData["Title"] = "My Settings";
+                ViewData["ActivePage"] = "Settings";
+                return View("~/Views/Account/Settings.cshtml", vm);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading settings for user {UserID}", userID);
+                TempData["ErrorMessage"] = "Could not load settings.";
+                return RedirectToAction("Index", "Home");
+            }
+        }
+
+        // =====================================================================
+        // SETTINGS — POST
+        // =====================================================================
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: POST — Validates and saves the user's settings (CRS-SYS-103).
+        ///          On success, refreshes the page with a success flash message.
+        ///          On validation or save failure, re-renders the form.
+        ///          Route: POST /Account/Settings
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public IActionResult Settings(UserSettingsViewModel vm)
+        {
+            if (!ModelState.IsValid)
+                return View("~/Views/Account/Settings.cshtml", vm);
+
+            var userID = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            try
+            {
+                var settings = new UserSettings
+                {
+                    UserID = userID,
+                    MessagesOptIn = vm.MessagesOptIn,
+                    Theme = vm.Theme,
+                    FontSize = vm.FontSize
+                };
+
+                bool saved = _userSettingsManager.SaveUserSettings(settings);
+
+                if (saved)
+                    TempData["SuccessMessage"] = "Settings saved successfully.";
+                else
+                    TempData["ErrorMessage"] = "Settings could not be saved. Please try again.";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error saving settings for user {UserID}", userID);
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return View("~/Views/Account/Settings.cshtml", vm);
+            }
+
+            return RedirectToAction(nameof(Settings));
+		}
+
         /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 2/11/2026

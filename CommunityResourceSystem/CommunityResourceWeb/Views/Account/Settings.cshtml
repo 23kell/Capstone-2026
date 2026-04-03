@@ -1,0 +1,270 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/28/2026
+    Summary:        User settings page for CRS-SYS-103.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/28/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.UserSettingsViewModel
+
+@{
+    ViewData["Title"] = "My Settings";
+    ViewData["ActivePage"] = "Settings";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">
+            <i class="bi bi-gear-fill me-2"></i>My Settings
+        </h1>
+        <p class="page-subtitle">Customize your CRS application preferences</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-xl-6">
+
+        @* ── Unsaved changes warning banner (hidden by default) ── *@
+        <div id="unsavedBanner"
+             class="alert alert-warning d-flex align-items-center gap-2 mb-3"
+             role="alert"
+             style="display:none !important;">
+            <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+            <div class="flex-grow-1">
+                <strong>Unsaved preview</strong> — You're seeing a live preview.
+                Click <strong>Save Settings</strong> to keep these changes,
+                or <strong>Revert</strong> to go back to your saved settings.
+            </div>
+            <button type="button" id="btnRevert"
+                    class="btn btn-sm btn-outline-warning fw-semibold flex-shrink-0">
+                Revert
+            </button>
+        </div>
+
+        <form asp-action="Settings" asp-controller="Account" method="post">
+            @Html.AntiForgeryToken()
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger mb-3">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>Please correct the errors below.</strong>
+                    <div asp-validation-summary="ModelOnly" class="mt-2 small mb-0"></div>
+                </div>
+            }
+
+            @* ── Notifications ─────────────────────────────────────────────── *@
+            <div class="card mb-3">
+                <div class="card-header d-flex align-items-center gap-2">
+                    <i class="bi bi-bell" style="color:var(--crs-primary);"></i>
+                    <h6 class="mb-0">Notifications</h6>
+                </div>
+                <div class="card-body">
+                    <div class="form-check form-switch d-flex align-items-start gap-3">
+                        <input class="form-check-input mt-1" type="checkbox"
+                               asp-for="MessagesOptIn"
+                               role="switch"
+                               id="switchMessages"
+                               style="width:2.5em; height:1.25em; cursor:pointer;" />
+                        <label class="form-check-label" for="switchMessages">
+                            <span class="fw-semibold">Enable message notifications</span>
+                            <div class="text-muted small mt-1">
+                                Receive in-app notifications about new messages
+                                and system announcements.
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            @* ── Appearance ─────────────────────────────────────────────────── *@
+            <div class="card mb-4">
+                <div class="card-header d-flex align-items-center gap-2">
+                    <i class="bi bi-palette" style="color:var(--crs-primary);"></i>
+                    <h6 class="mb-0">Appearance</h6>
+                </div>
+                <div class="card-body">
+
+                    @* Theme *@
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            @Html.DisplayNameFor(m => m.Theme)
+                        </label>
+                        <div class="d-flex gap-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio"
+                                       asp-for="Theme" value="light"
+                                       id="themeLight" />
+                                <label class="form-check-label" for="themeLight">
+                                    ☀️ Light
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio"
+                                       asp-for="Theme" value="dark"
+                                       id="themeDark" />
+                                <label class="form-check-label" for="themeDark">
+                                    🌙 Dark
+                                    <span class="badge bg-secondary ms-1"
+                                          style="font-size:10px;">Beta</span>
+                                </label>
+                            </div>
+                        </div>
+                        <span asp-validation-for="Theme" class="text-danger small"></span>
+                        <div class="text-muted small mt-1" id="themeHint">
+                            Select a theme. Changes preview instantly — click Save to keep them.
+                        </div>
+                    </div>
+
+                    @* Font Size *@
+                    <div class="mb-0">
+                        <label asp-for="FontSize" class="form-label fw-semibold"></label>
+                        <select asp-for="FontSize"
+                                class="form-select"
+                                id="fontSizeSelect"
+                                style="max-width:220px;">
+                            <option value="small">Small</option>
+                            <option value="medium">Medium (default)</option>
+                            <option value="large">Large</option>
+                        </select>
+                        <span asp-validation-for="FontSize" class="text-danger small"></span>
+                        <div class="text-muted small mt-1">
+                            Changes preview instantly — click Save to keep them.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            @* ── Actions ────────────────────────────────────────────────────── *@
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary px-4" id="btnSave">
+                    <i class="bi bi-check-lg me-1"></i>Save Settings
+                </button>
+                <a asp-controller="Home" asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <script>
+        // ── Cookie helper ─────────────────────────────────────────────────────
+        function setCrsCookie(name, value) {
+            var expires = new Date();
+            expires.setFullYear(expires.getFullYear() + 1);
+            document.cookie = name + '=' + encodeURIComponent(value)
+                + '; expires=' + expires.toUTCString()
+                + '; path=/; SameSite=Lax';
+        }
+
+        // ── Read the saved values from the Razor model ────────────────────────
+        // These are what is actually stored in the database.
+        var savedTheme    = document.querySelector('input[name="Theme"]:checked')?.value ?? 'light';
+        var savedFontSize = document.getElementById('fontSizeSelect')?.value ?? 'medium';
+
+        // Track current preview values separately
+        var previewTheme    = savedTheme;
+        var previewFontSize = savedFontSize;
+        var hasUnsavedChanges = false;
+
+        // ── Apply saved values on page load ───────────────────────────────────
+        // Re-applies what the DB says is saved. This intentionally overwrites
+        // any cookie that was set by a previous unsaved preview so the settings
+        // page always shows the true saved state.
+        (function applyOnLoad() {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-font-size', savedFontSize);
+            setCrsCookie('crs-theme', savedTheme);
+            setCrsCookie('crs-font-size', savedFontSize);
+        })();
+
+        // ── Unsaved changes banner ────────────────────────────────────────────
+        var banner = document.getElementById('unsavedBanner');
+
+        function showUnsavedBanner() {
+            hasUnsavedChanges = true;
+            banner.style.removeProperty('display');  // remove the !important inline style
+            banner.style.display = 'flex';
+        }
+
+        function hideUnsavedBanner() {
+            hasUnsavedChanges = false;
+            banner.style.display = 'none';
+        }
+
+        // ── Live preview: theme ───────────────────────────────────────────────
+        document.querySelectorAll('input[name="Theme"]').forEach(function(radio) {
+            radio.addEventListener('change', function() {
+                previewTheme = radio.value;
+                document.documentElement.setAttribute('data-theme', previewTheme);
+                setCrsCookie('crs-theme', previewTheme);
+
+                if (previewTheme !== savedTheme || previewFontSize !== savedFontSize) {
+                    showUnsavedBanner();
+                } else {
+                    hideUnsavedBanner();
+                }
+            });
+        });
+
+        // ── Live preview: font size ───────────────────────────────────────────
+        var fontSizeSelect = document.getElementById('fontSizeSelect');
+        if (fontSizeSelect) {
+            fontSizeSelect.addEventListener('change', function() {
+                previewFontSize = fontSizeSelect.value;
+                document.documentElement.setAttribute('data-font-size', previewFontSize);
+                setCrsCookie('crs-font-size', previewFontSize);
+
+                if (previewTheme !== savedTheme || previewFontSize !== savedFontSize) {
+                    showUnsavedBanner();
+                } else {
+                    hideUnsavedBanner();
+                }
+            });
+        }
+
+        // ── Revert button ─────────────────────────────────────────────────────
+        // Restores the last saved DB values without a page reload.
+        document.getElementById('btnRevert')?.addEventListener('click', function() {
+            // Reset radio to saved theme
+            var savedRadio = document.querySelector('input[name="Theme"][value="' + savedTheme + '"]');
+            if (savedRadio) savedRadio.checked = true;
+
+            // Reset select to saved font size
+            if (fontSizeSelect) fontSizeSelect.value = savedFontSize;
+
+            // Re-apply saved values
+            previewTheme    = savedTheme;
+            previewFontSize = savedFontSize;
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-font-size', savedFontSize);
+            setCrsCookie('crs-theme', savedTheme);
+            setCrsCookie('crs-font-size', savedFontSize);
+
+            hideUnsavedBanner();
+        });
+
+        // ── Highlight Save button when unsaved changes exist ──────────────────
+        // Pulse the Save button briefly when the user changes a setting to
+        // draw attention to it, in addition to the banner.
+        document.querySelectorAll('input[name="Theme"], #fontSizeSelect')
+            .forEach(function(el) {
+                el.addEventListener('change', function() {
+                    var btn = document.getElementById('btnSave');
+                    if (btn) {
+                        btn.classList.add('btn-warning');
+                        btn.classList.remove('btn-crs-primary');
+                        btn.innerHTML = '<i class="bi bi-check-lg me-1"></i>Save Settings <span class="badge bg-white text-warning ms-1" style="font-size:10px;">Unsaved</span>';
+                    }
+                });
+            });
+    </script>
+}

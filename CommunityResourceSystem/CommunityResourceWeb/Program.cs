@@ -57,6 +57,8 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IUserManager, UserManager>();
             builder.Services.AddScoped<IServiceProviderManager, ServiceProviderManager>();
             builder.Services.AddScoped<IWalkInPeriodManager, WalkInPeriodManager>();
+            builder.Services.AddScoped<IRoleManager, RoleManager>();
+            builder.Services.AddScoped<IDependencyGroupManager, DependencyGroupManager>();
             builder.Services.AddScoped<IVolunteerManager, VolunteerManager>();
             builder.Services.AddScoped<IRequestManager, RequestManager>();
             builder.Services.AddScoped<IServiceListManager, ServiceListManager>();
@@ -68,6 +70,8 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IShipmentManager, ShipmentManager>();
             builder.Services.AddScoped<IDonationRequestManager, DonationRequestManager>();
             builder.Services.AddScoped<IShipperManager, ShipperManager>();
+            builder.Services.AddScoped<IUserSettingsManager, UserSettingsManager>();
+            builder.Services.AddScoped<IItemManager, ItemManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();
