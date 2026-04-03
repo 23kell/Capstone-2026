@@ -1,0 +1,407 @@
+@*
+    Creator:        Gabriel Dillon
+    Created:        04/03/2026
+    Summary:        Display detailed information about a single user, including account info, posts/comments,
+                    tickets, volunteer history, service history, and other relevant data. Also
+                    includes admin actions like timing out the user, viewing/modifying their
+                    groups and roles, warning the user, and other processes.
+    Last Updated By: Gabriel Dillon
+    Last Updated:    04/03/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model DataDomain.User
+
+@{
+
+    ViewData["Title"] = "AdminDetailUser";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<style>
+    .user-detail-container {
+        font-family: inherit;
+    }
+    .user-detail-header {
+        background-color: #4A90A4;
+        padding: 10px 15px;
+        margin-bottom: 20px;
+    }
+    .user-detail-header h2 {
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        margin: 0;
+    }
+    .user-detail-content {
+        border: 1px solid #CCCCCC;
+        margin: 10px 0;
+        padding: 15px;
+        background-color: white;
+    }
+    details {
+        margin-bottom: 10px;
+        border: 1px solid gray;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+    summary {
+        background-color: lightgray;
+        font-weight: bold;
+        padding: 10px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        list-style: none; /* Hide default arrow */
+    }
+    summary::-webkit-details-marker {
+        display: none;
+    }
+    summary::after {
+        content: '►';
+        display: inline-block;
+        transition: transform 0.2s;
+    }
+    details[open] summary::after {
+        content: '▼';
+    }
+    .details-content {
+        padding: 15px;
+        background-color: white;
+    }
+    .admin-processes-box {
+        border: 1px solid black;
+        border-radius: 4px;
+        background-color: lightgray;
+        padding: 10px;
+        margin: 15px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .admin-process-left, .admin-process-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .action-button {
+        padding: 5px 10px;
+        cursor: pointer;
+        background-color: #e0e0e0;
+        border: 1px solid black;
+        border-radius: 3px;
+        display: inline-block;
+        text-align: center;
+    }
+    .action-button:hover {
+        background-color: #d0d0d0;
+    }
+    .back-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 5px 15px;
+        background-color: #e0e0e0;
+        border: 1px solid #ccc;
+        text-decoration: none;
+        color: black;
+        border-radius: 4px;
+    }
+    .back-btn:hover {
+        background-color: #d0d0d0;
+    }
+    
+    .table-info {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .table-info th, .table-info td {
+        padding: 8px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+    .table-info tr:nth-child(even) {
+        background-color: lightgray;
+    }
+    .table-info tr:nth-child(odd) {
+        background-color: white;
+    }
+
+    .popup-box {
+        display: none;
+        position: absolute; /* allows dynamic positioning */
+        background: white;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 10px;
+        width: 200px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        z-index: 1000;
+    }
+
+        .popup-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .popup-box li {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+</style>
+
+<div class="user-detail-container">
+    <!-- Header Section -->
+    <div class="user-detail-header">
+        <h2>Select Single User</h2>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="user-detail-content">
+        
+        <!-- User Info Details -->
+        <details open>
+            <summary>User Info (Account Info)</summary>
+            <div class="details-content">
+                <table class="table-info">
+                    <tbody>
+                        <tr>
+                            <td><strong>User ID:</strong></td>
+                            <td>@Html.DisplayFor(model => model.UserID)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Email:</strong></td>
+                            <td>@Html.DisplayFor(model => model.Email)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Name:</strong></td>
+                            <td>@Html.DisplayFor(model => model.GivenName) @Html.DisplayFor(model => model.FamilyName)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phone Number:</strong></td>
+                            <td>@Html.DisplayFor(model => model.PhoneNumber)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Zip Code:</strong></td>
+                            <td>@Html.DisplayFor(model => model.ZipCode)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Status:</strong></td>
+                            <td>@(Model != null && Model.IsActive ? "Active" : "Inactive")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Created At:</strong></td>
+                            <td>@Html.DisplayFor(model => model.CreatedAt)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </details>
+
+        <!-- User Posts and Comments -->
+        <details>
+            <summary>User Posts and Comments</summary>
+            <div class="details-content">
+                <table class="table-info">
+                   <tbody><tr><td>No data available.</td></tr></tbody>
+                </table>
+            </div>
+        </details>
+
+        <!-- View User Ticket(s) -->
+        <details>
+            <summary>View User Ticket(s)</summary>
+            <div class="details-content">
+                <table class="table-info">
+                   <tbody><tr><td>No data available.</td></tr></tbody>
+                </table>
+            </div>
+        </details>
+
+        <!-- Volunteer Pasts -->
+        <details>
+            <summary>Volunteer Pasts</summary>
+            <div class="details-content">
+                <table class="table-info">
+                   <tbody><tr><td>No data available.</td></tr></tbody>
+                </table>
+            </div>
+        </details>
+
+        <!-- Services Past -->
+        <details>
+            <summary>Services Past</summary>
+            <div class="details-content">
+                <table class="table-info">
+                   <tbody><tr><td>No data available.</td></tr></tbody>
+                </table>
+            </div>
+        </details>
+
+        <!-- Other -->
+        <details>
+            <summary>Other</summary>
+            <div class="details-content">
+                <table class="table-info">
+                   <tbody><tr><td>No data available.</td></tr></tbody>
+                </table>
+            </div>
+        </details>
+
+        <!-- Admin Processes Box -->
+        <div class="admin-processes-box">
+            <div class="admin-process-left">
+                <button class="action-button">Timeout User</button>
+                <span>Active Timeout Here</span>
+                <span>Date Here</span>
+            </div>
+            
+            <div class="admin-process-right">
+                <div class="action-button" id="btn-view-user-dependency-groups">View User Groups</div>
+                <div id="popup-user-groups" class="popup-box">
+                    <ul id="user-groups-list"></ul>
+                </div>
+
+                <!-- Modify Groups button styled like action-button -->
+                <a asp-controller="Admin" asp-action="AdminUserDetailDependencyGroupsModify"
+                   asp-route-id="@Model.UserID" asp-route-email="@Model.Email"
+                   class="action-button">Modify Groups ✍</a>
+
+                <div class="action-button" id="btn-view-user-roles">View User Roles</div>
+                <div id="popup-user-roles" class="popup-box">
+                    <ul id="user-roles-list"></ul>
+                </div>
+
+                <!-- Modify Roles button styled like action-button -->
+                <a asp-controller="Admin" asp-action="AdminUserDetailRolesModify"
+                   asp-route-id="@Model.UserID" asp-route-email="@Model.Email"
+                   class="action-button">Modify Roles ✍</a>
+
+                <span style="color: orange; font-size: 16px; cursor: pointer;" title="Warn User">⚠</span>
+                <button class="action-button" style="width: 30px;">⚙</button>
+            </div>
+        </div>
+
+        
+
+        
+
+        <a asp-action="AdminUsers" class="back-btn">Back to User List</a>
+
+    </div>
+</div>
+
+<script>
+    const groupsBtn = document.getElementById("btn-view-user-dependency-groups");
+    const rolesBtn = document.getElementById("btn-view-user-roles");
+
+    const groupsPopup = document.getElementById("popup-user-groups");
+    const rolesPopup = document.getElementById("popup-user-roles");
+
+    const userID = '@Model.UserID';
+    const email = '@Model.Email';
+
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+    /// Summary: Handles the positioning for the view user groups and dependency group buttons
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    function positionPopup(popup, button) {
+        const rect = button.getBoundingClientRect();
+        popup.style.top = rect.bottom + window.scrollY + 5 + "px";
+        popup.style.left = rect.left + window.scrollX + "px";
+    }
+
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+	/// Summary: Handles toggling the visibility of the view user groups and dependency 
+    ///  group popups, ensuring only one is open at a time.
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    function togglePopup(show, hide) {
+        show.style.display = (show.style.display === "block") ? "none" : "block";
+        hide.style.display = "none";
+    }
+
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+	/// Summary: Handles getting the user's groups and roles when the respective buttons are clicked, 
+    /// populating the popup with the results, and ensuring proper popup behavior.
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    // --- Groups Button ---
+    groupsBtn.addEventListener("click", function () {
+        positionPopup(groupsPopup, groupsBtn);
+        togglePopup(groupsPopup, rolesPopup);
+
+        fetch(`/Admin/GetUserDependencyGroups?userId=${userID}`)
+            .then(response => response.json())
+            .then(data => {
+                //console.log("Groups response:", data);
+
+                const list = document.getElementById("user-groups-list");
+                list.innerHTML = "";
+
+                const groups = data.userDependencyGroupsList || [];
+                if (groups.length === 0) {
+                    list.innerHTML = "<li><em>No groups assigned</em></li>";
+                } else {
+                    let html = "";
+                    groups.forEach(group => {
+                        html += `<li>${group}</li>`;
+                    });
+                    list.innerHTML = html;
+                }
+            })
+            .catch(err => console.error("Error fetching groups:", err));
+    });
+
+    // --- Roles Button ---
+    rolesBtn.addEventListener("click", function () {
+        positionPopup(rolesPopup, rolesBtn);
+        togglePopup(rolesPopup, groupsPopup);
+
+        fetch(`/Admin/GetRolesForUser?email=${email}`)
+            .then(response => response.json())
+            .then(data => {
+                //console.log("Roles response:", data);
+
+                const list = document.getElementById("user-roles-list");
+                list.innerHTML = "";
+
+                const roles = data.userRoles || [];
+                if (roles.length === 0) {
+                    list.innerHTML = "<li><em>No roles assigned</em></li>";
+                } else {
+                    let html = "";
+                    roles.forEach(role => {
+                        html += `<li>${role}</li>`;
+                    });
+                    list.innerHTML = html;
+                }
+            })
+        .catch(err => console.error("Error fetching roles:", err));
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest(".action-button") && !e.target.closest(".popup-box")) {
+            groupsPopup.style.display = "none";
+            rolesPopup.style.display = "none";
+        }
+    });
+</script>
