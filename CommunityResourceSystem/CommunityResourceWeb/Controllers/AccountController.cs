@@ -288,7 +288,7 @@ namespace CommunityResourceWeb.Controllers
                 }
                 catch (Exception ex)
                 {
-                    TempData["ErrorMessage"] = ex.Message;
+                    TempData["ErrorMessage"] = "Failed to create account";
                     return RedirectToAction("Index", "Home");
                 }
             }
@@ -327,7 +327,7 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = ex.Message;
+                TempData["ErrorMessage"] = "Failed to get profile details";
                 return RedirectToAction("Index", "Home");
             }
         }
@@ -401,7 +401,7 @@ namespace CommunityResourceWeb.Controllers
                 }
                 catch (Exception ex)
                 {
-                    TempData["ErrorMessage"] = ex.Message;
+                    TempData["ErrorMessage"] = "Failed to save changes";
                     return RedirectToAction("Index", "Home");
                 }
             }

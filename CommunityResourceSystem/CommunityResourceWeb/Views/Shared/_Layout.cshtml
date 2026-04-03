@@ -279,6 +279,11 @@
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ResourceUpdates" ? "active" : "")">
                     <i class="bi bi-newspaper"></i> Resource Updates
                 </a>
+
+                <a asp-controller="Item" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AcceptedItems" ? "active" : "")">
+                    <i class="bi bi-list-ul"></i>Accepted Items
+                </a>
             }
 			
             <!-- ── Temp Dev Access ─────────────────────────────────────────── -->
@@ -288,7 +293,7 @@
                 <i class="bi bi-tools"></i> Your Accepted Requests
             </a>
             <a asp-controller="ServiceList" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Service List" ? "active" : "")">
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ServiceList" ? "active" : "")">
                 <i class="bi bi-tools"></i> Service List
             </a>
 			

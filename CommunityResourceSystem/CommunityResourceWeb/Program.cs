@@ -67,6 +67,7 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IAnnouncementSubscriptionManager, AnnouncementSubscriptionManager>();
             builder.Services.AddScoped<IResourceUpdateManager, ResourceUpdateManager>();
             builder.Services.AddScoped<IUserSettingsManager, UserSettingsManager>();
+            builder.Services.AddScoped<IItemManager, ItemManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();
