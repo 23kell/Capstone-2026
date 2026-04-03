@@ -40,7 +40,7 @@ namespace CommunityResourceWeb.Controllers
             IServiceListManager serviceListManager,
             ILogger<ServiceListController> logger)
         {
-            _serviceListManager = serviceListManager ?? new ServiceListManager();
+            _serviceListManager = serviceListManager;
             _logger = logger;
         }
 
@@ -473,7 +473,7 @@ namespace CommunityResourceWeb.Controllers
         /// What Was Changed: Initial Creation.
         /// </summary>
         [HttpGet]
-        public IActionResult FeaturedDetail(int id)
+        public IActionResult FeaturedDetail(int id, string searchText, string locationFilter)
         {
             try
             {
@@ -482,17 +482,21 @@ namespace CommunityResourceWeb.Controllers
                 if (service == null || service.ServiceListID == 0)
                 {
                     TempData["ErrorMessage"] = "Service not found.";
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToAction(nameof(FeaturedServices));
                 }
 
                 return View("~/Views/Pages/ServiceList/Detail.cshtml",
-                    new ServiceListDetailViewModel(service));
+                    new ServiceListDetailViewModel(service)
+                    {
+                        SearchText = searchText,
+                        LocationFilter = locationFilter
+                    });
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading service detail {Id}", id);
                 TempData["ErrorMessage"] = $"Failed to load service: {ex.Message}";
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(FeaturedServices));
             }
         }
     }

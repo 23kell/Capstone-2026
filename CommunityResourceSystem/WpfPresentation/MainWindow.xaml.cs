@@ -17,6 +17,7 @@ using WpfPresentation.Features.MODULE;
 using WpfPresentation.Pages;
 using WpfPresentation.Controls;
 using System.Security.Authentication;
+using WpfPresentation.Themes;
 
 namespace WpfPresentation
 {
@@ -137,6 +138,109 @@ namespace WpfPresentation
             aboutWindow.ShowDialog();
         }
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Handles the Search button click in the MainWindow header (CRS-SYS-101).
+        ///          Reads the query from txtSearch, validates it is non-empty, then
+        ///          navigates to SearchResultsPage with injected managers.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            ExecuteSearch();
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Handles Enter key press in the txtSearch TextBox (CRS-SYS-101).
+        ///          Triggers search on Enter so users don't have to click the button.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void txtSearch_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter)
+            {
+                ExecuteSearch();
+            }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Core search dispatch method — reads txtSearch, validates the query is
+        ///          non-empty, then navigates FeatureFrame to SearchResultsPage.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void ExecuteSearch()
+        {
+            var query = txtSearch?.Text?.Trim() ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                MessageBox.Show("Please enter a search term.", "Search",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var serviceProviderManager = new ServiceProviderManager();
+            var serviceListManager = new ServiceListManager();
+
+            FeatureFrame.Navigate(
+                new SearchResultsPage(query, serviceProviderManager, serviceListManager));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Handles the Settings menu click event (CRS-SYS-103). Navigates to
+        ///          UserSettingsPage with a new IUserSettingsManager instance. Login is
+        ///          required — settings are user-specific.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuSettings_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to access your settings.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                    new UserSettingsPage(_accessToken, new UserSettingsManager()));
+                return;
+            }
+
+            FeatureFrame.Navigate(new UserSettingsPage(_accessToken, new UserSettingsManager()));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Handles the Help → Contact Us menu click (CRS-SYS-102).
+        ///          Opens the ContactWindow as a modal dialog. No login required
+        ///          because contact information is static and public-facing.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuContactUs_Click(object sender, RoutedEventArgs e)
+        {
+            var contactWindow = new ContactWindow();
+            contactWindow.Owner = this;
+            contactWindow.ShowDialog();
+        }
+
+
         ///<summary>
         /// Creator: Yahya Halim
         /// Created: 01/29/2026
@@ -214,11 +318,6 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new pgManageBans(this));
         }
 
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -254,11 +353,17 @@ namespace WpfPresentation
             _accessToken = null;
             btnLogin.Content = "Log In";
             btnLogin.IsDefault = true;
-            statMessage.Content = "Welcome. Please Sign in to continue.";
+            txtStatusMessage.Text = "Welcome. Please Sign in to continue.";
+
+            // CRS-SYS-103: Reset appearance to defaults on logout so the
+            // next user always starts from the clean light/medium state.
+            // Their own saved preference will be applied by SetUpUI()
+            // after they successfully log in.
+            ThemeManager.ApplyTheme("light");
+            FontSizeManager.ApplyFontSize("medium");
 
             ResetUIMode();
 
-            // Clear navigation history so back button can't reach authenticated pages
             FeatureFrame.Navigate(new HomePage());
 
             while (FeatureFrame.CanGoBack)
@@ -292,8 +397,9 @@ namespace WpfPresentation
         ///          RequireLoginThenNavigate — the button opens a context menu for authenticated
         ///          users, so there is no single pending destination to redirect to.
         /// Last updated by: Edward McKeown
-        /// Last updated: 01/31/2026
-        /// Changes: Initial Creation.
+        /// Last updated: 03/29/2026
+        /// Changes: Removed errant ClassProvidersHubPage navigation and unused Frame
+        ///          instantiation that Abe placed inside this handler by mistake.
         /// </summary>
         private void btnProviders_Click(object sender, RoutedEventArgs e)
         {
@@ -308,7 +414,6 @@ namespace WpfPresentation
                 return;
             }
 
-            // Show context menu
             Button btn = sender as Button;
             if (btn != null && btn.ContextMenu != null)
             {
@@ -316,20 +421,6 @@ namespace WpfPresentation
                 btn.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
                 btn.ContextMenu.IsOpen = true;
             }
-
-            /// <summary>
-            /// Creator: Abraham Kidane
-            /// Created: 02/08/2026
-            /// Summary: Handles the Providers button click by creating a navigation frame, hiding navigation UI,
-            ///          navigating to the ClassProvidersHubPage, and displaying it in the FeatureContentArea.
-            /// Last Updated By: Abraham Kidane
-            /// Last Updated: 02/12/2026
-            /// What Was Changed: Made the method more concise by directly using the existing FeatureFrame.
-            /// </summary>
-            Frame frame = new Frame();
-            // Navigate in the visible frame (NOT a new Frame)
-            FeatureFrame.NavigationUIVisibility = NavigationUIVisibility.Hidden;
-            FeatureFrame.Navigate(new ClassProvidersHubPage());
         }
 
         /// <summary>
@@ -483,11 +574,6 @@ namespace WpfPresentation
 
         }
 
-        private void mnuContactUs_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void mnuExit_Click(object sender, RoutedEventArgs e)
         {
 
@@ -510,22 +596,45 @@ namespace WpfPresentation
             }
         }
 
-        ///<summary>
+        /// <summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
-        /// Summary: This method configures the user interface based on the authenticated user's roles
-        ///          and displays a personalized welcome message.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes: SetUpUI Initial Creation.
+        /// Summary: This method configures the user interface based on the authenticated
+        ///          user's roles and displays a personalized welcome message.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: CRS-SYS-103 — Added theme reload from database after login.
+        ///                   Loads the logged-in user's saved Theme preference via
+        ///                   UserSettingsManager and applies it via ThemeManager.
+        ///                   Falls back to AppPreferences (IsolatedStorage) on error.
+        ///                   Also updates statMessage references to txtStatusMessage.Text
+        ///                   so the status bar text respects the DynamicResource foreground.
         /// </summary>
         private void SetUpUI()
         {
             btnLogin.Content = "Log Out";
 
+            // ── CRS-SYS-103: Reload user's saved theme from database after login ──
+            // This ensures the theme set in UserSettingsPage is restored when the
+            // user logs in, even if it wasn't applied via AppPreferences on startup.
+            try
+            {
+                var settingsManager = new UserSettingsManager();
+                var settings = settingsManager.GetOrCreateUserSettings(_accessToken.UserID);
+                ThemeManager.ApplyTheme(settings.Theme);
+                FontSizeManager.ApplyFontSize(settings.FontSize);
+                AppPreferences.Save(settings.Theme, settings.FontSize);
+            }
+            catch (Exception)
+            {
+                ThemeManager.ApplyTheme(AppPreferences.LoadTheme());
+                FontSizeManager.ApplyFontSize(AppPreferences.LoadFontSize());
+            }
+            // ── end CRS-SYS-103 theme reload ─────────────────────────────────────
+
             if (_accessToken == null || _accessToken.Roles == null || _accessToken.Roles.Count == 0)
             {
-                statMessage.Content = "No roles assigned.";
+                txtStatusMessage.Text = "No roles assigned.";
                 return;
             }
 
@@ -572,8 +681,9 @@ namespace WpfPresentation
                     }
                     roleList += "and ";
                 }
-            }
-            statMessage.Content = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + "." + warningMessage;
+            
+        }
+            txtStatusMessage.Text = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + "." + warningMessage;
         }
 
         /// <summary>
@@ -1538,7 +1648,7 @@ namespace WpfPresentation
             sidebarColumn.Width = new GridLength(0);
             tabsetRow.Height = new GridLength(0);
 
-            statMessage.Content = "Account Restricted. Access to application features is disabled.";
+            txtStatusMessage.Text = "Account Restricted. Access to application features is disabled.";
         }
 
         /// <summary>
@@ -1980,6 +2090,204 @@ namespace WpfPresentation
                 return;
             }
             FeatureFrame.Navigate(new ResourceUpdateListPage(_accessToken));
+        }
+
+        /// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/29/2026
+        /// Summary:            Handles the "Apply as Service Provider" File menu click
+        ///                     (CRS-SP-81 — Submit Service Provider Application).
+        ///                     Any authenticated, non-banned user may apply. Guests and
+        ///                     unauthenticated users are redirected to login first.
+        ///                     The application is submitted with Status = Pending and
+        ///                     held for admin review — it does NOT immediately create a
+        ///                     ServiceProvider record.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/29/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        private void mnuApplyAsProvider_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to apply as a service provider.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new SubmitProviderApplicationPage(_accessToken));
+                return;
+            }
+
+            if (_accessToken.Roles.Contains("Banned"))
+            {
+                MessageBox.Show(
+                    "Your account is currently restricted. You cannot submit an application.",
+                    "Access Restricted",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            FeatureFrame.Navigate(new SubmitProviderApplicationPage(_accessToken));
+        }
+
+        /// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/29/2026
+        /// Summary:            Handles the "Review Provider Applications" context menu click
+        ///                     on the For Providers nav button
+        ///                     (CRS-SYS-104 — View Pending Service Provider Applications).
+        ///                     Admin role required. Non-admins receive an Access Denied
+        ///                     message and are not redirected. Unauthenticated users are
+        ///                     redirected to login with a pending navigation back to the
+        ///                     admin application list — which will perform its own role
+        ///                     check after login completes.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/29/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        private void mnuProviderApplications_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to review provider applications.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    if (!_accessToken.Roles.Contains("Admin"))
+                    {
+                        MessageBox.Show(
+                            "You must be an Admin to review provider applications.",
+                            "Access Denied",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                        return new HomePage(_accessToken);
+                    }
+                    return new ProviderApplicationListPage(_accessToken);
+                });
+                return;
+            }
+
+            if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You must be an Admin to review provider applications.",
+                    "Access Denied",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            FeatureFrame.Navigate(new ProviderApplicationListPage(_accessToken));
+        }
+
+        /// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/29/2026
+        /// Summary:            Navigates to SupportTicketListPage.
+        ///                     Admin only.
+        ///                     CRS-SYS-111 — View All Support Tickets.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/29/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        private void mnuSupportTickets_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to access support tickets.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    if (!_accessToken.Roles.Contains("Admin"))
+                    {
+                        MessageBox.Show(
+                            "You must be an Admin to access support tickets.",
+                            "Access Denied",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                        return new HomePage(_accessToken);
+                    }
+                    return new SupportTicketListPage(_accessToken);
+                });
+                return;
+            }
+
+            if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You must be an Admin to access support tickets.",
+                    "Access Denied",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            FeatureFrame.Navigate(new SupportTicketListPage(_accessToken));
+        }
+
+        /// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/29/2026
+        /// Summary:            Prompts for a UserID and navigates to
+        ///                     UserWarningHistoryPage for that user.
+        ///                     Admin only.
+        ///                     CRS-SYS-116 — View User Warning History.
+        ///
+        ///                     NOTE: In practice this entry point is most useful
+        ///                     from the SelectUsersAdminPage — pass the selected
+        ///                     user's UserID directly. The menu item here provides
+        ///                     a quick standalone access path for admins.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/29/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        private void mnuUserWarningHistory_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view warning history.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    if (!_accessToken.Roles.Contains("Admin"))
+                    {
+                        MessageBox.Show(
+                            "You must be an Admin to view warning history.",
+                            "Access Denied",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                        return new HomePage(_accessToken);
+                    }
+                    return new SelectUsersAdminPage();
+                });
+                return;
+            }
+
+            if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You must be an Admin to view warning history.",
+                    "Access Denied",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            // Navigate to user selection — from there the admin picks a user
+            // and the SelectUsersAdminPage navigates to UserWarningHistoryPage
+            // with the selected UserID.
+            FeatureFrame.Navigate(new SelectUsersAdminPage());
         }
     }
 }

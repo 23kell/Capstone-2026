@@ -124,7 +124,7 @@
         </Style>
     </Window.Resources>
 
-    <Grid>
+    <Grid TextElement.FontSize="{DynamicResource CrsBaseFontSize}">
         <!-- Main Window Grid -->
         <Grid.RowDefinitions>
             <RowDefinition x:Name="menuRow" Height="25" />
@@ -137,7 +137,9 @@
         </Grid.RowDefinitions>
 
         <!-- Menu Bar -->
-        <Menu x:Name="mainMenu" Grid.Row="0" Padding="20 3" Background="#F0F0F0">
+        <Menu x:Name="mainMenu" Grid.Row="0" Padding="20 3"
+            Background="{DynamicResource MenuBarBackgroundBrush}"
+              Foreground="{DynamicResource MenuBarForegroundBrush}">
             <MenuItem x:Name="mnuFile" Header="File">
                 <MenuItem x:Name="mnuServiceAreaList" Header="Service Areas" Click="mnuServiceAreaList_Click" />
                 <MenuItem x:Name="mnuCreateServiceArea" Header="Create a Service Area" Click="mnuCreateServiceArea_Click" />
@@ -182,12 +184,16 @@
                 <MenuItem x:Name="mnuAnnouncementSubscription" Header="Subscribe to Announcements" Click="mnuAnnouncementSubscription_Click"/>
                 <MenuItem x:Name="mnuResourceUpdates" Header="Resource Updates" Click="mnuResourceUpdates_Click"/>
                 <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
+                <MenuItem x:Name="mnuApplyAsProvider" Header="Apply as Service Provider" Click="mnuApplyAsProvider_Click"/>
+                <MenuItem x:Name="mnuSupportTickets" Header="Support Tickets (Admin)" Click="mnuSupportTickets_Click"/>
+                <MenuItem x:Name="mnuUserWarningHistory" Header="User Warning History (Admin)" Click="mnuUserWarningHistory_Click"/>
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>
             <MenuItem x:Name="mnuEdit" Header="Edit">
                 <MenuItem x:Name="mnuChangePassword" Header="Change Password" Click="mnuChangePassword_Click" />
                 <MenuItem x:Name="mnuPreferences" Header="Preferences" Click="mnuPreferences_Click" />
+                <MenuItem Header="My Settings" Click="mnuSettings_Click"/>
             </MenuItem>
             <MenuItem x:Name="mnuLegal" Header="Legal">
                 <MenuItem x:Name="mnuPrivacyPolicy" Header="Privacy Policy" Click="mnuPrivacyPolicy_Click" />
@@ -210,7 +216,9 @@
         </Menu>
 
         <!-- Header Area with Title and Account Info -->
-        <Grid x:Name="headerGrid" Grid.Row="1" Background="#4A90A4" Margin="-10,0,10,0">
+        <Grid x:Name="headerGrid" Grid.Row="1"
+            Background="{DynamicResource HeaderBackgroundBrush}"
+            Margin="-10,0,10,0">
             <Grid.RowDefinitions>
                 <RowDefinition />
             </Grid.RowDefinitions>
@@ -220,17 +228,21 @@
             </Grid.ColumnDefinitions>
 
             <!-- Banner/Title Area -->
-            <Border Grid.Column="0" BorderBrush="#2C5F6F" BorderThickness="0,0,1,0" Padding="5" HorizontalAlignment="Left" Width="800">
+            <Border Grid.Column="0"
+                BorderBrush="{DynamicResource HeaderBorderBrush}"
+                BorderThickness="0,0,1,0" Padding="5" HorizontalAlignment="Left" Width="800">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <TextBlock Text="🤝" Style="{StaticResource EmojiTextStyle}" FontSize="32" Margin="0,0,10,0"/>
-                    <Label x:Name="lblGreeting" Content="Community Support System" 
-                           FontSize="28" FontWeight="Bold" Foreground="White" HorizontalAlignment="Left"
-                           />
+                    <Label x:Name="lblGreeting" Content="Community Support System"
+                       FontSize="28" FontWeight="Bold"
+                       Foreground="{DynamicResource HeaderForegroundBrush}" HorizontalAlignment="Left"/>
                 </StackPanel>
             </Border>
 
             <!-- Account Settings Area -->
-            <Border Background="#5AA3B8" Padding="10 5 10 5" Margin="0,0,-10,-7" Grid.Column="1" HorizontalAlignment="Right" Width="310">
+            <Border Background="{DynamicResource AccountPanelBrush}"
+                Padding="10 5 10 5" Margin="0,0,-10,-7" Grid.Column="1" 
+                    HorizontalAlignment="Right" Width="310">
                 <Grid HorizontalAlignment="Right" Width="270">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
@@ -242,16 +254,19 @@
 
                     <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="61,0,0,0" Width="182">
                         <TextBlock Text="⚙️" Style="{StaticResource EmojiTextStyle}" FontSize="14" Margin="0,2,5,0"/>
-                        <Label x:Name="lblAccountSettings" FontSize="12" 
-                               Content="Accounts, Settings, &amp; Info" 
-                               Foreground="Black" FontWeight="Bold"/>
+                        <Label x:Name="lblAccountSettings" FontSize="12"
+                               Content="Accounts, Settings, &amp; Info"
+                               Foreground="{DynamicResource AccountLabelForeground}"
+                               FontWeight="Bold"/>
                     </StackPanel>
 
                     <StackPanel Grid.Row="1" Orientation="Horizontal" 
                                 HorizontalAlignment="Left" VerticalAlignment="Center" Height="38" Width="315">
-                        <TextBox x:Name="txtSearch" Width="108" Height="28" 
-                                 VerticalContentAlignment="Center"
-                                 BorderBrush="#CCCCCC" BorderThickness="1" />
+                        <TextBox x:Name="txtSearch" Width="108" Height="28"
+                             VerticalContentAlignment="Center"
+                             BorderBrush="{DynamicResource SearchInputBorderBrush}"
+                             BorderThickness="1"
+                             KeyDown="txtSearch_KeyDown"/>
                         <Button x:Name="btnSearch" Content="Search" Click="btnSearch_Click" 
                                 Style="{StaticResource SearchButtonStyle}"/>
                         <Button x:Name="btnLogin" Click="btnLogin_Click"
@@ -267,7 +282,10 @@
         </Grid>
 
         <!-- Navigation Buttons -->
-        <Border x:Name="navBar" Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="0,1,0,1" Background="White">
+        <Border x:Name="navBar" Grid.Row="2"
+            BorderBrush="{DynamicResource NavBarBorderBrush}"
+            BorderThickness="0,1,0,1"
+            Background="{DynamicResource NavBarBackgroundBrush}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition />
@@ -342,6 +360,15 @@
                                     <TextBlock Text="❌" Style="{StaticResource EmojiTextStyle}" FontSize="16"/>
                                 </MenuItem.Icon>
                             </MenuItem>
+                            <Separator/>
+                            <MenuItem Header="Review Provider Applications (Admin)"
+                                      Click="mnuProviderApplications_Click">
+                                <MenuItem.Icon>
+                                    <TextBlock Text="📋"
+                                               Style="{StaticResource EmojiTextStyle}"
+                                               FontSize="16"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
                         </ContextMenu>
                     </Button.ContextMenu>
                 </Button>
@@ -371,24 +398,28 @@
         </Border>
 
         <!-- Main Content Area -->
-        <Grid Grid.Row="3" Background="#F5F5F5">
+        <Grid Grid.Row="3" Background="{DynamicResource SidebarBackgroundBrush}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="sidebarColumn" Width="250" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
             <!-- Left Sidebar with Sections -->
-            <Border x:Name="sidebarBorder" Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="0,0,1,0" 
-                    Background="White">
+            <Border x:Name="sidebarBorder" Grid.Column="0" 
+                Background="{DynamicResource SidebarBackgroundBrush}"
+                BorderBrush="{DynamicResource SidebarBorderBrush}"
+                BorderThickness="0,0,1,0">
                 <StackPanel Margin="0,10,0,0">
                     <!-- My Appointments Section -->
-                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                    <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
+                        BorderThickness="0,0,0,1" Margin="5">
                         <Expander x:Name="lblMyAppointments" IsExpanded="True" 
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="📅" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
-                                    <TextBlock Text="My Appointments"/>
+                                    <TextBlock Text="My Appointments"
+                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
@@ -401,13 +432,15 @@
                     </Border>
 
                     <!-- My Messages Section -->
-                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                    <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
+                        BorderThickness="0,0,0,1" Margin="5">
                         <Expander x:Name="lblMyMessages" IsExpanded="False" 
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="💬" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
-                                    <TextBlock Text="My Messages"/>
+                                    <TextBlock Text="My Messages"
+                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
@@ -420,13 +453,15 @@
                     </Border>
 
                     <!-- My Favorites Section -->
-                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                    <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
+                        BorderThickness="0,0,0,1" Margin="5">
                         <Expander x:Name="lblMyFavorites" IsExpanded="False" 
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="❤️" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
-                                    <TextBlock Text="My Favorites"/>
+                                    <TextBlock Text="My Favorites"
+                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
@@ -439,13 +474,15 @@
                     </Border>
 
                     <!-- Announcements Section -->
-                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                    <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
+                        BorderThickness="0,0,0,1" Margin="5">
                         <Expander x:Name="lblAnnouncements" IsExpanded="False" 
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="📢" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
-                                    <TextBlock Text="Announcements"/>
+                                    <TextBlock Text="Announcements"
+                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
@@ -463,13 +500,15 @@
                     </Border>
 
                     <!-- Events Section -->
-                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                    <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
+                        BorderThickness="0,0,0,1" Margin="5">
                         <Expander x:Name="lblEvents" IsExpanded="False" 
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="🎉" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
-                                    <TextBlock Text="Events"/>
+                                    <TextBlock Text="Events"
+                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
@@ -482,13 +521,15 @@
                     </Border>
 
                     <!-- Calendar Section -->
-                    <Border BorderBrush="#DDDDDD" BorderThickness="0,0,0,1" Margin="5">
+                    <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
+                        BorderThickness="0,0,0,1" Margin="5">
                         <Expander x:Name="lblCalendar" IsExpanded="False" 
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="🗓️" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
-                                    <TextBlock Text="Calendar"/>
+                                    <TextBlock Text="Calendar"
+                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
@@ -507,11 +548,19 @@
         </Grid>
 
         <!-- Status Bar -->
-        <StatusBar Grid.Row="5" Background="#F0F0F0" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0">
+        <StatusBar Grid.Row="5"
+           Background="{DynamicResource StatusBarBackgroundBrush}"
+           BorderBrush="{DynamicResource StatusBarBorderBrush}"
+           BorderThickness="0,1,0,0">
             <StatusBarItem x:Name="statMessage" Padding="20 0">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="👋" Style="{StaticResource EmojiTextStyle}" FontSize="14" Margin="0,0,8,0"/>
-                    <TextBlock Text="Welcome. Please log in to continue." Foreground="#555555"/>
+                    <TextBlock Text="👋"
+                       Style="{StaticResource EmojiTextStyle}"
+                       FontSize="14" Margin="0,0,8,0"
+                       Foreground="{DynamicResource StatusBarForegroundBrush}"/>
+                    <TextBlock x:Name="txtStatusMessage"
+                       Text="Welcome. Please log in to continue."
+                       Foreground="{DynamicResource StatusBarForegroundBrush}"/>
                 </StackPanel>
             </StatusBarItem>
         </StatusBar>

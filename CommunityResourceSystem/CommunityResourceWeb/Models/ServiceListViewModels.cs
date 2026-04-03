@@ -129,7 +129,8 @@ namespace CommunityResourceWeb.Models
     ///          ServiceListVM domain object and exposes derived display helpers.
     /// Last Updated By: Edward McKeown
     /// Last Updated: 03/20/2026
-    /// What Was Changed: Initial Creation.
+    /// What Was Changed: added SearchText and LocationFilter for detail back button
+    ///                     from Featured Service Detail.
     /// </summary>
     public class ServiceListDetailViewModel
     {
@@ -141,6 +142,8 @@ namespace CommunityResourceWeb.Models
         public string Phone { get; }
         public string Email { get; }
         public string Website { get; }
+        public string? SearchText { get; set; }
+        public string? LocationFilter { get; set; }
 
         /// <summary>
         /// Creator: Edward McKeown

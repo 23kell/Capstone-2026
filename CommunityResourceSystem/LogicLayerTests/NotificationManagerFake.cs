@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using DataDomain;
@@ -64,6 +64,31 @@ namespace LogicLayerTests
         public bool CreatePickUpConfirmationNotification(string donationID)
         {
             return true;
+        }
+
+        // ── Capture lists for assertion in tests ─────────────────────────────
+
+        /// <summary>
+        /// Records every (applicantUserID, organizationName) pair passed to
+        /// NotifyApplicationApproved so tests can assert it was called correctly.
+        /// </summary>
+        public List<(string UserID, string OrgName)> CapturedApprovals { get; }
+            = new List<(string, string)>();
+
+        /// <summary>
+        /// Records every (applicantUserID, organizationName, reviewNotes) tuple
+        /// passed to NotifyApplicationDenied so tests can assert it was called correctly.
+        /// </summary>
+        public List<(string UserID, string OrgName, string Notes)> CapturedDenials { get; }
+            = new List<(string, string, string)>();
+
+        /// <summary>
+        /// Clears all captured state between tests.
+        /// </summary>
+        public void Reset()
+        {
+            CapturedApprovals.Clear();
+            CapturedDenials.Clear();
         }
     }
 }

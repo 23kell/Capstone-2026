@@ -1,0 +1,56 @@
+﻿<!--
+    Creator:        Edward McKeown
+    Created:        03/28/2026
+    Summary:        Light theme resource dictionary for CRS-SYS-103 WPF dark mode.
+                    Defines named SolidColorBrush resources for all colors used
+                    in MainWindow.xaml chrome (header, nav bar, sidebar, status bar).
+                    Matches the existing hardcoded colors exactly so switching FROM
+                    dark back to light is pixel-perfect.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/28/2026
+    What Was Changed: Initial Creation.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ── Font size (inherited by all child text elements) ──────────── -->
+    <!-- small=11, medium=13 (default), large=15                         -->
+    <sys:Double x:Key="CrsBaseFontSize">13.0</sys:Double>
+
+    <!-- ── Primary palette ───────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="CrsPrimaryBrush"          Color="#4A90A4"/>
+    <SolidColorBrush x:Key="CrsPrimaryDarkBrush"      Color="#2C5F6F"/>
+    <SolidColorBrush x:Key="CrsPrimaryLightBrush"     Color="#5AA3B8"/>
+    <SolidColorBrush x:Key="CrsAccentBrush"           Color="#E8F4F8"/>
+
+    <!-- ── Main window chrome ────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="HeaderBackgroundBrush"    Color="#4A90A4"/>
+    <SolidColorBrush x:Key="HeaderBorderBrush"        Color="#2C5F6F"/>
+    <SolidColorBrush x:Key="HeaderForegroundBrush"    Color="White"/>
+
+    <SolidColorBrush x:Key="AccountPanelBrush"        Color="#5AA3B8"/>
+    <SolidColorBrush x:Key="AccountLabelForeground"   Color="Black"/>
+
+    <SolidColorBrush x:Key="NavBarBackgroundBrush"    Color="White"/>
+    <SolidColorBrush x:Key="NavBarBorderBrush"        Color="#CCCCCC"/>
+
+    <SolidColorBrush x:Key="NavButtonBackgroundBrush" Color="#E8F4F8"/>
+    <SolidColorBrush x:Key="NavButtonBorderBrush"     Color="#4A90A4"/>
+    <SolidColorBrush x:Key="NavButtonForegroundBrush" Color="#2C3E50"/>
+
+    <SolidColorBrush x:Key="SidebarBackgroundBrush"   Color="#F5F5F5"/>
+    <SolidColorBrush x:Key="SidebarBorderBrush"       Color="#DDDDDD"/>
+    <SolidColorBrush x:Key="SidebarForegroundBrush"   Color="#333333"/>
+
+    <SolidColorBrush x:Key="StatusBarBackgroundBrush" Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="StatusBarBorderBrush"     Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="StatusBarForegroundBrush" Color="#555555"/>
+
+    <SolidColorBrush x:Key="MenuBarBackgroundBrush"   Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="WindowBackgroundBrush"    Color="White"/>
+
+    <SolidColorBrush x:Key="SearchInputBorderBrush"   Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="SearchButtonBrush"        Color="#5AA3B8"/>
+
+</ResourceDictionary>
