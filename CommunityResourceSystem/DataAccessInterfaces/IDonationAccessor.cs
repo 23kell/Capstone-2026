@@ -377,5 +377,100 @@ namespace DataAccessInterfaces
     /// </summary>
         /// <returns>List of pending receipts that haven't exceeded max retry attempts</returns>
         List<DonationReceipt> GetPendingReceipts();
+
+        // CRS-VT-48 Enhanced Notification Methods
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/17/2026
+        /// Summary: Retrieves a donation by its ID for notification purposes.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/17/2026
+        /// What Was Changed: Added for CRS-VT-48 notification service
+        /// </summary>
+        /// <param name="donationID">The ID of donation to retrieve</param>
+        /// <returns>The donation object or null if not found</returns>
+        Donation? GetDonationById(string donationID);
+
+        // Admin-only donation deactivation methods
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Creates a new donation deactivation request from a user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID for the new deactivation request</param>
+        /// <param name="donationID">The ID of the donation to deactivate</param>
+        /// <param name="userID">The ID of the user requesting deactivation</param>
+        /// <param name="requestReason">The reason for deactivation request</param>
+        /// <returns>Result object with success status and message</returns>
+        DeactivationRequestResult RequestDonationDeactivation(string deactivationRequestID, string donationID, string userID, string requestReason);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves all pending deactivation requests for admin review.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <returns>List of pending deactivation requests with user and donation details</returns>
+        List<DeactivationRequestDetail> GetPendingDeactivationRequests();
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Admin approves and processes a deactivation request.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID of the deactivation request to approve</param>
+        /// <param name="adminID">The ID of the admin approving the request</param>
+        /// <param name="adminNotes">Admin notes for the approval</param>
+        /// <returns>Result object with success status and message</returns>
+        DeactivationRequestResult AdminApproveDeactivation(string deactivationRequestID, string adminID, string adminNotes);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Admin rejects a deactivation request.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID of the deactivation request to reject</param>
+        /// <param name="adminID">The ID of the admin rejecting the request</param>
+        /// <param name="adminNotes">Admin notes for the rejection</param>
+        /// <returns>Result object with success status and message</returns>
+        DeactivationRequestResult AdminRejectDeactivation(string deactivationRequestID, string adminID, string adminNotes);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves deactivation requests for a specific user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="userID">The ID of the user to get requests for</param>
+        /// <returns>List of deactivation requests for the user</returns>
+        List<DeactivationRequestDetail> GetUserDeactivationRequests(string userID);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves all deactivation requests for admin reporting.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <returns>List of all deactivation requests with full details</returns>
+        List<DeactivationRequestDetail> GetAllDeactivationRequests();
+
+        
     }
 }

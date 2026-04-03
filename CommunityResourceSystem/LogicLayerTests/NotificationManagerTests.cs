@@ -32,7 +32,8 @@ namespace LogicLayerTests
         public void TestSetup()
         {
             _fakeAccessor = new NotificationAccessorFake();
-            _manager = new NotificationManager(_fakeAccessor);
+            var fakeDonationNotificationService = new DonationNotificationServiceFake();
+            _manager = new NotificationManager(_fakeAccessor, fakeDonationNotificationService);
         }
 
         /// <summary>
@@ -174,7 +175,7 @@ namespace LogicLayerTests
             // Assert
             Assert.IsNotNull(notifications);
             Assert.IsTrue(notifications.Count > 0);
-            Assert.AreEqual("Completion", notifications[0].Type);
+            Assert.AreEqual(DataDomain.NotificationType.DonationStatus, notifications[0].Type);
         }
 
         /// <summary>

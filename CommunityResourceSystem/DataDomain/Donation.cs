@@ -274,18 +274,125 @@
 
     /// <summary>
     /// Creator: Yahya Halim
-    /// Created: 03/08/2026
-    /// Summary: This class represents paginated results for donation requirements.
+    /// Created: 04/03/2026
+    /// Summary: This class represents a donation deactivation request made by a user.
     /// Last Updated By: Yahya Halim
-    /// Last Updated: 03/08/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
     /// </summary>
-    public class DonationRequirementPaginatedResult
+    public class DonationDeactivationRequest
     {
-        public List<DonationRequirement> Requirements { get; set; } = new List<DonationRequirement>();
-        public int TotalCount { get; set; }
-        public int PageNumber { get; set; }
-        public int PageSize { get; set; }
-        public int TotalPages => (int)Math.Ceiling((double)TotalCount / PageSize);
+        public string DeactivationRequestID { get; set; } = string.Empty;
+        public string DonationID { get; set; } = string.Empty;
+        public string UserID { get; set; } = string.Empty;
+        public string? RequestReason { get; set; }
+        public DateTime RequestDate { get; set; }
+        public string Status { get; set; } = "Pending"; // Pending, Approved, Rejected
+        public string? AdminID { get; set; }
+        public DateTime? ProcessedDate { get; set; }
+        public string? AdminNotes { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
+
+        // Navigation properties
+        public Donation? Donation { get; set; }
+        public User? User { get; set; }
+        public User? Admin { get; set; }
+    }
+
+    /// <summary>
+    /// Creator: Yahya Halim
+    /// Created: 04/03/2026
+    /// Summary: This class represents the result of a deactivation request operation.
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+    /// </summary>
+    public class DeactivationRequestResult
+    {
+        public bool Success { get; set; }
+        public string Message { get; set; } = string.Empty;
+        public int ResultCode { get; set; }
+        public string? DeactivationRequestID { get; set; }
+
+        public static DeactivationRequestResult Successful(string message, string? deactivationRequestID = null)
+        {
+            return new DeactivationRequestResult
+            {
+                Success = true,
+                Message = message,
+                ResultCode = 1,
+                DeactivationRequestID = deactivationRequestID
+            };
+        }
+
+        public static DeactivationRequestResult Failed(string message, int resultCode = -1)
+        {
+            return new DeactivationRequestResult
+            {
+                Success = false,
+                Message = message,
+                ResultCode = resultCode
+            };
+        }
+    }
+
+    /// <summary>
+    /// Creator: Yahya Halim
+    /// Created: 04/03/2026
+    /// Summary: This class represents a detailed deactivation request with user and donation information.
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+    /// </summary>
+    public class DeactivationRequestDetail
+    {
+        public string DeactivationRequestID { get; set; } = string.Empty;
+        public string DonationID { get; set; } = string.Empty;
+        public string UserID { get; set; } = string.Empty;
+        public string? RequestReason { get; set; }
+        public DateTime RequestDate { get; set; }
+        public string Status { get; set; } = string.Empty;
+        public string? AdminID { get; set; }
+        public DateTime? ProcessedDate { get; set; }
+        public string? AdminNotes { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
+
+        // Donation information
+        public string? DonationDescription { get; set; }
+        public DateTime DonationDate { get; set; }
+        public string DonationStatus { get; set; } = string.Empty;
+        public bool DonationActive { get; set; }
+
+        // User information
+        public string? GivenName { get; set; }
+        public string? FamilyName { get; set; }
+        public string? UserEmail { get; set; }
+
+        // Admin information (for admin views)
+        public string? AdminName { get; set; }
+        public string? AdminEmail { get; set; }
+    }
+
+    /// <summary>
+    /// Creator: Yahya Halim
+    /// Created: 04/03/2026
+    /// Summary: This class represents a paginated result of donation requirements.
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation - Fixed missing type for donation requirements pagination
+    /// </summary>
+    public class DonationRequirementPaginatedResult : PaginatedResult<DonationRequirement>
+    {
+        /// <summary>
+        /// Gets or sets the list of donation requirements for this page.
+        /// This provides a more specific name than the base Item property.
+        /// </summary>
+        public List<DonationRequirement> Requirements 
+        { 
+            get => Item; 
+            set => Item = value; 
+        }
     }
 }

@@ -1,0 +1,99 @@
+@model CommunityResourceWeb.Models.DeactivationRequestViewModel
+@{
+    ViewData["Title"] = "Request Donation Deactivation";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <div class="breadcrumb mb-1">
+            <a asp-action="Index" class="text-decoration-none text-muted small">My Donations</a> <span class="mx-2 text-muted small">/</span> <span class="small fw-bold">Request Deactivation</span>
+        </div>
+        <h1 class="page-title h3 fw-bold mb-0" style="color: var(--crs-dark); font-family: var(--font-heading);">Request Donation Deactivation</h1>
+        <p class="page-subtitle text-muted small mb-0">Submit a request to deactivate your donation</p>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="crs-card shadow-sm">
+            <div class="crs-card-header bg-light">
+                <i class="bi bi-exclamation-triangle me-2"></i> Deactivation Request Form
+            </div>
+            <div class="crs-card-body">
+                <form asp-action="SubmitDeactivationRequest" method="post">
+                    <div class="mb-4">
+                        <label asp-for="DonationID" class="form-label fw-bold">Select Donation to Deactivate</label>
+                        <select asp-for="DonationID" class="form-select" asp-items="ViewBag.UserDonations">
+                            <option value="">-- Choose a donation --</option>
+                        </select>
+                        <span asp-validation-for="DonationID" class="text-danger small"></span>
+                        <div class="form-text">Only active donations can be deactivated. Once deactivated, the donation cannot be reactivated.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="RequestReason" class="form-label fw-bold">Reason for Deactivation</label>
+                        <textarea asp-for="RequestReason" class="form-control" rows="4" placeholder="Please explain why you want to deactivate this donation..."></textarea>
+                        <span asp-validation-for="RequestReason" class="text-danger small"></span>
+                        <div class="form-text">Provide a detailed reason to help administrators understand your request.</div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-exclamation-triangle me-2"></i>Submit Deactivation Request
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Back to My Donations
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="crs-card shadow-sm">
+            <div class="crs-card-header bg-light">
+                <i class="bi bi-info-circle me-2"></i> Important Information
+            </div>
+            <div class="crs-card-body">
+                <h6 class="fw-bold mb-3">Deactivation Process</h6>
+                <ol class="small">
+                    <li class="mb-2">You submit a deactivation request with a valid reason</li>
+                    <li class="mb-2">An administrator reviews your request</li>
+                    <li class="mb-2">The admin approves or rejects the request</li>
+                    <li class="mb-0">You'll be notified of the decision via notifications</li>
+                </ol>
+
+                <hr class="my-3">
+
+                <h6 class="fw-bold mb-3">Things to Note</h6>
+                <ul class="small text-muted">
+                    <li class="mb-2">Deactivation is permanent and cannot be undone</li>
+                    <li class="mb-2">Only active donations can be deactivated</li>
+                    <li class="mb-2">Administrators may reject requests without specific reasons</li>
+                    <li class="mb-0">You can track the status of your requests in the Deactivation Status page</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

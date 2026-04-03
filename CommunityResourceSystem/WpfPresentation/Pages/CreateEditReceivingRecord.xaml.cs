@@ -1,4 +1,4 @@
-﻿using Azure.Core;
+using Azure.Core;
 using DataDomain;
 using LogicLayer;
 using Microsoft.Data.SqlClient;
@@ -121,12 +121,9 @@ namespace WpfPresentation.Pages
         /// Last Updated By: Yahya Halim
         /// Last Updated: 3/8/2026
         /// What Was Changed: Added Category field
-        
-    /// </summary>
+        /// </summary>
         private void EnableReadOnly()
         {
-
-            // This sector disables the text input abilities and enables the viewing abilities, as well as ensuring the labels are collapsed.
             txtDisplay_Text.Text = "File in Read Only Mode";
 
             try
@@ -142,7 +139,7 @@ namespace WpfPresentation.Pages
                 PerishableBatchID_Display.Visibility = Visibility.Visible;
                 PerishableBatchID_Display_Border.Visibility = Visibility.Visible;
                 PerishableBatchID_WarningLabel.Visibility = Visibility.Collapsed;
-                PerishableBatchID_Display.Text = _receivingRecord.PerishableBatchID.ToString();
+                PerishableBatchID_Display.Text = _receivingRecord.PerishableBatchID?.ToString() ?? "";
 
                 ItemID_Input.Visibility = Visibility.Collapsed;
                 ItemID_Display.Visibility = Visibility.Visible;
@@ -182,7 +179,9 @@ namespace WpfPresentation.Pages
 
                 Category_Input.Visibility = Visibility.Collapsed;
                 pnlCategoryTags.Visibility = Visibility.Collapsed;
-                Category_Input.Text = _receivingRecord.Category;
+                Category_Display.Visibility = Visibility.Visible;
+                Category_Display_Border.Visibility = Visibility.Visible;
+                Category_Display.Text = _receivingRecord.Category ?? "None";
             }
             catch (Exception ex)
             {
@@ -279,6 +278,7 @@ namespace WpfPresentation.Pages
                 Unit_Input.Text = _receivingRecord.Unit;
 
                 Category_Input.Visibility = Visibility.Visible;
+                
                 pnlCategoryTags.Visibility = Visibility.Visible;
                 Category_Input.Text = _receivingRecord.Category;
             }
@@ -319,6 +319,8 @@ namespace WpfPresentation.Pages
                 PerishableBatchID_Input.Items.Add(i.PerishableBatchID);
             }
             PerishableBatchID_Input.IsTextSearchEnabled = true;
+
+               
 
             ItemID_Input.Visibility = Visibility.Visible;
             ItemID_Display.Visibility = Visibility.Collapsed;
@@ -558,9 +560,10 @@ namespace WpfPresentation.Pages
                         }
                         try
                         {
+                            int? editBatchId = int.TryParse(PerishableBatchID_Input.Text, out int editParsedBatch) ? editParsedBatch : null;
                             _receivingRecordManager.EditReceivingRecord(
                                 Convert.ToInt32(ReceivingRecordID_Display.Text),
-                                Convert.ToInt32(PerishableBatchID_Input.Text),
+                                editBatchId,
                                 ItemID_Input.Text,
                                 Convert.ToString(_userManager.GetUserByEmail(ReceivingUserID_Input.Text).UserID),
                                 Convert.ToString(_userManager.GetUserByEmail(DonorID_Input.Text).UserID),
@@ -623,8 +626,9 @@ namespace WpfPresentation.Pages
                         {
                             ItemID_Input.Text.Equals(null);
                         }
+                        int? createBatchId = int.TryParse(PerishableBatchID_Input.Text, out int createParsedBatch) ? createParsedBatch : null;
                         _receivingRecordManager.AddReceivingRecord(
-                            Convert.ToInt32(PerishableBatchID_Input.Text),
+                            createBatchId,
                             ItemID_Input.Text,
                             Convert.ToString(_userManager.GetUserByEmail(ReceivingUserID_Input.Text).UserID),
                             Convert.ToString(_userManager.GetUserByEmail(DonorID_Input.Text).UserID),

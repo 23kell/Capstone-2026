@@ -292,11 +292,28 @@ namespace DataAccessFakes
         {
             var results = new List<DonationRequest>();
 
+            if (string.IsNullOrEmpty(userID))
+            {
+                return results;
+            }
+
             foreach (DonationRequest donationRequest in _donationRequests)
             {
-                if (donationRequest.UserID.Equals(userID))
+                if (donationRequest.UserID != null && donationRequest.UserID.Equals(userID))
                 {
                     results.Add(donationRequest);
+                }
+            }
+
+            // Also check _requests list
+            if (_requests != null)
+            {
+                foreach (DonationRequest request in _requests)
+                {
+                    if (request.UserID != null && request.UserID.Equals(userID))
+                    {
+                        results.Add(request);
+                    }
                 }
             }
 

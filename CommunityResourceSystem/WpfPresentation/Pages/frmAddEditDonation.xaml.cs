@@ -190,6 +190,17 @@ namespace WpfPresentation.Pages
     /// </summary>
         private void SetupEditMode()
         {
+            // Check if donation is deactivated - if so, prevent editing
+            if (!_existingDonation.Active)
+            {
+                MessageBox.Show("This donation has been deactivated and cannot be edited.\n\nDeactivated donations can only be viewed.", 
+                    "Cannot Edit Deactivated Donation", MessageBoxButton.OK, MessageBoxImage.Warning);
+                
+                // Navigate to view-only details page instead
+                _parent.FeatureFrame.Navigate(new frmDonationDetails(_existingDonation, _parent));
+                return;
+            }
+
             lblTitle.Text = "Edit Donation";
 
             // Prevent UpdateDescription from running while we populate fields so we don't overwrite the saved description.
@@ -434,6 +445,18 @@ namespace WpfPresentation.Pages
                     }
 
                     MessageBox.Show("Donation added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    // Create notification for the user about successful donation
+                    try
+                    {
+                        var notificationManager = new NotificationManager();
+                        notificationManager.CreateDonationConfirmationNotification(newId);
+                        System.Diagnostics.Debug.WriteLine($"Donation notification created for: {newId}");
+                    }
+                    catch (Exception notifEx)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Failed to create donation notification: {notifEx.Message}");
+                    }
                     
                     // Show donation receipt as pop-up window after successful donation creation
                     try

@@ -108,6 +108,24 @@ namespace WpfPresentation.Pages
                     break;
             }
 
+            if (!_donation.Active)
+            {
+                brdDeactivated.Visibility = Visibility.Visible;
+                btnEdit.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                brdDeactivated.Visibility = Visibility.Collapsed;
+                if (_donation.Status == "Pending" || _donation.Status == "Paused" || _donation.Status == "Rescheduled")
+                {
+                    btnEdit.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    btnEdit.Visibility = Visibility.Collapsed;
+                }
+            }
+
             if (!string.IsNullOrEmpty(_donation.ProviderID))
             {
                 try
@@ -126,6 +144,12 @@ namespace WpfPresentation.Pages
             {
                 var lines = _donationManager.GetDonationLines(_donation.DonationID);
                 icLineItems.ItemsSource = lines;
+                
+                // Hide delete buttons if donation is not active
+                if (!_donation.Active)
+                {
+                    icLineItems.IsEnabled = false;
+                }
             }
             catch (Exception ex)
             {
@@ -295,7 +319,8 @@ namespace WpfPresentation.Pages
                 }
 
                 // Show Mark Completed button
-                bool canComplete = dropOffTime.Active
+                bool canComplete = _donation.Active 
+                    && dropOffTime.Active
                     && dropOffTime.Status != "Completed"
                     && dropOffTime.Status != "Cancelled"
                     && _donation.Status != "Completed";

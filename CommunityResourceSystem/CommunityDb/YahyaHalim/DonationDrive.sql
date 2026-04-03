@@ -16,8 +16,7 @@ GO
 
 PRINT '' PRINT '*** creating DonationDrive table ***'
 GO
-IF OBJECT_ID('dbo.[DonationDrive]', 'U') IS NULL
-BEGIN
+
     CREATE TABLE [dbo].[DonationDrive]
     (
         [DriveID]               INT             NOT NULL    IDENTITY(100000, 1),
@@ -30,13 +29,12 @@ BEGIN
         CONSTRAINT [pk_donationdrive_driveid]
             PRIMARY KEY ([DriveID] ASC)
     )
-END
+
 GO
 
 PRINT '' PRINT '*** inserting sample DonationDrive data ***'
 GO
-IF NOT EXISTS (SELECT 1 FROM [dbo].[DonationDrive])
-BEGIN
+
     INSERT INTO [dbo].[DonationDrive]
         ([DriveName], [Location], [StartDate], [EndDate], [TotalDonationAmount])
     VALUES
@@ -44,14 +42,12 @@ BEGIN
         ('Spring Food Drive', 'South Side Hub', '2026-04-01', '2026-05-15', 0.00),
         ('Back to School Supplies', 'North District', '2026-07-20', '2026-08-30', 0.00),
         ('Holiday Toy Drive', 'Downtown Center', '2025-11-01', '2025-12-24', 12500.50)
-END
+
 GO
 
 PRINT '' PRINT '*** creating sp_select_all_donation_drives ***'
 GO
-IF OBJECT_ID('sp_select_all_donation_drives', 'P') IS NOT NULL
-    DROP PROCEDURE [sp_select_all_donation_drives]
-GO
+
 CREATE PROCEDURE [dbo].[sp_select_all_donation_drives]
 AS
 BEGIN
@@ -69,9 +65,7 @@ GO
 
 PRINT '' PRINT '*** creating sp_update_donation_drive_total ***'
 GO
-IF OBJECT_ID('sp_update_donation_drive_total', 'P') IS NOT NULL
-    DROP PROCEDURE [sp_update_donation_drive_total]
-GO
+
 CREATE PROCEDURE [dbo].[sp_update_donation_drive_total]
 (
     @DriveID                INT,

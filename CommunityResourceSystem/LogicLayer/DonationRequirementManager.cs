@@ -270,7 +270,7 @@ namespace LogicLayer
             {
                 if (string.IsNullOrWhiteSpace(requirementID))
                 {
-                    return DonationRequirementOperationResultExtensions.Failed("Requirement ID cannot be empty.");
+                    throw new ArgumentException("Requirement ID cannot be empty.");
                 }
 
                 // Check if requirement exists
@@ -290,6 +290,10 @@ namespace LogicLayer
                 {
                     return DonationRequirementOperationResultExtensions.Failed("Requirement could not be deleted.");
                 }
+            }
+            catch (ArgumentException)
+            {
+                throw;
             }
             catch (Exception ex)
             {

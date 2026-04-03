@@ -155,6 +155,77 @@
                     </DataGrid>
                 </Grid>
             </TabItem>
+
+            <!-- Deactivation Requests Tab -->
+            <TabItem Header="Deactivation Requests">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Status Panel -->
+                    <Border Grid.Row="0" Background="#F8F9FA" Padding="15" Margin="0,0,0,10" CornerRadius="5">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Status:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
+                            <RadioButton x:Name="rbPendingDeactivation" Content="Pending" IsChecked="True" Margin="0,0,15,0" 
+                                        Checked="rbDeactivationFilter_CheckedChanged"/>
+                            <RadioButton x:Name="rbAllDeactivation" Content="All Requests" Margin="0,0,15,0" 
+                                        Checked="rbDeactivationFilter_CheckedChanged"/>
+                            <Button x:Name="btnRefreshDeactivation" Content="Refresh" Style="{StaticResource ActionButton}" 
+                                    Width="60" Margin="20,0,0,0" Click="btnRefreshDeactivation_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Data Grid -->
+                    <DataGrid Grid.Row="1" x:Name="dgDeactivationRequests" AutoGenerateColumns="False" 
+                              Background="White" BorderBrush="#E0E0E0" BorderThickness="1"
+                              HeadersVisibility="Column" IsReadOnly="True" SelectionMode="Single"
+                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F0F0F0"
+                              MouseDoubleClick="dgDeactivationRequests_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Request ID" Binding="{Binding DeactivationRequestID}" Width="120"/>
+                            <DataGridTextColumn Header="Donation ID" Binding="{Binding DonationID}" Width="100"/>
+                            <DataGridTextColumn Header="User" Binding="{Binding GivenName}" Width="120"/>
+                            <DataGridTextColumn Header="Request Date" Binding="{Binding RequestDate, StringFormat=g}" Width="120"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                <Setter Property="Foreground" Value="#FFC107"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                <Setter Property="Foreground" Value="#28A745"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Status}" Value="Rejected">
+                                                <Setter Property="Foreground" Value="#DC3545"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Reason" Binding="{Binding RequestReason}" Width="*"/>
+                            <DataGridTextColumn Header="Processed Date" Binding="{Binding ProcessedDate, StringFormat=g}" Width="120"/>
+                            <DataGridTemplateColumn Header="Actions" Width="200">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Content="Approve" Style="{StaticResource ActionButton}" 
+                                                    Click="btnApproveDeactivation_Click" Tag="{Binding DeactivationRequestID}" Width="50" Margin="0,0,3,0"/>
+                                            <Button Content="Reject" Style="{StaticResource DeclineButton}" 
+                                                    Click="btnRejectDeactivation_Click" Tag="{Binding DeactivationRequestID}" Width="50" Margin="0,0,3,0"/>
+                                            <Button Content="View" Style="{StaticResource ActionButton}" 
+                                                    Click="btnViewDeactivationDetails_Click" Tag="{Binding DeactivationRequestID}" Width="40"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
         </TabControl>
     </Grid>
 </Page>

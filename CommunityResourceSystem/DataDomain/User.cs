@@ -11,9 +11,9 @@ namespace DataDomain
     /// Created: 01/27/2026
     /// Summary: This class represents a user within the system,
     ///          including all information related to them.
-    /// Last updated by:
-    /// Last updated: 
-    /// Changes: User Initial Creation.
+    /// Last updated by: Yahya Halim
+    /// Last updated: 03/17/2026
+    /// Changes: Added notification preferences property for CRS-VT-48.
     /// </summary>
     public class User
     {
@@ -28,6 +28,16 @@ namespace DataDomain
         public DateTime DateTimeout { get; set; }    // datetime 
         public DateTime CreatedAt { get; set; }      // datetime
         public bool MessagesStatus { get; set; }     // bit
+        
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/17/2026
+        /// Summary: User notification preferences for real-time alerts.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/17/2026
+        /// What Was Changed: Initial Creation - CRS-VT-48
+        /// </summary>
+        public NotificationPreferences? NotificationPreferences { get; set; }
     }
     ///<summary>
     /// Creator: Mohmed Ahmed

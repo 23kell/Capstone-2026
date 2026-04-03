@@ -1,4 +1,4 @@
-﻿
+
 using DataDomain;
 using DataAccessInterfaces;
 using LogicLayerInterfaces;
@@ -11,30 +11,31 @@ namespace LogicLayer
     /// Created: 02/02/2026
     /// Summary: Manages donation operations including creation, approval, and retrieval.
     /// Last Updated By: Yahya Halim
-    /// Last Updated: 02/23/2026
-    /// What Was Changed: Added new methods for enhanced donation approval workflow
-    
+    /// Last Updated: 03/17/2026
+    /// What Was Changed: Enhanced for CRS-VT-48 - Integrated with DonationNotificationService for real-time alerts
     /// </summary>
     public class DonationManager : IDonationManager
     {
         private readonly IDonationAccessor _accessor;
         private readonly INotificationManager _notificationManager;
+        private readonly IDonationNotificationService _donationNotificationService;
 
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Constructor for DonationManager with dependency injection.
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: 
-        
-    /// </summary>
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/17/2026
+        /// What Was Changed: Added DonationNotificationService for CRS-VT-48
+        /// </summary>
         /// <param name="accessor">The donation data accessor</param>
         /// <param name="notificationManager">The notification manager</param>
-        public DonationManager(IDonationAccessor accessor, INotificationManager notificationManager)
+        /// <param name="donationNotificationService">The donation notification service</param>
+        public DonationManager(IDonationAccessor accessor, INotificationManager notificationManager, IDonationNotificationService donationNotificationService = null)
         {
             _accessor = accessor;
             _notificationManager = notificationManager;
+            _donationNotificationService = donationNotificationService ?? new DonationNotificationService();
         }
 
         /// <summary>
@@ -287,24 +288,39 @@ namespace LogicLayer
         {
             try
             {
+                // Get donation details before status change for notification
+                var donation = GetDonationByDonationID(donationID);
+                string oldStatus = donation?.Status ?? "Unknown";
+                
                 // Update donation status to Approved
                 bool success = _accessor.UpdateDonationStatus(donationID, "Approved") > 0;
 
-                // Create approval notification for the user
+                // Create approval notification for the user with enhanced real-time alerts
                 if (success)
                 {
-                    var donation = GetDonationByDonationID(donationID);
-                    
                     if (donation != null && !string.IsNullOrEmpty(donation.UserID))
                     {
-                        // Send approval notification to donor
+                        // Use the enhanced donation notification service for real-time alerts
                         try
                         {
-                            _notificationManager.CreateDonationApprovalNotification(donationID);
+                            var notificationResult = _donationNotificationService.CreateDonationStatusNotification(donationID, "Approved", oldStatus);
+                            if (notificationResult.Success && notificationResult.RealTimeAlertSent)
+                            {
+                                System.Diagnostics.Debug.WriteLine($"Real-time alert sent for donation approval: {donationID}");
+                            }
                         }
                         catch (Exception notificationEx)
                         {
-                            System.Diagnostics.Debug.WriteLine($"Failed to send approval notification: {notificationEx.Message}");
+                            System.Diagnostics.Debug.WriteLine($"Failed to send enhanced approval notification: {notificationEx.Message}");
+                            // Fallback to legacy notification
+                            try
+                            {
+                                _notificationManager.CreateDonationApprovalNotification(donationID);
+                            }
+                            catch (Exception legacyEx)
+                            {
+                                System.Diagnostics.Debug.WriteLine($"Failed to send legacy approval notification: {legacyEx.Message}");
+                            }
                         }
 
                         // Send handoff notification (don't fail if this fails)
@@ -324,24 +340,19 @@ namespace LogicLayer
                             System.Diagnostics.Debug.WriteLine($"Failed to send handoff notification: {handoffNotificationEx.Message}");
                         }
 
-                        // Create donation receipt for approved donation
+                        // Create and save donation receipt for approved donation
                         try
                         {
-                            var receipt = new DonationReceipt
+                            var receiptResult = GenerateAndSendDonationReceiptForStatus(donationID, "Approved");
+                            if (receiptResult.Success)
                             {
-                                ReceiptID = "RCPT_" + donationID + "_" + DateTime.Now.ToString("yyyyMMddHHmmss"),
-                                DonationID = donationID,
-                                UserID = donation.UserID,
-                                ReceiptType = ReceiptType.Digital,
-                                DeliveryMethod = DeliveryMethod.Email,
-                                RecipientEmail = donation.Email,
-                                ReceiptContent = GenerateReceiptContent(donation),
-                                DeliveryStatus = DeliveryStatus.Sent,
-                                CreatedAt = DateTime.Now
-                            };
-
-                            System.Diagnostics.Debug.WriteLine($"Donation receipt created for approved donation {donationID}");
-                            System.Diagnostics.Debug.WriteLine($"Receipt ID: {receipt.ReceiptID}");
+                                System.Diagnostics.Debug.WriteLine($"Donation receipt created and sent for approved donation {donationID}");
+                                System.Diagnostics.Debug.WriteLine($"Receipt ID: {receiptResult.ReceiptID}");
+                            }
+                            else
+                            {
+                                System.Diagnostics.Debug.WriteLine($"Failed to create receipt for approved donation: {receiptResult.Message}");
+                            }
                         }
                         catch (Exception receiptEx)
                         {
@@ -396,20 +407,37 @@ namespace LogicLayer
         {
             try
             {
+                // Get donation details before status change for notification
+                var donation = GetDonationByDonationID(donationID);
+                string oldStatus = donation?.Status ?? "Unknown";
+                
                 // Update donation status to Declined
                 bool success = _accessor.UpdateDonationStatus(donationID, "Declined") > 0;
                 
-                // Create decline notification for the user
+                // Create decline notification for the user with enhanced real-time alerts
                 if (success)
                 {
                     try
                     {
-                        _notificationManager.CreateDonationDeclineNotification(donationID);
+                        // Use the enhanced donation notification service for real-time alerts
+                        var notificationResult = _donationNotificationService.CreateDonationStatusNotification(donationID, "Declined", oldStatus);
+                        if (notificationResult.Success && notificationResult.RealTimeAlertSent)
+                        {
+                            System.Diagnostics.Debug.WriteLine($"Real-time alert sent for donation decline: {donationID}");
+                        }
                     }
                     catch (Exception notificationEx)
                     {
-                        // Log notification error but don't fail the decline
-                        System.Diagnostics.Debug.WriteLine($"Failed to create donation decline notification: {notificationEx.Message}");
+                        System.Diagnostics.Debug.WriteLine($"Failed to send enhanced decline notification: {notificationEx.Message}");
+                        // Fallback to legacy notification
+                        try
+                        {
+                            _notificationManager.CreateDonationDeclineNotification(donationID);
+                        }
+                        catch (Exception legacyEx)
+                        {
+                            System.Diagnostics.Debug.WriteLine($"Failed to send legacy decline notification: {legacyEx.Message}");
+                        }
                     }
                 }
                 
@@ -500,10 +528,54 @@ namespace LogicLayer
         {
             try
             {
+                // Get donation details before status change for notification
+                var donation = GetDonationByDonationID(donationID);
+                string oldStatus = donation?.Status ?? "Unknown";
+                
                 bool success = _accessor.UpdateDonationStatus(donationID, "Completed") > 0;
                 if (success)
                 {
-                    _notificationManager.CreateCompletionNotification(donationID);
+                    // Use the enhanced donation notification service for fulfillment notification with real-time alerts
+                    try
+                    {
+                        var notificationResult = _donationNotificationService.CreateDonationFulfillmentNotification(donationID);
+                        if (notificationResult.Success && notificationResult.RealTimeAlertSent)
+                        {
+                            System.Diagnostics.Debug.WriteLine($"Real-time alert sent for donation fulfillment: {donationID}");
+                        }
+                    }
+                    catch (Exception notificationEx)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Failed to send enhanced fulfillment notification: {notificationEx.Message}");
+                        // Fallback to legacy notification
+                        try
+                        {
+                            _notificationManager.CreateCompletionNotification(donationID);
+                        }
+                        catch (Exception legacyEx)
+                        {
+                            System.Diagnostics.Debug.WriteLine($"Failed to send legacy completion notification: {legacyEx.Message}");
+                        }
+                    }
+                    
+                    // Create and save donation receipt for completed donation
+                    try
+                    {
+                        var receiptResult = GenerateAndSendDonationReceiptForStatus(donationID, "Completed");
+                        if (receiptResult.Success)
+                        {
+                            System.Diagnostics.Debug.WriteLine($"Donation receipt created and sent for completed donation {donationID}");
+                            System.Diagnostics.Debug.WriteLine($"Receipt ID: {receiptResult.ReceiptID}");
+                        }
+                        else
+                        {
+                            System.Diagnostics.Debug.WriteLine($"Failed to create receipt for completed donation: {receiptResult.Message}");
+                        }
+                    }
+                    catch (Exception receiptEx)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Failed to create donation receipt: {receiptEx.Message}");
+                    }
                 }
                 return success;
             }
@@ -882,10 +954,14 @@ namespace LogicLayer
             {
                 if (string.IsNullOrWhiteSpace(userID))
                 {
-                    throw new ArgumentException("User ID is required");
+                    return new List<Donation>();
                 }
 
                 return _accessor.SelectReschedulableDonationsByUser(userID);
+            }
+            catch (ArgumentException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
@@ -910,10 +986,14 @@ namespace LogicLayer
             {
                 if (string.IsNullOrWhiteSpace(userID))
                 {
-                    throw new ArgumentException("User ID is required");
+                    return new List<Donation>();
                 }
 
                 return _accessor.SelectPausedDonationsByUser(userID);
+            }
+            catch (ArgumentException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
@@ -969,10 +1049,10 @@ namespace LogicLayer
                     receiptContent
                 );
 
-                if (result.Success)
+                if (result.Success && !string.IsNullOrEmpty(result.ReceiptID))
                 {
                     // Create notification for the user
-                    _notificationManager.CreateDonationReceiptNotification(result.ReceiptID);
+                    _notificationManager.CreateDonationReceiptNotification(result.ReceiptID!);
                     
                     // Attempt to deliver the receipt
                     DeliverReceipt(result.ReceiptID!);
@@ -984,6 +1064,124 @@ namespace LogicLayer
             {
                 return ReceiptOperationResult.Failed($"Error generating receipt: {ex.Message}");
             }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/14/2026
+        /// Summary: Generates and sends donation receipt for approved or completed donations.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/14/2026
+        /// What Was Changed: Initial Creation - Receipt generation for approved/completed donations
+        /// </summary>
+        /// <param name="donationID">The ID of the donation</param>
+        /// <param name="status">The current status of the donation ("Approved" or "Completed")</param>
+        /// <returns>Result object with success status and receipt ID</returns>
+        public ReceiptOperationResult GenerateAndSendDonationReceiptForStatus(string donationID, string status)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(donationID))
+                {
+                    return ReceiptOperationResult.Failed("Donation ID is required");
+                }
+
+                // Get donation details
+                var donation = _accessor.SelectDonationByDonationID(donationID);
+                if (donation == null)
+                {
+                    return ReceiptOperationResult.Failed("Donation not found");
+                }
+
+                // Verify donation status matches expected status
+                if (donation.Status != status)
+                {
+                    return ReceiptOperationResult.Failed($"Donation status is '{donation.Status}', expected '{status}'");
+                }
+
+                // Generate receipt content
+                var receiptContent = GenerateReceiptContent(donation, status);
+
+                // Determine delivery method based on user preferences (default to email)
+                var deliveryMethod = DetermineDeliveryMethod(donation);
+
+                // Create the receipt using the accessor
+                var result = _accessor.CreateDonationReceipt(
+                    donationID, 
+                    ReceiptType.Digital, 
+                    deliveryMethod, 
+                    receiptContent
+                );
+
+                if (result.Success && !string.IsNullOrEmpty(result.ReceiptID))
+                {
+                    // Create notification for the user
+                    _notificationManager.CreateDonationReceiptNotification(result.ReceiptID!);
+                    
+                    // Attempt to deliver the receipt
+                    DeliverReceipt(result.ReceiptID!);
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                return ReceiptOperationResult.Failed($"Error generating receipt for {status} donation: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/14/2026
+        /// Summary: Generates receipt content with status-specific information.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/14/2026
+        /// What Was Changed: Initial Creation - Status-specific receipt content
+        /// </summary>
+        /// <param name="donation">The donation to generate content for</param>
+        /// <param name="status">The current status of the donation</param>
+        /// <returns>Formatted receipt content</returns>
+        private string GenerateReceiptContent(Donation donation, string status)
+        {
+            var content = new System.Text.StringBuilder();
+            content.AppendLine("DONATION RECEIPT");
+            content.AppendLine("==================");
+            content.AppendLine($"Receipt ID: RCPT_{donation.DonationID}_{DateTime.Now:yyyyMMddHHmmss}");
+            content.AppendLine($"Donation ID: {donation.DonationID}");
+            content.AppendLine($"Date: {DateTime.Now:MM/dd/yyyy}");
+            content.AppendLine($"Donor: {donation.GivenName} {donation.FamilyName}");
+            content.AppendLine($"Email: {donation.Email}");
+            content.AppendLine($"Status: {status}");
+            content.AppendLine($"Donation Date: {donation.DonationDate:MM/dd/yyyy}");
+            content.AppendLine($"Handoff Type: {donation.HandoffType}");
+            
+            if (!string.IsNullOrEmpty(donation.DonationDescription))
+            {
+                content.AppendLine($"Description: {donation.DonationDescription}");
+            }
+
+            if (!string.IsNullOrEmpty(donation.Notes))
+            {
+                content.AppendLine($"Notes: {donation.Notes}");
+            }
+
+            content.AppendLine("==================");
+            
+            // Status-specific message
+            if (status == "Approved")
+            {
+                content.AppendLine("Your donation has been APPROVED!");
+                content.AppendLine("Thank you for your generous donation!");
+                content.AppendLine("This receipt confirms your donation has been approved and is being processed.");
+            }
+            else if (status == "Completed")
+            {
+                content.AppendLine("Your donation has been COMPLETED!");
+                content.AppendLine("Thank you for your generous donation!");
+                content.AppendLine("This receipt confirms your donation has been successfully completed.");
+            }
+            
+            return content.ToString();
         }
 
         /// <summary>
@@ -1284,7 +1482,7 @@ namespace LogicLayer
             {
                 // For now, create a mock receipt since we don't have receipt storage
                 var donation = GetDonationByDonationID(donationID);
-                if (donation != null && donation.Status == "Approved")
+                if (donation != null && (donation.Status == "Approved" || donation.Status == "Completed"))
                 {
                     var receipt = new DonationReceipt
                     {
@@ -1308,6 +1506,247 @@ namespace LogicLayer
             {
                 System.Diagnostics.Debug.WriteLine($"Error getting donation receipt: {ex.Message}");
                 return null;
+            }
+        }
+
+        // Admin-only donation deactivation methods
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Creates a new donation deactivation request from a user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID for the new deactivation request</param>
+        /// <param name="donationID">The ID of the donation to deactivate</param>
+        /// <param name="userID">The ID of the user requesting deactivation</param>
+        /// <param name="requestReason">The reason for the deactivation request</param>
+        /// <returns>Result object with success status and message</returns>
+        public DeactivationRequestResult RequestDonationDeactivation(string deactivationRequestID, string donationID, string userID, string requestReason)
+        {
+            try
+            {
+                return _accessor.RequestDonationDeactivation(deactivationRequestID, donationID, userID, requestReason);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error requesting donation deactivation.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves all pending deactivation requests for admin review.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <returns>List of pending deactivation requests with user and donation details</returns>
+        public List<DeactivationRequestDetail> GetPendingDeactivationRequests()
+        {
+            try
+            {
+                return _accessor.GetPendingDeactivationRequests();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error retrieving pending deactivation requests.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Admin approves and processes a deactivation request.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID of the deactivation request to approve</param>
+        /// <param name="adminID">The ID of the admin approving the request</param>
+        /// <param name="adminNotes">Admin notes for the approval</param>
+        /// <returns>Result object with success status and message</returns>
+        public DeactivationRequestResult AdminApproveDeactivation(string deactivationRequestID, string adminID, string adminNotes)
+        {
+            try
+            {
+                var result = _accessor.AdminApproveDeactivation(deactivationRequestID, adminID, adminNotes);
+                
+                // If approval was successful, send notification to user
+                if (result.Success)
+                {
+                    try
+                    {
+                        // Get the request details to notify the user
+                        var pendingRequests = _accessor.GetPendingDeactivationRequests();
+                        var approvedRequest = pendingRequests.FirstOrDefault(r => r.DeactivationRequestID == deactivationRequestID);
+                        
+                        if (approvedRequest != null)
+                        {
+                            // Send notification to user about deactivation
+                            _notificationManager.CreateCustomNotification(
+                                approvedRequest.UserID,
+                                "Donation Deactivated",
+                                $"Your donation deactivation request has been approved. Donation ID: {approvedRequest.DonationID}",
+                                "Donation"
+                            );
+                        }
+                    }
+                    catch (Exception notificationEx)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Failed to send deactivation approval notification: {notificationEx.Message}");
+                    }
+                }
+                
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error approving donation deactivation.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Admin rejects a deactivation request.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID of the deactivation request to reject</param>
+        /// <param name="adminID">The ID of the admin rejecting the request</param>
+        /// <param name="adminNotes">Admin notes for the rejection</param>
+        /// <returns>Result object with success status and message</returns>
+        public DeactivationRequestResult AdminRejectDeactivation(string deactivationRequestID, string adminID, string adminNotes)
+        {
+            try
+            {
+                var result = _accessor.AdminRejectDeactivation(deactivationRequestID, adminID, adminNotes);
+                
+                // If rejection was successful, send notification to user
+                if (result.Success)
+                {
+                    try
+                    {
+                        // Get the request details to notify the user
+                        var pendingRequests = _accessor.GetPendingDeactivationRequests();
+                        var rejectedRequest = pendingRequests.FirstOrDefault(r => r.DeactivationRequestID == deactivationRequestID);
+                        
+                        if (rejectedRequest != null)
+                        {
+                            // Send notification to user about rejection
+                            _notificationManager.CreateCustomNotification(
+                                rejectedRequest.UserID,
+                                "Donation Deactivation Request Rejected",
+                                $"Your donation deactivation request has been rejected. Reason: {adminNotes}. Donation ID: {rejectedRequest.DonationID}",
+                                "Donation"
+                            );
+                        }
+                    }
+                    catch (Exception notificationEx)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Failed to send deactivation rejection notification: {notificationEx.Message}");
+                    }
+                }
+                
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error rejecting donation deactivation.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves deactivation requests for a specific user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="userID">The ID of the user to get requests for</param>
+        /// <returns>List of deactivation requests for the user</returns>
+        public List<DeactivationRequestDetail> GetUserDeactivationRequests(string userID)
+        {
+            try
+            {
+                return _accessor.GetUserDeactivationRequests(userID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error retrieving user deactivation requests.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves all deactivation requests for admin reporting.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <returns>List of all deactivation requests with full details</returns>
+        public List<DeactivationRequestDetail> GetAllDeactivationRequests()
+        {
+            try
+            {
+                var requests = _accessor.GetAllDeactivationRequests();
+                
+                var userManager = new UserManager();
+                
+                foreach (var request in requests)
+                {
+                    try
+                    {
+                        var user = userManager.GetUser(request.UserID);
+                        if (user != null)
+                        {
+                            request.GivenName = user.GivenName;
+                            request.FamilyName = user.FamilyName;
+                            request.UserEmail = user.Email;
+                        }
+                    }
+                    catch { }
+                    
+                    try
+                    {
+                        var donation = GetDonationByDonationID(request.DonationID);
+                        if (donation != null)
+                        {
+                            request.DonationDescription = donation.DonationDescription;
+                            request.DonationDate = donation.DonationDate;
+                            request.DonationStatus = donation.Status;
+                            request.DonationActive = donation.Active;
+                        }
+                    }
+                    catch { }
+                    
+                    if (!string.IsNullOrEmpty(request.AdminID))
+                    {
+                        try
+                        {
+                            var admin = userManager.GetUser(request.AdminID);
+                            if (admin != null)
+                            {
+                                request.AdminName = $"{admin.GivenName} {admin.FamilyName}";
+                                request.AdminEmail = admin.Email;
+                            }
+                        }
+                        catch { }
+                    }
+                }
+                
+                return requests;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error retrieving all deactivation requests.", ex);
             }
         }
     }

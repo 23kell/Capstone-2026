@@ -76,6 +76,20 @@ namespace WpfPresentation.Pages
             {
                 if (_currentDonation != null)
                 {
+                    // Check if donation is deactivated - if so, prevent pausing/rescheduling
+                    if (!_currentDonation.Active)
+                    {
+                        MessageBox.Show("This donation has been deactivated and cannot be paused, resumed, or rescheduled.\n\nDeactivated donations can only be viewed.", 
+                            "Cannot Modify Deactivated Donation", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        
+                        // Navigate back if possible
+                        if (NavigationService?.CanGoBack == true)
+                        {
+                            NavigationService.GoBack();
+                        }
+                        return;
+                    }
+
                     txtDonationID.Text = _currentDonation.DonationID ?? "Unknown";
                     txtCurrentDate.Text = _currentDonation.DonationDate.ToString("MM/dd/yyyy");
                     txtStatus.Text = _currentDonation.Status ?? "Unknown";

@@ -34,6 +34,8 @@ sqlcmd -S localhost -E -i YahyaHalim\DonationReceipt.sql
 sqlcmd -S localhost -E -i YahyaHalim\ViewRequestStatus.sql
 sqlcmd -S localhost -E -i YahyaHalim\DonationDrive.sql
 sqlcmd -S localhost -E -i YahyaHalim\DonationRequirements.sql
+sqlcmd -S localhost -E -i YahyaHalim\AdminDonationDeactivation.sql
+
 
 
 REM Lawson DB Additions: Latest 2026-02-08
@@ -82,7 +84,7 @@ sqlcmd -S localhost -E -i AsleHagen\ViewInventory.sql
 REM Caspian Wilson DB Additions: Latest 2026-02-12
 sqlcmd -S localhost -E -i CaspianWilson\Perishable_Batch_DB.sql
 sqlcmd -S localhost -E -i CaspianWilson\Receiving_Record_DB.sql
-sqlcmd -S localhost -E -i YahyaHalim\TagDonations.sql
+
 
 REM Abe Kidane DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql

@@ -551,7 +551,12 @@
 
         <a asp-controller="ServiceProvider" asp-action="Index"
            class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ServiceProviders" ? "active" : "")">
-            <i class="bi bi-building-heart"></i> Where to Donate
+            <i class="bi bi-building-heart"></i> Service Providers
+        </a>
+
+        <a asp-controller="WhereToDonate" asp-action="Index"
+           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WhereToDonate" ? "active" : "")">
+            <i class="bi bi-geo-alt"></i> Where to Donate
         </a>
 
         <a asp-page="/Resources/Index"
@@ -623,11 +628,6 @@
         <a asp-controller="Ban" asp-action="Index"
            class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AdminBans" ? "active" : "")">
             <i class="bi bi-person-slash"></i> User Restrictions
-        </a>
-
-        <a asp-controller="Receiving" asp-action="Index"
-           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Receiving" ? "active" : "")">
-            <i class="bi bi-box-seam"></i> Goods Intake
         </a>
 
         <a asp-controller="Donation" asp-action="Approval"

@@ -170,6 +170,28 @@
             </div>
         }
 
+        <!-- Donation Deactivation Management — Admin only -->
+        @if (isAdmin)
+        {
+            <div class="col-12 col-sm-6 col-lg-3">
+                <a asp-controller="Donation" asp-action="AdminDeactivationManagement"
+                   class="text-decoration-none">
+                    <div class="crs-card h-100 p-3" style="transition: box-shadow .15s, transform .15s;
+                                                                    border-left: 3px solid var(--crs-primary);"
+                         onmouseover="this.style.boxShadow='0 4px 12px rgba(74,144,164,0.18)';this.style.transform='translateY(-2px)'"
+                         onmouseout="this.style.boxShadow='';this.style.transform=''">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <i class="bi bi-x-circle" style="font-size:20px; color:var(--crs-primary);"></i>
+                            <span class="fw-semibold" style="color:var(--crs-primary); font-size:14px;">Deactivation Requests</span>
+                        </div>
+                        <p class="mb-0" style="font-size:12px; color:#555;">
+                            Review and approve/reject donation deactivation requests.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        }
+
         <!-- Walk-In Management — Admin / Manager / ServiceProvider -->
         @if (isAdmin || isManager || isProvider)
         {

@@ -180,13 +180,13 @@ CREATE PROCEDURE [dbo].[sp_select_receipt_by_id]
     @ReceiptID int
 AS
 BEGIN
-    SELECT r.*, 
-           d.[DonationDate], d.[DonationDescription],
-           u.[GivenName], u.[FamilyName]
-    FROM [dbo].[DonationReceipt] r
-    LEFT JOIN [dbo].[Donation] d ON r.[DonationID] = d.[DonationID]
-    LEFT JOIN [dbo].[User] u ON r.[UserID] = u.[UserID]
-    WHERE r.[ReceiptID] = @ReceiptID
+    SELECT [ReceiptID], 
+           [Donation].[DonationDate], [Donation].[DonationDescription],
+           [User].[GivenName], [User].[FamilyName]
+    FROM [dbo].[DonationReceipt] [Receipt]
+    LEFT JOIN [dbo].[Donation] [Donation] ON [Receipt].[DonationID] = [Donation].[DonationID]
+    LEFT JOIN [dbo].[User] [User] ON [Receipt].[UserID] = [User].[UserID]
+    WHERE [Receipt].[ReceiptID] = @ReceiptID
 END
 GO
 
@@ -215,12 +215,12 @@ CREATE PROCEDURE [dbo].[sp_select_receipts_by_user]
     @UserID nvarchar(50)
 AS
 BEGIN
-    SELECT r.*, 
-           d.[DonationDate], d.[DonationDescription]
-    FROM [dbo].[DonationReceipt] r
-    LEFT JOIN [dbo].[Donation] d ON r.[DonationID] = d.[DonationID]
-    WHERE r.[UserID] = @UserID
-    ORDER BY r.[CreatedAt] DESC
+    SELECT [ReceiptID], 
+           [Donation].[DonationDate], [Donation].[DonationDescription]
+    FROM [dbo].[DonationReceipt] [Receipt]
+    LEFT JOIN [dbo].[Donation] [Donation] ON [Receipt].[DonationID] = [Donation].[DonationID]
+    WHERE [Receipt].[UserID] = @UserID
+    ORDER BY [Receipt].[CreatedAt] DESC
 END
 GO
 
@@ -248,12 +248,12 @@ GO
 CREATE PROCEDURE [dbo].[sp_select_pending_receipts]
 AS
 BEGIN
-    SELECT r.*, 
-           u.[GivenName], u.[FamilyName], u.[Email], u.[PhoneNumber]
-    FROM [dbo].[DonationReceipt] r
-    LEFT JOIN [dbo].[User] u ON r.[UserID] = u.[UserID]
-    WHERE r.[DeliveryStatus] = 'Pending'
-    ORDER BY r.[CreatedAt] ASC
+    SELECT [ReceiptID], 
+           [User].[GivenName], [User].[FamilyName], [User].[Email], [User].[PhoneNumber]
+    FROM [dbo].[DonationReceipt] [Receipt]
+    LEFT JOIN [dbo].[User] [User] ON [Receipt].[UserID] = [User].[UserID]
+    WHERE [Receipt].[DeliveryStatus] = 'Pending'
+    ORDER BY [Receipt].[CreatedAt] ASC
 END
 GO
 
@@ -305,11 +305,11 @@ VALUES
  'Your contribution makes a difference!', 'Pending', '2026-03-04 11:15:00'),
 
 ('1003', '22222222-2222-2222-2222-222222222222', 'Digital', 'Email',
- 'jane.d@communityresource.com', 'Thank you for your donation of household items...', 
+ 'jane.[Donation]@communityresource.com', 'Thank you for your donation of household items...', 
  'Your generosity helps our community!', 'Pending', '2026-03-04 14:20:00'),
 
 ('1004', '33333333-3333-3333-3333-333333333333', 'Digital', 'Email',
- 'mike.r@communityresource.com', 'Thank you for your donation of electronics...', 
+ 'mike.[Receipt]@communityresource.com', 'Thank you for your donation of electronics...', 
  'Technology donations help bridge the digital divide!', 'Sent', '2026-03-04 16:45:00'),
 
 ('1005', '11111111-1111-1111-1111-111111111111', 'Digital', 'Email',

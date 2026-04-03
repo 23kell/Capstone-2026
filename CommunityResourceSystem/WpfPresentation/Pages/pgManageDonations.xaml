@@ -342,187 +342,199 @@
                                                             </Style.Triggers>
                                                         </Style>
                                                     </TextBlock.Style>
+
                                                 </TextBlock>
                                             </StackPanel>
-                                        </StackPanel>
 
-                                        <!-- Action buttons column -->
-                                        <WrapPanel Grid.Column="2" VerticalAlignment="Top" HorizontalAlignment="Right" Orientation="Horizontal" Margin="15,0,0,0">
-                                            <Button Content="View" Width="70" Height="28" Margin="0,0,4,4"
-                                                    Background="#F0F7FA" BorderBrush="#4A90A4" Foreground="#4A90A4"
-                                                    Tag="{Binding DonationID}"
-                                                    Style="{StaticResource CardButton}"
-                                                    Click="btnViewDonationFromCard_Click"/>
-                                            <Button Content="Receipt" Width="75" Height="28" Margin="0,0,4,4"
-                                                    Background="#4A90A4" BorderBrush="#4A90A4" Foreground="White"
-                                                    Tag="{Binding DonationID}"
-                                                    Style="{StaticResource CardButton}"
-                                                    Click="btnViewReceiptFromCard_Click"/>
-                                            <Button Content="Edit" Width="70" Height="28" Margin="0,0,4,4"
-                                                    Tag="{Binding DonationID}"
-                                                    Click="btnEditDonationFromCard_Click">
-                                                <Button.Style>
-                                                    <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
-                                                        <Setter Property="Background" Value="#FFF8F0"/>
-                                                        <Setter Property="BorderBrush" Value="#E67E22"/>
-                                                        <Setter Property="Foreground" Value="#E67E22"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Approved">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Completed">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Paused">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Cancelled">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Declined">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Button.Style>
-                                            </Button>
-                                            <Button Content="⏸ Pause" Width="85" Height="28" Margin="0,0,4,4"
-                                                    Tag="{Binding DonationID}"
-                                                    Click="btnPauseDonationFromCard_Click">
-                                                <Button.Style>
-                                                    <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
-                                                        <Setter Property="Background" Value="#FFF3CD"/>
-                                                        <Setter Property="BorderBrush" Value="#FFC107"/>
-                                                        <Setter Property="Foreground" Value="#856404"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Pending">
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Approved">
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Completed">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Paused">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Cancelled">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Declined">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Button.Style>
-                                            </Button>
-                                            <Button Content="📅 Reschedule" Width="100" Height="28" Margin="0,0,4,4"
-                                                    Tag="{Binding DonationID}"
-                                                    Click="btnRescheduleDonationFromCard_Click">
-                                                <Button.Style>
-                                                    <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
-                                                        <Setter Property="Background" Value="#E8F5E8"/>
-                                                        <Setter Property="BorderBrush" Value="#28A745"/>
-                                                        <Setter Property="Foreground" Value="#155724"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Pending">
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Approved">
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Completed">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Paused">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Cancelled">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Declined">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Button.Style>
-                                            </Button>
-                                            <Button Content="▶ Resume" Width="85" Height="28" Margin="0,0,4,4"
-                                                    Tag="{Binding DonationID}"
-                                                    Click="btnResumeDonationFromCard_Click">
-                                                <Button.Style>
-                                                    <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
-                                                        <Setter Property="Background" Value="#D1ECF1"/>
-                                                        <Setter Property="BorderBrush" Value="#17A2B8"/>
-                                                        <Setter Property="Foreground" Value="#0C5460"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Paused">
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Pending">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Approved">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Completed">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Cancelled">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Declined">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Button.Style>
-                                            </Button>
-                                            <Button Content="✕ Deactivate" Width="95" Height="28" Margin="0,0,4,4"
-                                                    Tag="{Binding DonationID}"
-                                                    Click="btnDeactivateDonationFromCard_Click">
-                                                <Button.Style>
-                                                    <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
-                                                        <Setter Property="Background" Value="#FDEDEC"/>
-                                                        <Setter Property="BorderBrush" Value="#E74C3C"/>
-                                                        <Setter Property="Foreground" Value="#C0392B"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Active}" Value="False">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Completed">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="Cancelled">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Button.Style>
-                                            </Button>
-                                        </WrapPanel>
+                                            <!-- Action buttons column -->
+                                            <WrapPanel Grid.Column="2" VerticalAlignment="Top" HorizontalAlignment="Right" Orientation="Horizontal" Margin="15,0,0,0">
+                                                <Button Content="View" Width="70" Height="28" Margin="0,0,4,4"
+                                                        Background="#F0F7FA" BorderBrush="#4A90A4" Foreground="#4A90A4"
+                                                        Tag="{Binding DonationID}"
+                                                        Style="{StaticResource CardButton}"
+                                                        Click="btnViewDonationFromCard_Click"/>
+                                                <Button Content="Receipt" Width="75" Height="28" Margin="0,0,4,4"
+                                                        Background="#4A90A4" BorderBrush="#4A90A4" Foreground="White"
+                                                        Tag="{Binding DonationID}"
+                                                        Style="{StaticResource CardButton}"
+                                                        Click="btnViewReceiptFromCard_Click"/>
+                                                <Button Content="Edit" Width="70" Height="28" Margin="0,0,4,4"
+                                                        Tag="{Binding DonationID}"
+                                                        Click="btnEditDonationFromCard_Click">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
+                                                            <Setter Property="Background" Value="#FFF8F0"/>
+                                                            <Setter Property="BorderBrush" Value="#E67E22"/>
+                                                            <Setter Property="Foreground" Value="#E67E22"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Paused">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Declined">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Active}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+                                                <Button Content="⏸ Pause" Width="85" Height="28" Margin="0,0,4,4"
+                                                        Tag="{Binding DonationID}"
+                                                        Click="btnPauseDonationFromCard_Click">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
+                                                            <Setter Property="Background" Value="#FFF3CD"/>
+                                                            <Setter Property="BorderBrush" Value="#FFC107"/>
+                                                            <Setter Property="Foreground" Value="#856404"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Paused">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Declined">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Active}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+                                                <Button Content="📅 Reschedule" Width="100" Height="28" Margin="0,0,4,4"
+                                                        Tag="{Binding DonationID}"
+                                                        Click="btnRescheduleDonationFromCard_Click">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
+                                                            <Setter Property="Background" Value="#E8F5E8"/>
+                                                            <Setter Property="BorderBrush" Value="#28A745"/>
+                                                            <Setter Property="Foreground" Value="#155724"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Paused">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Declined">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Active}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+                                                <Button Content="▶ Resume" Width="85" Height="28" Margin="0,0,4,4"
+                                                        Tag="{Binding DonationID}"
+                                                        Click="btnResumeDonationFromCard_Click">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
+                                                            <Setter Property="Background" Value="#D1ECF1"/>
+                                                            <Setter Property="BorderBrush" Value="#17A2B8"/>
+                                                            <Setter Property="Foreground" Value="#0C5460"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Paused">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Approved">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Declined">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Active}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+                                                <Button Content="✕ Deactivate" Width="95" Height="28" Margin="0,0,4,4"
+                                                        Tag="{Binding DonationID}"
+                                                        Click="btnDeactivateDonationFromCard_Click">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource CardButton}">
+                                                            <Setter Property="Background" Value="#FDEDEC"/>
+                                                            <Setter Property="BorderBrush" Value="#E74C3C"/>
+                                                            <Setter Property="Foreground" Value="#C0392B"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Active}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                        </Grid>
                                     </Grid>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel Orientation="Vertical"/>
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                </ItemsControl>
-            </ScrollViewer>
-        </Border>
-        
-        <!-- Bottom Action Bar -->
-        <Border Grid.Row="3" Padding="20,12">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button x:Name="btnRefresh" Content="↻  Refresh" Width="120" Height="38" Margin="5"
-                        Style="{StaticResource SecondaryButton}" Click="btnRefresh_Click"/>
-                
-            </StackPanel>
-        </Border>
-    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Vertical"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+            
+            <!-- Bottom Action Bar -->
+            <Border Grid.Row="3" Padding="20,12">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnRefresh" Content="↻  Refresh" Width="120" Height="38" Margin="5"
+                            Style="{StaticResource SecondaryButton}" Click="btnRefresh_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
 </Page>

@@ -48,6 +48,63 @@ namespace DataAccessFakes
                 HandoffType = "Pickup"
             });
 
+            // Add test data for notification service tests
+            _donations.Add(new Donation
+            {
+                DonationID = "TEST-DON-001",
+                UserID = "USER-TEST-001",
+                Email = "test1@example.com",
+                GivenName = "Test",
+                FamilyName = "User",
+                DonationDescription = "Test Donation 1",
+                DonationDate = DateTime.Now.AddDays(-5),
+                Active = true,
+                Status = "Pending",
+                HandoffType = "Pickup"
+            });
+
+            _donations.Add(new Donation
+            {
+                DonationID = "TEST-DON-002",
+                UserID = "USER-TEST-002",
+                Email = "test2@example.com",
+                GivenName = "Test2",
+                FamilyName = "User2",
+                DonationDescription = "Test Donation 2",
+                DonationDate = DateTime.Now.AddDays(-3),
+                Active = true,
+                Status = "Pending",
+                HandoffType = "Drop-off"
+            });
+
+            _donations.Add(new Donation
+            {
+                DonationID = "TEST-DON-003",
+                UserID = "USER-TEST-003",
+                Email = "test3@example.com",
+                GivenName = "Test3",
+                FamilyName = "User3",
+                DonationDescription = "Test Donation 3",
+                DonationDate = DateTime.Now.AddDays(-1),
+                Active = true,
+                Status = "Pending",
+                HandoffType = "Pickup"
+            });
+
+            _donations.Add(new Donation
+            {
+                DonationID = "DON-001",
+                UserID = "USER-001",
+                Email = "user001@example.com",
+                GivenName = "User",
+                FamilyName = "One",
+                DonationDescription = "Test Donation for Deactivation",
+                DonationDate = DateTime.Now.AddDays(-2),
+                Active = true,
+                Status = "Pending",
+                HandoffType = "Pickup"
+            });
+
             _donationLines.Add(new DonationLine
             {
                 DonationLineID = 100000,
@@ -428,7 +485,15 @@ namespace DataAccessFakes
     /// </summary>
         public Donation? SelectDonationByDonationID(string donationID)
         {
-            return _donations.FirstOrDefault(d => d.DonationID == donationID && d.Active);
+            return _donations.FirstOrDefault(d => d.DonationID == donationID);
+        }
+
+        /// <summary>
+        /// Selects a donation by ID regardless of Active status (for testing deactivation).
+        /// </summary>
+        public Donation? SelectDonationByDonationIDForTesting(string donationID)
+        {
+            return _donations.FirstOrDefault(d => d.DonationID == donationID);
         }
 
         /// <summary>
@@ -705,12 +770,13 @@ namespace DataAccessFakes
                     return DonationOperationResult.Failed("Donation not found or access denied");
                 }
 
-                if (donation.Status != "Pending" && donation.Status != "Approved")
+                if (donation.Status != "Pending" && donation.Status != "Approved" && donation.Status != "Paused")
                 {
                     return DonationOperationResult.Failed("Cannot reschedule completed or cancelled donations");
                 }
 
-                if (newDonationDate < DateTime.Today)
+                // Allow rescheduling to same date even if in the past
+                if (newDonationDate.Date < DateTime.Today.Date && newDonationDate.Date != donation.DonationDate.Date)
                 {
                     return DonationOperationResult.Failed("Cannot reschedule to a past date");
                 }
@@ -1061,6 +1127,254 @@ namespace DataAccessFakes
             }
             
             _donations.Add(donation);
+        }
+
+        // CRS-VT-48 Enhanced Notification Methods
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/17/2026
+        /// Summary: Retrieves a donation by its ID for notification purposes.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/17/2026
+        /// What Was Changed: Added for CRS-VT-48 notification service
+        /// </summary>
+        /// <param name="donationID">The ID of the donation to retrieve</param>
+        /// <returns>The donation object or null if not found</returns>
+        public Donation? GetDonationById(string donationID)
+        {
+            return _donations.FirstOrDefault(d => d.DonationID == donationID && d.Active);
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/17/2026
+        /// Summary: Retrieves donor IDs for a specific business for business announcements.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/17/2026
+        /// What Was Changed: Added for CRS-VT-48 business announcements
+        /// </summary>
+        /// <param name="businessID">The ID of the business to get donors for</param>
+        /// <returns>List of donor user IDs</returns>
+        public List<string> GetDonorIDsByBusiness(string businessID)
+        {
+            // Return mock donor IDs for testing
+            return new List<string> { "USER-001", "USER-002", "USER-003" };
+        }
+
+        // Admin-only donation deactivation methods
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Creates a new donation deactivation request from a user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID for the new deactivation request</param>
+        /// <param name="donationID">The ID of the donation to deactivate</param>
+        /// <param name="userID">The ID of the user requesting deactivation</param>
+        /// <param name="requestReason">The reason for the deactivation request</param>
+        /// <returns>Result object with success status and message</returns>
+        public DeactivationRequestResult RequestDonationDeactivation(string deactivationRequestID, string donationID, string userID, string requestReason)
+        {
+            // Check if donation exists and belongs to user
+            var donation = _donations.FirstOrDefault(d => d.DonationID == donationID && d.UserID == userID && d.Active);
+            if (donation == null)
+            {
+                return DeactivationRequestResult.Failed("Donation not found, not active, or doesn't belong to user", -1);
+            }
+
+            // Check for duplicate requests
+            if (_deactivationRequests.Any(r => r.DonationID == donationID && r.Status == "Pending"))
+            {
+                return DeactivationRequestResult.Failed("Pending request already exists for this donation", -2);
+            }
+
+            // Add new request
+            var newRequest = new DeactivationRequestDetail
+            {
+                DeactivationRequestID = deactivationRequestID,
+                DonationID = donationID,
+                UserID = userID,
+                RequestReason = requestReason,
+                RequestDate = DateTime.Now,
+                Status = "Pending",
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now,
+                DonationDescription = donation.DonationDescription,
+                DonationDate = donation.DonationDate,
+                DonationStatus = donation.Status,
+                GivenName = donation.GivenName,
+                FamilyName = donation.FamilyName,
+                UserEmail = donation.Email
+            };
+
+            _deactivationRequests.Add(newRequest);
+            return DeactivationRequestResult.Successful("Deactivation request submitted successfully", deactivationRequestID);
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves all pending deactivation requests for admin review.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <returns>List of pending deactivation requests with user and donation details</returns>
+        public List<DeactivationRequestDetail> GetPendingDeactivationRequests()
+        {
+            return _deactivationRequests.Where(r => r.Status == "Pending").ToList();
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Admin approves and processes a deactivation request.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID of the deactivation request to approve</param>
+        /// <param name="adminID">The ID of the admin approving the request</param>
+        /// <param name="adminNotes">Admin notes for the approval</param>
+        /// <returns>Result object with success status and message</returns>
+        public DeactivationRequestResult AdminApproveDeactivation(string deactivationRequestID, string adminID, string adminNotes)
+        {
+            var request = _deactivationRequests.FirstOrDefault(r => r.DeactivationRequestID == deactivationRequestID && r.Status == "Pending");
+            if (request == null)
+            {
+                return DeactivationRequestResult.Failed("Request not found or not pending", -1);
+            }
+
+            // Deactivate the donation
+            var donation = _donations.FirstOrDefault(d => d.DonationID == request.DonationID);
+            if (donation == null)
+            {
+                return DeactivationRequestResult.Failed("Donation not found", -3);
+            }
+
+            donation.Active = false;
+            donation.Notes = (donation.Notes ?? "") + $"\nDeactivated by admin on {DateTime.Now:yyyy-MM-dd HH:mm:ss}. Reason: {adminNotes ?? "Admin deactivation"}";
+
+            // Update request
+            request.Status = "Approved";
+            request.AdminID = adminID;
+            request.ProcessedDate = DateTime.Now;
+            request.AdminNotes = adminNotes;
+            request.UpdatedAt = DateTime.Now;
+
+            return DeactivationRequestResult.Successful("Deactivation request approved and processed successfully");
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Admin rejects a deactivation request.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID of the deactivation request to reject</param>
+        /// <param name="adminID">The ID of the admin rejecting the request</param>
+        /// <param name="adminNotes">Admin notes for the rejection</param>
+        /// <returns>Result object with success status and message</returns>
+        public DeactivationRequestResult AdminRejectDeactivation(string deactivationRequestID, string adminID, string adminNotes)
+        {
+            var request = _deactivationRequests.FirstOrDefault(r => r.DeactivationRequestID == deactivationRequestID && r.Status == "Pending");
+            if (request == null)
+            {
+                return DeactivationRequestResult.Failed("Request not found or not pending", -1);
+            }
+
+            // Update request
+            request.Status = "Rejected";
+            request.AdminID = adminID;
+            request.ProcessedDate = DateTime.Now;
+            request.AdminNotes = adminNotes;
+            request.UpdatedAt = DateTime.Now;
+
+            return DeactivationRequestResult.Successful("Deactivation request rejected successfully");
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves deactivation requests for a specific user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="userID">The ID of the user to get requests for</param>
+        /// <returns>List of deactivation requests for the user</returns>
+        public List<DeactivationRequestDetail> GetUserDeactivationRequests(string userID)
+        {
+            return _deactivationRequests.Where(r => r.UserID == userID).ToList();
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves all deactivation requests for admin reporting.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <returns>List of all deactivation requests with full details</returns>
+        public List<DeactivationRequestDetail> GetAllDeactivationRequests()
+        {
+            return _deactivationRequests.ToList();
+        }
+
+        // Helper methods for testing
+        private List<DeactivationRequestDetail> _deactivationRequests = new List<DeactivationRequestDetail>();
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Sets pending deactivation requests for testing.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Testing helper method
+        /// </summary>
+        /// <param name="requests">The pending requests to set</param>
+        public void SetPendingDeactivationRequests(List<DeactivationRequestDetail> requests)
+        {
+            _deactivationRequests.Clear();
+            _deactivationRequests.AddRange(requests);
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Sets user deactivation requests for testing.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Testing helper method
+        /// </summary>
+        /// <param name="userID">The user ID</param>
+        /// <param name="requests">The requests to set for the user</param>
+        public void SetUserDeactivationRequests(string userID, List<DeactivationRequestDetail> requests)
+        {
+            _deactivationRequests.RemoveAll(r => r.UserID == userID);
+            _deactivationRequests.AddRange(requests);
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Sets all deactivation requests for testing.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Testing helper method
+        /// </summary>
+        /// <param name="requests">All requests to set</param>
+        public void SetAllDeactivationRequests(List<DeactivationRequestDetail> requests)
+        {
+            _deactivationRequests.Clear();
+            _deactivationRequests.AddRange(requests);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using DataAccessInterfaces;
+using DataAccessInterfaces;
 using DataDomain;
 using Microsoft.Data.SqlClient;
 using System;
@@ -39,12 +39,12 @@ namespace DataAccessLayer
             cmd.Parameters.Add("@Unit", SqlDbType.NVarChar, 50);
             cmd.Parameters.Add("@Category", SqlDbType.NVarChar, 50);
 
-            cmd.Parameters["@PerishableBatchID"].Value = perishableBatchID;
-            cmd.Parameters["@ItemID"].Value = itemID;
-            cmd.Parameters["@DonorID"].Value = receivingUserID;
-            cmd.Parameters["@ReceivingUserID"].Value = donorID;
+            cmd.Parameters["@PerishableBatchID"].Value = (object)perishableBatchID ?? DBNull.Value;
+            cmd.Parameters["@ItemID"].Value = (object)itemID ?? DBNull.Value;
+            cmd.Parameters["@DonorID"].Value = donorID;           // FIXED SWAP
+            cmd.Parameters["@ReceivingUserID"].Value = receivingUserID; // FIXED SWAP
             cmd.Parameters["@DateReceived"].Value = dateReceived;
-            cmd.Parameters["@Notes"].Value = notes;
+            cmd.Parameters["@Notes"].Value = (object)notes ?? DBNull.Value;
             cmd.Parameters["@Unit"].Value = unit;
             cmd.Parameters["@Category"].Value = (object)category ?? DBNull.Value;
 
@@ -153,7 +153,7 @@ namespace DataAccessLayer
             }
             catch (Exception e)
             {
-                throw new Exception();
+                throw new Exception($"Error executing sp_select_all_receivingrecords: {e.Message}", e);
             }
             finally
             {
@@ -191,12 +191,12 @@ namespace DataAccessLayer
             cmd.Parameters.Add("@Category", SqlDbType.NVarChar, 50);
  
             cmd.Parameters["@id"].Value = receivingRecordID;
-            cmd.Parameters["@PerishableBatchID"].Value = perishableBatchID;
-            cmd.Parameters["@ItemID"].Value = itemID;
-            cmd.Parameters["@DonorID"].Value = receivingUserID;
-            cmd.Parameters["@ReceivingUserID"].Value = donorID;
+            cmd.Parameters["@PerishableBatchID"].Value = (object)perishableBatchID ?? DBNull.Value;
+            cmd.Parameters["@ItemID"].Value = (object)itemID ?? DBNull.Value;
+            cmd.Parameters["@DonorID"].Value = donorID;           // FIXED SWAP
+            cmd.Parameters["@ReceivingUserID"].Value = receivingUserID; // FIXED SWAP
             cmd.Parameters["@DateReceived"].Value = dateReceived;
-            cmd.Parameters["@Notes"].Value = notes;
+            cmd.Parameters["@Notes"].Value = (object)notes ?? DBNull.Value;
             cmd.Parameters["@Unit"].Value = unit;
             cmd.Parameters["@Category"].Value = (object)category ?? DBNull.Value;
 

@@ -98,6 +98,7 @@
                                 <span class="input-group-text bg-light text-primary"><i class="bi bi-tag-fill"></i></span>
                                 <input asp-for="Category" id="CategoryInput" class="form-control" />
                             </div>
+                            <span asp-validation-for="Category" class="text-danger small"></span>
                             
                             <div class="mt-2">
                                 <div class="d-flex flex-wrap gap-2">
@@ -135,7 +136,31 @@
         document.querySelectorAll('.tag-btn').forEach(button => {
             button.addEventListener('click', function() {
                 document.getElementById('CategoryInput').value = this.getAttribute('data-tag');
+                // Remove active state from all tag buttons
+                document.querySelectorAll('.tag-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.style.fontWeight = 'normal';
+                    b.style.boxShadow = 'none';
+                });
+                // Highlight the selected tag button
+                this.classList.add('active');
+                this.style.fontWeight = 'bold';
+                this.style.boxShadow = '0 0 0 2px ' + getComputedStyle(this).borderColor;
             });
         });
+
+        // On page load, highlight the tag button that matches the current Category value
+        (function() {
+            var currentCategory = document.getElementById('CategoryInput').value;
+            if (currentCategory) {
+                document.querySelectorAll('.tag-btn').forEach(button => {
+                    if (button.getAttribute('data-tag') === currentCategory) {
+                        button.classList.add('active');
+                        button.style.fontWeight = 'bold';
+                        button.style.boxShadow = '0 0 0 2px ' + getComputedStyle(button).borderColor;
+                    }
+                });
+            }
+        })();
     </script>
 }

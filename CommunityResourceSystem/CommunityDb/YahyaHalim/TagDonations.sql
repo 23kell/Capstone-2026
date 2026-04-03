@@ -51,7 +51,7 @@ AS
 			@Unit,
 			@Category
 			)
-		SELECT SCOPE_IDENTITY()
+		SELECT SCOPE_IDENTITY(),
 	END
 GO
 
@@ -79,7 +79,7 @@ AS
 				[DateReceived]		= @DateReceived,		
 				[Notes]				= @Notes,				
 				[Unit]				= @Unit,
-				[Category]			= @Category
+				[Category]			= @Category,
 		WHERE 	[ReceivingRecordID] = @id
 		SELECT @@ROWCOUNT
 	END

@@ -679,7 +679,7 @@ namespace DataAccessLayer
         /// Creator: Yahya Halim
         /// Created: 02/24/2026
         /// Summary: Retrieves all donation records from the database using the
-        ///          sp_select_all_donations_fixed stored procedure.
+        ///          sp_select_all_donations stored procedure.
         /// Last Updated By: Yahya Halim
         /// Last Updated: 03/08/2026
         /// What Was Changed: Fixed stored procedure name to match SQL (sp_select_all_donations_fixed)
@@ -689,7 +689,7 @@ namespace DataAccessLayer
         {
             List<Donation> donations = new List<Donation>();
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_select_all_donations_fixed";
+            var cmdText = "sp_select_all_donations";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
 
@@ -1071,30 +1071,55 @@ namespace DataAccessLayer
         public DonationOperationResult RescheduleDonation(string donationID, string userID, DateTime newDonationDate, string? reason = null)
         {
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_reschedule_donation";
+            var cmdText = "sp_pause_reschedule_donation";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
 
+            // Get current donation details for the procedure
+            var currentDonation = SelectDonationByDonationID(donationID);
+            if (currentDonation == null)
+            {
+                return DonationOperationResult.Failed("Donation not found");
+            }
+
             cmd.Parameters.Add("@DonationID", System.Data.SqlDbType.NVarChar, 50).Value = donationID;
-            cmd.Parameters.Add("@UserID", System.Data.SqlDbType.NVarChar, 50).Value = userID;
-            cmd.Parameters.Add("@NewDonationDate", System.Data.SqlDbType.DateTime).Value = newDonationDate;
-            cmd.Parameters.Add("@Reason", System.Data.SqlDbType.NVarChar, 500).Value = (object?)reason ?? DBNull.Value;
+            cmd.Parameters.Add("@CurrentDonationDate", System.Data.SqlDbType.Date).Value = currentDonation.DonationDate;
+            cmd.Parameters.Add("@CurrentStatus", System.Data.SqlDbType.NVarChar, 50).Value = currentDonation.Status;
+            cmd.Parameters.Add("@CurrentNotes", System.Data.SqlDbType.Text).Value = (object?)currentDonation.Notes ?? DBNull.Value;
+            cmd.Parameters.Add("@NewDonationDate", System.Data.SqlDbType.Date).Value = newDonationDate;
+            cmd.Parameters.Add("@NewStatus", System.Data.SqlDbType.NVarChar, 50).Value = currentDonation.Status;
+            
+            // Build new notes with reschedule reason
+            string newNotes = currentDonation.Notes ?? "";
+            if (!string.IsNullOrEmpty(reason))
+            {
+                if (!string.IsNullOrEmpty(newNotes))
+                {
+                    newNotes += "\n";
+                }
+                newNotes += $"Rescheduled: {reason}";
+            }
+            cmd.Parameters.Add("@NewNotes", System.Data.SqlDbType.Text).Value = newNotes;
 
             try
             {
                 conn.Open();
-                using (var reader = cmd.ExecuteReader())
+                var result = cmd.ExecuteScalar();
+                if (result != null && result != DBNull.Value)
                 {
-                    if (reader.Read())
+                    int rowsAffected = Convert.ToInt32(result);
+                    if (rowsAffected > 0)
                     {
-                        int rows = reader.GetInt32(reader.GetOrdinal("RowsAffected"));
-                        bool success = rows > 0;
-                        string message = reader.GetString(reader.GetOrdinal(success ? "SuccessMessage" : "ErrorMessage"));
-
-                        return success ?
-                            DonationOperationResult.Successful(message, rows) :
-                            DonationOperationResult.Failed(message, rows);
+                        return DonationOperationResult.Successful("Donation rescheduled successfully", rowsAffected);
                     }
+                    else
+                    {
+                        return DonationOperationResult.Failed("Reschedule failed - donation may have been modified");
+                    }
+                }
+                else
+                {
+                    return DonationOperationResult.Failed("Failed to reschedule donation");
                 }
             }
             catch (Exception ex)
@@ -1124,29 +1149,55 @@ namespace DataAccessLayer
         public DonationOperationResult PauseDonation(string donationID, string userID, string? reason = null)
         {
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_pause_donation";
+            var cmdText = "sp_pause_reschedule_donation";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
 
+            // Get current donation details for the procedure
+            var currentDonation = SelectDonationByDonationID(donationID);
+            if (currentDonation == null)
+            {
+                return DonationOperationResult.Failed("Donation not found");
+            }
+
             cmd.Parameters.Add("@DonationID", System.Data.SqlDbType.NVarChar, 50).Value = donationID;
-            cmd.Parameters.Add("@UserID", System.Data.SqlDbType.NVarChar, 50).Value = userID;
-            cmd.Parameters.Add("@Reason", System.Data.SqlDbType.NVarChar, 500).Value = (object?)reason ?? DBNull.Value;
+            cmd.Parameters.Add("@CurrentDonationDate", System.Data.SqlDbType.Date).Value = currentDonation.DonationDate;
+            cmd.Parameters.Add("@CurrentStatus", System.Data.SqlDbType.NVarChar, 50).Value = currentDonation.Status;
+            cmd.Parameters.Add("@CurrentNotes", System.Data.SqlDbType.Text).Value = (object?)currentDonation.Notes ?? DBNull.Value;
+            cmd.Parameters.Add("@NewDonationDate", System.Data.SqlDbType.Date).Value = currentDonation.DonationDate; // Keep same date
+            cmd.Parameters.Add("@NewStatus", System.Data.SqlDbType.NVarChar, 50).Value = "Paused";
+            
+            // Build new notes with pause reason
+            string newNotes = currentDonation.Notes ?? "";
+            if (!string.IsNullOrEmpty(reason))
+            {
+                if (!string.IsNullOrEmpty(newNotes))
+                {
+                    newNotes += "\n";
+                }
+                newNotes += $"Paused: {reason}";
+            }
+            cmd.Parameters.Add("@NewNotes", System.Data.SqlDbType.Text).Value = newNotes;
 
             try
             {
                 conn.Open();
-                using (var reader = cmd.ExecuteReader())
+                var result = cmd.ExecuteScalar();
+                if (result != null && result != DBNull.Value)
                 {
-                    if (reader.Read())
+                    int rowsAffected = Convert.ToInt32(result);
+                    if (rowsAffected > 0)
                     {
-                        int rows = reader.GetInt32(reader.GetOrdinal("RowsAffected"));
-                        bool success = rows > 0;
-                        string message = reader.GetString(reader.GetOrdinal(success ? "SuccessMessage" : "ErrorMessage"));
-
-                        return success ?
-                            DonationOperationResult.Successful(message, rows) :
-                            DonationOperationResult.Failed(message, rows);
+                        return DonationOperationResult.Successful("Donation paused successfully", rowsAffected);
                     }
+                    else
+                    {
+                        return DonationOperationResult.Failed("Pause failed - donation may have been modified");
+                    }
+                }
+                else
+                {
+                    return DonationOperationResult.Failed("Failed to pause donation");
                 }
             }
             catch (Exception ex)
@@ -1176,29 +1227,55 @@ namespace DataAccessLayer
         public DonationOperationResult ResumeDonation(string donationID, string userID, string? reason = null)
         {
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_resume_donation";
+            var cmdText = "sp_pause_reschedule_donation";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
 
+            // Get current donation details for the procedure
+            var currentDonation = SelectDonationByDonationID(donationID);
+            if (currentDonation == null)
+            {
+                return DonationOperationResult.Failed("Donation not found");
+            }
+
             cmd.Parameters.Add("@DonationID", System.Data.SqlDbType.NVarChar, 50).Value = donationID;
-            cmd.Parameters.Add("@UserID", System.Data.SqlDbType.NVarChar, 50).Value = userID;
-            cmd.Parameters.Add("@Reason", System.Data.SqlDbType.NVarChar, 500).Value = (object?)reason ?? DBNull.Value;
+            cmd.Parameters.Add("@CurrentDonationDate", System.Data.SqlDbType.Date).Value = currentDonation.DonationDate;
+            cmd.Parameters.Add("@CurrentStatus", System.Data.SqlDbType.NVarChar, 50).Value = currentDonation.Status;
+            cmd.Parameters.Add("@CurrentNotes", System.Data.SqlDbType.Text).Value = (object?)currentDonation.Notes ?? DBNull.Value;
+            cmd.Parameters.Add("@NewDonationDate", System.Data.SqlDbType.Date).Value = currentDonation.DonationDate; // Keep same date
+            cmd.Parameters.Add("@NewStatus", System.Data.SqlDbType.NVarChar, 50).Value = "Pending";
+            
+            // Build new notes with resume reason
+            string newNotes = currentDonation.Notes ?? "";
+            if (!string.IsNullOrEmpty(reason))
+            {
+                if (!string.IsNullOrEmpty(newNotes))
+                {
+                    newNotes += "\n";
+                }
+                newNotes += $"Resumed: {reason}";
+            }
+            cmd.Parameters.Add("@NewNotes", System.Data.SqlDbType.Text).Value = newNotes;
 
             try
             {
                 conn.Open();
-                using (var reader = cmd.ExecuteReader())
+                var result = cmd.ExecuteScalar();
+                if (result != null && result != DBNull.Value)
                 {
-                    if (reader.Read())
+                    int rowsAffected = Convert.ToInt32(result);
+                    if (rowsAffected > 0)
                     {
-                        int rows = reader.GetInt32(reader.GetOrdinal("RowsAffected"));
-                        bool success = rows > 0;
-                        string message = reader.GetString(reader.GetOrdinal(success ? "SuccessMessage" : "ErrorMessage"));
-
-                        return success ?
-                            DonationOperationResult.Successful(message, rows) :
-                            DonationOperationResult.Failed(message, rows);
+                        return DonationOperationResult.Successful("Donation resumed successfully", rowsAffected);
                     }
+                    else
+                    {
+                        return DonationOperationResult.Failed("Resume failed - donation may have been modified");
+                    }
+                }
+                else
+                {
+                    return DonationOperationResult.Failed("Failed to resume donation");
                 }
             }
             catch (Exception ex)
@@ -1627,5 +1704,432 @@ namespace DataAccessLayer
                 Notes = reader["Notes"] as string
             };
         }
+
+        // CRS-VT-48 Enhanced Notification Methods
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/17/2026
+        /// Summary: Retrieves a donation by its ID for notification purposes.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/17/2026
+        /// What Was Changed: Added for CRS-VT-48 notification service
+        /// </summary>
+        /// <param name="donationID">The ID of the donation to retrieve</param>
+        /// <returns>The donation object or null if not found</returns>
+        public Donation? GetDonationById(string donationID)
+        {
+            Donation? donation = null;
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_get_donation_by_id";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DonationID", donationID);
+
+            try
+            {
+                conn.Open();
+                using (var reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        donation = ReadDonationFromReader(reader);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error retrieving donation by ID.", ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return donation;
+        }
+
+        // Admin-only donation deactivation methods
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Creates a new donation deactivation request from a user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID for the new deactivation request</param>
+        /// <param name="donationID">The ID of the donation to deactivate</param>
+        /// <param name="userID">The ID of the user requesting deactivation</param>
+        /// <param name="requestReason">The reason for the deactivation request</param>
+        /// <returns>Result object with success status and message</returns>
+        public DeactivationRequestResult RequestDonationDeactivation(string deactivationRequestID, string donationID, string userID, string requestReason)
+        {
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_request_donation_deactivation";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            
+            cmd.Parameters.Add("@DeactivationRequestID", System.Data.SqlDbType.NVarChar, 50).Value = deactivationRequestID;
+            cmd.Parameters.Add("@DonationID", System.Data.SqlDbType.NVarChar, 50).Value = donationID;
+            cmd.Parameters.Add("@UserID", System.Data.SqlDbType.NVarChar, 50).Value = userID;
+            cmd.Parameters.Add("@RequestReason", System.Data.SqlDbType.NVarChar, 1000).Value = requestReason;
+
+            try
+            {
+                conn.Open();
+                var result = cmd.ExecuteScalar();
+                if (result != null && result != DBNull.Value)
+                {
+                    int resultCode = Convert.ToInt32(result);
+                    switch (resultCode)
+                    {
+                        case 1:
+                            return DeactivationRequestResult.Successful("Deactivation request submitted successfully", deactivationRequestID);
+                        case -1:
+                            return DeactivationRequestResult.Failed("Donation not found, not active, or doesn't belong to user", -1);
+                        case -2:
+                            return DeactivationRequestResult.Failed("Pending request already exists for this donation", -2);
+                        default:
+                            return DeactivationRequestResult.Failed("Unexpected error occurred", resultCode);
+                    }
+                }
+                return DeactivationRequestResult.Failed("No response from database");
+            }
+            catch (Exception ex)
+            {
+                return DeactivationRequestResult.Failed($"Database error: {ex.Message}", -99);
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves all pending deactivation requests for admin review.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <returns>List of pending deactivation requests with user and donation details</returns>
+        public List<DeactivationRequestDetail> GetPendingDeactivationRequests()
+        {
+            List<DeactivationRequestDetail> requests = new List<DeactivationRequestDetail>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_pending_deactivation_requests";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        requests.Add(ReadDeactivationRequestDetailFromReader(reader));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error retrieving pending deactivation requests.", ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return requests;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Admin approves and processes a deactivation request.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID of the deactivation request to approve</param>
+        /// <param name="adminID">The ID of the admin approving the request</param>
+        /// <param name="adminNotes">Admin notes for the approval</param>
+        /// <returns>Result object with success status and message</returns>
+        public DeactivationRequestResult AdminApproveDeactivation(string deactivationRequestID, string adminID, string adminNotes)
+        {
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_admin_approve_donation_deactivation";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            
+            cmd.Parameters.Add("@DeactivationRequestID", System.Data.SqlDbType.NVarChar, 50).Value = deactivationRequestID;
+            cmd.Parameters.Add("@AdminID", System.Data.SqlDbType.NVarChar, 50).Value = adminID;
+            cmd.Parameters.Add("@AdminNotes", System.Data.SqlDbType.NVarChar, 1000).Value = adminNotes;
+
+            try
+            {
+                conn.Open();
+                var result = cmd.ExecuteScalar();
+                if (result != null && result != DBNull.Value)
+                {
+                    int resultCode = Convert.ToInt32(result);
+                    switch (resultCode)
+                    {
+                        case 1:
+                            return DeactivationRequestResult.Successful("Deactivation request approved and processed successfully");
+                        case -1:
+                            return DeactivationRequestResult.Failed("Request not found or not pending", -1);
+                        case -2:
+                            return DeactivationRequestResult.Failed("Not authorized - admin privileges required", -2);
+                        case -3:
+                            return DeactivationRequestResult.Failed("Donation not found", -3);
+                        default:
+                            return DeactivationRequestResult.Failed("Unexpected error occurred", resultCode);
+                    }
+                }
+                return DeactivationRequestResult.Failed("No response from database");
+            }
+            catch (Exception ex)
+            {
+                return DeactivationRequestResult.Failed($"Database error: {ex.Message}", -99);
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Admin rejects a deactivation request.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="deactivationRequestID">The ID of the deactivation request to reject</param>
+        /// <param name="adminID">The ID of the admin rejecting the request</param>
+        /// <param name="adminNotes">Admin notes for the rejection</param>
+        /// <returns>Result object with success status and message</returns>
+        public DeactivationRequestResult AdminRejectDeactivation(string deactivationRequestID, string adminID, string adminNotes)
+        {
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_admin_reject_donation_deactivation";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            
+            cmd.Parameters.Add("@DeactivationRequestID", System.Data.SqlDbType.NVarChar, 50).Value = deactivationRequestID;
+            cmd.Parameters.Add("@AdminID", System.Data.SqlDbType.NVarChar, 50).Value = adminID;
+            cmd.Parameters.Add("@AdminNotes", System.Data.SqlDbType.NVarChar, 1000).Value = adminNotes;
+
+            try
+            {
+                conn.Open();
+                var result = cmd.ExecuteScalar();
+                if (result != null && result != DBNull.Value)
+                {
+                    int resultCode = Convert.ToInt32(result);
+                    switch (resultCode)
+                    {
+                        case 1:
+                            return DeactivationRequestResult.Successful("Deactivation request rejected successfully");
+                        case -1:
+                            return DeactivationRequestResult.Failed("Request not found or not pending", -1);
+                        case -2:
+                            return DeactivationRequestResult.Failed("Not authorized - admin privileges required", -2);
+                        case -3:
+                            return DeactivationRequestResult.Failed("Request not found", -3);
+                        default:
+                            return DeactivationRequestResult.Failed("Unexpected error occurred", resultCode);
+                    }
+                }
+                return DeactivationRequestResult.Failed("No response from database");
+            }
+            catch (Exception ex)
+            {
+                return DeactivationRequestResult.Failed($"Database error: {ex.Message}", -99);
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves deactivation requests for a specific user.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="userID">The ID of the user to get requests for</param>
+        /// <returns>List of deactivation requests for the user</returns>
+        public List<DeactivationRequestDetail> GetUserDeactivationRequests(string userID)
+        {
+            List<DeactivationRequestDetail> requests = new List<DeactivationRequestDetail>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_user_deactivation_requests";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.Add("@UserID", System.Data.SqlDbType.NVarChar, 50).Value = userID;
+
+            try
+            {
+                conn.Open();
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        requests.Add(ReadUserDeactivationRequestDetailFromReader(reader));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error retrieving user deactivation requests.", ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return requests;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Retrieves all deactivation requests for admin reporting.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <returns>List of all deactivation requests with full details</returns>
+        public List<DeactivationRequestDetail> GetAllDeactivationRequests()
+        {
+            List<DeactivationRequestDetail> requests = new List<DeactivationRequestDetail>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_all_deactivation_requests";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        requests.Add(ReadAllDeactivationRequestDetailFromReader(reader));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error retrieving all deactivation requests.", ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return requests;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Helper method to read DeactivationRequestDetail from reader for pending requests.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="reader">The data reader to read from</param>
+        /// <returns>DeactivationRequestDetail object</returns>
+        private DeactivationRequestDetail ReadDeactivationRequestDetailFromReader(SqlDataReader reader)
+        {
+            return new DeactivationRequestDetail
+            {
+                DeactivationRequestID = reader["DeactivationRequestID"].ToString(),
+                DonationID = reader["DonationID"].ToString(),
+                UserID = reader["UserID"].ToString(),
+                RequestReason = reader["RequestReason"] as string,
+                RequestDate = Convert.ToDateTime(reader["RequestDate"]),
+                Status = reader["Status"].ToString(),
+                AdminID = reader["AdminID"] as string,
+                ProcessedDate = reader["ProcessedDate"] as DateTime?,
+                AdminNotes = reader["AdminNotes"] as string,
+                CreatedAt = Convert.ToDateTime(reader["CreatedAt"]),
+                UpdatedAt = Convert.ToDateTime(reader["UpdatedAt"]),
+                DonationDescription = reader["DonationDescription"] as string,
+                DonationDate = Convert.ToDateTime(reader["DonationDate"]),
+                DonationStatus = reader["DonationStatus"].ToString(),
+                GivenName = reader["GivenName"] as string,
+                FamilyName = reader["FamilyName"] as string,
+                UserEmail = reader["UserEmail"] as string
+            };
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Helper method to read DeactivationRequestDetail from reader for user requests.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="reader">The data reader to read from</param>
+        /// <returns>DeactivationRequestDetail object</returns>
+        private DeactivationRequestDetail ReadUserDeactivationRequestDetailFromReader(SqlDataReader reader)
+        {
+            return new DeactivationRequestDetail
+            {
+                DeactivationRequestID = reader["DeactivationRequestID"].ToString(),
+                DonationID = reader["DonationID"].ToString(),
+                UserID = reader["UserID"].ToString(),
+                RequestReason = reader["RequestReason"] as string,
+                RequestDate = Convert.ToDateTime(reader["RequestDate"]),
+                Status = reader["Status"].ToString(),
+                AdminID = reader["AdminID"] as string,
+                ProcessedDate = reader["ProcessedDate"] as DateTime?,
+                AdminNotes = reader["AdminNotes"] as string,
+                CreatedAt = Convert.ToDateTime(reader["CreatedAt"]),
+                UpdatedAt = Convert.ToDateTime(reader["UpdatedAt"]),
+                DonationDescription = reader["DonationDescription"] as string,
+                DonationDate = Convert.ToDateTime(reader["DonationDate"]),
+                DonationStatus = reader["DonationStatus"].ToString(),
+                DonationActive = reader["DonationActive"] != DBNull.Value && Convert.ToBoolean(reader["DonationActive"])
+            };
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Helper method to read DeactivationRequestDetail from reader for all requests.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        /// <param name="reader">The data reader to read from</param>
+        /// <returns>DeactivationRequestDetail object</returns>
+        private DeactivationRequestDetail ReadAllDeactivationRequestDetailFromReader(SqlDataReader reader)
+        {
+            return new DeactivationRequestDetail
+            {
+                DeactivationRequestID = reader["DeactivationRequestID"].ToString(),
+                DonationID = reader["DonationID"].ToString(),
+                UserID = reader["UserID"].ToString(),
+                RequestReason = reader["RequestReason"] as string,
+                RequestDate = Convert.ToDateTime(reader["RequestDate"]),
+                Status = reader["Status"].ToString(),
+                AdminID = reader["AdminID"] as string,
+                ProcessedDate = reader["ProcessedDate"] as DateTime?,
+                AdminNotes = reader["AdminNotes"] as string
+            };
+        }
+
+        
     }
 }

@@ -64,17 +64,21 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IReceivingRecordAccessor, ReceivingRecordAccessor>();
             builder.Services.AddScoped<INotificationAccessor, NotificationAccessor>();
             builder.Services.AddScoped<IBatchAccessor, BatchAccessor>();
+            builder.Services.AddScoped<IItemAccessor, ItemAccessor>();
+            builder.Services.AddScoped<IDonationDriveAccessor, DonationDriveAccessor>();
 
             // ── CRS Logic Layer Services ──────────────────────────────────────
             builder.Services.AddScoped<IUserManager, UserManager>();
             builder.Services.AddScoped<IServiceProviderManager, ServiceProviderManager>();
             builder.Services.AddScoped<IWalkInPeriodManager, WalkInPeriodManager>();
-            // Missing service registrations for controllers
             builder.Services.AddScoped<IDonationManager, DonationManager>();
             builder.Services.AddScoped<IRestrictedUserManager, RestrictedUserManager>();
             builder.Services.AddScoped<IReceivingRecordManager, ReceivingRecordManager>();
             builder.Services.AddScoped<INotificationManager, NotificationManager>();
             builder.Services.AddScoped<IBatchManager, BatchManager>();
+            builder.Services.AddScoped<IItemManager, ItemManager>();
+            builder.Services.AddScoped<IDonationDriveManager, DonationDriveManager>();
+            builder.Services.AddScoped<IRoleManager, RoleManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();

@@ -10,31 +10,40 @@ namespace LogicLayerTests
     /// <summary>
     /// Creator: Yahya Halim
     /// Created: 02/12/2026
-    /// Summary: This class contains unit tests for the DonationManager class
-    ///          using the DonationAccessorFake implementation.
-    
+    /// Summary: This class contains unit tests for DonationManager class
+    ///          including admin-only donation deactivation functionality.
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Added admin deactivation tests
     /// </summary>
     [TestClass]
     public sealed class DonationManagerTests
     {
         private DonationManager _manager;
         private DonationAccessorFake _fakeAccessor;
+        private NotificationManagerFake _fakeNotificationManager;
 
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated: 02/12/2026
         /// What Was Changed: Initial Creation
+        /// </summary>
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/12/2026
         /// Summary: Initializes test dependencies before each test.
-        
-    /// </summary>
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/12/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
         [TestInitialize]
         public void TestSetup()
         {
             _fakeAccessor = new DonationAccessorFake();
-            var fakeNotificationManager = new NotificationManagerFake();
-            _manager = new DonationManager(_fakeAccessor, fakeNotificationManager);
+            _fakeNotificationManager = new NotificationManagerFake();
+            _manager = new DonationManager(_fakeAccessor, _fakeNotificationManager);
         }
 
         /// <summary>
@@ -500,9 +509,10 @@ namespace LogicLayerTests
             // Assert
             Assert.IsTrue(result);
 
-            // Verify soft delete - donation should not be returned in active queries
+            // Verify soft delete - donation should still be retrievable but with Active=false
             var deletedDonation = _manager.GetDonationByDonationID(donationID);
-            Assert.IsNull(deletedDonation);
+            Assert.IsNotNull(deletedDonation);
+            Assert.IsFalse(deletedDonation.Active);
 
             var userDonations = _manager.GetDonationsByUser("T404");
             Assert.IsFalse(userDonations.Any(d => d.DonationID == donationID));
@@ -797,9 +807,10 @@ namespace LogicLayerTests
             var lineResult = _manager.AddDonationLine(donationLine);
             Assert.IsTrue(lineResult > 0);
 
-            // Verify donation is still soft deleted
+            // Verify donation is still soft deleted but retrievable
             var donation = _manager.GetDonationByDonationID(donationID);
-            Assert.IsNull(donation);
+            Assert.IsNotNull(donation);
+            Assert.IsFalse(donation.Active);
         }
 
         /// <summary>
@@ -1105,6 +1116,267 @@ namespace LogicLayerTests
 
             // Assert
             Assert.AreEqual(0, processedCount);
+        }
+
+        // Admin Deactivation Tests
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/03/2026
+        /// Summary: Tests that users can request donation deactivation.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation - Admin-only donation deactivation feature
+        /// </summary>
+        [TestMethod]
+        public void TestRequestDonationDeactivation_ValidData_ReturnsSuccess()
+        {
+            // Arrange
+            var deactivationRequestID = "DR-TEST-001";
+            var donationID = "TEST-DON-001";
+            var userID = "USER-TEST-001";
+            var requestReason = "Test deactivation request";
+
+            // Act
+            var result = _manager.RequestDonationDeactivation(deactivationRequestID, donationID, userID, requestReason);
+
+            // Assert
+            Assert.IsTrue(result.Success, "Request should be successful");
+            Assert.AreEqual(deactivationRequestID, result.DeactivationRequestID, "Deactivation request ID should match");
+        }
+
+        [TestMethod]
+        public void TestRequestDonationDeactivation_InvalidDonation_ReturnsFailure()
+        {
+            // Arrange
+            var deactivationRequestID = "DR-TEST-002";
+            var donationID = "NON-EXISTENT";
+            var userID = "USER-002";
+            var requestReason = "Test with invalid donation";
+
+            // Act
+            var result = _manager.RequestDonationDeactivation(deactivationRequestID, donationID, userID, requestReason);
+
+            // Assert
+            Assert.IsFalse(result.Success, "Request should fail");
+            Assert.IsTrue(result.Message.Contains("not found"), "Error message should mention donation not found");
+        }
+
+        [TestMethod]
+        public void TestRequestDonationDeactivation_DuplicateRequest_ReturnsFailure()
+        {
+            // Arrange - use existing test data we just added
+            var deactivationRequestID = "DR-TEST-003";
+            var donationID = "TEST-DON-001";
+            var userID = "USER-TEST-001";
+            var requestReason = "Duplicate request test";
+
+            // Act - First request should succeed
+            var result1 = _manager.RequestDonationDeactivation(deactivationRequestID, donationID, userID, requestReason);
+            Assert.IsTrue(result1.Success, "First request should succeed");
+
+            // Act - Second request should fail
+            var result2 = _manager.RequestDonationDeactivation("DR-TEST-004", donationID, userID, requestReason);
+
+            // Assert
+            Assert.IsFalse(result2.Success, "Second request should fail");
+            Assert.IsTrue(result2.Message.Contains("already exists"), "Error message should mention duplicate request");
+        }
+
+        [TestMethod]
+        public void TestGetPendingDeactivationRequests_ReturnsPendingRequests()
+        {
+            // Arrange
+            var expectedRequests = new List<DeactivationRequestDetail>
+            {
+                new DeactivationRequestDetail
+                {
+                    DeactivationRequestID = "DR-001",
+                    DonationID = "DON-001",
+                    UserID = "USER-001",
+                    RequestReason = "Test request 1",
+                    RequestDate = DateTime.Now.AddDays(-2),
+                    Status = "Pending",
+                    GivenName = "Test",
+                    FamilyName = "User",
+                    UserEmail = "user1@test.com"
+                }
+            };
+            _fakeAccessor.SetPendingDeactivationRequests(expectedRequests);
+
+            // Act
+            var result = _manager.GetPendingDeactivationRequests();
+
+            // Assert
+            Assert.IsNotNull(result, "Result should not be null");
+            Assert.AreEqual(expectedRequests.Count, result.Count, "Should return correct number of requests");
+            Assert.AreEqual("DR-001", result[0].DeactivationRequestID, "First request ID should match");
+        }
+
+        [TestMethod]
+        public void TestAdminApproveDeactivation_ValidRequest_ReturnsSuccess()
+        {
+            // Arrange
+            var deactivationRequestID = "DR-TEST-APPROVE";
+            var adminID = "ADMIN-001";
+            var adminNotes = "Approved for testing";
+
+            // Setup pending request
+            var pendingRequest = new DeactivationRequestDetail
+            {
+                DeactivationRequestID = deactivationRequestID,
+                DonationID = "DON-001",
+                UserID = "USER-001",
+                Status = "Pending"
+            };
+            _fakeAccessor.SetPendingDeactivationRequests(new List<DeactivationRequestDetail> { pendingRequest });
+
+            // Act
+            var result = _manager.AdminApproveDeactivation(deactivationRequestID, adminID, adminNotes);
+
+            // Assert
+            Assert.IsTrue(result.Success, "Approval should be successful");
+            // Verify the donation was actually deactivated
+            var deactivatedDonation = _fakeAccessor.SelectDonationByDonationIDForTesting(pendingRequest.DonationID);
+            Assert.IsFalse(deactivatedDonation?.Active ?? true, "Donation should be deactivated");
+            // Verify the request status was updated
+            var updatedRequests = _manager.GetPendingDeactivationRequests();
+            Assert.IsFalse(updatedRequests.Any(r => r.DeactivationRequestID == deactivationRequestID), "Request should no longer be in pending list");
+            // Verify the request was updated to approved
+            var updatedRequest = _manager.GetUserDeactivationRequests(pendingRequest.UserID).FirstOrDefault(r => r.DeactivationRequestID == deactivationRequestID);
+            Assert.AreEqual("Approved", updatedRequest?.Status, "Request should be approved");
+            Assert.AreEqual(adminNotes, updatedRequest?.AdminNotes, "Admin notes should be updated");
+        }
+
+        [TestMethod]
+        public void TestAdminApproveDeactivation_InvalidRequest_ReturnsFailure()
+        {
+            // Arrange
+            var deactivationRequestID = "DR-TEST-INVALID";
+            var adminID = "ADMIN-001";
+            var adminNotes = "Test approval";
+
+            // Setup empty pending requests
+            _fakeAccessor.SetPendingDeactivationRequests(new List<DeactivationRequestDetail>());
+
+            // Act
+            var result = _manager.AdminApproveDeactivation(deactivationRequestID, adminID, adminNotes);
+
+            // Assert
+            Assert.IsFalse(result.Success, "Approval should fail");
+            Assert.IsTrue(result.Message.Contains("not found"), "Error message should mention request not found");
+        }
+
+        [TestMethod]
+        public void TestAdminRejectDeactivation_ValidRequest_ReturnsSuccess()
+        {
+            // Arrange
+            var deactivationRequestID = "DR-TEST-REJECT";
+            var adminID = "ADMIN-001";
+            var adminNotes = "Rejected for testing";
+
+            // Setup pending request
+            var pendingRequest = new DeactivationRequestDetail
+            {
+                DeactivationRequestID = deactivationRequestID,
+                DonationID = "DON-001",
+                UserID = "USER-001",
+                Status = "Pending"
+            };
+            _fakeAccessor.SetPendingDeactivationRequests(new List<DeactivationRequestDetail> { pendingRequest });
+
+            // Act
+            var result = _manager.AdminRejectDeactivation(deactivationRequestID, adminID, adminNotes);
+
+            // Assert
+            Assert.IsTrue(result.Success, "Rejection should be successful");
+            // Verify the request was actually rejected
+            var userRequests = _manager.GetUserDeactivationRequests(pendingRequest.UserID);
+            var rejectedRequest = userRequests.FirstOrDefault(r => r.DeactivationRequestID == deactivationRequestID);
+            Assert.AreEqual("Rejected", rejectedRequest?.Status, "Request should be rejected");
+            Assert.AreEqual(adminNotes, rejectedRequest?.AdminNotes, "Admin notes should be updated");
+        }
+
+        [TestMethod]
+        public void TestGetUserDeactivationRequests_ReturnsUserRequests()
+        {
+            // Arrange
+            var userID = "USER-001";
+            var expectedRequests = new List<DeactivationRequestDetail>
+            {
+                new DeactivationRequestDetail
+                {
+                    DeactivationRequestID = "DR-001",
+                    DonationID = "DON-001",
+                    UserID = userID,
+                    RequestReason = "Test request 1",
+                    RequestDate = DateTime.Now.AddDays(-5),
+                    Status = "Approved",
+                    GivenName = "Test",
+                    FamilyName = "User",
+                    UserEmail = "user1@test.com"
+                },
+                new DeactivationRequestDetail
+                {
+                    DeactivationRequestID = "DR-002",
+                    DonationID = "DON-002",
+                    UserID = userID,
+                    RequestReason = "Test request 2",
+                    RequestDate = DateTime.Now.AddDays(-3),
+                    Status = "Rejected",
+                    GivenName = "Test",
+                    FamilyName = "User",
+                    UserEmail = "user1@test.com"
+                }
+            };
+            _fakeAccessor.SetUserDeactivationRequests(userID, expectedRequests);
+
+            // Act
+            var result = _manager.GetUserDeactivationRequests(userID);
+
+            // Assert
+            Assert.IsNotNull(result, "Result should not be null");
+            Assert.AreEqual(expectedRequests.Count, result.Count, "Should return correct number of requests");
+            Assert.AreEqual(1, result.Count(r => r.Status == "Approved"), "Should return correct number of approved requests");
+            Assert.AreEqual(1, result.Count(r => r.Status == "Rejected"), "Should return correct number of rejected requests");
+        }
+
+        [TestMethod]
+        public void TestGetAllDeactivationRequests_ReturnsAllRequests()
+        {
+            // Arrange
+            var expectedRequests = new List<DeactivationRequestDetail>
+            {
+                new DeactivationRequestDetail
+                {
+                    DeactivationRequestID = "DR-001",
+                    DonationID = "DON-001",
+                    UserID = "USER-001",
+                    Status = "Pending",
+                    GivenName = "Test",
+                    FamilyName = "User",
+                    UserEmail = "user1@test.com"
+                },
+                new DeactivationRequestDetail
+                {
+                    DeactivationRequestID = "DR-002",
+                    DonationID = "DON-002",
+                    UserID = "USER-002",
+                    Status = "Approved",
+                    AdminName = "Admin User",
+                    AdminEmail = "admin@test.com"
+                }
+            };
+            _fakeAccessor.SetAllDeactivationRequests(expectedRequests);
+
+            // Act
+            var result = _manager.GetAllDeactivationRequests();
+
+            // Assert
+            Assert.IsNotNull(result, "Result should not be null");
+            Assert.AreEqual(expectedRequests.Count, result.Count, "Should return correct number of requests");
+            Assert.AreEqual(1, result.Count(r => r.Status == "Pending"), "Should return correct number of pending requests");
+            Assert.AreEqual(1, result.Count(r => r.Status == "Approved"), "Should return correct number of approved requests");
         }
     }
 }

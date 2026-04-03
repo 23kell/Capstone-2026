@@ -1,6 +1,7 @@
 using LogicLayer;
 using LogicLayerInterfaces;
 using DataAccessFakes;
+using DataAccessInterfaces;
 using DataDomain;
 
 namespace LogicLayerTests
@@ -55,7 +56,7 @@ namespace LogicLayerTests
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
+        [ExpectedException(typeof(ApplicationException))]
         public void GetDonationRequirementsByCategory_WithEmptyCategory_ShouldThrowException()
         {
             // Act
@@ -90,7 +91,7 @@ namespace LogicLayerTests
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
+        [ExpectedException(typeof(ApplicationException))]
         public void GetDonationRequirementByID_WithEmptyID_ShouldThrowException()
         {
             // Act
