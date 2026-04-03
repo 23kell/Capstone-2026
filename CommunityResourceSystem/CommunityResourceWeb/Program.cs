@@ -64,6 +64,10 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IRoleManager, RoleManager>();
             builder.Services.AddScoped<IAnnouncementSubscriptionManager, AnnouncementSubscriptionManager>();
             builder.Services.AddScoped<IResourceUpdateManager, ResourceUpdateManager>();
+            builder.Services.AddScoped<IEventManager, EventManager>();
+            builder.Services.AddScoped<IShipmentManager, ShipmentManager>();
+            builder.Services.AddScoped<IDonationRequestManager, DonationRequestManager>();
+            builder.Services.AddScoped<IShipperManager, ShipperManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();

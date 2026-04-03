@@ -192,6 +192,28 @@
             </div>
         }
 
+        <!-- Shipment Management - Admin / Manager / Shipping Clerk -->
+        @if (isAdmin || isManager || User.IsInRole("Shipping Clerk"))
+        {
+            <div class="col-12 col-sm-6 col-lg-3">
+                <a asp-controller="Shipment" asp-action="Index"
+                   class="text-decoration-none">
+                    <div class="crs-card h-100 p-3" style="transition: box-shadow .15s, transform .15s;
+                                                                            border-left: 3px solid var(--crs-primary);"
+                         onmouseover="this.style.boxShadow='0 4px 12px rgba(74,144,164,0.18)';this.style.transform='translateY(-2px)'"
+                         onmouseout="this.style.boxShadow='';this.style.transform=''">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <i class="bi bi-truck" style="font-size:20px; color:var(--crs-primary);"></i>
+                            <span class="fw-semibold" style="color:var(--crs-primary); font-size:14px;">Manage Shipments</span>
+                        </div>
+                        <p class="mb-0" style="font-size:12px; color:#555;">
+                            Track and manage donation shipments and delivery logistics.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        }
+
     </div>
 }
 

@@ -1,0 +1,96 @@
+﻿<!--
+    <summary>
+    Creator: Mohmed Ahmed
+    Created: 03/16/2026
+    Summary: This page allows users to preview shipment documents before printing.
+             Users can select printer, copies, orientation, zoom level,
+             and print directly without using the Windows print dialog.
+    Last Updated By: Mohmed Ahmed
+    Last Updated: 03/29/2026
+    Changes: Enhanced PrintPreview UI with printer options and zoom controls.
+    </summary>
+-->
+
+<Page x:Class="WpfPresentation.Pages.PrintPreview"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Print Preview">
+
+    <Grid>
+        <DockPanel>
+
+            <!-- ================= TOP CONTROL PANEL ================= -->
+
+            <Border DockPanel.Dock="Top"
+                    Background="#F0F0F0"
+                    Padding="10"
+                    BorderBrush="Gray"
+                    BorderThickness="0,0,0,1">
+
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+
+                    <!-- Printer Selection -->
+
+                    <TextBlock Text="Printer:"
+                               VerticalAlignment="Center"
+                               Margin="0,0,5,0"/>
+
+                    <ComboBox x:Name="cboPrinters"
+                              Width="220"
+                              Margin="0,0,15,0"/>
+
+                    <!-- Copies -->
+
+                    <TextBlock Text="Copies:"
+                               VerticalAlignment="Center"
+                               Margin="0,0,5,0"/>
+
+                    <TextBox x:Name="txtCopies"
+                             Width="50"
+                             Text="1"
+                             Margin="0,0,15,0"/>
+
+                    <!-- Zoom -->
+
+                    <Button Content="Zoom In"
+                            Width="90"
+                            Margin="0,0,5,0"
+                            Click="btnZoomIn_Click"/>
+
+                    <Button Content="Zoom Out"
+                            Width="90"
+                            Margin="0,0,15,0"
+                            Click="btnZoomOut_Click"/>
+
+                    <!-- Print -->
+
+                    <Button Content="Print"
+                            Width="100"
+                            Margin="0,0,10,0"
+                            Background="#4CAF50"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Click="btnPrint_Click"/>
+
+                    <!-- Back -->
+
+                    <Button Content="Back"
+                            Width="100"
+                            Click="btnBack_Click"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- ================= DOCUMENT PREVIEW ================= -->
+
+            <FlowDocumentScrollViewer
+                x:Name="docViewer"
+                VerticalScrollBarVisibility="Auto"
+                Zoom="100"/>
+
+        </DockPanel>
+    </Grid>
+
+</Page>

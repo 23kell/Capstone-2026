@@ -192,6 +192,19 @@
                 <i class="bi bi-megaphone"></i> Announcements
             </a>
 
+            <a asp-controller="Event" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Events" ? "active" : "")">
+                <i class="bi bi-calendar-event"></i> Events
+            </a>
+
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Shipping Clerk"))
+            {
+                <a asp-controller="Shipment" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Shipments" ? "active" : "")">
+                    <i class="bi bi-truck"></i> Shipments
+                </a>
+            }
+
             <!-- ── Service Delivery ────────────────────────────────────────── -->
             <span class="nav-section-label">Services</span>
 

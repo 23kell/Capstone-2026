@@ -1,0 +1,381 @@
+@*
+    Creator:        Mohmed Ahmed
+    Created:        04/02/2026
+    Summary:        MVC Razor view for the Shipment listing page using ShipmentListViewModel.
+    Last Updated By: Mohmed Ahmed
+    Last Updated:    04/02/2026
+    What Was Changed: Initial Creation following Event Index pattern.
+*@
+
+@model CommunityResourceWeb.Models.ShipmentListViewModel
+@{
+    ViewData["Title"] = "Shipments";
+    ViewData["ActivePage"] = "Shipments";
+}
+
+@section Styles {
+    <style>
+        .filter-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .shipment-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .shipment-card .card-body {
+            padding: 16px;
+        }
+
+        .shipment-card .card-title {
+            margin-bottom: 8px;
+        }
+
+        .shipment-card .row {
+            margin-bottom: 8px;
+        }
+
+        .shipment-card .row:last-child {
+            margin-bottom: 0;
+        }
+
+        .shipment-card .col-md-6 {
+            margin-bottom: 4px;
+        }
+
+        .shipment-card small {
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .shipment-card .fw-medium {
+            margin-bottom: 0;
+        }
+
+            .shipment-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+                border-color: var(--crs-primary);
+            }
+
+        .shipment-card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .badge-active {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .badge-inactive {
+            background: #F44336;
+            color: white;
+        }
+
+        .shipment-stats {
+            background: var(--crs-accent);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 8px;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--crs-primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--crs-muted);
+            margin-top: 4px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .status-pending { background: #2196F3; }
+        .status-transit { background: #FF9800; }
+        .status-delivered { background: #4CAF50; }
+        .status-inactive { background: #9E9E9E; }
+
+        .input-group {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .input-group .form-control {
+            border-right: none;
+            border-radius: 6px 0 0 6px;
+        }
+
+        .input-group .form-control:focus {
+            border-color: var(--crs-primary);
+            box-shadow: none;
+            z-index: 1;
+        }
+
+        .input-group .btn {
+            border-radius: 0 6px 6px 0;
+            border-left: none;
+            background: var(--crs-primary);
+            border-color: var(--crs-primary);
+            color: white;
+            transition: all 0.2s ease;
+        }
+
+        .input-group .btn:hover {
+            background: var(--crs-primary);
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .input-group .btn:focus {
+            box-shadow: 0 0 0 0.2rem rgba(var(--crs-primary-rgb), 0.25);
+        }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Shipments</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-truck me-2" style="color:var(--crs-primary)"></i>
+            Shipments
+        </h1>
+        <p class="page-subtitle">Manage and track all shipments in the system</p>
+    </div>
+
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Shipping Clerk"))
+    {
+        <a asp-action="Create" class="btn btn-crs-primary">
+            <i class="bi bi-plus-lg me-1"></i>Create Shipment
+        </a>
+    }
+</div>
+
+<!-- Statistics -->
+<div class="shipment-stats">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="stat-box">
+                <div class="stat-number">@Model.TotalShipments</div>
+                <div class="stat-label">Total Shipments</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-box">
+                <div class="stat-number">@Model.ActiveShipments</div>
+                <div class="stat-label">Active Shipments</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-box">
+                <div class="stat-number">@Model.InactiveShipments</div>
+                <div class="stat-label">Inactive Shipments</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-box">
+                <div class="stat-number">@(Model.Shipments?.Count(s => s.ShipmentStatus == "In Transit") ?? 0)</div>
+                <div class="stat-label">In Transit</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="filter-section">
+    <form method="get" asp-action="Index">
+        <div class="row">
+            <div class="col-md-3">
+                <label asp-for="FromDate" class="form-label">From Date</label>
+                <input asp-for="FromDate" type="date" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="ToDate" class="form-label">To Date</label>
+                <input asp-for="ToDate" type="date" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="StatusFilter" class="form-label">Status</label>
+                <select asp-for="StatusFilter" asp-items="Model.StatusOptions" class="form-control">
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="SearchTerm" class="form-label">Search</label>
+                <input asp-for="SearchTerm" type="text" class="form-control" placeholder="Search shipments..." />
+            </div>
+        </div>
+        @if (Model.HasActiveFilters)
+        {
+            <div class="row mt-3">
+                <div class="col-12">
+                    <a asp-action="Index" class="btn btn-sm btn-crs-outline">
+                        <i class="fas fa-times"></i> Clear Filters
+                    </a>
+                </div>
+            </div>
+        }
+    </form>
+</div>
+
+<!-- Shipments List -->
+@if (Model.Shipments == null || !Model.Shipments.Any())
+{
+    <div class="alert alert-info text-center">
+        <i class="fas fa-info-circle"></i>
+        @if (Model.HasActiveFilters)
+        {
+            <span>No shipments found matching your filter criteria.</span>
+        }
+        else
+        {
+            <span>No shipments have been created yet.</span>
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Shipping Clerk"))
+            {
+                <span> <a asp-action="Create">Create your first shipment</a> to get started.</span>
+            }
+        }
+    </div>
+}
+else
+{
+    <div class="shipment-list">
+        @foreach (var shipment in Model.Shipments)
+        {
+            <div class="shipment-card" onclick="location.href='@Url.Action("Details", new { id = shipment.ShipmentID })'">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="status-indicator status-@(shipment.ShipmentStatus.ToLower().Replace(" ", "-"))"></span>
+                        <h5 class="card-title mb-0 me-2">Shipment #@shipment.ShipmentID</h5>
+                        <span class="shipment-card-badge @shipment.StatusBadgeClass">@shipment.StatusText</span>
+                    </div>
+                    
+                    <div class="row align-items-center mb-4">
+                                <div class="col-md-3 d-flex flex-column justify-content-start">
+                                    <small class="text-muted">Requester:</small>
+                                    <div class="fw-medium mt-2 flex-grow-1">@shipment.RequesterFullName</div>
+                                </div>
+                                <div class="col-md-3 d-flex flex-column justify-content-start">
+                                    <small class="text-muted">Shipper:</small>
+                                    <div class="fw-medium mt-2 flex-grow-1">
+                                        @{
+                                            var shipperName = shipment.ShipperName?.Trim();
+                                            if (!string.IsNullOrEmpty(shipperName))
+                                            {
+                                                @shipperName
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">Not assigned</span>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-md-3 d-flex flex-column justify-content-start">
+                                    <small class="text-muted">Destination:</small>
+                                    <div class="text-truncate mt-2 flex-grow-1" title="@shipment.FullRequestAddress">@shipment.FullRequestAddress</div>
+                                </div>
+                                <div class="col-md-3 d-flex flex-column justify-content-end">
+                                    <div class="btn-group" role="group" onclick="event.stopPropagation()">
+                                        <a asp-action="Details" asp-route-id="@shipment.ShipmentID" class="btn btn-sm btn-crs-outline">
+                                            <i class="fas fa-eye"></i> View
+                                        </a>
+                                        @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Shipping Clerk"))
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@shipment.ShipmentID" class="btn btn-sm btn-crs-outline">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-3 d-flex flex-column justify-content-start">
+                                    <small class="text-muted">Send Out:</small>
+                                    <div class="fw-medium mt-2 flex-grow-1">@shipment.FormattedSendOutDateTime</div>
+                                </div>
+                                <div class="col-md-3 d-flex flex-column justify-content-start">
+                                    <small class="text-muted">Received:</small>
+                                    <div class="fw-medium mt-2 flex-grow-1 @shipment.StatusColorClass">@shipment.FormattedReceivedDateTime</div>
+                                </div>
+                                <div class="col-md-3 d-flex flex-column justify-content-center">
+                                    <div class="mt-3">
+                                        <span class="badge bg-info text-dark">
+                                            <i class="fas fa-thermometer-half"></i> @shipment.FormattedTemperature
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 d-flex flex-column justify-content-start">
+                                    <small class="text-muted">Status:</small>
+                                    <div class="fw-medium mt-2 flex-grow-1 @shipment.StatusColorClass">@shipment.ShipmentStatus</div>
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(shipment.ShortInstructions))
+                            {
+                                <div class="mt-2">
+                                    <small class="text-muted">Instructions:</small>
+                                    <div class="text-muted small">@shipment.ShortInstructions</div>
+                                </div>
+                            }
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Auto-submit filter form on change (except search to allow typing)
+        document.querySelectorAll('.filter-section input[type="date"], .filter-section select').forEach(element => {
+            element.addEventListener('change', function() {
+                this.form.submit();
+            });
+        });
+
+        // Search with debounce
+        let searchTimeout;
+        document.querySelector('input[name="SearchTerm"]').addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                this.form.submit();
+            }, 500);
+        });
+    </script>
+}

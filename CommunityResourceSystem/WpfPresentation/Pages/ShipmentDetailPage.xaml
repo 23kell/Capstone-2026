@@ -33,6 +33,7 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
                 <TextBlock Text="SHIPMENT DETAILS" 
@@ -42,7 +43,10 @@
                         Margin="0,0,10,0" Click="btnBack_Click"/>
                 <Button Grid.Column="2" x:Name="btnToggleStatus" Width="120" Height="30"
                         Background="White" Foreground="black" FontWeight="Bold"
-                        Click="btnToggleStatus_Click"/>
+                        Margin="0,0,10,0" Click="btnToggleStatus_Click"/>
+                <Button Grid.Column="3" x:Name="btnPrint" Content="Print" Width="80" Height="30"
+                Background="White" Foreground="#4A90A4" FontWeight="Bold"
+                Click="btnPrint_Click"/>
             </Grid>
         </Border>
 

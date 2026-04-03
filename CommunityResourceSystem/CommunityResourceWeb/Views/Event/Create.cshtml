@@ -1,0 +1,412 @@
+﻿@*
+    Creator:        Mohmed Ahmed
+    Created:        03/31/2026
+    Summary:        MVC Razor view for creating a new event using EventFormViewModel.
+    Last Updated By: Mohmed Ahmed
+    Last Updated:    03/31/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model CommunityResourceWeb.Models.EventFormViewModel
+@{
+    ViewData["Title"] = "Create Event";
+    ViewData["ActivePage"] = "Events";
+}
+
+@section Styles {
+    <style>
+        .form-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .form-section-header {
+            background: var(--crs-accent);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--crs-primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #C8E6EE;
+        }
+
+        .form-section-body {
+            padding: 18px;
+        }
+
+        .req {
+            color: #DC2626;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--crs-border);
+            background: #f5f5f5;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--crs-accent) 0%, #ffffff 100%);
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            color: var(--crs-muted);
+        }
+
+        .help-text {
+            font-size: 11px;
+            color: var(--crs-muted);
+            margin-top: 4px;
+        }
+
+        .field-validation-error {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 4px;
+            margin-bottom: 0;
+            display: block;
+        }
+
+        .input-validation-error {
+            border-color: #dc3545;
+        }
+
+        .validation-summary-errors {
+            color: #dc3545;
+            margin-bottom: 1rem;
+        }
+
+            .validation-summary-errors ul {
+                margin-bottom: 0;
+            }
+
+        .text-danger {
+            color: #dc3545 !important;
+        }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="Event" asp-action="Index">Events</a>
+                </li>
+                <li class="breadcrumb-item active">Create</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-plus-circle me-2" style="color:var(--crs-primary)"></i>
+            Create Event
+        </h1>
+        <p class="page-subtitle">Add a new event to the system</p>
+    </div>
+</div>
+
+@* Display only model-level errors (not field errors) *@
+@if (!ViewData.ModelState.IsValid && ViewData.ModelState.Keys.Any(k => ViewData.ModelState[k].Errors.Any(e => string.IsNullOrEmpty(k))))
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<form asp-controller="Event" asp-action="Create" method="post" enctype="multipart/form-data" id="eventForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="EventID" />
+    <input type="hidden" asp-for="UserID" />
+    <input type="hidden" asp-for="IsActive" value="true" />
+
+    <div class="row g-3">
+        <!-- Left Column -->
+        <div class="col-lg-8">
+            <!-- Event Information Section -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <i class="bi bi-info-circle"></i>
+                    Event Information
+                </div>
+                <div class="form-section-body">
+                    <!-- Event Name Field -->
+                    <div class="mb-3">
+                        <label asp-for="EventName" class="form-label fw-semibold">
+                            Event Name <span class="req">*</span>
+                        </label>
+                        <input asp-for="EventName" class="form-control" placeholder="Enter event name" />
+                        <span asp-validation-for="EventName" class="field-validation-error"></span>
+                        <div class="help-text">A descriptive name for the event</div>
+                    </div>
+
+                    <!-- Group ID Field -->
+                    <div class="mb-3">
+                        <label asp-for="GroupID" class="form-label fw-semibold">
+                            Group <span class="req">*</span>
+                        </label>
+                        <select asp-for="GroupID" class="form-select" asp-items="Model.Groups"></select>
+                        <span asp-validation-for="GroupID" class="field-validation-error"></span>
+                        <div class="help-text">The group or organization hosting this event</div>
+                    </div>
+
+                    <!-- Location Field -->
+                    <div class="mb-3">
+                        <label asp-for="Location" class="form-label fw-semibold">
+                            Location <span class="req">*</span>
+                        </label>
+                        <input asp-for="Location" class="form-control" placeholder="Event location/address" />
+                        <span asp-validation-for="Location" class="field-validation-error"></span>
+                    </div>
+
+                    <!-- Date and Time Fields -->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="EventDate" class="form-label fw-semibold">
+                                Date <span class="req">*</span>
+                            </label>
+                            <input asp-for="EventDate" type="date" class="form-control" />
+                            <span asp-validation-for="EventDate" class="field-validation-error"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="EventTime" class="form-label fw-semibold">
+                                Time <span class="req">*</span>
+                            </label>
+                            <input asp-for="EventTime" type="text" class="form-control" placeholder="09:00 AM" />
+                            <span asp-validation-for="EventTime" class="field-validation-error"></span>
+                            <div class="help-text">Format: HH:MM AM/PM (e.g., 09:00 AM, 02:30 PM)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description & Notes Section -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <i class="bi bi-file-text"></i>
+                    Description & Notes
+                </div>
+                <div class="form-section-body">
+                    <!-- Description Field -->
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-semibold">
+                            Description <span class="req">*</span>
+                        </label>
+                        <textarea asp-for="Description" class="form-control" rows="5"
+                                  placeholder="Describe the event, its purpose, activities, and what volunteers can expect..."></textarea>
+                        <span asp-validation-for="Description" class="field-validation-error"></span>
+                        <div class="help-text">Detailed description of the event (required)</div>
+                    </div>
+
+                    <!-- Notes Field -->
+                    <div>
+                        <label asp-for="Notes" class="form-label fw-semibold">Additional Notes</label>
+                        <textarea asp-for="Notes" class="form-control" rows="3"
+                                  placeholder="Any special instructions, requirements, parking information, or notes for volunteers..."></textarea>
+                        <span asp-validation-for="Notes" class="field-validation-error"></span>
+                        <div class="help-text">Optional: Additional information for volunteers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+            <!-- Volunteer Information Section -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <i class="bi bi-people"></i>
+                    Volunteer Information
+                </div>
+                <div class="form-section-body">
+                    <!-- Volunteers Requested Field -->
+                    <div class="mb-3">
+                        <label asp-for="VolunteersRequested" class="form-label fw-semibold">
+                            Volunteers Requested <span class="req">*</span>
+                        </label>
+                        <input asp-for="VolunteersRequested" type="number" class="form-control" min="1" />
+                        <span asp-validation-for="VolunteersRequested" class="field-validation-error"></span>
+                        <div class="help-text">Total number of volunteers needed for this event</div>
+                    </div>
+
+                    <!-- Volunteers Needed Field -->
+                    <div class="mb-3">
+                        <label asp-for="VolunteersNeeded" class="form-label fw-semibold">
+                            Volunteers Needed <span class="req">*</span>
+                        </label>
+                        <input asp-for="VolunteersNeeded" type="number" class="form-control" min="0" />
+                        <span asp-validation-for="VolunteersNeeded" class="field-validation-error"></span>
+                        <div class="help-text">Current number of volunteers still needed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Image Section -->
+            <div class="form-section">
+                <div class="form-section-header">
+                    <i class="bi bi-image"></i>
+                    Event Image
+                </div>
+                <div class="form-section-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Event Image <span class="text-muted">(Optional)</span></label>
+                        <input type="file" name="uploadedImage" class="form-control" accept="image/*" id="imageUpload" />
+                        <div class="help-text">Upload a JPG, PNG, or BMP image (max 5MB). Optional - you can leave this empty.</div>
+                    </div>
+                    <div id="imagePreviewContainer">
+                        <div id="imagePlaceholder" class="image-placeholder">
+                            <div class="text-center">
+                                <i class="bi bi-image" style="font-size: 48px;"></i>
+                                <p class="small mb-0 mt-2">No image uploaded</p>
+                            </div>
+                        </div>
+                        <img id="imagePreview" class="image-preview" style="display: none;" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary flex-grow-1">
+                    <i class="bi bi-plus-lg me-1"></i> Create Event
+                </button>
+                <a asp-controller="Event" asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-lg me-1"></i> Cancel
+                </a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Image preview functionality
+        document.getElementById('imageUpload')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Validate file size (5MB max)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size exceeds 5MB. Please select a smaller image.');
+                    this.value = '';
+                    return;
+                }
+
+                // Validate file type
+                const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/bmp'];
+                if (!validTypes.includes(file.type)) {
+                    alert('Please select a valid image file (JPG, PNG, or BMP).');
+                    this.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const preview = document.getElementById('imagePreview');
+                    const placeholder = document.getElementById('imagePlaceholder');
+
+                    preview.src = event.target.result;
+                    preview.style.display = 'block';
+
+                    if (placeholder) {
+                        placeholder.style.display = 'none';
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Auto-calculate volunteers needed when requested changes
+        const requestedInput = document.getElementById('VolunteersRequested');
+        const neededInput = document.getElementById('VolunteersNeeded');
+
+        if (requestedInput && neededInput) {
+            requestedInput.addEventListener('change', function() {
+                const requested = parseInt(this.value);
+                const needed = parseInt(neededInput.value);
+                if (needed > requested) {
+                    neededInput.value = requested;
+                    // Show validation message
+                    const errorSpan = neededInput.nextElementSibling;
+                    if (errorSpan && errorSpan.classList.contains('field-validation-error')) {
+                        errorSpan.textContent = 'Volunteers Needed cannot exceed Volunteers Requested.';
+                    }
+                }
+            });
+
+            neededInput.addEventListener('change', function() {
+                const needed = parseInt(this.value);
+                const requested = parseInt(requestedInput.value);
+                if (needed > requested) {
+                    alert('Volunteers Needed cannot exceed Volunteers Requested.');
+                    this.value = requested;
+                }
+                if (needed < 0) {
+                    this.value = 0;
+                }
+                // Clear validation message if valid
+                const errorSpan = this.nextElementSibling;
+                if (errorSpan && errorSpan.classList.contains('field-validation-error')) {
+                    if (needed <= requested) {
+                        errorSpan.textContent = '';
+                    }
+                }
+            });
+        }
+
+        // Time input helper
+        const timeInput = document.getElementById('EventTime');
+        if (timeInput) {
+            timeInput.addEventListener('blur', function() {
+                const timeRegex = /^(0?[1-9]|1[0-2]):[0-5][0-9]\s?(AM|PM)$/i;
+                if (!timeRegex.test(this.value.trim())) {
+                    this.value = '09:00 AM';
+                    // Trigger validation
+                    const errorSpan = this.nextElementSibling;
+                    if (errorSpan && errorSpan.classList.contains('field-validation-error')) {
+                        errorSpan.textContent = 'Please enter a valid time in format HH:MM AM/PM (e.g., 09:00 AM)';
+                    }
+                } else {
+                    // Clear validation message
+                    const errorSpan = this.nextElementSibling;
+                    if (errorSpan && errorSpan.classList.contains('field-validation-error')) {
+                        errorSpan.textContent = '';
+                    }
+                }
+            });
+        }
+
+
+        // Add real-time validation for required fields
+        const requiredFields = ['EventName', 'GroupID', 'Location', 'EventDate', 'EventTime', 'Description', 'VolunteersRequested', 'VolunteersNeeded'];
+        requiredFields.forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.addEventListener('blur', function() {
+                    const errorSpan = this.nextElementSibling;
+                    if (errorSpan && errorSpan.classList.contains('field-validation-error')) {
+                        if (!this.value.trim()) {
+                            errorSpan.textContent = `${this.previousElementSibling?.innerText?.replace('*', '').trim() || 'This field'} is required.`;
+                        } else {
+                            errorSpan.textContent = '';
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+}

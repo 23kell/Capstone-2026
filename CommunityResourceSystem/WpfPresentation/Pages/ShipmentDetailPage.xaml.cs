@@ -16,6 +16,10 @@ using Azure.Core;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using System.Printing;
+using System.Windows.Controls.Primitives;
+using System.Windows.Markup;
+using System.IO;
 
 namespace WpfPresentation.Pages
 {
@@ -527,6 +531,163 @@ namespace WpfPresentation.Pages
         private void btnBack_Click(object sender, RoutedEventArgs e)
         {
             NavigateBack();
+        }
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/16/2026
+        /// Summary: This method handles the Print button click
+        ///          generates the shipment document and navigates to the print preview page.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/16/2026
+        /// Changes: btnPrint_Click Initial creation.
+        /// </summary>
+        private void btnPrint_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                FlowDocument doc = CreatePrintDocument();
+
+                NavigationService?.Navigate(new PrintPreview(doc));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error opening preview: " + ex.Message);
+            }
+        }
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/16/2026
+        /// Summary: This method creates a formatted FlowDocument representing
+        ///          the shipment label for printing.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/16/2026
+        /// Changes: CreatePrintDocument Initial creation.
+        /// </summary>
+        private FlowDocument CreatePrintDocument()
+        {
+            FlowDocument doc = new FlowDocument
+            {
+                FontFamily = new FontFamily("Segoe UI"),
+                FontSize = 12,
+                PagePadding = new Thickness(40)
+            };
+
+            // ================= HEADER =================
+            var header = new Paragraph
+            {
+                TextAlignment = TextAlignment.Center
+            };
+
+            header.Inlines.Add(new Bold(new Run("COMMUNITY SUPPORT SHIPPING SYSTEM\n")));
+            header.Inlines.Add(new Run("Shipping Label\n\n"));
+            header.Inlines.Add(new Run($"Date: {DateTime.Now:g}\n"));
+
+            doc.Blocks.Add(header);
+
+            // ================= SUMMARY TABLE =================
+            Table summaryTable = new Table();
+            summaryTable.Columns.Add(new TableColumn());
+            summaryTable.Columns.Add(new TableColumn());
+
+            TableRowGroup summaryGroup = new TableRowGroup();
+
+            summaryGroup.Rows.Add(CreateRow("Shipment ID:", _currentShipment.ShipmentID.ToString()));
+            summaryGroup.Rows.Add(CreateRow("Status:", txtStatus.Text));
+            summaryGroup.Rows.Add(CreateRow("Shipper:", _currentShipment.ShipperName ?? "N/A"));
+
+            summaryTable.RowGroups.Add(summaryGroup);
+            doc.Blocks.Add(summaryTable);
+
+            // ================= FROM SECTION =================
+            doc.Blocks.Add(CreateSectionHeader("FROM"));
+
+            doc.Blocks.Add(new Paragraph(new Run(
+                "Community Support Organization\n"
+            )));
+
+            // ================= TO SECTION =================
+            doc.Blocks.Add(CreateSectionHeader("TO (DESTINATION)"));
+
+            if (_donationRequest != null)
+            {
+                doc.Blocks.Add(new Paragraph(new Run(
+                    $"{_currentShipment.RequesterFullName}\n" +
+                    $"{_donationRequest.StreetAddress}\n" +
+                    $"{_donationRequest.City}, {_donationRequest.State} {_donationRequest.ZipCode}"
+                )));
+            }
+
+            // ================= DETAILS =================
+            doc.Blocks.Add(CreateSectionHeader("SHIPMENT DETAILS"));
+
+            Table detailsTable = new Table();
+            detailsTable.Columns.Add(new TableColumn());
+            detailsTable.Columns.Add(new TableColumn());
+
+            TableRowGroup detailsGroup = new TableRowGroup();
+
+            detailsGroup.Rows.Add(CreateRow("Send Out:",
+                _currentShipment.SendOutTime?.ToString("g") ?? "N/A"));
+
+            detailsGroup.Rows.Add(CreateRow("Received:",
+                _currentShipment.ReceivedTime?.ToString("g") ?? "N/A"));
+
+            detailsGroup.Rows.Add(CreateRow("Temperature:",
+                _currentShipment.LastRecordedTemp?.ToString("F1") + " °C" ?? "N/A"));
+
+            detailsTable.RowGroups.Add(detailsGroup);
+            doc.Blocks.Add(detailsTable);
+
+            // ================= INSTRUCTIONS =================
+            doc.Blocks.Add(CreateSectionHeader("INSTRUCTIONS"));
+
+            doc.Blocks.Add(new Paragraph(new Run(
+                string.IsNullOrWhiteSpace(_currentShipment.Instructions)
+                ? "None"
+                : _currentShipment.Instructions
+            )));
+
+            // ================= SIGNATURE =================
+            doc.Blocks.Add(new Paragraph(new Run("\n\nSignature: __________________________"))
+            {
+                Margin = new Thickness(0, 30, 0, 0)
+            });
+
+            return doc;
+        }
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/16/2026
+        /// Summary: This method creates a table row with a label and value
+        ///          for use in the print document.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/16/2026
+        /// Changes: CreateRow Initial creation.
+        /// </summary>
+        private TableRow CreateRow(string label, string value)
+        {
+            TableRow row = new TableRow();
+
+            row.Cells.Add(new TableCell(new Paragraph(new Bold(new Run(label)))));
+            row.Cells.Add(new TableCell(new Paragraph(new Run(value))));
+
+            return row;
+        }
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 03/16/2026
+        /// Summary: This method creates a formatted section header for the print document.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 03/16/2026
+        /// Changes: CreateSectionHeader Initial creation.
+        /// </summary>
+        private Paragraph CreateSectionHeader(string text)
+        {
+            return new Paragraph(new Bold(new Run(text)))
+            {
+                Margin = new Thickness(0, 20, 0, 5),
+                TextDecorations = TextDecorations.Underline
+            };
         }
     }
 }
