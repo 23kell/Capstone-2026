@@ -1,0 +1,118 @@
+@*
+    Creator:        Gabriel Dillon
+    Created:        04/03/2026
+    Summary:        Displays a list of all users in the system for admin management. Each user 
+                    has a "View Details" link that navigates to a detailed view of that user, 
+                    allowing admins to manage user information and settings.
+    Last Updated By: Gabriel Dillon
+    Last Updated:    04/03/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model IEnumerable<DataDomain.User>
+
+@{
+    ViewData["Title"] = "SelectUsersAdminPage";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .admin-container {
+        font-family: inherit;
+    }
+    .admin-header {
+        background-color: #4A90A4;
+        padding: 10px 15px;
+    }
+    .admin-header h2 {
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        margin: 0;
+    }
+    .admin-content {
+        border: 1px solid #CCCCCC;
+        margin: 10px;
+        padding: 15px;
+        background-color: white;
+    }
+    .admin-grid {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .admin-grid th, .admin-grid td {
+        padding: 8px;
+        text-align: left;
+    }
+    .admin-grid thead tr {
+        background-color: white;
+    }
+    .admin-grid tbody tr:nth-child(even) {
+        background-color: lightgray;
+    }
+    .admin-grid tbody tr:nth-child(odd) {
+        background-color: white;
+    }
+    .admin-grid a {
+        color: blue;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+    .admin-grid a:hover {
+        color: darkblue;
+    }
+</style>
+
+<div class="admin-container">
+    <!-- Header Section -->
+    <div class="admin-header">
+        <h2>User List</h2>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="admin-content">
+        <table class="admin-grid">
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Email</th>
+                    <th>Given Name</th>
+                    <th>Family Name</th>
+                    <th>Phone Number</th>
+                    <th>ZipCode</th>
+                    <th>Is Active</th>
+                    <th>Date Timeout</th>
+                    <th>Created At</th>
+                    <th>Message Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.UserID)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                        <td>@Html.DisplayFor(modelItem => item.GivenName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FamilyName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.PhoneNumber)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ZipCode)</td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.IsActive)
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.DateTimeout)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CreatedAt)</td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.MessagesStatus)
+                        </td>
+                        <td>
+                            <a href="@Url.Action("AdminDetailUser", new { id = item.UserID, email = item.Email })">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
