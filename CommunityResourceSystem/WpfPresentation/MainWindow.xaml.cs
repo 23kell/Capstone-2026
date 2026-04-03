@@ -2092,202 +2092,28 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new ResourceUpdateListPage(_accessToken));
         }
 
-        /// <summary>
-        /// Creator:            Edward McKeown
-        /// Created:            03/29/2026
-        /// Summary:            Handles the "Apply as Service Provider" File menu click
-        ///                     (CRS-SP-81 — Submit Service Provider Application).
-        ///                     Any authenticated, non-banned user may apply. Guests and
-        ///                     unauthenticated users are redirected to login first.
-        ///                     The application is submitted with Status = Pending and
-        ///                     held for admin review — it does NOT immediately create a
-        ///                     ServiceProvider record.
-        /// Last Updated By:    Edward McKeown
-        /// Last Updated:       03/29/2026
-        /// What Was Changed:   Initial Creation.
+        ///<summary>
+        /// Creator: Camren Munn
+        /// Created: 03/21/2026
+        /// Summary: This button brings the user to the manage Ship To Page.
+        /// Last updated by: Camren Munn
+        /// Last updated: 03/21/2026
+        /// Changes: Initial Creation
         /// </summary>
-        private void mnuApplyAsProvider_Click(object sender, RoutedEventArgs e)
+        private void mnuManageShipTo_Click(object sender, RoutedEventArgs e)
         {
             if (_accessToken == null)
             {
                 MessageBox.Show(
-                    "Please log in to apply as a service provider.",
+                    "Please log in to Manage Your Shipping Addresses",
                     "Authentication Required",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
-                RequireLoginThenNavigate(() => new SubmitProviderApplicationPage(_accessToken));
+                FeatureFrame.Navigate(new LoginPage(this));
                 return;
             }
+            FeatureFrame.Navigate(new ManageShipTo(_accessToken));
 
-            if (_accessToken.Roles.Contains("Banned"))
-            {
-                MessageBox.Show(
-                    "Your account is currently restricted. You cannot submit an application.",
-                    "Access Restricted",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-                return;
-            }
-
-            FeatureFrame.Navigate(new SubmitProviderApplicationPage(_accessToken));
-        }
-
-        /// <summary>
-        /// Creator:            Edward McKeown
-        /// Created:            03/29/2026
-        /// Summary:            Handles the "Review Provider Applications" context menu click
-        ///                     on the For Providers nav button
-        ///                     (CRS-SYS-104 — View Pending Service Provider Applications).
-        ///                     Admin role required. Non-admins receive an Access Denied
-        ///                     message and are not redirected. Unauthenticated users are
-        ///                     redirected to login with a pending navigation back to the
-        ///                     admin application list — which will perform its own role
-        ///                     check after login completes.
-        /// Last Updated By:    Edward McKeown
-        /// Last Updated:       03/29/2026
-        /// What Was Changed:   Initial Creation.
-        /// </summary>
-        private void mnuProviderApplications_Click(object sender, RoutedEventArgs e)
-        {
-            if (_accessToken == null)
-            {
-                MessageBox.Show(
-                    "Please log in to review provider applications.",
-                    "Authentication Required",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-                RequireLoginThenNavigate(() =>
-                {
-                    if (!_accessToken.Roles.Contains("Admin"))
-                    {
-                        MessageBox.Show(
-                            "You must be an Admin to review provider applications.",
-                            "Access Denied",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Warning);
-                        return new HomePage(_accessToken);
-                    }
-                    return new ProviderApplicationListPage(_accessToken);
-                });
-                return;
-            }
-
-            if (!_accessToken.Roles.Contains("Admin"))
-            {
-                MessageBox.Show(
-                    "You must be an Admin to review provider applications.",
-                    "Access Denied",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-                return;
-            }
-
-            FeatureFrame.Navigate(new ProviderApplicationListPage(_accessToken));
-        }
-
-        /// <summary>
-        /// Creator:            Edward McKeown
-        /// Created:            03/29/2026
-        /// Summary:            Navigates to SupportTicketListPage.
-        ///                     Admin only.
-        ///                     CRS-SYS-111 — View All Support Tickets.
-        /// Last Updated By:    Edward McKeown
-        /// Last Updated:       03/29/2026
-        /// What Was Changed:   Initial Creation.
-        /// </summary>
-        private void mnuSupportTickets_Click(object sender, RoutedEventArgs e)
-        {
-            if (_accessToken == null)
-            {
-                MessageBox.Show(
-                    "Please log in to access support tickets.",
-                    "Authentication Required",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-                RequireLoginThenNavigate(() =>
-                {
-                    if (!_accessToken.Roles.Contains("Admin"))
-                    {
-                        MessageBox.Show(
-                            "You must be an Admin to access support tickets.",
-                            "Access Denied",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Warning);
-                        return new HomePage(_accessToken);
-                    }
-                    return new SupportTicketListPage(_accessToken);
-                });
-                return;
-            }
-
-            if (!_accessToken.Roles.Contains("Admin"))
-            {
-                MessageBox.Show(
-                    "You must be an Admin to access support tickets.",
-                    "Access Denied",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-                return;
-            }
-
-            FeatureFrame.Navigate(new SupportTicketListPage(_accessToken));
-        }
-
-        /// <summary>
-        /// Creator:            Edward McKeown
-        /// Created:            03/29/2026
-        /// Summary:            Prompts for a UserID and navigates to
-        ///                     UserWarningHistoryPage for that user.
-        ///                     Admin only.
-        ///                     CRS-SYS-116 — View User Warning History.
-        ///
-        ///                     NOTE: In practice this entry point is most useful
-        ///                     from the SelectUsersAdminPage — pass the selected
-        ///                     user's UserID directly. The menu item here provides
-        ///                     a quick standalone access path for admins.
-        /// Last Updated By:    Edward McKeown
-        /// Last Updated:       03/29/2026
-        /// What Was Changed:   Initial Creation.
-        /// </summary>
-        private void mnuUserWarningHistory_Click(object sender, RoutedEventArgs e)
-        {
-            if (_accessToken == null)
-            {
-                MessageBox.Show(
-                    "Please log in to view warning history.",
-                    "Authentication Required",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-                RequireLoginThenNavigate(() =>
-                {
-                    if (!_accessToken.Roles.Contains("Admin"))
-                    {
-                        MessageBox.Show(
-                            "You must be an Admin to view warning history.",
-                            "Access Denied",
-                            MessageBoxButton.OK,
-                            MessageBoxImage.Warning);
-                        return new HomePage(_accessToken);
-                    }
-                    return new SelectUsersAdminPage();
-                });
-                return;
-            }
-
-            if (!_accessToken.Roles.Contains("Admin"))
-            {
-                MessageBox.Show(
-                    "You must be an Admin to view warning history.",
-                    "Access Denied",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-                return;
-            }
-
-            // Navigate to user selection — from there the admin picks a user
-            // and the SelectUsersAdminPage navigates to UserWarningHistoryPage
-            // with the selected UserID.
-            FeatureFrame.Navigate(new SelectUsersAdminPage());
         }
     }
 }

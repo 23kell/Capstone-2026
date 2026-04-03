@@ -1,5 +1,4 @@
 ﻿using LogicLayerInterfaces;
-using LogicLayer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -23,10 +22,10 @@ namespace CommunityResourceWeb.Controllers
         IRequestManager _requestManager;
         IVolunteerManager _volunteerManager;
 
-        public RequestController()
+        public RequestController(IRequestManager requestManager, IVolunteerManager volunteerManager)
         {
-            _requestManager = new RequestManager();
-            _volunteerManager = new VolunteerManager();
+            _requestManager = requestManager;
+            _volunteerManager = volunteerManager;
         }
 
         /// <summary>
@@ -55,8 +54,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Exception = ex;
-                return RedirectToAction("Error", "Home");
+                TempData["ErrorMessage"] = ex.Message;
+                return RedirectToAction("Index", "Home");
             }
         }
 
@@ -96,8 +95,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Exception = ex;
-                return RedirectToAction("Error", "Home");
+                TempData["ErrorMessage"] = ex.Message;
+                return RedirectToAction("Index", "Home");
             }
         }
 
@@ -129,8 +128,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Exception = ex;
-                return RedirectToAction("Error", "Home");
+                TempData["ErrorMessage"] = ex.Message;
+                return RedirectToAction("Index", "Home");
             }
         }
 
@@ -171,8 +170,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Exception = ex;
-                return RedirectToAction("Error", "Home");
+                TempData["ErrorMessage"] = ex.Message;
+                return RedirectToAction("Index", "Home");
             }
         }
     }

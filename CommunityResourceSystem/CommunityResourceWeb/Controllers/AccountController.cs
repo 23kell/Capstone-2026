@@ -11,6 +11,9 @@
 // Last Updated By: Edward McKeown
 // Last Updated:    03/09/2026
 // What Was Changed: Initial Creation.
+// Last Updated By: Celeste Brammer
+// Last Updated:    03/30/2026
+// What Was Changed: Added functionality for creating and editing accounts
 
 using CommunityResourceWeb.Models;
 using DataDomain;
@@ -20,6 +23,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages.Manage;
 using System.Security.Claims;
 
 namespace CommunityResourceWeb.Controllers
@@ -234,11 +238,187 @@ namespace CommunityResourceWeb.Controllers
             return View();
         }
 
-        // =====================================================================
-        // Private Helpers
-        // =====================================================================
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/27/2026
+        /// Summary: Presents an empty account creation form
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [HttpGet]
+        public IActionResult Register()
+        {
+            ViewBag.IsEdit = false;
+            return View();
+        }
 
         /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/27/2026
+        /// Summary: Creates a user account and redirects them to the login page
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [HttpPost]
+        public IActionResult Register(AccountViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                UserVM user = new UserVM()
+                {
+                    Email = model.Email,
+                    GivenName = model.GivenName,
+                    FamilyName = model.FamilyName,
+                    PhoneNumber = model.PhoneNumber == null ? null : _userManager.CleanPhone(model.PhoneNumber),
+                    ZipCode = model.ZipCode,
+                    StreetAddress = model.StreetAddress
+                };
+                try
+                {
+                    if (_userManager.IsDuplicateEmail(user.Email))
+                    {
+                        TempData["ErrorMessage"] = "The Email you provided is already in use. If this is your email, please login";
+                        return View(model);
+                    }
+                    _userManager.CreateAccount(user, _userManager.HashSha256(model.Password));
+                    TempData["SuccessMessage"] = "Successfully created account! Please log in to continue";
+                    return RedirectToAction(nameof(Login));
+                }
+                catch (Exception ex)
+                {
+                    TempData["ErrorMessage"] = ex.Message;
+                    return RedirectToAction("Index", "Home");
+                }
+            }
+            else
+            {
+                return View(model);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/31/2026
+        /// Summary: Gets the user's details and populates the edit page
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/31/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [HttpGet]
+        [Authorize]
+        public IActionResult Edit()
+        {
+            try
+            {
+                var user = _userManager.GetUser(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty);
+                AccountViewModel vm = new AccountViewModel()
+                {
+                    Email = user.Email == null ? "" : user.Email,
+                    GivenName = user.GivenName == null ? "" : user.GivenName,
+                    FamilyName = user.FamilyName == null ? "" : user.FamilyName,
+                    PhoneNumber = StylizePhoneNumber(user.PhoneNumber),
+                    ZipCode = user.ZipCode == null ? "" : user.ZipCode,
+                    StreetAddress = user.StreetAddress == null ? "" : user.StreetAddress
+                };
+                ViewBag.IsEdit = true;
+                return View("Register", vm);
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = ex.Message;
+                return RedirectToAction("Index", "Home");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/31/2026
+        /// Summary: Updates the user's account if input is valid
+        ///          and re-signs in the user to get the updated information
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/31/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [HttpPost]
+        [Authorize]
+        public async Task<IActionResult> Edit(AccountViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                User newUser = new User()
+                {
+                    Email = model.Email,
+                    GivenName = model.GivenName,
+                    FamilyName = model.FamilyName,
+                    PhoneNumber = model.PhoneNumber == null ? null : _userManager.CleanPhone(model.PhoneNumber),
+                    ZipCode = model.ZipCode,
+                    StreetAddress = model.StreetAddress
+                };
+                try
+                {
+                    string userID = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+                    // Only check duplicate email if user is changing it
+                    User oldDetails = _userManager.GetUser(userID);
+                    if (!newUser.Email.Equals(oldDetails.Email) && _userManager.IsDuplicateEmail(newUser.Email))
+                    {
+                        TempData["ErrorMessage"] = "The Email you provided is already in use by another user.";
+                        ViewBag.IsEdit = true;
+                        return View("Register", model);
+                    }
+
+                    if (_userManager.EditAccount(newUser, userID))
+                    {
+                        TempData["SuccessMessage"] = "Successfully updated account!";
+
+                        // Get updated information
+                        newUser = _userManager.GetUserByEmail(model.Email);
+                        UserVM newUserVM = new UserVM()
+                        {
+                            UserID = newUser.UserID,
+                            Email = newUser.Email,
+                            GivenName = newUser.GivenName,
+                            FamilyName = newUser.FamilyName,
+                            PhoneNumber = newUser.PhoneNumber,
+                            ZipCode = newUser.ZipCode,
+                            StreetAddress = newUser.StreetAddress,
+                            IsActive = newUser.IsActive,
+                            DateTimeout = newUser.DateTimeout,
+                            CreatedAt = newUser.CreatedAt,
+                            MessagesStatus = newUser.MessagesStatus,
+                            Roles = _userManager.GetUserRoles(newUser.Email),
+                        };
+                        await SignInUserAsync(newUserVM);
+                        return RedirectToAction("Index", "Home");
+                    }
+                    else
+                    {
+                        TempData["ErrorMessage"] = "Failed to save changes";
+                        ViewBag.IsEdit = true;
+                        return View("Register", model);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    TempData["ErrorMessage"] = ex.Message;
+                    return RedirectToAction("Index", "Home");
+                }
+            }
+            else
+            {
+                ViewBag.IsEdit = true;
+                return View("Register", model);
+            }
+        }
+
+       
+
+		// =====================================================================
+		// Private Helpers
+		// =====================================================================
+
+		/// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/09/2026
         /// Summary: Builds a ClaimsPrincipal from a UserVM and signs the user in
@@ -281,6 +461,7 @@ namespace CommunityResourceWeb.Controllers
                     AllowRefresh = true
                 });
         }
+
 
         // =====================================================================
         // SETTINGS — GET
@@ -374,6 +555,26 @@ namespace CommunityResourceWeb.Controllers
             }
 
             return RedirectToAction(nameof(Settings));
+		}
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 2/11/2026
+        /// Summary: Stylizes the phone number output so it's not just a wall of numbers
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 3/31/2026
+        /// What Was Changed: Copied over from the WpfPresentation layer
+        /// </summary>
+        private string StylizePhoneNumber(string? phoneNumber)
+        {
+            string output = "";
+            if (phoneNumber != null)
+            {
+                string firstPart = "(" + phoneNumber.Substring(0, 3) + ") ";
+                string secondPart = phoneNumber.Substring(3, 3) + "-" + phoneNumber.Substring(6, 4);
+                output = firstPart + secondPart;
+            }
+            return output;
         }
     }
 }

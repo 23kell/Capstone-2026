@@ -184,9 +184,7 @@
                 <MenuItem x:Name="mnuAnnouncementSubscription" Header="Subscribe to Announcements" Click="mnuAnnouncementSubscription_Click"/>
                 <MenuItem x:Name="mnuResourceUpdates" Header="Resource Updates" Click="mnuResourceUpdates_Click"/>
                 <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
-                <MenuItem x:Name="mnuApplyAsProvider" Header="Apply as Service Provider" Click="mnuApplyAsProvider_Click"/>
-                <MenuItem x:Name="mnuSupportTickets" Header="Support Tickets (Admin)" Click="mnuSupportTickets_Click"/>
-                <MenuItem x:Name="mnuUserWarningHistory" Header="User Warning History (Admin)" Click="mnuUserWarningHistory_Click"/>
+                <MenuItem x:Name="mnuManageShipTo" Header="Manage Shipping Addresses" Click="mnuManageShipTo_Click" />
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>
@@ -358,15 +356,6 @@
                             <MenuItem Header="Deactivate Provider" Click="mnuDeactivateProvider_Click">
                                 <MenuItem.Icon>
                                     <TextBlock Text="❌" Style="{StaticResource EmojiTextStyle}" FontSize="16"/>
-                                </MenuItem.Icon>
-                            </MenuItem>
-                            <Separator/>
-                            <MenuItem Header="Review Provider Applications (Admin)"
-                                      Click="mnuProviderApplications_Click">
-                                <MenuItem.Icon>
-                                    <TextBlock Text="📋"
-                                               Style="{StaticResource EmojiTextStyle}"
-                                               FontSize="16"/>
                                 </MenuItem.Icon>
                             </MenuItem>
                         </ContextMenu>

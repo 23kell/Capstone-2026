@@ -133,7 +133,7 @@ namespace LogicLayerInterfaces
         /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 2/2/2026
-        /// Summary: Validates if the input email is a duplicate, returning false if so.
+        /// Summary: Validates if the input email is a duplicate, returning true if so.
         /// Last Updated By: Celeste Brammer
         /// Last Updated: 2/2/2026
         /// What Was Changed: Initial creation

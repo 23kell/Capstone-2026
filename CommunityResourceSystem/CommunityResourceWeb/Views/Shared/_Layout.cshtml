@@ -138,6 +138,12 @@
                             </li>
                             <li>
                                 <a class="dropdown-item"
+                                   asp-controller="Account" asp-action="Edit">
+                                    <i class="bi bi-pencil me-2"></i>Edit Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item"
                                    asp-controller="Account" asp-action="Settings">
                                     <i class="bi bi-gear me-2"></i>Settings
                                 </a>
@@ -296,11 +302,21 @@
                     <i class="bi bi-shield-lock"></i> Admin Panel
                 </a>
 
-                <a asp-controller="Admin" asp-action="Users"
+                <a asp-controller="Admin" asp-action="AdminUsers"
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AdminUsers" ? "active" : "")">
                     <i class="bi bi-people-fill"></i> Manage Users
                 </a>
 
+                <a asp-controller="SystemRole" asp-action="Index"
+				   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "SystemRoles" ? "active" : "")">
+                    <i class="bi bi-person-fill-gear"></i> Manage System Roles
+                </a>
+
+                <a asp-controller="SystemDependencyGroup" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "SystemDependencyGroups" ? "active" : "")">
+                    <i class="bi bi-person-dash"></i> Manage System DependencyGroups
+                </a>
+					
                 <a asp-controller="Role" asp-action="Index"
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Roles" ? "active" : "")">
                     <i class="bi bi-shield-check"></i> System Roles

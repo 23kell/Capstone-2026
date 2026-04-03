@@ -128,6 +128,38 @@ namespace DataAccessFakes
 
         ///<summary>
         /// Creator: Camren Munn
+        /// Created: 03/05/2026
+        /// Summary: This method edits a waste log from the fake data collection.
+        /// Last updated by: Camren Munn
+        /// Last updated: 03/05/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        public int EditWasteLog(WasteLog selectedWasteLog, WasteLog newWasteLog)
+        {
+            int result = 0;
+
+            foreach (var wasteLog in _wasteLogs)
+            {
+                if (wasteLog.ItemCount == selectedWasteLog.ItemCount &&
+                    wasteLog.WasteReason == selectedWasteLog.WasteReason)
+                {
+                    wasteLog.ItemCount = newWasteLog.ItemCount;
+                    wasteLog.WasteReason = newWasteLog.WasteReason;
+                    result++;
+                    break;
+                }
+            }
+
+            if (result == 0)
+            {
+                throw new ApplicationException("Waste log not found");
+            }
+
+            return result;
+        }
+
+        ///<summary>
+        /// Creator: Camren Munn
         /// Created: 02/13/2026
         /// Summary: This method retrieves all items from the fake data collection.
         /// Last updated by: Camren Munn
