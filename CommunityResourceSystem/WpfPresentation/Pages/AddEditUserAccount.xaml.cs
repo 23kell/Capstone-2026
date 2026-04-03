@@ -137,7 +137,6 @@ namespace WpfPresentation
                 else
                 {
                     CreateAccount(user, password);
-                    _roleManager.InsertDefaultUserRole(_userManager.GetUserByEmail(user.Email).UserID);
                 }
             }
         }

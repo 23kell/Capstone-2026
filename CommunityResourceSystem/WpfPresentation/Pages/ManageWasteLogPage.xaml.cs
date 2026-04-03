@@ -55,6 +55,8 @@ namespace WpfPresentation.Pages
 
         }
 
+
+
         ///<summary>
         /// Creator: Camren Munn
         /// Created: 02/13/2026
@@ -113,6 +115,33 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void datWasteLogGrid_Loaded(object sender, RoutedEventArgs e)
         {
+            FillWasteLogGrid();
+        }
+
+
+        ///<summary>
+        /// Creator: Camren Munn
+        /// Created: 03/05/2026
+        /// Summary: This button navigates the user to the edit waste log page, creating the form and making sure a waste log was selected.
+        /// Last updated by: Camren Munn
+        /// Last updated: 03/05/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        /// 
+        private void btnUpdateWasteLog_Click(object sender, RoutedEventArgs e)
+        {
+            WasteLog selectedWasteLog = (WasteLog)datWasteLogGrid.SelectedItem;
+
+            if (selectedWasteLog == null)
+            {
+                MessageBox.Show("Please select a waste log to edit.");
+                return;
+            }
+
+            EditWasteLog editWindow = new EditWasteLog(selectedWasteLog);
+            this.NavigationService.Navigate(editWindow);
+
+            // Refresh the grid when the edit window closes
             FillWasteLogGrid();
         }
     }

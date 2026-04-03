@@ -10,7 +10,7 @@ What Was Changed: 	Added set activation and get service lists by activation
 */
 USE [communityDb]
 GO 
-print 'Creating Procedure sp_insert_servicelist'
+print'' print '*** Creating Procedure sp_insert_servicelist'
 GO
 /* 
 <summary>
@@ -79,7 +79,7 @@ GO
 
 
 
-print 'Creating Procedure sp_select_servicelists_by_active'
+print'' print '*** Creating Procedure sp_select_servicelists_by_active'
 GO
 
 /* 
@@ -108,7 +108,7 @@ GO
 
 
 
-print 'Creating Procedure sp_set_activation_servicelist'
+print'' print '*** Creating Procedure sp_set_activation_servicelist'
 GO
 /* 
 <summary>
@@ -135,7 +135,7 @@ END
 GO
 
 
-print 'Creating Procedure sp_select_servicelist_by_id'
+print'' print '*** Creating Procedure sp_select_servicelist_by_id'
 GO
 
 /* 
@@ -175,7 +175,7 @@ BEGIN
 END
 GO
 
-print 'Creating Procedure sp_update_servicelist'
+print'' print '*** Creating Procedure sp_update_servicelist'
 GO
 /* 
 <summary>
@@ -245,6 +245,10 @@ BEGIN
 END
 GO
 
+
+
+print'' print '*** Creating Procedure sp_select_servicelists_by_activation_with_locations'
+GO
 /* 
 <summary>
 Creator: 			Emilia Keller

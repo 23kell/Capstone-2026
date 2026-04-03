@@ -50,5 +50,62 @@ namespace DataAccessInterfaces
         /// What was Changed: Initial Creation and creation of GetAllItems
         /// </summary>
         public List<string> GetAllItemIDs();
+
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/08/2026
+        /// Summary: Adds a new item type to the list
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>int value indicating whether or not itemType was added</returns>
+        public int InsertNewItemType(ItemType itemType);
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/08/2026
+        /// Summary: Adds a new item to the list
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>int value indicating whether or not item was added</returns>
+        public int InsertNewItem(Item item);
+
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/22/2026
+        /// Summary: Selects an item by the ID.
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/22/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>An item by the ID</returns>
+        public Item SelectItemByID(string id);
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/22/2026
+        /// Summary: Deactivates or Reactivates an item by the ID.
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/22/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns></returns>
+        public int DeactivateReactivateItemByID(string id, bool newActiveStatus);
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/22/2026
+        /// Summary: Updates an item by the ID.
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/22/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns></returns>
+        public int UpdateItemByID(string id, Item oldItem, Item newItem);
     }
 }

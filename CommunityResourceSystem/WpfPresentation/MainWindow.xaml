@@ -3,9 +3,9 @@
      Creator: Edward McKeown
      Created: 01/16/2026
      Summary: This is the MainWindow.xaml, where all desktop applications begin
-     Last Updated By: Yahya Halim
-     Last Updated: 02/15/2026
-     What was Changed: Added Emoji.Wpf to buttons and enhanced button styling
+     Last Updated By: Edward McKeown
+     Last Updated: 03/27/2026
+     What was Changed: Adding new features
      Fixed: Button visual design with emojis and modern styling
     </summary>
 -->
@@ -175,6 +175,14 @@
                 <MenuItem x:Name="mnuShipment" Header="Shipments" Click="mnuShipment_Click" />
                 <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="View All Service Provider Restrictions" Click="mnuViewAllProviderRestrictions_Click" />
                 <MenuItem x:Name="mnuAdminPanelPage" Header="Manage Admin Panel" Click="mnuAdminPanelPage_Click" />
+                <MenuItem x:Name="mnuWalkInSearch" Header="Find Walk-In Services" Click="mnuWalkInSearch_Click" />
+                <MenuItem x:Name="mnuFeaturedServices" Header="Featured Services" Click="mnuFeaturedServices_Click" />
+                <MenuItem x:Name="mnuMyReferrals" Header="My Referrals" Click="mnuMyReferrals_Click"/>
+                <MenuItem x:Name="mnuSystemRoles" Header="System Roles (Admin)" Click="mnuSystemRoles_Click"/>
+                <MenuItem x:Name="mnuAnnouncementSubscription" Header="Subscribe to Announcements" Click="mnuAnnouncementSubscription_Click"/>
+                <MenuItem x:Name="mnuResourceUpdates" Header="Resource Updates" Click="mnuResourceUpdates_Click"/>
+                <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
+                <MenuItem x:Name="mnuManageShipTo" Header="Manage Shipping Addresses" Click="mnuManageShipTo_Click" />
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>

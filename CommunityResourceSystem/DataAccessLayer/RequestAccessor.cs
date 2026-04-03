@@ -407,6 +407,100 @@ namespace DataAccessLayer
             }
         }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/16/2026
+        /// Summary: Returns all Requests with the specified VolunteerID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/16/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public List<Request> SelectRequestsByVolunteerID(int volunteerID)
+        {
+            List<Request> requests = new List<Request>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_requests_by_volunteer_id";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
 
+            cmd.Parameters.AddWithValue("@VolunteerID", volunteerID);
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    var request = new Request()
+                    {
+                        RequestID = reader.GetInt32(0),
+                        UserID = reader.GetString(1),
+                        VolunteerID = reader.GetInt32(2),
+                        RequestTypeID = reader.GetString(3),
+                        RequestDescription = reader.GetString(4),
+                        StartDateTime = reader.GetDateTime(5),
+                        StartAddress = reader.GetString(6),
+                        EndDateTime = reader.GetDateTime(7),
+                        EndAddress = reader.GetString(8),
+                        Active = reader.GetBoolean(9),
+                        DateCreated = reader.GetDateTime(10),
+                        DateModified = reader.IsDBNull(11) ? null : reader.GetDateTime(11),
+                        DateCancelled = reader.IsDBNull(12) ? null : reader.GetDateTime(12),
+                        CreatedBy = reader.GetInt32(13),
+                        ModifiedBy = reader.IsDBNull(14) ? null : reader.GetInt32(14),
+                        CancellationReason = reader.IsDBNull(15) ? null : reader.GetString(15)
+                    };
+                    requests.Add(request);
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return requests;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/16/2026
+        /// Summary: Retracts a Volunteer's signup by changing the VolunteerID to 0
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/16/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public int RetractVolunteerRequestSignup(int requestID)
+        {
+            int rows = 0;
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_retract_volunteer_request_signup";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@RequestID", requestID);
+
+            try
+            {
+                conn.Open();
+
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
+        }
     }
 }

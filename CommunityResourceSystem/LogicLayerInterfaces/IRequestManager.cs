@@ -5,6 +5,9 @@
 /// Last Updated By: Mouftaou Orou Dramani
 /// Last Updated: 01/29/2026
 /// What Was Changed: Initial Creation
+/// Last Updated By: Celeste Brammer
+/// Last Updated: 03/13/2026
+/// What Was Changed: Added the GetRequestsByVolunteerID and CancelRequestSignup methods
 /// </summary>
 
 using System;
@@ -113,6 +116,26 @@ namespace LogicLayerInterfaces
         /// <param name="request">Request object containing updated values (must include RequestID).</param>
         /// <returns>True if update succeeded; otherwise false.</returns>
         bool UpdateRequest(Request request);
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Returns all Requests with the specified VolunteerID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        List<Request> GetRequestsByVolunteerID(int volunteerID);
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 03/13/2026
+        /// Summary: Retracts a Volunteer's signup by changing the VolunteerID to 0
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        bool CancelRequestSignup(int requestID);
     }
 
 }

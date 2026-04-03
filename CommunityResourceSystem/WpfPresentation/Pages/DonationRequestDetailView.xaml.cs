@@ -16,6 +16,7 @@ using Azure.Core;
 using DataDomain;
 using LogicLayerInterfaces;
 using WpfPresentation.Helpers;
+using Xceed.Wpf.Toolkit.Primitives;
 
 namespace WpfPresentation.Pages
 {
@@ -162,6 +163,11 @@ namespace WpfPresentation.Pages
             {
                 return;
             }
+        }
+
+        private void btnEdit_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new EditDonationRequest(_currentDonationRequest));
         }
     }
 }

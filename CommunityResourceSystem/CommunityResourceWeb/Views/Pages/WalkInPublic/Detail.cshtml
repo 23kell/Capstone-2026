@@ -1,0 +1,424 @@
+﻿@* ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/19/2026
+   Summary:        Seeker-facing walk-in provider detail page. Implements
+                   CRS-SR-07 (View Walk-In Provider's Page). Sections mirror the
+                   wireframe: Service Overview, Location & Contact, Eligibility &
+                   Requirements, What to Expect (Before/During/After tri-panel),
+                   Active Walk-In Periods with capacity badges, and a Back to Search
+                   footer button. Design language mirrors WalkInPeriodDetailPage.xaml.
+   Last Updated By: Edward McKeown
+   Last Updated:    03/19/2026
+   What Was Changed: Initial Creation.
+   ============================================================================ *@
+
+@model CommunityResourceWeb.Models.WalkInPublicDetailViewModel
+@{
+    ViewData["Title"] = Model.Provider.OrganizationName;
+    ViewData["ActivePage"] = "WalkIn";
+
+    string typeBadgeCss = Model.Provider.ServiceType switch
+    {
+        "Emergency" => "badge-emergency",
+        "Walk-in" => "badge-walkin",
+        _ => "badge-default"
+    };
+}
+
+@* ── Page-level styles ────────────────────────────────────────────────────── *@
+<style>
+    .detail-header {
+        background: #4A90A4;
+        color: #fff;
+        padding: 1rem 1.25rem 0.9rem;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
+    }
+
+        .detail-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0 0 3px;
+        }
+
+        .detail-header .crumb {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+    .section-card {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 1rem 1.1rem;
+        margin-bottom: 1rem;
+        background: #fff;
+    }
+
+        .section-card h5 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 0.75rem;
+        }
+
+    .field-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #888;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+    }
+
+    .field-value {
+        font-size: 0.875rem;
+        margin-bottom: 0.65rem;
+    }
+
+    /* Location card tinted */
+    .location-card {
+        background: #f8fffe;
+        border-color: #b2dfdb;
+    }
+
+    /* Eligibility card tinted */
+    .eligibility-card {
+        background: #f0fbf3;
+        border-color: #c3e6cb;
+    }
+
+        .eligibility-card h5 {
+            color: #155724;
+        }
+
+    /* Before / During / After tri-panel */
+    .expect-panel {
+        border-radius: 6px;
+        padding: 0.8rem;
+        height: 100%;
+    }
+
+        .expect-panel .panel-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .expect-panel .panel-text {
+            font-size: 0.85rem;
+            color: #333;
+        }
+
+    .before-panel {
+        background: #f0f9fb;
+        border: 1px solid #bee5eb;
+    }
+
+        .before-panel .panel-label {
+            color: #0c5460;
+        }
+
+    .during-panel {
+        background: #f0fbf3;
+        border: 1px solid #c3e6cb;
+    }
+
+        .during-panel .panel-label {
+            color: #155724;
+        }
+
+    .after-panel {
+        background: #f8f9fa;
+        border: 1px solid #d6d8db;
+    }
+
+        .after-panel .panel-label {
+            color: #383d41;
+        }
+
+    /* Period mini-cards */
+    .period-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 5px;
+        padding: 0.6rem 0.85rem;
+        margin-bottom: 0.5rem;
+        background: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: border-color .15s;
+    }
+
+        .period-card:hover {
+            border-color: #4A90A4;
+            background: #f0f8ff;
+        }
+
+        .period-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .period-card .period-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #2C3E50;
+        }
+
+        .period-card .period-sched {
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+    .badge-emergency {
+        background-color: #C0392B !important;
+    }
+
+    .badge-walkin {
+        background-color: #2C3E50 !important;
+    }
+
+    .badge-default {
+        background-color: #4A90A4 !important;
+    }
+
+    /* Map placeholder */
+    .map-placeholder {
+        background: #e8f5e9;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        height: 110px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #555;
+        font-size: 0.8rem;
+    }
+
+        .map-placeholder .map-icon {
+            font-size: 1.8rem;
+        }
+</style>
+
+@* ── Error / Success banners ──────────────────────────────────────────────── *@
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@* ── Page Header ──────────────────────────────────────────────────────────── *@
+<div class="detail-header">
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <h2>@Model.Provider.OrganizationName</h2>
+            <span class="crumb">
+                Walk-In Services / @Model.Provider.OrganizationName
+            </span>
+        </div>
+        <span class="badge @typeBadgeCss text-white fs-6 mt-1">
+            @(Model.Provider.ServiceType?.ToUpper() ?? "SERVICE")
+        </span>
+    </div>
+</div>
+
+@* ── Service Overview ─────────────────────────────────────────────────────── *@
+<div class="section-card">
+    <h5><i class="bi bi-info-circle me-2"></i>Service Overview</h5>
+    <p class="field-value mb-2">
+        @(string.IsNullOrWhiteSpace(Model.Provider.Description)
+                ? "No description provided."
+                : Model.Provider.Description)
+    </p>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="field-label">Operating Hours</div>
+            <div class="field-value">
+                @(string.IsNullOrWhiteSpace(Model.Provider.OperatingHours)
+                                ? "See provider for current hours."
+                                : Model.Provider.OperatingHours)
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="field-label">Walk-In Periods</div>
+            <div class="field-value fw-semibold" style="color:#4A90A4;">
+                @Model.TodaySummary
+                &nbsp;·&nbsp;
+                @Model.TotalActiveSummary scheduled
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ── Location & Contact ───────────────────────────────────────────────────── *@
+<div class="section-card location-card">
+    <h5><i class="bi bi-geo-alt me-2"></i>Location &amp; Contact</h5>
+    <div class="row">
+        <div class="col-sm-8">
+            <div class="field-label">Address</div>
+            <div class="field-value">
+                @Model.Provider.Address,
+                @Model.Provider.City,
+                @Model.Provider.State
+                @Model.Provider.ZipCode
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="field-label">Phone</div>
+                    <div class="field-value">@(Model.Provider.PhoneNumber ?? "—")</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="field-label">Email</div>
+                    <div class="field-value">
+                        @if (!string.IsNullOrWhiteSpace(Model.Provider.Email))
+                        {
+                            <a href="mailto:@Model.Provider.Email"
+                               class="text-decoration-none"
+                               style="color:#4A90A4;">
+                                @Model.Provider.Email
+                            </a>
+                        }
+                        else
+                        {
+                            <text>—</text>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-label">Website</div>
+            <div class="field-value">
+                @if (!string.IsNullOrWhiteSpace(Model.Provider.Website))
+                {
+                    <a href="@Model.Provider.Website"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-decoration-none" style="color:#4A90A4;">
+                        @Model.Provider.Website
+                        <i class="bi bi-box-arrow-up-right ms-1" style="font-size:.75rem;"></i>
+                    </a>
+                }
+                else
+                {
+
+                    <text>—</text>
+                }
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="map-placeholder">
+                <span class="map-icon">📍</span>
+                <span>Map</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ── Eligibility & Requirements ───────────────────────────────────────────── *@
+<div class="section-card eligibility-card">
+    <h5><i class="bi bi-check-circle me-2"></i>Eligibility &amp; Requirements</h5>
+    <p class="field-value mb-0">
+        @(string.IsNullOrWhiteSpace(Model.Provider.EligibilityRequirements)
+                ? "No specific eligibility requirements listed."
+                : Model.Provider.EligibilityRequirements)
+    </p>
+</div>
+
+@* ── What to Expect ───────────────────────────────────────────────────────── *@
+<div class="section-card">
+    <h5><i class="bi bi-card-list me-2"></i>What to Expect</h5>
+    <div class="row g-2">
+        <div class="col-sm-4">
+            <div class="expect-panel before-panel h-100">
+                <div class="panel-label">Before</div>
+                <div class="panel-text">
+                    @(string.IsNullOrWhiteSpace(Model.Provider.BeforeInstructions)
+                                        ? "No before-service instructions provided."
+                                        : Model.Provider.BeforeInstructions)
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="expect-panel during-panel h-100">
+                <div class="panel-label">During</div>
+                <div class="panel-text">
+                    @(string.IsNullOrWhiteSpace(Model.Provider.DuringInstructions)
+                                        ? "No during-service instructions provided."
+                                        : Model.Provider.DuringInstructions)
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="expect-panel after-panel h-100">
+                <div class="panel-label">After</div>
+                <div class="panel-text">
+                    @(string.IsNullOrWhiteSpace(Model.Provider.AfterInstructions)
+                                        ? "No after-service instructions provided."
+                                        : Model.Provider.AfterInstructions)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ── Active Walk-In Periods ───────────────────────────────────────────────── *@
+<div class="section-card">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="mb-0">
+            <i class="bi bi-clock me-2"></i>Active Walk-In Periods
+        </h5>
+        <span class="text-muted" style="font-size:.82rem;">
+            @Model.TotalActiveSummary
+        </span>
+    </div>
+
+    @if (Model.ActivePeriods.Count == 0)
+    {
+        <p class="text-muted fst-italic mb-0" style="font-size:.875rem;">
+            No active walk-in periods scheduled at this time.
+        </p>
+    }
+    else
+    {
+        foreach (var period in Model.ActivePeriods)
+        {
+            int available = period.MaxCapacity - period.CurrentClients;
+            string capLabel = available > 0 ? $"{available} spots open" : "Full";
+            string capCss = available > 0 ? "bg-success" : "bg-danger";
+
+            <div class="period-card">
+                <a asp-controller="WalkIn"
+                   asp-action="Detail"
+                   asp-route-id="@period.PeriodID"
+                   class="flex-grow-1 text-decoration-none">
+                    <div class="period-name">@period.ServiceName</div>
+                    <div class="period-sched">
+                        @period.ServiceDate.ToString("ddd, MMM d")
+                        &nbsp;·&nbsp;
+                        @DateTime.Today.Add(period.StartTime).ToString("h:mm tt")
+                        –
+                        @DateTime.Today.Add(period.EndTime).ToString("h:mm tt")
+                    </div>
+                </a>
+                <span class="badge @capCss text-white ms-3" style="font-size:.75rem;">
+                    @capLabel
+                </span>
+            </div>
+        }
+    }
+</div>
+
+@* ── Footer — Back to Search ─────────────────────────────────────────────── *@
+<div class="d-flex justify-content-center mt-3 mb-2">
+    <a asp-action="Index"
+       asp-controller="WalkInPublic"
+       asp-route-searchText="@ViewBag.LastSearch"
+       class="btn btn-dark px-4">
+        ← Back to Search
+    </a>
+</div>

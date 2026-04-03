@@ -127,6 +127,30 @@ namespace LogicLayer
             return donationRequests;
         }
 
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Gets a pickup delivery detail by it's id
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PickupDeliveryDetail GetPickupDeliveryDetailByID(int pickupDeliveryDetailID)
+        {
+            PickupDeliveryDetail detail = null;
+
+            try
+            {
+                detail = _donationRequestAccessor.SelectPickupDeliveryDetail(pickupDeliveryDetailID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to retrieve delivery details", ex);
+            }
+
+            return detail;
+        }
+
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
         /// Summary: Validates inputs and inserts a new donation request header.
@@ -340,6 +364,90 @@ namespace LogicLayer
             }
 
             return requests;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a donation request, checking to make sure the data hasn't been 
+        ///          altered by something else in between calling it
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool UpdateDonationRequest(DonationRequest updatedDonationRequest, DonationRequest oldDonationRequest)
+        {
+            bool result = false;
+
+            try
+            {
+                result = _donationRequestAccessor.UpdateDonationRequest(updatedDonationRequest, oldDonationRequest) == 1 ? true : false;
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Failed to update donation request.", ex);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Deletes all donation request lines entered
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeleteDonationRequestLines(List<DonationRequestLine> donationRequestLines)
+        {
+            bool result = false;
+
+            try
+            {
+                int deletedLines = 0;
+                for (int i = 0; i < donationRequestLines.Count; i++)
+                {
+                    deletedLines += _donationRequestAccessor.DeleteDonationRequestLine(donationRequestLines[i].DonationRequestID);
+                }
+                result = deletedLines == donationRequestLines.Count ? true : false;
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Failed to delete all item requests.", ex);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a pickup delivery detail
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool UpdatePickupDeliveryDetail(PickupDeliveryDetail updatedDetail, PickupDeliveryDetail oldDetail)
+        {
+            bool result = false;
+
+            if (updatedDetail != null && oldDetail != null)
+            {
+                try
+                {
+                    result = _donationRequestAccessor.UpdatePickupDeliveryDetail(updatedDetail, oldDetail) == 1 ? true : false;
+                }
+                catch (Exception ex)
+                {
+
+                    throw new ApplicationException("Failed to update pickup delivery detail.", ex);
+                }
+            }
+
+            return result;
         }
     }
 }

@@ -143,7 +143,7 @@ namespace DataAccessLayer
         /// Last Updated: 03/05/2026
         /// What Was Changed: Initial Creation
         /// </summary>
-        private PickupDeliveryDetail SelectPickupDeliveryDetail(int pickupDeliveryDetailID)
+        public PickupDeliveryDetail SelectPickupDeliveryDetail(int pickupDeliveryDetailID)
         {
             PickupDeliveryDetail detail = new PickupDeliveryDetail();
 
@@ -550,6 +550,153 @@ namespace DataAccessLayer
             }
 
             return donationRequests;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a donation request
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdateDonationRequest(DonationRequest updatedDonationRequest, DonationRequest oldDonationRequest)
+        {
+            int rows = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_update_donation_request";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DonationRequestID", oldDonationRequest.DonationRequestID);
+            cmd.Parameters.AddWithValue("@NewStreetAddress", updatedDonationRequest.StreetAddress);
+            cmd.Parameters.AddWithValue("@NewCity", updatedDonationRequest.City);
+            cmd.Parameters.AddWithValue("@NewState", updatedDonationRequest.State);
+            cmd.Parameters.AddWithValue("@NewZipCode", updatedDonationRequest.ZipCode);
+            cmd.Parameters.AddWithValue("@NewStatusID", updatedDonationRequest.StatusID);
+            cmd.Parameters.AddWithValue("@NewRequestDate", updatedDonationRequest.RequestDate);
+
+
+            cmd.Parameters.AddWithValue("@OldStreetAddress", oldDonationRequest.StreetAddress);
+            cmd.Parameters.AddWithValue("@OldCity", oldDonationRequest.City);
+            cmd.Parameters.AddWithValue("@OldState", oldDonationRequest.State);
+            cmd.Parameters.AddWithValue("@OldZipCode", oldDonationRequest.ZipCode);
+            cmd.Parameters.AddWithValue("@OldStatusID", oldDonationRequest.StatusID);
+            cmd.Parameters.AddWithValue("@OldRequestDate", oldDonationRequest.RequestDate);
+
+
+            // We need to open a connection, execute a command
+            // and capture the results in a try block
+            try
+            {
+                // Open a connection
+                conn.Open();
+
+                // Execute the command and capture the results
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Deletes a donation request line by its id
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeleteDonationRequestLine(int donationRequestLineID)
+        {
+            int rows = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_delete_donation_request_line";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DonationRequestLineID", donationRequestLineID);
+
+
+            // We need to open a connection, execute a command
+            // and capture the results in a try block
+            try
+            {
+                // Open a connection
+                conn.Open();
+
+                // Execute the command and capture the results
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a pickup delivery detail
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdatePickupDeliveryDetail(PickupDeliveryDetail updatedDetail, PickupDeliveryDetail oldDetail)
+        {
+            int rows = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_update_pickup_delivery_detail";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@PickupDeliveryDetailID", oldDetail.PickupDeliveryDetailID);
+            cmd.Parameters.AddWithValue("@NewStatusID", updatedDetail.Status);
+            cmd.Parameters.AddWithValue("@NewStreetAddress", updatedDetail.StreetAddress);
+            cmd.Parameters.AddWithValue("@NewCity", updatedDetail.City);
+            cmd.Parameters.AddWithValue("@NewState", updatedDetail.State);
+            cmd.Parameters.AddWithValue("@NewZipCode", updatedDetail.ZipCode);
+
+            cmd.Parameters.AddWithValue("@OldStatusID", oldDetail.Status);
+            cmd.Parameters.AddWithValue("@OldStreetAddress", oldDetail.StreetAddress);
+            cmd.Parameters.AddWithValue("@OldCity", oldDetail.City);
+            cmd.Parameters.AddWithValue("@OldState", oldDetail.State);
+            cmd.Parameters.AddWithValue("@OldZipCode", oldDetail.ZipCode);
+
+            // We need to open a connection, execute a command
+            // and capture the results in a try block
+            try
+            {
+                // Open a connection
+                conn.Open();
+
+                // Execute the command and capture the results
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
         }
     }
 }
