@@ -54,7 +54,7 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = ex.Message;
+                TempData["ErrorMessage"] = "Could not retrieve your accepted requests.";
                 return RedirectToAction("Index", "Home");
             }
         }
@@ -95,7 +95,7 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = ex.Message;
+                TempData["ErrorMessage"] = "Could not retrieve your accepted requests.";
                 return RedirectToAction("Index", "Home");
             }
         }
@@ -128,8 +128,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = ex.Message;
-                return RedirectToAction("Index", "Home");
+                TempData["ErrorMessage"] = "Failed to get the request details";
+                return RedirectToAction("AcceptedRequests");
             }
         }
 
@@ -170,8 +170,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = ex.Message;
-                return RedirectToAction("Index", "Home");
+                TempData["ErrorMessage"] = "Failed to retract your request assignment";
+                return RedirectToAction("AcceptedRequests");
             }
         }
     }

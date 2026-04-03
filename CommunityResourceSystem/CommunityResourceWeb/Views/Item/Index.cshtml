@@ -1,0 +1,188 @@
+﻿@*
+    Creator:        Celeste Brammer
+    Created:        04/03/2026
+    Summary:        Webpage for a list of accepted items with searching functionality
+    Last Updated By: Celeste Brammer
+    Last Updated:    04/03/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model IEnumerable<DataDomain.Item>
+
+@{
+    ViewData["Title"] = "Index";
+    string _searchText = ViewBag.SearchText == null ? "" : (string)ViewBag.SearchText;
+    string _itemTypeFilter = ViewBag.ItemTypeFilter == null ? "" : (string)ViewBag.ItemTypeFilter;
+    string _sortBy = ViewBag.SortBy == null ? "ascending" : (string)ViewBag.SortBy;
+    List<string> _itemTypes = ViewBag.ItemTypes == null ? new List<string>() : (List<string>)ViewBag.ItemTypes;
+}
+@section Styles {
+    <style>
+        .provider-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            transition: box-shadow 0.15s, border-color 0.15s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .provider-card:hover {
+                box-shadow: 0 4px 12px rgba(74,144,164,0.15);
+                border-color: var(--crs-primary-light);
+            }
+
+        .item-name {
+            font-family: var(--font-heading);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--crs-dark);
+            margin: 0;
+            display: inline;
+        }
+
+        .service-type-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--crs-accent);
+            color: var(--crs-primary-dark);
+        }
+
+        .meta-row {
+            font-size: 12.5px;
+            color: var(--crs-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .meta-row i {
+                color: var(--crs-primary);
+            }
+
+        .card-footer-row {
+            margin-top: auto;
+            display: inline;
+            align-items: center;
+            justify-content: right;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--crs-muted);
+        }
+
+            .no-results i {
+                font-size: 40px;
+                color: #CBD5E0;
+                display: block;
+                margin-bottom: 10px;
+            }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item active">Accepted Items</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-list-ul me-2" style="color:var(--crs-primary)"></i>Accepted Items
+        </h1>
+        <p class="page-subtitle">Search through the items that have been accepted</p>
+    </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <form asp-controller="Item" asp-action="Index" method="get">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" style="font-size:12px;">Search</label>
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="searchText" value="@_searchText"
+                           class="form-control" placeholder="Search by item name..." />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Item Type</label>
+                <select name="itemTypeFilter" class="form-select form-select-sm">
+                    <option value="">All Types</option>
+                    @foreach (var i in _itemTypes)
+                    {
+                        <option value="@i" selected="@(_itemTypeFilter.Equals(i) ? "selected" : null)">@i</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Sort By</label>
+                <select name="sortBy" class="form-select form-select-sm">
+                    <option value="ascending" selected="@(_sortBy.Equals("ascending") ? "selected" : null)">Ascending</option>
+                    <option value="descending" selected="@(_sortBy.Equals("descending") ? "selected" : null)">Descending</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100">Filter</button>
+                <a asp-controller="Item" asp-action="Index"
+                   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row row-cols-xl-6 row-cols-lg-4 row-cols-md-2 row-cols-sm-2 g-3">
+        @foreach (var i in Model)
+        {
+            <div class="col">
+                <div class="provider-card">
+                        <h3 class="item-name">@i.ItemID</h3>
+
+                    <div><span class="service-type-badge">@i.ItemTypeID</span></div>
+
+                    <div class="meta-row">Quantity: @i.QtyOnHand</div>
+
+                    <div class="card-footer-row">
+                        <a asp-controller="Item" asp-action="Detail"
+                           asp-route-id="@i.ItemID"
+                           class="btn btn-crs-outline btn-sm">
+                            <i class="bi bi-eye me-1"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="no-results">
+        <p class="fw-semibold mb-1">No items found.</p>
+        <p style="font-size:13px;">Try adjusting your filters or search terms.</p>
+    </div>
+}
