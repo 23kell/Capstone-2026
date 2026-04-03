@@ -151,11 +151,12 @@
                 <MenuItem x:Name="mnuItemLocation" Header="Item Storage Locations" Click="mnuItemLocation_Checked" Checked="mnuItemLocation_Checked" />
                 <MenuItem x:Name="mnuPreishableLocation" Header="Perishable Storage Locations" Click="mnuPreishableLocation_Click" Checked="mnuPreishableLocation_Click" />
                 <MenuItem x:Name="mnuReceivingRecords" Header="Access Receiving Records" Click="mnuViewReceivingRecordList_Click"/>
+                <MenuItem x:Name="mnuDonationRequirements" Header="Requirements for Donations" Click="mnuDonationRequirements_Click"/>
                 <MenuItem x:Name="mnuVehicles" Header="Vehicles" Click="mnuVehicles_Click" />
                 <MenuItem x:Name="mnuAddAccount" Header="Create Account" Click="mnuAddAccount_Click" />
                 <MenuItem x:Name="mnuEditAccount" Header="Edit Account" Click="mnuEditAccount_Click"/>
                 <MenuItem x:Name="mnuViewSponsors" Header="View Sponsors" Click="mnuViewSponsors_Click" />
-                <MenuItem x:Name="mnuAddSponsors" Header="Add a Sponsor" Click="mnuAddSponsors_Click" />
+                <MenuItem x:Name="mnuManageDonationDrives" Header="Manage Donation Drives" Click="mnuManageDonationDrives_Click" />
                 <MenuItem x:Name="mnuViewMeetings" Header="View Meetings" Click="mnuViewMeetings_Click"/>
                 <MenuItem x:Name="mnuViewUsersDetails" Header="View User Details (Admin)" Click="mnuViewUsersDetails_Click"/>
                 <MenuItem x:Name="mnuModifySystemRoles" Header="Modify System Roles (Admin)" Click="mnuModifySystemRoles_Click"/>
@@ -168,11 +169,11 @@
                 <MenuItem x:Name="mnuViewInventory" Header="View Inventory" Click="mnuViewInventory_Click"/>
                 <MenuItem x:Name="mnuWalkInPeriodListPage" Header="Walk-in period list page" Click="mnuWalkInPeriodListPage_Click" />
                 <MenuItem x:Name="mnuManageWalkInPeriodPage" Header="Manage Walk-in periods" Click="mnuManageWalkInPeriodPage_Click" />
-                <MenuItem x:Name="mnuViewDonationRequests" Header="View Donation Requests" Click="mnuViewDonationRequests_Click"/>
                 <MenuItem x:Name="mnuAcceptedDonationList" Header="View All Accepted Donations" Click="mnuAcceptedDonationList_Click" />
                 <MenuItem x:Name="mnuCreateDonationRequest" Header="Create A Donation Request" Click="mnuCreateDonationRequest_Click" />
-                <MenuItem x:Name="mnuAppointmentServices" Header="View Appointment Services" Click="mnuAppointmentServices_Click" />
-                <MenuItem x:Name="mnuCreateAppointmentService" Header="Create Appointment Service" Click="mnuCreateAppointmentService_Click" />
+
+                <MenuItem x:Name="mnuViewRequestStatus" Header="View Request Status" Click="mnuViewRequestStatus_Click" />
+
                 <MenuItem x:Name="mnuCreateReferral" Header="Create Referral" Click="mnuCreateReferral_Click"/>
                 <MenuItem x:Name="mnuShipment" Header="Shipments" Click="mnuShipment_Click" />
                 <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="View All Service Provider Restrictions" Click="mnuViewAllProviderRestrictions_Click" />
@@ -184,7 +185,7 @@
                 <MenuItem x:Name="mnuAnnouncementSubscription" Header="Subscribe to Announcements" Click="mnuAnnouncementSubscription_Click"/>
                 <MenuItem x:Name="mnuResourceUpdates" Header="Resource Updates" Click="mnuResourceUpdates_Click"/>
                 <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
-                <MenuItem x:Name="mnuManageShipTo" Header="Manage Shipping Addresses" Click="mnuManageShipTo_Click" />
+
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>

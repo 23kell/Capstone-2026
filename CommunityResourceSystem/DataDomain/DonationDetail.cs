@@ -9,6 +9,7 @@ namespace DataDomain
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public class DonationDetail
     {
@@ -19,7 +20,8 @@ namespace DataDomain
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public Donation Donation { get; set; }
 
         /// <summary>
@@ -29,7 +31,8 @@ namespace DataDomain
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<DonationLine> DonationLines { get; set; }
 
         /// <summary>
@@ -39,7 +42,8 @@ namespace DataDomain
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public string UserInfo { get; set; }
 
         /// <summary>
@@ -49,7 +53,8 @@ namespace DataDomain
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public string ProviderInfo { get; set; }
 
         /// <summary>
@@ -59,7 +64,8 @@ namespace DataDomain
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public decimal TotalValue { get; set; }
 
         /// <summary>
@@ -69,7 +75,8 @@ namespace DataDomain
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int TotalItemCount { get; set; }
 
         /// <summary>
@@ -79,7 +86,8 @@ namespace DataDomain
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public bool HasPerishableItems { get; set; }
 
         /// <summary>
@@ -89,7 +97,8 @@ namespace DataDomain
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int DaysSinceCreated { get; set; }
 
         /// <summary>
@@ -99,7 +108,8 @@ namespace DataDomain
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public string UrgencyLevel { get; set; }
     }
 }

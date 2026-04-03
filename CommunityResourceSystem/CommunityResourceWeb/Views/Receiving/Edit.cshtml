@@ -1,0 +1,166 @@
+@model DataDomain.ReceivingRecord
+@{
+    ViewData["Title"] = "Edit Receiving Record";
+}
+
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index">Receiving</a></li>
+                <li class="breadcrumb-item active">Edit Receipt</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Edit Receiving Record #@Model.ReceivingRecordID</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="crs-card">
+            <div class="crs-card-header">
+                <span>Edit Form</span>
+            </div>
+            <div class="crs-card-body">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="ReceivingRecordID" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="PerishableBatchID" class="form-label fw-bold">Perishable Batch</label>
+                            <select asp-for="PerishableBatchID" class="form-select">
+                                @if (ViewBag.Batches != null)
+                                {
+                                    foreach (var b in ViewBag.Batches)
+                                    {
+                                        <option value="@b.PerishableBatchID">Batch #@b.PerishableBatchID</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ItemID" class="form-label fw-bold">Item Type</label>
+                            <select asp-for="ItemID" class="form-select">
+                                @if (ViewBag.Items != null)
+                                {
+                                    foreach (var i in ViewBag.Items)
+                                    {
+                                        <option value="@i">@i</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="DonorID" class="form-label fw-bold">Donor</label>
+                            <select asp-for="DonorID" class="form-select">
+                                @if (ViewBag.Users != null)
+                                {
+                                    foreach (var u in ViewBag.Users)
+                                    {
+                                        <option value="@u.UserID">@u.Email</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ReceivingUserID" class="form-label fw-bold">Receiving Staff</label>
+                            <select asp-for="ReceivingUserID" class="form-select">
+                                @if (ViewBag.Users != null)
+                                {
+                                    foreach (var u in ViewBag.Users)
+                                    {
+                                        <option value="@u.UserID">@u.Email</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="DateReceived" class="form-label fw-bold">Date Received</label>
+                            <input asp-for="DateReceived" type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Unit" class="form-label fw-bold">Unit/Quantity</label>
+                            <input asp-for="Unit" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <label asp-for="Category" class="form-label fw-bold">Product Category Tag</label>
+                            <div class="input-group mb-2">
+                                <span class="input-group-text bg-light text-primary"><i class="bi bi-tag-fill"></i></span>
+                                <input asp-for="Category" id="CategoryInput" class="form-control" />
+                            </div>
+                            <span asp-validation-for="Category" class="text-danger small"></span>
+                            
+                            <div class="mt-2">
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-info tag-btn" data-tag="Frozen Goods">Frozen</button>
+                                    <button type="button" class="btn btn-sm btn-outline-warning tag-btn" data-tag="Canned Goods">Canned</button>
+                                    <button type="button" class="btn btn-sm btn-outline-success tag-btn" data-tag="Produce">Produce</button>
+                                    <button type="button" class="btn btn-sm btn-outline-primary tag-btn" data-tag="Dairy">Dairy</button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger tag-btn" data-tag="Meat">Meat</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary tag-btn" data-tag="Bakery">Bakery</button>
+                                    <button type="button" class="btn btn-sm btn-outline-dark tag-btn" data-tag="Other">Other</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Notes" class="form-label fw-bold">Notes</label>
+                        <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="pt-3 border-top">
+                        <button type="submit" class="btn btn-crs-primary px-4">
+                            <i class="bi bi-save me-2"></i>Save Changes
+                        </button>
+                        <a asp-action="Index" class="btn btn-link text-muted">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.tag-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.getElementById('CategoryInput').value = this.getAttribute('data-tag');
+                // Remove active state from all tag buttons
+                document.querySelectorAll('.tag-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.style.fontWeight = 'normal';
+                    b.style.boxShadow = 'none';
+                });
+                // Highlight the selected tag button
+                this.classList.add('active');
+                this.style.fontWeight = 'bold';
+                this.style.boxShadow = '0 0 0 2px ' + getComputedStyle(this).borderColor;
+            });
+        });
+
+        // On page load, highlight the tag button that matches the current Category value
+        (function() {
+            var currentCategory = document.getElementById('CategoryInput').value;
+            if (currentCategory) {
+                document.querySelectorAll('.tag-btn').forEach(button => {
+                    if (button.getAttribute('data-tag') === currentCategory) {
+                        button.classList.add('active');
+                        button.style.fontWeight = 'bold';
+                        button.style.boxShadow = '0 0 0 2px ' + getComputedStyle(button).borderColor;
+                    }
+                });
+            }
+        })();
+    </script>
+}

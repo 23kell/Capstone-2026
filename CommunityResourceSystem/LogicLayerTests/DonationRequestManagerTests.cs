@@ -244,7 +244,7 @@ namespace LogicLayerTests
         {
             List<DonationRequest> results =
                 _donationRequestManager.GetDonationRequestsByUser(
-                    "99999999-9999-9999-9999-999999999999");
+                    "aaaaaaaa-aaaa-aaaa-aaaa-000000000000");
 
             Assert.AreEqual(0, results.Count);
         }

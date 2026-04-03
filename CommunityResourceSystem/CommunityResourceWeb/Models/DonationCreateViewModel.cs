@@ -1,0 +1,26 @@
+using DataDomain;
+using System.ComponentModel.DataAnnotations;
+
+namespace CommunityResourceWeb.Models
+{
+    public class DonationCreateViewModel
+    {
+        [Required(ErrorMessage = "Please specify what you are donating.")]
+        [StringLength(100, MinimumLength = 2, ErrorMessage = "Item name must be between 2 and 100 characters.")]
+        public string ItemName { get; set; } = string.Empty;
+
+        [Range(1, 9999, ErrorMessage = "Quantity must be a positive number.")]
+        public int Quantity { get; set; } = 1;
+
+        [Required(ErrorMessage = "Please select a facility.")]
+        public string ProviderID { get; set; } = "47474747-4747-4747-4747-474747474747";
+
+        [Required]
+        public string HandoffType { get; set; } = "Drop-off";
+
+        public bool IsPerishable { get; set; } = false;
+
+        [StringLength(500, ErrorMessage = "Notes cannot exceed 500 characters.")]
+        public string? Notes { get; set; }
+    }
+}

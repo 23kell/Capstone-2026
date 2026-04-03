@@ -1,0 +1,376 @@
+@model IEnumerable<DataDomain.Donation>
+@{
+    ViewData["Title"] = "My Donations";
+}
+@Html.AntiForgeryToken()
+
+<!-- Success/Error Messages -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">My Donations</h1>
+        <p class="page-subtitle">Track your contributions and their status.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-crs-primary">
+        <i class="bi bi-plus-lg me-1"></i> New Donation
+    </a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="crs-card shadow-sm">
+            <div class="crs-card-header">
+                <i class="bi bi-funnel me-2"></i>
+                <span>Quick Filters</span>
+            </div>
+            <div class="crs-card-body">
+                <div class="d-grid gap-2">
+                    <button type="button" class="btn btn-outline-primary btn-sm w-100" onclick="filterDonations('all')">
+                        <i class="bi bi-list me-1"></i> All
+                    </button>
+                    <button type="button" class="btn btn-outline-warning btn-sm w-100" onclick="filterDonations('pending')">
+                        <i class="bi bi-clock me-1"></i> Pending
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm w-100" onclick="filterDonations('paused')">
+                        <i class="bi bi-pause me-1"></i> Paused
+                    </button>
+                    <button type="button" class="btn btn-outline-success btn-sm w-100" onclick="filterDonations('reschedulable')">
+                        <i class="bi bi-calendar-event me-1"></i> Reschedulable
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <div class="crs-card shadow-sm">
+            <div class="crs-card-header d-flex justify-content-between align-items-center">
+                <span>
+                    <i class="bi bi-list-ul me-2"></i>
+                    Recent Activity
+                </span>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-link text-muted" data-bs-toggle="dropdown">
+                        <i class="bi bi-three-dots"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#" onclick="exportDonations()">Export History</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="crs-card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="donationsTable">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Date</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                                <th>Handoff</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <tr data-status="@item.Status" data-date="@item.DonationDate.ToString("yyyy-MM-dd")">
+                                        <td class="ps-4">
+                                            <div class="fw-semibold">@item.DonationDate.ToString("MMM dd, yyyy")</div>
+                                            @if (item.DonationDate < DateTime.Today)
+                                            {
+                                                <div class="text-muted small">Past due</div>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="text-truncate" style="max-width: 200px;" title="@item.DonationDescription">
+                                                @item.DonationDescription
+                                            </div>
+                                        </td>
+                                        <td>
+                                            @switch (item.Status)
+                                            {
+                                                case "Pending":
+                                                    <span class="badge bg-warning text-dark">Pending</span>
+                                                    break;
+                                                case "Approved":
+                                                    <span class="badge bg-success text-white">Approved</span>
+                                                    break;
+                                                case "Completed":
+                                                    <span class="badge bg-info text-white">Completed</span>
+                                                    break;
+                                                case "Paused":
+                                                    <span class="badge bg-secondary text-white">Paused</span>
+                                                    break;
+                                                case "Declined":
+                                                    <span class="badge bg-danger text-white">Declined</span>
+                                                    break;
+                                                default:
+                                                    if (!item.Active)
+                                                    {
+                                                        <span class="badge bg-dark text-white">Inactive</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-secondary text-white">@item.Status</span>
+                                                    }
+                                                    break;
+                                            }
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-light text-dark">
+                                                @if (item.HandoffType == "Drop-off")
+                                                {
+                                                    <i class="bi bi-box me-1"></i>@("Drop-off")
+                                                }
+                                                else
+                                                {
+                                                    <i class="bi bi-truck me-1"></i>@("Pick-up")
+                                                }
+                                            </span>
+                                        </td>
+                                        <td class="text-end pe-4">
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a asp-action="Details" asp-route-id="@item.DonationID" 
+                                                   class="btn btn-sm btn-outline-primary" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                
+                                                @if (item.Active && (item.Status == "Pending" || item.Status == "Approved"))
+                                                {
+                                                    <a asp-action="Edit" asp-route-id="@item.DonationID" 
+                                                       class="btn btn-sm btn-outline-secondary" title="Edit Donation">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </a>
+                                                    
+                                                    <a asp-action="Pause" asp-route-id="@item.DonationID" 
+                                                       class="btn btn-sm btn-outline-warning" title="Pause Donation">
+                                                        <i class="bi bi-pause"></i>
+                                                    </a>
+                                                    
+                                                    if (item.DonationDate >= DateTime.Today)
+                                                    {
+                                                        <a asp-action="Reschedule" asp-route-id="@item.DonationID" 
+                                                               class="btn btn-sm btn-outline-info" title="Reschedule Donation">
+                                                            <i class="bi bi-calendar-event"></i>
+                                                        </a>
+                                                    }
+                                                    
+                                                    if (item.Status == "Approved")
+                                                    {
+                                                        <button type="button" class="btn btn-sm btn-success" 
+                                                                onclick="completeDonation('@item.DonationID')" title="Mark as Completed">
+                                                            <i class="bi bi-check-circle"></i>
+                                                        </button>
+                                                    }
+                                                    
+                                                    <a asp-action="RequestDeactivation" asp-route-donationId="@item.DonationID" 
+                                                       class="btn btn-sm btn-outline-danger" title="Request Deactivation">
+                                                        <i class="bi bi-x-circle"></i>
+                                                    </a>
+                                                }
+                                                
+                                                @if (item.Active && item.Status == "Paused")
+                                                {
+                                                    <a asp-action="Resume" asp-route-id="@item.DonationID" 
+                                                       class="btn btn-sm btn-success" title="Resume Donation">
+                                                        <i class="bi bi-play"></i>
+                                                    </a>
+                                                }
+                                                
+                                                @if (item.Status == "Completed" || item.Status == "Approved")
+                                                {
+                                                    <a asp-action="Receipt" asp-route-id="@item.DonationID" 
+                                                       class="btn btn-sm btn-outline-secondary" title="View Receipt">
+                                                        <i class="bi bi-receipt"></i>
+                                                    </a>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">
+                                        <div class="text-muted">
+                                            <i class="bi bi-inbox display-4 d-block mb-2"></i>
+                                            <h5>No donations found</h5>
+                                            <p class="mb-0">Start making a difference by creating your first donation.</p>
+                                            <a asp-action="Create" class="btn btn-primary mt-2">
+                                                <i class="bi bi-plus me-1"></i> Create Donation
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Test function to verify JavaScript is loading
+        function testFunction() {
+            console.log('JavaScript is working!');
+        }
+        
+        // Call test function when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            testFunction();
+        });
+        
+        let allDonations = [];
+        
+        // Store all donations data
+        document.addEventListener('DOMContentLoaded', function() {
+            @if (Model != null && Model.Any())
+            {
+                <text>
+                </text>
+                @foreach (var item in Model)
+                {
+                    <text>
+                    allDonations.push({
+                        id: '@Html.Raw(item.DonationID)',
+                        status: '@Html.Raw(item.Status)',
+                        date: '@item.DonationDate.ToString("yyyy-MM-dd")',
+                        description: '@Html.Raw(item.DonationDescription)'
+                    });
+                    </text>
+                }
+                <text>
+                </text>
+            }
+        });
+
+        function filterDonations(filter) {
+            const rows = document.querySelectorAll('#donationsTable tbody tr');
+            
+            rows.forEach(row => {
+                const status = row.getAttribute('data-status');
+                const date = new Date(row.getAttribute('data-date'));
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                let show = false;
+                
+                switch(filter) {
+                    case 'all':
+                        show = true;
+                        break;
+                    case 'pending':
+                        show = status === 'Pending';
+                        break;
+                    case 'paused':
+                        show = status === 'Paused';
+                        break;
+                    case 'reschedulable':
+                        show = (status === 'Pending' || status === 'Approved') && date >= today;
+                        break;
+                }
+                
+                row.style.display = show ? '' : 'none';
+            });
+        }
+
+        function completeDonation(donationId) {
+            if (confirm('Are you sure you want to mark this donation as completed? This action cannot be undone.')) {
+                console.log('Complete button clicked for donation:', donationId);
+                
+                fetch('/Donation/Complete', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: `donationID=${encodeURIComponent(donationId)}`
+                })
+                .then(response => {
+                    console.log('Response received:', response);
+                    console.log('Response status:', response.status);
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Response data:', data);
+                    if (data.success) {
+                        console.log('Complete successful');
+                        showNotification('Donation marked as completed successfully!', 'success');
+                        // Reload the page to get updated data
+                        setTimeout(() => location.reload(), 1500);
+                    } else {
+                        console.log('Complete failed:', data.message);
+                        showNotification(data.message || 'Failed to complete donation', 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error in complete request:', error);
+                    showNotification('Error completing donation: ' + error.message, 'error');
+                });
+            }
+        }
+
+        function showNotification(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 1050; min-width: 300px;';
+            alertDiv.innerHTML = `
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <i class="bi bi-${type === 'success' ? 'check-circle' : 'exclamation-triangle'} me-2"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.parentNode.removeChild(alertDiv);
+                }
+            }, 5000);
+        }
+
+        function exportDonations() {
+            // Simple CSV export
+            let csv = 'Date,Description,Status,Handoff Type\n';
+            allDonations.forEach(donation => {
+                csv += `"${donation.date}","${donation.description}","${donation.status}","${donation.status === 'Drop-off' ? 'Drop-off' : 'Pick-up'}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `donations_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+}

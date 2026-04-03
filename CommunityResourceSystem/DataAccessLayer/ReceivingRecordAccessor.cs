@@ -1,4 +1,4 @@
-﻿using DataAccessInterfaces;
+using DataAccessInterfaces;
 using DataDomain;
 using Microsoft.Data.SqlClient;
 using System;
@@ -17,11 +17,12 @@ namespace DataAccessLayer
         /// Creator: Caspian Wilson
         /// Created: 02/27/2026   
         /// Summary: Method for inserting receiving records
-        /// Last Updated By: Caspian Wilson
-        /// Last Updated: 2/27/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        public int InsertReceivingRecord(int perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string notes, string unit)
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 3/8/2026
+        /// What Was Changed: Added Category field
+        
+    /// </summary>
+        public int InsertReceivingRecord(int? perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string? notes, string unit, string? category)
         {
             int result = 0;
 
@@ -36,14 +37,16 @@ namespace DataAccessLayer
             cmd.Parameters.Add("@DateReceived", SqlDbType.Date);
             cmd.Parameters.Add("@Notes", SqlDbType.NVarChar, 500);
             cmd.Parameters.Add("@Unit", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@Category", SqlDbType.NVarChar, 50);
 
-            cmd.Parameters["@PerishableBatchID"].Value = perishableBatchID;
-            cmd.Parameters["@ItemID"].Value = itemID;
-            cmd.Parameters["@DonorID"].Value = receivingUserID;
-            cmd.Parameters["@ReceivingUserID"].Value = donorID;
+            cmd.Parameters["@PerishableBatchID"].Value = (object)perishableBatchID ?? DBNull.Value;
+            cmd.Parameters["@ItemID"].Value = (object)itemID ?? DBNull.Value;
+            cmd.Parameters["@DonorID"].Value = donorID;           // FIXED SWAP
+            cmd.Parameters["@ReceivingUserID"].Value = receivingUserID; // FIXED SWAP
             cmd.Parameters["@DateReceived"].Value = dateReceived;
-            cmd.Parameters["@Notes"].Value = notes;
+            cmd.Parameters["@Notes"].Value = (object)notes ?? DBNull.Value;
             cmd.Parameters["@Unit"].Value = unit;
+            cmd.Parameters["@Category"].Value = (object)category ?? DBNull.Value;
 
 
             try
@@ -69,7 +72,8 @@ namespace DataAccessLayer
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/27/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public ReceivingRecord SelectReceivingRecord(int id)
         {
             ReceivingRecord receivingRecord = null;
@@ -96,7 +100,8 @@ namespace DataAccessLayer
                         ReceivingUserID = reader.GetString(4),
                         DateReceived = reader.GetDateTime(5),
                         Notes = reader.IsDBNull(6) ? null : reader.GetString(6),
-                        Unit = reader.GetString(7)
+                        Unit = reader.GetString(7),
+                        Category = reader.IsDBNull(8) ? null : reader.GetString(8)
                     };
                 }
             }
@@ -115,10 +120,11 @@ namespace DataAccessLayer
         /// Creator: Caspian Wilson
         /// Created: 02/27/2026   
         /// Summary: Method for obtaining all receiving records
-        /// Last Updated By: Caspian Wilson
-        /// Last Updated: 2/27/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 3/8/2026
+        /// What Was Changed: Added Category field
+        
+    /// </summary>
         public List<ReceivingRecord> SelectAllReceivingRecords()
         {
             List<ReceivingRecord> receivingRecords = new List<ReceivingRecord>();
@@ -140,13 +146,14 @@ namespace DataAccessLayer
                     s.DateReceived = reader.GetDateTime(5);
                     s.Notes = reader.IsDBNull(6) ? null : reader.GetString(6);
                     s.Unit = reader.GetString(7);
+                    s.Category = reader.IsDBNull(8) ? null : reader.GetString(8);
                     receivingRecords.Add(s);
                 }
                 ;
             }
             catch (Exception e)
             {
-                throw new Exception();
+                throw new Exception($"Error executing sp_select_all_receivingrecords: {e.Message}", e);
             }
             finally
             {
@@ -160,11 +167,12 @@ namespace DataAccessLayer
         /// Creator: Caspian Wilson
         /// Created: 02/27/2026   
         /// Summary: Method for updating receiving records.
-        /// Last Updated By: Caspian Wilson
-        /// Last Updated: 2/27/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        public int UpdateReceivingRecord(int receivingRecordID, int perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string notes, string unit)
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 3/8/2026
+        /// What Was Changed: Added Category field
+        
+    /// </summary>
+        public int UpdateReceivingRecord(int receivingRecordID, int? perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string? notes, string unit, string? category)
         {
             int result = 0;
 
@@ -180,15 +188,17 @@ namespace DataAccessLayer
             cmd.Parameters.Add("@DateReceived", SqlDbType.Date);
             cmd.Parameters.Add("@Notes", SqlDbType.NVarChar, 500);
             cmd.Parameters.Add("@Unit", SqlDbType.NVarChar, 50);
-
+            cmd.Parameters.Add("@Category", SqlDbType.NVarChar, 50);
+ 
             cmd.Parameters["@id"].Value = receivingRecordID;
-            cmd.Parameters["@PerishableBatchID"].Value = perishableBatchID;
-            cmd.Parameters["@ItemID"].Value = itemID;
-            cmd.Parameters["@DonorID"].Value = receivingUserID;
-            cmd.Parameters["@ReceivingUserID"].Value = donorID;
+            cmd.Parameters["@PerishableBatchID"].Value = (object)perishableBatchID ?? DBNull.Value;
+            cmd.Parameters["@ItemID"].Value = (object)itemID ?? DBNull.Value;
+            cmd.Parameters["@DonorID"].Value = donorID;           // FIXED SWAP
+            cmd.Parameters["@ReceivingUserID"].Value = receivingUserID; // FIXED SWAP
             cmd.Parameters["@DateReceived"].Value = dateReceived;
-            cmd.Parameters["@Notes"].Value = notes;
+            cmd.Parameters["@Notes"].Value = (object)notes ?? DBNull.Value;
             cmd.Parameters["@Unit"].Value = unit;
+            cmd.Parameters["@Category"].Value = (object)category ?? DBNull.Value;
 
 
             try

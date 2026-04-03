@@ -12,6 +12,7 @@ namespace LogicLayer
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public class DonationDropOffTimeManager : IDonationDropOffTimeManager
     {
@@ -24,7 +25,8 @@ namespace LogicLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public DonationDropOffTimeManager()
         {
             _accessor = new DataAccessLayer.DonationDropOffTimeAccessor();
@@ -37,7 +39,8 @@ namespace LogicLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public DonationDropOffTimeManager(IDonationDropOffTimeAccessor accessor)
         {
             _accessor = accessor;
@@ -50,7 +53,8 @@ namespace LogicLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<DonationDropOffTime> GetDropOffTimesByUser(string userID)
         {
             try
@@ -75,7 +79,8 @@ namespace LogicLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public DonationDropOffTime? GetDropOffTimeByID(string dropOffTimeID, string userID)
         {
             try
@@ -104,7 +109,8 @@ namespace LogicLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public DonationDropOffTime? GetDropOffTimeByDonationID(string donationID, string userID)
         {
             try
@@ -133,7 +139,8 @@ namespace LogicLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public bool UpdateDropOffTimeStatus(string dropOffTimeID, string userID, string status)
         {
             try
@@ -168,7 +175,8 @@ namespace LogicLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public bool DeleteDropOffTime(string dropOffTimeID, string userID)
         {
             try
@@ -211,7 +219,8 @@ namespace LogicLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public bool AddDropOffTime(DonationDropOffTime dropOffTime)
         {
             try

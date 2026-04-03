@@ -1,0 +1,275 @@
+@model CommunityResourceWeb.Models.DonationApprovalViewModel
+@{
+    ViewData["Title"] = "Donation Management";
+}
+
+<div class="page-header mb-4">
+    <div class="breadcrumb mb-2 small text-muted">
+        <span>Administration / Donation Management</span>
+    </div>
+    <h1 class="h3 fw-bold mb-1" style="color: var(--crs-dark); font-family: var(--font-heading);">Donation Review & Approval</h1>
+    <p class="text-muted small">Process incoming donations and handle rescheduled requests.</p>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3 border-0 shadow-sm mb-4 py-2 small" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close small" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 border-0 shadow-sm mb-4 py-2 small" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+        <button type="button" class="btn-close small" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card-header bg-white p-0 border-bottom">
+        <nav class="nav nav-tabs nav-fill" id="approvalTabs" role="tablist">
+            <button class="nav-link active py-3 fw-bold border-0 rounded-0" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button" role="tab" aria-selected="true">
+                <i class="bi bi-hourglass-split me-2"></i> Pending Approvals
+                <span class="badge bg-primary rounded-pill ms-2 small">@Model.PendingDonations.Count</span>
+            </button>
+            <button class="nav-link py-3 fw-bold border-0 rounded-0" id="paused-tab" data-bs-toggle="tab" data-bs-target="#paused" type="button" role="tab" aria-selected="false">
+                <i class="bi bi-pause-circle me-2"></i> Paused & Rescheduled
+                <span class="badge bg-secondary rounded-pill ms-2 small">@(Model.PausedDonations.Count + Model.RescheduledDonations.Count)</span>
+            </button>
+            <button class="nav-link py-3 fw-bold border-0 rounded-0" id="deactivation-tab" data-bs-toggle="tab" data-bs-target="#deactivation" type="button" role="tab" aria-selected="false">
+                <i class="bi bi-exclamation-triangle me-2"></i> Deactivation Requests
+                <span class="badge bg-warning text-dark rounded-pill ms-2 small">@Model.DeactivationRequests.Count</span>
+            </button>
+        </nav>
+    </div>
+    <div class="card-body p-0">
+        <div class="tab-content" id="myTabContent">
+            <!-- PENDING TAB -->
+            <div class="tab-pane fade show active" id="pending" role="tabpanel" aria-labelledby="pending-tab">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light-subtle">
+                            <tr class="small text-uppercase text-muted fw-bold">
+                                <th class="ps-4">ID</th>
+                                <th>Date</th>
+                                <th>Donor</th>
+                                <th>Description</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.PendingDonations.Any())
+                            {
+                                @foreach (var donation in Model.PendingDonations)
+                                {
+                                    <tr>
+                                        <td class="ps-4 font-monospace small">#@donation.DonationID</td>
+                                        <td class="small">@donation.DonationDate.ToShortDateString()</td>
+                                        <td>
+                                            <div class="fw-semibold">@donation.Email</div>
+                                        </td>
+                                        <td>
+                                            <div class="text-truncate" style="max-width: 300px;">@donation.DonationDescription</div>
+                                            <span class="badge bg-light text-dark border extra-small">@donation.HandoffType</span>
+                                        </td>
+                                        <td class="text-end pe-4">
+                                            <div class="d-flex justify-content-end gap-2">
+                                                <a asp-action="Details" asp-route-id="@donation.DonationID" class="btn btn-sm btn-light border rounded-3 px-2 py-1 small" title="View Detail">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <a asp-action="Edit" asp-route-id="@donation.DonationID" class="btn btn-sm btn-light border rounded-3 px-2 py-1 small" title="Edit Donation">
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </a>
+                                                <form asp-action="Approve" method="post" class="d-inline">
+                                                    <input type="hidden" name="id" value="@donation.DonationID" />
+                                                    <button type="submit" class="btn btn-sm btn-crs-primary px-3 rounded-3 small">Approve</button>
+                                                </form>
+                                                <form asp-action="Decline" method="post" class="d-inline">
+                                                    <input type="hidden" name="id" value="@donation.DonationID" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger px-3 rounded-3 small">Decline</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="py-5 text-center text-muted">
+                                        <i class="bi bi-cloud-check d-block mb-2 opacity-50" style="font-size: 2.5rem;"></i>
+                                        No pending donations at this time.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PAUSED/RESCHEDULED TAB -->
+            <div class="tab-pane fade" id="paused" role="tabpanel" aria-labelledby="paused-tab">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light-subtle">
+                            <tr class="small text-uppercase text-muted fw-bold">
+                                <th class="ps-4">ID</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Description</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var list = new List<DataDomain.Donation>();
+                                list.AddRange(Model.PausedDonations);
+                                list.AddRange(Model.RescheduledDonations);
+                            }
+                            @if (list.Any())
+                            {
+                                @foreach (var donation in list.OrderByDescending(d => d.DonationDate))
+                                {
+                                    <tr>
+                                        <td class="ps-4 font-monospace small">#@donation.DonationID</td>
+                                        <td class="small">@donation.DonationDate.ToShortDateString()</td>
+                                        <td>
+                                            <span class="badge @(donation.Status == "Paused" ? "bg-warning text-dark" : "bg-info text-white") rounded-pill small">
+                                                @donation.Status
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="text-truncate" style="max-width: 250px;">@donation.DonationDescription</div>
+                                            <div class="extra-small text-muted fst-italic">@donation.Notes</div>
+                                        </td>
+                                        <td class="text-end pe-4">
+                                            <div class="d-flex justify-content-end gap-2">
+                                                <a asp-action="Details" asp-route-id="@donation.DonationID" class="btn btn-sm btn-light border rounded-3 px-2 py-1 small" title="View Detail">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <a asp-action="Edit" asp-route-id="@donation.DonationID" class="btn btn-sm btn-light border rounded-3 px-2 py-1 small" title="Edit Donation">
+                                                    <i class="bi bi-pencil-fill"></i>
+                                                </a>
+                                                <form asp-action="Approve" method="post" class="d-inline">
+                                                    <input type="hidden" name="id" value="@donation.DonationID" />
+                                                    <button type="submit" class="btn btn-sm btn-crs-primary px-3 rounded-3 small">Quick Approve</button>
+                                                </form>
+                                                <form asp-action="Decline" method="post" class="d-inline">
+                                                    <input type="hidden" name="id" value="@donation.DonationID" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger px-3 rounded-3 small">Decline</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="py-5 text-center text-muted">
+                                        <i class="bi bi-calendar-check d-block mb-2 opacity-50" style="font-size: 2.5rem;"></i>
+                                        No paused or rescheduled donations.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- DEACTIVATION REQUESTS TAB -->
+            <div class="tab-pane fade" id="deactivation" role="tabpanel" aria-labelledby="deactivation-tab">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light-subtle">
+                            <tr class="small text-uppercase text-muted fw-bold">
+                                <th class="ps-4">Request ID</th>
+                                <th>Donation ID</th>
+                                <th>User</th>
+                                <th>Request Date</th>
+                                <th>Status</th>
+                                <th>Reason</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.DeactivationRequests.Any())
+                            {
+                                @foreach (var request in Model.DeactivationRequests.OrderByDescending(r => r.RequestDate))
+                                {
+                                    <tr>
+                                        <td class="ps-4 font-monospace small">#@request.DeactivationRequestID</td>
+                                        <td class="small">#@request.DonationID</td>
+                                        <td>
+                                            <div class="fw-semibold">@request.GivenName @request.FamilyName</div>
+                                            <div class="extra-small text-muted">@request.UserEmail</div>
+                                        </td>
+                                        <td class="small">@request.RequestDate.ToString("g")</td>
+                                        <td>
+                                            <span class="badge rounded-pill small @(request.Status == "Pending" ? "bg-warning text-dark" : request.Status == "Approved" ? "bg-success" : "bg-danger")">
+                                                @request.Status
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="text-truncate" style="max-width: 200px;">@request.RequestReason</div>
+                                        </td>
+                                        <td class="text-end pe-4">
+                                            @if (request.Status == "Pending")
+                                            {
+                                                <div class="d-flex justify-content-end gap-2">
+                                                    <form asp-action="ApproveDeactivation" method="post" class="d-inline">
+                                                        <input type="hidden" name="id" value="@request.DeactivationRequestID" />
+                                                        <button type="submit" class="btn btn-sm btn-crs-primary px-3 rounded-3 small">Approve</button>
+                                                    </form>
+                                                    <form asp-action="RejectDeactivation" method="post" class="d-inline">
+                                                        <input type="hidden" name="id" value="@request.DeactivationRequestID" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger px-3 rounded-3 small">Reject</button>
+                                                    </form>
+                                                </div>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="py-5 text-center text-muted">
+                                        <i class="bi bi-shield-check d-block mb-2 opacity-50" style="font-size: 2.5rem;"></i>
+                                        No deactivation requests at this time.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-crs-primary {
+        background-color: #4A90A4;
+        color: white;
+        border: none;
+    }
+    .btn-crs-primary:hover {
+        background-color: #3A7A94;
+        color: white;
+    }
+    .extra-small { font-size: 0.75rem; }
+    .bg-light-subtle { background-color: #f8f9fa; }
+    
+    .nav-tabs .nav-link {
+        color: #6c757d;
+        border-bottom: 2px solid transparent !important;
+    }
+    .nav-tabs .nav-link.active {
+        color: #4A90A4;
+        border-bottom-color: #4A90A4 !important;
+        background: transparent;
+    }
+</style>

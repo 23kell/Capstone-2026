@@ -12,6 +12,7 @@ namespace LogicLayerTests
     /// Last Updated By: Yahya Halim
     /// Last Updated: 02/14/2026
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     [TestClass]
     public class DonationDropOffTimeManagerTests
@@ -26,7 +27,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestInitialize]
         public void TestSetup()
         {
@@ -41,7 +43,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetDropOffTimesByUser_ValidUser_ReturnsList()
         {
@@ -79,7 +82,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetDropOffTimesByUser_NullUserID_ThrowsException()
         {
@@ -98,7 +102,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetDropOffTimesByUser_EmptyUserID_ThrowsException()
         {
@@ -117,7 +122,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetDropOffTimeByID_ValidIDAndUser_ReturnsDropOffTime()
         {
@@ -152,7 +158,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetDropOffTimeByID_InvalidID_ReturnsNull()
         {
@@ -174,7 +181,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestDeleteDropOffTime_ValidIDAndUser_ReturnsTrue()
         {
@@ -205,7 +213,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestDeleteDropOffTime_CompletedStatus_ThrowsException()
         {
@@ -236,7 +245,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestAddDropOffTime_ValidDropOffTime_ReturnsTrue()
         {
@@ -266,7 +276,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestAddDropOffTime_EndTimeBeforeStartTime_ThrowsException()
         {

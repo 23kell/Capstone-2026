@@ -256,48 +256,36 @@ namespace DataAccessLayer
         /// <summary>
         /// Creator: Cooper Wilson
         /// Created: 03/05/2026
-        /// Summary: Selects a donation request by its id including
-        ///          the donation request lines and pickup delivery details
-        /// Last Updated By: Cooper Wilson
-        /// Last Updated: 03/05/2026
-        /// What Was Changed: Initial Creation
+        /// Summary: Selects a donation request by its id using existing stored procedure
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Updated to use sp_select_donation_request_by_id from ViewRequestStatus.sql
         /// </summary>
         public DonationRequest SelectDonationRequestByID(int donationRequestID)
         {
-            DonationRequest request = new DonationRequest();
+            DonationRequest donationRequest = null;
 
             var conn = DBConnection.GetConnection();
-
-            var cmdText = "sp_select_donation_request_by_donationrequestid";
-
+            var cmdText = "sp_select_donation_request_by_id";
             var cmd = new SqlCommand(cmdText, conn);
-
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
-
-            cmd.Parameters.AddWithValue("DonationRequestID", donationRequestID);
+            cmd.Parameters.AddWithValue("@DonationRequestID", donationRequestID);
 
             try
             {
                 conn.Open();
-
                 var reader = cmd.ExecuteReader();
 
-                if (reader.HasRows)
+                if (reader.Read())
                 {
-                    while (reader.Read())
+                    donationRequest = new DonationRequest
                     {
-                        request.DonationRequestID = reader.GetInt32(0);
-                        request.UserID = reader.GetString(1);
-                        request.StreetAddress = reader.GetString(2);
-                        request.City = reader.GetString(3);
-                        request.State = reader.GetString(4);
-                        request.ZipCode = reader.GetString(5);
-                        request.StatusID = reader.GetString(6);
-                        request.PickupDeliveryDetailsID = reader.GetInt32(7);
-                        request.RequestDate = reader.GetDateTime(8);
-                        request.IsActive = reader.GetBoolean(9);
-                        request.RequestLines = SelectDonationRequestLines(reader.GetInt32(0));
-                    }
+                        DonationRequestID = (int)reader["DonationRequestID"],
+                        UserID = reader["UserID"].ToString(),
+                        StatusID = reader["StatusID"].ToString(),
+                        PickupDeliveryDetailsID = reader["PickupDeliveryDetailsID"] != DBNull.Value ? (int)reader["PickupDeliveryDetailsID"] : 0,
+                        RequestDate = (DateTime)reader["RequestDate"]
+                    };
                 }
             }
             catch (Exception ex)
@@ -310,7 +298,7 @@ namespace DataAccessLayer
                 conn.Close();
             }
 
-            return request;
+            return donationRequest;
         }
 
         /// <summary>

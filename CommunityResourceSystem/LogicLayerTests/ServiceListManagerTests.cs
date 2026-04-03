@@ -21,7 +21,8 @@ namespace LogicLayerTests;
 /// Last Updated By: Emilia Keller
 /// Last Updated: 02/05/2026
 /// What Was Changed: Added Tests for Get Active/Inactive ServiceLists
-/// </summary>
+
+    /// </summary>
 public class ServiceListManagerTests
 {
     ServiceListManager _serviceListManager = null;

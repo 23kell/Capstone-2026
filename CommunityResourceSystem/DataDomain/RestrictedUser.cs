@@ -9,6 +9,7 @@ namespace DataDomain
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public class RestrictedUser
     {
@@ -29,7 +30,8 @@ namespace DataDomain
 
         /// <summary>
         /// Gets the current status of the restriction
-        /// </summary>
+        
+    /// </summary>
         public string Status
         {
             get
@@ -43,7 +45,8 @@ namespace DataDomain
 
         /// <summary>
         /// Gets the full name of the user (GivenName + FamilyName)
-        /// </summary>
+        
+    /// </summary>
         public string FullName => string.IsNullOrEmpty(GivenName) && string.IsNullOrEmpty(FamilyName) 
             ? "Unknown" 
             : $"{GivenName} {FamilyName}".Trim();

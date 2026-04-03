@@ -22,11 +22,6 @@ sqlcmd -S localhost -E -i EdwardMcKeown\announcement_subscription_sample_data.sq
 REM Edward M DB Additions: CRS-SYS-103 User Settings - Latest 2026-03-28
 sqlcmd -S localhost -E -i EdwardMcKeown\user_settings_db.sql
 
-REM Hunter Jordan DB Additions: Latest 2026-01-23
-sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
-sqlcmd -S localhost -E -i HunterJordan/add_values.sql
-sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
-
 REM Gabe Dillon DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
 
@@ -43,6 +38,14 @@ sqlcmd -S localhost -E -i YahyaHalim\Donation.sql
 sqlcmd -S localhost -E -i YahyaHalim\RestrictedUser.sql
 sqlcmd -S localhost -E -i YahyaHalim\NotificationCenter.sql
 sqlcmd -S localhost -E -i YahyaHalim\UpdateDonationHandoffType.sql
+sqlcmd -S localhost -E -i YahyaHalim\PauseRescheduleDonation.sql
+sqlcmd -S localhost -E -i YahyaHalim\DonationReceipt.sql
+sqlcmd -S localhost -E -i YahyaHalim\ViewRequestStatus.sql
+sqlcmd -S localhost -E -i YahyaHalim\DonationDrive.sql
+sqlcmd -S localhost -E -i YahyaHalim\DonationRequirements.sql
+sqlcmd -S localhost -E -i YahyaHalim\AdminDonationDeactivation.sql
+
+
 
 REM Lawson DB Additions: Latest 2026-02-08
 sqlcmd -S localhost -E -i LawsonBrandenburg\LawsonTableBuildFiles.sql
@@ -53,6 +56,11 @@ sqlcmd -S localhost -E -i CameronBredberg\course.sql
 
 REM Robert DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i RobertBiggart\RBAnnouncementsCommunityDB.sql
+
+REM Hunter Jordan DB Additions: Latest 2026-01-23
+sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
+sqlcmd -S localhost -E -i HunterJordan/add_values.sql
+sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
 
 REM Celeste B DB Additions: Latest 2026-02-06
 sqlcmd -S localhost -E -i CelesteBrammer\create_account_db.sql
@@ -70,10 +78,8 @@ REM Ryan VandenBerg DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -E -i RyanVandenBerg\sponsor.sql
 
 REM Cooper Wilson DB Additions: Latest 2026-02-13
-sqlcmd -S localhost -E -i CooperWilson\user_SP.sql
-sqlcmd -S localhost -E -i CooperWilson\meeting_SP.sql
-sqlcmd -S localhost -E -i CooperWilson\donation_request_SP.sql
-
+sqlcmd -S localhost -E -i CooperWilson\userSP.sql
+sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
 
 
 REM Luke Hackman DB Additions: Latest 2026-02-18
@@ -92,6 +98,7 @@ sqlcmd -S localhost -E -i AsleHagen\ViewInventory.sql
 REM Caspian Wilson DB Additions: Latest 2026-02-12
 sqlcmd -S localhost -E -i CaspianWilson\Perishable_Batch_DB.sql
 sqlcmd -S localhost -E -i CaspianWilson\Receiving_Record_DB.sql
+
 
 REM Abe Kidane DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql

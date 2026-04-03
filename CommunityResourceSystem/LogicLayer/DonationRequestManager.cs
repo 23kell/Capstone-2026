@@ -16,8 +16,9 @@ namespace LogicLayer
     /// Summary: Manages all donation request business logic, communicating
     ///          between the presentation layer and the data access layer.
     /// Last Updated By: Ethan Thompson
-    /// Last Updated: 03/06/2026
-    /// What Was Changed: Added methods to deactivate and retrieve donation requests for viewing
+    /// Last Updated: 02/26/2026
+    /// What Was Changed: Initial Creation
+    
     /// </summary>
     public class DonationRequestManager : IDonationRequestManager
     {
@@ -31,7 +32,8 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public DonationRequestManager()
         {
             _donationRequestAccessor = new DonationRequestAccessor();
@@ -45,7 +47,8 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationRequestAccessor">The accessor to use for data access</param>
         public DonationRequestManager(IDonationRequestAccessor donationRequestAccessor)
         {
@@ -53,6 +56,7 @@ namespace LogicLayer
         }
 
         /// <summary>
+
         /// Creator: Cooper Wilson
         /// Created: 03/05/2026
         /// Summary: Deactivates a donation request
@@ -151,6 +155,7 @@ namespace LogicLayer
             return detail;
         }
 
+
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
         /// Summary: Validates inputs and inserts a new donation request header.
@@ -159,7 +164,8 @@ namespace LogicLayer
         /// Last Updated By: Mohmed Ahmed
         /// Last Updated: 03/04/2026
         /// What Was Changed: Added corresponding header and validations for fields to match IDonationRequestManager changes.
-        /// </summary>
+        
+    /// </summary>
         public int InsertDonationRequest(string userID, string streetAddress, string city,
             string state, string zipCode, string statusID, int pickupDeliveryDetailsID,
             bool isActive = true)
@@ -228,7 +234,8 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int InsertDonationRequestLine(int donationRequestID, string itemID, int quantity,
             bool perishable, string statusID)
         {
@@ -279,7 +286,8 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<DonationRequest> GetDonationRequestsByUser(string userID)
         {
             var donationRequests = new List<DonationRequest>();
@@ -313,7 +321,8 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<DonationRequestLine> GetDonationRequestLinesByRequestID(int donationRequestID)
         {
             var lines = new List<DonationRequestLine>();
@@ -345,7 +354,8 @@ namespace LogicLayer
         /// Last Updated By: Mohmed Ahmed
         /// Last Updated: 03/04/2026
         /// Changes: GetAllDonationRequests Initial creation.
-        /// </summary>
+        
+    /// </summary>
         public List<DonationRequest> GetAllDonationRequests()
         {
             List<DonationRequest> requests = new List<DonationRequest>();
@@ -367,6 +377,7 @@ namespace LogicLayer
         }
 
         /// <summary>
+
         /// Creator: Cooper Wilson
         /// Created: 03/26/2026
         /// Summary: Updates a donation request, checking to make sure the data hasn't been 
