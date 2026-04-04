@@ -1,4 +1,4 @@
-﻿@*
+@*
     Creator:        Edward McKeown
     Created:        03/06/2026
     Summary:        Shared layout for the CRS ASP.NET Core MVC web application.
@@ -258,10 +258,15 @@
             <!-- ── Community ───────────────────────────────────────────────── -->
             <span class="nav-section-label">Community</span>
 
-            <span class="sidebar-link sidebar-link-soon">
+            <a asp-controller="Donation" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Donations" ? "active" : "")">
                 <i class="bi bi-gift"></i> Donations
-                <span class="soon-badge">Coming Soon</span>
-            </span>
+            </a>
+
+            <a asp-controller="WhereToDonate" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WhereToDonate" ? "active" : "")">
+                <i class="bi bi-geo-alt"></i> Where to Donate
+            </a>
 
             <span class="sidebar-link sidebar-link-soon">
                 <i class="bi bi-hand-thumbs-up"></i> Volunteering
@@ -338,6 +343,11 @@
                 <a asp-controller="Admin" asp-action="Bans"
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AdminBans" ? "active" : "")">
                     <i class="bi bi-slash-circle"></i> Bans &amp; Restrictions
+                </a>
+
+                <a asp-controller="Donation" asp-action="Approval"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "DonationApproval" ? "active" : "")">
+                    <i class="bi bi-shield-check"></i> Donation Approval
                 </a>
             }
         </nav>
