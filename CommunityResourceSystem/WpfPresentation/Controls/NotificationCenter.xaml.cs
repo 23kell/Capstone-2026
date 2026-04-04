@@ -324,7 +324,7 @@ namespace WpfPresentation.Controls
             {
                 var accessor = new DonationAccessor();
                 var notificationManager = new NotificationManager();
-                var donationManager = new DonationManager(accessor, notificationManager);
+                var donationManager = new DonationManager();
                 if (donationManager.CompleteDonation(donationID))
                 {
                     MessageBox.Show("Donation marked as complete!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);

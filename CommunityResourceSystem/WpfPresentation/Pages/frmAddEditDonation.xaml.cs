@@ -62,7 +62,7 @@ namespace WpfPresentation.Pages
                 InitializeComponent();
                 var accessor = new DonationAccessor();
                 var notificationManager = new NotificationManager();
-                _donationManager = new DonationManager(accessor, notificationManager);
+                _donationManager = new DonationManager();
                 _serviceProviderManager = new ServiceProviderManager();
                 _isAddMode = true;
                 LoadUsers();
@@ -132,7 +132,7 @@ namespace WpfPresentation.Pages
                 InitializeComponent();
                 var accessor = new DonationAccessor();
                 var notificationManager = new NotificationManager();
-                _donationManager = new DonationManager(accessor, notificationManager);
+                _donationManager = new DonationManager();
                 _serviceProviderManager = new ServiceProviderManager();
                 _existingDonation = existingDonation;
                 _isAddMode = false;

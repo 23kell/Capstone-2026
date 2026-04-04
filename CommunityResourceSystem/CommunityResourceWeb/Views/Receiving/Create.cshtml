@@ -109,7 +109,6 @@
                                 <span class="input-group-text bg-light text-primary"><i class="bi bi-tag-fill"></i></span>
                                 <input asp-for="Category" id="CategoryInput" class="form-control" placeholder="Select a tag below or type custom..." />
                             </div>
-                            <span asp-validation-for="Category" class="text-danger small"></span>
                             
                             <div class="mt-2">
                                 <p class="text-muted small mb-2"><i class="bi bi-lightning-fill text-warning"></i> Quick Tags:</p>
@@ -159,16 +158,6 @@
         document.querySelectorAll('.tag-btn').forEach(button => {
             button.addEventListener('click', function() {
                 document.getElementById('CategoryInput').value = this.getAttribute('data-tag');
-                // Remove active state from all tag buttons
-                document.querySelectorAll('.tag-btn').forEach(b => {
-                    b.classList.remove('active');
-                    b.style.fontWeight = 'normal';
-                    b.style.boxShadow = 'none';
-                });
-                // Highlight the selected tag button
-                this.classList.add('active');
-                this.style.fontWeight = 'bold';
-                this.style.boxShadow = '0 0 0 2px ' + getComputedStyle(this).borderColor;
             });
         });
     </script>

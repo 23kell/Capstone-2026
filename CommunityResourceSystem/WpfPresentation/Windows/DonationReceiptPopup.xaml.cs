@@ -26,7 +26,7 @@ namespace WpfPresentation.Windows
         public DonationReceiptPopup(string donationID)
         {
             InitializeComponent();
-            _donationManager = new DonationManager(new DataAccessLayer.DonationAccessor(), new NotificationManager());
+            _donationManager = new DonationManager();
             
             LoadReceiptData(donationID);
         }

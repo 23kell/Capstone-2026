@@ -14,8 +14,6 @@
 
 using LogicLayer;
 using LogicLayerInterfaces;
-using DataAccessLayer;
-using DataAccessInterfaces;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace CommunityResourceWeb
@@ -55,30 +53,16 @@ namespace CommunityResourceWeb
                     options.Cookie.SameSite = SameSiteMode.Lax;
                 });
 
-            // ── CRS Data Access Layer Services ───────────────────────────────
-            builder.Services.AddScoped<IUserAccessor, UserAccessor>();
-            builder.Services.AddScoped<IServiceProviderAccessor, ServiceProviderAccessor>();
-            builder.Services.AddScoped<IWalkInPeriodAccessor, WalkInPeriodAccessor>();
-            builder.Services.AddScoped<IDonationAccessor, DonationAccessor>();
-            builder.Services.AddScoped<IRestrictedUserAccessor, RestrictedUserAccessor>();
-            builder.Services.AddScoped<IReceivingRecordAccessor, ReceivingRecordAccessor>();
-            builder.Services.AddScoped<INotificationAccessor, NotificationAccessor>();
-            builder.Services.AddScoped<IBatchAccessor, BatchAccessor>();
-            builder.Services.AddScoped<IItemAccessor, ItemAccessor>();
-            builder.Services.AddScoped<IDonationDriveAccessor, DonationDriveAccessor>();
-
             // ── CRS Logic Layer Services ──────────────────────────────────────
             builder.Services.AddScoped<IUserManager, UserManager>();
             builder.Services.AddScoped<IServiceProviderManager, ServiceProviderManager>();
             builder.Services.AddScoped<IWalkInPeriodManager, WalkInPeriodManager>();
-
             builder.Services.AddScoped<IRoleManager, RoleManager>();
             builder.Services.AddScoped<IDependencyGroupManager, DependencyGroupManager>();
             builder.Services.AddScoped<IVolunteerManager, VolunteerManager>();
             builder.Services.AddScoped<IRequestManager, RequestManager>();
             builder.Services.AddScoped<IServiceListManager, ServiceListManager>();
             builder.Services.AddScoped<IReferralManager, ReferralManager>();
-            builder.Services.AddScoped<IRoleManager, RoleManager>();
             builder.Services.AddScoped<IAnnouncementSubscriptionManager, AnnouncementSubscriptionManager>();
             builder.Services.AddScoped<IResourceUpdateManager, ResourceUpdateManager>();
             builder.Services.AddScoped<IEventManager, EventManager>();
@@ -87,15 +71,11 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IShipperManager, ShipperManager>();
             builder.Services.AddScoped<IUserSettingsManager, UserSettingsManager>();
             builder.Services.AddScoped<IItemManager, ItemManager>();
-
             builder.Services.AddScoped<IDonationManager, DonationManager>();
             builder.Services.AddScoped<IRestrictedUserManager, RestrictedUserManager>();
             builder.Services.AddScoped<IReceivingRecordManager, ReceivingRecordManager>();
             builder.Services.AddScoped<INotificationManager, NotificationManager>();
             builder.Services.AddScoped<IBatchManager, BatchManager>();
-            builder.Services.AddScoped<IItemManager, ItemManager>();
-            builder.Services.AddScoped<IDonationDriveManager, DonationDriveManager>();
-            builder.Services.AddScoped<IRoleManager, RoleManager>();
 
 
             // ─────────────────────────────────────────────────────────────────

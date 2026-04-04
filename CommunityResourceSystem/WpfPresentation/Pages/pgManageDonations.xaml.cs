@@ -44,7 +44,7 @@ namespace WpfPresentation.Pages
 
                 var accessor = new DonationAccessor();
                 var notificationManager = new NotificationManager();
-                _donationManager = new DonationManager(accessor, notificationManager);
+                _donationManager = new DonationManager();
                 _serviceProviderManager = new ServiceProviderManager();
 
                 InitializeComponent();

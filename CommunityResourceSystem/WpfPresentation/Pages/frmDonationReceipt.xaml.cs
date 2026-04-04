@@ -42,7 +42,7 @@ namespace WpfPresentation.Pages
             try
             {
                 InitializeComponent();
-                _donationManager = new DonationManager(new DataAccessLayer.DonationAccessor(), new NotificationManager());
+                _donationManager = new DonationManager();
                 _notificationManager = new NotificationManager();
                 _userReceipts = new List<DonationReceipt>();
 
@@ -70,7 +70,7 @@ namespace WpfPresentation.Pages
             {
                 InitializeComponent();
                 _parent = parent;
-                _donationManager = new DonationManager(new DataAccessLayer.DonationAccessor(), new NotificationManager());
+                _donationManager = new DonationManager();
                 _notificationManager = new NotificationManager();
                 _userReceipts = new List<DonationReceipt>();
 
@@ -100,7 +100,7 @@ namespace WpfPresentation.Pages
                 InitializeComponent();
                 _parent = parent;
                 _targetDonationID = donationID;
-                _donationManager = new DonationManager(new DataAccessLayer.DonationAccessor(), new NotificationManager());
+                _donationManager = new DonationManager();
                 _notificationManager = new NotificationManager();
                 _userReceipts = new List<DonationReceipt>();
 

@@ -1,4 +1,4 @@
-@model CommunityResourceWeb.Models.CreateDonationViewModel
+@model CommunityResourceWeb.Models.DonationCreateViewModel
 @{
     ViewData["Title"] = "New Donation";
 }
@@ -26,32 +26,9 @@
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4 rounded-3 border-0"></div>
                     
                     <div class="row g-4 mb-4">
-                        <!-- Item Name -->
-                        <div class="col-md-8">
-                            <label asp-for="ItemName" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Item Name</label>
-                            <input asp-for="ItemName" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" placeholder="e.g., Canned Beans, Blankets, Clothing" />
-                            <span asp-validation-for="ItemName" class="text-danger x-small mt-1 d-block"></span>
-                        </div>
-
-                        <!-- Quantity -->
-                        <div class="col-md-4">
-                            <label asp-for="Quantity" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Quantity</label>
-                            <div class="input-group">
-                                <button type="button" class="btn btn-outline-secondary" onclick="decreaseQty()">-</button>
-                                <input asp-for="Quantity" type="number" class="form-control text-center border-0 bg-light rounded-0 shadow-none focus-ring" min="1" />
-                                <button type="button" class="btn btn-outline-secondary" onclick="increaseQty()">+</button>
-                            </div>
-                            <span asp-validation-for="Quantity" class="text-danger x-small mt-1 d-block"></span>
-                        </div>
-
-                        <!-- Perishable Checkbox -->
                         <div class="col-12">
-                            <div class="form-check">
-                                <input asp-for="IsPerishable" class="form-check-input shadow-none" type="checkbox" id="IsPerishable">
-                                <label asp-for="IsPerishable" class="form-check-label small fw-semibold text-muted ms-2">
-                                    Contains Perishable Items (e.g., food, medications)
-                                </label>
-                            </div>
+                            <label class="form-label small fw-bold text-uppercase tracking-wider text-muted">User</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 px-3 text-muted" value="John Smith" readonly />
                         </div>
 
                         <!-- Service Provider / Facility -->
@@ -73,18 +50,19 @@
                             <span asp-validation-for="ProviderID" class="text-danger x-small mt-1 d-block"></span>
                         </div>
 
-                        <!-- Donation Description -->
-                        <div class="col-12">
-                            <label asp-for="Description" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Donation Description</label>
-                            <textarea asp-for="Description" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" rows="3" placeholder="Please describe what you are donating (e.g., 5 cans of canned beans, 2 blankets, children's clothing, etc.)"></textarea>
-                            <span asp-validation-for="Description" class="text-danger x-small mt-1 d-block"></span>
-                        </div>
+                        <!-- Item Name & Quantity -->
+                        <div class="col-md-8">
+                            <label asp-for="ItemName" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Item Name</label>
+                            <input asp-for="ItemName" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" placeholder="e.g. Canned Beans, Blankets..." />
+                            <span asp-validation-for="ItemName" class="text-danger x-small mt-1 d-block"></span>
 
-                        <!-- Donation Date -->
-                        <div class="col-md-6">
-                            <label asp-for="DonationDate" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Donation Date</label>
-                            <input asp-for="DonationDate" type="date" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" />
-                            <span asp-validation-for="DonationDate" class="text-danger x-small mt-1 d-block"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Quantity" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Quantity</label>
+                            <div class="input-group">
+                                <input asp-for="Quantity" type="number" class="form-control border-0 bg-light py-2 px-3 rounded-start-3 shadow-none focus-ring" min="1" />
+                            </div>
+                            <span asp-validation-for="Quantity" class="text-danger x-small mt-1 d-block"></span>
                         </div>
 
                         <!-- Delivery Type -->
@@ -109,6 +87,16 @@
                             <label class="form-label small fw-bold text-uppercase tracking-wider text-muted">Summary Preview</label>
                             <textarea id="summaryPreview" class="form-control bg-light border-0 py-2 px-3 text-muted rounded-3" rows="2" readonly style="font-style: italic;"></textarea>
                         </div>
+
+                        <!-- Perishable Checkbox -->
+                        <div class="col-12 mt-2">
+                            <div class="form-check">
+                                <input asp-for="IsPerishable" class="form-check-input shadow-none" type="checkbox" id="chkPerishable">
+                                <label asp-for="IsPerishable" class="form-check-label small fw-semibold text-muted ms-2">
+                                    Contains Perishable Items
+                                </label>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Actions -->
@@ -125,40 +113,20 @@
 </div>
 
 <script>
-    function increaseQty() {
-        const qtyInput = document.getElementById('Quantity');
-        let currentVal = parseInt(qtyInput.value) || 0;
-        if (currentVal < 9999) {
-            qtyInput.value = currentVal + 1;
-            updateSummary();
-        }
-    }
-
-    function decreaseQty() {
-        const qtyInput = document.getElementById('Quantity');
-        let currentVal = parseInt(qtyInput.value) || 0;
-        if (currentVal > 1) {
-            qtyInput.value = currentVal - 1;
-            updateSummary();
-        }
-    }
-
     document.addEventListener('DOMContentLoaded', function() {
         const itemName = document.getElementById('ItemName');
         const quantity = document.getElementById('Quantity');
-        const donationDate = document.getElementById('DonationDate');
         const handoffType = document.getElementById('HandoffType');
         const notes = document.getElementById('Notes');
         const summaryPreview = document.getElementById('summaryPreview');
 
         function updateSummary() {
-            const item = itemName.value.trim() || 'items';
             const qty = quantity.value || '0';
-            const date = donationDate.value ? new Date(donationDate.value).toLocaleDateString() : 'pending date';
-            const type = handoffType.options[handoffType.selectedIndex].text.split(' ')[0];
+            const item = itemName.value.trim() || 'items';
+            const type = handoffType.options[handoffType.selectedIndex].text.split(' ')[0]; // Just 'Drop-off' or 'Pick-up'
             const noteText = notes.value.trim();
 
-            let summary = `${qty} ${item} scheduled for ${date} via ${type}`;
+            let summary = `${qty} ${item} scheduled for ${type}`;
             if (noteText) {
                 summary += `\nNotes: ${noteText}`;
             }
@@ -167,11 +135,10 @@
 
         itemName.addEventListener('input', updateSummary);
         quantity.addEventListener('input', updateSummary);
-        donationDate.addEventListener('change', updateSummary);
         handoffType.addEventListener('change', updateSummary);
         notes.addEventListener('input', updateSummary);
 
-        updateSummary();
+        updateSummary(); // Initial run
     });
 </script>
 

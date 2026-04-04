@@ -1,6 +1,7 @@
-@model CommunityResourceWeb.Models.DonationDetailViewModel
+@model DataDomain.DonationDetail
 @{
     ViewData["Title"] = "Donation Details";
+    var donation = Model.Donation;
 }
 
 <div class="page-header d-flex justify-content-between align-items-center mb-4">
@@ -8,18 +9,14 @@
         <div class="breadcrumb mb-1">
             <a asp-action="Index" class="text-decoration-none text-muted small">My Donations</a> <span class="mx-2 text-muted small">/</span> <span class="small fw-bold">Details</span>
         </div>
-        <h1 class="page-title h3 fw-bold mb-0" style="color: var(--crs-dark); font-family: var(--font-heading);">Donation @Model.Donation.DonationID</h1>
-        <p class="page-subtitle text-muted small mb-0">Submitted on @Model.Donation.DonationDate.ToLongDateString()</p>
+        <h1 class="page-title h3 fw-bold mb-0" style="color: var(--crs-dark); font-family: var(--font-heading);">Donation @donation.DonationID</h1>
+        <p class="page-subtitle text-muted small mb-0">Submitted on @donation.DonationDate.ToLongDateString()</p>
     </div>
-    @if (Model.Donation.Active && (Model.Donation.Status == "Pending" || Model.Donation.Status == "Paused" || Model.Donation.Status == "Rescheduled"))
+    @if (donation.Status == "Pending" || donation.Status == "Paused" || donation.Status == "Rescheduled")
     {
-        <a asp-action="Edit" asp-route-id="@Model.Donation.DonationID" class="btn btn-sm px-3 rounded-3 fw-bold text-white shadow-sm" style="background: #4A90A4;">
+        <a asp-action="Edit" asp-route-id="@donation.DonationID" class="btn btn-sm px-3 rounded-3 fw-bold text-white shadow-sm" style="background: #4A90A4;">
             <i class="bi bi-pencil-square me-2"></i> Edit Donation
         </a>
-    }
-    @if (!Model.Donation.Active)
-    {
-        <span class="badge bg-danger fs-6"><i class="bi bi-x-circle me-1"></i> Deactivated</span>
     }
 </div>
 
@@ -29,21 +26,19 @@
         <div class="crs-card shadow-sm mb-4">
             <div class="crs-card-header bg-light">
                 <i class="bi bi-info-circle me-2"></i> Overview
-                <span class="badge rounded-pill ms-auto 
-                    @(Model.Donation.Active ? (
-                        Model.Donation.Status == "Approved" ? "bg-success" : 
-                        Model.Donation.Status == "Pending" ? "bg-warning text-dark" : 
-                        Model.Donation.Status == "Declined" ? "bg-danger" : 
-                        Model.Donation.Status == "Paused" ? "bg-secondary" : "bg-info"
-                    ) : "bg-dark")">
-                    @(Model.Donation.Active ? Model.Donation.Status : "Inactive")
+                <span class="badge rounded-pill ms-auto
+                    @(donation.Status == "Approved" ? "bg-success" :
+                                            donation.Status == "Pending" ? "bg-warning text-dark" :
+                                            donation.Status == "Declined" ? "bg-danger" :
+                                            donation.Status == "Paused" ? "bg-secondary" : "bg-info")">
+                    @donation.Status
                 </span>
             </div>
             <div class="crs-card-body">
                 <div class="row align-items-center">
                     <div class="col-md-7 mb-3 mb-md-0">
                         <label class="form-label fw-bold text-muted small text-uppercase">Description</label>
-                        <p class="fs-5 mb-0">@Model.Donation.DonationDescription</p>
+                        <p class="fs-5 mb-0">@donation.DonationDescription</p>
                     </div>
                     <div class="col-md-5">
                         <div class="d-flex flex-column gap-3 border-start ps-4">
@@ -53,7 +48,7 @@
                             </div>
                             <div>
                                 <label class="form-label fw-bold text-muted small text-uppercase mb-1">Handoff Method</label>
-                                <div><i class="bi @(Model.Donation.HandoffType == "Pick-up" ? "bi-truck" : "bi-box-seam") me-2 text-primary"></i> @Model.Donation.HandoffType</div>
+                                <div><i class="bi @(donation.HandoffType == "Pick-up" ? "bi-truck" : "bi-box-seam") me-2 text-primary"></i> @donation.HandoffType</div>
                             </div>
                         </div>
                     </div>
@@ -65,7 +60,7 @@
         <div class="crs-card shadow-sm mb-4">
             <div class="crs-card-header">
                 <i class="bi bi-list-ul me-2"></i> Items Included
-                <span class="ms-auto text-muted small">@(Model.DonationLines?.Count() ?? 0) items total</span>
+                <span class="ms-auto text-muted small">@Model.TotalItemCount units total</span>
             </div>
             <div class="crs-card-body p-0">
                 <div class="table-responsive">
@@ -87,15 +82,22 @@
                                         <td class="ps-4">@line.LineDescription</td>
                                         <td>@line.ItemQuantity</td>
                                         <td>
-                                            @if (line.Perishable) { <span class="badge bg-warning-subtle text-warning-emphasis">Perishable</span> }
-                                            else { <span class="badge bg-light text-dark">Stable</span> }
+                                            @if (line.Perishable)
+                                            {
+                                                <span class="badge bg-warning-subtle text-warning-emphasis">Perishable</span>
+                                            }
+                                            else
+                                            {
+
+                                                <span class="badge bg-light text-dark">Stable</span>
+                                            }
                                         </td>
-                                        <td class="text-end pe-4">$@(line.ItemQuantity * 10).00</td>
+                                        <td class="text-end pe-4 text-muted fw-mono">$@(line.ItemQuantity * 10).00</td>
                                     </tr>
                                 }
                                 <tr class="bg-light-subtle fw-bold">
                                     <td colspan="3" class="ps-4">Estimated Total Value</td>
-                                    <td class="text-end pe-4">$@((Model.DonationLines?.Sum(l => l.ItemQuantity) ?? 0) * 10).00</td>
+                                    <td class="text-end pe-4">$@Model.TotalValue.00</td>
                                 </tr>
                             }
                             else
@@ -114,7 +116,7 @@
     <!-- Sidebar Actions -->
     <div class="col-lg-4">
         <!-- Status Specific Actions -->
-        @if (Model.Donation.Active && (Model.Donation.Status == "Pending" || Model.Donation.Status == "Approved"))
+        @if (donation.Status == "Pending" || donation.Status == "Approved")
         {
             <div class="crs-card shadow-sm mb-4 border-primary border-opacity-25 bg-primary bg-opacity-10">
                 <div class="crs-card-header bg-transparent">
@@ -126,7 +128,7 @@
                         <button class="btn btn-sm btn-crs-primary" data-bs-toggle="modal" data-bs-target="#rescheduleModal">
                             <i class="bi bi-calendar-event me-2"></i> Reschedule
                         </button>
-                        @if (Model.Donation.Status != "Paused")
+                        @if (donation.Status != "Paused")
                         {
                             <button class="btn btn-sm btn-crs-outline" data-bs-toggle="modal" data-bs-target="#pauseModal">
                                 <i class="bi bi-pause-circle me-2"></i> Pause Donation
@@ -142,14 +144,14 @@
                 </div>
             </div>
 
-            @if (Model.Donation.Status == "Approved")
+            @if (donation.Status == "Approved")
             {
                 <div class="crs-card shadow-sm mb-4 border-info border-opacity-25 bg-info bg-opacity-10">
                     <div class="crs-card-header bg-transparent">
                         <i class="bi bi-check2-square me-2 text-info"></i> Delivery Status
                     </div>
                     <div class="crs-card-body">
-                        <p class="small text-muted mb-3">Has this donation been @(Model.Donation.HandoffType == "Pick-up" ? "picked up" : "delivered")?</p>
+                        <p class="small text-muted mb-3">Has this donation been @(donation.HandoffType == "Pick-up" ? "picked up" : "delivered")?</p>
                         <button class="btn btn-sm btn-info w-100 text-white fw-bold" data-bs-toggle="modal" data-bs-target="#completeModal">
                             Mark as Completed
                         </button>
@@ -158,16 +160,16 @@
             }
         }
 
-        @if (Model.Donation.Status == "Completed" || Model.Donation.Status == "Approved")
+        @if (donation.Status == "Completed" || donation.Status == "Approved")
         {
             <div class="crs-card shadow-sm mb-4 border-success border-opacity-25 bg-success bg-opacity-10">
                 <div class="crs-card-header bg-transparent">
-                    <i class="bi bi-receipt me-2 text-success"></i> Receipt
+                    <i class="bi bi-receipt-cutoff me-2 text-success"></i> Documents
                 </div>
                 <div class="crs-card-body">
-                    <p class="small text-muted mb-3">View or download your donation receipt for tax purposes.</p>
-                    <a asp-action="Receipt" asp-route-id="@Model.Donation.DonationID" class="btn btn-sm btn-success w-100 text-white fw-bold">
-                        <i class="bi bi-file-earmark-text me-2"></i> View Receipt
+                    <p class="small text-muted mb-3">Download your official tax-deductible donation receipt for your records.</p>
+                    <a asp-action="Receipt" asp-route-id="@donation.DonationID" class="btn btn-sm btn-success w-100">
+                        <i class="bi bi-download me-2"></i> View Tax Receipt
                     </a>
                 </div>
             </div>
@@ -178,10 +180,10 @@
                 <i class="bi bi-chat-dots me-2"></i> Admin Notes
             </div>
             <div class="crs-card-body">
-                @if (!string.IsNullOrEmpty(Model.Donation.Notes))
+                @if (!string.IsNullOrEmpty(donation.Notes))
                 {
                     <blockquote class="blockquote small mb-0">
-                        <p class="mb-0 italic">"@Model.Donation.Notes"</p>
+                        <p class="mb-0 italic">"@donation.Notes"</p>
                         <footer class="blockquote-footer mt-1 small">Facility Manager</footer>
                     </blockquote>
                 }
@@ -204,10 +206,10 @@
             </div>
             <form asp-action="Reschedule" method="post">
                 <div class="modal-body">
-                    <input type="hidden" name="donationID" value="@Model.Donation.DonationID" />
+                    <input type="hidden" name="donationID" value="@donation.DonationID" />
                     <div class="mb-3">
                         <label class="form-label fw-bold">Current Date</label>
-                        <input type="text" class="form-control bg-light" value="@Model.Donation.DonationDate.ToShortDateString()" readonly />
+                        <input type="text" class="form-control bg-light" value="@donation.DonationDate.ToShortDateString()" readonly />
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-bold">New Scheduled Date</label>
@@ -237,7 +239,7 @@
             </div>
             <form asp-action="Pause" method="post">
                 <div class="modal-body">
-                    <input type="hidden" name="donationID" value="@Model.Donation.DonationID" />
+                    <input type="hidden" name="donationID" value="@donation.DonationID" />
                     <div class="alert alert-info small d-flex align-items-center gap-2">
                         <i class="bi bi-info-circle-fill"></i>
                         <span>Pausing will put your donation on hold. You can resume it later when you're ready.</span>
@@ -265,15 +267,15 @@
             </div>
             <form asp-action="Complete" method="post">
                 <div class="modal-body text-center py-4">
-                    <input type="hidden" name="id" value="@Model.Donation.DonationID" />
+                    <input type="hidden" name="id" value="@donation.DonationID" />
                     <div class="mb-3">
-                        <i class="bi @(Model.Donation.HandoffType == "Pick-up" ? "bi-truck" : "bi-box-seam") text-info" style="font-size: 3rem;"></i>
+                        <i class="bi @(donation.HandoffType == "Pick-up" ? "bi-truck" : "bi-box-seam") text-info" style="font-size: 3rem;"></i>
                     </div>
                     <h5 class="fw-bold mb-2">Confirm Delivery</h5>
                     <p class="text-muted">
-                        @(Model.Donation.HandoffType == "Pick-up" 
-                            ? "Did someone from our team pick up your donation items?" 
-                            : "Did you drop off your donation at our facility?")
+                        @(donation.HandoffType == "Pick-up"
+                                                ? "Did someone from our team pick up your donation items?"
+                                                : "Did you drop off your donation at our facility?")
                     </p>
                 </div>
                 <div class="modal-footer border-0 pb-4 justify-content-center">
@@ -295,13 +297,13 @@
             </div>
             <form asp-action="Resume" method="post">
                 <div class="modal-body text-center py-4">
-                    <input type="hidden" name="donationID" value="@Model.Donation.DonationID" />
+                    <input type="hidden" name="donationID" value="@donation.DonationID" />
                     <div class="mb-3">
                         <i class="bi bi-arrow-repeat text-success" style="font-size: 3rem;"></i>
                     </div>
                     <h5 class="fw-bold mb-2">Ready to Resume?</h5>
                     <p class="text-muted">
-                        This will set your donation status back to <strong>Pending</strong>. 
+                        This will set your donation status back to <strong>Pending</strong>.
                         A manager will review any changes you made.
                     </p>
                     <div class="text-start mt-3">
@@ -317,119 +319,3 @@
         </div>
     </div>
 </div>
-
-@section Scripts {
-    <script>
-        // Handle pause form submission via AJAX
-        document.querySelector('#pauseModal form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const submitBtn = this.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-            
-            // Show loading state
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Pausing...';
-            
-            fetch('/Donation/Pause', {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    // Close modal
-                    const modal = bootstrap.Modal.getInstance(document.getElementById('pauseModal'));
-                    modal.hide();
-                    
-                    // Show success notification
-                    showNotification(data.message || 'Donation paused successfully!', 'success');
-                    
-                    // Reload page after a short delay to show updated status
-                    setTimeout(() => location.reload(), 1500);
-                } else {
-                    showNotification(data.message || 'Error pausing donation', 'error');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                showNotification('Error pausing donation', 'error');
-            })
-            .finally(() => {
-                // Reset button
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
-            });
-        });
-        
-        // Handle resume form submission via AJAX
-        document.querySelector('#resumeModal form')?.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const submitBtn = this.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-            
-            // Show loading state
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Resuming...';
-            
-            fetch('/Donation/Resume', {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    // Close modal
-                    const modal = bootstrap.Modal.getInstance(document.getElementById('resumeModal'));
-                    modal.hide();
-                    
-                    // Show success notification
-                    showNotification(data.message || 'Donation resumed successfully!', 'success');
-                    
-                    // Reload page after a short delay to show updated status
-                    setTimeout(() => location.reload(), 1500);
-                } else {
-                    showNotification(data.message || 'Error resuming donation', 'error');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                showNotification('Error resuming donation', 'error');
-            })
-            .finally(() => {
-                // Reset button
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
-            });
-        });
-        
-        function showNotification(message, type) {
-            const alertDiv = document.createElement('div');
-            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
-            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 1050; min-width: 300px;';
-            alertDiv.innerHTML = `
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                <i class="bi bi-${type === 'success' ? 'check-circle' : 'exclamation-triangle'} me-2"></i>
-                ${message}
-            `;
-            
-            document.body.appendChild(alertDiv);
-            
-            // Auto-remove after 5 seconds
-            setTimeout(() => {
-                if (alertDiv.parentNode) {
-                    alertDiv.parentNode.removeChild(alertDiv);
-                }
-            }, 5000);
-        }
-    </script>
-}

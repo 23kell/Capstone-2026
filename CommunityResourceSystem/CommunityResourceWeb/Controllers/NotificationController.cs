@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace CommunityResourceWeb.Controllers
 {
-    [Authorize]
+    //[Authorize]
     public class NotificationController : Controller
     {
         private readonly INotificationManager _notificationManager;
@@ -18,7 +18,7 @@ namespace CommunityResourceWeb.Controllers
         public IActionResult Index()
         {
             ViewData["ActivePage"] = "Notifications";
-            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "11111111-1111-1111-1111-111111111111";
+            var userId = User.Identity?.Name ?? "11111111-1111-1111-1111-111111111111";
             var notifications = _notificationManager.GetUserNotifications(userId);
             return View(notifications);
         }
@@ -43,7 +43,7 @@ namespace CommunityResourceWeb.Controllers
         [HttpGet]
         public IActionResult GetRecent()
         {
-            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "11111111-1111-1111-1111-111111111111";
+            var userId = User.Identity?.Name ?? "11111111-1111-1111-1111-111111111111";
             var notifications = _notificationManager.GetUserNotifications(userId)
                 .OrderByDescending(n => n.CreatedAt)
                 .Take(5)
