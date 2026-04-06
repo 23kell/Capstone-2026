@@ -1,0 +1,76 @@
+﻿<!--
+    Creator:        Edward McKeown
+    Created:        03/28/2026
+    Summary:        Dark theme resource dictionary for CRS-SYS-103 WPF dark mode.
+                    REVISED: Uses softer dark values that keep contrast readable
+                    against the hardcoded colors in ModernNavButton style (#E8F4F8
+                    background, dark text) and sidebar Expander text (inherited
+                    dark foreground). The nav buttons and sidebar sections are NOT
+                    patched with DynamicResource — they retain their hardcoded
+                    light colors. The chrome areas (header, menu bar, status bar,
+                    account panel) go fully dark. The nav button bar and sidebar
+                    use a mid-tone dark so the light buttons remain legible.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/28/2026
+    What Was Changed: Revised dark palette to fix unreadable nav buttons and
+                      sidebar text. Header/status bar fully dark; nav bar and
+                      sidebar use mid-tone so hardcoded light button colors
+                      remain readable against the background.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ── Font size (same scale as LightTheme — theme swap preserves size) -->
+    <sys:Double x:Key="CrsBaseFontSize">13.0</sys:Double>
+
+    <!-- ── Primary palette (teal kept for brand identity) ────────────── -->
+    <SolidColorBrush x:Key="CrsPrimaryBrush"          Color="#4A90A4"/>
+    <SolidColorBrush x:Key="CrsPrimaryDarkBrush"      Color="#2C5F6F"/>
+    <SolidColorBrush x:Key="CrsPrimaryLightBrush"     Color="#3A7A8E"/>
+    <SolidColorBrush x:Key="CrsAccentBrush"           Color="#1E3A4A"/>
+
+    <!-- ── Header (top title bar) — fully dark ───────────────────────── -->
+    <SolidColorBrush x:Key="HeaderBackgroundBrush"    Color="#1B2A35"/>
+    <SolidColorBrush x:Key="HeaderBorderBrush"        Color="#0F1A22"/>
+    <SolidColorBrush x:Key="HeaderForegroundBrush"    Color="#E0E8EE"/>
+
+    <!-- ── Account panel (top-right) — dark to match header ─────────── -->
+    <SolidColorBrush x:Key="AccountPanelBrush"        Color="#243040"/>
+    <SolidColorBrush x:Key="AccountLabelForeground"   Color="#B8DAE5"/>
+
+    <!-- ── Nav button bar — mid-tone dark so #E8F4F8 buttons are legible -->
+    <!-- The ModernNavButton style has hardcoded Background="#E8F4F8"     -->
+    <!-- and dark text. Using a mid-tone (#2E3D4A) keeps those light      -->
+    <!-- buttons clearly visible against the bar background.              -->
+    <SolidColorBrush x:Key="NavBarBackgroundBrush"    Color="#2E3D4A"/>
+    <SolidColorBrush x:Key="NavBarBorderBrush"        Color="#1B2A35"/>
+
+    <!-- Nav button style colors — not directly used by DynamicResource  -->
+    <!-- but defined here for reference / future full theme support       -->
+    <SolidColorBrush x:Key="NavButtonBackgroundBrush" Color="#E8F4F8"/>
+    <SolidColorBrush x:Key="NavButtonBorderBrush"     Color="#4A90A4"/>
+    <SolidColorBrush x:Key="NavButtonForegroundBrush" Color="#2C3E50"/>
+
+    <!-- ── Sidebar — mid-tone dark so white Expander text is readable ── -->
+    <!-- Sidebar Expander text inherits from Window foreground (dark).    -->
+    <!-- Using a lighter dark (#3A4A58) keeps that inherited text visible.-->
+    <SolidColorBrush x:Key="SidebarBackgroundBrush"   Color="#2A3844"/>
+    <SolidColorBrush x:Key="SidebarBorderBrush"       Color="#1B2A35"/>
+    <SolidColorBrush x:Key="SidebarForegroundBrush"   Color="#C8D8E4"/>
+
+    <!-- ── Status bar — fully dark ──────────────────────────────────── -->
+    <SolidColorBrush x:Key="StatusBarBackgroundBrush" Color="#161D24"/>
+    <SolidColorBrush x:Key="StatusBarBorderBrush"     Color="#0F1A22"/>
+    <SolidColorBrush x:Key="StatusBarForegroundBrush" Color="#8A9AA6"/>
+
+    <!-- ── Menu bar — dark but not black so menu items are readable ──── -->
+    <SolidColorBrush x:Key="MenuBarBackgroundBrush"   Color="#1B2A35"/>
+    <SolidColorBrush x:Key="MenuBarForegroundBrush"   Color="#8A9AA6"/>
+    <SolidColorBrush x:Key="WindowBackgroundBrush"    Color="#1B2A35"/>
+
+    <!-- ── Search box ───────────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="SearchInputBorderBrush"   Color="#4A90A4"/>
+    <SolidColorBrush x:Key="SearchButtonBrush"        Color="#3A7A8E"/>
+
+</ResourceDictionary>

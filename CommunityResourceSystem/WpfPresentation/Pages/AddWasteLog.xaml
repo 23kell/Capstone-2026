@@ -16,7 +16,7 @@
       mc:Ignorable="d" 
       d:DesignHeight="485" d:DesignWidth="850"
       MaxHeight="485" MaxWidth="850"
-      Title="Feature Name"
+      Title="Create Wastelog"
       Background="White">
 
     <Grid>

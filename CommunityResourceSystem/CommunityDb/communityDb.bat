@@ -19,7 +19,8 @@ sqlcmd -S localhost -E -i EdwardMcKeown\referral_select_SPs.sql
 sqlcmd -S localhost -E -i EdwardMcKeown\role_select_all_SP.sql
 sqlcmd -S localhost -E -i EdwardMcKeown\announcement_subscription_db.sql
 sqlcmd -S localhost -E -i EdwardMcKeown\announcement_subscription_sample_data.sql
-
+REM Edward M DB Additions: CRS-SYS-103 User Settings - Latest 2026-03-28
+sqlcmd -S localhost -E -i EdwardMcKeown\user_settings_db.sql
 
 REM Hunter Jordan DB Additions: Latest 2026-01-23
 sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
@@ -81,6 +82,8 @@ sqlcmd -S localhost -E -i LukeH_Database\password_reset_token.sql
 
 REM Camren Munn DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql
+sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-ShipToInfo.sql
+
 
 
 REM Asle Hagen DB Additions: Latest 2026-02-20

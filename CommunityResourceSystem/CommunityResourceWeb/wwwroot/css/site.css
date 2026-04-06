@@ -1,4 +1,4 @@
-/*
+﻿/*
     Creator:        Edward McKeown
     Created:        03/08/2026
     Summary:        Global stylesheet for the CRS ASP.NET Core MVC web application.
@@ -286,6 +286,28 @@ a {
     line-height: 1.6;
 }
 
+/* Coming-soon sidebar links — not clickable, visually dimmed */
+.sidebar-link-soon {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+    text-decoration: none;
+}
+
+    .sidebar-link-soon .soon-badge {
+        margin-left: auto;
+        background: #6c757d;
+        color: white;
+        font-size: 9px;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 10px;
+        line-height: 1.6;
+        white-space: nowrap;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+    }
+
 /* ??? Main Content ????????????????????????????????????????????????????????? */
 #content-wrapper {
     margin-top: var(--topbar-height);
@@ -480,3 +502,426 @@ a {
             white-space: nowrap;
         }
 }
+
+/*
+    Creator:        Edward McKeown
+    Created:        03/28/2026
+    Summary:        Additions to site.css for CRS-SYS-103 User Settings.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/28/2026
+    What Was Changed: v3 — Fixed feature page card content readability in dark mode.
+                      Root cause: Bootstrap hardcodes color on .card-body, .card-title,
+                      p, small, and other elements to #212529 via its own CSS reset.
+                      Our card background goes dark but text inherits Bootstrap's
+                      hardcoded dark value, making it invisible on the dark card.
+                      Fix: Explicitly override all common text elements inside cards
+                      and the content wrapper to use var(--crs-text) in dark mode.
+*/
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FONT SIZE SCALING  (CRS-SYS-103)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+html[data-font-size="small"] {
+    font-size: 12px;
+}
+
+html[data-font-size="large"] {
+    font-size: 16px;
+}
+
+    html[data-font-size="small"] body,
+    html[data-font-size="large"] body {
+        font-size: inherit;
+    }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK THEME  (CRS-SYS-103 — Beta)
+
+   DESIGN RULE: Do NOT override --crs-dark. It is used as the topbar
+   background (background: var(--crs-dark)) and must stay #2C3E50.
+   Use --crs-text for content text colour instead.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+html[data-theme="dark"] {
+    --crs-bg: #1A1D23;
+    --crs-white: #23272F;
+    --crs-muted: #9EAAB5;
+    --crs-border: #2E333C;
+    --crs-accent: #1E3A4A;
+    --crs-primary-light: #2A5568;
+    --crs-text: #E8EDF2; /* text colour — NOT overriding --crs-dark */
+}
+
+    /* ── Topbar: search input border only ───────────────────────────────────── */
+    html[data-theme="dark"] #topbar .topbar-search .input-group {
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    html[data-theme="dark"] #topbar .topbar-search input {
+        color: white;
+    }
+
+    /* ── Body + content wrapper ─────────────────────────────────────────────── */
+    html[data-theme="dark"] body {
+        background-color: var(--crs-bg);
+        color: var(--crs-text);
+    }
+
+    html[data-theme="dark"] #content-wrapper {
+        background: var(--crs-bg);
+    }
+
+    html[data-theme="dark"] #page-content {
+        background: var(--crs-bg);
+        color: var(--crs-text);
+    }
+
+    /* ── Page header ─────────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .page-title,
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] h3,
+    html[data-theme="dark"] h4,
+    html[data-theme="dark"] h5,
+    html[data-theme="dark"] h6 {
+        color: var(--crs-text);
+    }
+
+    html[data-theme="dark"] .page-subtitle {
+        color: var(--crs-muted);
+    }
+
+    /* ── Sidebar ─────────────────────────────────────────────────────────────── */
+    html[data-theme="dark"] #sidebar {
+        background: var(--crs-white);
+        border-right-color: var(--crs-border);
+    }
+
+    html[data-theme="dark"] .sidebar-link {
+        color: var(--crs-muted);
+    }
+
+        html[data-theme="dark"] .sidebar-link:hover {
+            background: var(--crs-accent);
+            color: #B8DAE5;
+        }
+
+        html[data-theme="dark"] .sidebar-link.active {
+            background: #1E3A4A;
+            color: #4A90A4;
+        }
+
+    html[data-theme="dark"] .sidebar-link-soon {
+        opacity: 0.35;
+    }
+
+        html[data-theme="dark"] .sidebar-link-soon .soon-badge {
+            background: #495057;
+        }
+
+    html[data-theme="dark"] .nav-section-label {
+        color: #5A6A78;
+    }
+
+    /* ── Cards — background ─────────────────────────────────────────────────── */
+    html[data-theme="dark"] .card {
+        background: var(--crs-white);
+        border-color: var(--crs-border);
+    }
+
+    html[data-theme="dark"] .card-header {
+        background: #1E2530;
+        border-bottom-color: var(--crs-border);
+    }
+
+    html[data-theme="dark"] .card-footer {
+        background: #1E2530;
+        border-top-color: var(--crs-border);
+    }
+
+    /* ── Cards — ALL text content (fixes Bootstrap hardcoded #212529) ─────────
+   Bootstrap sets color on .card, p, small, h*, li etc. to #212529 via
+   its own CSS. We must override every text-bearing element inside cards
+   and the content area so they use our light text colour in dark mode.    */
+
+    html[data-theme="dark"] .card,
+    html[data-theme="dark"] .card-body,
+    html[data-theme="dark"] .card-header,
+    html[data-theme="dark"] .card-footer,
+    html[data-theme="dark"] .card-title,
+    html[data-theme="dark"] .card-subtitle,
+    html[data-theme="dark"] .card-text {
+        color: var(--crs-text);
+    }
+
+    /* Paragraphs and spans inside content wrapper */
+    html[data-theme="dark"] #page-content p,
+    html[data-theme="dark"] #page-content span:not(.badge):not(.btn):not([class*="text-"]),
+    html[data-theme="dark"] #page-content label,
+    html[data-theme="dark"] #page-content li,
+    html[data-theme="dark"] #page-content dt,
+    html[data-theme="dark"] #page-content dd,
+    html[data-theme="dark"] #page-content small,
+    html[data-theme="dark"] #page-content .small {
+        color: var(--crs-text);
+    }
+
+    /* Links inside content (not buttons) */
+    html[data-theme="dark"] #page-content a:not(.btn):not(.sidebar-link) {
+        color: #5AB8D0;
+    }
+
+        html[data-theme="dark"] #page-content a:not(.btn):not(.sidebar-link):hover {
+            color: #7DCCE0;
+        }
+
+    /* ── Filter bars and search inputs on feature pages ─────────────────────── */
+    html[data-theme="dark"] .filter-bar,
+    html[data-theme="dark"] .filter-bar label,
+    html[data-theme="dark"] .filter-bar span {
+        color: var(--crs-text);
+    }
+
+    /* ── Breadcrumb ──────────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .breadcrumb-item,
+    html[data-theme="dark"] .breadcrumb-item a,
+    html[data-theme="dark"] .breadcrumb-item.active {
+        color: var(--crs-muted);
+    }
+
+        html[data-theme="dark"] .breadcrumb-item + .breadcrumb-item::before {
+            color: var(--crs-muted);
+        }
+
+    /* ── Form controls ───────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .form-control,
+    html[data-theme="dark"] .form-select,
+    html[data-theme="dark"] .input-group-text {
+        background-color: #2A2F3A;
+        border-color: var(--crs-border);
+        color: var(--crs-text);
+    }
+
+        html[data-theme="dark"] .form-control:focus,
+        html[data-theme="dark"] .form-select:focus {
+            background-color: #2A2F3A;
+            border-color: var(--crs-primary);
+            color: var(--crs-text);
+            box-shadow: 0 0 0 0.2rem rgba(74, 144, 164, 0.25);
+        }
+
+        html[data-theme="dark"] .form-control::placeholder {
+            color: var(--crs-muted);
+        }
+
+    html[data-theme="dark"] .form-check-label {
+        color: var(--crs-text);
+    }
+
+    html[data-theme="dark"] .form-label {
+        color: var(--crs-text);
+    }
+
+    /* ── Tables ─────────────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .table {
+        color: var(--crs-text);
+        border-color: var(--crs-border);
+        --bs-table-bg: var(--crs-white);
+        --bs-table-striped-bg: #2A2F3A;
+        --bs-table-hover-bg: #1E3A4A;
+    }
+
+        html[data-theme="dark"] .table th,
+        html[data-theme="dark"] .table td {
+            border-color: var(--crs-border);
+            color: var(--crs-text);
+        }
+
+        html[data-theme="dark"] .table thead th {
+            background: #1E2530;
+            color: var(--crs-text);
+        }
+
+    /* ── Badges (in cards / service type pills) ──────────────────────────────── */
+    html[data-theme="dark"] .badge.bg-light {
+        background-color: #2A2F3A !important;
+        color: var(--crs-text) !important;
+    }
+
+    /* Service type coloured pills — keep their colours but ensure text is readable */
+    html[data-theme="dark"] .badge {
+        opacity: 0.92;
+    }
+
+    /* ── Dropdown menus ──────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .dropdown-menu {
+        background: var(--crs-white);
+        border-color: var(--crs-border);
+    }
+
+    html[data-theme="dark"] .dropdown-item {
+        color: var(--crs-text);
+    }
+
+        html[data-theme="dark"] .dropdown-item:hover {
+            background: var(--crs-accent);
+            color: #B8DAE5;
+        }
+
+    html[data-theme="dark"] .dropdown-divider {
+        border-color: var(--crs-border);
+    }
+
+    /* ── Text utilities ──────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .text-muted {
+        color: #7A8A96 !important;
+    }
+
+    html[data-theme="dark"] .text-dark {
+        color: var(--crs-text) !important;
+    }
+
+    html[data-theme="dark"] .text-body {
+        color: var(--crs-text) !important;
+    }
+
+    /* ── Borders ─────────────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .border,
+    html[data-theme="dark"] .border-top,
+    html[data-theme="dark"] .border-bottom,
+    html[data-theme="dark"] .border-start,
+    html[data-theme="dark"] .border-end {
+        border-color: var(--crs-border) !important;
+    }
+
+    /* ── Horizontal rules ────────────────────────────────────────────────────── */
+    html[data-theme="dark"] hr {
+        border-color: var(--crs-border);
+    }
+
+    /* ── Footer ──────────────────────────────────────────────────────────────── */
+    html[data-theme="dark"] #page-footer {
+        background: var(--crs-white);
+        border-top-color: var(--crs-border);
+        color: var(--crs-muted);
+    }
+
+        html[data-theme="dark"] #page-footer a {
+            color: var(--crs-primary);
+        }
+
+    /* ── Alerts ──────────────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .alert-success {
+        background-color: #1A3A2A;
+        border-color: #2D6A4F;
+        color: #74C69D;
+    }
+
+    html[data-theme="dark"] .alert-danger {
+        background-color: #3A1A1A;
+        border-color: #6A2D2D;
+        color: #E07070;
+    }
+
+    html[data-theme="dark"] .alert-info {
+        background-color: #1A2E3A;
+        border-color: #2D4A6A;
+        color: #70A8E0;
+    }
+
+    html[data-theme="dark"] .alert-warning {
+        background-color: #3A2E1A;
+        border-color: #6A5A2D;
+        color: #E0C070;
+    }
+
+    /*
+    CRS-SYS-103 — Additional dark mode overrides
+
+    These fix the Featured Services page and any other pages that use
+    the .crs-card pattern with inline color:#555 on <p> elements.
+    The root cause is that inline style="color:#555" beats all CSS class
+    rules regardless of specificity — but I fixed Home/Index.cshtml and
+    ServiceProvider/Index.cshtml directly. These CSS rules handle
+    pages we cannot edit (other developers' views) by targeting
+    common patterns at a high enough specificity.
+*/
+
+    /* ── .crs-card paragraph text — fixes pages using color:#555 pattern ─────
+   We can't override inline styles with CSS classes. This rule targets
+   paragraphs directly inside .crs-card that DON'T already have a
+   class applied (the pattern used by other developers' quick-action cards).
+   The !important is necessary only here because inline styles require it.  */
+    html[data-theme="dark"] .crs-card p,
+    html[data-theme="dark"] .crs-card span:not(.badge):not([style*="color:var"]) {
+        color: var(--crs-text) !important;
+    }
+
+    /* ── .crs-card-body text ────────────────────────────────────────────────── */
+    html[data-theme="dark"] .crs-card-body {
+        color: var(--crs-text);
+    }
+
+    /* ── Filter bars on other pages (Featured Services uses inline bg:white) ── */
+    html[data-theme="dark"] [style*="background:white"],
+    html[data-theme="dark"] [style*="background: white"] {
+        background: var(--crs-white) !important;
+    }
+
+    /* ── Generic white backgrounds on bordered boxes ─────────────────────────
+   Catches filter bars / search boxes that use background:white inline     */
+    html[data-theme="dark"] .border.rounded,
+    html[data-theme="dark"] [class*="rounded"][style*="border"] {
+        background: var(--crs-white);
+    }
+
+    /* ── Featured Services specific — the teal header section ────────────────
+   The teal card header is intentional (brand colour) — keep it.
+   Only fix the white card area below it.                                  */
+    html[data-theme="dark"] .service-list-card,
+    html[data-theme="dark"] .featured-card {
+        background: var(--crs-white);
+        color: var(--crs-text);
+        border-color: var(--crs-border);
+    }
+
+    /* ── Pagination ──────────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .page-item .page-link {
+        background-color: var(--crs-white);
+        border-color: var(--crs-border);
+        color: var(--crs-primary);
+    }
+
+    html[data-theme="dark"] .page-item.active .page-link {
+        background-color: var(--crs-primary);
+        border-color: var(--crs-primary);
+        color: white;
+    }
+
+    html[data-theme="dark"] .page-item.disabled .page-link {
+        background-color: var(--crs-white);
+        border-color: var(--crs-border);
+        color: var(--crs-muted);
+    }
+
+    /* ── List groups ─────────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .list-group-item {
+        background-color: var(--crs-white);
+        border-color: var(--crs-border);
+        color: var(--crs-text);
+    }
+
+    /* ── Modals ──────────────────────────────────────────────────────────────── */
+    html[data-theme="dark"] .modal-content {
+        background-color: var(--crs-white);
+        border-color: var(--crs-border);
+        color: var(--crs-text);
+    }
+
+    html[data-theme="dark"] .modal-header,
+    html[data-theme="dark"] .modal-footer {
+        border-color: var(--crs-border);
+    }

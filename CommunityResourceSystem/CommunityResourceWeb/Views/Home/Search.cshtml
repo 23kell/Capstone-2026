@@ -1,0 +1,171 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/28/2026
+    Summary:        Global site search results page (CRS-SYS-101).
+    Last Updated By: Edward McKeown
+    Last Updated:    03/28/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.SearchResultsViewModel
+
+@{
+    ViewData["Title"] = string.IsNullOrWhiteSpace(Model.Query)
+        ? "Search"
+        : $"Search: {Model.Query}";
+    ViewData["ActivePage"] = "Search";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">
+            <i class="bi bi-search me-2"></i>Search Results
+        </h1>
+        @if (!string.IsNullOrWhiteSpace(Model.Query))
+        {
+            <p class="page-subtitle">
+                Results for <strong>"@Model.Query"</strong>
+            </p>
+        }
+    </div>
+</div>
+
+@* ── Inline refinement search bar ── *@
+<div class="card mb-4">
+    <div class="card-body py-3">
+        <form asp-controller="Home" asp-action="Search" method="get"
+              class="d-flex gap-2">
+            <input type="search" name="q" value="@Model.Query"
+                   class="form-control"
+                   placeholder="Search service providers, resources…"
+                   autocomplete="off" autofocus />
+            <button type="submit" class="btn btn-crs-primary px-4">
+                <i class="bi bi-search me-1"></i>Search
+            </button>
+        </form>
+    </div>
+</div>
+
+@* ── Empty-query state (q was blank on GET) ── *@
+@if (string.IsNullOrWhiteSpace(Model.Query))
+{
+    <div class="text-center py-5">
+        <i class="bi bi-search"
+           style="font-size:3rem; color:var(--crs-primary); opacity:.4;"></i>
+        <h3 class="mt-3">Start your search</h3>
+        <p class="text-muted">
+            Type a name, service type, or city above to find service providers
+            and resources across the CRS system.
+        </p>
+    </div>
+}
+@* ── No-results state ── *@
+else if (Model.HasNoResults)
+{
+    <div class="text-center py-5">
+        <i class="bi bi-binoculars"
+           style="font-size:3rem; color:var(--crs-primary); opacity:.4;"></i>
+        <h3 class="mt-3">No results found</h3>
+        <p class="text-muted">
+            No matches for <strong>"@Model.Query"</strong>.
+            Try a broader term or check your spelling.
+        </p>
+        <div class="mt-3 d-flex gap-2 justify-content-center flex-wrap">
+            <a asp-controller="ServiceProvider" asp-action="Index"
+               class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-building-check me-1"></i>Browse Service Providers
+            </a>
+            <a asp-controller="WalkInPublic" asp-action="Index"
+               class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-door-open me-1"></i>Walk-In Services
+            </a>
+            <a asp-controller="ServiceList" asp-action="Index"
+               class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-star me-1"></i>Featured Services
+            </a>
+        </div>
+    </div>
+}
+@* ── Results ── *@
+else
+{
+    <div class="mb-3 text-muted small">
+        Found <strong>@Model.Results.Count</strong>
+        result@(Model.Results.Count == 1 ? "" : "s")
+    </div>
+
+    @foreach (var group in Model.GroupedResults)
+    {
+            var groupIcon = group.Key switch
+            {
+                "Service Provider" => "bi-building-check",
+                "Walk-In Service"  => "bi-door-open",
+                "Featured Service" => "bi-star",
+                _                  => "bi-grid"
+            };
+
+        <div class="mb-5">
+            <h5 class="d-flex align-items-center gap-2 mb-3 pb-2"
+                style="border-bottom:2px solid var(--crs-primary-light);">
+                <i class="bi @groupIcon" style="color:var(--crs-primary);"></i>
+                @group.Key
+                <span class="badge rounded-pill ms-1"
+                      style="background:var(--crs-primary-light);
+                             color:var(--crs-primary);
+                             font-size:12px;">
+                    @group.Count()
+                </span>
+            </h5>
+
+            <div class="row g-3">
+                @foreach (var item in group)
+                {
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="flex-shrink-0"
+                                         style="width:42px;height:42px;
+                                                border-radius:8px;
+                                                background:var(--crs-primary-light);
+                                                display:flex;align-items:center;
+                                                justify-content:center;">
+                                        <i class="bi @item.IconClass"
+                                           style="color:var(--crs-primary);
+                                                  font-size:18px;"></i>
+                                    </div>
+                                    <div class="flex-grow-1 min-width-0">
+                                        <h6 class="card-title mb-1 text-truncate"
+                                            title="@item.Title">
+                                            @item.Title
+                                        </h6>
+                                        @if (!string.IsNullOrWhiteSpace(item.Subtitle))
+                                        {
+                                            <p class="card-text text-muted small mb-1 text-truncate">
+                                                @item.Subtitle
+                                            </p>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(item.Detail))
+                                        {
+                                            <p class="card-text small text-muted mb-0">
+                                                <i class="bi bi-geo-alt-fill me-1"
+                                                   style="color:var(--crs-primary);"></i>
+                                                @item.Detail
+                                            </p>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-top-0 pt-0 pb-3">
+                                <a href="@item.Url"
+                                   class="btn btn-sm btn-outline-primary w-100">
+                                    View Details
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}

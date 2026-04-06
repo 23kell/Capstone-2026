@@ -222,6 +222,8 @@ else
                 <a asp-action="FeaturedDetail"
                    asp-controller="ServiceList"
                    asp-route-id="@card.ServiceListID"
+                   asp-route-searchText="@Model.SearchText"
+                   asp-route-locationFilter="@Model.LocationFilter"
                    class="text-decoration-none">
                     <div class="fs-service-card">
                         <div class="svc-name">@card.ServiceName</div>

@@ -1,0 +1,692 @@
+@*
+    Creator:        Gabriel Dillon
+    Created:        04/03/2026
+    Summary:        Displays a list of all dependency groups in the system. Selecting a group shows its 
+                    details and the users associated with it. Admins can activate or deactivate groups from this page.
+    Last Updated By: Gabriel Dillon
+    Last Updated:    04/03/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model IEnumerable<DataDomain.DependencyGroup>
+
+@{
+    ViewData["Title"] = "Modify Dependency Groups";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .dep-group-container {
+        font-family: inherit;
+    }
+    .dep-group-header {
+        background-color: #4A90A4;
+        padding: 10px 15px;
+        margin-bottom: 20px;
+    }
+    .dep-group-header h2 {
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        margin: 0;
+    }
+    .dep-group-content {
+        border: 1px solid #CCCCCC;
+        margin: 10px 0;
+        padding: 15px;
+        background-color: white;
+        display: flex;
+        gap: 20px;
+    }
+    
+    /* Left Panel */
+    .left-panel {
+        flex: 1;
+        border: 1px solid #4A90A4;
+        display: flex;
+        flex-direction: column;
+    }
+    .panel-header {
+        background-color: #4A90A4;
+        color: white;
+        font-weight: bold;
+        padding: 10px;
+        text-align: center;
+    }
+    .radio-container {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 500px;
+        overflow-y: auto;
+    }
+    .radio-container input[type="radio"] {
+        display: none;
+    }
+
+    .radio-container input[type="radio"]:checked + .dep-radio-btn {
+        background-color: #DCDCDC;
+        border-color: #B0B0B0;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+        font-weight: bold;
+    }
+    .dep-radio-btn {
+        display: block;
+        padding: 8px 10px;
+        border: 1px solid #CCCCCC;
+        background-color: #F0F0F0;
+        text-align: center;
+        cursor: pointer;
+        border-radius: 3px;
+        font-size: 14px;
+        user-select: none;
+        margin: 0;
+    }
+    .radio-container input[type="radio"]:checked + .dep-radio-btn {
+        background-color: #DCDCDC;
+        border-color: #B0B0B0;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+        font-weight: bold;
+    }
+    .dep-radio-btn:hover {
+        background-color: #E8E8E8;
+    }
+    
+    /* Right Panel Layout */
+    .right-panel {
+        flex: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .info-box {
+        border: 1px solid #4A90A4;
+    }
+    .info-content {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .desc-box, .status-box {
+        border: 1px solid #4A90A4;
+        padding: 10px;
+        text-align: center;
+    }
+    .button-group {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .action-btn {
+        padding: 8px 20px;
+        background-color: #e0e0e0;
+        border: 1px solid black;
+        cursor: pointer;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+    .action-btn:hover {
+        background-color: #d0d0d0;
+    }
+
+    /* Users Data Table */
+    .users-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    .users-table th {
+        background-color: #EEEEEE;
+        border-bottom: 2px solid #CCCCCC;
+    }
+    .users-table th, .users-table td {
+        padding: 10px;
+        border: 1px solid #DDDDDD;
+        text-align: left;
+    }
+    .users-table tr:nth-child(even) {
+        background-color: #F9F9F9;
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+    }
+
+    .modal-box {
+        background: white;
+        border: 2px solid #4A90A4;
+        width: 300px;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        background-color: #4A90A4;
+        color: white;
+        padding: 10px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .modal-body {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: space-around;
+        padding: 10px;
+    }
+</style>
+
+<div class="dep-group-container">
+    <!-- Header Section -->
+    <div class="dep-group-header">
+        <h2>Modify Dependency Groups</h2>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="dep-group-content">
+        
+        <!-- Left Column: Dependency Groups List -->
+        <div class="left-panel">
+            <div class="panel-header">Dependency Groups:</div>
+            <div class="radio-container">
+
+            </div>
+        </div>
+
+        <!-- Right Column: Info and Users Data Grid -->
+        <div class="right-panel">
+            
+            <!-- Dependency Group Modifier Panel -->
+            <div class="info-box">
+                <div class="panel-header" id="txt_dependencyGroupModifierHeader">Modify Dependency Group: Family</div>
+                <div class="info-content">
+                    <div class="desc-box" id="txt_DependencyGroupDescription">
+                        Group intended for families seeking housing or nutritional support.
+                    </div>
+                    <div class="status-box" id="txt_DependencyGroupIsActive">
+                        Status: Active
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="action-btn" id="btn_ActivateDependencyGroup">Activate</button>
+                        <button type="button" class="action-btn" id="btn_DeactivateDependencyGroup">Deactivate</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users DataGrid Section -->
+            <div class="info-box" style="flex-grow: 1;">
+                <div class="panel-header" id="txt_dependencyGroupUsersWithDependencyGroupHeader">Users with Family Dependency Group:</div>
+                <div style="padding: 15px; overflow-y: auto; max-height: 400px;">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-dependency-group-table">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="confirmationModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <div class="modal-header" id="modalTitle">Confirm Action</div>
+            <div class="modal-body" id="modalMessage">
+                Are you sure?
+            </div>
+            <div class="modal-actions">
+                <button id="modalConfirmBtn" class="action-btn">Confirm</button>
+                <button id="modalCancelBtn" class="action-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Initializer/Generate Radio Buttons and Initial Data-->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        fetch(`/SystemDependencyGroup/GetDependencyGroups`)
+            .then(response => response.json())
+            .then(data => {
+                //console.log("Dependency Groups response:", data);
+
+                const radioContainer = document.querySelector(".radio-container");
+                radioContainer.innerHTML = "";
+
+                const groups = data || [];
+                if (groups.length === 0) {
+                    radioContainer.innerHTML = "<li>No Groups in system</li>";
+                } else {
+                    generateRadioButtons(groups);
+                }
+            })
+            .catch(err => console.error("Error fetching dependencyGroups:", err));
+
+        /// <summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 04/03/2026
+        /// Summary: A helper method to generate all of the radio buttons based on the current dependency group 
+        /// records stored in the database.
+        /// Last Updated By: Gabriel Dillon
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        function generateRadioButtons(dependencyGroups){
+            const radioContainer = document.querySelector(".radio-container");
+            radioContainer.innerHTML = "";
+
+            dependencyGroups.forEach((group, index) => {
+                const radioId = `depGroup${index}`;
+
+                const radioInput = document.createElement("input");
+                radioInput.type = "radio";
+                radioInput.name = "DependencyGroup";
+                radioInput.id = radioId;
+                radioInput.value = group.dependencyGroupID || group.dependencyGroupId;
+                if (index === 0) radioInput.checked = true;
+
+                const label = document.createElement("label");
+                label.classList.add("dep-radio-btn");
+                label.htmlFor = radioId;
+                label.textContent = group.dependencyGroupID || group.dependencyGroupId;
+
+                radioContainer.appendChild(radioInput);
+                radioContainer.appendChild(label);
+            });
+             // Initial Page Load Information
+            const firstRadio = document.querySelector('.radio-container input[type="radio"]:checked');
+            if (firstRadio) {
+                initalizedInfo(firstRadio);
+            } else {
+                console.warn("No radio button is selected on page load.");
+            }
+        }
+        const radioContainer = document.querySelector('.radio-container');
+
+        /// <summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 04/03/2026
+        /// Summary: Handles getting the information for the dependency group details and user list box whenever a change
+		/// is made to the selected radio button. This method makes 2 fetch calls, one to get the details of the dependency group
+        /// Last Updated By: Gabriel Dillon
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        radioContainer.addEventListener("change", function(event) {
+            if (event.target.name === "DependencyGroup") {
+                const dependencyGroupID = event.target.value;
+				//console.log("Selected Dependency Group ID:"+ dependencyGroupID);
+
+                fetch(`/SystemDependencyGroup/GetDependencyGroupDetails?dependencyGroupId=${dependencyGroupID}`)
+                .then(response => response.json())
+                    .then(data => {
+						console.log("Dependency Group details response: ", data);
+						const depGroupDetails = data;
+						if(!depGroupDetails){
+                            const dependencyGroupModifierHeader = document.querySelector('#txt_dependencyGroupModifierHeader');
+                            const dependencyGroupDescription = document.querySelector('#txt_DependencyGroupDescription');
+                            const dependencyGroupIsActive = document.querySelector('#txt_DependencyGroupIsActive');
+                            dependencyGroupModifierHeader.textContent = `Dependency Group does not exist`;
+                            dependencyGroupDescription.textContent = "No Available Information";
+                            dependencyGroupIsActive.textContent = "No Available Information";
+                        }
+                        else{
+                            generateDependencyGroupInformation(depGroupDetails);
+                        }
+                    })
+					.catch(err => console.error("Error fetching dependencyGroupDetails:", err));
+
+                fetch(`/SystemDependencyGroup/GetUsersByDependencyGroup?dependencyGroupId=${dependencyGroupID}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        //console.log("User Dependency Group details response: ", data);
+
+                        const userListContainer = document.querySelector('#user-dependency-group-table');
+                        userListContainer.innerHTML = "";
+
+                        const users = data || [];
+                        if (users.length === 0) {
+                            userListContainer.innerHTML = "<tr><th></th><th>No Users Exists in this group</th><th></th></tr>";
+                        } else {
+                            generateUserTable(users);
+                        }
+                    })
+                    .catch(err => console.error("Error fetching dependencyGroups:", err));
+
+                /// <summary>
+                /// Creator: Gabriel Dillon
+                /// Created: 04/03/2026
+				/// Summary: A helper method to generate the user list table based on the users that are associated 
+                /// with the currently selected dependency group.
+                /// Last Updated By: Gabriel Dillon
+                /// Last Updated: 04/03/2026
+                /// What Was Changed: Initial Creation.
+                /// </summary>
+                function generateUserTable(users){
+                    const userListContainer = document.querySelector('#user-dependency-group-table');
+                    userListContainer.innerHTML = "";
+                    users.forEach(user => {
+                        const row = document.createElement("tr");
+                        row.innerHTML = `
+                            <td>${user.userID || user.userId}</td>
+                            <td>${user.givenName}, ${user.familyName}</td>
+                            <td>${user.email}</td>
+                        `;
+                        userListContainer.appendChild(row);
+					});
+                }
+
+                /// <summary>
+                /// Creator: Gabriel Dillon
+                /// Created: 04/03/2026
+				/// Summary: A helper method to generate the dependency group details information based on the currently 
+                /// selected dependency group. This method is used in multiple places on the page, so it was separated 
+                /// out to avoid code duplication.
+                /// Last Updated By: Gabriel Dillon
+                /// Last Updated: 04/03/2026
+                /// What Was Changed: Initial Creation.
+                /// </summary>
+                function generateDependencyGroupInformation(depGroupDetails){
+					const dependencyGroupModifierHeader = document.querySelector('#txt_dependencyGroupModifierHeader');
+					const dependencyGroupDescription = document.querySelector('#txt_DependencyGroupDescription');
+					const dependencyGroupIsActive = document.querySelector('#txt_DependencyGroupIsActive');
+					dependencyGroupModifierHeader.textContent = `Modify Dependency Group: ${depGroupDetails.dependencyGroupID || depGroupDetails.dependencyGroupId}`;
+					dependencyGroupDescription.textContent = depGroupDetails.dependencyDescription || depGroupDetails.DependencyDescription;
+					dependencyGroupIsActive.textContent = `Active: ${depGroupDetails.active ?? depGroupDetails.Active}`;
+                };
+            }
+        });
+
+        /// <summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 04/03/2026
+		/// Summary: A helper method to handle the page initialization with generating the first dependency group details and user 
+        /// list information based on the first dependency group in the list. This method is called after the radio buttons are 
+        /// generated to ensure that there is a selected dependency group to pull information for on page load.
+        /// Last Updated By: Gabriel Dillon
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        function initalizedInfo(firstRadio){
+            //console.log("InitializedInfo: ", firstRadio)
+			var dependencyGroupID = firstRadio.value;
+			//console.log("Initial Selected Dependency Group ID:"+ dependencyGroupID)
+            fetch(`/SystemDependencyGroup/GetDependencyGroupDetails?dependencyGroupId=${dependencyGroupID}`)
+                .then(response => response.json())
+                    .then(data => {
+                        //console.log("Dependency Group details response: ", data);
+                        const depGroupDetails = data;
+                        if(!depGroupDetails){
+                            const dependencyGroupModifierHeader = document.querySelector('#txt_dependencyGroupModifierHeader');
+                            const dependencyGroupDescription = document.querySelector('#txt_DependencyGroupDescription');
+                            const dependencyGroupIsActive = document.querySelector('#txt_DependencyGroupIsActive');
+                            dependencyGroupModifierHeader.textContent = `Dependency Group does not exist`;
+                            dependencyGroupDescription.textContent = "No Available Information";
+                            dependencyGroupIsActive.textContent = "No Available Information";
+                        }
+                        else{
+                            generateDependencyGroupInformation(depGroupDetails);
+                        }
+                    })
+                    .catch(err => console.error("Error fetching dependencyGroupDetails:", err));
+
+                fetch(`/SystemDependencyGroup/GetUsersByDependencyGroup?dependencyGroupId=${dependencyGroupID}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        //console.log("User Dependency Group details response: ", data);
+
+                        const userListContainer = document.querySelector('#user-dependency-group-table');
+                        userListContainer.innerHTML = "";
+
+                        const users = data || [];
+                        if (users.length === 0) {
+                            userListContainer.innerHTML = "<tr><th></th><th>No Users Exists in this group</th><th></th></tr>";
+                        } else {
+                            generateUserTable(users);
+                        }
+                    })
+                    .catch(err => console.error("Error fetching dependencyGroups:", err));
+
+                /// <summary>
+                /// Creator: Gabriel Dillon
+                /// Created: 04/03/2026
+                /// Summary: A helper method to generate the user table for the page initialization
+                /// Last Updated By: Gabriel Dillon
+                /// Last Updated: 04/03/2026
+                /// What Was Changed: Initial Creation.
+                /// </summary>
+                function generateUserTable(users){
+                    const userListContainer = document.querySelector('#user-dependency-group-table');
+                    userListContainer.innerHTML = "";
+                    users.forEach(user => {
+                        const row = document.createElement("tr");
+                        row.innerHTML = `
+                            <td>${user.userID || user.userId}</td>
+                            <td>${user.givenName}, ${user.familyName}</td>
+                            <td>${user.email}</td>
+                        `;
+                        userListContainer.appendChild(row);
+                    });
+                }
+
+                /// <summary>
+                /// Creator: Gabriel Dillon
+                /// Created: 04/03/2026
+                /// Summary: A helper method to generate the dependency group information for the page initialization
+                /// Last Updated By: Gabriel Dillon
+                /// Last Updated: 04/03/2026
+                /// What Was Changed: Initial Creation.
+                /// </summary>
+                function generateDependencyGroupInformation(depGroupDetails){
+                    const dependencyGroupModifierHeader = document.querySelector('#txt_dependencyGroupModifierHeader');
+                    const dependencyGroupDescription = document.querySelector('#txt_DependencyGroupDescription');
+                    const dependencyGroupIsActive = document.querySelector('#txt_DependencyGroupIsActive');
+                    dependencyGroupModifierHeader.textContent = `Modify Dependency Group: ${depGroupDetails.dependencyGroupID || depGroupDetails.dependencyGroupId}`;
+                    dependencyGroupDescription.textContent = depGroupDetails.dependencyDescription || depGroupDetails.DependencyDescription;
+                    dependencyGroupIsActive.textContent = `Active: ${depGroupDetails.active ?? depGroupDetails.Active}`;
+                };
+        }
+    });
+</script>
+
+<!--Activate/Deactivate Processes-->
+<script>
+    const activateBtn = document.getElementById("btn_ActivateDependencyGroup");
+    const deactivateBtn = document.getElementById("btn_DeactivateDependencyGroup");
+
+    const modal = document.getElementById("confirmationModal");
+    const modalMessage = document.getElementById("modalMessage");
+    const confirmBtn = document.getElementById("modalConfirmBtn");
+    const cancelBtn = document.getElementById("modalCancelBtn");
+
+    let currentAction = null;
+
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+    /// Summary: HHandles getting the selected radio button in the radio container
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    function getSelectedDependencyGroupId() {
+        const selected = document.querySelector('.radio-container input[type="radio"]:checked');
+        return selected ? selected.value : null;
+    }
+
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+	/// Summary: Handles opening the confirmation modal with the appropriate message and action to perform on confirmation. 
+    /// This method is used for both activating and deactivating dependency groups to avoid code duplication.
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    function openModal(message, action) {
+        modalMessage.textContent = message;
+        currentAction = action;
+        modal.style.display = "flex";
+    }
+
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+    /// Summary: Handles closing the confirmation model
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    function closeModal() {
+        modal.style.display = "none";
+        currentAction = null;
+    }
+
+    // Button Clicks
+    activateBtn.addEventListener("click", () => {
+        const id = getSelectedDependencyGroupId();
+        if (!id) return;
+
+        openModal(`Activate Dependency Group: ${id}?`, () => activateDependencyGroup(id, true));
+    });
+
+    deactivateBtn.addEventListener("click", () => {
+        const id = getSelectedDependencyGroupId();
+        if (!id) return;
+
+        openModal(`Deactivate Dependency Group: ${id}?`, () => deactivateDependencyGroup(id, false));
+    });
+
+    // Confirm / Cancel
+    confirmBtn.addEventListener("click", () => {
+        if (currentAction) currentAction();
+        closeModal();
+    });
+
+    cancelBtn.addEventListener("click", closeModal);
+
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+    /// Summary: Handles the POST request for reactivating a dependency group
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    function activateDependencyGroup(dependencyGroupID) {
+        fetch(`/SystemDependencyGroup/ReactivateDependencyGroupStatus`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                dependencyGroupID: dependencyGroupID
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            //console.log("Activated:", data);
+            refreshSelectedGroup();
+            refreshDependencyGroupDetailsBox()
+        })
+        .catch(err => console.error("Error activating:", err));
+    }
+
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+    /// Summary: Handles the Post request for deactivating a dependency group
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    function deactivateDependencyGroup(dependencyGroupID) {
+        fetch(`/SystemDependencyGroup/DeactivateDependencyGroupStatus`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                dependencyGroupID: dependencyGroupID
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            //console.log("Deactivated:", data);
+            refreshSelectedGroup();
+            refreshDependencyGroupDetailsBox()
+        })
+        .catch(err => console.error("Error deactivating:", err));
+    }
+
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+    /// Summary: Handles refreshing the radio buttons whene
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    function refreshSelectedGroup() {
+        const selectedRadio = document.querySelector('.radio-container input[type="radio"]:checked');
+        if (selectedRadio) {
+            selectedRadio.dispatchEvent(new Event("change"));
+        }
+    }
+
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+    /// Summary: Handles refreshing the dependency group details box with the currently selected radio button. Mainly
+    /// used after activating or deactivating a dependency group to show the updated status of the group without
+	/// requiring the user to reselect the radio button.
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    function refreshDependencyGroupDetailsBox() {
+        const selected = document.querySelector('.radio-container input[type="radio"]:checked');
+        if (!selected) return;
+
+        const dependencyGroupID = selected.value;
+
+        fetch(`/SystemDependencyGroup/GetDependencyGroupDetails?dependencyGroupId=${dependencyGroupID}`)
+            .then(response => response.json())
+            .then(data => {
+                if (!data) return;
+
+                document.querySelector('#txt_dependencyGroupModifierHeader')
+                    .textContent = `Modify Dependency Group: ${data.dependencyGroupID || data.dependencyGroupId}`;
+
+                document.querySelector('#txt_DependencyGroupDescription')
+                    .textContent = data.dependencyDescription || data.DependencyDescription;
+
+                document.querySelector('#txt_DependencyGroupIsActive')
+                    .textContent = `Active: ${data.active ?? data.Active}`;
+            })
+            .catch(err => console.error("Error refreshing details:", err));
+    }
+</script>

@@ -216,9 +216,10 @@
 }
 
 @* ── Back Button ──────────────────────────────────────────────────────────── *@
-<div class="d-flex justify-content-center mt-3 mb-2">
-    <a asp-action="Index" asp-controller="ServiceList"
-       class="btn btn-dark px-4">
-        ← Back to Featured Services
-    </a>
-</div>
+<a asp-action="FeaturedServices"
+   asp-controller="ServiceList"
+   asp-route-searchText="@Model.SearchText"
+   asp-route-locationFilter="@Model.LocationFilter"
+   class="btn btn-dark px-4">
+    ← Back to Featured Services
+</a>

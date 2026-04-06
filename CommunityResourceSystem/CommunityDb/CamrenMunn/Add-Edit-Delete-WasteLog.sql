@@ -66,7 +66,7 @@ GO
 )
 GO*/
 
-PRINT "*** creating waste logs table"
+PRINT "" PRINT "*** creating waste logs table"
 GO
 	CREATE TABLE [dbo].[ItemWasteLogs](
 		[WasteLogID]	[INT]	IDENTITY(1000, 1)		NOT NULL,
@@ -91,7 +91,7 @@ Last Updated: 1/29/2026
 What Was Changed: Finished Procedure
 */
 
-PRINT "*** creating sp_add_waste_log"
+PRINT "" PRINT "*** creating sp_add_waste_log"
 GO
 	CREATE PROCEDURE 	[dbo].[sp_add_waste_log](
 		@ItemID				[NVARCHAR](150),
@@ -116,7 +116,7 @@ Last Updated: 1/29/2026
 What Was Changed: Initial Creation
 */
 
-PRINT "*** creating sp_deactivate_waste_log"
+PRINT "" PRINT "*** creating sp_deactivate_waste_log"
 GO
 	CREATE PROCEDURE	[dbo].[sp_deactivate_waste_log](
 		@WasteLogID			[INT]
@@ -131,6 +131,41 @@ GO
 		END
 GO
 
+
+
+/*
+<Summary>
+Creator: Camren Munn
+Created: 1/29/2026
+Summary: Stored Procedure for editing a waste log entry
+Last Updated By: Camren Munn
+Last Updated: 1/29/2026
+What Was Changed: Initial Creation
+*/
+
+PRINT "" PRINT "*** creating sp_edit_waste_log"
+GO
+	CREATE PROCEDURE	[dbo].[sp_edit_waste_log](
+	@WasteLogID				[INT],
+	@OldItemCount			[INT],
+	@OldWasteReason         [NVARCHAR](250),
+	@NewItemCount			[INT],
+	@NewWasteReason         [NVARCHAR](250)
+	)
+	AS
+		BEGIN
+			UPDATE [dbo].[ItemWasteLogs]
+				SET		[ItemCount] = @NewItemCount,
+						[WasteReason] = @NewWasteReason
+				WHERE	[ItemCount] = @OldItemCount
+				AND 	[WasteReason] = @OldWasteReason
+				AND		[WasteLogID] = @WasteLogID
+				RETURN @@ROWCOUNT
+		END
+GO
+
+
+
 /*                                                                
 <Summary>                                                         
 Creator: Camren Munn
@@ -141,7 +176,7 @@ Last Updated: 2/12/2026
 What Was Changed: Initial Creation
 */
 
-PRINT "*** creating sp_select_all_wastelogs_by_active"
+PRINT "" PRINT "*** creating sp_select_all_wastelogs_by_active"
 GO
 	CREATE PROCEDURE	[dbo].[sp_select_all_wastelogs_by_active]
 	AS
@@ -162,7 +197,7 @@ Last Updated: 2/27/2026
 What Was Changed: changed the stored procedure name sp_select_all_items as well as made the summary more clear of what this procedure's purpose is
 */
 
-PRINT "*** creating sp_select_all_items_for_create_waste_log"
+PRINT "" PRINT "*** creating sp_select_all_items_for_create_waste_log"
 GO
  CREATE PROCEDURE [dbo].[sp_select_all_items_for_create_waste_log]
    AS
@@ -186,7 +221,7 @@ What Was Changed: Initial Creation
 */
 
 
-PRINT "*** Adding sample data for the Item Location Type table"
+PRINT "" PRINT "*** Adding sample data for the Item Location Type table"
 GO
 	INSERT INTO [dbo].[ItemLocationType] (ItemLocationTypeID, Description)
 	VALUES
@@ -195,7 +230,7 @@ GO
 
 GO
 
-PRINT "*** Adding sample data for the Item Location table"
+PRINT "" PRINT "*** Adding sample data for the Item Location table"
 GO
 	INSERT INTO [dbo].[ItemLocation] (ItemLocationTypeID, StorageSize, MaxWeight)
 	VALUES
@@ -205,7 +240,7 @@ GO
 
 GO
 
-PRINT "*** Adding sample data for the Item Type table"
+PRINT "" PRINT "*** Adding sample data for the Item Type table"
 GO
 	INSERT INTO [dbo].[ItemType] (ItemTypeID, Description, Requirements)
 	VALUES
@@ -216,23 +251,22 @@ GO
 
 GO
 
-PRINT "*** Adding sample data for the Item table"
+PRINT "" PRINT "*** Adding sample data for the Item table"
 GO
-		INSERT INTO [dbo].[Item] (ItemID, ItemLocationID, Weight, Fragile, ItemTypeID, AvgValue, QtyOnHand, QtyReserved)
-VALUES
-    ('Sneakers',     10003, 3, 0, 'Shoes',     25, 13, 2),
-    ('Snow Boots',   10000, 8, 0, 'Shoes',     35,  7, 2),
-    ('Trench Coat',  10004, 4, 0, 'Outerwear', 40,  3, 1),
-    ('Winter Coat',  10001, 3, 0, 'Outerwear', 35, 24, 6),
-    ('Jeans',        10002, 5, 0, 'Pants',     30, 56,21),
-    ('khakis',       10003, 4, 0, 'Pants',     35, 32,11),
-    ('T-Shirt',      10000, 1, 0, 'Shirts',    10,112,54),
-    ('TankTop',      10001, 1, 0, 'Shirts',     5, 98,37)
-GO
+	INSERT INTO [dbo].[Item] (ItemID, ItemLocationID, Weight, Fragile, ItemTypeID, AvgValue, QtyOnHand, QtyReserved)
+	VALUES
+		('Sneakers', '10002', '3', '0', 'Shoes', '25', '13', '2'),
+		('Snow Boots', '10000', '8', '0', 'Shoes', '35', '7', '2'),
+		('Trench Coat', '10002', '4', '0', 'Outerwear', '40', '3', '1'),
+		('Winter Coat', '10001', '3', '0', 'Outerwear', '35', '24', '6'),
+		('Jeans', '10002', '5', '0', 'Pants', '30', '56', '21'),
+		('khakis', '10002', '4', '0', 'Pants', '35', '32', '11'),
+		('T-Shirt', '10002', '1', '0', 'Shirts', '10', '112', '54'),
+		('TankTop', '10002', '1', '0', 'Shirts', '5', '98', '37')
 
 GO
 
-PRINT "Adding sample data for the Item Waste Logs table"
+PRINT "" PRINT "Adding sample data for the Item Waste Logs table"
 GO
 	INSERT INTO [dbo].[ItemWasteLogs] (ItemID, ItemCount, WasteReason)
 	VALUES

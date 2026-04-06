@@ -88,6 +88,32 @@ What Was Changed: Initial Creation
         }
 
         /*                                                                
+        <Summary>                                                         
+         Creator: Camren Munn
+         Created: 2/27/2026
+         Summary: This method provides the logic for editing a waste log using a selected waste
+         Last Updated By: Camren Munn
+         Last Updated: 2/27/2026
+         What Was Changed: Initial Creation
+         */
+
+        public int EditWasteLog(WasteLog selectedWasteLog,WasteLog newWasteLog)
+        {
+            int rowsAffected = 0;
+            try
+            {
+                rowsAffected = _WasteLogAccessor.EditWasteLog(selectedWasteLog, newWasteLog);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to edit waste log ", ex);
+            }
+
+
+            return rowsAffected;
+        }
+
+        /*                                                                
          <Summary>                                                         
          Creator: Camren Munn
          Created: 2/12/2026
