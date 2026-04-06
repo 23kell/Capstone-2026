@@ -1,20 +1,10 @@
-﻿using DataAccessLayer;
-using DataDomain;
+﻿using DataDomain;
+using LogicLayer;
+using LogicLayerInterfaces;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using WpfPresentation.Pages;
 
 namespace WpfPresentation.Pages
 {
@@ -24,25 +14,28 @@ namespace WpfPresentation.Pages
     /// Created: 02/08/2026
     /// Summary: Code-behind for SectionListPage that loads active sections into the ListView, allows a user to navigate to edit the selected section, and supports returning to the previous page.
     /// Last Updated By: Abraham Kidane
-    /// Last Updated: 02/08/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 03/28/2026
+    /// What Was Changed: Removed direct DataAccessLayer usage from the presentation layer and updated the page to use SectionManager only.
     /// </Summary>
     /// </summary>
     public partial class SectionListPage : Page
     {
+        private readonly ISectionManager _sectionManager;
+
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/08/2026
         /// Summary: Initializes the SectionListPage and loads its UI components.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/08/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Added SectionManager dependency so the presentation layer no longer uses SectionAccessor directly.
         /// </Summary>
         /// </summary>
         public SectionListPage()
         {
             InitializeComponent();
+            _sectionManager = new SectionManager();
         }
 
         /// <summary>
@@ -64,27 +57,36 @@ namespace WpfPresentation.Pages
         /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/08/2026
-        /// Summary: Retrieves active sections using SectionAccessor, binds them to the ListView, and displays a message if no sections are found.
+        /// Summary: Retrieves active sections using SectionManager, binds them to the ListView, and displays a message if no sections are found.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/11/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Replaced direct SectionAccessor usage with SectionManager.
         /// </Summary>
         /// </summary>
         private void LoadSections()
         {
-            SectionAccessor accessor = new SectionAccessor();
-            List<SectionRequest> sections = accessor.SelectSections();
+            try
+            {
+                List<SectionRequest> sections = _sectionManager.SelectSections();
 
-            lvSections.ItemsSource = sections;
+                lvSections.ItemsSource = sections;
 
-            if (sections.Count == 0)
+                if (sections.Count == 0)
+                {
+                    MessageBox.Show(
+                        "No sections were found.\nCreate a section first, then come back here.",
+                        "No Sections",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No sections were found.\n" +
-                    "Create a section first, then come back here.",
-                    "No Sections",
+                    "An error occurred while loading sections.\n" + ex.Message,
+                    "Section List",
                     MessageBoxButton.OK,
-                    MessageBoxImage.Information);
+                    MessageBoxImage.Error);
             }
         }
 
@@ -105,8 +107,7 @@ namespace WpfPresentation.Pages
             if (object.Equals(selected, null))
             {
                 MessageBox.Show(
-                    "Please select a section first.\n" +
-                    "Then click Edit Selected.",
+                    "Please select a section first.\nThen click Edit Selected.",
                     "No Selection",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -134,10 +135,8 @@ namespace WpfPresentation.Pages
                 return;
             }
 
-
             MessageBox.Show(
-                "No previous page to return to.\n" +
-                "Please use the main navigation.",
+                "No previous page to return to.\nPlease use the main navigation.",
                 "Return",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);

@@ -16,11 +16,15 @@ Created:
 Summary:
 	The Tables for A Section
 
-Last Updated By: Cameron Bredberg
+Last Updated By: Abe Kidane
+
 Last Updated:
-03/25/2026
+03/23/2026
+
 What Was Changed:
-	Changed UserCapacity from nvarchar to int and updated data and procedures to match
+	Replaced weekday time fields with checkbox-style bit fields
+	for Monday through Friday and updated seed data and
+	stored procedures to match.
 <Summary>
 */
 /*****************************************************************/
@@ -34,185 +38,174 @@ BEGIN
 		[CourseID]				int				NOT NULL,
 		[InstructorID]			nvarchar(50)	NULL,
 		[LocationID]			nvarchar(50)	NULL,
-		[UserCapacity]			int				NULL		DEFAULT 30,
+		[UserCapacity]			nvarchar(50)	NULL		DEFAULT '30',
 		[IsOnlineOnly]			bit				NOT NULL	DEFAULT 0,
 		[SectionStartDate]		date			NOT NULL,
 		[SectionEndDate]		date			NOT NULL,
 
-		[SundayStartTime]		time			NULL,
-		[SundayEndTime]			time			NULL,
-		[MondayStartTime]		time			NULL,
-		[MondayEndTime]			time			NULL,
-		[TuesdayStartTime]		time			NULL,
-		[TuesdayEndTime]		time			NULL,
-		[WednesdayStartTime]	time			NULL,
-		[WednesdayEndTime]		time			NULL,
-		[ThursdayStartTime]		time			NULL,
-		[ThursdayEndTime]		time			NULL,
-		[FridayStartTime]		time			NULL,
-		[FridayEndTime]			time			NULL,
-		[SaturdayStartTime]		time			NULL,
-		[SaturdayEndTime]		time			NULL,
+		[Monday]				bit				NOT NULL	DEFAULT 0,
+		[Tuesday]				bit				NOT NULL	DEFAULT 0,
+		[Wednesday]				bit				NOT NULL	DEFAULT 0,
+		[Thursday]				bit				NOT NULL	DEFAULT 0,
+		[Friday]				bit				NOT NULL	DEFAULT 0,
 
-		[LastDayToDrop]			date			NOT NULL,
+		[LastDayToDrop]			date			NULL,
 
 		[SectionSummary]		nvarchar(200)	NULL,
 		[SectionDetails]		nvarchar(max)	NULL,
 
-		-- CreatedAt Needs a trigger to make sure additional updates don't happen
 		[CreatedAt]				datetime		NULL		DEFAULT GETDATE(),
 		[UpdatedAt]				datetime		NULL		DEFAULT GETDATE(),
 		[Active]				bit				NOT NULL	DEFAULT 1,
-		
+
 		CONSTRAINT [pk_sectionid] PRIMARY KEY([SectionID] ASC),
-	CONSTRAINT [fk_course_courseid] FOREIGN KEY([CourseID])
-		REFERENCES [Course]([CourseID])
+
+		CONSTRAINT [fk_section_courseid]
+			FOREIGN KEY ([CourseID])
+			REFERENCES [dbo].[Course]([CourseID])
 	)
 END
 GO
 
 print '' print '*** inserting section records'
 GO
-IF NOT EXISTS (SELECT 1 FROM dbo.Section WHERE SectionID = 'Nvar-Sec1')
+
+DECLARE @CourseId1 int = NULL;
+DECLARE @CourseId2 int = NULL;
+
+SELECT TOP 1 @CourseId1 = CourseID
+FROM dbo.Course
+ORDER BY CourseID;
+
+SELECT TOP 1 @CourseId2 = CourseID
+FROM dbo.Course
+WHERE CourseID <> @CourseId1
+ORDER BY CourseID;
+
+IF @CourseId2 IS NULL
 BEGIN
-	INSERT INTO [dbo].[Section]
-	(
-		[SectionID],
-		[CourseID],
-		[InstructorID],
-		[LocationID],
-		[UserCapacity],
-		[IsOnlineOnly],
-		[SectionStartDate],
-		[SectionEndDate],
-		[MondayStartTime],
-		[MondayEndTime],
-		[WednesdayStartTime],
-		[WednesdayEndTime],
-		[LastDayToDrop],
-		[SectionSummary],
-		[SectionDetails],
-		[Active]
-	)
-	VALUES
-	(
-		'Nvar-Sec1',
-		100001,
-		'Nvar-Inst1',
-		'Nvar-Loc1',
-		30,
-		0,
-		'2026-02-02',
-		'2026-05-15',
-		'09:00',
-		'10:15',
-		'09:00',
-		'10:15',
-		'2026-02-10',
-		NULL,
-		NULL,
-		1
-	)
+	SET @CourseId2 = @CourseId1;
 END
 
-IF NOT EXISTS (SELECT 1 FROM dbo.Section WHERE SectionID = 'Nvar-Sec2')
+IF @CourseId1 IS NULL
 BEGIN
-	INSERT INTO [dbo].[Section]
-	(
-		[SectionID],
-		[CourseID],
-		[InstructorID],
-		[LocationID],
-		[UserCapacity],
-		[IsOnlineOnly],
-		[SectionStartDate],
-		[SectionEndDate],
-		[MondayStartTime],
-		[MondayEndTime],
-		[WednesdayStartTime],
-		[WednesdayEndTime],
-		[LastDayToDrop],
-		[SectionSummary],
-		[SectionDetails],
-		[Active]
-	)
-	VALUES
-	(
-		'Nvar-Sec2',
-		100002,
-		NULL,
-		'Nvar-Loc2',
-		25,
-		1,
-		'2026-03-01',
-		'2026-06-01',
-		NULL,
-		NULL,
-		NULL,
-		NULL,
-		'2026-03-10',
-		NULL,
-		NULL,
-		1
-	)
+	print '*** Skipping Section seed inserts: no rows exist in dbo.Course.'
+END
+ELSE
+BEGIN
+	IF NOT EXISTS (SELECT 1 FROM dbo.Section WHERE SectionID = 'Nvar-Sec1')
+	BEGIN
+		INSERT INTO [dbo].[Section]
+		(
+			[SectionID],
+			[CourseID],
+			[InstructorID],
+			[LocationID],
+			[UserCapacity],
+			[IsOnlineOnly],
+			[SectionStartDate],
+			[SectionEndDate],
+			[Monday],
+			[Tuesday],
+			[Wednesday],
+			[Thursday],
+			[Friday],
+			[LastDayToDrop],
+			[SectionSummary],
+			[SectionDetails],
+			[Active]
+		)
+		VALUES
+		(
+			'Nvar-Sec1',
+			@CourseId1,
+			'Nvar-Inst1',
+			'Nvar-Loc1',
+			'30',
+			0,
+			'2026-02-02',
+			'2026-05-15',
+			1,
+			0,
+			1,
+			0,
+			0,
+			'2026-02-10',
+			NULL,
+			NULL,
+			1
+		)
+	END
+
+	IF NOT EXISTS (SELECT 1 FROM dbo.Section WHERE SectionID = 'Nvar-Sec2')
+	BEGIN
+		INSERT INTO [dbo].[Section]
+		(
+			[SectionID],
+			[CourseID],
+			[InstructorID],
+			[LocationID],
+			[UserCapacity],
+			[IsOnlineOnly],
+			[SectionStartDate],
+			[SectionEndDate],
+			[Monday],
+			[Tuesday],
+			[Wednesday],
+			[Thursday],
+			[Friday],
+			[LastDayToDrop],
+			[SectionSummary],
+			[SectionDetails],
+			[Active]
+		)
+		VALUES
+		(
+			'Nvar-Sec2',
+			@CourseId2,
+			NULL,
+			'Nvar-Loc2',
+			'25',
+			1,
+			'2026-03-01',
+			'2026-06-01',
+			0,
+			0,
+			0,
+			0,
+			1,
+			NULL,
+			NULL,
+			NULL,
+			1
+		)
+	END
 END
 GO
 
 /**************************** SECTION STORED PROCEDURES ****************************/
 
-/*
-<Summary>
-Creator: Abe Kidane
-
-Created:
-01/29/2026
-
-Summary:
-	The Section Insert procedure.
-
-Last Updated By: Abe Kidane
-
-Last Updated:
-02/20/2026
-
-What Was Changed:
-	Changed to use no alter.
-<Summary>
-*/
-
 print '' print '*** create procedure sp_insert_section'
 GO
 IF OBJECT_ID(N'dbo.sp_insert_section', N'P') IS NULL
 BEGIN
-	EXEC(N'CREATE PROCEDURE dbo.sp_insert_section AS BEGIN SET NOCOUNT ON; END');
-END
-GO
-EXEC(N'
-ALTER PROCEDURE [dbo].[sp_insert_section]
+	EXEC(N'
+CREATE PROCEDURE [dbo].[sp_insert_section]
 (
 	@SectionID				nvarchar(50),
 	@CourseID				int,
 	@InstructorID			nvarchar(50) = NULL,
 	@LocationID				nvarchar(50) = NULL,
-	@UserCapacity			int,
+	@UserCapacity			nvarchar(50) = NULL,
 	@IsOnlineOnly			bit,
 	@SectionStartDate		date,
 	@SectionEndDate			date,
-	@SundayStartTime		time = NULL,
-	@SundayEndTime			time = NULL,
-	@MondayStartTime		time = NULL,
-	@MondayEndTime			time = NULL,
-	@TuesdayStartTime		time = NULL,
-	@TuesdayEndTime			time = NULL,
-	@WednesdayStartTime		time = NULL,
-	@WednesdayEndTime		time = NULL,
-	@ThursdayStartTime		time = NULL,
-	@ThursdayEndTime		time = NULL,
-	@FridayStartTime		time = NULL,
-	@FridayEndTime			time = NULL,
-	@SaturdayStartTime		time = NULL,
-	@SaturdayEndTime		time = NULL,
-	@LastDayToDrop			date,
+	@Monday				bit,
+	@Tuesday				bit,
+	@Wednesday				bit,
+	@Thursday				bit,
+	@Friday					bit,
+	@LastDayToDrop			date = NULL,
 	@SectionSummary			nvarchar(200) = NULL,
 	@SectionDetails			nvarchar(max) = NULL,
 	@Active					bit
@@ -231,20 +224,11 @@ BEGIN
 		[IsOnlineOnly],
 		[SectionStartDate],
 		[SectionEndDate],
-		[SundayStartTime],
-		[SundayEndTime],
-		[MondayStartTime],
-		[MondayEndTime],
-		[TuesdayStartTime],
-		[TuesdayEndTime],
-		[WednesdayStartTime],
-		[WednesdayEndTime],
-		[ThursdayStartTime],
-		[ThursdayEndTime],
-		[FridayStartTime],
-		[FridayEndTime],
-		[SaturdayStartTime],
-		[SaturdayEndTime],
+		[Monday],
+		[Tuesday],
+		[Wednesday],
+		[Thursday],
+		[Friday],
 		[LastDayToDrop],
 		[SectionSummary],
 		[SectionDetails],
@@ -260,20 +244,11 @@ BEGIN
 		@IsOnlineOnly,
 		@SectionStartDate,
 		@SectionEndDate,
-		@SundayStartTime,
-		@SundayEndTime,
-		@MondayStartTime,
-		@MondayEndTime,
-		@TuesdayStartTime,
-		@TuesdayEndTime,
-		@WednesdayStartTime,
-		@WednesdayEndTime,
-		@ThursdayStartTime,
-		@ThursdayEndTime,
-		@FridayStartTime,
-		@FridayEndTime,
-		@SaturdayStartTime,
-		@SaturdayEndTime,
+		@Monday,
+		@Tuesday,
+		@Wednesday,
+		@Thursday,
+		@Friday,
 		@LastDayToDrop,
 		@SectionSummary,
 		@SectionDetails,
@@ -283,17 +258,15 @@ BEGIN
 	RETURN @@ROWCOUNT;
 END
 ');
+END
 GO
 
 print '' print '*** create procedure sp_select_sections'
 GO
 IF OBJECT_ID(N'dbo.sp_select_sections', N'P') IS NULL
 BEGIN
-	EXEC(N'CREATE PROCEDURE dbo.sp_select_sections AS BEGIN SET NOCOUNT ON; END');
-END
-GO
-EXEC(N'
-ALTER PROCEDURE [dbo].[sp_select_sections]
+	EXEC(N'
+CREATE PROCEDURE [dbo].[sp_select_sections]
 AS
 BEGIN
 	SET NOCOUNT ON;
@@ -307,6 +280,11 @@ BEGIN
 		[IsOnlineOnly],
 		[SectionStartDate],
 		[SectionEndDate],
+		[Monday],
+		[Tuesday],
+		[Wednesday],
+		[Thursday],
+		[Friday],
 		[LastDayToDrop],
 		[Active]
 	FROM [dbo].[Section]
@@ -314,41 +292,30 @@ BEGIN
 	ORDER BY [SectionStartDate] DESC;
 END
 ');
+END
 GO
 
 print '' print '*** create procedure sp_update_section_by_id'
 GO
 IF OBJECT_ID(N'dbo.sp_update_section_by_id', N'P') IS NULL
 BEGIN
-	EXEC(N'CREATE PROCEDURE dbo.sp_update_section_by_id AS BEGIN SET NOCOUNT ON; END');
-END
-GO
-EXEC(N'
-ALTER PROCEDURE [dbo].[sp_update_section_by_id]
+	EXEC(N'
+CREATE PROCEDURE [dbo].[sp_update_section_by_id]
 (
 	@SectionID				nvarchar(50),
 	@CourseID				int,
 	@InstructorID			nvarchar(50) = NULL,
 	@LocationID				nvarchar(50) = NULL,
-	@UserCapacity			int,
+	@UserCapacity			nvarchar(50) = NULL,
 	@IsOnlineOnly			bit,
 	@SectionStartDate		date,
 	@SectionEndDate			date,
-	@SundayStartTime		time = NULL,
-	@SundayEndTime			time = NULL,
-	@MondayStartTime		time = NULL,
-	@MondayEndTime			time = NULL,
-	@TuesdayStartTime		time = NULL,
-	@TuesdayEndTime			time = NULL,
-	@WednesdayStartTime		time = NULL,
-	@WednesdayEndTime		time = NULL,
-	@ThursdayStartTime		time = NULL,
-	@ThursdayEndTime		time = NULL,
-	@FridayStartTime		time = NULL,
-	@FridayEndTime			time = NULL,
-	@SaturdayStartTime		time = NULL,
-	@SaturdayEndTime		time = NULL,
-	@LastDayToDrop			date,
+	@Monday				bit,
+	@Tuesday				bit,
+	@Wednesday				bit,
+	@Thursday				bit,
+	@Friday					bit,
+	@LastDayToDrop			date = NULL,
 	@SectionSummary			nvarchar(200) = NULL,
 	@SectionDetails			nvarchar(max) = NULL,
 	@Active					bit
@@ -366,20 +333,11 @@ BEGIN
 		[IsOnlineOnly] = @IsOnlineOnly,
 		[SectionStartDate] = @SectionStartDate,
 		[SectionEndDate] = @SectionEndDate,
-		[SundayStartTime] = @SundayStartTime,
-		[SundayEndTime] = @SundayEndTime,
-		[MondayStartTime] = @MondayStartTime,
-		[MondayEndTime] = @MondayEndTime,
-		[TuesdayStartTime] = @TuesdayStartTime,
-		[TuesdayEndTime] = @TuesdayEndTime,
-		[WednesdayStartTime] = @WednesdayStartTime,
-		[WednesdayEndTime] = @WednesdayEndTime,
-		[ThursdayStartTime] = @ThursdayStartTime,
-		[ThursdayEndTime] = @ThursdayEndTime,
-		[FridayStartTime] = @FridayStartTime,
-		[FridayEndTime] = @FridayEndTime,
-		[SaturdayStartTime] = @SaturdayStartTime,
-		[SaturdayEndTime] = @SaturdayEndTime,
+		[Monday] = @Monday,
+		[Tuesday] = @Tuesday,
+		[Wednesday] = @Wednesday,
+		[Thursday] = @Thursday,
+		[Friday] = @Friday,
 		[LastDayToDrop] = @LastDayToDrop,
 		[SectionSummary] = @SectionSummary,
 		[SectionDetails] = @SectionDetails,
@@ -391,6 +349,7 @@ BEGIN
 	RETURN @@ROWCOUNT;
 END
 ');
+END
 GO
 
 /*****************************************************************/
@@ -407,10 +366,10 @@ Summary:
 Last Updated By: Abe Kidane
 
 Last Updated:
-02/20/2026
+03/22/2026
 
 What Was Changed:
-	got rid of all ALTER.
+	Kept no ALTER usage and aligned Section feature with Section table updates.
 <Summary>
 */
 /*****************************************************************/
@@ -423,61 +382,97 @@ BEGIN
 		[SectionID]		nvarchar(50)	NOT NULL,
 		[UserID]		nvarchar(50)	NOT NULL,
 		[LetterGrade]	char(2)			NULL,
-		-- CreatedAt Needs a trigger to make sure additional updates don't happen
 		[CreatedAt]		datetime		NULL	DEFAULT GETDATE(),
 		[UpdatedAt]		datetime		NULL	DEFAULT GETDATE(),
 		[Active]		bit				NOT NULL	DEFAULT 1,
-		CONSTRAINT [pk_sectionuser] PRIMARY KEY([SectionID] ASC, [UserID] ASC)
+		CONSTRAINT [pk_sectionuser] PRIMARY KEY([SectionID] ASC, [UserID] ASC),
+
+		CONSTRAINT [fk_sectionuser_sectionid]
+			FOREIGN KEY ([SectionID])
+			REFERENCES [dbo].[Section]([SectionID]),
+
+		CONSTRAINT [fk_sectionuser_userid]
+			FOREIGN KEY ([UserID])
+			REFERENCES [dbo].[User]([UserID])
 	)
 END
 GO
 
 print '' print '*** inserting sectionuser records'
 GO
-IF NOT EXISTS (
-	SELECT 1
-	FROM dbo.SectionUser
-	WHERE SectionID = 'Nvar-Sec1'
-	  AND UserID = 'Nvar-User1'
-)
+
+DECLARE @UserId1 nvarchar(50) = NULL;
+DECLARE @UserId2 nvarchar(50) = NULL;
+
+SELECT TOP 1 @UserId1 = UserID
+FROM dbo.[User]
+ORDER BY UserID;
+
+SELECT TOP 1 @UserId2 = UserID
+FROM dbo.[User]
+WHERE UserID <> @UserId1
+ORDER BY UserID;
+
+IF @UserId2 IS NULL
 BEGIN
-	INSERT INTO [dbo].[SectionUser]
-	(
-		[SectionID],
-		[UserID],
-		[LetterGrade],
-		[Active]
-	)
-	VALUES
-	(
-		'Nvar-Sec1',
-		'Nvar-User1',
-		NULL,
-		1
-	)
+	SET @UserId2 = @UserId1;
 END
 
-IF NOT EXISTS (
-	SELECT 1
-	FROM dbo.SectionUser
-	WHERE SectionID = 'Nvar-Sec1'
-	  AND UserID = 'Nvar-User2'
-)
+IF @UserId1 IS NULL
 BEGIN
-	INSERT INTO [dbo].[SectionUser]
-	(
-		[SectionID],
-		[UserID],
-		[LetterGrade],
-		[Active]
+	print '*** Skipping SectionUser seed inserts: no rows exist in dbo.[User].'
+END
+ELSE IF NOT EXISTS (SELECT 1 FROM dbo.Section WHERE SectionID = 'Nvar-Sec1')
+BEGIN
+	print '*** Skipping SectionUser seed inserts: Section ''Nvar-Sec1'' does not exist.'
+END
+ELSE
+BEGIN
+	IF NOT EXISTS (
+		SELECT 1
+		FROM dbo.SectionUser
+		WHERE SectionID = 'Nvar-Sec1'
+		  AND UserID = @UserId1
 	)
-	VALUES
-	(
-		'Nvar-Sec1',
-		'Nvar-User2',
-		'A',
-		1
+	BEGIN
+		INSERT INTO [dbo].[SectionUser]
+		(
+			[SectionID],
+			[UserID],
+			[LetterGrade],
+			[Active]
+		)
+		VALUES
+		(
+			'Nvar-Sec1',
+			@UserId1,
+			NULL,
+			1
+		)
+	END
+
+	IF NOT EXISTS (
+		SELECT 1
+		FROM dbo.SectionUser
+		WHERE SectionID = 'Nvar-Sec1'
+		  AND UserID = @UserId2
 	)
+	BEGIN
+		INSERT INTO [dbo].[SectionUser]
+		(
+			[SectionID],
+			[UserID],
+			[LetterGrade],
+			[Active]
+		)
+		VALUES
+		(
+			'Nvar-Sec1',
+			@UserId2,
+			'A',
+			1
+		)
+	END
 END
 GO
 
@@ -487,11 +482,8 @@ print '' print '*** create procedure sp_insert_sectionuser'
 GO
 IF OBJECT_ID(N'dbo.sp_insert_sectionuser', N'P') IS NULL
 BEGIN
-	EXEC(N'CREATE PROCEDURE dbo.sp_insert_sectionuser AS BEGIN SET NOCOUNT ON; END');
-END
-GO
-EXEC(N'
-ALTER PROCEDURE [dbo].[sp_insert_sectionuser]
+	EXEC(N'
+CREATE PROCEDURE [dbo].[sp_insert_sectionuser]
 (
 	@SectionID		nvarchar(50),
 	@UserID			nvarchar(50),
@@ -520,17 +512,15 @@ BEGIN
 	RETURN @@ROWCOUNT;
 END
 ');
+END
 GO
 
 print '' print '*** create procedure sp_update_sectionuser_by_id'
 GO
 IF OBJECT_ID(N'dbo.sp_update_sectionuser_by_id', N'P') IS NULL
 BEGIN
-	EXEC(N'CREATE PROCEDURE dbo.sp_update_sectionuser_by_id AS BEGIN SET NOCOUNT ON; END');
-END
-GO
-EXEC(N'
-ALTER PROCEDURE [dbo].[sp_update_sectionuser_by_id]
+	EXEC(N'
+CREATE PROCEDURE [dbo].[sp_update_sectionuser_by_id]
 (
 	@SectionID		nvarchar(50),
 	@UserID			nvarchar(50),
@@ -553,6 +543,7 @@ BEGIN
 	RETURN @@ROWCOUNT;
 END
 ');
+END
 GO
 
 print '' print ' Ending Abe Kidane '

@@ -182,6 +182,9 @@
                 <MenuItem x:Name="mnuAnnouncementSubscription" Header="Subscribe to Announcements" Click="mnuAnnouncementSubscription_Click"/>
                 <MenuItem x:Name="mnuResourceUpdates" Header="Resource Updates" Click="mnuResourceUpdates_Click"/>
                 <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
+                <MenuItem x:Name="mnuProfileImagePage" Header="Profile Image" Click="mnuProfileImage_Click"/>
+                <MenuItem x:Name="mnuCreateNoticePage" Header="Create Notice Page" Click="mnuNoticePage_Click"/>
+                <MenuItem x:Name="mnuViewNoticesPage" Header="View Notices Page" Click="mnuViewNoticesPage_Click"/>
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>

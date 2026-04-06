@@ -92,6 +92,8 @@ sqlcmd -S localhost -E -i CaspianWilson\Receiving_Record_DB.sql
 
 REM Abe Kidane DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql
+sqlcmd -S localhost -E -i AbeKidane\Notices.sql
+sqlcmd -S localhost -E -i AbeKidane\Image_Uploading.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i CelesteBrammer\view_accepted_donations.sql

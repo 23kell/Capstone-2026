@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,8 +22,8 @@ namespace WpfPresentation.Pages
     /// Created: 02/11/2026
     /// Summary: Code-behind for the ClassProvidersHubPage that handles navigation to create section, edit sections, and return-to-home views.
     /// Last Updated By: Abraham Kidane
-    /// Last Updated: 02/11/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 03/05/2026
+    /// What Was Changed: Added Frame fallback navigation when NavigationService is null to prevent silent navigation failures.
     /// </Summary>
     /// </summary>
     public partial class ClassProvidersHubPage : Page
@@ -41,7 +42,6 @@ namespace WpfPresentation.Pages
         {
             InitializeComponent();
         }
-
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
@@ -54,9 +54,8 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void BtnCreateSection_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService?.Navigate(new CreateSectionPage());
+            NavigateToPage(new CreateSectionPage());
         }
-
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
@@ -69,9 +68,8 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void BtnEditSections_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService?.Navigate(new SectionListPage());
+            NavigateToPage(new SectionListPage());
         }
-
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
@@ -90,6 +88,48 @@ namespace WpfPresentation.Pages
             {
                 mainWindow.NavigateToHome();
             }
+        }
+
+        /// <summary>
+        /// Navigates using NavigationService when available; otherwise finds the hosting Frame and navigates it.
+        /// </summary>
+        private void NavigateToPage(Page page)
+        {
+            // 1) Normal WPF navigation (works when this page was loaded by Frame.Navigate)
+            if (NavigationService != null)
+            {
+                NavigationService.Navigate(page);
+                return;
+            }
+
+            // 2) Fallback (works when pages are loaded by setting Frame.Content)
+            Frame hostFrame = FindAncestorFrame(this);
+            if (hostFrame != null)
+            {
+                hostFrame.Navigate(page);
+                return;
+            }
+
+            MessageBox.Show(
+                "Could not find a navigation host (NavigationService/Frame).",
+                "Navigation Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+        }
+
+        private Frame FindAncestorFrame(DependencyObject current)
+        {
+            while (current != null)
+            {
+                if (current is Frame frame)
+                {
+                    return frame;
+                }
+
+                current = VisualTreeHelper.GetParent(current);
+            }
+
+            return null;
         }
     }
 }

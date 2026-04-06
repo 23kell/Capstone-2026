@@ -47,7 +47,7 @@ What Was Changed: Initial Creation
                     Foreground="White"
                     FontWeight="Bold"
                     Click="BtnEditSections_Click"
-                    Content="Edit Existing Sections"/>
+                    Content="View Existing Sections"/>
 
             <Button x:Name="btnReturnHome"
                     Height="42"
