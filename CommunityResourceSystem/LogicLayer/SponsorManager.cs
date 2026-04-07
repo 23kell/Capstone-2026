@@ -177,9 +177,9 @@ namespace LogicLayer
         /// Summary: This method is used to update a specified sponsor in the database and return the updated sponsor.
         /// Last updated by: Ryan VandenBerg
         /// Last updated: 03/03/2026
-        /// Changes: UpdateSponsor Initial Creation.
+        /// Changes: Changed UpdateSponsor to be a bool rather than a Sponsor.
         /// </summary>
-        public Sponsor UpdateSponsor(Sponsor oldSponsor, Sponsor newSponsor)
+        public bool UpdateSponsor(Sponsor oldSponsor, Sponsor newSponsor)
         {
             if (oldSponsor == null)
             {
@@ -207,7 +207,7 @@ namespace LogicLayer
             {
                 throw new InvalidOperationException("Multiple records were updated. Update failed.");
             }
-            return _sponsorAccessor.SelectSponsorByID(newSponsor.SponsorID);
+            return true;
         }
     }
 }

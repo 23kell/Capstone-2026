@@ -221,6 +221,11 @@
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Volunteers" ? "active" : "")">
                 <i class="bi bi-hand-thumbs-up"></i> Volunteering
             </a>
+
+            <a asp-controller="Sponsor" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Sponsors" ? "active" : "")">
+                <i class="bi bi-currency-dollar"></i> Sponsors
+            </a>
             <!-- ── Temp Dev Access ─────────────────────────────────────────── -->
             <span class="nav-section-label">Dev Access</span>
             <a asp-controller="Request" asp-action="AcceptedRequests"

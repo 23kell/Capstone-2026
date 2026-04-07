@@ -52,10 +52,10 @@ namespace LogicLayerInterfaces
         /// Created: 03/03/2026
         /// Summary: Updates a sponsor.
         /// Last updated by: Ryan VandenBerg
-        /// Last updated: 03/03/2026
-        /// Changes: UpdateSponsor Initial Creation.
+        /// Last updated: 04/02/2026
+        /// Changes: Changed UpdateSponsor to be a bool rather than a Sponsor
         /// </summary>
-        Sponsor UpdateSponsor(Sponsor oldSponsor, Sponsor newSponsor);
+        bool UpdateSponsor(Sponsor oldSponsor, Sponsor newSponsor);
 
         ///<summary>
         /// Creator: Ryan VandenBerg
