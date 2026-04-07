@@ -59,7 +59,7 @@ namespace DataAccessLayer
             cmd.Parameters["@EventName"].Value = newEvent.EventName;
             cmd.Parameters["@Description"].Value = newEvent.Description;
             cmd.Parameters["@IsActive"].Value = newEvent.IsActive;
-            cmd.Parameters["@Notes"].Value = newEvent.Notes;
+            cmd.Parameters["@Notes"].Value = newEvent.Notes ?? (object)DBNull.Value;
             cmd.Parameters["@Image"].Value = newEvent.Image ?? (object)DBNull.Value;
 
             try
@@ -154,8 +154,8 @@ namespace DataAccessLayer
             cmd.Parameters["@IsActive"].Value = newEvent.IsActive;
             cmd.Parameters["@OldIsActive"].Value = oldEvent.IsActive;
 
-            cmd.Parameters["@Notes"].Value = newEvent.Notes;
-            cmd.Parameters["@OldNotes"].Value = oldEvent.Notes;
+            cmd.Parameters["@Notes"].Value = newEvent.Notes ?? (object)DBNull.Value;
+            cmd.Parameters["@OldNotes"].Value = oldEvent.Notes ?? (object)DBNull.Value;
 
             cmd.Parameters["@Image"].Value = newEvent.Image ?? (object)DBNull.Value;
             cmd.Parameters["@OldImage"].Value = oldEvent.Image ?? (object)DBNull.Value;

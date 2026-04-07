@@ -47,12 +47,12 @@
         <Label Grid.Row="2" Margin="5" HorizontalAlignment="Right" 
        VerticalAlignment="Center">Course Credits:</Label>
         <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtCourseCredits" Text="0" Margin="5" Width="50" HorizontalAlignment="Left"  VerticalAlignment="Center" IsReadOnly="True"/>
-        
+
         <Label Grid.Row="3" Margin="5" HorizontalAlignment="Right">Course Description</Label>
         <TextBlock x:Name="txtCourseDescription" Grid.Row="3" Grid.Column="2"  Margin="5" HorizontalAlignment="Left" VerticalAlignment="Center" IsEnabled="False"/>
         <TextBox x:Name="txtInputCourseDescription" Grid.Row="3" Grid.Column="2" Margin="5" Width="500" HorizontalAlignment="Left"  VerticalAlignment="Center" IsReadOnly="False" Visibility="Hidden"/>
-        
-        
+
+
         <Label Grid.Row="4" Margin="5" HorizontalAlignment="Right">Course Syllbus</Label>
         <TextBlock x:Name="txtCourseSyllabus" Grid.Row="4" Grid.Column="2" Margin="5" HorizontalAlignment="Left" VerticalAlignment="Center"/>
         <TextBox x:Name="txtInputCourseSyllabus" Grid.Row="4" Grid.Column="2" Margin="5" Width="500" HorizontalAlignment="Left"  VerticalAlignment="Center" IsReadOnly="False" Visibility="Hidden"/>
@@ -64,12 +64,16 @@
         <TextBox Grid.Row="6" Grid.Column="1" x:Name="txtDateUpdated" Margin="5" Width="300" HorizontalAlignment="Left"  VerticalAlignment="Center" IsReadOnly="True" />
         <Label Grid.Row="7" Grid.Column="0"  Margin="5"  HorizontalAlignment="Right">Active:</Label>
         <TextBox Grid.Row="7" Grid.Column="1" x:Name="txtActive" Margin="5" Width="300" HorizontalAlignment="Left"  VerticalAlignment="Center" IsReadOnly="True" />
-        <Label Grid.Row="8" Grid.Column="0" Margin="5"  HorizontalAlignment="Right">Course ID:</Label>
-        <TextBox Grid.Row="8" Grid.Column="1" x:Name="txtCourseID" Margin="5" Width="300" HorizontalAlignment="Left"  VerticalAlignment="Center" IsReadOnly="True" />
+        <Label Grid.Row="8" Grid.Column="0" Margin="5"  HorizontalAlignment="Right">Organization:</Label>
+
 
         <Button x:Name="btnBack" Grid.Column="1" Content="Back" HorizontalAlignment="Left" Margin="482,10,0,0" Grid.Row="9" VerticalAlignment="Top" Width="108" Height="35" Click="btnBack_Click"/>
         <Button x:Name="btnEdit" Content="Edit" HorizontalAlignment="Center" Margin="0,10,0,5" Grid.Row="9" Width="130" Click="btnEdit_Click"/>
         <Button x:Name="btnDeactivate" Grid.Column="1" Content="Deactivate" HorizontalAlignment="Left" Margin="30,10,0,0" Grid.Row="9" VerticalAlignment="Top" Height="35" Width="89" Click="btnDeactivate_Click" Visibility="Visible"/>
         <Button x:Name="btnSave" Grid.Column="1" Content="Save" HorizontalAlignment="LEft" Margin="200,10,0,0" Grid.Row="9" VerticalAlignment="Top" Height="35" Width="89" Visibility="Hidden" Click="btnSave_Click"/>
+
+
+        <ComboBox x:Name="cmbOrganization"  
+                  Grid.Column="1" HorizontalAlignment="Left" Margin="10,10,10,10" Grid.Row="8" VerticalAlignment="Top" Width="295" Height="25" SelectionChanged="cmbOrganization_SelectionChanged"/>
     </Grid>
 </Page>

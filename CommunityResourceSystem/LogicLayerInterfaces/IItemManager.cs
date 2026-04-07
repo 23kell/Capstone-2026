@@ -79,5 +79,65 @@ namespace LogicLayerInterfaces
         /// </summary>
 
         public List<string> GetAllItemIDs();
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/08/2026
+        /// Summary: Adds a new item type to the list
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>bool value indicating whether or not itemType was added</returns>
+        /// <exception cref="ApplicationException">Database error</exception>
+        public bool AddNewItemType(ItemType itemType);
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/08/2026
+        /// Summary: Adds a new item to the list
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>bool value indicating whether or not item was added</returns>
+        /// <exception cref="ApplicationException">Database error</exception>
+        public bool AddNewItem(Item item);
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/22/2026
+        /// Summary: Pick an item to view or update
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/22/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>the item to be viewed or updated</returns>
+        /// <exception cref="ApplicationException">Database error</exception>
+        public Item GetItemByID(string id);
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/22/2026
+        /// Summary: Deactivate or Reactivate the item by the ID
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/22/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>bool value indicating whether or not item was deactivated or reactivated</returns>
+        /// <exception cref="ApplicationException">Database error</exception>
+        bool DeactivateReactivateItemByID(string id, bool newActiveStatus);
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/22/2026
+        /// Summary: Update the item by the ID
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/22/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>bool value indicating whether or not item was updated by ID</returns>
+        /// <exception cref="ApplicationException">Database error</exception>
+        bool UpdateItemByID(string id, Item oldItem, Item newItem);
     }
 }

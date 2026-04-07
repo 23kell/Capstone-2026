@@ -60,6 +60,17 @@ namespace LogicLayerInterfaces
         /// </summary>
         public List<CourseVM> GetAllActiveCoursesVM();
 
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-04-03
+        /// Summary: returns a view model list of all courses active and inactive
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-04-02
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<CourseVM> GetAllCoursesVM();
+
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-02-21

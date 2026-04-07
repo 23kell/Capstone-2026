@@ -20,7 +20,7 @@ using System.Windows.Shapes;
 namespace WpfPresentation.Pages
 {
 
-    
+
     ///<Summary>
     ///Creator:			        Gabriel Dillon
     ///Created:			        01/29/2026

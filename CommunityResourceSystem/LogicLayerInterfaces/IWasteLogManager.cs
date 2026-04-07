@@ -41,6 +41,19 @@ namespace LogicLayerInterfaces
         */
         int DeleteWasteLog(WasteLog selectedWasteLog);
 
+
+         /*                                                                
+         <Summary>
+         Creator: Camren Munn
+         Created: 2/27/2026
+         Summary: This method defines the logic involved with editing a waste log
+         Last Updated By: Camren Munn
+         Last Updated: 2/27/2026
+         What Was Changed: Initial Creation
+         */
+
+        int EditWasteLog(WasteLog selectedWasteLog, WasteLog newWasteLog);
+
         /*                                                                
         <Summary>                                                         
         Creator: Camren Munn
@@ -50,6 +63,8 @@ namespace LogicLayerInterfaces
         Last Updated: 2/12/2026
         What Was Changed: Initial Creation
         */
+
+
         List<WasteLog> RetrieveAllActiveWasteLogs();
 
         /*                                                                

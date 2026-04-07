@@ -239,9 +239,9 @@ BEGIN
 END
 GO
 
-print '' print '*** Creating sp_select_all_courses_vm'
+print '' print '*** Creating sp_select_all_active_courses_vm'
 GO
-CREATE PROCEDURE [dbo].[sp_select_all_courses_vm]
+CREATE PROCEDURE [dbo].[sp_select_all_active_courses_vm]
 AS
 BEGIN
 	SELECT
@@ -255,6 +255,20 @@ BEGIN
 END
 GO
 
+print '' print '*** Creating sp_select_all_courses_vm'
+GO
+CREATE PROCEDURE [dbo].[sp_select_all_courses_vm]
+AS
+BEGIN
+	SELECT
+		 [CourseID], [ServiceProvider].[OrganizationName], [CourseName], [CourseCategory], 
+            [CourseDescription], [CourseSyllabus], [CourseCredits], [Course].[Active], [Course].[ServiceProviderID]
+	FROM [dbo].[Course]
+		JOIN [dbo].[ServiceProvider]
+			ON [Course].[ServiceProviderID] = [ServiceProvider].[ProviderID]
+	ORDER BY [CourseName] ASC
+END
+GO
 
 print '' print '*** Creating sp_select_courses_filtered'
 GO

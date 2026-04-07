@@ -1,9 +1,5 @@
 ﻿using DataDomain;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DataAccessInterfaces
 {
@@ -11,9 +7,10 @@ namespace DataAccessInterfaces
     /// Creator:    Celeste Brammer
     /// Created:    3/4/2026
     /// Summary:    Interface for the ReferralAccessor
-    /// Last Updated By: Celeste Brammer
-    /// Last Updated: 3/4/2026
-    /// What Was Changed: Initial creation
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 03/20/2026
+    /// What Was Changed: Added SelectReferralById and SelectReferralsByUser
+    ///                   to support CRS-SYS-49 and CRS-SYS-56.
     /// </summary>
     public interface IReferralAccessor
     {
@@ -44,5 +41,35 @@ namespace DataAccessInterfaces
         /// <returns>The number of rows affected. Should typically be 1</returns>
         /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
         public int UpdateReferral(Referral referral, int id);
+
+        /// <summary>
+        /// Creator:    Edward McKeown
+        /// Created:    03/20/2026
+        /// Summary:    Retrieves a single referral by its ReferralID.
+        ///             Calls sp_select_referral_by_id.
+        ///             Used by CRS-SYS-49 (View Referral Status and Details).
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="referralID">The ID of the referral to retrieve</param>
+        /// <returns>The matching Referral, or null if not found</returns>
+        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
+        public Referral SelectReferralById(int referralID);
+
+        /// <summary>
+        /// Creator:    Edward McKeown
+        /// Created:    03/20/2026
+        /// Summary:    Retrieves all referrals created by a specific user.
+        ///             Calls sp_select_referrals_by_user.
+        ///             Used by CRS-SYS-56 (View All Assigned Referrals).
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="userID">The UserID to retrieve referrals for</param>
+        /// <returns>List of referrals for the user (empty list if none)</returns>
+        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
+        public List<Referral> SelectReferralsByUser(string userID);
     }
 }

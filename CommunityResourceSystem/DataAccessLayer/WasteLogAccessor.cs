@@ -140,15 +140,61 @@ namespace DataAccessLayer
             return wasteLogs;
         }
 
+
         /*                                                                
-         <Summary>                                                         
-         Creator: Camren Munn
-         Created: 2/12/2026
-         Summary: This method retrieves all Items with a QtyOnHand greater than 0 from the database. It is specifically used for the Create Waste Log page
-         Last Updated By: Camren Munn
-         Last Updated: 2/27/2026
-         What Was Changed: cmdText was updated to reflect the new stored procedure name
-         */
+        <Summary>                                                         
+        Creator: Camren Munn
+        Created: 2/27/2026
+        Summary: This method handles all of the data related to editing a waste log using a selected waste log from the manage waste log data grid, and replacing it with an edited Item Count and WasteReason
+        Last Updated By: Camren Munn
+        Last Updated: 2/27/2026
+        What Was Changed: Initial Creation
+        */
+
+        public int EditWasteLog(WasteLog selectedWasteLog, WasteLog newWasteLog)
+        {
+            int rowsAffected = 0;
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_edit_waste_log";
+            var cmd = new Microsoft.Data.SqlClient.SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@WasteLogID", System.Data.SqlDbType.Int);
+            cmd.Parameters["@WasteLogID"].Value = selectedWasteLog.WasteLogID;
+            cmd.Parameters.Add("@OldItemCount", System.Data.SqlDbType.Int);
+            cmd.Parameters["@OldItemCount"].Value = selectedWasteLog.ItemCount;
+            cmd.Parameters.Add("@OldWasteReason", System.Data.SqlDbType.NVarChar, 250);
+            cmd.Parameters["@OldWasteReason"].Value = selectedWasteLog.WasteReason;
+            cmd.Parameters.Add("@NewItemCount", System.Data.SqlDbType.Int);
+            cmd.Parameters["@NewItemCount"].Value = newWasteLog.ItemCount;
+            cmd.Parameters.Add("@NewWasteReason", System.Data.SqlDbType.NVarChar, 250);
+            cmd.Parameters["@NewWasteReason"].Value = newWasteLog.WasteReason;
+            try
+            {
+                conn.Open();
+                rowsAffected = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to edit Waste Log!", ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rowsAffected;
+        }
+
+            /*                                                                
+           <Summary>                                                         
+           Creator: Camren Munn
+           Created: 2/12/2026
+           Summary: This method retrieves all Items with a QtyOnHand greater than 0 from the database. It is specifically used for the Create Waste Log page
+           Last Updated By: Camren Munn
+           Last Updated: 2/27/2026
+           What Was Changed: cmdText was updated to reflect the new stored procedure name
+           */
         public List<Item> GetAllItems()
         {
             List<Item> items = new List<Item>();
@@ -166,10 +212,10 @@ namespace DataAccessLayer
                     {
                         ItemID = reader.GetString(0),
                         ItemLocationID = reader.IsDBNull(1) ? null : reader.GetInt32(1),
-                        Weight = Convert.ToDouble(reader.GetDecimal(2)),
+                        Weight = reader.GetDecimal(2),
                         IsFragile = reader.GetBoolean(3),
                         ItemTypeID = reader.GetString(4),
-                        AvgValue = reader.IsDBNull(5) ? null : Convert.ToDouble(reader.GetDecimal(5)),
+                        AvgValue = reader.IsDBNull(5) ? null : reader.GetDecimal(5),
                         QtyOnHand = reader.GetInt32(6),
                         QtyReserved = reader.IsDBNull(7) ? null : reader.GetInt32(7)
                     });

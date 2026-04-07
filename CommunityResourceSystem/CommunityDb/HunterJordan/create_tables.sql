@@ -144,6 +144,7 @@ CREATE TABLE [dbo].[Item]
 	[QtyOnHand]					[int]			NOT NULL,
 	[QtyReserved]				[int]			NULL,
 	[ItemImage]					[varbinary](max)NULL,
+	[Active]					[bit]			NOT NULL	DEFAULT 1,
 
 	
 	CONSTRAINT [pk_item_itemid] PRIMARY KEY ([ItemID] ASC),

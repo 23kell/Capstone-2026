@@ -517,6 +517,8 @@ namespace DataAccessLayer
                     crs.CourseDescription = reader.GetString(4);
                     crs.CourseSyllabus = reader.GetString(5);
                     crs.CourseCredits = reader.GetInt32(6);
+                    crs.Active = reader.GetBoolean(7);
+                    crs.ServiceProviderID = reader.GetString(8);
 
                     courses.Add(crs);
                 }
@@ -545,7 +547,7 @@ namespace DataAccessLayer
             List<CourseVM> courses = new List<CourseVM>();
 
             var conn = DBConnection.GetConnection();
-            var cmd = new SqlCommand("sp_select_all_courses_vm", conn);
+            var cmd = new SqlCommand("sp_select_all_active_courses_vm", conn);
             cmd.CommandType = CommandType.StoredProcedure;
 
             try

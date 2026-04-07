@@ -37,12 +37,16 @@ namespace LogicLayerTests
         /// Last Updated By: Asle Hagen
         /// Last Updated: 02/12/2026
         /// What was Changed: Removed batch tests, moved to batch manager tests
+        /// 
+        /// /// Last Updated By: Nicole Shireman
+        /// Last Updated: 03/22/2026
+        /// What was Changed: Updated expectedCount to 5 to account for the items I added for my tests
         /// </summary>
         [TestMethod]
         public void TestGetAllItemsSucceeds()
         {
             // Arrange
-            int expectedCount = 3;
+            int expectedCount = 5;
             // Act
             List<Item> items = _itemManager.GetAllItems();
             // Assert
@@ -558,6 +562,231 @@ namespace LogicLayerTests
             List<string> items = _itemManager.GetAllItemIDs();
             // Assert
             Assert.AreEqual(expectedCount, items.Count);
+        }
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 3/08/2026
+        /// Summary: Method to fake access of database to add new items
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 3/08/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        
+        [TestMethod]
+        public void TestInsertNewItemType()
+        {
+            // Arrange
+            const bool expectedResult = true; // expected to pass
+            bool actualResult = false;
+            // Act
+            ItemType newItemType = new ItemType
+            {
+                ItemTypeID = "fridge",
+                Description = "cold box",
+                Requirements = "plugged in",
+                IsActive = true
+            };
+            actualResult = _itemManager.AddNewItemType(newItemType);
+            // Assert
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 3/08/2026
+        /// Summary: Method to fake access of database to add new items
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 3/08/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+
+        [TestMethod]
+        public void TestInsertNewItem()
+        {
+            // Arrange
+            const bool expectedResult = true; // expected to pass
+            bool actualResult = false;
+            // Act
+            Item newItem = new Item
+            {
+                ItemID = "GE",
+                ItemLocationID = 1,
+                Weight = 12.0m,
+                IsFragile = true,
+                ItemTypeID = "fridge",
+                AvgValue = 1200m,
+                QtyOnHand = 12,
+                QtyReserved = 1,
+                ItemImage = null
+            };
+            actualResult = _itemManager.AddNewItem(newItem);
+            // Assert
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 3/22/2026
+        /// Summary: Test method to fake access of database to select an item
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 3/22/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+
+        [TestMethod]
+        public void TestGetItemByIDReturnsCorrectItem()
+        {
+            // Arrange
+            const string itemID = "Black Hat";
+            const decimal expectedWeight = 3.0m;
+            const string expectedItemTypeID = "Coat";
+            const bool expectedIsFragile = false;
+            const decimal expectedAvgValue = 8.0m;
+            const int expectedQtyOnHand = 3;
+            const int expectedQtyReserved = 4;
+            Item item = null;
+
+            // Act
+            item = _itemManager.GetItemByID(itemID);
+
+            // Assert
+            Assert.IsNotNull(item);
+            Assert.AreEqual(expectedWeight, item.Weight);
+            Assert.AreEqual(expectedItemTypeID, item.ItemTypeID);
+            Assert.AreEqual(expectedIsFragile, item.IsFragile);
+            Assert.AreEqual(expectedAvgValue, item.AvgValue);
+            Assert.AreEqual(expectedQtyOnHand, item.QtyOnHand);
+            Assert.AreEqual(expectedQtyReserved, item.QtyReserved);
+        }
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 3/22/2026
+        /// Summary: Test method to fake access of database to test expected exception when selecting an item
+        /// by invalid ID
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 3/22/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestGetItemByNameThrowsApplicationExceptionForUnknownItem()
+        {
+            // Arrange
+            const string itemID = "Gir";
+            Item item = null;
+
+            // Act
+            item = _itemManager.GetItemByID(itemID);
+
+            // Assert
+            // Nothing to do
+        }
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 3/22/2026
+        /// Summary: Test method to fake access of database to deactivate an item
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 3/22/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+
+        [TestMethod]
+        public void TestDeactivateReactivateItemByIDDeactivatesItem()
+        {
+            // Arrange
+            const string itemID = "Zim";
+            const bool newActive = false; // changing to not active
+
+            const bool expectedResult = true; // expected to pass
+            bool actualResult = false;
+
+            // Act
+            actualResult = _itemManager.DeactivateReactivateItemByID(itemID, newActive);
+
+            // Assert
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 3/22/2026
+        /// Summary: Test method to fake access of database to reactivate an item
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 3/22/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+
+        [TestMethod]
+        public void TestDeactivateReactivateItemByIDReactivatesItem()
+        {
+            // Arrange
+            const string itemID = "Alien Buddy";
+            const bool newActive = true; // changing to active
+
+            const bool expectedResult = true; // expected to pass
+            bool actualResult = false;
+
+            // Act
+            actualResult = _itemManager.DeactivateReactivateItemByID(itemID, newActive);
+
+            // Assert
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 3/22/2026
+        /// Summary: Test method to fake access of database to update an item
+        /// Last Updated By: Nicole Shireman
+        /// Last Updated: 3/22/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+
+        [TestMethod]
+        public void TestUpdateItemByIDReturnsTrueForSuccessfulUpdate()
+        {
+            // Arrange
+            Item oldItem = new Item()
+            {
+                ItemID = "Zim",
+                ItemLocationID = 7,
+                ItemTypeID = "Invading Alien",
+                Weight = 25.0m,
+                IsFragile = false,
+                AvgValue = 250.0m,
+                QtyOnHand = 1,
+                QtyReserved = 1,
+                ItemImage = null,
+                IsActive = true
+            };
+
+            Item newItem = new Item()
+            {
+                ItemID = "Zim",
+                ItemLocationID = 7,
+                ItemTypeID = "Invader Alien",
+                Weight = 225.0m,
+                IsFragile = false,
+                AvgValue = 250.0m,
+                QtyOnHand = 4,
+                QtyReserved = 2,
+                ItemImage = null,
+                IsActive = true
+            };
+            const bool expectedResult = true; // expected to pass
+            bool actualResult = false;
+
+            // Act
+            actualResult = _itemManager.UpdateItemByID(oldItem.ItemID, oldItem, newItem);
+
+            // Assert
+            Assert.AreEqual(expectedResult, actualResult);
         }
     }
 }

@@ -34,6 +34,28 @@
     <!-- CRS Global Styles -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 
+    @* ── CRS-SYS-103: Apply saved theme + font size before first paint ──
+         Only runs for authenticated users. Unauthenticated pages (login,
+         home when logged out) always render with default appearance.   *@
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <script>
+            (function () {
+                function getCookie(name) {
+                    var match = document.cookie.match(
+                        new RegExp('(?:^|; )' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)'));
+                    return match ? decodeURIComponent(match[1]) : null;
+                }
+                var theme    = getCookie('crs-theme');
+                var fontSize = getCookie('crs-font-size');
+                if (theme    && (theme    === 'dark'  || theme    === 'light'))
+                    document.documentElement.setAttribute('data-theme', theme);
+                if (fontSize && (fontSize === 'small' || fontSize === 'medium' || fontSize === 'large'))
+                    document.documentElement.setAttribute('data-font-size', fontSize);
+            })();
+        </script>
+    }
+
     @* Allow child views to inject additional styles *@
     @await RenderSectionAsync("Styles", required: false)
 </head>
@@ -109,9 +131,15 @@
                         @if (!User.IsInRole("Banned"))
                         {
                             <li>
+                                <span class="dropdown-item text-muted d-flex align-items-center justify-content-between">
+                                    <span><i class="bi bi-person me-2"></i>My Profile</span>
+                                    <span class="badge bg-secondary ms-2" style="font-size:0.65rem;">Coming Soon</span>
+                                </span>
+                            </li>
+                            <li>
                                 <a class="dropdown-item"
-                                   asp-controller="Account" asp-action="Profile">
-                                    <i class="bi bi-person me-2"></i>My Profile
+                                   asp-controller="Account" asp-action="Edit">
+                                    <i class="bi bi-pencil me-2"></i>Edit Profile
                                 </a>
                             </li>
                             <li>
@@ -171,38 +199,68 @@
                 <i class="bi bi-building-check"></i> Service Providers
             </a>
 
-            <a asp-controller="Resource" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Resources" ? "active" : "")">
-                <i class="bi bi-journal-bookmark"></i> Find Resources
+            <a asp-controller="ServiceList" asp-action="FeaturedServices"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Services" ? "active" : "")">
+                <i class="bi bi-journal-bookmark"></i> Featured Services
             </a>
 
-            <a asp-controller="Announcement" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Announcements" ? "active" : "")">
-                <i class="bi bi-megaphone"></i> Announcements
+            <a asp-controller="Subscription" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Subscription" ? "active" : "")">
+                <i class="bi bi-bell"></i> My Subscriptions
             </a>
+
+            <span class="sidebar-link sidebar-link-soon">
+                <i class="bi bi-megaphone"></i> Announcements
+                <span class="soon-badge">Coming Soon</span>
+            </span>
+
+            <a asp-controller="Event" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Events" ? "active" : "")">
+                <i class="bi bi-calendar-event"></i> Events
+            </a>
+
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Shipping Clerk"))
+            {
+                <a asp-controller="Shipment" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Shipments" ? "active" : "")">
+                    <i class="bi bi-truck"></i> Shipments
+                </a>
+            }
 
             <!-- ── Service Delivery ────────────────────────────────────────── -->
             <span class="nav-section-label">Services</span>
 
-            <a asp-controller="Appointment" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Appointments" ? "active" : "")">
+            <span class="sidebar-link sidebar-link-soon">
                 <i class="bi bi-calendar2-check"></i> Appointments
-            </a>
+                <span class="soon-badge">Coming Soon</span>
+            </span>
 
             <a asp-controller="WalkIn" asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WalkIn" ? "active" : "")">
                 <i class="bi bi-person-walking"></i> Walk-In Services
             </a>
+			
+            <a asp-controller="WalkInPublic" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WalkInPublic" ? "active" : "")">
+                <i class="bi bi-search"></i> Find Walk-In Services
+            </a>
 
-            <a asp-controller="Courses" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Courses" ? "active" : "")">
+            @* Cameron Bredberg: link to Education is user not Admin or service provider *@
+            @{
+                var isAdmin = User.IsInRole("Admin");
+                var controller = isAdmin ? "Courses" : "Education";
+                var activePage = isAdmin ? "Courses" : "Education";
+            }
+
+            <a asp-controller="@controller" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == activePage ? "active" : "")">
                 <i class="bi bi-mortarboard"></i> Courses &amp; Classes
             </a>
 
-            <a asp-controller="Meeting" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Meetings" ? "active" : "")">
+            <span class="sidebar-link sidebar-link-soon">
                 <i class="bi bi-people"></i> Group Meetings
-            </a>
+                <span class="soon-badge">Coming Soon</span>
+            </span>
 
             <a asp-controller="Shelter" asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Shelters" ? "active" : "")">
@@ -212,20 +270,49 @@
             <!-- ── Community ───────────────────────────────────────────────── -->
             <span class="nav-section-label">Community</span>
 
-            <a asp-controller="Donation" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Donations" ? "active" : "")">
+            <span class="sidebar-link sidebar-link-soon">
                 <i class="bi bi-gift"></i> Donations
-            </a>
+                <span class="soon-badge">Coming Soon</span>
+            </span>
 
-            <a asp-controller="Volunteer" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Volunteers" ? "active" : "")">
+            <span class="sidebar-link sidebar-link-soon">
                 <i class="bi bi-hand-thumbs-up"></i> Volunteering
+				 <span class="soon-badge">Coming Soon</span>
+            </span>
             </a>
 
             <a asp-controller="Sponsor" asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Sponsors" ? "active" : "")">
                 <i class="bi bi-currency-dollar"></i> Sponsors
             </a>
+               
+
+            <!-- ── Staff ───────────────────────────────────────────────────── -->
+            @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Guest"))
+            {
+                <span class="nav-section-label">Staff</span>
+
+                <a asp-controller="Referral" asp-action="Create"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Referral" ? "active" : "")">
+                    <i class="bi bi-person-lines-fill"></i> Create Referral
+                </a>
+
+                <a asp-controller="Referral" asp-action="MyReferrals"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "MyReferrals" ? "active" : "")">
+                    <i class="bi bi-list-ul"></i> My Referrals
+                </a>
+
+                <a asp-controller="ResourceUpdate" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ResourceUpdates" ? "active" : "")">
+                    <i class="bi bi-newspaper"></i> Resource Updates
+                </a>
+
+                <a asp-controller="Item" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AcceptedItems" ? "active" : "")">
+                    <i class="bi bi-list-ul"></i>Accepted Items
+                </a>
+            }
+			
             <!-- ── Temp Dev Access ─────────────────────────────────────────── -->
             <span class="nav-section-label">Dev Access</span>
             <a asp-controller="Request" asp-action="AcceptedRequests"
@@ -233,9 +320,10 @@
                 <i class="bi bi-tools"></i> Your Accepted Requests
             </a>
             <a asp-controller="ServiceList" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Service List" ? "active" : "")">
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ServiceList" ? "active" : "")">
                 <i class="bi bi-tools"></i> Service List
             </a>
+			
             <!-- ── Admin (role-gated) ──────────────────────────────────────── -->
             @if (User.IsInRole("Admin"))
             {
@@ -246,9 +334,24 @@
                     <i class="bi bi-shield-lock"></i> Admin Panel
                 </a>
 
-                <a asp-controller="Admin" asp-action="Users"
+                <a asp-controller="Admin" asp-action="AdminUsers"
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AdminUsers" ? "active" : "")">
                     <i class="bi bi-people-fill"></i> Manage Users
+                </a>
+
+                <a asp-controller="SystemRole" asp-action="Index"
+				   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "SystemRoles" ? "active" : "")">
+                    <i class="bi bi-person-fill-gear"></i> Manage System Roles
+                </a>
+
+                <a asp-controller="SystemDependencyGroup" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "SystemDependencyGroups" ? "active" : "")">
+                    <i class="bi bi-person-dash"></i> Manage System DependencyGroups
+                </a>
+					
+                <a asp-controller="Role" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Roles" ? "active" : "")">
+                    <i class="bi bi-shield-check"></i> System Roles
                 </a>
 
                 <a asp-controller="Admin" asp-action="Bans"

@@ -1,23 +1,10 @@
-﻿using DataAccessLayer;
-using DataDomain;
-using LogicLayer;
+﻿using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
-using Microsoft.Win32;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace WpfPresentation.Pages
 {
@@ -27,86 +14,196 @@ namespace WpfPresentation.Pages
     /// Created: 02/11/2026
     /// Summary: Code-behind for CreateSectionPage that collects user input, calls SectionManager to insert or update a section, and navigates back after saving or returning.
     /// Last Updated By: Abraham Kidane
-    /// Last Updated: 02/11/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: added Course dropdown population and selection, added validation to ensure a course is selected before saving, 
     /// </Summary>
     /// </summary>
     public partial class CreateSectionPage : Page
     {
-        /**/
+        private readonly ISectionManager _sectionManager;
         private SectionRequest _sectionToEdit;
-        /**/
+        private readonly ICourseManager _courseManager = new CourseManager();
+
+
+
+
+        
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 02/11/2026
+        /// Summary: Initializes a new CreateSectionPage for creating a section using the default SectionManager.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Removed direct accessor creation from the presentation layer.
+        /// </Summary>
+        /// </summary>
+        public CreateSectionPage() : this(new SectionManager())
+        {
+        }
+
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 03/28/2026
+        /// Summary: Initializes a new CreateSectionPage for creating a section with an injected section manager.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation
+        /// </Summary>
+        /// </summary>
+        public CreateSectionPage(ISectionManager sectionManager)
+        {
+            InitializeComponent();
+            _sectionManager = sectionManager;
+            LoadCourses();
+        }
 
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/11/2026
-        /// Summary: Initializes the CreateSectionPage for creating a new section and loads its UI components.
+        /// Summary: Initializes a new CreateSectionPage for editing an existing section, loads its values into the UI, and uses the default SectionManager.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/11/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Removed direct accessor creation from the presentation layer.
         /// </Summary>
         /// </summary>
-        public CreateSectionPage()
+        public CreateSectionPage(SectionRequest section) : this(section, new SectionManager())
         {
-            InitializeComponent();
         }
 
-
-
-        // -------- Save Section --------
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
-        /// Created: 02/03/2026
-        /// Summary: Builds a SectionRequest from the UI, then calls SectionManager to insert or update the section and returns validation errors or success feedback.
+        /// Created: 03/28/2026
+        /// Summary: Initializes a new CreateSectionPage for editing an existing section with an injected section manager and loads the section values into the UI.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/11/2026
-        /// What Was Changed: deleted redundant code and added error handling
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation
+        /// </Summary>
+        /// </summary>
+        public CreateSectionPage(SectionRequest section, ISectionManager sectionManager)
+        {
+            InitializeComponent();
+            _sectionManager = sectionManager;
+            _sectionToEdit = section;
+            LoadCourses();
+
+            txtSectionSummary.Text = section.SectionSummary;
+            txtSectionDetails.Text = section.SectionDetails;
+
+            chkMonday.IsChecked = section.Monday;
+            chkTuesday.IsChecked = section.Tuesday;
+            chkWednesday.IsChecked = section.Wednesday;
+            chkThursday.IsChecked = section.Thursday;
+            chkFriday.IsChecked = section.Friday;
+
+            cboCourses.SelectedValue = section.CourseId;
+
+            btnSaveSection.Content = "Update Section";
+        }
+
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 02/11/2026
+        /// Summary: Creates or updates a section by collecting UI values, sending them to SectionManager, and displaying any returned errors or success messages.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/03/2026
+        /// What Was Changed:Added validation to make sure a course is selected before saving
         /// </Summary>
         /// </summary>
         private void BtnPost_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                MessageBox.Show(object.Equals(_sectionToEdit, null) ? "Creating new section..." : "Updating existing section...", "Info");
+                MessageBox.Show(
+                    object.Equals(_sectionToEdit, null) ? "Creating new section..." : "Updating existing section...",
+                    "Info");
 
                 SectionRequest request = new SectionRequest();
 
-                // text fields
-                request.CourseId = Int32.Parse(txtCourseId.Text);
-                request.SectionSummary = txtSectionSummary.Text;
-                request.SectionDetails = txtSectionDetails.Text;
-
-                // id logic
                 if (!object.Equals(_sectionToEdit, null))
                 {
                     request.SectionId = _sectionToEdit.SectionId;
                 }
 
+                
+                if (cboCourses.SelectedValue == null)
+                {
+                    MessageBox.Show(
+                        "Please select a course for the section.",
+                        "Course Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                
+                request.CourseId = (int)cboCourses.SelectedValue;
+               
+                //
+                if (!object.Equals(_sectionToEdit, null))
+                {
+                    request.SectionId = _sectionToEdit.SectionId;
+                }
+                request.CourseId = (int)cboCourses.SelectedValue;
+
+                request.SectionSummary = txtSectionSummary.Text;
+                request.SectionDetails = txtSectionDetails.Text;
                 request.Active = true;
 
-                SectionAccessor accessor = new SectionAccessor();
-                SectionManager manager = new SectionManager(accessor);
+                request.IsOnlineOnly = false;
+                request.UserCapacity = 30;
+                request.SectionStartDate = DateTime.Today;
+                request.SectionEndDate = DateTime.Today.AddMonths(3);
+                request.LastDayToDrop = null;
+
+                request.Monday = chkMonday.IsChecked == true;
+                request.Tuesday = chkTuesday.IsChecked == true;
+                request.Wednesday = chkWednesday.IsChecked == true;
+                request.Thursday = chkThursday.IsChecked == true;
+                request.Friday = chkFriday.IsChecked == true;
 
                 string[] errors;
 
-                if (object.Equals(_sectionToEdit, null))
+                try
                 {
-                    errors = manager.CreateSection(request);
+                    if (object.Equals(_sectionToEdit, null))
+                    {
+                        errors = _sectionManager.CreateSection(request);
+                    }
+                    else
+                    {
+                        errors = _sectionManager.UpdateSection(request);
+                    }
                 }
-                else
+                catch (Exception ex)
                 {
-                    errors = manager.UpdateSection(request);
+                    MessageBox.Show(
+                        "Unable to save section.\n" + ex.Message,
+                        "Section Error",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                    return;
                 }
 
                 if (errors.Length > 0)
                 {
-                    MessageBox.Show(string.Join("\n", errors), "Fix These");
+                    MessageBox.Show(
+                        string.Join("\n", errors),
+                        "Fix These",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
                     return;
                 }
 
-                MessageBox.Show("Saved.", "Success");
+                MessageBox.Show(
+                    "Section saved successfully.\nReturning to previous page.",
+                    "Success",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
 
                 if (NavigationService != null && NavigationService.CanGoBack)
                 {
@@ -115,17 +212,21 @@ namespace WpfPresentation.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString(), "CRASH DETAILS");
+                MessageBox.Show(
+                    "An unexpected error occurred.\n" + ex.Message,
+                    "Crash Details",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
         }
 
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
-        /// Created: 02/02/2026
-        /// Summary: Navigates back to the previous page when possible; otherwise displays a message indicating there is no navigation history.
+        /// Created: 02/11/2026
+        /// Summary: Returns the user to the previous page when navigation history exists.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/04/2026
+        /// Last Updated: 02/11/2026
         /// What Was Changed: Initial Creation
         /// </Summary>
         /// </summary>
@@ -137,57 +238,48 @@ namespace WpfPresentation.Pages
                 return;
             }
 
-            // Fallback if there is no back stack
             MessageBox.Show(
-                "No previous page to return to.\n" +
-                "Please use the main navigation.",
+                "No previous page to return to.\nPlease use the main navigation.",
                 "Return",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
         }
 
-        // -------- Helper --------
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
-        /// Created: 02/03/2026
-        /// Summary: Retrieves an ImageSource from the clipboard when an image is present; otherwise returns null.
+        /// Created: 04/03/2026
+        /// Summary: Loads all active courses from the manager and binds them to the course ComboBox.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/11/2026
-        /// What Was Changed: deleted but readded because sections were not saving
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Creating it
         /// </Summary>
-        /// </summary>
-        private ImageSource GetClipboardImage()
+
+        private void LoadCourses()
         {
-            if (!Clipboard.ContainsImage())
+            try
             {
-                return null;
+               
+                var courses = _courseManager.GetAllActiveCourses();
+
+                
+                foreach (var course in courses)
+                {
+                    cboCourses.Items.Add(course);
+                }
+
+                
+                cboCourses.DisplayMemberPath = "CourseName";
+                cboCourses.SelectedValuePath = "CourseID";
             }
-
-            return Clipboard.GetImage();
-        }
-
-        /// <summary>
-        /// <Summary>
-        /// Creator: Abraham Kidane
-        /// Created: 02/03/2026
-        /// Summary: Initializes the CreateSectionPage for editing an existing section by loading the provided SectionRequest values into the UI and updating the save button text.
-        /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/08/2026
-        /// What Was Changed: added update section constructor and logic to load section values into the UI
-        /// </Summary>
-        /// </summary>
-        public CreateSectionPage(SectionRequest section)
-        {
-            InitializeComponent();
-
-            _sectionToEdit = section;
-
-            txtCourseId.Text = section.CourseId.ToString();
-            txtSectionSummary.Text = section.SectionSummary;
-            txtSectionDetails.Text = section.SectionDetails;
-
-            btnSaveSection.Content = "Update Section";
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to load courses.\n" + ex.Message,
+                    "Course Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
         }
     }
-}
+  }

@@ -1,0 +1,171 @@
+﻿@* ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/20/2026
+   Summary:        Seeker-facing referral detail page. Implements CRS-SYS-49
+                   (View Referral Status and Details). Displays a four-step
+                   status progress bar (Submitted → Assigned → In Progress →
+                   Resolved), full referral metadata, referred person contact
+                   info, and special considerations. Access is restricted to
+                   the submitting user, Admin, and Manager roles — enforced
+                   in ReferralController.Detail before this view is reached.
+   Last Updated By: Edward McKeown
+   Last Updated:    03/27/2026
+   What Was Changed: Added summary block.
+   ============================================================================ *@
+@model CommunityResourceWeb.Models.ReferralDetailViewModel
+@{
+    ViewData["Title"]      = $"Referral #{Model.Referral.ReferralID}";
+    ViewData["ActivePage"] = "MyReferrals";
+    var steps = new[] { "Submitted", "Assigned", "In Progress", "Resolved" };
+}
+<style>
+    .ref-detail-header { background:#4A90A4;color:#fff;padding:1rem 1.25rem .9rem;
+        border-radius:6px;margin-bottom:1.25rem; }
+    .ref-detail-header h2 { font-size:1.25rem;font-weight:600;margin:0 0 3px; }
+    .section-card { border:1px solid #ddd;border-radius:6px;padding:1rem 1.1rem;
+        margin-bottom:1rem;background:#fff; }
+    .section-card h5 { font-size:.95rem;font-weight:600;color:#2C3E50;
+        border-bottom:1px solid #eee;padding-bottom:.5rem;margin-bottom:.75rem; }
+    .field-label { font-size:.72rem;font-weight:700;color:#888;
+        letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px; }
+    .field-value { font-size:.875rem;margin-bottom:.6rem; }
+    .progress-step { border-radius:4px;padding:6px 8px;text-align:center;
+        font-size:.78rem;font-weight:600;flex:1; }
+    .step-active   { background:#4A90A4;color:#fff; }
+    .step-inactive { background:#E9ECEF;color:#444; }
+    .considerations-card { background:#f0fbf3;border-color:#c3e6cb; }
+    .considerations-card h5 { color:#155724; }
+</style>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="ref-detail-header">
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <h2>@Model.Referral.Title</h2>
+            <small>Referral #@Model.Referral.ReferralID</small>
+        </div>
+        <span class="badge fs-6 mt-1"
+              style="background:@(Model.Referral.Status switch {
+                "Assigned"    => "#2C7BE5",
+                "In Progress" => "#E8941A",
+                "Resolved"    => "#28A745",
+                _             => "#4A90A4" });color:#fff;">
+            @Model.Referral.Status
+        </span>
+    </div>
+</div>
+
+@* Progress Bar *@
+<div class="section-card">
+    <h5><i class="bi bi-arrow-right-circle me-2"></i>Referral Progress</h5>
+    <div class="d-flex gap-2">
+        @for (int i = 0; i < steps.Length; i++)
+        {
+            <div class="progress-step @(i + 1 <= Model.StatusStep
+                ? "step-active" : "step-inactive")">
+                @steps[i]
+            </div>
+        }
+    </div>
+</div>
+
+@* Basic Information *@
+<div class="section-card">
+    <h5><i class="bi bi-info-circle me-2"></i>Basic Information</h5>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="field-label">Title</div>
+            <div class="field-value fw-semibold">@Model.Referral.Title</div>
+            <div class="field-label">Priority</div>
+            <div class="field-value">
+                <span class="badge text-white"
+                      style="background:@(Model.Referral.Priority switch {
+                        "Urgent" => "#C0392B", "Low" => "#6C757D",
+                        _        => "#2C3E50" });">
+                    @Model.Referral.Priority
+                </span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="field-label">Service Provider</div>
+            <div class="field-value">@Model.ProviderName</div>
+            <div class="field-label">Description</div>
+            <div class="field-value">
+                @(string.IsNullOrWhiteSpace(Model.Referral.Description)
+                    ? "No description provided."
+                    : Model.Referral.Description)
+            </div>
+        </div>
+    </div>
+</div>
+
+@* Referred Person *@
+<div class="section-card" style="background:#f8fffe;border-color:#b2dfdb;">
+    <h5><i class="bi bi-person me-2"></i>Referred Person</h5>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="field-label">Name</div>
+            <div class="field-value fw-semibold">
+                @Model.Referral.ReferredGivenName @Model.Referral.ReferredFamilyName
+            </div>
+            <div class="field-label">Email</div>
+            <div class="field-value">
+                @(string.IsNullOrWhiteSpace(Model.Referral.ReferredEmail)
+                    ? "—" : Model.Referral.ReferredEmail)
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="field-label">Phone</div>
+            <div class="field-value">
+                @(string.IsNullOrWhiteSpace(Model.Referral.ReferredPhone)
+                    ? "—" : Model.Referral.ReferredPhone)
+            </div>
+            <div class="field-label">Preferred Contact</div>
+            <div class="field-value">@Model.ContactMethodDisplay</div>
+        </div>
+    </div>
+</div>
+
+@* Special Considerations *@
+<div class="section-card considerations-card">
+    <h5><i class="bi bi-check-circle me-2"></i>Special Considerations</h5>
+    <div class="d-flex gap-4 mb-3">
+        @if (Model.Referral.IsVeteran)
+        {
+            <span>✓ Veteran</span>
+        }
+        @if (Model.Referral.IsSenior)
+        {
+            <span>✓ Senior (65+)</span>
+        }
+        @if (Model.Referral.HasDisability)
+        {
+            <span>✓ Has Disability</span>
+        }
+        @if (!Model.Referral.IsVeteran && !Model.Referral.IsSenior && !Model.Referral.HasDisability)
+        {
+            <span class="text-muted fst-italic">None indicated</span>
+        }
+    </div>
+    <div class="field-label">Additional Notes</div>
+    <div class="field-value fst-italic">
+        @(string.IsNullOrWhiteSpace(Model.Referral.Considerations)
+            ? "None" : Model.Referral.Considerations)
+    </div>
+</div>
+
+<div class="d-flex justify-content-center gap-3 mt-3 mb-2">
+    <a asp-action="MyReferrals" asp-controller="Referral"
+       class="btn btn-dark px-4">← Back to My Referrals</a>
+    <a asp-action="Create" asp-controller="Referral"
+       class="btn btn-crs-primary px-4">
+        <i class="bi bi-plus-circle me-1"></i>New Referral
+    </a>
+</div>

@@ -1,0 +1,235 @@
+﻿@* ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/20/2026
+   Summary:        Resource Update list + filter page.
+                   CRS-SP-45: View All Resource Updates (no filters)
+                   CRS-SP-46: Filter Resource Updates by Date or Type
+                   Clicking a card's "View Full Post" navigates to Detail.
+                   Requires authentication.
+   Last Updated By: Edward McKeown
+   Last Updated:   03/20/2026
+   What Was Changed: Initial Creation.
+   ============================================================================ *@
+
+@model CommunityResourceWeb.Models.ResourceUpdateListViewModel
+@{
+    ViewData["Title"] = "Resource Updates";
+    ViewData["ActivePage"] = "ResourceUpdates";
+
+    string[] updateTypes = {
+        "General Update", "Program Change", "New Service",
+        "Schedule Change", "Cancellation", "Emergency Notice"
+    };
+}
+
+<style>
+    .ru-header {
+        background: #4A90A4;
+        color: #fff;
+        padding: 1rem 1.25rem .85rem;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
+    }
+
+        .ru-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 2px;
+        }
+
+    .ru-filter-bar {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: .65rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .ru-card {
+        border: 1.5px solid #ddd;
+        border-radius: 8px;
+        padding: .85rem 1rem;
+        background: #fff;
+        margin-bottom: .65rem;
+        transition: border-color .15s,box-shadow .15s;
+        cursor: pointer;
+    }
+
+        .ru-card:hover {
+            border-color: #4A90A4;
+            box-shadow: 0 2px 8px rgba(74,144,164,.12);
+        }
+
+    .ru-img-placeholder {
+        width: 70px;
+        height: 70px;
+        background: #eee;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: #999;
+        font-size: .7rem;
+        text-align: center;
+    }
+
+    .ru-title {
+        font-size: .95rem;
+        font-weight: 600;
+        color: #2C3E50;
+    }
+
+    .ru-org {
+        font-size: .82rem;
+        font-weight: 600;
+        color: #4A90A4;
+    }
+
+    .ru-excerpt {
+        font-size: .82rem;
+        color: #555;
+        margin-top: 4px;
+    }
+
+    .bg-purple {
+        background-color: #8E44AD !important;
+    }
+</style>
+
+<div class="ru-header">
+    <h2><i class="bi bi-newspaper me-2"></i>Resource Updates</h2>
+    <small>Program communications and announcements from service providers</small>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@* ── Filter bar ──────────────────────────────────────────────────────────── *@
+<form method="get" asp-action="Index" asp-controller="ResourceUpdate"
+      class="ru-filter-bar">
+
+    <input type="date" name="dateFrom"
+           value="@(Model.DateFrom?.ToString("yyyy-MM-dd"))"
+           class="form-control"
+           style="width:155px;font-size:.85rem;height:34px;"
+           placeholder="Date From" />
+
+    <input type="date" name="dateTo"
+           value="@(Model.DateTo?.ToString("yyyy-MM-dd"))"
+           class="form-control"
+           style="width:155px;font-size:.85rem;height:34px;"
+           placeholder="Date To" />
+
+    <select name="updateType" class="form-select"
+            style="min-width:170px;font-size:.85rem;height:34px;">
+        <option value="">All Types</option>
+        @foreach (var t in updateTypes)
+        {
+            <option value="@t"
+                    selected="@(t == Model.SelectedType ? "selected" : null)">
+                @t
+            </option>
+        }
+    </select>
+
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Moderator"))
+    {
+        <select name="activeFilter" class="form-select"
+                style="min-width:140px;font-size:.85rem;height:34px;">
+            <option value="true"
+                    selected="@((Model.ActiveFilter ?? "true") == "true" ? "selected" : null)">
+                Active Only
+            </option>
+            <option value="false"
+                    selected="@(Model.ActiveFilter == "false" ? "selected" : null)">
+                Inactive Only
+            </option>
+            <option value=""
+                    selected="@(Model.ActiveFilter == "" ? "selected" : null)">
+                All Records
+            </option>
+        </select>
+    }
+
+    <button type="submit" class="btn btn-crs-primary" style="height:34px;">
+        <i class="bi bi-funnel me-1"></i>Filter
+    </button>
+
+    @if (!string.IsNullOrWhiteSpace(Model.SelectedType) ||
+        Model.DateFrom.HasValue || Model.DateTo.HasValue)
+    {
+        <a asp-action="Index" asp-controller="ResourceUpdate"
+           class="btn btn-outline-secondary" style="height:34px;">
+            Clear
+        </a>
+    }
+</form>
+
+@* ── Results count ───────────────────────────────────────────────────────── *@
+<div class="mb-3 text-muted" style="font-size:.85rem;">
+    @if (Model.Updates.Count == 0)
+    {
+        <text>No updates found</text>
+    }
+    else
+    {
+        <text>
+            Showing <strong>@Model.Updates.Count</strong>
+            update@(Model.Updates.Count == 1 ? "" : "s")
+        </text>
+    }
+</div>
+
+@* ── Update cards ────────────────────────────────────────────────────────── *@
+@if (Model.Updates.Count == 0)
+{
+    <div style="background:#fff3cd;border:1.5px solid #ffeeba;border-radius:8px;
+                    padding:2rem;text-align:center;">
+        <i class="bi bi-newspaper" style="font-size:2rem;color:#856404;"></i>
+        <h5 class="mt-3" style="color:#856404;">No Updates Found</h5>
+        <a asp-action="Index" asp-controller="ResourceUpdate"
+           class="btn btn-warning btn-sm mt-1">Clear Filters</a>
+    </div>
+}
+else
+{
+    foreach (var card in Model.Updates)
+    {
+        <a asp-action="Detail" asp-controller="ResourceUpdate"
+           asp-route-id="@card.ResourceUpdateID"
+           class="ru-card d-block text-decoration-none">
+            <div class="d-flex gap-3 align-items-start">
+                <div class="ru-img-placeholder">No<br />Image</div>
+                <div class="flex-grow-1">
+                    <div class="ru-title">@card.UpdateTitle</div>
+                    <div class="ru-org">@card.ServiceName</div>
+                    <div class="ru-excerpt">@card.Excerpt</div>
+                </div>
+                <div class="d-flex flex-column align-items-end gap-2"
+                     style="min-width:110px;">
+                    <span class="badge @card.TypeBadgeCss"
+                          style="font-size:.72rem;white-space:normal;
+                                         text-align:center;max-width:108px;">
+                        @card.UpdateType
+                    </span>
+                    <small class="text-muted">@card.DateLabel</small>
+                    <span class="btn btn-crs-primary btn-sm"
+                          style="font-size:.75rem;">
+                        View Full Post
+                    </span>
+                </div>
+            </div>
+        </a>
+    }
+}
