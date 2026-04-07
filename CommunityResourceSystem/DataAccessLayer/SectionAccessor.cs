@@ -45,7 +45,7 @@ namespace DataAccessLayer
                     command.Parameters.Add("@InstructorID", SqlDbType.NVarChar, 50).Value = DBNull.Value;
                     command.Parameters.Add("@LocationID", SqlDbType.NVarChar, 50).Value = DBNull.Value;
 
-                    command.Parameters.Add("@UserCapacity", SqlDbType.NVarChar, 50).Value = request.UserCapacity.ToString();
+                    command.Parameters.Add("@UserCapacity", SqlDbType.Int).Value = request.UserCapacity;
                     command.Parameters.Add("@IsOnlineOnly", SqlDbType.Bit).Value = request.IsOnlineOnly;
 
                     command.Parameters.Add("@SectionStartDate", SqlDbType.Date).Value = request.SectionStartDate.Date;
@@ -163,8 +163,8 @@ namespace DataAccessLayer
 
                             if (!reader.IsDBNull(4))
                             {
-                                int.TryParse(reader.GetValue(4).ToString(), out int cap);
-                                section.UserCapacity = cap;
+                                //int.TryParse(reader.GetValue(4).ToString(), out int cap);
+                                section.UserCapacity = reader.GetInt32(4);
                             }
 
                             if (!reader.IsDBNull(5))
@@ -228,8 +228,8 @@ namespace DataAccessLayer
 
                             if (!reader.IsDBNull(4))
                             {
-                                int.TryParse(reader.GetValue(4).ToString(), out int cap);
-                                section.UserCapacity = cap;
+                                //reader.GetValue(4), out int cap);
+                                section.UserCapacity = reader.GetInt32(4);
                             }
 
                             if (!reader.IsDBNull(5))
@@ -285,7 +285,7 @@ namespace DataAccessLayer
                     command.Parameters.Add("@InstructorID", SqlDbType.NVarChar, 50).Value = DBNull.Value;
                     command.Parameters.Add("@LocationID", SqlDbType.NVarChar, 50).Value = DBNull.Value;
 
-                    command.Parameters.Add("@UserCapacity", SqlDbType.NVarChar, 50).Value = request.UserCapacity.ToString();
+                    command.Parameters.Add("@UserCapacity", SqlDbType.Int).Value = request.UserCapacity;
                     command.Parameters.Add("@IsOnlineOnly", SqlDbType.Bit).Value = request.IsOnlineOnly;
 
                     command.Parameters.Add("@SectionStartDate", SqlDbType.Date).Value = request.SectionStartDate.Date;

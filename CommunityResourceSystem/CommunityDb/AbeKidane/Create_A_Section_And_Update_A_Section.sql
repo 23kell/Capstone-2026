@@ -16,15 +16,13 @@ Created:
 Summary:
 	The Tables for A Section
 
-Last Updated By: Abe Kidane
+Last Updated By: Cameron Bredberg
 
 Last Updated:
-03/23/2026
+04/07/2026
 
 What Was Changed:
-	Replaced weekday time fields with checkbox-style bit fields
-	for Monday through Friday and updated seed data and
-	stored procedures to match.
+	Changes UserCapacity to int
 <Summary>
 */
 /*****************************************************************/
@@ -38,7 +36,7 @@ BEGIN
 		[CourseID]				int				NOT NULL,
 		[InstructorID]			nvarchar(50)	NULL,
 		[LocationID]			nvarchar(50)	NULL,
-		[UserCapacity]			nvarchar(50)	NULL		DEFAULT '30',
+		[UserCapacity]			int				NULL		DEFAULT 30,
 		[IsOnlineOnly]			bit				NOT NULL	DEFAULT 0,
 		[SectionStartDate]		date			NOT NULL,
 		[SectionEndDate]		date			NOT NULL,
@@ -121,7 +119,7 @@ BEGIN
 			@CourseId1,
 			'Nvar-Inst1',
 			'Nvar-Loc1',
-			'30',
+			30,
 			0,
 			'2026-02-02',
 			'2026-05-15',
@@ -165,7 +163,7 @@ BEGIN
 			@CourseId2,
 			NULL,
 			'Nvar-Loc2',
-			'25',
+			25,
 			1,
 			'2026-03-01',
 			'2026-06-01',
@@ -306,7 +304,7 @@ CREATE PROCEDURE [dbo].[sp_update_section_by_id]
 	@CourseID				int,
 	@InstructorID			nvarchar(50) = NULL,
 	@LocationID				nvarchar(50) = NULL,
-	@UserCapacity			nvarchar(50) = NULL,
+	@UserCapacity			int = null,
 	@IsOnlineOnly			bit,
 	@SectionStartDate		date,
 	@SectionEndDate			date,

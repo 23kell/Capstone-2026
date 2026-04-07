@@ -82,9 +82,9 @@ namespace WpfPresentation.Pages
         /// Creator: Celeste Brammer
         /// Created: 03/17/2026
         /// Summary: Calls the managers CancelRequestSignup and shows result
-        /// Last Updated By: Celeste Brammer
-        /// Last Updated: 03/17/2026
-        /// What Was Changed: Initial creation
+        /// Last Updated By: Cameron Bredbegr
+        /// Last Updated: 04/01/2026
+        /// What Was Changed: Added an else and display message if not successful
         /// </summary>
         private void HandleCancellation()
         {
@@ -109,6 +109,11 @@ namespace WpfPresentation.Pages
             if (success)
             {
                 MessageBox.Show("Successfully retracted your request assignment!");
+                NavigationService.Navigate(new ViewAcceptedRequestList(_accessToken, _volunteerData));
+            }
+            else
+            {
+                MessageBox.Show("Unable to retract your request assignment.");
                 NavigationService.Navigate(new ViewAcceptedRequestList(_accessToken, _volunteerData));
             }
         }

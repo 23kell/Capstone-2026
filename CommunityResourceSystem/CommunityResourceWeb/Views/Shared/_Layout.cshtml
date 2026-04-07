@@ -245,8 +245,15 @@
                 <i class="bi bi-search"></i> Find Walk-In Services
             </a>
 
-            <a asp-controller="Courses" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Courses" ? "active" : "")">
+            @* Cameron Bredberg: link to Education is user not Admin or service provider *@
+            @{
+                var isAdmin = User.IsInRole("Admin");
+                var controller = isAdmin ? "Courses" : "Education";
+                var activePage = isAdmin ? "Courses" : "Education";
+            }
+
+            <a asp-controller="@controller" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == activePage ? "active" : "")">
                 <i class="bi bi-mortarboard"></i> Courses &amp; Classes
             </a>
 

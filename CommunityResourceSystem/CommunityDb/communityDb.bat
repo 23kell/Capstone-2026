@@ -111,6 +111,11 @@ sqlcmd -S localhost -E -i CelesteBrammer\create_update_referral_record.sql
 REM Celeste Brammer DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i CelesteBrammer\view_and_retract_from_accepted_requests.sql
 
+
+REM Cameron Bredberg DB Additions: Latest 2026-03-22
+sqlcmd -S localhost -E -i CameronBredberg\insert_section_records.sql
+
+
 echo .
 echo if no error messages appear, the db was created 
 echo but you should still check for yourself
