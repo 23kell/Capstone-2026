@@ -1,0 +1,111 @@
+﻿@*
+    Creator: Cameron Bredberg
+    Created: 2026-03-10
+    Summary: A list view model of all the courses
+    Last Updated By: Cameron Bredberg
+    Last Updated: 2026-03-10
+    What Was Changed: Initial Creation
+*@
+
+@model DataDomain.CourseVM
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>Course</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="CourseName" class="control-label"></label>
+                <input asp-for="CourseName" class="form-control" />
+                <span asp-validation-for="CourseName" class="text-danger"></span>
+            </div>
+            @*<div class="form-group">
+                 <label asp-for="Organization" class="control-label"></label>
+                <input asp-for="Organization" class="form-control" />
+                <span asp-validation-for="Organization" class="text-danger"></span>
+            </div> *@
+            @*
+                select combo box populated with organizations
+                hide the service provider ID but capture it to save to new course
+            *@
+            <div class="form-group">
+                <label asp-for="ServiceProviderID" class="control-label"></label>
+
+                @Html.DropDownListFor(
+                m => m.ServiceProviderID,
+                                (List<SelectListItem>)ViewBag.Organization,
+                                "Select Organization",
+                                new { @class = "form-control" }
+                                )
+
+                <span asp-validation-for="ServiceProviderID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CourseCategory" class="control-label"></label>
+                <input asp-for="CourseCategory" class="form-control" />
+                <span asp-validation-for="CourseCategory" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CourseCredits" class="control-label"></label>
+                <input asp-for="CourseCredits" class="form-control" />
+                <span asp-validation-for="CourseCredits" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CourseDescription" class="control-label"></label>
+                <input asp-for="CourseDescription" class="form-control" />
+                <span asp-validation-for="CourseDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CourseSyllabus" class="control-label"></label>
+                <input asp-for="CourseSyllabus" class="form-control" />
+                <span asp-validation-for="CourseSyllabus" class="text-danger"></span>
+            </div>
+            @* <div class="form-group">
+                <label asp-for="CourseID" class="control-label"></label>
+                <input asp-for="CourseID" class="form-control" />
+                <span asp-validation-for="CourseID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ServiceProviderID" class="control-label"></label>
+                <input asp-for="ServiceProviderID" class="form-control" />
+                <span asp-validation-for="ServiceProviderID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreatedAt" class="control-label"></label>
+                <input asp-for="CreatedAt" class="form-control" />
+                <span asp-validation-for="CreatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UpdatedAt" class="control-label"></label>
+                <input asp-for="UpdatedAt" class="form-control" />
+                <span asp-validation-for="UpdatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Active" /> @Html.DisplayNameFor(model => model.Active)
+                </label>
+            </div> *@
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List of Courses</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

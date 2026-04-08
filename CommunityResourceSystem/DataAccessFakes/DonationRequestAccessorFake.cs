@@ -16,7 +16,7 @@ namespace DataAccessFakes
     ///          in the constructor to simulate the database.
     /// Last Updated By: Cooper Wilson
     /// Last Updated: 03/05/2026
-    /// What Was Changed: Added more fake data as well as methods for deactivating and retrieving donation requests
+    /// What Was Changed: Added more fake data as well as methods related to updating everything involved in a donation request
     /// </summary>
     public class DonationRequestAccessorFake : IDonationRequestAccessor
     {
@@ -24,6 +24,7 @@ namespace DataAccessFakes
         private List<DonationRequestLine> _donationRequestLines = new List<DonationRequestLine>();
         private int _nextDonationRequestID = 10002;
         private List<DonationRequest> _requests = null;
+        private List<PickupDeliveryDetail> _deliveries = null;
 		
 
         /// <summary>
@@ -106,8 +107,8 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10000,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { ItemID = "Dell Laptop", Quantity = 1, Perishable = false, StatusID = "Pending" },
-                        new DonationRequestLine { ItemID = "Plastic Cup", Quantity = 8, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine { DonationRequestID = 10000, ItemID = "Dell Laptop", Quantity = 1, Perishable = false, StatusID = "Pending" },
+                        new DonationRequestLine { DonationRequestID = 10001, ItemID = "Plastic Cup", Quantity = 8, Perishable = false, StatusID = "Pending" }
                     }
                 },
 
@@ -126,7 +127,7 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10001,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { ItemID = "HP Laptop", Quantity = 1, Perishable = false, StatusID = "Completed" }
+                        new DonationRequestLine { DonationRequestID = 10002, ItemID = "HP Laptop", Quantity = 1, Perishable = false, StatusID = "Completed" }
                     }
                 },
 
@@ -145,7 +146,7 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10002,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { ItemID = "Mug", Quantity = 4, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine { DonationRequestID = 10004, ItemID = "Mug", Quantity = 4, Perishable = false, StatusID = "Pending" }
                     }
                 },
 
@@ -164,7 +165,7 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10003,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { ItemID = "Plastic Cup", Quantity = 15, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine { DonationRequestID = 10005, ItemID = "Plastic Cup", Quantity = 15, Perishable = false, StatusID = "Pending" }
                     }
                 },
 
@@ -183,7 +184,7 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10004,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { ItemID = "Mug", Quantity = 3, Perishable = false, StatusID = "Completed" }
+                        new DonationRequestLine { DonationRequestID = 10006, ItemID = "Mug", Quantity = 3, Perishable = false, StatusID = "Completed" }
                     }
                 },
 
@@ -202,9 +203,48 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10005,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { ItemID = "Mug", Quantity = 3, Perishable = false, StatusID = "Completed" },
-                        new DonationRequestLine { ItemID = "Plastic Cup", Quantity = 15, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine { DonationRequestID = 10007, ItemID = "Mug", Quantity = 3, Perishable = false, StatusID = "Completed" },
+                        new DonationRequestLine { DonationRequestID = 10008, ItemID = "Plastic Cup", Quantity = 15, Perishable = false, StatusID = "Pending" }
                     }
+                }
+            };
+
+            _deliveries = new List<PickupDeliveryDetail>
+            {
+                new PickupDeliveryDetail
+                {
+                    PickupDeliveryDetailID = 10000,
+                    UserID = "77777777-7777-7777-7777-777777777777",
+                    StreetAddress = "707 Grand Ave",
+                    City = "Des Moines",
+                    State = "IA",
+                    ZipCode = "50311",
+                    Status = "Pending",
+                    SpecialInstruction = "Instructions 1"
+                },
+
+                new PickupDeliveryDetail
+                {
+                    PickupDeliveryDetailID = 10001,
+                    UserID = "88888888-8888-8888-8888-888888888888",
+                    StreetAddress = "808 1st Ave",
+                    City = "Cedar Rapids",
+                    State = "IA",
+                    ZipCode = "52404",
+                    Status = "Approved",
+                    SpecialInstruction = "Instructions 2"
+                },
+
+                new PickupDeliveryDetail
+                {
+                    PickupDeliveryDetailID = 10002,
+                    UserID = "99999999-9999-9999-9999-999999999999",
+                    StreetAddress = "909 Locust St",
+                    City = "Davenport",
+                    State = "IA",
+                    ZipCode = "52803",
+                    Status = "Completed",
+                    SpecialInstruction = "Instructions 3"
                 }
             };
         }
@@ -417,6 +457,126 @@ namespace DataAccessFakes
             {
                 return userRequests;
             }
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a mock donation request
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdateDonationRequest(DonationRequest updatedDonationRequest, DonationRequest oldDonationRequest)
+        {
+            int result = 0;
+
+            DonationRequest match = _donationRequests.Find(dr => dr.DonationRequestID == oldDonationRequest.DonationRequestID);
+            if(match != null)
+            {
+                match.StreetAddress = updatedDonationRequest.StreetAddress;
+                match.City = updatedDonationRequest.City;
+                match.State = updatedDonationRequest.State;
+                match.ZipCode = updatedDonationRequest.ZipCode;
+                match.RequestDate = updatedDonationRequest.RequestDate;
+                match.IsActive = updatedDonationRequest.IsActive;
+                if (match.DonationRequestID == oldDonationRequest.DonationRequestID)
+                {
+                    result++;
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Deletes a mock donation request line
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeleteDonationRequestLine(int donationRequestLineID)
+        {
+            int result = 0;
+
+            // I used Gemini to help with the finnicky deleting
+            for (int i = 0; i < _requests.Count; i++)
+            {
+                var donationRequest = _requests[i];
+
+                // We iterate backwards through RequestLines to safely remove items
+                for (int j = donationRequest.RequestLines.Count - 1; j >= 0; j--)
+                {
+                    var line = donationRequest.RequestLines[j];
+
+                    if (line.DonationRequestID == donationRequestLineID)
+                    {
+                        // Removing at the specific index j
+                        donationRequest.RequestLines.RemoveAt(j);
+                        result++;
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a mock pickup delivery detail
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdatePickupDeliveryDetail(PickupDeliveryDetail updatedDetail, PickupDeliveryDetail oldDetail)
+        {
+            int result = 0;
+
+
+            if (updatedDetail != null && oldDetail != null)
+            {
+                for (int i = 0; i < _deliveries.Count; i++)
+                {
+                    if (_deliveries[i].PickupDeliveryDetailID == oldDetail.PickupDeliveryDetailID)
+                    {
+                        _deliveries[i].Status = updatedDetail.Status;
+                        _deliveries[i].StreetAddress = updatedDetail.StreetAddress;
+                        _deliveries[i].City = updatedDetail.City;
+                        _deliveries[i].State = updatedDetail.State;
+                        _deliveries[i].ZipCode = updatedDetail.ZipCode;
+                        _deliveries[i].SpecialInstruction = updatedDetail.SpecialInstruction;
+                        result++;
+                    }
+                }
+            }
+            
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Selects a mock pickup delivery detail
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PickupDeliveryDetail SelectPickupDeliveryDetail(int pickupDeliveryDetailID)
+        {
+            PickupDeliveryDetail detail = null;
+
+            foreach (var delivery in _deliveries)
+            {
+                if (delivery.PickupDeliveryDetailID == pickupDeliveryDetailID)
+                {
+                    detail = delivery;
+                }
+            }
+
+            return detail;
         }
     }
 }

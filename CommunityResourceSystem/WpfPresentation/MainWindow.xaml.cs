@@ -1,7 +1,9 @@
 ﻿using Azure.Core;
+using DataAccessLayer;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using System.Security.Authentication;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,10 +14,11 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfPresentation.Controls;
 using WpfPresentation.Features.DonationRequest;
 using WpfPresentation.Features.MODULE;
 using WpfPresentation.Pages;
-using WpfPresentation.Controls;
+using WpfPresentation.Themes;
 
 namespace WpfPresentation
 {
@@ -40,6 +43,7 @@ namespace WpfPresentation
         private IDonationManager _donationManager;
         private IAnnouncementManager _announcementManager;
         private IProviderRestrictionManager _providerRestrictionManager;
+        private IVolunteerManager _volunteerManager;
 
         /// <summary>
         /// Creator: Edward McKeown
@@ -64,6 +68,7 @@ namespace WpfPresentation
             _userManager = new UserManager();
             _announcementManager = new AnnouncementManager();
             _providerRestrictionManager = new ProviderRestrictionManager();
+            _volunteerManager = new VolunteerManager();
             InitializeComponent();
         }
 
@@ -133,6 +138,109 @@ namespace WpfPresentation
             aboutWindow.Owner = this;
             aboutWindow.ShowDialog();
         }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Handles the Search button click in the MainWindow header (CRS-SYS-101).
+        ///          Reads the query from txtSearch, validates it is non-empty, then
+        ///          navigates to SearchResultsPage with injected managers.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            ExecuteSearch();
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Handles Enter key press in the txtSearch TextBox (CRS-SYS-101).
+        ///          Triggers search on Enter so users don't have to click the button.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void txtSearch_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter)
+            {
+                ExecuteSearch();
+            }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Core search dispatch method — reads txtSearch, validates the query is
+        ///          non-empty, then navigates FeatureFrame to SearchResultsPage.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void ExecuteSearch()
+        {
+            var query = txtSearch?.Text?.Trim() ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                MessageBox.Show("Please enter a search term.", "Search",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var serviceProviderManager = new ServiceProviderManager();
+            var serviceListManager = new ServiceListManager();
+
+            FeatureFrame.Navigate(
+                new SearchResultsPage(query, serviceProviderManager, serviceListManager));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Handles the Settings menu click event (CRS-SYS-103). Navigates to
+        ///          UserSettingsPage with a new IUserSettingsManager instance. Login is
+        ///          required — settings are user-specific.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuSettings_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to access your settings.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                    new UserSettingsPage(_accessToken, new UserSettingsManager()));
+                return;
+            }
+
+            FeatureFrame.Navigate(new UserSettingsPage(_accessToken, new UserSettingsManager()));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Handles the Help → Contact Us menu click (CRS-SYS-102).
+        ///          Opens the ContactWindow as a modal dialog. No login required
+        ///          because contact information is static and public-facing.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuContactUs_Click(object sender, RoutedEventArgs e)
+        {
+            var contactWindow = new ContactWindow();
+            contactWindow.Owner = this;
+            contactWindow.ShowDialog();
+        }
+
 
         ///<summary>
         /// Creator: Yahya Halim
@@ -211,11 +319,6 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new pgManageBans(this));
         }
 
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -251,11 +354,17 @@ namespace WpfPresentation
             _accessToken = null;
             btnLogin.Content = "Log In";
             btnLogin.IsDefault = true;
-            statMessage.Content = "Welcome. Please Sign in to continue.";
+            txtStatusMessage.Text = "Welcome. Please Sign in to continue.";
+
+            // CRS-SYS-103: Reset appearance to defaults on logout so the
+            // next user always starts from the clean light/medium state.
+            // Their own saved preference will be applied by SetUpUI()
+            // after they successfully log in.
+            ThemeManager.ApplyTheme("light");
+            FontSizeManager.ApplyFontSize("medium");
 
             ResetUIMode();
 
-            // Clear navigation history so back button can't reach authenticated pages
             FeatureFrame.Navigate(new HomePage());
 
             while (FeatureFrame.CanGoBack)
@@ -289,8 +398,9 @@ namespace WpfPresentation
         ///          RequireLoginThenNavigate — the button opens a context menu for authenticated
         ///          users, so there is no single pending destination to redirect to.
         /// Last updated by: Edward McKeown
-        /// Last updated: 01/31/2026
-        /// Changes: Initial Creation.
+        /// Last updated: 03/29/2026
+        /// Changes: Removed errant ClassProvidersHubPage navigation and unused Frame
+        ///          instantiation that Abe placed inside this handler by mistake.
         /// </summary>
         private void btnProviders_Click(object sender, RoutedEventArgs e)
         {
@@ -305,7 +415,6 @@ namespace WpfPresentation
                 return;
             }
 
-            // Show context menu
             Button btn = sender as Button;
             if (btn != null && btn.ContextMenu != null)
             {
@@ -313,20 +422,6 @@ namespace WpfPresentation
                 btn.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
                 btn.ContextMenu.IsOpen = true;
             }
-
-            /// <summary>
-            /// Creator: Abraham Kidane
-            /// Created: 02/08/2026
-            /// Summary: Handles the Providers button click by creating a navigation frame, hiding navigation UI,
-            ///          navigating to the ClassProvidersHubPage, and displaying it in the FeatureContentArea.
-            /// Last Updated By: Abraham Kidane
-            /// Last Updated: 02/12/2026
-            /// What Was Changed: Made the method more concise by directly using the existing FeatureFrame.
-            /// </summary>
-            Frame frame = new Frame();
-            // Navigate in the visible frame (NOT a new Frame)
-            FeatureFrame.NavigationUIVisibility = NavigationUIVisibility.Hidden;
-            FeatureFrame.Navigate(new ClassProvidersHubPage());
         }
 
         /// <summary>
@@ -480,11 +575,6 @@ namespace WpfPresentation
 
         }
 
-        private void mnuContactUs_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void mnuExit_Click(object sender, RoutedEventArgs e)
         {
 
@@ -507,22 +597,45 @@ namespace WpfPresentation
             }
         }
 
-        ///<summary>
+        /// <summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
-        /// Summary: This method configures the user interface based on the authenticated user's roles
-        ///          and displays a personalized welcome message.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes: SetUpUI Initial Creation.
+        /// Summary: This method configures the user interface based on the authenticated
+        ///          user's roles and displays a personalized welcome message.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/28/2026
+        /// What Was Changed: CRS-SYS-103 — Added theme reload from database after login.
+        ///                   Loads the logged-in user's saved Theme preference via
+        ///                   UserSettingsManager and applies it via ThemeManager.
+        ///                   Falls back to AppPreferences (IsolatedStorage) on error.
+        ///                   Also updates statMessage references to txtStatusMessage.Text
+        ///                   so the status bar text respects the DynamicResource foreground.
         /// </summary>
         private void SetUpUI()
         {
             btnLogin.Content = "Log Out";
 
+            // ── CRS-SYS-103: Reload user's saved theme from database after login ──
+            // This ensures the theme set in UserSettingsPage is restored when the
+            // user logs in, even if it wasn't applied via AppPreferences on startup.
+            try
+            {
+                var settingsManager = new UserSettingsManager();
+                var settings = settingsManager.GetOrCreateUserSettings(_accessToken.UserID);
+                ThemeManager.ApplyTheme(settings.Theme);
+                FontSizeManager.ApplyFontSize(settings.FontSize);
+                AppPreferences.Save(settings.Theme, settings.FontSize);
+            }
+            catch (Exception)
+            {
+                ThemeManager.ApplyTheme(AppPreferences.LoadTheme());
+                FontSizeManager.ApplyFontSize(AppPreferences.LoadFontSize());
+            }
+            // ── end CRS-SYS-103 theme reload ─────────────────────────────────────
+
             if (_accessToken == null || _accessToken.Roles == null || _accessToken.Roles.Count == 0)
             {
-                statMessage.Content = "No roles assigned.";
+                txtStatusMessage.Text = "No roles assigned.";
                 return;
             }
 
@@ -569,8 +682,9 @@ namespace WpfPresentation
                     }
                     roleList += "and ";
                 }
-            }
-            statMessage.Content = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + "." + warningMessage;
+            
+        }
+            txtStatusMessage.Text = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + "." + warningMessage;
         }
 
         /// <summary>
@@ -723,6 +837,20 @@ namespace WpfPresentation
             }
 
             FeatureFrame.Navigate(new ViewDetailMeetingPage());
+        }
+
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03/2026
+        /// Summary: This method navigates to the Education List
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 03/07/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuViewAllEducation_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new EducationList());
         }
 
         /// <summary>
@@ -1237,6 +1365,130 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new ClassProvidersHubPage());
         }
 
+
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 02/27/2026
+        /// Summary: Navigates to ProfileImagePage when the Profile Image menu item is clicked. If the user is not authenticated, navigates to LoginPage.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 02/27/2026
+        /// What Was Changed: Initial Creation
+        /// </Summary>
+        /// </summary>
+        /// <param name="sender">Menu item that triggered the click event.</param>
+        /// <param name="e">Routed event arguments.</param>
+        private void mnuProfileImage_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Check authentication
+                if (_accessToken == null)
+                {
+                    MessageBox.Show(
+                        "Please log in to manage your profile image.",
+                        "Authentication Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    FeatureFrame.Navigate(new LoginPage(this));
+                    return;
+                }
+
+                FeatureFrame.Navigate(new ProfileImagePage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "An error occurred while navigating to the Profile Image page.\n\n" + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 03/02/2026
+        /// Summary: Handles navigation to the Create Notice page. Ensures the user is authenticated
+        ///          before allowing access to the notice creation feature.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation
+        /// </Summary>
+        /// </summary>
+        private void mnuNoticePage_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Check authentication before allowing access to the Create Notice feature
+                if (Object.Equals(_accessToken, null))
+                {
+                    MessageBox.Show(
+                        "Please log in to create notices.",
+                        "Authentication Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    // Redirect user to login page if not authenticated
+                    FeatureFrame.Navigate(new LoginPage(this));
+                    return;
+                }
+
+                FeatureFrame.Navigate(new CreateNoticePage(_accessToken, new NoticeManager(new NoticeAccessor())));
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "An error occurred while navigating to the Create Notice page.\n\n" + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 03/03/2026
+        /// Summary: Handles navigation to the View Notices page so administrators can view all system notifications.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 03/03/2026
+        /// What Was Changed: Initial Creation
+        /// </Summary>
+        /// </summary>
+        private void mnuViewNoticesPage_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Ensure the user is authenticated before allowing access to the notifications list
+                if (Object.Equals(_accessToken, null))
+                {
+                    MessageBox.Show(
+                        "Please log in to view notifications.",
+                        "Authentication Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    // Redirect user to login page if they are not authenticated
+                    FeatureFrame.Navigate(new LoginPage(this));
+                    return;
+                }
+
+                // Navigate to the View Notices page for authenticated users
+                FeatureFrame.Navigate(new ViewNoticesPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "An error occurred while navigating to the View Notices page.\n\n" + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 02/16/2026
@@ -1521,7 +1773,7 @@ namespace WpfPresentation
             sidebarColumn.Width = new GridLength(0);
             tabsetRow.Height = new GridLength(0);
 
-            statMessage.Content = "Account Restricted. Access to application features is disabled.";
+            txtStatusMessage.Text = "Account Restricted. Access to application features is disabled.";
         }
 
         /// <summary>
@@ -1757,23 +2009,262 @@ namespace WpfPresentation
         ///                   Standardized authentication MessageBox. Removed duplicate definition.
         /// </summary>
         private void mnuAllAppointmentServices_Click(object sender, RoutedEventArgs e)
-        {
+		{
             if (_accessToken == null)
             {
                 MessageBox.Show(
-                    "Please log in to view your appointment slots.",
+                    "Please log in to view all appointment services.",
                     "Authentication Required",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
                 RequireLoginThenNavigate(() =>
                 {
-                    List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
-                    return new ViewAppointmentServices(providers[0]);
+                    return new ViewAllAppointmentServices();
                 });
                 return;
             }
-
             FeatureFrame.Navigate(new ViewAllAppointmentServices());
+		}
+
+		/// <summary>
+        /// Creator:			Celeste Brammer
+        /// Created:			3/25/2026
+        /// Summary:			Navigates user to view their accepted requests, only if the user
+        ///                     is a volunteer
+        /// Last Updated By:	Celeste Brammer
+        /// Last Updated:		3/25/2026
+        /// What Was Changed:	Initial creation
+        /// </summary>
+         private void mnuAcceptedRequestList_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view accepted requests.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    try
+                    {
+                        var volunteer = _volunteerManager.GetVolunteerByUserID(_accessToken.UserID);
+                        return new ViewAcceptedRequestList(_accessToken, volunteer);
+                    }
+                    catch (AuthenticationException ex)
+                    {
+                        MessageBox.Show("You must be a volunteer to view this page");
+                        return new HomePage(_accessToken);
+                    }
+                    catch (Exception ex)
+                    {
+                        if (ex.InnerException != null)
+                        {
+                            MessageBox.Show(ex.Message + "\n\n" + ex.InnerException.Message);
+                        }
+                        else
+                        {
+                            MessageBox.Show(ex.Message);
+                        }
+                        return new HomePage(_accessToken);
+                    }
+                });
+                return;
+            }
+            try
+            {
+                var volunteer = _volunteerManager.GetVolunteerByUserID(_accessToken.UserID);
+                FeatureFrame.Navigate(new ViewAcceptedRequestList(_accessToken, volunteer));
+            }
+            catch (AuthenticationException ex)
+            {
+                MessageBox.Show("You must be a volunteer to view this page");
+                FeatureFrame.Navigate(new HomePage(_accessToken));
+            }
+        }
+        /// <summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 03/06/2026
+        /// Summary: This method handles the navigation to the modify dependency groups page. It checks if the user is authentic
+        /// Last Updated By: Gabriel Dillon
+        /// Last Updated: 03/06/2026
+        /// What was Changed: Initial Creation.
+        /// </summary>
+        private void mnuModifyDependencyGroups_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                "You need to be logged to access this page...");
+                return;
+            }
+            else if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You need to have Admin privileges to access this page...");
+                return;
+            }
+            else
+            {
+                FeatureFrame.Navigate(new ModifyDependencyGroups());
+            }
+        }
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/19/2026
+        /// Summary: Handles the Find Walk-In Services menu click event.
+        ///          Navigates to WalkInSearchPage (CRS-SR-05 / CRS-SR-06).
+        ///          No login required — public browse page for people
+        ///          seeking immediate help.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuWalkInSearch_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new WalkInSearchPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: Handles the Featured Services menu click event.
+        ///          Navigates to FeaturedServicesPage (CRS-SYS-02).
+        ///          No login required — guest-facing page.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuFeaturedServices_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new FeaturedServicesPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: Handles the My Referrals menu click event. Navigates to
+        ///          ReferralListPage showing all referrals submitted by the
+        ///          logged-in user. Implements CRS-SYS-56.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuMyReferrals_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view your referrals.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new ReferralListPage(_accessToken));
+                return;
+            }
+            FeatureFrame.Navigate(new ReferralListPage(_accessToken));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: Handles the System Roles menu click event. Verifies the user
+        ///          is logged in and has the Admin role before navigating to
+        ///          RoleListPage (CRS-SYS-64, CRS-SYS-80, CRS-SYS-81).
+        ///          Non-admin users receive an Access Denied message.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuSystemRoles_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Please log in to access System Roles.",
+                    "Authentication Required", MessageBoxButton.OK, MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new RoleListPage());
+                return;
+            }
+            if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show("You must be an Admin to access System Roles.",
+                    "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            FeatureFrame.Navigate(new RoleListPage());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: Handles the Announcement Subscription menu click event.
+        ///          Navigates to SubscribeAnnouncementsPage where the logged-in
+        ///          Referral Recipient can manage their announcement group
+        ///          preferences. Implements CRS-SR-42 (Subscribe for Announcements).
+        ///          Login required — subscription preferences are user-specific.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuAnnouncementSubscription_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Please log in to access Announcement Subscriptions.",
+                    "Authentication Required", MessageBoxButton.OK, MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new SubscribeAnnouncementsPage(_accessToken));
+                return;
+            }
+            FeatureFrame.Navigate(new SubscribeAnnouncementsPage(_accessToken));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/21/2026
+        /// Summary: Navigates to ResourceUpdateListPage (CRS-SP-45/46/47/44/48/49).
+        ///          Login required — Non-provider service coordinator.
+        ///          Staff/Admin users will additionally see Create, Edit, and
+        ///          Deactivate controls once the page loads.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 03/21/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuResourceUpdates_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view resource updates.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new ResourceUpdateListPage(_accessToken));
+                return;
+            }
+            FeatureFrame.Navigate(new ResourceUpdateListPage(_accessToken));
+        }
+
+        ///<summary>
+        /// Creator: Camren Munn
+        /// Created: 03/21/2026
+        /// Summary: This button brings the user to the manage Ship To Page.
+        /// Last updated by: Camren Munn
+        /// Last updated: 03/21/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuManageShipTo_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to Manage Your Shipping Addresses",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new ManageShipTo(_accessToken));
         }
     }
 }

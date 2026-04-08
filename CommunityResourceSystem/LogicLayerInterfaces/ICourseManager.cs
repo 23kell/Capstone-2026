@@ -50,6 +50,26 @@ namespace LogicLayerInterfaces
         /// </summary>
         public List<Course> GetAllActiveCourses();
 
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03-10
+        /// Summary: returns a view model list of active courses
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-10
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<CourseVM> GetAllActiveCoursesVM();
+
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-04-03
+        /// Summary: returns a view model list of all courses active and inactive
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-04-02
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<CourseVM> GetAllCoursesVM();
 
         /// <summary>
         /// Creator: Cameron Bredberg
@@ -59,7 +79,6 @@ namespace LogicLayerInterfaces
         /// Last Updated: 2026-02-21
         /// What Was Changed: Initial Creation
         /// </summary>
-        /// <returns></returns>
         public List<Course> FilterCourses(string serviceProviderID = null,
                                         string courseName = null,
                                         string courseCategory = null,
@@ -73,9 +92,17 @@ namespace LogicLayerInterfaces
         /// Last Updated: 2026-02-12
         /// What Was Changed: Added Comments
         /// </summary>
-        /// <param name="courseID"></param>
-        /// <returns></returns>
         public Course GetCourseByID(int courseID);
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03-12
+        /// Summary: A method that returns a single course's view model
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-12
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public CourseVM GetCourseVMByID(int courseID);
 
         /// <summary>
         /// Creator: Cameron Bredberg

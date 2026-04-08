@@ -1,0 +1,112 @@
+﻿<!--
+    Creator:        Edward McKeown
+    Created:        03/28/2026
+    Summary:        WPF page for CRS-SYS-101 Global Site Search results.
+                    Displays aggregated results from service providers, walk-in
+                    services, and featured services in a scrollable card list.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/28/2026
+    What Was Changed: Initial Creation.
+-->
+<Page x:Class="WpfPresentation.Pages.SearchResultsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      MaxHeight="485" MaxWidth="850"
+      Title="Search Results">
+
+    <Page.Resources>
+        <Style x:Key="CategoryLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#4A90A4"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+        <Style x:Key="ResultCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="20,14">
+            <StackPanel>
+                <TextBlock x:Name="txtPageTitle" Text="Search Results"
+                           FontSize="20" FontWeight="Bold" Foreground="White"/>
+                <TextBlock x:Name="txtQuerySummary" Text=""
+                           FontSize="12" Foreground="#B8DAE5" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20">
+            <StackPanel>
+
+                <!-- Empty state -->
+                <StackPanel x:Name="pnlEmpty" Visibility="Collapsed" HorizontalAlignment="Center" Margin="0,40">
+                    <TextBlock Text="🔍" FontSize="40" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="txtEmptyMessage" Text="No results found."
+                               FontSize="16" Foreground="#666" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                    <TextBlock Text="Try a broader search term."
+                               FontSize="12" Foreground="#999" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <!-- Results list -->
+                <ItemsControl x:Name="lstResults">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource ResultCard}">
+                                <Border.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick"
+                                                  Command="{Binding NavigateCommand}"/>
+                                </Border.InputBindings>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Category badge -->
+                                    <Border Grid.Column="0" Background="#E8F4F8" CornerRadius="4"
+                                            Padding="8,4" Margin="0,0,12,0" VerticalAlignment="Top">
+                                        <TextBlock Text="{Binding Category}" FontSize="11"
+                                                   Foreground="#4A90A4" FontWeight="Bold"/>
+                                    </Border>
+
+                                    <!-- Text -->
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Title}" FontWeight="Bold"
+                                                   FontSize="14" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Subtitle}" FontSize="12"
+                                                   Foreground="#666" Margin="0,2,0,0"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Detail}" FontSize="11"
+                                                   Foreground="#999" Margin="0,2,0,0"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+
+                                    <!-- Arrow -->
+                                    <TextBlock Grid.Column="2" Text="›" FontSize="20"
+                                               Foreground="#4A90A4" VerticalAlignment="Center"
+                                               Margin="8,0,0,0"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

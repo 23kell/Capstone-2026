@@ -163,3 +163,126 @@ AS
 		RETURN @@ROWCOUNT;
 	END
 GO
+
+
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/26/2026
+Summary: Updates a donation request
+Last Updated By: Cooper Wilson
+Last Updated: 03/26/2026
+What Was Changed: Initial Creation
+</summary>
+*/
+print '' print '*** create procedure sp_update_donation_request'
+GO
+CREATE PROCEDURE [dbo].[sp_update_donation_request]
+(
+	@DonationRequestID         [INT]          
+	, @NewStreetAddress             [NVARCHAR](150)
+	, @NewCity                      [NVARCHAR](100)
+	, @NewState                     [NVARCHAR](50) 
+	, @NewZipCode                   [NVARCHAR](10) 
+	, @NewStatusID                  [NVARCHAR](50) 
+    , @NewRequestDate               [DATE]         
+	
+	, @OldStreetAddress             [NVARCHAR](150)
+	, @OldCity                      [NVARCHAR](100)
+	, @OldState                     [NVARCHAR](50) 
+	, @OldZipCode                   [NVARCHAR](10) 
+	, @OldStatusID                  [NVARCHAR](50) 
+    , @OldRequestDate               [DATE]         
+)
+AS
+	BEGIN
+		UPDATE [DonationRequest]
+		SET 
+			[StreetAddress] = @NewStreetAddress
+			, [City] = @NewCity
+			, [State] = @NewState
+			, [ZipCode] = @NewZipCode
+			, [StatusID] = @NewStatusID
+			, [RequestDate] = @NewRequestDate
+		WHERE [DonationRequestID] = @DonationRequestID
+			AND [StreetAddress] = @OldStreetAddress
+			AND [City] = @OldCity
+			AND [State] = @OldState
+			AND [ZipCode] = @OldZipCode
+			AND [StatusID] = @OldStatusID
+			AND [RequestDate] = @OldRequestDate
+		RETURN @@ROWCOUNT
+	END
+GO
+
+
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/26/2026
+Summary: Deletes a donation request line
+Last Updated By: Cooper Wilson
+Last Updated: 03/26/2026
+What Was Changed: Initial Creation
+</summary>
+*/
+print '' print '*** create procedure sp_delete_donation_request_line'
+GO
+CREATE PROCEDURE [dbo].[sp_delete_donation_request_line]
+(
+	@DonationRequestLineID [INT]
+)
+AS
+	BEGIN
+		DELETE FROM [DonationRequestLine]
+		WHERE [DonationRequestLineID] = @DonationRequestLineID
+		RETURN @@ROWCOUNT
+	END
+GO
+
+
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/26/2026
+Summary: Updates a pickup delivery detail
+Last Updated By: Cooper Wilson
+Last Updated: 03/26/2026
+What Was Changed: Initial Creation
+</summary>
+*/
+print '' print '*** create procedure sp_update_pickup_delivery_detail'
+GO
+CREATE PROCEDURE [dbo].[sp_update_pickup_delivery_detail]
+(
+	@PickupDeliveryDetailID [INT]
+	, @NewStatusID          [NVARCHAR](50)         
+	, @NewStreetAddress     [NVARCHAR](150)        
+	, @NewCity              [NVARCHAR](100)        
+	, @NewState             [NVARCHAR](50)         
+    , @NewZipCode           [NVARCHAR](10)         
+	
+	, @OldStatusID          [NVARCHAR](50)         
+	, @OldStreetAddress     [NVARCHAR](150)        
+	, @OldCity              [NVARCHAR](100)        
+	, @OldState             [NVARCHAR](50)         
+    , @OldZipCode           [NVARCHAR](10)         
+)
+AS
+	BEGIN
+		UPDATE [PickupDeliveryDetail]
+		SET 
+			[StatusID] = @NewStatusID
+			, [StreetAddress] = @NewStreetAddress
+			, [City] = @NewCity
+			, [State] = @NewState
+			, [ZipCode] = @NewZipCode
+		WHERE [PickupDeliveryDetailID] = @PickupDeliveryDetailID
+			AND [StatusID] = @OldStatusID
+			AND [StreetAddress] = @OldStreetAddress
+			AND [City] = @OldCity
+			AND [State] = @OldState
+			AND [ZipCode] = @OldZipCode
+		RETURN @@ROWCOUNT
+	END
+GO

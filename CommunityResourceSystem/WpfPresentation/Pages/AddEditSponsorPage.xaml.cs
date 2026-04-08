@@ -342,7 +342,7 @@ namespace WpfPresentation.Pages
                 };
                 var result = _sponsorManager.UpdateSponsor(_oldSponsor, updatedSponsor);
                 MessageBox.Show(
-                    $"Sponsor '{result.Name}' updated successfully \n\nID: {result.SponsorID}",
+                    $"Sponsor '{updatedSponsor.Name}' updated successfully \n\nID: {updatedSponsor.SponsorID}",
                     "Success",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);

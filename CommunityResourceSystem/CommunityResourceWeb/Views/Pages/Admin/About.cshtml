@@ -1,0 +1,527 @@
+﻿@*
+   ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/26/2026
+   Summary:        About page for the CRS web application. Mirrors the content of
+                   AboutWindow.xaml exactly: project mission, key features, capstone
+                   info, full development team organized by Scrum Groups 1–5 with
+                   Scrum Leaders identified, and Project Leadership section.
+                   Accessible to any authenticated user via Home/About (footer link)
+                   or Admin/About (Admin Panel link).
+   Last Updated By: Edward McKeown
+   Last Updated:   03/26/2026
+   What Was Changed: Initial Creation.
+   ============================================================================
+*@
+
+@{
+    ViewData["Title"] = "About CRS System";
+    ViewData["ActivePage"] = "About";
+}
+
+<style>
+    /* ── About page ─────────────────────────────────────────────── */
+    .about-hero {
+        background: linear-gradient(135deg, #2C3E50 0%, #4A90A4 100%);
+        color: #fff;
+        border-radius: 10px;
+        padding: 2rem 2rem 1.75rem;
+        margin-bottom: 1.75rem;
+        text-align: center;
+    }
+
+        .about-hero h1 {
+            font-family: 'Lora', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: .4rem;
+        }
+
+        .about-hero .sub {
+            color: #B8DAE5;
+            font-style: italic;
+            font-size: .95rem;
+        }
+
+    /* ── Mission banner ─────────────────────────────────────────── */
+    .mission-banner {
+        background: #D1ECF1;
+        border: 2px solid #4A90A4;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        color: #0C5460;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    /* ── Section titles ─────────────────────────────────────────── */
+    .about-section-title {
+        font-family: 'Lora', serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2C3E50;
+        margin: 1.5rem 0 .75rem;
+    }
+
+    /* ── Feature grid ───────────────────────────────────────────── */
+    .feature-card {
+        padding: 0 0 .75rem;
+    }
+
+        .feature-card .feature-title {
+            font-weight: 700;
+            color: #4A90A4;
+            margin-bottom: .25rem;
+            font-size: .9rem;
+        }
+
+        .feature-card p {
+            color: #555;
+            font-size: .83rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+    /* ── Capstone box ───────────────────────────────────────────── */
+    .capstone-box {
+        background: #D4EDDA;
+        border: 1px solid #28A745;
+        border-radius: 8px;
+        padding: 1.1rem 1.25rem;
+        color: #155724;
+        margin-bottom: 1.5rem;
+    }
+
+    /* ── Team section ───────────────────────────────────────────── */
+    .team-section-title {
+        font-family: 'Lora', serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #2C3E50;
+        text-align: center;
+        margin: 1.75rem 0 1.25rem;
+    }
+
+    /* ── Scrum group panels ─────────────────────────────────────── */
+    .scrum-group {
+        border-radius: 10px;
+        padding: 1.1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .scrum-group-title {
+        font-weight: 700;
+        font-size: 1rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .dev-cards-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .75rem;
+    }
+
+    /* ── Developer cards ─────────────────────────────────────────── */
+    .dev-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: .85rem .75rem;
+        width: 140px;
+        text-align: center;
+        border: 1px solid #ccc;
+    }
+
+        .dev-card.leader {
+            border-width: 2px;
+        }
+
+    .dev-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin: 0 auto .6rem;
+        background: #e8e8e8;
+        color: #888;
+        border: 2px solid #ccc;
+        overflow: hidden;
+    }
+
+        .dev-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+    .dev-name {
+        font-weight: 700;
+        font-size: .8rem;
+        line-height: 1.3;
+        margin-bottom: .25rem;
+    }
+
+    .dev-role-badge {
+        display: inline-block;
+        border-radius: 4px;
+        padding: 2px 8px;
+        font-size: .68rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: .2rem;
+    }
+
+    .dev-sub {
+        font-size: .7rem;
+        color: #888;
+    }
+
+    /* ── Leadership section ─────────────────────────────────────── */
+    .leadership-section {
+        background: #2C3E50;
+        border-radius: 10px;
+        padding: 1.4rem;
+        margin-bottom: 1.5rem;
+    }
+
+        .leadership-section .dev-card {
+            background: #3D5166;
+            border-color: transparent;
+            color: #fff;
+            width: 160px;
+        }
+
+        .leadership-section .dev-name {
+            color: #fff;
+        }
+
+        .leadership-section .dev-sub {
+            color: #B8DAE5;
+        }
+
+    /* ── Footer info ─────────────────────────────────────────────── */
+    .about-footer-box {
+        background: #F8F9FA;
+        border-radius: 8px;
+        padding: 1.1rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .about-tagline {
+        background: #2C5F6F;
+        color: #fff;
+        border-radius: 6px;
+        padding: .9rem;
+        text-align: center;
+        font-weight: 600;
+    }
+</style>
+
+<!-- ── Hero ─────────────────────────────────────────────────────────────── -->
+<div class="about-hero">
+    <h1>About Community Support System</h1>
+    <div class="sub">Connecting communities in need with charitable service providers</div>
+</div>
+
+<!-- ── Mission banner ───────────────────────────────────────────────────── -->
+<div class="mission-banner">
+    Empowering communities by connecting people in dire need with pro bono service providers in their region.
+</div>
+
+<!-- ── About the Project ────────────────────────────────────────────────── -->
+<div class="about-section-title">About the Project</div>
+
+<p>
+    The Community Resource Support (CRS) System is a capstone project developed during the Spring 2026
+    semester of CIS-802-CRF01 Software Development Capstone at Kirkwood Community College. This system
+    serves as a community resource directory designed to connect community members experiencing hardship
+    with charitable services from pro bono providers in their geographical region.
+</p>
+
+<p>
+    The platform is built as both a C# WPF desktop application and an ASP.NET Core MVC web application,
+    backed by SQL Server. Our architecture follows n-tier design principles, SOLID principles, and
+    test-driven development practices. Every developer on this team is responsible for full-stack
+    development — from database stored procedures and data access layers through business logic to
+    presentation UI — ensuring each team member gains experience across the entire technology stack.
+</p>
+
+<p class="fw-semibold" style="color: #2C5F6F;">
+    While the Community Resource Support System demonstrates our technical capabilities, the real
+    product is the talented team of developers behind it. This project was built to showcase job-ready
+    software professionals prepared to contribute to your organization from day one. We invite
+    industry leaders to see not just what we built, but who built it.
+</p>
+
+<!-- ── Key Features ─────────────────────────────────────────────────────── -->
+<div class="bg-light rounded p-4 mb-4">
+    <div class="about-section-title mt-0">Key Features</div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="feature-card">
+                <div class="feature-title">Service Provider Directory</div>
+                <p>Comprehensive directory of charitable service providers including appointment, walk-in, emergency, classroom, and group services.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="feature-card">
+                <div class="feature-title">Appointment Management</div>
+                <p>Schedule and manage appointments with service providers, track upcoming visits, and receive notifications.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="feature-card">
+                <div class="feature-title">Community Search</div>
+                <p>Search for services by type, location, and availability to find the help you need in your community.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="feature-card">
+                <div class="feature-title">Volunteer Coordination</div>
+                <p>Connect volunteers with organizations and/or individuals that need assistance, manage schedules, and track service hours.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="feature-card">
+                <div class="feature-title">Donation Management</div>
+                <p>Facilitate tangible item donations including food, clothing, and supplies to organizations that distribute them to those in need.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="feature-card">
+                <div class="feature-title">Secure Authentication</div>
+                <p>Role-based access control ensures service providers, recipients, volunteers, and administrators each see the features relevant to their role.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Capstone info ─────────────────────────────────────────────────────── -->
+<div class="capstone-box">
+    <div class="fw-bold fs-6 mb-1">Capstone Spring 2026</div>
+    <p class="mb-1">
+        CIS-802-CRF01 Software Development Capstone — Kirkwood Community College, Cedar Rapids, Iowa.
+        This project unites student developers across five Scrum teams to deliver a full-featured
+        community resource management platform using Agile methodologies, test-driven development,
+        and n-tier architecture principles.
+    </p>
+    <div class="fw-bold mt-2">Semester: January 12 – May 1, 2026</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- DEVELOPMENT TEAM                                                         -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="team-section-title">Development Team</div>
+
+<!-- ── Scrum Group 1 ─────────────────────────────────────────────────────── -->
+<div class="scrum-group" style="background:#E8F4F8; border:2px solid #4A90A4;">
+    <div class="scrum-group-title" style="color:#4A90A4;">Scrum Group 1</div>
+    <div class="dev-cards-row">
+
+        <div class="dev-card leader" style="border-color:#4A90A4;">
+            <div class="dev-avatar" style="color:#4A90A4; border-color:#4A90A4;">GD</div>
+            <div class="dev-name">Gabe Dillon</div>
+            <div class="dev-role-badge" style="background:#4A90A4;">Scrum Leader</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">MA</div>
+            <div class="dev-name">Mohmed Ahmed</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">CB</div>
+            <div class="dev-name">Celeste Brammer</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">EK</div>
+            <div class="dev-name">Emilia Keller</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ── Scrum Group 2 ─────────────────────────────────────────────────────── -->
+<div class="scrum-group" style="background:#FFF8E1; border:2px solid #FFC107;">
+    <div class="scrum-group-title" style="color:#856404;">Scrum Group 2</div>
+    <div class="dev-cards-row">
+
+        <div class="dev-card leader" style="border-color:#FFC107;">
+            <div class="dev-avatar" style="color:#856404; border-color:#FFC107;">RV</div>
+            <div class="dev-name">Ryan VandenBerg</div>
+            <div class="dev-role-badge" style="background:#FFC107;">Scrum Leader</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">HJ</div>
+            <div class="dev-name">Hunter Jordan</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">CM</div>
+            <div class="dev-name">Camren Munn</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card leader" style="border-color:#FFC107;">
+            <div class="dev-avatar" style="border-color:#FFC107; overflow:hidden;">
+                <img src="~/images/headshots/wilson_cooper.jpg"
+                     alt="Cooper Wilson"
+                     onerror="this.style.display='none'; this.parentElement.textContent='CW';" />
+            </div>
+            <div class="dev-name">Cooper Wilson</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ── Scrum Group 3 ─────────────────────────────────────────────────────── -->
+<div class="scrum-group" style="background:#E8F5E9; border:2px solid #28A745;">
+    <div class="scrum-group-title" style="color:#155724;">Scrum Group 3</div>
+    <div class="dev-cards-row">
+
+        <div class="dev-card leader" style="border-color:#28A745;">
+            <div class="dev-avatar" style="color:#155724; border-color:#28A745;">AK</div>
+            <div class="dev-name">Abraham Kidane</div>
+            <div class="dev-role-badge" style="background:#28A745;">Scrum Leader</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">AH</div>
+            <div class="dev-name">Asle Hagen</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">NS</div>
+            <div class="dev-name">Nicole Shireman</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">CW</div>
+            <div class="dev-name">Caspian Wilson</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ── Scrum Group 4 ─────────────────────────────────────────────────────── -->
+<div class="scrum-group" style="background:#F3E5F5; border:2px solid #9C27B0;">
+    <div class="scrum-group-title" style="color:#6A1B9A;">Scrum Group 4</div>
+    <div class="dev-cards-row">
+
+        <div class="dev-card leader" style="border-color:#9C27B0;">
+            <div class="dev-avatar" style="color:#6A1B9A; border-color:#9C27B0;">BB</div>
+            <div class="dev-name">Blake Blong</div>
+            <div class="dev-role-badge" style="background:#9C27B0;">Scrum Leader</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">LH</div>
+            <div class="dev-name">Luke Hackman</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">MO</div>
+            <div class="dev-name">Mouftaou Orou Dramani</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">ET</div>
+            <div class="dev-name">Ethan Thompson</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ── Scrum Group 5 ─────────────────────────────────────────────────────── -->
+<div class="scrum-group" style="background:#FBE9E7; border:2px solid #E64A19;">
+    <div class="scrum-group-title" style="color:#BF360C;">Scrum Group 5</div>
+    <div class="dev-cards-row">
+
+        <div class="dev-card leader" style="border-color:#E64A19;">
+            <div class="dev-avatar" style="color:#BF360C; border-color:#E64A19;">RB</div>
+            <div class="dev-name">Robert Biggart</div>
+            <div class="dev-role-badge" style="background:#E64A19;">Scrum Leader</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">LB</div>
+            <div class="dev-name">Lawson Brandenburg</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card">
+            <div class="dev-avatar">YH</div>
+            <div class="dev-name">Yahya Halim</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PROJECT LEADERSHIP                                                       -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="leadership-section">
+    <div class="fw-bold text-white text-center mb-3" style="font-family:'Lora',serif; font-size:1.1rem;">
+        Project Leadership
+    </div>
+    <div class="dev-cards-row justify-content-center">
+
+        <div class="dev-card" style="border:2px solid #4A90A4;">
+            <div class="dev-avatar" style="color:#4A90A4; border-color:#4A90A4; background:#4a5568;">CB</div>
+            <div class="dev-name">Cameron Bredberg</div>
+            <div class="dev-role-badge" style="background:#4A90A4;">Project Manager<br />Scrum Master</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+        <div class="dev-card" style="border:2px solid #FFC107;">
+            <div class="dev-avatar" style="border-color:#FFC107; overflow:hidden;">
+                <img src="~/images/headshots/edward_mckeown.jpg"
+                     alt="Edward McKeown"
+                     onerror="this.style.display='none'; this.parentElement.textContent='EM';" />
+            </div>
+            <div class="dev-name">Edward McKeown</div>
+            <div class="dev-role-badge" style="background:#FFC107; color:#2C3E50;">Product Owner</div>
+            <div class="dev-sub">Developer</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ── Footer info ───────────────────────────────────────────────────────── -->
+<div class="about-footer-box">
+    <div class="fw-bold">Kirkwood Community College</div>
+    <div>CIS-802-CRF01 Software Development Capstone</div>
+    <div>Cedar Rapids, Iowa</div>
+    <div class="fw-bold mt-1" style="color:#4A90A4;">Spring 2026</div>
+</div>
+
+<div class="about-tagline">
+    Community Support System — Connecting those in need with those who serve.
+</div>

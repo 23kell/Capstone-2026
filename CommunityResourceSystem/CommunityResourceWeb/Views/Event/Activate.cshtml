@@ -1,0 +1,71 @@
+﻿@*
+    Creator:        Mohmed Ahmed
+    Created:        03/31/2026
+    Summary:        MVC Razor view for confirming event activation using EventFormViewModel.
+    Last Updated By: Mohmed Ahmed
+    Last Updated:    03/31/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model CommunityResourceWeb.Models.EventFormViewModel
+@{
+    ViewData["Title"] = "Activate Event";
+    ViewData["ActivePage"] = "Events";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-toggle-on me-2"></i>
+                        Confirm Activation
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Note:</strong> Activating this event will make it visible to volunteers and available for sign-ups.
+                    </div>
+
+                    <h5>Event Details</h5>
+                    <dl class="row mt-3">
+                        <dt class="col-sm-4">Event Name</dt>
+                        <dd class="col-sm-8">@Model.EventName</dd>
+
+                        <dt class="col-sm-4">Date & Time</dt>
+                        <dd class="col-sm-8">@Model.EventDateTime.ToString("MMM dd, yyyy h:mm tt")</dd>
+
+                        <dt class="col-sm-4">Location</dt>
+                        <dd class="col-sm-8">@Model.Location</dd>
+
+                        <dt class="col-sm-4">Current Status</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-secondary">Inactive</span>
+                        </dd>
+                    </dl>
+
+                    <div class="alert alert-secondary">
+                        <i class="bi bi-question-circle me-2"></i>
+                        Are you sure you want to activate this event? Volunteers will be able to see and sign up for it.
+                    </div>
+
+                    <form asp-controller="Event" asp-action="Activate" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="EventID" />
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-toggle-on me-1"></i> Yes, Activate Event
+                            </button>
+                            <a asp-controller="Event" asp-action="Details" asp-route-id="@Model.EventID"
+                               class="btn btn-outline-secondary">
+                                <i class="bi bi-x-lg me-1"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

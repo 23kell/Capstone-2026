@@ -33,7 +33,53 @@ namespace DataAccessFakes
         /// </summary>
         public CourseAccessFake()
         {
+
+            _coursesVM = new List<CourseVM>();
             _courses = new List<Course>();
+
+            _coursesVM.Add(new CourseVM()
+            {
+                CourseID = 1,
+                ServiceProviderID = "3",
+                CourseName = "Algebra 101",
+                CourseCategory = "Math",
+                CourseCredits = 3,
+                CourseDescription = "Algebra Description includes the search keyword operator",
+                CourseSyllabus = "Algebra Syllabus",
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now,
+                Active = true,
+                Organization = "Organization 1"
+            });
+
+            _coursesVM.Add(new CourseVM()
+            {
+                CourseID = 2,
+                ServiceProviderID = "4",
+                CourseName = "Baking 101",
+                CourseCategory = "Cooking",
+                CourseCredits = 2,
+                CourseDescription = "Baking Description",
+                CourseSyllabus = "Baking Syllabus",
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now,
+                Active = true,
+                Organization = "Organization 2"
+            });
+            _coursesVM.Add(new CourseVM()
+            {
+                CourseID = 3,
+                ServiceProviderID = "6",
+                CourseName = "Spelling 101",
+                CourseCategory = "English",
+                CourseCredits = 4,
+                CourseDescription = "Spelling Description",
+                CourseSyllabus = "Spelling Syllabus",
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now,
+                Active = false,
+                Organization = "Organization Not Active"
+            });
 
             _courses.Add(new Course()
             {
@@ -88,7 +134,6 @@ namespace DataAccessFakes
         /// Last Updated: 2026-02-12
         /// What Was Changed: Added Comments
         /// </summary>
-        /// <returns></returns>
         public List<Course> GetAllCourses()
         {
             List<Course> courses = new List<Course>();
@@ -101,6 +146,28 @@ namespace DataAccessFakes
 
         /// <summary>
         /// Creator: Cameron Bredberg
+        /// Created: 2026-03-10
+        /// Summary: Fakes the data access method that 
+        ///         returns all the coursesVM as a list
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-10
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<CourseVM> GetAllActiveCoursesVM()
+        {
+            List<CourseVM> coursesVM = new List<CourseVM>();
+            foreach (CourseVM crs in coursesVM)
+            {
+                if (crs.Active)
+                {
+                    coursesVM.Add(crs);
+                }
+            }
+            return coursesVM;
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
         /// Created: 2026-01-26
         /// Summary: Fakes the method that uses a course ID to 
         ///         search the database and return that course
@@ -108,8 +175,6 @@ namespace DataAccessFakes
         /// Last Updated: 2026-02-12
         /// What Was Changed: Added Comments
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns>Course</returns>
         public Course GetCourseByID(int id)
         {
             Course course = null;
@@ -344,5 +409,60 @@ namespace DataAccessFakes
             return courses;
         }
 
+
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-21
+        /// Summary: returns a view model list of courses
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-21
+        /// What Was Changed: Initial Creation
+        public List<CourseVM> GetAllActiveCoursesViewModel()
+        {
+            List<CourseVM> courses = new List<CourseVM>();
+            foreach (CourseVM crs in _coursesVM)
+            {
+                if (crs.Active)
+                {
+                    courses.Add(crs);
+                }
+            }
+            return courses;
+        }
+
+
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-21
+        /// Summary: returns a list of courses with organization name
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-02-21
+        /// What Was Changed: Initial Creation
+        public List<CourseVM> GetAllCoursesVM()
+        {
+            List<CourseVM> courses = new List<CourseVM>();
+            foreach (CourseVM crs in _coursesVM)
+            {
+                if (crs.Active)
+                {
+                    courses.Add(crs);
+                }
+            }
+            return courses;
+        }
+
+
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-02-21
+        /// Summary: returns a list of active courses
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-25
+        /// What Was Changed:  implemented method
+        public CourseVM GetCourseVMByID(int id)
+        {
+            CourseVM course = new CourseVM();
+            
+            course = _coursesVM.FirstOrDefault(c => c.CourseID == id);
+
+            return course;
+        }
     }
 }

@@ -12,9 +12,15 @@ sqlcmd -S localhost -E -i MouftaouO_Database\CRS-SR-04_And_CRS-SR-03_Recipient_R
 
 REM Edward M DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
-
 REM Edward M DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i EdwardMcKeown\walk_in_period_db.sql
+REM Edward M DB Additions: Latest 2026-03-20
+sqlcmd -S localhost -E -i EdwardMcKeown\referral_select_SPs.sql
+sqlcmd -S localhost -E -i EdwardMcKeown\role_select_all_SP.sql
+sqlcmd -S localhost -E -i EdwardMcKeown\announcement_subscription_db.sql
+sqlcmd -S localhost -E -i EdwardMcKeown\announcement_subscription_sample_data.sql
+REM Edward M DB Additions: CRS-SYS-103 User Settings - Latest 2026-03-28
+sqlcmd -S localhost -E -i EdwardMcKeown\user_settings_db.sql
 
 REM Hunter Jordan DB Additions: Latest 2026-01-23
 sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
@@ -28,6 +34,9 @@ REM Emilia Keller DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_Tables.sql
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_Sample_Data.sql
 sqlcmd -S localhost -E -i EmiliaKeller\EPK_SP.sql
+
+REM Edward M DB Additions: Latest 2026-03-21: needed after Emilia's Tables
+sqlcmd -S localhost -E -i EdwardMcKeown\resource_update_db.sql
 
 REM Yahya Halim DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -E -i YahyaHalim\Donation.sql
@@ -54,6 +63,9 @@ sqlcmd -S localhost -C -E -i BlakeBlong\vehicles.sql
 REM Celeste B DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -E -i CelesteBrammer\edit_account_db.sql
 
+REM Nicole Shireman DB Additions: Latest 2026-02-20
+sqlcmd -S localhost -E -i NicoleShireman\acceptableDonationItems.sql
+
 REM Ryan VandenBerg DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -E -i RyanVandenBerg\sponsor.sql
 
@@ -70,6 +82,8 @@ sqlcmd -S localhost -E -i LukeH_Database\password_reset_token.sql
 
 REM Camren Munn DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql
+sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-ShipToInfo.sql
+
 
 
 REM Asle Hagen DB Additions: Latest 2026-02-20
@@ -81,6 +95,8 @@ sqlcmd -S localhost -E -i CaspianWilson\Receiving_Record_DB.sql
 
 REM Abe Kidane DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql
+sqlcmd -S localhost -E -i AbeKidane\Notices.sql
+sqlcmd -S localhost -E -i AbeKidane\Image_Uploading.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i CelesteBrammer\view_accepted_donations.sql
@@ -90,6 +106,16 @@ sqlcmd -S localhost -E -i EthanThompson\UC-GRP-39.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i CelesteBrammer\create_update_referral_record.sql
+
+
+REM Celeste Brammer DB Additions: Latest 2026-02-13
+sqlcmd -S localhost -E -i CelesteBrammer\view_and_retract_from_accepted_requests.sql
+
+
+REM Cameron Bredberg DB Additions: Latest 2026-03-22
+sqlcmd -S localhost -E -i CameronBredberg\insert_section_records.sql
+
+
 echo .
 echo if no error messages appear, the db was created 
 echo but you should still check for yourself

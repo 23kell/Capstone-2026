@@ -1,4 +1,8 @@
-﻿using System;
+﻿using Azure.Core;
+using DataDomain;
+using LogicLayer;
+using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -13,15 +17,12 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using Azure.Core;
-using DataDomain;
-using LogicLayer;
-using Microsoft.Data.SqlClient;
+using System.Windows.Threading;
 
 namespace WpfPresentation.Pages
 {
 
-    
+
     ///<Summary>
     ///Creator:			Gabriel Dillon
     ///Created:			01/29/2026
@@ -39,9 +40,15 @@ namespace WpfPresentation.Pages
         public ObservableCollection<string> UserAccountInfo { get; set; }
         private User _detailUser;
         private UserManager userManager;
+        private DependencyGroupManager _dependencyGroupManager;
         private List<string> systemRoles;
         private List<string> userRoles;
+        private List<DependencyGroup> systemDependencyGroups;
+        private List<UserClaim> userDependencyGroups;
         private BanManager _banManager = new BanManager();
+
+        private DispatcherTimer _rolesPopupTimer;
+        private DispatcherTimer _groupsPopupTimer;
         ///<Summary>
         ///Creator:			    Gabriel Dillon
         ///Created:			    02/06/2026
@@ -61,12 +68,24 @@ namespace WpfPresentation.Pages
             }
 
             userManager = new UserManager();
+            _dependencyGroupManager = new DependencyGroupManager();
             _detailUser = detailUser;
             setPageLoadStyling();
             getUserDetails();
             userRoles = userManager.GetUserRoles(_detailUser.Email);
-            txt_userRoles.Text = "User Roles: " + string.Join(", ", userRoles);
+            userDependencyGroups = _dependencyGroupManager.GetSingleUserClaims(_detailUser.UserID);
             systemRoles = userManager.GetRoles();
+            systemDependencyGroups = _dependencyGroupManager.GetAllDependencyGroups();
+
+            _rolesPopupTimer = new DispatcherTimer();
+            _rolesPopupTimer.Interval = TimeSpan.FromMilliseconds(200);
+            _rolesPopupTimer.Tick += RolesPopupTimer_Tick;
+
+            _groupsPopupTimer = new DispatcherTimer();
+            _groupsPopupTimer.Interval = TimeSpan.FromMilliseconds(200);
+            _groupsPopupTimer.Tick += GroupsPopupTimer_Tick;
+
+
             this.DataContext = this;
         }
 
@@ -97,10 +116,10 @@ namespace WpfPresentation.Pages
                     $"Message Status: {userInfo.MessagesStatus}"
 
                 };
-                UserInfoNameTextBlock.Text = userInfo.GivenName; 
+                UserInfoNameTextBlock.Text = userInfo.GivenName;
             }
 
-            try 
+            try
             {
                 var restrictedUser = _banManager.GetUserRestrictions(userInfo.UserID);
                 if (restrictedUser.Count > 0)
@@ -129,12 +148,12 @@ namespace WpfPresentation.Pages
                     txbBanEndDate.Text = "";
                 }
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
-            
-           
+
+
 
         }
 
@@ -181,7 +200,7 @@ namespace WpfPresentation.Pages
         }
 
 
-        
+
         ///<Summary>
         ///Creator:			   Gabriel Dillon
         ///Created:			   01/29/2026
@@ -290,7 +309,7 @@ namespace WpfPresentation.Pages
 
         //------------------------- End Of Table Toggling Visibility Section -------------------------------
 
-        
+
         ///<Summary>
         ///Creator:			   Gabriel Dillon
         ///Created:			   02/06/2026
@@ -322,7 +341,7 @@ namespace WpfPresentation.Pages
             MainWindow _parent = Window.GetWindow(this) as MainWindow;
             UserVM _accessToken = _parent._accessToken;
             NavigationService?.Navigate(new frmAddEditBan(_parent, _accessToken, _detailUser, true));
-            
+
         }
 
         ///<Summary>
@@ -381,8 +400,90 @@ namespace WpfPresentation.Pages
         ///<Summary>
         private void txt_userRoles_Loaded(object sender, RoutedEventArgs e)
         {
-            userRoles = userManager.GetUserRoles(_detailUser.Email);
-            txt_userRoles.Text = "User Roles: " + string.Join(", ", userRoles);
+            // Fetch data
+            var roles = userManager.GetUserRoles(_detailUser.Email);
+
+            if (roles != null && roles.Any())
+            {
+                lstUserRoles.ItemsSource = roles;
+                lstUserRoles.FontStyle = FontStyles.Normal;
+                lstUserRoles.Foreground = Brushes.Black;
+            }
+            else
+            {
+                // Explicitly show "None" if list is empty
+                lstUserRoles.ItemsSource = new List<string> { "None" };
+                lstUserRoles.FontStyle = FontStyles.Italic;
+                lstUserRoles.Foreground = Brushes.Gray;
+            }
+        }
+
+        private void txt_userDependencyGroups_Loaded(object sender, RoutedEventArgs e)
+        {
+            // Fetch data
+            var groups = _dependencyGroupManager.GetSingleUserClaims(_detailUser.UserID);
+
+            if (groups != null && groups.Any())
+            {
+                lstUserGroups.ItemsSource = groups.Select(g => g.DependencyGroupID).ToList();
+                lstUserGroups.FontStyle = FontStyles.Normal;
+                lstUserGroups.Foreground = Brushes.Black;
+            }
+            else
+            {
+                lstUserGroups.ItemsSource = new List<string> { "None" };
+                lstUserGroups.FontStyle = FontStyles.Italic;
+                lstUserGroups.Foreground = Brushes.Gray;
+            }
+        }
+
+        private void StackPanel_MouseLeftButtonDown_1(object sender, MouseButtonEventArgs e)
+        {
+            NavigationService.Navigate(new EditUserDependencyGroups(_detailUser, userDependencyGroups, systemDependencyGroups));
+        }
+
+
+        // Ensure the Click events trigger the Popups
+        private void txt_userRoles_Click(object sender, MouseButtonEventArgs e)
+        {
+            popupUserRoles.IsOpen = true;
+        }
+
+        private void txt_userDependencyGroups_Click(object sender, MouseButtonEventArgs e)
+        {
+            popupUserGroups.IsOpen = true;
+        }
+
+        private void popupUserRoles_MouseLeave(object sender, MouseEventArgs e)
+        {
+            _rolesPopupTimer.Start();
+        }
+
+        private void popupUserRoles_MouseEnter(object sender, MouseEventArgs e)
+        {
+            _rolesPopupTimer.Stop();
+        }
+
+        private void popupUserGroups_MouseLeave(object sender, MouseEventArgs e)
+        {
+            _groupsPopupTimer.Start();
+        }
+
+        private void popupUserGroups_MouseEnter(object sender, MouseEventArgs e)
+        {
+            _groupsPopupTimer.Stop();
+        }
+
+        private void RolesPopupTimer_Tick(object sender, EventArgs e)
+        {
+            _rolesPopupTimer.Stop();
+            popupUserRoles.IsOpen = false;
+        }
+
+        private void GroupsPopupTimer_Tick(object sender, EventArgs e)
+        {
+            _groupsPopupTimer.Stop();
+            popupUserGroups.IsOpen = false;
         }
     }
 }

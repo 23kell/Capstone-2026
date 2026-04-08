@@ -30,10 +30,12 @@ namespace WpfPresentation.Pages
     /// </summary>
     public partial class ViewCourseDetails : Page
     {
-        private Course _course;
-        private Course _editedCourse = new Course();
+        private CourseVM _course;
+        private CourseVM _editedCourse = new CourseVM();
         private ICourseManager _courseManager;
+        private IServiceProviderManager _serviceProviderManager;
         private string _currentUserId;
+        private List<ServiceProvider> _serviceProviders;
 
         /// <summary>
         ///// Creator: Cameron Bredberg
@@ -43,14 +45,15 @@ namespace WpfPresentation.Pages
         ///// Last Updated: 2026-02-20
         ///// What Was Changed: Added de/reactivate button content
         /// </summary>
-        public ViewCourseDetails(string currentUserId, Course course)
+        public ViewCourseDetails(string currentUserId, CourseVM course)
         {
             _courseManager = new CourseManager();
+            _serviceProviderManager = new ServiceProviderManager();
             _currentUserId = currentUserId;
             _course = course;
             InitializeComponent();
 
-            txtCourseID.Text = _course.CourseID.ToString();
+            // txtCourseID.Text = _course.CourseID.ToString();
             txtCourseName.Text = _course.CourseName;
             txtCourseCategory.Text = _course.CourseCategory;
             txtCourseDescription.Text = _course.CourseDescription;
@@ -59,33 +62,11 @@ namespace WpfPresentation.Pages
             txtDateCreated.Text = _course.CreatedAt.ToString();
             txtDateUpdated.Text = _course.UpdatedAt.ToString();
             txtActive.Text = _course.Active ? "Active" : "Inactive";
+            PopulateOrganizationDropDown();
 
             btnDeactivate.Content = _course.Active ? "Deactivate" : "Reactivate";
 
         }
-
-
-        ///// <summary>
-        ///// Creator: Cameron Bredberg
-        ///// Created: 2026-01-30
-        ///// Summary: A display class for course items
-        ///// Last Updated By: Cameron Bredberg
-        ///// Last Updated: 2026-01-30
-        ///// What Was Changed: Added required and display
-        ///// </summary>
-        //public class CourseDisplayItem()
-        //{
-        //    public int CourseID { get; set; }
-        //    public string ServiceProviderID { get; set; }
-        //    public string CourseName { get; set; }
-        //    public string CourseCategory { get; set; }
-        //    public int CourseCredits { get; set; }
-        //    public string CourseDescription { get; set; }
-        //    public string CourseSyllabus { get; set; }
-        //    public DateTime CreatedAt { get; set; }
-        //    public DateTime UpdatedAt { get; set; }
-        //    public bool Active { get; set; }
-        //}
 
         /// <summary>
         /// Creator: Cameron Bredberg
@@ -115,7 +96,7 @@ namespace WpfPresentation.Pages
         {
             // helper method
             ToggleFieldsForEditMode();
-            
+
         }
 
         /// <summary>
@@ -128,13 +109,13 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void btnDeactivate_Click(object sender, RoutedEventArgs e)
         {
-            if(_courseManager == null)
+            if (_courseManager == null)
             {
                 MessageBox.Show("_courseManager is null");
                 return;
             }
 
-            if(_course != null && _course.Active == true)
+            if (_course != null && _course.Active == true)
             {
                 try
                 {
@@ -156,7 +137,7 @@ namespace WpfPresentation.Pages
                 {
                     if (_courseManager.ReactivateCourseByID(_course.CourseID))
                     {
-                        MessageBox.Show("Course: " + _course.CourseName + " reactivated."); 
+                        MessageBox.Show("Course: " + _course.CourseName + " reactivated.");
                         NavigationService.Navigate(new ViewAllCourses(_currentUserId));
                     }
                 }
@@ -186,7 +167,7 @@ namespace WpfPresentation.Pages
             // toggle course input vs display
             txtInputCourseDescription.Text = txtCourseDescription.Text;
             txtInputCourseDescription.Visibility =
-                txtInputCourseDescription.Visibility == Visibility.Visible 
+                txtInputCourseDescription.Visibility == Visibility.Visible
                     ? Visibility.Hidden : Visibility.Visible;
 
             txtCourseDescription.Visibility =
@@ -275,25 +256,68 @@ namespace WpfPresentation.Pages
             }
         }
 
+        private void PopulateOrganizationDropDown()
+        {
+            try
+            {
+                // returns ordered by organization name
+                _serviceProviders = _serviceProviderManager.GetAllServiceProviders();
+            }
+            catch (Exception)
+            {
+                cmbOrganization.Items.Clear();
+                cmbOrganization.Items.Add(new ComboBoxItem
+                { Content = "Unable to load organizations", IsSelected = true });
+                return;
+            }
+
+            cmbOrganization.Items.Clear();
+            foreach (var sp in _serviceProviders)
+            {
+                var item = new ComboBoxItem { Content = sp.OrganizationName };
+                cmbOrganization.Items.Add(item);
+
+                if (sp.OrganizationName == _course.Organization)
+                {
+                    // have ot add an actual combobox item, not string
+                    cmbOrganization.SelectedItem = item;
+                }
+            }
+
+            // // select the appropriate organization
+            //cmbOrganization.SelectedItem = _serviceProviders.FirstOrDefault(p => p.OrganizationName == _course.Organization);
+
+        }
+
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-02-25
         /// Summary: A method to save changes
         /// Last Updated By: Cameron Bredberg
-        /// Last Updated: 2026-02-26
-        /// What Was Changed: Changed Description and Syllabus to save
+        /// Last Updated: 2026-04-03
+        /// What Was Changed: Capture provider id and organization from SelectedItem
         ///     from the TextBox
         /// </summary>
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
             _editedCourse.CourseID = _course.CourseID;
-            _editedCourse.ServiceProviderID = _course.ServiceProviderID;
+
+            if (cmbOrganization.SelectedItem != null)
+            {
+                _editedCourse.Organization = cmbOrganization.SelectedItem.ToString();
+            }
+            if (cmbOrganization.SelectedItem != null)
+            {
+                _editedCourse.ServiceProviderID = _serviceProviders.FirstOrDefault(p => p.OrganizationName == _course.Organization).ProviderID;
+            }
+
             _editedCourse.CourseName = txtCourseName.Text.Trim();
             _editedCourse.CourseCategory = txtCourseCategory.Text.Trim();
             // credits assigned in validation?
             _editedCourse.CourseDescription = txtInputCourseDescription.Text.Trim();
             _editedCourse.CourseSyllabus = txtInputCourseSyllabus.Text.Trim();
             _editedCourse.CreatedAt = _course.CreatedAt;
+
 
             ValidateEdits();
             try
@@ -315,6 +339,11 @@ namespace WpfPresentation.Pages
                 return;
             }
 
+
+        }
+
+        private void cmbOrganization_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
 
         }
     }

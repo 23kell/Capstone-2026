@@ -1,0 +1,225 @@
+﻿@* ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/20/2026
+   Summary:        Featured service detail page for CRS-SYS-02.
+                   Displays full service information: description, availability,
+                   contact info, requirements, and location. Includes a Create
+                   Account CTA for guest users (Alternative Flow 3b). Design mirrors
+                   WalkInPublic/Detail.cshtml with teal section headers.
+   Last Updated By: Edward McKeown
+   Last Updated:    03/20/2026
+   What Was Changed: Initial Creation.
+   ============================================================================ *@
+
+@model CommunityResourceWeb.Models.ServiceListDetailViewModel
+@{
+    ViewData["Title"] = Model.Service.ServiceName;
+    ViewData["ActivePage"] = "Services";
+}
+
+<style>
+    .svc-detail-header {
+        background: #4A90A4;
+        color: #fff;
+        padding: 1rem 1.25rem 0.9rem;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
+    }
+
+        .svc-detail-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0 0 3px;
+        }
+
+        .svc-detail-header .crumb {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+    .section-card {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 1rem 1.1rem;
+        margin-bottom: 1rem;
+        background: #fff;
+    }
+
+        .section-card h5 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 0.75rem;
+        }
+
+    .field-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #888;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+    }
+
+    .field-value {
+        font-size: 0.875rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .requirements-card {
+        background: #f0fbf3;
+        border-color: #c3e6cb;
+    }
+
+        .requirements-card h5 {
+            color: #155724;
+        }
+
+    .location-card {
+        background: #f8fffe;
+        border-color: #b2dfdb;
+    }
+
+    .cta-card {
+        background: #f0f9fb;
+        border-color: #bee5eb;
+    }
+
+        .cta-card h5 {
+            color: #0c5460;
+        }
+</style>
+
+@* ── Error banners ────────────────────────────────────────────────────────── *@
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@* ── Page Header ──────────────────────────────────────────────────────────── *@
+<div class="svc-detail-header">
+    <h2>@Model.Service.ServiceName</h2>
+    <span class="crumb">
+        Featured Services / @Model.Service.ServiceName
+    </span>
+</div>
+
+@* ── Description ──────────────────────────────────────────────────────────── *@
+<div class="section-card">
+    <h5><i class="bi bi-info-circle me-2"></i>About This Service</h5>
+    <p class="field-value mb-0">
+        @(string.IsNullOrWhiteSpace(Model.Service.ServiceDescription)
+                ? "No description provided."
+                : Model.Service.ServiceDescription)
+    </p>
+</div>
+
+@* ── Availability & Contact ───────────────────────────────────────────────── *@
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <div class="section-card h-100 mb-0">
+            <h5><i class="bi bi-clock me-2"></i>General Availability</h5>
+            <div class="field-label">Hours / Schedule</div>
+            <div class="field-value mb-0">
+                @(string.IsNullOrWhiteSpace(Model.Service.GeneralAvailability)
+                                ? "See service provider for current hours."
+                                : Model.Service.GeneralAvailability)
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="section-card h-100 mb-0">
+            <h5><i class="bi bi-telephone me-2"></i>Contact Information</h5>
+            <div class="field-label">Phone</div>
+            <div class="field-value">@Model.Phone</div>
+
+            <div class="field-label">Email</div>
+            <div class="field-value">
+                @if (Model.Email != "—")
+                {
+                    <a href="mailto:@Model.Email"
+                       class="text-decoration-none" style="color:#4A90A4;">
+                        @Model.Email
+                    </a>
+                }
+                else
+                {
+
+                    <text>—</text>
+                }
+            </div>
+
+            <div class="field-label">Website</div>
+            <div class="field-value mb-0">
+                @if (Model.Website != "—")
+                {
+                    <a href="@Model.Website"
+                       target="_blank" rel="noopener noreferrer"
+                       class="text-decoration-none" style="color:#4A90A4;">
+                        @Model.Website
+                        <i class="bi bi-box-arrow-up-right ms-1"
+                           style="font-size:.75rem;"></i>
+                    </a>
+                }
+                else
+                {
+
+                    <text>—</text>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ── Requirements ─────────────────────────────────────────────────────────── *@
+<div class="section-card requirements-card">
+    <h5><i class="bi bi-check-circle me-2"></i>Listing Requirements</h5>
+    <p class="field-value mb-0">
+        @(string.IsNullOrWhiteSpace(Model.Service.ListingRequirements)
+                ? "No specific requirements listed."
+                : Model.Service.ListingRequirements)
+    </p>
+</div>
+
+@* ── Location (only shown when location data exists) ──────────────────────── *@
+@if (Model.HasLocation)
+{
+    <div class="section-card location-card">
+        <h5><i class="bi bi-geo-alt me-2"></i>Location</h5>
+        <p class="field-value mb-0">@Model.LocationFull</p>
+    </div>
+}
+
+@* ── Create Account CTA (shown to guests only) ───────────────────────────── *@
+@if (User.Identity?.IsAuthenticated != true)
+{
+    <div class="section-card cta-card">
+        <h5><i class="bi bi-person-plus me-2"></i>Want to access this service?</h5>
+        <p class="field-value">
+            Create a free account to connect with this service provider
+            and track your requests.
+        </p>
+        <div class="d-flex gap-2">
+            <a asp-controller="Account" asp-action="Login"
+               class="btn btn-crs-primary btn-sm">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Log In
+            </a>
+            <a asp-controller="Account" asp-action="Register"
+               class="btn btn-outline-secondary btn-sm">
+                Create Account
+            </a>
+        </div>
+    </div>
+}
+
+@* ── Back Button ──────────────────────────────────────────────────────────── *@
+<a asp-action="FeaturedServices"
+   asp-controller="ServiceList"
+   asp-route-searchText="@Model.SearchText"
+   asp-route-locationFilter="@Model.LocationFilter"
+   class="btn btn-dark px-4">
+    ← Back to Featured Services
+</a>

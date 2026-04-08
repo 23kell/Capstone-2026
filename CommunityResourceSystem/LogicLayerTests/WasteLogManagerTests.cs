@@ -281,5 +281,106 @@ namespace LogicLayerTests;
             Assert.AreEqual(expectedActiveCountAfter, activeCountAfter);
         }
 
-       
+    ///<summary>
+    /// Creator: Camren Munn
+    /// Created: 03/05/2026
+    /// Summary: This method verifies that EditWasteLog successfully updates
+    ///          an existing waste log with valid data.
+    /// Last updated by: Camren Munn
+    /// Last updated: 03/05/2026
+    /// Changes: Initial Creation.
+    /// </summary>
+    [TestMethod]
+    public void TestEditWasteLogSucceedsWithValidData()
+    {
+        // arrange
+        WasteLog selectedWasteLog = new WasteLog()
+        {
+            ItemCount = 5,
+            WasteReason = "Torn"
+        };
+        WasteLog newWasteLog = new WasteLog()
+        {
+            ItemCount = 10,
+            WasteReason = "Water Damage"
+        };
+        const int expectedResult = 1;
+        int actualResult = 0;
+
+        // act
+        actualResult = _manager.EditWasteLog(selectedWasteLog, newWasteLog);
+
+        // assert
+        Assert.AreEqual(expectedResult, actualResult);
     }
+
+    ///<summary>
+    /// Creator: Camren Munn
+    /// Created: 03/05/2026
+    /// Summary: This method verifies that EditWasteLog throws an
+    ///          ApplicationException when the waste log is not found.
+    /// Last updated by: Camren Munn
+    /// Last updated: 03/05/2026
+    /// Changes: Initial Creation.
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ApplicationException))]
+    public void TestEditWasteLogFailsWithNonExistentWasteLog()
+    {
+        // arrange
+        WasteLog selectedWasteLog = new WasteLog()
+        {
+            ItemCount = 999,
+            WasteReason = "Does Not Exist"
+        };
+        WasteLog newWasteLog = new WasteLog()
+        {
+            ItemCount = 10,
+            WasteReason = "Water Damage"
+        };
+
+        // act
+        _manager.EditWasteLog(selectedWasteLog, newWasteLog);
+
+        // assert
+        // Exception expected
+    }
+
+    ///<summary>
+    /// Creator: Camren Munn
+    /// Created: 03/05/2026
+    /// Summary: This method verifies that after editing, the waste log
+    ///          reflects the updated values.
+    /// Last updated by: Camren Munn
+    /// Last updated: 03/05/2026
+    /// Changes: Initial Creation.
+    /// </summary>
+    [TestMethod]
+    public void TestEditWasteLogUpdatesCorrectValues()
+    {
+        // arrange
+        WasteLog selectedWasteLog = new WasteLog()
+        {
+            ItemCount = 5,
+            WasteReason = "Torn"
+        };
+        WasteLog newWasteLog = new WasteLog()
+        {
+            ItemCount = 10,
+            WasteReason = "Water Damage"
+        };
+        const int expectedItemCount = 10;
+        const string expectedWasteReason = "Water Damage";
+
+        // act
+        _manager.EditWasteLog(selectedWasteLog, newWasteLog);
+        List<WasteLog> activeLogs = _manager.RetrieveAllActiveWasteLogs();
+        WasteLog updatedLog = activeLogs.FirstOrDefault(w => w.WasteReason == "Water Damage");
+
+        // assert
+        Assert.IsNotNull(updatedLog);
+        Assert.AreEqual(expectedItemCount, updatedLog.ItemCount);
+        Assert.AreEqual(expectedWasteReason, updatedLog.WasteReason);
+    }
+
+}

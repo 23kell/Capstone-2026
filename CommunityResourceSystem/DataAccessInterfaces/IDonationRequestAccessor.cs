@@ -45,6 +45,46 @@ namespace DataAccessInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         public int DeactivateDonationRequestByID(int donationRequestID);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Selects a pickup delivery detail by it's id
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PickupDeliveryDetail SelectPickupDeliveryDetail(int pickupDeliveryDetailID);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a donation request
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdateDonationRequest(DonationRequest updatedDonationRequest, DonationRequest oldDonationRequest);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Deletes a donation request line by its id
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeleteDonationRequestLine(int donationRequestLineID);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/26/2026
+        /// Summary: Updates a pickup delivery detail
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdatePickupDeliveryDetail(PickupDeliveryDetail updatedDetail, PickupDeliveryDetail oldDetail);
 		
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026

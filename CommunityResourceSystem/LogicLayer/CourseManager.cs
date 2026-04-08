@@ -297,7 +297,85 @@ namespace LogicLayer
             return courses;
         }
 
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03-10
+        /// Summary: returns a view model list of active courses
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-10
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<CourseVM> GetAllActiveCoursesVM()
+        {
+            List<CourseVM> courses = new List<CourseVM>();
 
+            try
+            {
+                courses = _courseAccessor.GetAllActiveCoursesViewModel();
+                if (courses.Count == 0)
+                {
+                    throw new ApplicationException("There are no active courses");
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Data not available", ex);
+            }
+
+            return courses;
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03-12
+        /// Summary: A method that returns a single course's view model
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-03-12
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public CourseVM GetCourseVMByID(int courseID)
+        {
+            CourseVM course = null;
+            try
+            {
+                course = _courseAccessor.GetCourseVMByID(courseID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Data not available\n\n" + ex.Message);
+            }
+            return course;
+        }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-04-03
+        /// Summary: returns a view model list of all courses active and inactive
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-04-02
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<CourseVM> GetAllCoursesVM()
+        {
+            List<CourseVM> courses = new List<CourseVM>();
+
+            try
+            {
+                courses = _courseAccessor.GetAllCoursesVM();
+                if (courses.Count == 0)
+                {
+                    throw new ApplicationException("There are no courses");
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Data not available", ex);
+            }
+
+            return courses;
+        }
 
     }
 }

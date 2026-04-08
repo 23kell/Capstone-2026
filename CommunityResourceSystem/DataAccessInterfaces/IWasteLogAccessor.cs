@@ -7,7 +7,7 @@ using DataDomain;
 
 namespace DataAccessInterfaces
 {
-    /*                                                                
+         /*                                                                
          <Summary>                                                         
          Creator: Camren Munn
          Created: 2/6/2026
@@ -39,6 +39,18 @@ namespace DataAccessInterfaces
         What Was Changed: Initial Creation
         */
         int DeleteWasteLog(WasteLog selectedWasteLog);
+
+        /*                                                                
+        <Summary>                                                         
+        Creator: Camren Munn
+        Created: 2/27/2026
+        Summary: This method defines the method for editing a waste log from the database
+        Last Updated By: Camren Munn
+        Last Updated: 2/27/2026
+        What Was Changed: Initial Creation
+        */
+
+        int EditWasteLog(WasteLog selectedWasteLog, WasteLog newWasteLog);
 
         /*                                                                
         <Summary>                                                         

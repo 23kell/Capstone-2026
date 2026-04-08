@@ -25,6 +25,7 @@ namespace WpfPresentation
     public partial class AddEditUserAccount : Page
     {
         IUserManager _userManager;
+        RoleManager _roleManager;
         bool _isEdit;
         UserVM _accessToken;
         MainWindow _parent;
@@ -41,6 +42,7 @@ namespace WpfPresentation
         {
             InitializeComponent();
             _userManager = new UserManager();
+            _roleManager = new RoleManager();
             _accessToken = new UserVM();
             _isEdit = false;
             _parent = parent;

@@ -636,6 +636,62 @@
                     </StackPanel>
                 </Border>
 
+                <Border Background="#EAF4F8" BorderBrush="#4A90A4" BorderThickness="1"
+                        CornerRadius="8" Padding="20" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Contact Information"
+                                   FontSize="18" FontWeight="Bold"
+                                   Foreground="#2C3E50" Margin="0,0,0,16"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Left column: organization details -->
+                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                <TextBlock Text="Organization"
+                                           FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,4"/>
+                                <TextBlock Text="Community Resource Support System"
+                                           TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+                                <TextBlock Text="Institution"
+                                           FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,4"/>
+                                <TextBlock Text="Kirkwood Community College" Margin="0,0,0,14"/>
+
+                                <TextBlock Text="Course"
+                                           FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,4"/>
+                                <TextBlock Text="CIS-802-CRF01 — Spring 2026" Margin="0,0,0,14"/>
+
+                                <TextBlock Text="Location"
+                                           FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,4"/>
+                                <TextBlock Text="Cedar Rapids, Iowa"/>
+                            </StackPanel>
+
+                            <!-- Right column: personnel and contact -->
+                            <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                                <TextBlock Text="Product Owner"
+                                           FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,4"/>
+                                <TextBlock Text="Edward McKeown" Margin="0,0,0,14"/>
+
+                                <TextBlock Text="Project Manager / Scrum Master"
+                                           FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,4"/>
+                                <TextBlock Text="Cameron Bredberg" Margin="0,0,0,14"/>
+
+                                <TextBlock Text="Contact Email"
+                                           FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,4"/>
+                                <TextBlock Text="edward-mckeown@student.kirkwood.edu"
+                                           Foreground="#2C5F6F" Margin="0,0,0,14"/>
+
+                                <TextBlock Text="Phone"
+                                           FontWeight="Bold" Foreground="#4A90A4" Margin="0,0,0,4"/>
+                                <TextBlock Text="(placeholder — TBD)"
+                                           Foreground="#888" FontStyle="Italic"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
                 <!-- Footer Info -->
                 <Border Background="#F8F9FA" Padding="20" CornerRadius="8" Margin="0,0,0,15">
                     <StackPanel HorizontalAlignment="Center">

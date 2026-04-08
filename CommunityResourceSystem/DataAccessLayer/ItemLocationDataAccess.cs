@@ -231,6 +231,10 @@ namespace DataAccessLayer
         /// Last Updated By: Hunter Jordan
         /// Last Updated 2026-02-09
         /// What Was Changed: Initial Creation
+        /// 
+        /// Updated By: Nicole Shireman
+        /// Updated On: 2026-03-07
+        /// What Was Changed: Updated Weight because it is type decimal - GetDecimal()
         /// </summary>
         public Dictionary<int, Item> SelectItemLocationComponents()
         {
@@ -253,13 +257,12 @@ namespace DataAccessLayer
                         if (!results.ContainsKey(reader.GetInt32(0)))
                         {
                             item = new Item()
-                            {
-                                ItemLocationID = reader.GetInt32(0),
-                                ItemID = reader.GetString(1),
-                                Weight = Convert.ToDouble(reader.GetDecimal(2)),
-                                QtyOnHand = reader.GetInt32(3)
-                            };
-
+							{
+                            ItemLocationID = reader.GetInt32(0),
+                            ItemID = reader.GetString(1),
+                            Weight = reader.GetDecimal(2),
+                            QtyOnHand = reader.GetInt32(3)
+							};
                             results.Add((int)item.ItemLocationID, item);
                         }
                     }

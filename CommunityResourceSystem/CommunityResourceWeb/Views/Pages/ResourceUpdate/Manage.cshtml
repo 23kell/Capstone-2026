@@ -1,0 +1,150 @@
+﻿@* ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/21/2026
+   Summary:        Combined Create/Edit form for Resource Updates.
+                   CRS-SP-44: Create — blank form, ServiceList dropdown shown.
+                   CRS-SP-48: Edit — pre-populated, ServiceList hidden.
+                   Staff/Admin only.
+   Last Updated By: Edward McKeown
+   Last Updated:   03/21/2026
+   What Was Changed: Initial Creation.
+   ============================================================================ *@
+
+@model CommunityResourceWeb.Models.ResourceUpdateFormViewModel
+@{
+    ViewData["Title"] = Model.IsEdit ? "Edit Resource Update" : "Create Resource Update";
+    ViewData["ActivePage"] = "ResourceUpdates";
+    bool isEdit = Model.IsEdit;
+
+    string[] updateTypes = {
+        "General Update", "Program Change", "New Service",
+        "Schedule Change", "Cancellation", "Emergency Notice"
+    };
+}
+
+<style>
+    .ru-form-header {
+        background: #4A90A4;
+        color: #fff;
+        padding: 1rem 1.25rem .85rem;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
+    }
+
+        .ru-form-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 2px;
+        }
+
+    .form-label {
+        font-weight: 500;
+        font-size: .875rem;
+        color: #2C3E50;
+    }
+</style>
+
+<div class="ru-form-header">
+    <h2>
+        <i class="bi @(isEdit ? "bi-pencil-square" : "bi-plus-circle") me-2"></i>
+        @(isEdit ? "Edit Resource Update" : "Create Resource Update")
+    </h2>
+    <small>
+        @(isEdit ? "CRS-SP-48 — modify an existing program communication"
+                : "CRS-SP-44 — post a new program communication")
+    </small>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<form asp-action="@(isEdit ? "Edit" : "Create")"
+      asp-controller="ResourceUpdate"
+      method="post">
+    @Html.AntiForgeryToken()
+
+    @if (isEdit)
+    {
+        <input type="hidden" asp-for="ResourceUpdateID" />
+        <input type="hidden" asp-for="ServiceListID" />
+        <div class="mb-3">
+            <label class="form-label">Service / Program</label>
+            <input type="text" class="form-control" value="@Model.ServiceName"
+                   disabled style="background:#f8f9fa;" />
+        </div>
+    }
+    else
+    {
+        <div class="mb-3">
+            <label asp-for="ServiceListID" class="form-label">
+                Service / Program <span class="text-danger">*</span>
+            </label>
+            <select asp-for="ServiceListID"
+                    asp-items="Model.ServiceListOptions"
+                    class="form-select">
+                <option value="">— Select a program —</option>
+            </select>
+            <span asp-validation-for="ServiceListID" class="text-danger small"></span>
+        </div>
+    }
+
+    <div class="mb-3">
+        <label asp-for="UpdateType" class="form-label">
+            Update Type <span class="text-danger">*</span>
+        </label>
+        <select asp-for="UpdateType" class="form-select">
+            @foreach (var t in updateTypes)
+            {
+                <option value="@t"
+                        selected="@(t == Model.UpdateType ? "selected" : null)">
+                    @t
+                </option>
+            }
+        </select>
+        <span asp-validation-for="UpdateType" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="UpdateTitle" class="form-label">
+            Title <span class="text-danger">*</span>
+        </label>
+        <input asp-for="UpdateTitle" class="form-control"
+               maxlength="200" placeholder="Enter update title…" />
+        <span asp-validation-for="UpdateTitle" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="UpdateBody" class="form-label">
+            Body <span class="text-danger">*</span>
+        </label>
+        <textarea asp-for="UpdateBody" class="form-control"
+                  rows="7" placeholder="Enter update body…"></textarea>
+        <span asp-validation-for="UpdateBody" class="text-danger small"></span>
+    </div>
+
+    <div class="d-flex gap-2 justify-content-end mt-3">
+        @if (isEdit)
+        {
+            <a asp-action="Deactivate" asp-controller="ResourceUpdate"
+               asp-route-id="@Model.ResourceUpdateID"
+               class="btn btn-danger me-auto">
+                <i class="bi bi-trash me-1"></i>Deactivate This Update
+            </a>
+        }
+        <a asp-action="Index" asp-controller="ResourceUpdate"
+           class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-crs-primary">
+            <i class="bi bi-check-lg me-1"></i>
+            @(isEdit ? "Save Changes" : "Save Update")
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

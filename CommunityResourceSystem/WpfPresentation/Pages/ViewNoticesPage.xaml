@@ -1,0 +1,157 @@
+﻿<!--
+<Summary>
+Creator: Abraham Kidane
+Created: 03/02/2026
+Summary: Admin page that displays a list of active notifications (notices) so administrators can view current system messages.
+Last Updated By: Abraham Kidane
+Last Updated: 03/11/2026
+What Was Changed: Updated DataGrid bindings so TargetID, StartsAt, EndsAt, and CreatedAt display correctly and expanded target type filter options.
+</Summary>
+-->
+
+<Page x:Class="WpfPresentation.Pages.ViewNoticesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="485"
+      d:DesignWidth="850"
+      Title="ViewNoticesPage">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="View Notices"
+                   FontSize="26"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,10"/>
+
+        <Border Grid.Row="1"
+                BorderThickness="1"
+                BorderBrush="Gray"
+                CornerRadius="10"
+                Padding="12"
+                Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="Target Type:"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0"/>
+
+                <ComboBox x:Name="cboTargetType"
+                          Grid.Column="1"
+                          Height="28"
+                          SelectedIndex="0">
+                    <ComboBoxItem Content="All"/>
+                    <ComboBoxItem Content="System"/>
+                    <ComboBoxItem Content="Course"/>
+                    <ComboBoxItem Content="Section"/>
+                </ComboBox>
+
+                <TextBlock Grid.Column="3"
+                           Text="Target ID:"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0"/>
+
+                <TextBox x:Name="txtTargetId"
+                         Grid.Column="4"
+                         Height="28"
+                         VerticalContentAlignment="Center"/>
+
+                <Button x:Name="btnRefresh"
+                        Grid.Column="6"
+                        Content="Refresh"
+                        Width="110"
+                        Height="32"
+                        Click="btnRefresh_Click"/>
+            </Grid>
+        </Border>
+
+        <DataGrid x:Name="dgNotices"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  Margin="0,0,0,10"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Title"
+                                    Binding="{Binding Title}"
+                                    Width="2*"/>
+
+                <DataGridTextColumn Header="TargetType"
+                                    Binding="{Binding TargetType, TargetNullValue=''}"
+                                    Width="*"/>
+
+                <DataGridTextColumn Header="TargetID"
+                                    Binding="{Binding TargetID, TargetNullValue=''}"
+                                    Width="*"/>
+
+                <!-- <DataGridTextColumn Header="StartsAt"
+                                    Binding="{Binding StartsAt, StringFormat={}{0:MM/dd/yyyy}, TargetNullValue=''}"
+                                    Width="*"/>
+
+                <DataGridTextColumn Header="EndsAt"
+                                    Binding="{Binding EndsAt, StringFormat={}{0:MM/dd/yyyy}, TargetNullValue=''}"
+                                    Width="*"/> -->
+
+                <DataGridCheckBoxColumn Header="Active"
+                                        Binding="{Binding Active}"
+                                        Width="Auto"/>
+
+                <DataGridTextColumn Header="CreatedAt"
+                                    Binding="{Binding CreatedAt, StringFormat={}{0:MM/dd/yyyy hh:mm tt}}"
+                                    Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button x:Name="btnDetails"
+                    Content="Details"
+                    Width="110"
+                    Height="36"
+                    Margin="0,0,10,0"
+                    Click="btnDetails_Click"/>
+
+            <Button x:Name="btnEdit"
+                    Content="Edit"
+                    Width="110"
+                    Height="36"
+                    Margin="0,0,10,0"
+                    Click="btnEdit_Click"/>
+
+            <Button x:Name="btnDeactivate"
+                    Content="Deactivate"
+                    Width="110"
+                    Height="36"
+                    Margin="0,0,10,0"
+                    Click="btnDeactivate_Click"/>
+
+            <!--  <Button x:Name="btnBack"
+                    Content="Back"
+                    Width="110"
+                    Height="36"
+                    Click="btnBack_Click"/>-->
+        </StackPanel>
+    </Grid>
+</Page>

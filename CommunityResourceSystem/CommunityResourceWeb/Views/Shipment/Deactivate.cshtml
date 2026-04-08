@@ -1,0 +1,162 @@
+@*
+    Creator:        Mohmed Ahmed
+    Created:        04/02/2026
+    Summary:        MVC Razor view for deactivating a shipment confirmation.
+    Last Updated By: Mohmed Ahmed
+    Last Updated:    04/02/2026
+    What Was Changed: Initial Creation following Event Deactivate pattern.
+*@
+
+@model CommunityResourceWeb.Models.ShipmentFormViewModel
+@{
+    ViewData["Title"] = $"Deactivate Shipment #{Model.ShipmentID}";
+    ViewData["ActivePage"] = "Shipments";
+}
+
+@section Styles {
+    <style>
+        .confirmation-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .warning-icon {
+            font-size: 48px;
+            color: #ffc107;
+            margin-bottom: 16px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .info-item {
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: var(--crs-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--crs-dark);
+        }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Shipments</a></li>
+                <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.ShipmentID">Shipment #@Model.ShipmentID</a></li>
+                <li class="breadcrumb-item active">Deactivate</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-pause-circle me-2" style="color:var(--crs-primary)"></i>
+            Deactivate Shipment
+        </h1>
+        <p class="page-subtitle">Confirm deactivation of this shipment</p>
+    </div>
+    <a asp-action="Index" class="btn btn-crs-outline">
+        <i class="fas fa-arrow-left"></i> Back to Shipments
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- Confirmation Card -->
+        <div class="confirmation-section text-center">
+            <div class="warning-icon">
+                <i class="fas fa-pause-circle"></i>
+            </div>
+            
+            <h3>Deactivate Shipment #@Model.ShipmentID?</h3>
+            <p class="text-muted">
+                Are you sure you want to deactivate this shipment? Once deactivated, it will be hidden from the main shipment list but will remain in the system for record-keeping.
+            </p>
+
+            <!-- Shipment Summary -->
+            <div class="info-grid text-start">
+                <div class="info-item">
+                    <div class="info-label">Shipment ID</div>
+                    <div class="info-value">#@Model.ShipmentID</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Request ID</div>
+                    <div class="info-value">#@Model.DonationRequestID</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Shipper</div>
+                    <div class="info-value">@(Model.ShipperID.HasValue ? "Assigned" : "Not assigned")</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Send Out</div>
+                    <div class="info-value">@Model.SendOutDateTime?.ToString("MMM dd, yyyy h:mm tt") ?? "Not set"</div>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Instructions))
+            {
+                <div class="alert alert-info text-start">
+                    <h6><i class="fas fa-info-circle"></i> Instructions</h6>
+                    <p class="mb-0">@Model.Instructions</p>
+                </div>
+            }
+
+            <!-- Deactivation Impact -->
+            <div class="alert alert-warning text-start">
+                <h6><i class="fas fa-exclamation-triangle"></i> What happens when you deactivate:</h6>
+                <ul class="mb-0">
+                    <li>Shipment will be hidden from the main shipment list</li>
+                    <li>Shipment data is preserved in the system</li>
+                    <li>Shipment can be reactivated later if needed</li>
+                    <li>Admin users can still view and manage inactive shipments</li>
+                </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-center gap-2 mt-4">
+                <form asp-action="Deactivate" method="post" style="display: inline;">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="ShipmentID" />
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fas fa-pause"></i> Yes, Deactivate Shipment
+                    </button>
+                </form>
+                <a asp-action="Details" asp-route-id="@Model.ShipmentID" class="btn btn-crs-outline">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Prevent double submission
+        document.querySelector('form').addEventListener('submit', function() {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deactivating...';
+        });
+    </script>
+}
