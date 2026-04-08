@@ -16,8 +16,8 @@ namespace DataAccessLayer
     /// Summary: Connects to the database to access the 
     /// AppointmentService table, and any other ralated ones
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-02-16
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-03-23
+    /// What Was Changed: Added implementation for SelectAppointmentServicePaginated
     /// </summary>
     public class AppointmentServiceAccessor : IAppointmentServiceAccessor
     {
@@ -166,8 +166,8 @@ namespace DataAccessLayer
         ///          if status or servicetype are all don't insert parameters
         ///          so the stored procedures use the default and return all rows by the provider
         /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-02-16
-        /// What Was Changed: Inital Creation
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Updated the if statements for status and serviceType to ignore case sensitivity
         /// </summary>
         public PaginatedResult<AppointmentServiceVM> SelectAppointmentServiceByProviderPaginated(string providerID, string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20)
         {
@@ -187,12 +187,12 @@ namespace DataAccessLayer
             cmd.Parameters["@PageNumber"].Value = pageNumber;
             cmd.Parameters["@PageSize"].Value = pageSize;
 
-            if (status != "All")
+            if (status.ToLower() != "all")
             {
                 cmd.Parameters.Add("@Status", System.Data.SqlDbType.NVarChar, 50);
                 cmd.Parameters["@Status"].Value = status;
             }
-            if (serviceType != "All")
+            if (serviceType.ToLower() != "all")
             {
                 cmd.Parameters.Add("@ServiceType", System.Data.SqlDbType.NVarChar, 50);
                 cmd.Parameters["@ServiceType"].Value = serviceType;
@@ -210,24 +210,107 @@ namespace DataAccessLayer
                         results.Item.Add(new AppointmentServiceVM()
                         {
                             AppointmentSlotID = reader.GetInt32(0),
-                            ServiceName = reader.GetString(1),
-                            ProviderName = reader.GetString(2),
-                            ServiceDescription = reader.GetString(3),
-                            SlotDate = DateOnly.FromDateTime(reader.GetDateTime(4)),
-                            SlotTime = TimeOnly.FromTimeSpan(reader.GetTimeSpan(5)),
-                            StreetAddress = reader.GetString(6),
-                            City = reader.GetString(7),
-                            State = reader.GetString(8),
-                            ZipCode = reader.GetString(9),
-                            DurationMinutes = reader.GetInt32(10),
-                            Status = reader.GetString(11),
-                            Active = reader.GetBoolean(12),
+                            ProviderID = reader.GetString(1),
+                            ServiceName = reader.GetString(2),
+                            ProviderName = reader.GetString(3),
+                            ServiceDescription = reader.GetString(4),
+                            SlotDate = DateOnly.FromDateTime(reader.GetDateTime(5)),
+                            SlotTime = TimeOnly.FromTimeSpan(reader.GetTimeSpan(6)),
+                            StreetAddress = reader.GetString(7),
+                            City = reader.GetString(8),
+                            State = reader.GetString(9),
+                            ZipCode = reader.GetString(10),
+                            DurationMinutes = reader.GetInt32(11),
+                            Status = reader.GetString(12),
+                            Active = reader.GetBoolean(13),
                         });
 
-                        results.TotalCount = reader.GetInt32(13);
-                        results.PageNumber = reader.GetInt32(14);
-                        results.PageSize = reader.GetInt32(15);
-                        results.TotalPages = Convert.ToInt32(reader.GetDecimal(16));
+                        results.TotalCount = reader.GetInt32(14);
+                        results.PageNumber = reader.GetInt32(15);
+                        results.PageSize = reader.GetInt32(16);
+                        results.TotalPages = Convert.ToInt32(reader.GetDecimal(17));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return results;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Returns a PaginatedResults list of ApppointmentServiceVMs
+        ///          of all providers
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> SelectAppointmentServicePaginated(string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20)
+        {
+            PaginatedResult<AppointmentServiceVM> results = new PaginatedResult<AppointmentServiceVM>();
+            results.Item = new List<AppointmentServiceVM>();
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_select_appointment_services_paginated";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@PageNumber", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@PageSize", System.Data.SqlDbType.NVarChar, 50);
+
+            cmd.Parameters["@PageNumber"].Value = pageNumber;
+            cmd.Parameters["@PageSize"].Value = pageSize;
+
+            if (status.ToLower() != "all")
+            {
+                cmd.Parameters.Add("@Status", System.Data.SqlDbType.NVarChar, 50);
+                cmd.Parameters["@Status"].Value = status;
+            }
+            if (serviceType.ToLower() != "all")
+            {
+                cmd.Parameters.Add("@ServiceType", System.Data.SqlDbType.NVarChar, 50);
+                cmd.Parameters["@ServiceType"].Value = serviceType;
+            }
+
+            try
+            {
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        results.Item.Add(new AppointmentServiceVM()
+                        {
+                            AppointmentSlotID = reader.GetInt32(0),
+                            ProviderID = reader.GetString(1),
+                            ServiceName = reader.GetString(2),
+                            ProviderName = reader.GetString(3),
+                            ServiceDescription = reader.GetString(4),
+                            SlotDate = DateOnly.FromDateTime(reader.GetDateTime(5)),
+                            SlotTime = TimeOnly.FromTimeSpan(reader.GetTimeSpan(6)),
+                            StreetAddress = reader.GetString(7),
+                            City = reader.GetString(8),
+                            State = reader.GetString(9),
+                            ZipCode = reader.GetString(10),
+                            DurationMinutes = reader.GetInt32(11),
+                            Status = reader.GetString(12),
+                            Active = reader.GetBoolean(13),
+                        });
+
+                        results.TotalCount = reader.GetInt32(14);
+                        results.PageNumber = reader.GetInt32(15);
+                        results.PageSize = reader.GetInt32(16);
+                        results.TotalPages = Convert.ToInt32(reader.GetDecimal(17));
                     }
                 }
             }
@@ -582,6 +665,6 @@ namespace DataAccessLayer
 
 
             return rowCount;
-        }
+        } 
     }
 }

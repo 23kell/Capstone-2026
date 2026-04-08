@@ -12,8 +12,8 @@ namespace DataAccessInterfaces
     /// Created: 2026-02-16
     /// Summary: Interface for AppointmentServices
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-02-16
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-03-23
+    /// What Was Changed: Added SelectAppointmentServicePaginated
     /// </summary>
     public interface IAppointmentServiceAccessor
     {
@@ -49,6 +49,17 @@ namespace DataAccessInterfaces
         /// What Was Changed: Inital Creation
         /// </summary>
         public PaginatedResult<AppointmentServiceVM> SelectAppointmentServiceByProviderPaginated(string providerID, string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Selects a PaginatedResult list of AppointmentServiceVMs
+        ///          for all providers
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> SelectAppointmentServicePaginated(string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20);
 
         /// <summary>
         /// Creator: Hunter Jordan

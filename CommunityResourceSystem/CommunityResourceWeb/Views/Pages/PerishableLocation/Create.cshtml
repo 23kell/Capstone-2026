@@ -1,0 +1,68 @@
+﻿@*
+    Creator: Hunter Jordan
+    Created: 2026-04-01
+    Summary: MVC Razor view for the Perishable Location create page.
+			 User inputs content into the form and then the system will
+             try to save the new storage location into the database.
+    Last Updated By: Hunter Jordan
+    Last Updated: 2026-04-01
+    What Was Changed: Initial Creation
+*@
+
+@using DataDomain
+@model DataDomain.PerishableLocation
+
+@{
+    ViewData["Title"] = "Create a Storage Location";
+    ViewData["ActivePage"] = "Perishable Storage Location";
+
+    IEnumerable<PerishableLocationType> storageTypes = ViewBag.StorageTypes;
+}
+
+<h1>Create</h1>
+
+<h4>Perishable Location</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="PerishableLocationTypeID" class="control-label">Storage Type</label>
+                <select asp-for="PerishableLocationTypeID" class="form-control">
+                    <option value="">Select a Storage Type</option>
+                    @if(storageTypes.Any())
+                    {
+                        foreach (PerishableLocationType type in storageTypes)
+                        {
+                            <option value="@type.PerishableLocationTypeID">@type.PerishableLocationTypeID</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="PerishableLocationTypeID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MaxWeight" class="control-label"></label>
+                <input asp-for="MaxWeight" type="number" class="form-control" />
+                <span asp-validation-for="MaxWeight" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StorageSize" class="control-label"></label>
+                <input asp-for="StorageSize" type="number" class="form-control" />
+                <span asp-validation-for="StorageSize" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

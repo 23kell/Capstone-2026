@@ -1,0 +1,507 @@
+﻿@*
+    Creator: Hunter Jordan
+    Created: 2026-03-23
+    Summary: MVC Razor view for the Appointment Service details page.
+			 Displays all information about a single appointment service.
+    Last Updated By: Hunter Jordan
+    Last Updated: 2026-03-23
+    What Was Changed: Initial Creation
+*@
+
+@using DataDomain
+@model DataDomain.AppointmentService
+
+@{
+	ViewData["Title"] = $"{Model.ServiceName}";
+	ViewData["ActivePage"] = "Appointments";
+
+	// List of providerIDs related to the signed in user
+	IEnumerable<string> providerIDs = ViewBag.ProviderIDs;
+	bool hasRole = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider");
+	bool isCurrentProvider = providerIDs.Contains(Model.ProviderID);
+	bool canManage = (hasRole && isCurrentProvider);
+
+	IEnumerable<AppointmentServiceVM> relatedServices = ViewBag.RelatedServices;
+}
+
+@section Styles {
+	<style>
+		.detail-section {
+			background: white;
+			border: 1px solid var(--crs-border);
+			border-radius: 8px;
+			margin-bottom: 16px;
+			overflow: hidden;
+		}
+
+		.detail-section-header {
+			background: #FFF3E0;
+			padding: 10px 18px;
+			font-weight: 700;
+			font-size: 13px;
+			color: #7C4700;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			border-bottom: 1px solid #FFD8A8;
+		}
+
+			.detail-section-header i {
+				color: #E8941A;
+			}
+
+		.detail-section-body {
+			padding: 14px 18px;
+		}
+
+		.field-label {
+			font-size: 11px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			color: var(--crs-muted);
+			margin-bottom: 2px;
+		}
+
+		.field-value {
+			font-size: 14px;
+			color: var(--crs-dark);
+			margin-bottom: 12px;
+		}
+
+		.expect-card {
+			flex: 1;
+			min-width: 0;
+			border: 1px solid var(--crs-border);
+			border-radius: 8px;
+			overflow: hidden;
+		}
+
+		.expect-card-header {
+			padding: 8px 14px;
+			font-weight: 700;
+			font-size: 12px;
+			color: white;
+		}
+
+		.expect-card-body {
+			padding: 12px 14px;
+			font-size: 13px;
+			line-height: 1.55;
+			overflow-wrap: break-word;
+		}
+
+		.check-item {
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+			font-size: 13px;
+			margin-right: 16px;
+		}
+
+		.bi-check-circle-fill {
+			color: #10B981;
+		}
+
+		.bi-x-circle-fill {
+			color: #EF4444;
+		}
+
+		.requirements-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 0.5rem 1rem;
+		}
+
+		.practice-area-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 0.5rem 1rem;
+		}
+
+		.related-services {
+			text-align: center;
+			margin-top: 20px;
+		}
+
+		.services-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(260px, 300px));
+			justify-content: center; /* keeps rows centered */
+			gap: 25px;
+		}
+
+		.service-card {
+			width: 100%;
+			max-width: 300px;
+			background: #009900;
+			border-radius: 20px;
+			padding: 3px;
+			transition: transform 0.2s ease, box-shadow 0.2s ease;
+		}
+
+			.service-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+			}
+
+		.card-inner {
+			background: white;
+			border-radius: 18px;
+			padding: 15px;
+			position: relative;
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+		}
+
+		.service-type {
+			position: absolute;
+			top: 12px;
+			right: 12px;
+			background: #009900;
+			color: white;
+			padding: 6px 10px;
+			border-radius: 12px;
+			font-size: 12px;
+			font-weight: 500;
+		}
+
+		.provider-name {
+			font-size: 15px;
+			font-weight: 600;
+			margin-bottom: 5px;
+			text-align: left;
+		}
+
+		.service-name {
+			font-size: 14px;
+			margin-bottom: 8px;
+			text-align: left;
+		}
+
+		.slot-date {
+			font-size: 13px;
+			color: #555;
+			margin-bottom: 15px;
+			text-align: left;
+		}
+	</style>
+}
+
+@* Page Header *@
+<div class="page-header">
+	<div>
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+				<li class="breadcrumb-item">
+					<a asp-controller="Appointment" asp-action="Index">Appointment Services</a>
+				</li>
+				<li class="breadcrumb-item active">@Model.ServiceName</li>
+			</ol>
+		</nav>
+		<h1 class="page-title">@Model.ServiceName</h1>
+	</div>
+	@if (canManage)
+	{
+		<div class="d-flex gap-2 flex-wrap">
+			<a asp-controller="Appointment" asp-action="Edit" asp-route-appointmentID="@Model.AppointmentSlotID"
+			   class="btn btn-crs-outline btn-sm">
+				<i class="bi bi-pencil me-1"></i>Edit
+			</a>
+			@if (Model.Active)
+			{
+				<form asp-controller="Appointment" asp-action="Deactivate"
+					  asp-route-providerID="@Model.ProviderID" asp-route-appointmentID="@Model.AppointmentSlotID"
+					  asp-route-reason="Deactivated from details"
+					  method="post"
+					  onsubmit="return confirm('Close this appointment service early? This will deactivate it immediately.')">
+					@Html.AntiForgeryToken()
+					<button type="submit" class="btn btn-sm btn-outline-danger">
+						<i class="bi bi-door-closed me-1"></i>Close Early
+					</button>
+				</form>
+			}
+			else
+			{
+				<form asp-controller="Appointment" asp-action="Reactivate"
+					  asp-route-providerID="@Model.ProviderID" asp-route-appointmentID="@Model.AppointmentSlotID"
+					  method="post"
+					  onsubmit="return confirm('Reactivate this appointment service?')">
+					@Html.AntiForgeryToken()
+					<button type="submit" class="btn btn-sm btn-outline-success">
+						<i class="bi bi-arrow-clockwise me-1"></i>Reactivate
+					</button>
+				</form>
+			}
+		</div>
+	}
+</div>
+
+@* Page Content *@
+<div class="row g-3">
+
+	@* Left Column *@
+	<div class="col-lg-7">
+
+		@* Schedule & Location *@
+		<div class="detail-section">
+			<div class="detail-section-header"><i class="bi bi-calendar3"></i>Service Overview</div>
+			<div class="detail-section-body">
+				<div class="row">
+					@* Date *@
+					<div class="col-sm-4">
+						<p class="field-label">Service Date</p>
+						<p class="field-value">@Model.SlotDate.ToString("dddd, MMMM d, yyyy")</p>
+					</div>
+
+					@* Time *@
+					<div class="col-sm-6">
+						<p class="field-label">Time</p>
+						@{
+							string timeDisplay = Model.SlotTime.ToString() + " - " + (Model.SlotTime.AddMinutes((double)Model.DurationMinutes)).ToString();
+							int? hours = Model.DurationMinutes / 60;
+							int? minutes = Model.DurationMinutes % 60;
+							<p class="field-value">
+								@timeDisplay
+								<span style="color:var(--crs-muted); font-size:12px;">
+									(@(hours)h @(minutes)m)
+								</span>
+							</p>
+						}
+					</div>
+
+					@* Address *@
+					<div class="col-sm-4">
+						<p class="field-label">Adress</p>
+						<p class="field-value">
+							@Model.StreetAddress, @Model.City, <br />
+							@Model.State, @Model.ZipCode
+						</p>
+					</div>
+
+					@* Capacity *@
+					<div class="col-sm-4">
+						<p class="field-label">Spots Remaining</p>
+						<p class="field-value">@(Model.Capacity - Model.BookedCount) out of @Model.Capacity</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		@* Service Details *@
+		<div class="detail-section">
+			<div class="detail-section-header"><i class="bi bi-briefcase"></i>Service Details</div>
+			<div class="detail-section-body">
+				<div class="row">
+
+					@* Service Type *@
+					<div class="col-sm-12">
+						<p class="field-label">Service Type</p>
+						<p class="field-value">@Model.ServiceType</p>
+					</div>
+
+					@* Phone *@
+					@if (!String.IsNullOrWhiteSpace(Model.Phone))
+					{
+						<div class="col-sm-4">
+							<p class="field-label">Phone</p>
+							<p class="field-value">@Model.Phone</p>
+						</div>
+					}
+
+					@* Email *@
+					@if (!String.IsNullOrWhiteSpace(Model.Email))
+					{
+						<div class="col-sm-4">
+							<p class="field-label">Email</p>
+							<p class="field-value"><a href="mailto:@Model.Email">@Model.Email</a></p>
+						</div>
+					}
+
+					@* Website *@
+					@if (!String.IsNullOrWhiteSpace(Model.Website))
+					{
+						<div class="col-sm-4">
+							<p class="field-label">Website</p>
+							<p class="field-value">@Model.Website</p>
+						</div>
+					}
+
+					@* Description *@
+					<div class="col-sm-12">
+						<p class="field-label">Description</p>
+						<p class="field-value">@Model.ServiceDescription</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		@* What to Expect *@
+		<div class="detail-section">
+			<div class="detail-section-header"><i class="bi bi-info-circle"></i>What to Expect</div>
+			<div class="detail-section-body">
+				<div class="d-flex flex-row gap-2">
+
+					@* Before *@
+					<div class="expect-card">
+						<div class="expect-card-header" style="background:#3B82F6;">
+							<i class="bi bi-arrow-right-circle me-1"></i> Before
+						</div>
+						<div class="expect-card-body">
+							@foreach (var line in Model.BeforeInstructions.Split(',', StringSplitOptions.RemoveEmptyEntries))
+							{
+								<div class="mb-1">• @line.Trim()</div>
+							}
+						</div>
+					</div>
+
+					@* During *@
+					<div class="expect-card">
+						<div class="expect-card-header" style="background:#10B981;">
+							<i class="bi bi-play-circle me-1"></i> During
+						</div>
+						<div class="expect-card-body">
+							@foreach (var line in Model.DuringInstructions.Split(',', StringSplitOptions.RemoveEmptyEntries))
+							{
+								<div class="mb-1">• @line.Trim()</div>
+							}
+						</div>
+					</div>
+
+					@* After *@
+					<div class="expect-card">
+						<div class="expect-card-header" style="background:#8B5CF6;">
+							<i class="bi bi-check-circle me-1"></i> After
+						</div>
+						<div class="expect-card-body">
+							@foreach (var line in Model.AfterInstructions.Split(',', StringSplitOptions.RemoveEmptyEntries))
+							{
+								<div class="mb-1">• @line.Trim()</div>
+							}
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+	@* Right Column *@
+	<div class="col-lg-5">
+
+		@* Access Methods *@
+		<div class="detail-section">
+			<div class="detail-section-header"><i class="bi bi-door-open"></i> Access Methods</div>
+			<div class="detail-section-body">
+				@* Booking Methods *@
+				<div class="check-item"><i class="bi bi-@(Model.OnlineBooking ? "check-circle-fill" : "x-circle-fill")"></i> Online Booking</div>
+				<div class="check-item"><i class="bi bi-@(Model.PhoneCheckIn ? "check-circle-fill" : "x-circle-fill")"></i> Phone Check-in</div>
+				<div class="check-item"><i class="bi bi-@(Model.OnlineQueueSystem ? "check-circle-fill" : "x-circle-fill")"></i> Online Queue</div>
+
+				@* Advanced Notice *@
+				<p class="field-label mt-3">Advanced Notice</p>
+				<p class="field-value">@Model.AdvanceNotice</p>
+			</div>
+		</div>
+
+		@* Eligibility Requirements *@
+		<div class="detail-section">
+			<div class="detail-section-header"><i class="bi bi-person-check"></i> Eligibility Requirements</div>
+			<div class="detail-section-body requirements-grid">
+				@foreach (var req in Model.Requirements.Split(',', StringSplitOptions.RemoveEmptyEntries))
+				{
+					<div class="check-item mb-1"><i class="bi bi-check-circle-fill"></i> @req.Trim()</div>
+				}
+			</div>
+		</div>
+
+		@* Practice Areas *@
+		<div class="detail-section">
+			<div class="detail-section-header"><i class="bi bi-info-circle"></i>Practice Areas</div>
+			<div class="detail-section-body practice-area-grid">
+				@foreach (var req in Model.ServiceSpecialties.Split(',', StringSplitOptions.RemoveEmptyEntries))
+				{
+					<div class="check-item mb-1"><i class="bi bi-check-circle-fill"></i> @req.Trim()</div>
+				}
+			</div>
+		</div>
+
+		@* Special Notes *@
+		@if (!String.IsNullOrWhiteSpace(Model.SpecialRequirements))
+		{
+			<div class="detail-section">
+				<div class="detail-section-header"><i class="bi bi-briefcase"></i>Special Notes</div>
+				<div class="detail-section-body">
+					<div>
+						<p class="field-label">Special Notes</p>
+						<p class="field-value">@Model.SpecialRequirements</p>
+					</div>
+				</div>
+			</div>
+		}
+
+
+		@* Booking Button *@
+		@* Needs implementation*@
+		@if (Model.Active)
+		{
+			<div>
+				<form asp-controller="" asp-action=""
+					  method="post"
+					  onsubmit="return confirm('Coming soon.')">
+					@Html.AntiForgeryToken()
+					<button type="submit" class="btn btn-crs-primary">Book Appointment</button>
+				</form>
+			</div>
+		}
+	</div>
+</div>
+
+@* Related Services *@
+@if (relatedServices.Any())
+{
+	<div class="related-services">
+		<h3 style="font-size: 18px; font-weight: 600; margin-bottom: 15px;">
+			RELATED SERVICES
+		</h3>
+
+		<div class="services-grid">
+			@foreach (var item in ViewBag.RelatedServices)
+			{
+				<div class="service-card">
+					<div class="card-inner">
+
+						<div class="service-type">
+							@item.ServiceType
+						</div>
+
+						<div class="provider-name">
+							@item.ProviderName
+						</div>
+
+						<div class="service-name">
+							@item.ServiceName
+						</div>
+
+						<div class="slot-date">
+							Next Appointment: @item.SlotDate.ToString("MM/dd/yyyy")
+						</div>
+
+						<div class="btn-container">
+							<a asp-controller="Appointment" asp-action="Details"
+							   asp-route-appointmentID="@item.AppointmentSlotID"
+							   class="btn btn-crs-primary">
+								View Details
+							</a>
+						</div>
+
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+}

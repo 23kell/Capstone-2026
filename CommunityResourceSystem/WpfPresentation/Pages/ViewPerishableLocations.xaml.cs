@@ -78,7 +78,7 @@ namespace WpfPresentation.Pages
 
         private void btnViewLocation_Click(object sender, RoutedEventArgs e)
         {
-            // needs implementation
+            // needs implementation  
         }
 
         /// <summary>

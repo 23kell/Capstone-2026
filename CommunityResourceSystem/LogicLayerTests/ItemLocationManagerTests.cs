@@ -11,8 +11,9 @@ namespace LogicLayerTests;
 /// Created: 2026-01-26
 /// Summary: Test methods for the ItemLocationManager class
 /// Last Updated By: Hunter Jordan
-/// Last Updated: 2026-01-26
-/// What Was Changed: Initial Creation
+/// Last Updated: 2026-04-01
+/// What Was Changed: Added test for ReactivateItemLocation and
+///                   GetItemLocationVMByID
 /// </summary>
 [TestClass]
 public class ItemLocationManagerTests
@@ -488,5 +489,105 @@ public class ItemLocationManagerTests
 
         // assert
         Assert.AreEqual(count, actual.Count);
+    }
+
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-04-01
+    /// Summary: Tests if ReactivateItemLocation returns
+    /// true with a valid ItemLocationID
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-02-03
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void TestReactivateItemLocationReturnsTrueWithValidID()
+    {
+        // arrange
+        const int itemLocationID = 3;
+        const bool expected = true;
+        bool actual = false;
+
+        // act
+        actual = _itemLocationManager.ReactivateItemLocation(itemLocationID);
+
+        // assert
+        Assert.AreEqual(expected, actual);
+    }
+
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-04-01
+    /// Summary: Tests if ReactivateItemLocation returns
+    /// false with a invalid ItemLocationID
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void TestReactivateItemLocationReturnsFalseWithInvalidID()
+    {
+        // arrange
+        const int itemLocationID = 999;
+        const bool expected = false;
+        bool actual = true;
+
+        // act
+        actual = _itemLocationManager.ReactivateItemLocation(itemLocationID);
+
+        // assert
+        Assert.AreEqual(expected, actual);
+    }
+
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-04-01
+    /// Summary: Tests if GetItemLocationVMByID returns
+    /// an ItemLocationVM with a valid id
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void TestGetItemLocationVMByIDReturnsLocationWithValidID()
+    {
+        // arrange
+        const int itemLocationID = 1;
+        const string expectedType = "Test Type 1";
+        const decimal expectedWeight = 100;
+        const decimal expectedStorage = 100;
+        ItemLocationVM actual = null;
+
+        // act
+        actual = _itemLocationManager.GetItemLocationVMByID(itemLocationID);
+
+        // assert
+        Assert.AreEqual(expectedType,actual.ItemLocationTypeID);
+        Assert.AreEqual(expectedWeight, actual.MaxWeight);
+        Assert.AreEqual(expectedStorage, actual.StorageSize);
+    }
+
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-04-01
+    /// Summary: Tests if GetItemLocationVMByID throws
+    /// an ApplicationException with an invalid id
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ApplicationException))]
+    public void TestGetItemLocationVMByIDThrowsApplicationExceptionWithInvalidID()
+    {
+        // arrange
+        const int itemLocationID = 999;
+        ItemLocationVM actual = null;
+
+        // act
+        actual = _itemLocationManager.GetItemLocationVMByID(itemLocationID);
+
+        // assert
+        // do nothing
     }
 }

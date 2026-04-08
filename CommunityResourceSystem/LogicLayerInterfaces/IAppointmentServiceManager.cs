@@ -12,8 +12,8 @@ namespace LogicLayerInterfaces
     /// Created: 2026-02-16
     /// Summary: Interface to manage AppointmentServices
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-02-16
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-03-23
+    /// What Was Changed: Added GetAppointmentServicePaginated
     /// </summary>
     public interface IAppointmentServiceManager
     {
@@ -43,12 +43,23 @@ namespace LogicLayerInterfaces
         /// Creator: Hunter Jordan
         /// Created: 2026-02-16
         /// Summary: Gets a PaginatedResult List of AppointmentServiceVMs
-        ///          With OpertationResults to verify the request was successful
+        ///          by the provider's id
         /// Last Updated By: Hunter Jordan
         /// Last Updated: 2026-02-16
         /// What Was Changed: Initial Creation
         /// </summary>
-        public PaginatedResult<AppointmentServiceVM> GetAppointmentServicePaginated(string providerID, string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20);
+        public PaginatedResult<AppointmentServiceVM> GetAppointmentServiceByProviderPaginated(string providerID, string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Gets a PaginatedResult List of AppointmentServiceVMs
+        ///          of all providers
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> GetAppointmentServicePaginated(string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20);
 
         /// <summary>
         /// Creator: Hunter Jordan

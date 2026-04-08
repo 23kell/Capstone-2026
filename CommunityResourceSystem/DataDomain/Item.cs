@@ -12,7 +12,7 @@ namespace DataDomain
     /// Summary: Code Representation of the Item Table from CommunityDb
     /// Last Updated By: Hunter Jordan
     /// Last Updated: 2026-02-09
-    /// What Was Changed: Initial Creation
+    /// What Was Changed: Added active field
     /// </summary>
     public class Item
     {
@@ -25,5 +25,6 @@ namespace DataDomain
         public int QtyOnHand { get; set; }
         public int? QtyReserved { get; set; }
         public byte[]? ItemImage { get; set; }
+        public bool Active { get; set; }
     }
 }

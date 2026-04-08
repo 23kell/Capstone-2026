@@ -22,6 +22,8 @@ namespace WpfPresentation.Pages
         ServiceProvider _accessToken;
         private int _currentPage;
 
+        private const int PageSize = 10;
+
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-16
@@ -143,34 +145,34 @@ namespace WpfPresentation.Pages
             if (0 < cmbServiceType.SelectedIndex && 0 < cmbStatus.SelectedIndex)
             {
                 // both filters
-                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServicePaginated(_accessToken.ProviderID,
+                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(_accessToken.ProviderID,
                                                                                         status: (string)cmbStatus.SelectedItem,
                                                                                         serviceType: (string)cmbServiceType.SelectedItem,
                                                                                         pageNumber: _currentPage,
-                                                                                        pageSize: 10);
+                                                                                        pageSize: PageSize);
             }
             else if (0 < cmbServiceType.SelectedIndex)
             {
                 // apply a Availability filter
-                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServicePaginated(_accessToken.ProviderID,
+                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(_accessToken.ProviderID,
                                                                                         serviceType: (string)cmbServiceType.SelectedItem,
                                                                                         pageNumber: _currentPage,
-                                                                                        pageSize: 10);
+                                                                                        pageSize: PageSize);
             }
             else if (0 < cmbStatus.SelectedIndex)
             {
                 // apply a serviceType filter
-                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServicePaginated(_accessToken.ProviderID,
+                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(_accessToken.ProviderID,
                                                                                         status: (string)cmbStatus.SelectedItem,
                                                                                         pageNumber: _currentPage,
-                                                                                        pageSize: 10);
+                                                                                        pageSize: PageSize);
             }
             else
             {
                 // no filter
-                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServicePaginated(_accessToken.ProviderID,
+                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(_accessToken.ProviderID,
                                                                                         pageNumber: _currentPage,
-                                                                                        pageSize: 10);
+                                                                                        pageSize: PageSize);
             }
 
             itemAppointment.ItemsSource = _appointmentServiceVMs.Item;

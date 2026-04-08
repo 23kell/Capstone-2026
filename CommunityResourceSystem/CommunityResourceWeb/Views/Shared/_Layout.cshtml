@@ -222,6 +222,17 @@
                 <i class="bi bi-hand-thumbs-up"></i> Volunteering
             </a>
 
+            <span class="nav-section-label">Dev Access</span>
+            <a asp-controller="ItemLocation" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Item Storage Location" ? "active" : "")">
+                <i class="bi bi-tools"></i> Storage Locations
+            </a>
+
+            <a asp-controller="PerishableLocation" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Perishable Storage Location" ? "active" : "")">
+                <i class="bi bi-tools"></i> Perishable Storage Locations
+            </a>
+
             <!-- ── Admin (role-gated) ──────────────────────────────────────── -->
             @if (User.IsInRole("Admin"))
             {

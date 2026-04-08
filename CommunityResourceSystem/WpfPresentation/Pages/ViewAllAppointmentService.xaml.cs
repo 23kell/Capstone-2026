@@ -1,0 +1,273 @@
+﻿using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using DataDomain;
+using LogicLayer;
+using LogicLayerInterfaces;
+
+namespace WpfPresentation.Pages
+{
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-03-23
+    /// Summary: Code for View all list of AppointmentServices page
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-03-23
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    public partial class ViewAllAppointmentServices : Page
+    {
+        PaginatedResult<AppointmentServiceVM> _appointmentServiceVMs;
+        IAppointmentServiceManager _appointmentServiceManager;
+        private int _currentPage;
+
+        private const int PageSize = 10;
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Constructor to initialize the 
+        /// AppointmentServiceManager
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-02-16
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public ViewAllAppointmentServices()
+        {
+            InitializeComponent();
+            _appointmentServiceManager = new AppointmentServiceManager();
+            _currentPage = 1;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Constructor to initialize the passed in
+        /// AppointmentServiceManager
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public ViewAllAppointmentServices(IAppointmentServiceManager appointmentServiceManager)
+        {
+            InitializeComponent();
+            _appointmentServiceManager = appointmentServiceManager;
+            _currentPage = 1;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Loads the pages content
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            FillComboBoxes();
+            cmbServiceType.SelectedIndex = 0;
+            cmbStatus.SelectedIndex = 0;
+
+            FillDataTemplate();
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Resets the selected filters
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void txtClearFilter_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            cmbServiceType.SelectedIndex = 0;
+            cmbStatus.SelectedIndex = 0;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: When the comboboxes selection is changed it 
+        ///          trys to reload the data but with a filter
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void comboBox_SelectionChanged(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                FillDataTemplate();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Loads the data for the combo boxes
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void FillComboBoxes()
+        {
+            try
+            {
+                cmbServiceType.ItemsSource = _appointmentServiceManager.GetAppointmentServiceTypes().Prepend("All Categories");
+                cmbStatus.ItemsSource = _appointmentServiceManager.GetStatuses().Prepend("All Availabilities");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Loads the data for the list of appointments
+        ///          If a combobox selectedItem changes it trys to apply a filter
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void FillDataTemplate()
+        {
+            if (0 < cmbServiceType.SelectedIndex && 0 < cmbStatus.SelectedIndex)
+            {
+                // both filters
+                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServicePaginated( status: (string)cmbStatus.SelectedItem,
+                                                                                        serviceType: (string)cmbServiceType.SelectedItem,
+                                                                                        pageNumber: _currentPage,
+                                                                                        pageSize: PageSize);
+            }
+            else if (0 < cmbServiceType.SelectedIndex)
+            {
+                // apply a Availability filter
+                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServicePaginated(serviceType: (string)cmbServiceType.SelectedItem,
+                                                                                        pageNumber: _currentPage,
+                                                                                        pageSize: PageSize);
+            }
+            else if (0 < cmbStatus.SelectedIndex)
+            {
+                // apply a serviceType filter
+                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServicePaginated(status: (string)cmbStatus.SelectedItem,
+                                                                                        pageNumber: _currentPage,
+                                                                                        pageSize: PageSize);
+            }
+            else
+            {
+                // no filter
+                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServicePaginated(pageNumber: _currentPage,
+                                                                                        pageSize: PageSize);
+            }
+
+            itemAppointment.ItemsSource = _appointmentServiceVMs.Item;
+            DisplayPagination();
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Hides btnNextPage if there isn't a second page
+        ///          also updates the Page count at the bottom to match the
+        ///          Pagination results.
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void DisplayPagination()
+        {
+            if (_appointmentServiceVMs.TotalPages <= 1)
+            {
+                btnNextPage.IsEnabled = false;
+                lblCurrentPage.Content = "Page 1 of 1";
+            }
+            else
+            {
+                btnNextPage.IsEnabled = true;
+                lblCurrentPage.Content = "Page " + _currentPage + " of " + _appointmentServiceVMs.TotalPages;
+            }
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Loads the Detailed View for the 
+        ///          Appointment Service attached to the button
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnDetail_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+
+            if (button?.DataContext is AppointmentServiceVM selectedAppointment)
+            {
+                int id = selectedAppointment.AppointmentSlotID;
+
+                MainWindow mainWindow = (MainWindow)Window.GetWindow(this);
+                mainWindow.FeatureFrame.Navigate(new DetailedAppointmentService(id, _appointmentServiceManager));
+            }
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Requery the list appointmnets
+        ///          with the updated page number
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnPreviosPage_Click(object sender, RoutedEventArgs e)
+        {
+            _currentPage--;
+            lblCurrentPage.Content = "Page " + _currentPage + " of " + _appointmentServiceVMs.TotalPages;
+
+            FillDataTemplate();
+
+            if (_appointmentServiceVMs.PageNumber < _appointmentServiceVMs.TotalPages)
+            {
+                btnNextPage.IsEnabled = true;
+            }
+            if (_currentPage == 1)
+            {
+                btnPreviosPage.IsEnabled = false;
+            }
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Requery the list of appointmnets
+        ///          with the updated page number
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnNextPage_Click(object sender, RoutedEventArgs e)
+        {
+            _currentPage++;
+            lblCurrentPage.Content = "Page " + _currentPage + " of " + _appointmentServiceVMs.TotalPages;
+
+            FillDataTemplate();
+
+            if (_currentPage > 1)
+            {
+                btnPreviosPage.IsEnabled = true;
+            }
+
+            if (_currentPage == _appointmentServiceVMs.TotalPages)
+            {
+                btnNextPage.IsEnabled = false;
+            }
+        }
+    }
+}

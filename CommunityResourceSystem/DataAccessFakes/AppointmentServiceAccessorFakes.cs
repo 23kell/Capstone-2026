@@ -13,8 +13,8 @@ namespace DataAccessFakes
     /// Created: 2026-02-16
     /// Summary: Holds Fake Data about AppointmentServices
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-02-16
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-03-23
+    /// What Was Changed: Added implementation for SelectAppointmentServicePaginated
     /// </summary>
     public class AppointmentServiceAccessorFakes : IAppointmentServiceAccessor
     {
@@ -401,6 +401,45 @@ namespace DataAccessFakes
 
         /// <summary>
         /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Returns a PaginatedResults list of ApppointmentServiceVMs
+        ///          of all providers
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> SelectAppointmentServicePaginated(string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20)
+        {
+            PaginatedResult<AppointmentServiceVM> results = new PaginatedResult<AppointmentServiceVM>();
+
+            if (status == "All" && serviceType == "All")
+            {
+                results.Item = _appointmentServices.ToList();
+            }
+            else if (status != "All" && serviceType == "All")
+            {
+                results.Item = _appointmentServices.Where(app => app.Status == status).ToList();
+            }
+            else if (status == "All" && serviceType != "All")
+            {
+                results.Item = _appointmentServices.Where(app => app.ServiceType == serviceType).ToList();
+            }
+            else
+            {
+                results.Item = _appointmentServices.Where(app => app.Status == status &&
+                                                                 app.ServiceType == serviceType).ToList();
+            }
+
+            results.TotalCount = results.Item.Count;
+            results.PageNumber = pageNumber;
+            results.PageSize = pageSize;
+            results.TotalPages = (int)Math.Ceiling((double)results.TotalCount / pageSize);
+
+            return results;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
         /// Created: 2026-02-16
         /// Summary: Selects distinct ServiceTypes connected to the providerID
         /// Last Updated By: Hunter Jordan
@@ -631,6 +670,6 @@ namespace DataAccessFakes
             };
 
             return result;
-        } 
+        }
     }
 }

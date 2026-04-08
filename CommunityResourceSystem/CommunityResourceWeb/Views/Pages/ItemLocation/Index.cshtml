@@ -1,0 +1,198 @@
+﻿@*
+    Creator: Hunter Jordan
+    Created: 2026-04-01
+    Summary: MVC Razor view for the Item Location list page.
+			 Displays all item storage locations 
+			 from the database in a row format
+    Last Updated By: Hunter Jordan
+    Last Updated: 2026-04-01
+    What Was Changed: Initial Creation
+*@
+
+@model IEnumerable<DataDomain.ItemLocationVM>
+
+@{
+	ViewData["Title"] = "Storage Locations";
+	ViewData["ActivePage"] = "Item Storage Location";
+
+	string storageType = ViewBag.StorageType;
+	string storageAvailable = ViewBag.StorageAvailable;
+	string fullFilter = ViewBag.FullFilter;
+	string statusFilter = ViewBag.StatusFilter;
+}
+
+@section Styles {
+	<style>
+		.filter-bar {
+			background: white;
+			border: 1px solid var(--crs-border);
+			border-radius: 8px;
+			padding: 14px 18px;
+			margin-bottom: 20px;
+		}
+	</style>
+}
+
+<h1>Storage Locations</h1>
+
+<p>
+	@if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
+	{
+		<a asp-action="Create">Create Storage Location</a>
+	}
+</p>
+
+@* Filter Bar *@
+<div class="filter-bar">
+	<form asp-controller="ItemLocation" asp-action="Index" method="get">
+		<div class="row g-2 align-items-end">
+
+			@* Storage Type Drop Down *@
+			<div class="col-md-3">
+				<label class="form-label fw-smibold" style="font-size:12px;">Storage Types</label>
+				<select name="storageType" class="form-select form-select-sm">
+					<option value="">All Storage Types</option>
+					@if (ViewBag.StorageTypes != null)
+					{
+						@foreach (string type in ViewBag.StorageTypes)
+						{
+							<option value="@type" selected="@(storageType == type ? "Selected" : null)">@type</option>
+						}
+					}
+				</select>
+			</div>
+
+			@* Available Storage Drop Down *@
+			<div class="col-md-2">
+				<label class="form-label fw-smibold" style="font-size:12px;">Available Storage</label>
+				<select name="storageAvailable" class="form-select form-select-sm">
+					<option value="descending" selected="@(storageAvailable == "descending" ? "selected" : null)">Descending</option>
+					<option value="ascending" selected="@(storageAvailable == "ascending" ? "selected" : null)">Ascending</option>
+				</select>
+			</div>
+
+			@* Full Drop Down *@
+			<div class="col-md-2">
+				<label class="form-label fw-smibold" style="font-size:12px;">Full</label>
+				<select name="fullFilter" class="form-select form-select-sm">
+					<option value="" selected="@(fullFilter == "all" ? "selected" : null)">All</option>
+					<option value="full" selected="@(fullFilter == "full" ? "selected" : null)">Full</option>
+					<option value="empty" selected="@(fullFilter == "empty" ? "selected" : null)">Empty</option>
+				</select>
+			</div>
+
+			@* Active Drop Down *@
+			<div class="col-md-2">
+				<label class="form-label fw-smibold" style="font-size:12px;">Active</label>
+				<select name="statusFilter" class="form-select form-select-sm">
+					<option value="" selected="@(statusFilter == "all" ? "selected" : null)">All</option>
+					<option value="active" selected="@(statusFilter == "active" ? "selected" : null)">Available Only</option>
+					<option value="deactive" selected="@(statusFilter == "deactive" ? "selected" : null)">Inactive</option>
+				</select>
+			</div>
+
+			@* Filter and Clear Buttons *@
+			<div class="col-md-2 ms-auto d-flex gap-2">
+				<button type="submit" class="btn btn-sm w-100 fw-bold"
+						style="background:#E8941A; color:white; border:none;">
+					Filter
+				</button>
+				<a asp-controller="ItemLocation" asp-action="Index"
+				   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+			</div>
+		</div>
+	</form>
+</div>
+
+@* Display number of storage locations *@
+<p style="font-size:13px; color:var(--crs-muted); margin-bottom:16px;">
+	Showing <strong>@Model.Count()</strong> storage locations
+</p>
+
+@if (Model.Any())
+{
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Storage Location ID</th>
+				<th>Storage Type</th>
+				<th>Stored Item</th>
+				<th>Storage Available</th>
+				<th>Current Weight</th>
+				<th>Max Weight</th>
+				<th>Storage Size</th>
+				<th>Full</th>
+				<th>Active</th>
+
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@* Query Results *@
+			@foreach (var item in Model)
+			{
+				<tr>
+					<td>
+						@Html.DisplayFor(modelItem => item.ItemLocationID)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.ItemLocationTypeID)
+					</td>
+					@if (!String.IsNullOrWhiteSpace(item.ItemID))
+					{
+						<td>
+							@Html.DisplayFor(modelItem => item.ItemID)
+						</td>
+					}
+					else
+					{
+						<td>
+							No Item Stored
+						</td>
+					}
+					<td>
+						@Html.DisplayFor(modelItem => item.StorageAvailable)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.CurrentWeight)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.MaxWeight)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.StorageSize)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.IsFull)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Active)
+					</td>
+					@if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
+					{
+						<td>
+							@Html.ActionLink("Edit", "Edit", new { id = item.ItemLocationID }) |
+							@Html.ActionLink("Details", "Details", new { id = item.ItemLocationID })
+						</td>
+					}
+					else
+					{
+						<td>
+							@Html.ActionLink("Details", "Details", new { id = item.ItemLocationID })
+						</td>
+					}
+				</tr>
+			}
+		</tbody>
+	</table>
+}
+else
+{
+	@* No Results *@
+	<div style="text-align:center; padding:60px 20px; color:var(--crs-muted);">
+		<i class="bi bi-book" style="font-size:40px; color:#CBD5E0; display:block; margin-bottom:10px;"></i>
+		<p class="fw-semibold mb-1">No storage locations found.</p>
+		<p style="font-size:13px;">Try adjusting your filters or search terms.</p>
+	</div>
+}
+

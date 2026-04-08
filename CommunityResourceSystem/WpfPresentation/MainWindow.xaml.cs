@@ -1746,5 +1746,34 @@ namespace WpfPresentation
             List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
             FeatureFrame.Navigate(new CreateAppointmentServicePage(providers[0].ProviderID));
         }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Temporary Location for View Appointment Services.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Replaced direct LoginPage navigate with RequireLoginThenNavigate.
+        ///                   Standardized authentication MessageBox. Removed duplicate definition.
+        /// </summary>
+        private void mnuAllAppointmentServices_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view your appointment slots.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    List<ServiceProvider> providers = new ServiceProviderManager().GetServiceProvidersByUserId(_accessToken.UserID);
+                    return new ViewAppointmentServices(providers[0]);
+                });
+                return;
+            }
+
+            FeatureFrame.Navigate(new ViewAllAppointmentServices());
+        }
     }
 }

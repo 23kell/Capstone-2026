@@ -1,0 +1,114 @@
+﻿@*
+    Creator: Hunter Jordan
+    Created: 2026-04-01
+    Summary: MVC Razor view for the perishable Location edit page.
+			 User updates content into the form and then the system will
+             try to save the new storage location into the database.
+             Also has a deactive and reactivate button
+    Last Updated By: Hunter Jordan
+    Last Updated: 2026-04-01
+    What Was Changed: Initial Creation
+*@
+
+@using DataDomain
+@model DataDomain.PerishableLocationVM
+
+@{
+	ViewData["Title"] = "Edit a Storage Location";
+	ViewData["ActivePage"] = "Perishable Storage Location";
+
+	IEnumerable<PerishableLocationType> storageTypes = ViewBag.StorageTypes;
+}
+
+<h1>Edit</h1>
+
+<h4>Perishable Location: @Model.PerishableLocationID</h4>
+<hr />
+<div class="row">
+	<div class="col-md-4">
+		<form asp-action="Edit">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+			<input asp-for="PerishableLocationID" type="hidden" class="form-control" />
+			<input asp-for="IsFull" type="hidden" class="form-control" />
+			<input asp-for="Active" type="hidden" class="form-control" />
+
+
+			@if (!String.IsNullOrWhiteSpace(Model.PerishableItemTypeID))
+			{
+				<div class="form-group">
+					<label asp-for="PerishableItemTypeID" class="control-label">Perishable Stored</label>
+					<input asp-for="PerishableItemTypeID" class="form-control" readonly />
+					<span asp-validation-for="PerishableItemTypeID" class="text-danger"></span>
+				</div>
+				<div class="form-group">
+					<label asp-for="ItemCount" class="control-label">Quantity Stored</label>
+					<input asp-for="ItemCount" class="form-control" readonly />
+					<span asp-validation-for="ItemCount" class="text-danger"></span>
+				</div>
+
+				<div class="form-group">
+					<label asp-for="ExpirationDate" class="control-label">Expiration Date</label>
+					<input asp-for="ExpirationDate" type="date" class="form-control" readonly />
+					<span asp-validation-for="ExpirationDate" class="text-danger"></span>
+				</div>
+			}		
+
+			<div class="form-group">
+				<label asp-for="PerishableLocationTypeID" class="control-label">Storage Type</label>
+				<input asp-for="PerishableLocationTypeID" class="form-control" />
+				<span asp-validation-for="PerishableLocationTypeID" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="MaxWeight" class="control-label">Max Weight</label>
+				<input asp-for="MaxWeight" class="form-control" />
+				<span asp-validation-for="MaxWeight" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="StorageSize" class="control-label">Storage Size</label>
+				<input asp-for="StorageSize" class="form-control" />
+				<span asp-validation-for="StorageSize" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<input type="submit" value="Save" class="btn btn-primary" />
+			</div>
+		</form>
+	</div>
+	<div class="row-cols-md-4">
+		@if (Model.Active)
+		{
+			<form asp-controller="PerishableLocation" asp-action="Deactivate" method="post">
+				<input type="hidden" name="id" value="@Model.PerishableLocationID" />
+
+				<button type="submit" class="btn btn-danger flex-grow-1 fw-bold"
+						style="margin:1% 0;"
+						onclick="return confirm('Deactivate this item location?')">
+					<i class="bi bi-slash-circle me-1"></i>Deactivate
+				</button>
+			</form>
+		}
+		else
+		{
+			<form asp-controller="PerishableLocation" asp-action="Reactivate" method="post">
+				<input type="hidden" name="id" value="@Model.PerishableLocationID" />
+
+				<button type="submit" class="btn flex-grow-1 fw-bold"
+						style="background:#E8941A; color:white; border:none; margin:1% 0;"
+						onclick="return confirm('Reactivate this item location?')">
+					<i class="bi bi-save me-1"></i>Reactivate
+				</button>
+			</form>
+		}
+	</div>
+</div>
+
+<div>
+	<a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

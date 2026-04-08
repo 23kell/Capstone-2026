@@ -9,8 +9,9 @@ Creator:			Hunter Jordan
 Created:			2026-01-26
 Summary:			Creation for sp_insert_item_location
 Last Updated By:	Hunter Jordan
-Last Updated:		2026-02-03
-What Was Changed:	Removed IsFull parameter
+Last Updated:		2026-04-01
+What Was Changed:	Changed Return SCOPE_IDENTITY
+					to SELECT SCOPE_IDENTITY
 <Summary>
 */
 print '' print '*** creating sp_insert_item_location ***'
@@ -27,7 +28,7 @@ AS
 			([ItemLocationTypeID],[StorageSize],[MaxWeight])
 		VALUES
 			(@ItemLocationTypeID,@StorageSize,@MaxWeight)
-		RETURN SCOPE_IDENTITY();
+		SELECT SCOPE_IDENTITY();
 	END
 GO
 
@@ -57,8 +58,9 @@ Creator:			Hunter Jordan
 Created:			2026-01-26
 Summary:			Creation for sp_insert_perishable_location
 Last Updated By:	Hunter Jordan
-Last Updated:		2026-02-03
-What Was Changed:	Removed IsFull parameter
+Last Updated:		2026-04-01
+What Was Changed:	Changed Return SCOPE_IDENTITY
+					to SELECT SCOPE_IDENTITY
 <Summary>
 */
 print '' print '*** creating sp_insert_perishable_location ***'
@@ -75,7 +77,7 @@ AS
 			([PerishableLocationTypeID],[StorageSize],[MaxWeight])
 		VALUES
 			(@PerishableLocationTypeID,@StorageSize,@MaxWeight)
-		RETURN SCOPE_IDENTITY();
+		SELECT SCOPE_IDENTITY();
 	END
 GO
 
@@ -222,6 +224,56 @@ GO
 /*
 <Summary>
 Creator:			Hunter Jordan
+Created:			2026-04-01
+Summary:			Reactivates a PerishableLocation record
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-04-01
+What Was Changed:	Initial Creation	
+</Summary>
+*/
+print '' print '*** creating sp_reactivate_perishable_location ***'
+GO
+CREATE PROCEDURE [dbo].[sp_reactivate_perishable_location]
+(
+	@PerishableLocationID		[int]
+)
+AS
+	BEGIN
+		UPDATE 	[PerishableLocation]
+		SET		[Active] = 1
+		WHERE	[PerishableLocationID] = @PerishableLocationID
+		RETURN @@ROWCOUNT
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-04-01
+Summary:			Deactivates a ItemLocation record
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-04-01
+What Was Changed:	Initial Creation
+</Summary>
+*/
+print '' print '*** creating sp_reactivate_item_location ***'
+GO
+CREATE PROCEDURE [dbo].[sp_reactivate_item_location]
+(
+	@ItemLocationID		[int]
+)
+AS
+	BEGIN
+		UPDATE 	[ItemLocation]
+		SET		[Active] = 1
+		WHERE	[ItemLocationID] = @ItemLocationID
+		RETURN @@ROWCOUNT
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
 Created:			2026-02-08
 Summary:			Selects all records of ItemLocations with all fields
 Last Updated By:	Hunter Jordan
@@ -337,10 +389,11 @@ GO
 Creator:			Hunter Jordan
 Created:			2026-02-16
 Summary:			Returns fields used to display a 
-					card about an AppointmentService
+					card about an AppointmentService with pagination
+					for a specific provider
 Last Updated By:	Hunter Jordan
-Last Updated:		2026-02-16
-What Was Changed:	Initial Creation
+Last Updated:		2026-03-31
+What Was Changed:	Added ProviderID to the select statement
 </Summary>
 */
 print '' print '*** creating sp_select_appointment_service_by_provider_paginated ***'
@@ -357,6 +410,7 @@ AS
 	BEGIN	
 		SELECT	/*AppointmentServiceVM Fields*/
 				[AppointmentService].[AppointmentSlotID],
+				[AppointmentService].[ProviderID],
 				[AppointmentService].[ServiceName],
 				[ServiceProvider].[OrganizationName],
 				[AppointmentService].[ServiceDescription],
@@ -779,6 +833,129 @@ AS
 			AND	[Active] = 0;
 			
 		RETURN @@ROWCOUNT;
+	END
+GO
+
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-03-23
+Summary:			Returns fields used to display a 
+					card about an AppointmentService with pagination
+					for all providers
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-03-31
+What Was Changed:	Added ProviderID to the select statement
+</Summary>
+*/
+print '' print '*** creating sp_select_appointment_services_paginated ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_appointment_services_paginated]
+(
+	@Status				[nvarchar](50) = NULL,
+	@ServiceType		[nvarchar](100) = NULL,
+	@PageNumber			[int] = 1,
+	@PageSize			[int] = 20
+)
+AS
+	BEGIN	
+		SELECT	/*AppointmentServiceVM Fields*/
+				[AppointmentService].[AppointmentSlotID],
+				[AppointmentService].[ProviderID],
+				[AppointmentService].[ServiceName],
+				[ServiceProvider].[OrganizationName],
+				[AppointmentService].[ServiceDescription],
+				[AppointmentService].[SlotDate],
+				[AppointmentService].[SlotTime],
+				[AppointmentService].[StreetAddress],
+				[AppointmentService].[City],
+				[AppointmentService].[State],
+				[AppointmentService].[ZipCode],
+				[AppointmentService].[DurationMinutes],
+				[AppointmentService].[Status],
+				[AppointmentService].[Active],
+				
+				/*PaginatedList Components*/
+				COUNT([AppointmentSlotID]) OVER() AS TotalCount,
+				@PageNumber AS PageNumber, 
+				@PageSize AS PageSize,
+				CEILING(1.0 *  COUNT([AppointmentSlotID]) OVER() / @PageSize) AS TotalPages
+				
+		FROM	[AppointmentService] JOIN [ServiceProvider] 
+					ON [AppointmentService].[ProviderID] = [ServiceProvider].[ProviderID]
+		WHERE	(@Status IS NULL OR [Status] = @Status)
+			AND (@ServiceType IS NULL OR [AppointmentService].[ServiceType] = @ServiceType)
+			
+		/*Pagination*/
+		ORDER BY [SlotDate] DESC
+		OFFSET	@PageSize * (@PageNumber - 1) ROWS
+		FETCH NEXT @PageSize ROWS ONLY;
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-04-01
+Summary:			Returns fields from the ItemLocation
+					table where the ids match
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-04-01
+What Was Changed:	Inital Creation
+</Summary>
+*/
+print '' print '*** creating sp_select_item_location_by_id ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_item_location_by_id]
+(
+	@ItemLocationID		[int]
+)
+AS
+	BEGIN
+			SELECT	[ItemLocation].[ItemLocationID],[ItemLocation].[ItemLocationTypeID],
+					[ItemLocation].[IsFull],[ItemLocation].[StorageSize],
+					[ItemLocation].[MaxWeight],[ItemLocation].[Active],
+					
+					[Item].[ItemID],[Item].[Weight],[Item].[QtyOnHand]
+					
+			FROM	[ItemLocation] LEFT JOIN [Item] ON [ItemLocation].[ItemLocationID] =  [Item].[ItemLocationID]
+			WHERE	[ItemLocation].[ItemLocationID] = @ItemLocationID
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-04-01
+Summary:			Returns fields from the PerishableLocation
+					table where the ids match
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-04-01
+What Was Changed:	Inital Creation
+</Summary>
+*/
+print '' print '*** creating sp_select_perishable_location_by_id ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_perishable_location_by_id]
+(
+	@PerishableLocationID		[int]
+)
+AS
+	BEGIN
+			SELECT	[PerishableLocation].[PerishableLocationID],[PerishableLocation].[PerishableLocationTypeID],
+					[PerishableLocation].[IsFull],[PerishableLocation].[MaxWeight],
+					[PerishableLocation].[StorageSize],[PerishableLocation].[Active],
+					
+					[PerishableBatch].[PerishableItemTypeID],[PerishableBatch].[ItemCount],
+					[PerishableBatch].[Weight],[PerishableBatch].[ExpirationDate],
+					
+					[TempLog].[Temperature]
+					
+			FROM	[PerishableLocation] LEFT JOIN [PerishableBatch] ON 
+							[PerishableLocation].[PerishableLocationID] = [PerishableBatch].[PerishableLocationID]
+				LEFT JOIN [TempLog] ON [PerishableBatch].[PerishableLocationID] = [TempLog].[PerishableLocationID]
+			WHERE	[PerishableLocation].[PerishableLocationID] = @PerishableLocationID
 	END
 GO
 

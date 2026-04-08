@@ -57,6 +57,11 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IUserManager, UserManager>();
             builder.Services.AddScoped<IServiceProviderManager, ServiceProviderManager>();
             builder.Services.AddScoped<IWalkInPeriodManager, WalkInPeriodManager>();
+            builder.Services.AddScoped<IAppointmentServiceManager, AppointmentServiceManager>();
+            builder.Services.AddScoped<IItemLocationManager, ItemLocationManager>();
+            builder.Services.AddScoped<IItemLocationTypeManager, ItemLocationTypeManager>();
+            builder.Services.AddScoped<IPerishableLocationManager, PerishableLocationManager>();
+            builder.Services.AddScoped<IPerishableLocationTypeManager, PerishableLocationTypeManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();

@@ -11,8 +11,9 @@ namespace LogicLayerTests;
 /// Created: 2026-01-26
 /// Summary: Test methods for the PerishableLocationManager class
 /// Last Updated By: Hunter Jordan
-/// Last Updated: 2026-01-26
-/// What Was Changed: Initial Creation
+/// Last Updated: 2026-04-01
+/// What Was Changed: Added tests for ReactivatePerishableLocation and
+///                   GetPerishableLocationVMbyID
 /// </summary>
 [TestClass]
 public class PerishableLocationManagerTests
@@ -488,5 +489,105 @@ public class PerishableLocationManagerTests
 
         // assert
         Assert.AreEqual(count, actual.Count);
+    }
+
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-04-01
+    /// Summary: Tests if ReactivatePerishableLocation returns
+    /// true with a valid perishableLocationID
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-02-03
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void TestReactivatePerishableLocationReturnsTrueWithValidID()
+    {
+        // arrange
+        const int perishableLocationID = 3;
+        const bool expected = true;
+        bool actual = false;
+
+        // act
+        actual = _perishableLocationManager.ReactivatePerishableLocation(perishableLocationID);
+
+        // assert
+        Assert.AreEqual(expected, actual);
+    }
+
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-04-01
+    /// Summary: Tests if ReactivatePerishableLocation returns
+    /// false with a invalid perishableLocationID
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void TestReactivatePerishableLocationReturnsFalseWithInvalidID()
+    {
+        // arrange
+        const int perishableLocationID = 999;
+        const bool expected = false;
+        bool actual = true;
+
+        // act
+        actual = _perishableLocationManager.ReactivatePerishableLocation(perishableLocationID);
+
+        // assert
+        Assert.AreEqual(expected, actual);
+    }
+
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-04-01
+    /// Summary: Tests if GetPerishableLocationVMbyID returns
+    /// an PerishableLocationVM with a valid id
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void TestGetPerishableLocationVMbyIDReturnsLocationWithValidID()
+    {
+        // arrange
+        const int perishableLocationID = 1;
+        const string expectedType = "Perishable Type 1";
+        const decimal expectedWeight = 100;
+        const decimal expectedStorage = 100;
+        PerishableLocationVM actual = null;
+
+        // act
+        actual = _perishableLocationManager.GetPerishableLocationVMbyID(perishableLocationID);
+
+        // assert
+        Assert.AreEqual(expectedType, actual.PerishableLocationTypeID);
+        Assert.AreEqual(expectedWeight, actual.MaxWeight);
+        Assert.AreEqual(expectedStorage, actual.StorageSize);
+    }
+
+    /// <summary>
+    /// Creator: Hunter Jordan
+    /// Created: 2026-04-01
+    /// Summary: Tests if GetPerishableLocationVMbyID throws
+    /// an ApplicationException with an invalid id
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ApplicationException))]
+    public void TestGetPerishableLocationVMbyIDThrowsApplicationExceptionWithInvalidID()
+    {
+        // arrange
+        const int perishableLocationID = 999;
+        PerishableLocationVM actual = null;
+
+        // act
+        actual = _perishableLocationManager.GetPerishableLocationVMbyID(perishableLocationID);
+
+        // assert
+        // do nothing
     }
 }
