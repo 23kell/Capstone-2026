@@ -497,20 +497,6 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Mohmed Ahmed
         /// Created: 03/02/2026
-        /// Summary: This method handles the View Request button click – navigates to the request details page.
-        /// Last Updated By: Mohmed Ahmed
-        /// Last Updated: 03/02/2026
-        /// Changes: btnViewRequest_Click Initial creation.
-        /// </summary>
-        private void btnViewRequest_Click(object sender, RoutedEventArgs e)
-        {
-            // Navigate to request details page (if exists)
-            MessageBox.Show($"View Request #{_currentShipment.DonationRequestID} details - Not implemented.", "Info",
-                            MessageBoxButton.OK, MessageBoxImage.Information);
-        }
-        /// <summary>
-        /// Creator: Mohmed Ahmed
-        /// Created: 03/02/2026
         /// Summary: This method navigates back to the previous page.
         /// Last Updated By: Mohmed Ahmed
         /// Last Updated: 03/02/2026

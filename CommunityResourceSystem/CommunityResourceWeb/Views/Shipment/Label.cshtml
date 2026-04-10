@@ -1,0 +1,317 @@
+@*
+    Creator:        Mohmed Ahmed
+    Created:        04/08/2026
+    Summary:        MVC Razor view for shipment label print using ShipmentDetailViewModel.
+    Last Updated By: Mohmed Ahmed
+    Last Updated:    04/08/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.ShipmentLabelViewModel
+@{
+    ViewData["Title"] = $"Shipping Label - Shipment #{Model.ShipmentID}";
+    Layout = null; 
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 11pt;
+            line-height: 1.3;
+            color: #333;
+            background: #fff;
+            padding: 10px;
+        }
+
+        .print-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 15px;
+            border: 2px solid #333;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #4A90A4;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 16pt;
+            color: #4A90A4;
+            margin-bottom: 3px;
+        }
+
+        .header h2 {
+            font-size: 12pt;
+            font-weight: normal;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .header .generated-date {
+            font-size: 10pt;
+            color: #999;
+        }
+
+        .label-section {
+            margin-bottom: 12px;
+        }
+
+        .section-header {
+            font-size: 10pt;
+            font-weight: bold;
+            color: #4A90A4;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 3px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 4px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            width: 150px;
+            color: #555;
+        }
+
+        .info-value {
+            flex: 1;
+        }
+
+        .from-section {
+            background: #f5f5f5;
+            padding: 10px;
+            border-left: 4px solid #4A90A4;
+        }
+
+        .to-section {
+            background: #e8f4f8;
+            padding: 10px;
+            border-left: 4px solid #4A90A4;
+        }
+
+        .to-section .address {
+            font-size: 12pt;
+            line-height: 1.4;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10pt;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .signature-section {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .signature-line {
+            display: flex;
+            align-items: flex-end;
+            margin-top: 15px;
+        }
+
+        .signature-label {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .signature-box {
+            flex: 1;
+            border-bottom: 1px solid #333;
+            height: 25px;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: #4A90A4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11pt;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .print-button:hover {
+            background: #3a7a8c;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11pt;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: #5a6268;
+        }
+
+        /* Print styles */
+        @@media print {
+            body {
+                padding: 0;
+            }
+
+            .print-container {
+                border: none;
+                padding: 0;
+                max-width: none;
+            }
+
+            .print-button,
+            .back-button {
+                display: none;
+            }
+
+            .header {
+                border-bottom: 2px solid #333;
+            }
+
+            .section-header {
+                color: #333;
+                border-bottom: 1px solid #999;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="@Url.Action("Details", new { id = Model.ShipmentID })" class="back-button">← Back</a>
+    <button class="print-button" onclick="window.print()">🖨️ Print Label</button>
+
+    <div class="print-container">
+        <div class="header">
+            <h1>COMMUNITY SUPPORT SHIPPING SYSTEM</h1>
+            <h2>Shipping Label</h2>
+            <div class="generated-date">Generated: @Model.GeneratedDate.ToString("g")</div>
+        </div>
+
+        <div class="label-section">
+            <div class="section-header">Shipment Summary</div>
+            <div class="info-row">
+                <span class="info-label">Shipment ID:</span>
+                <span class="info-value">#@Model.ShipmentID</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Status:</span>
+                <span class="info-value">
+                    <span class="status-badge @(Model.Status == "Active" ? "status-active" : "status-inactive")">
+                        @Model.Status
+                    </span>
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Shipper:</span>
+                <span class="info-value">@Model.ShipperName</span>
+            </div>
+        </div>
+
+        <div class="label-section from-section">
+            <div class="section-header">FROM</div>
+            <p><strong>Community Support Organization</strong></p>
+        </div>
+
+        <div class="label-section to-section">
+            <div class="section-header">TO (DESTINATION)</div>
+            <p class="address">
+                <strong>@Model.RequesterFullName</strong><br />
+                @Model.StreetAddress<br />
+                @Model.City, @Model.State @Model.ZipCode
+            </p>
+        </div>
+
+        <div class="label-section">
+            <div class="section-header">Shipment Details</div>
+            <div class="details-grid">
+                <div class="info-row">
+                    <span class="info-label">Send Out:</span>
+                    <span class="info-value">@(Model.SendOutTime?.ToString("g") ?? "N/A")</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Received:</span>
+                    <span class="info-value">@(Model.ReceivedTime?.ToString("g") ?? "N/A")</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Temperature:</span>
+                    <span class="info-value">@Model.FormattedTemperature</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="label-section">
+            <div class="section-header">Instructions</div>
+            <p>@(string.IsNullOrWhiteSpace(Model.Instructions) ? "None" : Model.Instructions)</p>
+        </div>
+
+        <div class="signature-section">
+            <div class="section-header">Acknowledgment</div>
+            <p>By signing below, I confirm receipt of this shipment in the condition described above.</p>
+            <div class="signature-line">
+                <span class="signature-label">Signature:</span>
+                <div class="signature-box"></div>
+            </div>
+            <div class="info-row" style="margin-top: 15px;">
+                <span class="info-label">Date Received:</span>
+                <span class="info-value">_______________________</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-focus print button for keyboard users
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.print-button').focus();
+        });
+    </script>
+</body>
+</html>
