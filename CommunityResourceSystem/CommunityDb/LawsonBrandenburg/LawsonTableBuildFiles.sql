@@ -236,8 +236,8 @@ INSERT INTO [dbo].[Meeting]
 	[Notes]
 )
 VALUES
-	('Example Name','AA', 'Example Description','Example address', 'Once', '12:00:00', '13:00:00', 'Monday', 1, 'Veteran only', 100000, 'Example Note'),
-	('Example Name','AA', 'Example Description','Example address', 'Once', '15:00:00', '16:00:00', 'Monday', 1, 'None', 100001, 'Example Note')
+	('Example Name','AA', 'Example Description','Example address', 'Once', '12:00:00', '13:00:00', '2026/12/08', 1, 'Veteran only', 100000, 'Example Note'),
+	('Example Name','AA', 'Example Description','Example address', 'Once', '15:00:00', '16:00:00', '2026/08/15', 1, 'None', 100001, 'Example Note')
 GO
 
 print '' print '*** inserting sample RestrictionType records'
