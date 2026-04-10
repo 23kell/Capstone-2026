@@ -81,11 +81,11 @@ Created:
 Summary:
 	The stored procedure for getting a specific meeting by its ID.
 
-Last Updated By: Lawson Brandenburg
+Last Updated By: Cooper Wilson
 
 Last Updated:
-2/8/2026
-
+4/10/2026
+Summary: Now retrieving CreatedAt, UpdatedAt, and Active as well
 <Summary>
  */
 print '' print '*** making sp_select_a_meeting_by_id'
@@ -95,7 +95,10 @@ CREATE PROCEDURE [dbo].[sp_select_a_meeting_by_id] (
 )
 AS 
 BEGIN
-	SELECT [MeetingID], [MeetingName], [MeetingDescription],[MeetingAddress], [MeetingFrequency], [StartTime], [EndTime], [MeetingDay], [MaxCapacity], [Limitation], [MeetingSponsorID], [Notes], [MeetingType]
+	SELECT [MeetingID]		   , [MeetingName]		   , [MeetingDescription]		   , [MeetingAddress]		   , [MeetingFrequency]		   , [StartTime]		   , [EndTime]		   , [MeetingDay]		   , [MaxCapacity]		   , [Limitation]		   , [MeetingSponsorID]		   , [Notes]		   , [MeetingType]
+		   , [CreatedAt]
+		   , [UpdatedAt]
+		   , [Active]
 	FROM [Meeting]
 	WHERE [MeetingID] = @MeetingID
 END
