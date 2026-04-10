@@ -16,9 +16,9 @@ GO
 <summary>
 Creator: 			Emilia Keller
 Created: 			01/28/2026     
-Summary: 			Insert a service list to the db
+Summary: 			Insert a service list table to the db
 Last Updated By: 	Emilia Keller
-Last Updated: 		01/31/2026
+Last Updated: 		01/28/2026
 What Was Changed: 	Initial Creation
 </summary>
 */
