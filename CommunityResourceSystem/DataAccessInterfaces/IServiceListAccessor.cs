@@ -68,6 +68,7 @@ namespace DataAccessInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<ServiceListVM> SelectActiveServiceListsForFilter(bool active = true, bool location = false);
+        
         /// <summary>
         /// Creator: Emilia Keller
         /// Created: 02/03/2026     

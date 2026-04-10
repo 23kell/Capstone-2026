@@ -34,9 +34,9 @@ namespace LogicLayer
         /// Creator: Emilia Keller
         /// Created: 01/28/2026     
         /// Summary: Adds servicelist method sending to data access
-        /// Last Updated By: Emilia Keller
-        /// Last Updated: 01/28/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/10/2026
+        /// What Was Changed: Added messages to thrown exceptions
         /// </summary>
         public bool AddServiceList(ServiceList serviceList)
         {
@@ -50,7 +50,7 @@ namespace LogicLayer
             catch (Exception ex)
             {
 
-                throw ex;
+                throw new ApplicationException("Unable to add service.", ex);
             }
 
             return result;
@@ -77,7 +77,7 @@ namespace LogicLayer
             catch (Exception ex)
             {
 
-                throw ex;
+                throw new ApplicationException("Unable to edit service.", ex);
             }
 
             return result;
@@ -102,7 +102,7 @@ namespace LogicLayer
             catch (Exception ex)
             {
 
-                throw ex;
+                throw new ApplicationException("Data not available", ex);
             }
 
             return serviceListVMs;
@@ -127,7 +127,7 @@ namespace LogicLayer
             catch (Exception ex)
             {
 
-                throw ex;
+                throw new ApplicationException("Data not available", ex);
             }
 
             return serviceListVMs;
@@ -151,7 +151,7 @@ namespace LogicLayer
             catch (Exception ex)
             {
 
-                throw ex;
+                throw new ApplicationException("Data not available", ex);
             }
 
             return serviceListVM;
@@ -175,7 +175,7 @@ namespace LogicLayer
             }
             catch (Exception ex)
             {
-                throw ex;
+                throw new ApplicationException("Data not available", ex);
             }
 
             return result;
