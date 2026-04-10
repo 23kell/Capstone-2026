@@ -1,6 +1,7 @@
 ﻿using Azure.Core;
 using DataDomain;
 using LogicLayer;
+using LogicLayerInterfaces;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -30,12 +31,9 @@ namespace WpfPresentation.Pages
     /// </summary>
     public partial class ViewAllCourses : Page
     {
-        private List<Course> _courses;
-        private CourseManager _courseManager;
-        private ObservableCollection<Course> _coursesObservable;
-        //private List<CourseDisplayItems> _allCourses;
-        private List<Course> _filteredCourses;
-        private List<string> _serviceProviderIDs;
+        private List<CourseVM> _courses;
+        private ICourseManager _courseManager;
+        private List<CourseVM> _filteredCourses;
         private string _currentUserId;
 
         /// <summary>
@@ -67,13 +65,21 @@ namespace WpfPresentation.Pages
             _courseManager = new CourseManager();
             try
             {
-                _courses = _courseManager.GetAllCourses();
+                _courses = _courseManager.GetAllCoursesVM();
 
                 _filteredCourses = _courses;
+
+
+                if (_courses.Count <= 0)
+                {
+                    MessageBox.Show("No Courses Found");
+                    return;
+                }
 
                 PopulateServiceProviders();
                 PopulateCourseCategories();
                 DisplayData();
+
             }
             catch (Exception ex)
             {
@@ -89,25 +95,9 @@ namespace WpfPresentation.Pages
                 }
             }
 
-            if (_courses.Count <= 0)
-            {
-                MessageBox.Show("No Courses Found");
-                return;
-            }
 
             txtSearchCourses.Focus();
 
-            // got rid of DisplayItem
-            //_allCourses = _courses.Select(c => new CourseDisplayItems
-            //{
-            //    CourseID = c.CourseID,
-            //    ServiceProviderID = c.ServiceProviderID,
-            //    CourseName = c.CourseName,
-            //    CourseCategory = c.CourseCategory,
-            //    CourseCredits = c.CourseCredits,
-            //    CourseDescription = c.CourseDescription,
-            //    CourseSyllabus = c.CourseSyllabus
-            //}).ToList();
         }
 
         /// <summary>
@@ -122,7 +112,7 @@ namespace WpfPresentation.Pages
         {
             grdCourseData.ItemsSource = _filteredCourses;
 
-            DataContext = new Course();
+            DataContext = new CourseVM();
         }
 
 
@@ -137,16 +127,16 @@ namespace WpfPresentation.Pages
         private void PopulateServiceProviders()
         {
 
-            var serviceProviderIDs = _courses.Select(c => c.ServiceProviderID).Distinct().ToList();
+            var organizaationList = _courses.Select(c => c.Organization).Distinct().ToList();
 
             // convert to provider name or company?
 
             cmbServiceProviderFilter.Items.Clear();
             cmbServiceProviderFilter.Items.Add(new ComboBoxItem
             { Content = "All Service Providers", IsSelected = true });
-            foreach (var serviceProvider in serviceProviderIDs)
+            foreach (var org in organizaationList)
             {
-                cmbServiceProviderFilter.Items.Add(new ComboBoxItem { Content = serviceProvider });
+                cmbServiceProviderFilter.Items.Add(new ComboBoxItem { Content = org });
             }
         }
 
@@ -176,36 +166,39 @@ namespace WpfPresentation.Pages
         /// Created: 2026-02-22
         /// Summary: Applies the selected filters for the list of courses
         /// Last Updated By: Cameron Bredberg
-        /// Last Updated: 2026-02-22
-        /// What Was Changed: changed _filteredCourses to _courses so using original list
+        /// Last Updated: 2026-04-03
+        /// What Was Changed: added temp variable filteredCourses to handle chained filter
         /// </summary>
         private void ApplyFilters()
         {
+            // start from the full list
+            IEnumerable<CourseVM> filteredCourses = _courses;
+
             // apply search function
             string searchText = txtSearchCourses.Text.Trim().ToLower();
             if (!string.IsNullOrEmpty(searchText)
                         && searchText != "search")
             {
-                _filteredCourses = _courses.Where(c =>
+                filteredCourses = filteredCourses.Where(c =>
                                     c.CourseName.ToLower().Contains(searchText) ||
+                                    c.Organization.ToLower().Contains(searchText) ||
                                     c.CourseCategory.ToLower().Contains(searchText) ||
                                     c.CourseDescription.ToLower().Contains(searchText) ||
-                                    c.CourseSyllabus.ToLower().Contains(searchText)
-                                    ).ToList();
+                                    c.CourseSyllabus.ToLower().Contains(searchText));
             }
 
             // Service Provider ID filter
             if (cmbServiceProviderFilter.SelectedIndex > 0)
             {
-                string serviceProviderID = ((ComboBoxItem)cmbServiceProviderFilter.SelectedItem).Content.ToString();
-                _filteredCourses = _courses.Where(c => c.ServiceProviderID == serviceProviderID).ToList();
+                string organization = ((ComboBoxItem)cmbServiceProviderFilter.SelectedItem).Content.ToString();
+                filteredCourses = filteredCourses.Where(c => c.Organization == organization);
             }
 
             // Course Category Filter
             if (cmbCourseCategoryFilter.SelectedIndex > 0)
             {
                 string category = ((ComboBoxItem)cmbCourseCategoryFilter.SelectedItem).Content.ToString();
-                _filteredCourses = _courses.Where(c => c.CourseCategory == category).ToList();
+                filteredCourses = filteredCourses.Where(c => c.CourseCategory == category);
             }
 
             // Status Filter
@@ -213,8 +206,11 @@ namespace WpfPresentation.Pages
             {
                 string status = ((ComboBoxItem)cmbStatusFilter.SelectedItem).Content.ToString();
                 bool activeFilter = status == "Active Only";
-                _filteredCourses = _courses.Where(p => p.Active == activeFilter).ToList();
+                filteredCourses = filteredCourses.Where(p => p.Active == activeFilter);
             }
+
+            // assign the final filtered result
+            _filteredCourses = filteredCourses.ToList();
 
             DisplayData();
 
@@ -283,10 +279,9 @@ namespace WpfPresentation.Pages
 
             if (grdCourseData.SelectedItems.Count > 0)
             {
-                var course = (Course)grdCourseData.SelectedItems[0];
+                var course = (CourseVM)grdCourseData.SelectedItems[0];
                 NavigationService.Navigate(new ViewCourseDetails(_currentUserId, course));
             }
-
 
         }
 
@@ -344,7 +339,7 @@ namespace WpfPresentation.Pages
             cmbStatusFilter.SelectedIndex = 0;
 
             // Need to refresh the list
-            LoadCourseData();
+            ApplyFilters();
         }
 
         /// <summary>
@@ -401,42 +396,22 @@ namespace WpfPresentation.Pages
         {
             if (grdCourseData.Columns.Count > 5)
             {
-                grdCourseData.Columns.RemoveAt(9);
-                grdCourseData.Columns.RemoveAt(8);
-                grdCourseData.Columns.RemoveAt(7);
+                grdCourseData.Columns.RemoveAt(6);
+                grdCourseData.Columns.RemoveAt(6);
+                grdCourseData.Columns.RemoveAt(6);
+                grdCourseData.Columns.RemoveAt(6);
                 grdCourseData.Columns.RemoveAt(1);
-                grdCourseData.Columns.RemoveAt(0);
+                grdCourseData.Columns.RemoveAt(1);
             }
 
-            grdCourseData.Columns[0].Header = "Name";
-            grdCourseData.Columns[1].Header = "Category";
-            grdCourseData.Columns[2].Header = "Credits";
-            grdCourseData.Columns[3].Header = "Description";
-            grdCourseData.Columns[4].Header = "Syllabus";
+            grdCourseData.Columns[0].Header = "Organization";
+            grdCourseData.Columns[1].Header = "Name";
+            grdCourseData.Columns[2].Header = "Category";
+            grdCourseData.Columns[3].Header = "Credits";
+            grdCourseData.Columns[4].Header = "Active";
+
 
         }
 
     }
 }
-
-
-
-    // =========== OBSOLETE =========
-    ///// <summary>
-    ///// Creator: Cameron Bredberg
-    ///// Created: 2026-02-04
-    ///// Summary: A public class of displayable course items
-    ///// Last Updated By: Cameron Bredberg
-    ///// Last Updated: 2026-02-22
-    ///// What Was Changed: Got rid of this
-    ///// </summary>
-    //public class CourseDisplayItems()
-    //{
-    //    public int CourseID { get; set; }
-    //    public string ServiceProviderID { get; set; }
-    //    public string CourseName { get; set; }
-    //    public string CourseCategory { get; set; }
-    //    public int CourseCredits { get; set; }
-    //    public string CourseDescription { get; set; }
-    //    public string CourseSyllabus { get; set; }
-    //}

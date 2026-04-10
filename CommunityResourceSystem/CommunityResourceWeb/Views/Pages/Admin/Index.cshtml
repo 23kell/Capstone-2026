@@ -1,0 +1,257 @@
+﻿@*
+   ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/26/2026
+   Summary:        Admin Panel hub page. Displays card-style navigation buttons
+                   organized into the same six categories as AdminPanelPage.xaml:
+                   User Management, Service Providers, Donations & Support,
+                   Programs & Scheduling, Inventory & Facilities, and
+                   Communications. Only accessible to users with the "Admin" role
+                   (enforced by AdminController [Authorize(Roles = "Admin")]).
+                   Mirrors the WPF AdminPanelPage.xaml layout and card structure.
+   Last Updated By: Edward McKeown
+   Last Updated:   03/26/2026
+   What Was Changed: Initial Creation.
+   ============================================================================
+*@
+
+@{
+    ViewData["Title"] = "Admin Panel";
+    ViewData["ActivePage"] = "Admin";
+    var adminName = ViewData["AdminDisplayName"]?.ToString() ?? "Administrator";
+}
+
+<style>
+    /* ── Admin panel layout ─────────────────────────────────────── */
+    .admin-header {
+        background: #2C3E50;
+        color: #fff;
+        padding: 1rem 1.4rem .9rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .admin-header h1 {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .admin-header .admin-badge {
+            background: #4A90A4;
+            color: #fff;
+            font-size: .78rem;
+            font-weight: 600;
+            padding: .35rem .75rem;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+    /* ── Section headings ───────────────────────────────────────── */
+    .section-heading {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #2C5F6F;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        margin: 1.4rem 0 .75rem;
+        padding-bottom: .35rem;
+        border-bottom: 2px solid #D1ECF1;
+    }
+
+    /* ── Admin cards ────────────────────────────────────────────── */
+    .admin-card {
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border: 1px solid #dde3e8;
+        border-radius: 8px;
+        padding: 1.1rem 1.1rem 1rem;
+        width: 210px;
+        min-height: 110px;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        transition: border-color .15s, box-shadow .15s, transform .12s;
+        margin: 0 .75rem .75rem 0;
+    }
+
+        .admin-card:hover {
+            border-color: #4A90A4;
+            box-shadow: 0 4px 14px rgba(74, 144, 164, .18);
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .admin-card .card-icon-title {
+            font-size: .9rem;
+            font-weight: 700;
+            color: #4A90A4;
+            margin-bottom: .5rem;
+        }
+
+        .admin-card .card-desc {
+            font-size: .8rem;
+            color: #555;
+            line-height: 1.45;
+            flex: 1;
+        }
+
+    .card-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: .25rem;
+    }
+</style>
+
+<!-- ── Header ───────────────────────────────────────────────────────────── -->
+<div class="admin-header">
+    <h1><i class="bi bi-shield-lock me-2"></i>Admin Panel</h1>
+    <span class="admin-badge">
+        <i class="bi bi-person-check me-1"></i>@adminName (Admin)
+    </span>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- USER MANAGEMENT                                                          -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="section-heading">👥 User Management</div>
+<div class="card-row">
+
+    <a asp-controller="Admin" asp-action="Users" class="admin-card">
+        <div class="card-icon-title">👥 Manage Users</div>
+        <div class="card-desc">View, search, and manage all user accounts in the system.</div>
+    </a>
+
+    <a asp-controller="Admin" asp-action="Bans" class="admin-card">
+        <div class="card-icon-title">🚫 Manage Bans</div>
+        <div class="card-desc">View, add, and lift user bans and restrictions.</div>
+    </a>
+
+    <a asp-controller="Role" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">🛡️ System Roles</div>
+        <div class="card-desc">View and manage role definitions in the system.</div>
+    </a>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- SERVICE PROVIDERS                                                        -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="section-heading">🏢 Service Providers</div>
+<div class="card-row">
+
+    <a asp-controller="ServiceProvider" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">🏢 View All Providers</div>
+        <div class="card-desc">Browse and search all service providers in the system.</div>
+    </a>
+
+    <a asp-controller="ServiceProvider" asp-action="Create" class="admin-card">
+        <div class="card-icon-title">➕ Create Provider</div>
+        <div class="card-desc">Register a new service provider account.</div>
+    </a>
+
+    <a asp-controller="ServiceArea" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">📍 Service Areas</div>
+        <div class="card-desc">View and manage service area definitions.</div>
+    </a>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- DONATIONS & SUPPORT                                                      -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="section-heading">💝 Donations &amp; Support</div>
+<div class="card-row">
+
+    <a asp-controller="Donation" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">💝 Manage Donations</div>
+        <div class="card-desc">View and manage donation records.</div>
+    </a>
+
+    <a asp-controller="Donation" asp-action="WhereToDonate" class="admin-card">
+        <div class="card-icon-title">📦 Where to Donate</div>
+        <div class="card-desc">View donation drop-off locations and guidelines.</div>
+    </a>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PROGRAMS & SCHEDULING                                                    -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="section-heading">📅 Programs &amp; Scheduling</div>
+<div class="card-row">
+
+    <a asp-controller="Course" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">📚 View Courses</div>
+        <div class="card-desc">Browse and manage all courses in the system.</div>
+    </a>
+
+    <a asp-controller="Meeting" asp-action="Create" class="admin-card">
+        <div class="card-icon-title">📅 Create Meeting</div>
+        <div class="card-desc">Schedule a new meeting or event.</div>
+    </a>
+
+    <a asp-controller="Meeting" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">🔍 View Meetings</div>
+        <div class="card-desc">View details on all scheduled meetings.</div>
+    </a>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- INVENTORY & FACILITIES                                                   -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="section-heading">📦 Inventory &amp; Facilities</div>
+<div class="card-row">
+
+    <a asp-controller="ItemLocation" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">📦 Item Locations</div>
+        <div class="card-desc">View and manage item storage locations.</div>
+    </a>
+
+    <a asp-controller="PerishableLocation" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">🧊 Perishable Locations</div>
+        <div class="card-desc">View and manage perishable storage locations.</div>
+    </a>
+
+    <a asp-controller="Vehicle" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">🚐 Vehicles</div>
+        <div class="card-desc">View and manage fleet vehicles.</div>
+    </a>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- COMMUNICATIONS                                                           -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="section-heading">📢 Communications</div>
+<div class="card-row">
+
+    <a asp-controller="Announcement" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">📢 Announcements</div>
+        <div class="card-desc">Create and manage system announcements.</div>
+    </a>
+
+    <a asp-controller="ResourceUpdate" asp-action="Index" class="admin-card">
+        <div class="card-icon-title">📰 Resource Updates</div>
+        <div class="card-desc">Post and manage resource update notices.</div>
+    </a>
+
+</div>
+
+<!-- ── Footer divider ────────────────────────────────────────────────────── -->
+<div class="mt-4 pt-3 border-top d-flex gap-3 align-items-center">
+    <a asp-controller="Admin" asp-action="About"
+       class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-info-circle me-1"></i>About CRS System
+    </a>
+    <small class="text-muted">
+        Community Resource Support System &mdash; Administration
+    </small>
+</div>

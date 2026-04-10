@@ -1,0 +1,206 @@
+﻿@* ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/20/2026
+   Summary:        System Role list page combining:
+                   CRS-SYS-64: Filter Applications by Role and Status
+                   CRS-SYS-80: Filter List of User Roles
+                   CRS-SYS-81: Search List of User Roles
+                   Admin-gated. Card grid with keyword search, IsAdmin filter,
+                   and active status filter.
+   Last Updated By: Edward McKeown
+   Last Updated:   03/20/2026
+   What Was Changed: Initial Creation.
+   ============================================================================ *@
+
+@model CommunityResourceWeb.Models.RoleListViewModel
+@{
+    ViewData["Title"] = "System Roles";
+    ViewData["ActivePage"] = "Roles";
+}
+
+<style>
+    .role-header {
+        background: #4A90A4;
+        color: #fff;
+        padding: 1rem 1.25rem .85rem;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
+    }
+
+        .role-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 2px;
+        }
+
+    .role-filter-bar {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: .65rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+        .role-filter-bar .form-select,
+        .role-filter-bar .form-control {
+            font-size: .85rem;
+            height: 34px;
+        }
+
+    .role-card {
+        border: 1.5px solid #ddd;
+        border-radius: 8px;
+        padding: 1rem;
+        background: #fff;
+        height: 100%;
+        transition: border-color .15s,box-shadow .15s;
+    }
+
+        .role-card:hover {
+            border-color: #4A90A4;
+            box-shadow: 0 2px 8px rgba(74,144,164,.15);
+        }
+
+    .role-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #2C3E50;
+        margin-bottom: 4px;
+    }
+
+    .role-desc {
+        font-size: .82rem;
+        color: #555;
+        margin-bottom: .6rem;
+    }
+</style>
+
+<div class="role-header">
+    <h2><i class="bi bi-shield-check me-2"></i>System Roles</h2>
+    <small>Filter, search, and review all system roles</small>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@* ── Search + Filter bar ────────────────────────────────────────────────── *@
+<form method="get" asp-action="Index" asp-controller="Role"
+      class="role-filter-bar">
+
+    @* CRS-SYS-81: keyword search *@
+    <input type="text" name="searchText"
+           value="@Model.SearchText"
+           class="form-control"
+           style="min-width:200px;flex:1;"
+           placeholder="Search by role name or description…" />
+
+    @* CRS-SYS-64: admin filter *@
+    <select name="adminFilter" class="form-select" style="min-width:160px;">
+        <option value="">All Role Types</option>
+        <option value="admin"
+                selected="@("admin" == Model.AdminFilter ? "selected" : null)">
+            Admin Roles Only
+        </option>
+        <option value="standard"
+                selected="@("standard" == Model.AdminFilter ? "selected" : null)">
+            Standard Roles Only
+        </option>
+    </select>
+
+    @* CRS-SYS-80: active filter *@
+    <select name="activeFilter" class="form-select" style="min-width:140px;">
+        <option value="active"
+                selected="@((Model.ActiveFilter ?? "active") == "active" ? "selected" : null)">
+            Active Only
+        </option>
+        <option value="all"
+                selected="@(Model.ActiveFilter == "all" ? "selected" : null)">
+            All Roles
+        </option>
+        <option value="inactive"
+                selected="@(Model.ActiveFilter == "inactive" ? "selected" : null)">
+            Inactive Only
+        </option>
+    </select>
+
+    <button type="submit" class="btn btn-crs-primary" style="height:34px;">
+        <i class="bi bi-search me-1"></i>Search
+    </button>
+
+    @if (!string.IsNullOrWhiteSpace(Model.SearchText) ||
+        !string.IsNullOrWhiteSpace(Model.AdminFilter) ||
+        (Model.ActiveFilter != null && Model.ActiveFilter != "active"))
+    {
+        <a asp-action="Index" asp-controller="Role"
+           class="btn btn-outline-secondary" style="height:34px;">
+            Clear
+        </a>
+    }
+</form>
+
+@* ── Results summary ────────────────────────────────────────────────────── *@
+<div class="mb-3">
+    <span class="text-muted" style="font-size:.85rem;">
+        @if (Model.RoleCards.Count == 0)
+        {
+            <text>No roles found</text>
+        }
+        else
+        {
+            <text>
+                Showing <strong>@Model.RoleCards.Count</strong>
+                role@(Model.RoleCards.Count == 1 ? "" : "s")
+            </text>
+        }
+    </span>
+</div>
+
+@* ── Role cards ─────────────────────────────────────────────────────────── *@
+@if (Model.RoleCards.Count == 0)
+{
+    <div style="background:#fff3cd;border:1.5px solid #ffeeba;border-radius:8px;
+                    padding:2rem;text-align:center;">
+        <i class="bi bi-shield-x" style="font-size:2rem;color:#856404;"></i>
+        <h5 class="mt-3" style="color:#856404;">No Roles Found</h5>
+        <p style="color:#856404;font-size:.9rem;">
+            No system roles match your filter criteria.
+        </p>
+        <a asp-action="Index" asp-controller="Role"
+           class="btn btn-warning btn-sm">Clear Filters</a>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        @foreach (var card in Model.RoleCards)
+        {
+            <div class="col">
+                <div class="role-card">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div class="role-name">@card.RoleID</div>
+                        <div class="d-flex gap-1">
+                            <span class="badge @card.AdminBadgeCss text-white"
+                                  style="font-size:.72rem;">
+                                @card.AdminBadgeText
+                            </span>
+                            <span class="badge @card.ActiveBadgeCss text-white"
+                                  style="font-size:.72rem;">
+                                @card.ActiveLabel
+                            </span>
+                        </div>
+                    </div>
+                    <p class="role-desc mb-0">@card.RoleDescription</p>
+                </div>
+            </div>
+        }
+    </div>
+}

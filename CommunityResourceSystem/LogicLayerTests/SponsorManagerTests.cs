@@ -262,14 +262,10 @@ namespace LogicLayerTests
             };
 
             // Act
-            Sponsor updatedSponsor = _sponsors.UpdateSponsor(oldSponsor, newSponsor);
+            bool updatedSponsor = _sponsors.UpdateSponsor(oldSponsor, newSponsor);
 
             // Assert
-            Assert.IsNotNull(updatedSponsor);
-            Assert.AreEqual("Updated Foundation", updatedSponsor.Name);
-            Assert.AreEqual("Updated Person", updatedSponsor.ContactPerson);
-            Assert.AreEqual("updated@test.com", updatedSponsor.ContactEmail);
-            Assert.AreEqual("9999999999", updatedSponsor.ContactPhone);
+            Assert.AreEqual(true, updatedSponsor);
         }
 
         ///<summary>

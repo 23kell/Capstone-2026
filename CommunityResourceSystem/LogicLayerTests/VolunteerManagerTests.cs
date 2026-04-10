@@ -66,5 +66,21 @@ namespace LogicLayerTests
             string expectedUserId = "NotVolunteer";
             Volunteer actual = _volunteerManager.GetVolunteerByUserID(expectedUserId);
         }
+
+        /// <summary>
+        /// Creator:			Cameron Bredberg
+        /// Created:			3/28/2026
+        /// Summary:			Tests that GetVolunteerByUserID throws an exception
+        ///                     when the user is not an active volunteer
+        /// Last Updated By:	Cameron Bredberg
+        /// Last Updated:		3/28/2026
+        /// What Was Changed:	Initial creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(AuthenticationException))]
+        public void GetVolunteerByUserIDThrowsExceptionWithInactiveVolunteer()
+        {
+            _volunteerManager.GetVolunteerByUserID("NotActive");
+        }
     }
 }

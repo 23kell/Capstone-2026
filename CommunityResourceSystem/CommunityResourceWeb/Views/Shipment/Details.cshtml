@@ -1,0 +1,391 @@
+@*
+    Creator:        Mohmed Ahmed
+    Created:        04/02/2026
+    Summary:        MVC Razor view for displaying shipment details using ShipmentDetailViewModel.
+    Last Updated By: Mohmed Ahmed
+    Last Updated:    04/02/2026
+    What Was Changed: Initial Creation following Event Details pattern.
+*@
+
+@model CommunityResourceWeb.Models.ShipmentDetailViewModel
+@{
+    ViewData["Title"] = $"Shipment #{Model.Shipment.ShipmentID} Details";
+    ViewData["ActivePage"] = "Shipments";
+}
+
+@section Styles {
+    <style>
+        .detail-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid var(--crs-primary);
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: var(--crs-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--crs-dark);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--crs-primary);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 18px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background: #e0e0e0;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .action-buttons .btn {
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* Prevent text overflow in detail content */
+        .info-item {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        .info-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        .info-value {
+            overflow: hidden;
+            white-space: normal;
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+
+        /* Allow wrapping for description and notes */
+        .description-content,
+        .notes-content {
+            white-space: normal;
+            word-wrap: break-word;
+            overflow: hidden;
+        }
+
+        /* Ensure all info-value content wraps properly */
+        .info-value {
+            overflow: hidden;
+            white-space: normal;
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+
+        /* Special handling for long addresses and names */
+        .info-value a,
+        .info-value .text-muted {
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+        /* Prevent overflow in page title */
+        .page-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        /* Prevent breadcrumb overflow */
+        .breadcrumb-item {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 200px;
+        }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Shipments</a></li>
+                <li class="breadcrumb-item active">Shipment #@Model.Shipment.ShipmentID</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-truck me-2" style="color:var(--crs-primary)"></i>
+            Shipment #@Model.Shipment.ShipmentID
+        </h1>
+        <p class="page-subtitle">Detailed view of shipment information</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-crs-outline">
+            <i class="fas fa-arrow-left"></i> Back to Shipments
+        </a>
+        @if (Model.CanEdit)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Shipment.ShipmentID" class="btn btn-crs-primary">
+                <i class="fas fa-edit"></i> Edit Shipment
+            </a>
+        }
+    </div>
+</div>
+
+<!-- Status Overview -->
+<div class="detail-section">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <div class="d-flex align-items-center mb-3">
+                <h3 class="me-3">Status Overview</h3>
+                <span class="status-badge @Model.StatusBadgeClass">
+                    <i class="fas fa-@Model.StatusIcon me-1"></i>
+                    @Model.StatusText
+                </span>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-label">Current Status</div>
+                        <div class="info-value @Model.StatusColorClass">@Model.ShipmentStatus</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-item">
+                        <div class="info-label">Shipment ID</div>
+                        <div class="info-value">#@Model.Shipment.ShipmentID</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 text-end">
+            @if (Model.CanEdit)
+            {
+                <div class="action-buttons">
+                    @if (Model.CanDeactivate)
+                    {
+                        <a asp-action="Deactivate" asp-route-id="@Model.Shipment.ShipmentID" 
+                           class="btn btn-warning">
+                            <i class="fas fa-pause"></i> Deactivate
+                        </a>
+                    }
+                    else if (Model.CanActivate)
+                    {
+                        <a asp-action="Activate" asp-route-id="@Model.Shipment.ShipmentID" 
+                           class="btn btn-success">
+                            <i class="fas fa-play"></i> Activate
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Request Information -->
+<div class="detail-section">
+    <h4 class="section-title">Request Information</h4>
+    <div class="info-grid">
+        <div class="info-item">
+            <div class="info-label">Request ID</div>
+            <div class="info-value">
+                <a href="#" class="text-decoration-none">
+                    #@Model.Shipment.DonationRequestID
+                </a>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Requester</div>
+            <div class="info-value">@Model.Shipment.RequesterFullName</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Destination Address</div>
+            <div class="info-value">@Model.FullRequestAddress</div>
+        </div>
+    </div>
+</div>
+
+<!-- Shipper Information -->
+<div class="detail-section">
+    <h4 class="section-title">Shipper Information</h4>
+    @if (Model.HasShipper)
+    {
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Shipper</div>
+                <div class="info-value">@Model.Shipment.ShipperName</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Shipper ID</div>
+                <div class="info-value">#@Model.Shipment.ShipperID</div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            No shipper has been assigned to this shipment.
+        </div>
+    }
+</div>
+
+<!-- Timeline -->
+<div class="detail-section">
+    <h4 class="section-title">Shipment Timeline</h4>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="info-label">Send Out</div>
+            <div class="info-value">@Model.FormattedSendOutDateTime</div>
+        </div>
+        @if (Model.Shipment.ReceivedTime.HasValue)
+        {
+            <div class="timeline-item">
+                <div class="info-label">Received</div>
+                <div class="info-value">@Model.FormattedReceivedDateTime</div>
+            </div>
+        }
+        else
+        {
+            <div class="timeline-item">
+                <div class="info-label">Received</div>
+                <div class="info-value text-muted">Not yet received</div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Additional Details -->
+<div class="detail-section">
+    <h4 class="section-title">Additional Details</h4>
+    <div class="row">
+        @if (Model.HasTemperature)
+        {
+            <div class="col-md-4">
+                <div class="info-item">
+                    <div class="info-label">Last Recorded Temperature</div>
+                    <div class="info-value">
+                        <i class="fas fa-thermometer-half text-danger"></i>
+                        @Model.FormattedTemperature
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-4">
+                <div class="info-item">
+                    <div class="info-label">Last Recorded Temperature</div>
+                    <div class="info-value text-muted">Not recorded</div>
+                </div>
+            </div>
+        }
+        
+        <div class="col-md-4">
+            <div class="info-item">
+                <div class="info-label">Active Status</div>
+                <div class="info-value">
+                    @if (Model.Shipment.IsActive)
+                    {
+                        <span class="text-success"><i class="fas fa-check-circle"></i> Active</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted"><i class="fas fa-times-circle"></i> Inactive</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.HasInstructions)
+    {
+        <div class="mt-3">
+            <div class="info-label">Special Instructions</div>
+            <div class="info-item">
+                <div class="info-value">@Model.Shipment.Instructions</div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Add any interactive functionality here if needed
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-refresh status every 30 seconds if shipment is in transit
+            const status = '@Model.ShipmentStatus';
+            if (status === 'In Transit') {
+                setInterval(function() {
+                    location.reload();
+                }, 30000);
+            }
+        });
+    </script>
+}

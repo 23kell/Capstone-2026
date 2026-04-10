@@ -12,8 +12,8 @@ namespace LogicLayerTests;
 /// Created: 2026-02-16
 /// Summary: Test methods for the AppointmentServiceManager class
 /// Last Updated By: Hunter Jordan
-/// Last Updated: 2026-02-16
-/// What Was Changed: Initial Creation
+/// Last Updated: 2026-03-23
+/// What Was Changed: Added tests for GetAppointmentServicePaginated
 /// </summary>
 [TestClass]
 public class AppointmentServiceManagerTest
@@ -85,7 +85,7 @@ public class AppointmentServiceManagerTest
     }
 
     [TestMethod]
-    public void TestGetAppointmentServicePaginatedReturnsCorrectSizeWithValidID()
+    public void TestGetAppointmentServiceByProviderPaginatedReturnsCorrectSizeWithValidID()
     {
         // arrange
         const string providerID = "Provider 1";
@@ -93,14 +93,14 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID);
 
         // assert
         Assert.AreEqual(count, actual.Item.Count);
     }
 
     [TestMethod]
-    public void TestGetAppointmentServicePaginatedReturnsCorrectSizeWithValidStatus()
+    public void TestGetAppointmentServiceByProviderPaginatedReturnsCorrectSizeWithValidStatus()
     {
         // arrange
         const string providerID = "Provider 1";
@@ -109,14 +109,14 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID, status: status);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID, status: status);
 
         // assert
         Assert.AreEqual(count, actual.Item.Count);
     }
 
     [TestMethod]
-    public void TestGetAppointmentServicePaginatedReturnsCorrectSizeWithValidServiceType()
+    public void TestGetAppointmentServiceByProviderPaginatedReturnsCorrectSizeWithValidServiceType()
     {
         // arrange
         const string providerID = "Provider 1";
@@ -125,14 +125,14 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID, serviceType: serviceType);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID, serviceType: serviceType);
 
         // assert
         Assert.AreEqual(count, actual.Item.Count);
     }
 
     [TestMethod]
-    public void TestGetAppointmentServicePaginatedReturnsCorrectSizeWithValidInput()
+    public void TestGetAppointmentServiceByProviderPaginatedReturnsCorrectSizeWithValidInput()
     {
         // arrange
         const string providerID = "Provider 1";
@@ -142,14 +142,14 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID, status: status, serviceType: serviceType);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID, status: status, serviceType: serviceType);
 
         // assert
         Assert.AreEqual(count, actual.Item.Count);
     }
 
     [TestMethod]
-    public void TestGetAppointmentServicePaginatedReturnsCorrectSizeWithFullParameters()
+    public void TestGetAppointmentServiceByProviderPaginatedReturnsCorrectSizeWithFullParameters()
     {
         // arrange
         const string providerID = "Provider 1";
@@ -161,7 +161,7 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID, status, serviceType, pageNumber, pageSize);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID, status, serviceType, pageNumber, pageSize);
 
         // assert
         Assert.AreEqual(count, actual.Item.Count);
@@ -170,7 +170,7 @@ public class AppointmentServiceManagerTest
     }
 
     [TestMethod]
-    public void TestGetAppointmentServicePaginatedReturnsEmptyWithInvalidID()
+    public void TestGetAppointmentServiceByProviderPaginatedReturnsEmptyWithInvalidID()
     {
         // arrange
         const string providerID = "blank";
@@ -178,14 +178,14 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID);
 
         // assert
         Assert.AreEqual(count, actual.Item.Count);
     }
 
     [TestMethod]
-    public void TestGetAppointmentServicePaginatedReturnsEmptyWithInvalidStatus()
+    public void TestGetAppointmentServiceByProviderPaginatedReturnsEmptyWithInvalidStatus()
     {
         // arrange
         const string providerID = "Provider 1";
@@ -194,14 +194,14 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID, status: status);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID, status: status);
 
         // assert
         Assert.AreEqual(count, actual.Item.Count);
     }
 
     [TestMethod]
-    public void TestGetAppointmentServicePaginatedReturnsEmptyWithInvalidServiceType()
+    public void TestGetAppointmentServiceByProviderPaginatedReturnsEmptyWithInvalidServiceType()
     {
         // arrange
         const string providerID = "Provider 1";
@@ -210,7 +210,7 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID, serviceType: serviceType);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID, serviceType: serviceType);
 
         // assert
         Assert.AreEqual(count, actual.Item.Count);
@@ -226,7 +226,7 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID, status: status);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID, status: status);
 
         // assert
         // do nothing
@@ -242,7 +242,7 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID, serviceType: serviceType);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID, serviceType: serviceType);
 
         // assert
         // do nothing
@@ -257,7 +257,7 @@ public class AppointmentServiceManagerTest
         PaginatedResult<AppointmentServiceVM> actual;
 
         // act
-        actual = _appointmentServiceManager.GetAppointmentServicePaginated(providerID);
+        actual = _appointmentServiceManager.GetAppointmentServiceByProviderPaginated(providerID);
 
         // assert
         // do nothing
@@ -698,5 +698,115 @@ public class AppointmentServiceManagerTest
 
         // assert
         Assert.AreEqual(expected, actual);
+    }
+
+    [TestMethod]
+    public void TestGetAppointmentServicePaginatedReturnsCorrectSizeWithNoParameters()
+    {
+        // arrange
+        const int count = 7;
+        PaginatedResult<AppointmentServiceVM> actual;
+
+        // act
+        actual = _appointmentServiceManager.GetAppointmentServicePaginated();
+
+        // assert
+        Assert.AreEqual(count, actual.Item.Count);
+    }
+
+    [TestMethod]
+    public void TestGetAppointmentServicePaginatedReturnsCorrectSizeWithValidStatus()
+    {
+        // arrange
+        const string status = "Booked";
+        const int count = 1;
+        PaginatedResult<AppointmentServiceVM> actual;
+
+        // act
+        actual = _appointmentServiceManager.GetAppointmentServicePaginated(status: status);
+
+        // assert
+        Assert.AreEqual(count, actual.Item.Count);
+    }
+
+    [TestMethod]
+    public void TestGetAppointmentServicePaginatedReturnsCorrectSizeWithValidServiceType()
+    {
+        // arrange
+        const string serviceType = "Service Type 1";
+        const int count = 5;
+        PaginatedResult<AppointmentServiceVM> actual;
+
+        // act
+        actual = _appointmentServiceManager.GetAppointmentServicePaginated(serviceType: serviceType);
+
+        // assert
+        Assert.AreEqual(count, actual.Item.Count);
+    }
+
+    [TestMethod]
+    public void TestGetAppointmentServicePaginatedReturnsCorrectSizeWithValidInput()
+    {
+        // arrange
+        const string status = "Available";
+        const string serviceType = "Service Type 1";
+        const int count = 4;
+        PaginatedResult<AppointmentServiceVM> actual;
+
+        // act
+        actual = _appointmentServiceManager.GetAppointmentServicePaginated(status: status, serviceType: serviceType);
+
+        // assert
+        Assert.AreEqual(count, actual.Item.Count);
+    }
+
+    [TestMethod]
+    public void TestGetAppointmentServicePaginatedReturnsCorrectSizeWithFullParameters()
+    {
+        // arrange
+        const string status = "Available";
+        const string serviceType = "Service Type 1";
+        const int pageNumber = 10;
+        const int pageSize = 10;
+        const int count = 4;
+        PaginatedResult<AppointmentServiceVM> actual;
+
+        // act
+        actual = _appointmentServiceManager.GetAppointmentServicePaginated(status, serviceType, pageNumber, pageSize);
+
+        // assert
+        Assert.AreEqual(count, actual.Item.Count);
+        Assert.AreEqual(pageNumber, actual.PageNumber);
+        Assert.AreEqual(pageSize, actual.PageSize);
+    }
+
+    [TestMethod]
+    public void TestGetAppointmentServicePaginatedReturnsEmptyWithInvalidStatus()
+    {
+        // arrange
+        const string status = "blank";
+        const int count = 0;
+        PaginatedResult<AppointmentServiceVM> actual;
+
+        // act
+        actual = _appointmentServiceManager.GetAppointmentServicePaginated(status: status);
+
+        // assert
+        Assert.AreEqual(count, actual.Item.Count);
+    }
+
+    [TestMethod]
+    public void TestGetAppointmentServicePaginatedReturnsEmptyWithInvalidServiceType()
+    {
+        // arrange
+        const string serviceType = "blank";
+        const int count = 0;
+        PaginatedResult<AppointmentServiceVM> actual;
+
+        // act
+        actual = _appointmentServiceManager.GetAppointmentServicePaginated(serviceType: serviceType);
+
+        // assert
+        Assert.AreEqual(count, actual.Item.Count);
     }
 }

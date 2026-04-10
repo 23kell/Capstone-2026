@@ -3,10 +3,6 @@ using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LogicLayerTests
 {
@@ -16,51 +12,13 @@ namespace LogicLayerTests
     /// Created: 02/03/2026
     /// Summary: Unit tests for SectionManager validation and create-section behavior using FakeSectionAccessor to avoid database dependencies.
     /// Last Updated By: Abraham Kidane
-    /// Last Updated: 02/03/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 03/25/2026
+    /// What Was Changed: Added UserCapacity validation tests.
     /// </Summary>
     /// </summary>
     [TestClass]
     public class SectionManagerTests
     {
-        public ISectionManager _sectionManager = null;
-
-        [TestInitialize]
-        public void TestSetup()
-        {
-            _sectionManager = new SectionManager(new FakeSectionAccessor());
-        }
-
-        /// <summary>
-        /// Cameron Bredberg
-        /// </summary>
-        [TestMethod]
-        public void ReturnSectionsByCourseIDReturnsCorrectNumber()
-        {
-            // arrange
-            const int expectedCount = 2;
-            int actualCount = 0;
-
-            // act
-            actualCount = _sectionManager.GetSectionsForCourseID(100001).Count();
-            // assert
-            Assert.AreEqual(expectedCount, actualCount);
-        }
-
-        /// <summary>
-        /// Cameron Bredberg
-        /// </summary>
-        [TestMethod]
-        public void SectionsReturnsCountZeroWithBadCourseID()
-        {
-            int count = _sectionManager.GetSectionsForCourseID(0).Count();
-            Assert.AreEqual(0, count);
-        }
-
-
-
-
-
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
@@ -82,26 +40,27 @@ namespace LogicLayerTests
             Assert.IsTrue(errors.Length > 0);
         }
 
+
+
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
-        /// Created: 02/03/2026
-        /// Summary: Verifies Validate returns at least one error when CourseId is missing or blank.
+        /// Created: 03/09/2026
+        /// Summary: Verifies Validate returns at least one error when SectionSummary is missing.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 03/09/2026
+        /// What Was Changed: Replaced the old missing CourseId test because Section no longer depends on Course.
         /// </Summary>
         /// </summary>
         [TestMethod]
-        public void Validate_MissingCourseId_ReturnsError()
+        public void Validate_MissingSectionSummary_ReturnsError()
         {
             FakeSectionAccessor accessor = new FakeSectionAccessor();
             SectionManager manager = new SectionManager(accessor);
 
             SectionRequest request = new SectionRequest
             {
-                CourseId = 0,
-                SectionSummary = "summary",
+                SectionSummary = "",
                 SectionDetails = "details"
             };
 
@@ -110,17 +69,46 @@ namespace LogicLayerTests
             Assert.IsTrue(errors.Length > 0);
         }
 
+
         /// <summary>
-        /// <Summary> WHOMP WHOMP
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 03/25/2026
+        /// Summary: Verifies Validate returns at least one error when UserCapacity is zero or less.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 03/25/2026
+        /// What Was Changed: Added UserCapacity validation test.
+        /// </Summary>
+        /// </summary>
+        [TestMethod]
+        public void Validate_InvalidUserCapacity_ReturnsError()
+        {
+            FakeSectionAccessor accessor = new FakeSectionAccessor();
+            SectionManager manager = new SectionManager(accessor);
+
+            SectionRequest request = new SectionRequest
+            {
+                SectionSummary = "summary",
+                SectionDetails = "details",
+                UserCapacity = 0
+            };
+
+            string[] errors = manager.Validate(request);
+
+            Assert.IsTrue(errors.Length > 0);
+        }
+
+        /// <summary>
+        /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/03/2026
         /// Summary: Verifies Validate returns no errors when required fields are provided on the SectionRequest.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/06/2026
-        /// What Was Changed: fixed the course id to match the expected format in the validation logic.
+        /// Last Updated: 03/09/2026
+        /// What Was Changed: Removed CourseId test input because Section no longer depends on Course.
         /// </Summary>
         /// </summary>
-        /** [TestMethod]
+        [TestMethod]
         public void Validate_AllFieldsPresent_ReturnsNoErrors()
         {
             FakeSectionAccessor accessor = new FakeSectionAccessor();
@@ -128,17 +116,43 @@ namespace LogicLayerTests
 
             SectionRequest request = new SectionRequest
             {
-                CourseId = 0,
                 SectionSummary = "short summary",
-                SectionDetails = "long details"
+                SectionDetails = "long details",
+                UserCapacity = 30
             };
 
             string[] errors = manager.Validate(request);
 
             Assert.AreEqual(0, errors.Length);
         }
-        *
-        */
+
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 03/25/2026
+        /// Summary: Verifies Validate returns no errors when UserCapacity is a valid positive number.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 03/25/2026
+        /// What Was Changed: Added valid UserCapacity validation test.
+        /// </Summary>
+        /// </summary>
+        [TestMethod]
+        public void Validate_ValidUserCapacity_ReturnsNoErrors()
+        {
+            FakeSectionAccessor accessor = new FakeSectionAccessor();
+            SectionManager manager = new SectionManager(accessor);
+
+            SectionRequest request = new SectionRequest
+            {
+                SectionSummary = "summary",
+                SectionDetails = "details",
+                UserCapacity = 30
+            };
+
+            string[] errors = manager.Validate(request);
+
+            Assert.AreEqual(0, errors.Length);
+        }
 
         /// <summary>
         /// <Summary>
@@ -146,8 +160,8 @@ namespace LogicLayerTests
         /// Created: 02/03/2026
         /// Summary: Verifies CreateSection returns errors when the request is invalid and fails validation.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 03/09/2026
+        /// What Was Changed: Removed CourseId test input because Section no longer depends on Course.
         /// </Summary>
         /// </summary>
         [TestMethod]
@@ -158,9 +172,9 @@ namespace LogicLayerTests
 
             SectionRequest request = new SectionRequest
             {
-                CourseId = 0,
                 SectionSummary = "",
-                SectionDetails = ""
+                SectionDetails = "",
+                UserCapacity = 0
             };
 
             string[] errors = manager.CreateSection(request);
@@ -174,8 +188,8 @@ namespace LogicLayerTests
         /// Created: 02/03/2026
         /// Summary: Verifies CreateSection returns no errors when the request passes validation and the fake accessor simulates a successful insert.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/03/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 03/09/2026
+        /// What Was Changed: Removed CourseId test input because Section no longer depends on Course.
         /// </Summary>
         /// </summary>
         [TestMethod]
@@ -186,19 +200,14 @@ namespace LogicLayerTests
 
             SectionRequest request = new SectionRequest
             {
-                CourseId = 1,
                 SectionSummary = "summary",
-                SectionDetails = "details"
+                SectionDetails = "details",
+                UserCapacity = 30
             };
 
             string[] errors = manager.CreateSection(request);
 
             Assert.AreEqual(0, errors.Length);
         }
-
-
-
-
     }
 }
-

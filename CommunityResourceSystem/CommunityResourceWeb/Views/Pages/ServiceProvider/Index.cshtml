@@ -1,14 +1,23 @@
 ﻿@*
     Creator:        Edward McKeown
     Created:        03/07/2026
-    Summary:        MVC Razor view for the Service Provider list page. Displays provider
-                    cards with integrated search and filter bar. Bound to
-                    ServiceProviderIndexViewModel. CRS-SP-14 / CRS-SP-15.
+    Summary:        MVC Razor view for the Service Provider list page.
     Last Updated By: Edward McKeown
-    Last Updated:    03/07/2026
-    What Was Changed: Initial Creation.
+    Last Updated:    03/28/2026
+    What Was Changed: CRS-SYS-103 dark mode fix — replaced hardcoded inline
+                      color values and <style> block color properties with
+                      CSS-variable-aware equivalents:
+                        • .org-name color: var(--crs-dark) → moved to dark-mode
+                          override in @section Styles so it uses var(--crs-text)
+                          in dark mode
+                        • .card-footer-row border-top: #f0f0f0 → var(--crs-border)
+                        • .filter-bar background: white → var(--crs-white)
+                        • .meta-row email anchor color inherits from parent
+                        • ID span color: #9EAAB5 → var(--crs-muted)
+                      These inline/scoped style overrides win over the global
+                      site.css dark mode rules due to specificity, so they must
+                      be fixed in the view itself.
 *@
-
 @model CommunityResourceWeb.Models.ServiceProviderIndexViewModel
 @{
     ViewData["Title"] = "Service Providers";
@@ -18,7 +27,7 @@
 @section Styles {
     <style>
         .provider-card {
-            background: white;
+            background: var(--crs-white, white);
             border: 1px solid var(--crs-border);
             border-radius: 8px;
             padding: 16px 18px;
@@ -38,8 +47,13 @@
             font-family: var(--font-heading);
             font-size: 15px;
             font-weight: 600;
+            /* Use --crs-text in dark mode, --crs-dark in light */
             color: var(--crs-dark);
             margin: 0;
+        }
+
+        html[data-theme="dark"] .org-name {
+            color: var(--crs-text);
         }
 
         .service-type-badge {
@@ -50,6 +64,11 @@
             border-radius: 10px;
             background: var(--crs-accent);
             color: var(--crs-primary-dark);
+        }
+
+        html[data-theme="dark"] .service-type-badge {
+            background: #1E3A4A;
+            color: #5AB8D0;
         }
 
         .meta-row {
@@ -64,10 +83,21 @@
                 color: var(--crs-primary);
             }
 
+            /* Email link inside meta-row inherits muted colour */
+            .meta-row a {
+                font-size: 12.5px;
+                color: var(--crs-muted);
+            }
+
+        html[data-theme="dark"] .meta-row a {
+            color: #5AB8D0;
+        }
+
         .card-footer-row {
             margin-top: auto;
             padding-top: 10px;
-            border-top: 1px solid #f0f0f0;
+            /* Was #f0f0f0 — invisible border in dark mode */
+            border-top: 1px solid var(--crs-border);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -75,12 +105,31 @@
             gap: 6px;
         }
 
+        .provider-id {
+            font-size: 11px;
+            color: var(--crs-muted);
+        }
+
         .filter-bar {
-            background: white;
+            /* Was white — invisible in dark mode */
+            background: var(--crs-white, white);
             border: 1px solid var(--crs-border);
             border-radius: 8px;
             padding: 14px 18px;
             margin-bottom: 20px;
+        }
+
+        html[data-theme="dark"] .filter-bar {
+            background: var(--crs-white);
+        }
+
+        /* Filter bar label text */
+        .filter-bar label {
+            color: var(--crs-muted);
+        }
+
+        html[data-theme="dark"] .filter-bar label {
+            color: var(--crs-muted);
         }
 
         .no-results {
@@ -95,6 +144,13 @@
                 display: block;
                 margin-bottom: 10px;
             }
+
+        /* Results summary text */
+        .results-summary {
+            font-size: 13px;
+            color: var(--crs-muted);
+            margin-bottom: 16px;
+        }
     </style>
 }
 
@@ -188,7 +244,7 @@
 </div>
 
 <!-- Results Summary -->
-<p style="font-size:13px; color:var(--crs-muted); margin-bottom:16px;">
+<p class="results-summary">
     Showing <strong>@Model.Providers.Count</strong>
     provider@(Model.Providers.Count != 1 ? "s" : "")
     @if (!string.IsNullOrWhiteSpace(Model.SearchText))
@@ -221,11 +277,11 @@
                     <div class="meta-row"><i class="bi bi-geo-alt"></i> @p.City, @p.State</div>
                     <div class="meta-row">
                         <i class="bi bi-envelope"></i>
-                        <a href="mailto:@p.Email" style="font-size:12.5px;">@p.Email</a>
+                        <a href="mailto:@p.Email">@p.Email</a>
                     </div>
 
                     <div class="card-footer-row">
-                        <span style="font-size:11px; color:#9EAAB5;">ID: @p.ProviderID</span>
+                        <span class="provider-id">ID: @p.ProviderID</span>
                         <a asp-controller="ServiceProvider" asp-action="Detail"
                            asp-route-id="@p.ProviderID"
                            class="btn btn-crs-outline btn-sm">

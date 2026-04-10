@@ -1,0 +1,166 @@
+﻿@* ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/20/2026
+   Summary:        Resource Update detail page (CRS-SP-47).
+                   Updated for CRS-SP-48/49: shows Edit / Deactivate buttons
+                   for Staff/Admin users (CanManage flag from controller).
+   Last Updated By: Edward McKeown
+   Last Updated:   03/21/2026
+   What Was Changed: Added Edit and Deactivate buttons for Staff/Admin (CRS-SP-48/49).
+   ============================================================================ *@
+
+@model CommunityResourceWeb.Models.ResourceUpdateDetailViewModel
+@{
+    ViewData["Title"] = Model.UpdateTitle;
+    ViewData["ActivePage"] = "ResourceUpdates";
+    bool canManage = ViewData["CanManage"] is true;
+}
+
+<style>
+    .ru-detail-header {
+        background: #4A90A4;
+        color: #fff;
+        padding: 1rem 1.25rem .85rem;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
+    }
+
+        .ru-detail-header h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin: 0 0 3px;
+        }
+
+    .ru-meta {
+        background: #F8F9FA;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: .6rem 1rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        flex-wrap: wrap;
+    }
+
+    .ru-body {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 1.25rem;
+        font-size: .9rem;
+        line-height: 1.7;
+        color: #333;
+        margin-bottom: 1rem;
+        min-height: 120px;
+    }
+
+    .ru-provider-bar {
+        background: #F8F9FA;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: .75rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        flex-wrap: wrap;
+    }
+
+    .bg-purple {
+        background-color: #8E44AD !important;
+    }
+</style>
+
+<div class="ru-detail-header">
+    <h2>@Model.UpdateTitle</h2>
+    <small>@Model.UpdateType — @Model.DateLabel</small>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@* ── Meta bar ────────────────────────────────────────────────────────────── *@
+<div class="ru-meta">
+    <strong style="color:#4A90A4;font-size:.95rem;">@Model.ServiceName</strong>
+    <span class="badge @Model.TypeBadgeCss" style="font-size:.78rem;">
+        @Model.UpdateType
+    </span>
+    <span class="text-muted" style="font-size:.85rem;">
+        <i class="bi bi-calendar me-1"></i>@Model.DateLabel
+    </span>
+
+    @* Staff/Admin controls — CRS-SP-48/49 *@
+    @if (canManage)
+    {
+        <div class="ms-auto d-flex gap-2">
+            <a asp-action="Edit" asp-controller="ResourceUpdate"
+               asp-route-id="@Model.ResourceUpdateID"
+               class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-pencil me-1"></i>Edit This Update
+            </a>
+            @if (Model.Active)
+            {
+                <a asp-action="Deactivate" asp-controller="ResourceUpdate"
+                   asp-route-id="@Model.ResourceUpdateID"
+                   class="btn btn-sm btn-danger">
+                    <i class="bi bi-trash me-1"></i>Deactivate This Update
+                </a>
+            }
+            else
+            {
+                <form asp-action="Reactivate" asp-controller="ResourceUpdate"
+                      method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.ResourceUpdateID" />
+                    <button type="submit" class="btn btn-sm btn-success"
+                            onclick="return confirm('Reactivate this update?')">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+                        Reactivate This Update
+                    </button>
+                </form>
+            }
+        </div>
+    }
+</div>
+
+@* ── Full body ───────────────────────────────────────────────────────────── *@
+<div class="ru-body">@Model.UpdateBody</div>
+
+@* ── Provider action bar ─────────────────────────────────────────────────── *@
+<div class="ru-provider-bar">
+    @if (!string.IsNullOrWhiteSpace(Model.WebsiteLink))
+    {
+        <a href="@(Model.WebsiteLink.StartsWith("http") ? Model.WebsiteLink : "https://" + Model.WebsiteLink)"
+           target="_blank" rel="noopener" class="btn btn-crs-primary">
+            <i class="bi bi-box-arrow-up-right me-1"></i>Go to this Provider
+        </a>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Email))
+    {
+        <a href="mailto:@Model.Email" class="btn btn-secondary">
+            <i class="bi bi-envelope me-1"></i>Contact Provider
+        </a>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Phone))
+    {
+        <span class="text-muted" style="font-size:.85rem;">
+            <i class="bi bi-telephone me-1"></i>@Model.Phone
+        </span>
+    }
+    <a asp-action="Index" asp-controller="ResourceUpdate"
+       class="btn btn-outline-secondary ms-auto">
+        ← Back to Updates
+    </a>
+</div>

@@ -12,11 +12,21 @@ namespace DataAccessInterfaces
     /// Created: 2026-01-26
     /// Summary: Interface for ItemLocation used with StorageLocation
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-01-26
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Added ReactivateItemLocation and SelectItemLocationVMByID
     /// </summary>
     public interface IItemLocationDataAccess
     {
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01   
+        /// Summary: Selects a single ItemLocation from the
+        ///          database where the ids match
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public ItemLocationVM SelectItemLocationVMByID(int itemLocationID);
 
         /// <summary>
         /// Creator: Hunter Jordan
@@ -72,5 +82,15 @@ namespace DataAccessInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         public int DeactivateItemLocation(int itemLocationID);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01  
+        /// Summary: Data Access reactivate interface for an ItemLocation
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int ReactivateItemLocation(int itemLocationID);
     }
 }

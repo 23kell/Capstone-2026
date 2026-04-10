@@ -13,15 +13,24 @@ namespace CommunityResourceWeb.Controllers
     /// Summary: Controller for the Education view.
     ///         Service Recipients can search, sort, and filter active courses
     /// Last Updated By: Cameron Bredberg
-    /// Last Updated: 03/24/2026
-    /// What Was Changed: Added Details functionality
+    /// Last Updated: 04/01/2026
+    /// What Was Changed: Fixed constructor
     /// </summary>
     public class EducationController : Controller
     {
-        private ICourseManager _courseManager = new CourseManager();
-        private ISectionManager _sectionManager = new SectionManager();
-        private List<CourseVM> _allCourses = new List<CourseVM>();
-        private List<SectionRequest> _sections = new List<SectionRequest>();
+        private ICourseManager _courseManager;
+        private ISectionManager _sectionManager;
+        private List<CourseVM> _allCourses;
+        private List<SectionRequest> _sections;
+
+        public EducationController()
+        {
+            _courseManager = new CourseManager();
+            _sectionManager = new SectionManager();
+            _allCourses = new List<CourseVM>();
+            _sections = new List<SectionRequest>();
+        }
+
 
         // GET: EducationControllder
         /// <summary>
@@ -80,9 +89,9 @@ namespace CommunityResourceWeb.Controllers
             filtered = sortBy switch
             {
                 "Organization" => filtered.OrderBy(c => c.Organization),
-                "CourseCategory" => filtered.OrderBy(c => c.CourseCategory),
-                "CourseCredits" => filtered.OrderByDescending(c => c.CourseCredits),
-                _ => filtered.OrderBy(c => c.CourseName)  // default to CoruseName
+                "Course Category" => filtered.OrderBy(c => c.CourseCategory),
+                "Course Credits" => filtered.OrderByDescending(c => c.CourseCredits),
+                _ => filtered.OrderBy(c => c.CourseName)  // default to Course Name
             };
 
             return View("~/Views/Education/Index.cshtml", filtered.ToList());

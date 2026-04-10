@@ -13,8 +13,8 @@ namespace DataAccessFakes
     /// Created: 2026-01-26
     /// Summary: Holds Fake Data about ItemLocation
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-01-26
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Added implementation for ReactivateItemLocation and GetItemLocationVMByID
     /// </summary>
     public class ItemLocationDataAccessFake : IItemLocationDataAccess
     {
@@ -238,6 +238,61 @@ namespace DataAccessFakes
             }
 
             return results;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Returns the ItemLocationVM where the ids match
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public ItemLocationVM SelectItemLocationVMByID(int itemLocationID)
+        {
+            ItemLocation itemLocation = _itemLocations.Where(l => l.ItemLocationID == itemLocationID)
+                                                      .FirstOrDefault();
+            Item item = _items.Where(i => i.ItemLocationID == itemLocationID)
+                              .FirstOrDefault();
+
+            ItemLocationVM result = new ItemLocationVM() 
+            {
+                ItemLocationID = itemLocationID,
+                ItemLocationTypeID = itemLocation.ItemLocationTypeID,
+                IsFull = itemLocation.IsFull,
+                MaxWeight = itemLocation.MaxWeight,
+                StorageSize = itemLocation.StorageSize,
+                Active = itemLocation.Active,
+                ItemID = item.ItemID,
+                CurrentWeight = (decimal) (item.Weight * item.QtyOnHand),
+            };   
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Reactivate the ItemLocation where the ids match
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int ReactivateItemLocation(int itemLocationID)
+        {
+            int count = 0;
+
+            foreach (var location in _itemLocations)
+            {
+                if (location.ItemLocationID == itemLocationID)
+                {
+                    count = 1;
+                    location.Active = true;
+                    break;
+                }
+            }
+
+            return count;
         }
     }
 }

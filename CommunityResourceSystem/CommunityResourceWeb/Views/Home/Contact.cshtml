@@ -1,0 +1,107 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/28/2026
+    Summary:        Static contact information page for CRS-SYS-102.
+                    Renders organization contact details and a placeholder for
+                    admin contact information. No form submission required for MVP.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/28/2026
+    What Was Changed: Initial Creation.
+*@
+@{
+    ViewData["Title"] = "Contact Us";
+    ViewData["ActivePage"] = "Contact";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">
+            <i class="bi bi-envelope-fill me-2"></i>Contact Us
+        </h1>
+        <p class="page-subtitle">Get in touch with the Community Resource Support System team</p>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <!-- Organization Info Card -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-building me-2" style="color:var(--crs-primary);"></i>
+                    Organization
+                </h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">System</dt>
+                    <dd class="col-sm-8 fw-semibold">Community Resource Support System</dd>
+
+                    <dt class="col-sm-4 text-muted">Institution</dt>
+                    <dd class="col-sm-8">Kirkwood Community College</dd>
+
+                    <dt class="col-sm-4 text-muted">Course</dt>
+                    <dd class="col-sm-8">CIS-802-CRF01</dd>
+
+                    <dt class="col-sm-4 text-muted">Term</dt>
+                    <dd class="col-sm-8">Spring 2026</dd>
+
+                    <dt class="col-sm-4 text-muted">Location</dt>
+                    <dd class="col-sm-8">Cedar Rapids, Iowa</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Details Card -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-person-lines-fill me-2" style="color:var(--crs-primary);"></i>
+                    Project Contact
+                </h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Role</dt>
+                    <dd class="col-sm-8">Product Owner</dd>
+
+                    <dt class="col-sm-4 text-muted">Name</dt>
+                    <dd class="col-sm-8">Edward McKeown</dd>
+
+                    <dt class="col-sm-4 text-muted">Email</dt>
+                    <dd class="col-sm-8">
+                        <a href="mailto:crs-capstone@kirkwood.edu">crs-capstone@@kirkwood.edu</a>
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">Phone</dt>
+                    <dd class="col-sm-8 text-muted fst-italic">(placeholder)</dd>
+
+                    <dt class="col-sm-4 text-muted">Project Manager</dt>
+                    <dd class="col-sm-8">Cameron Bredberg</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Banner -->
+    <div class="col-12">
+        <div class="card" style="background:var(--crs-primary-light); border:1px solid var(--crs-primary);">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-people-fill" style="font-size:2.5rem; color:var(--crs-primary);"></i>
+                <h5 class="mt-3 mb-2" style="color:var(--crs-dark);">About This Project</h5>
+                <p class="text-muted mb-3">
+                    The CRS System is a capstone project by 21 developers demonstrating full-stack
+                    software engineering — from SQL Server stored procedures through C# n-tier
+                    architecture to WPF desktop and ASP.NET Core web applications.
+                </p>
+                <a asp-controller="Home" asp-action="About" class="btn btn-crs-primary">
+                    <i class="bi bi-info-circle me-1"></i>Learn More About CRS
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>

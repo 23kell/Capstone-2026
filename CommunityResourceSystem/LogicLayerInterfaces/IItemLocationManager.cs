@@ -12,11 +12,21 @@ namespace LogicLayerInterfaces
     /// Created: 2026-01-26
     /// Summary: Interface to manage ItemLocation
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-01-26
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Added ReactivateItemLocation and GetItemLocationVMByID
     /// </summary>
     public interface IItemLocationManager
     {
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01   
+        /// Summary: Selects a single ItemLocation where the ids match
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public ItemLocationVM GetItemLocationVMByID(int itemLocationID);
+
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-01-26   
@@ -66,5 +76,15 @@ namespace LogicLayerInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool DeactivateItemLocation(int itemLocationID);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01   
+        /// Summary: Manager reactivate interface for an ItemLocation
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool ReactivateItemLocation(int itemLocationID);
     }
 }

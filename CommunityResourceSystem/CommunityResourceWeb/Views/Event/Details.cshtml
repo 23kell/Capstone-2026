@@ -1,0 +1,327 @@
+﻿@*
+    Creator:        Mohmed Ahmed
+    Created:        03/31/2026
+    Summary:        MVC Razor view for displaying detailed event information using EventDetailViewModel.
+    Last Updated By: Mohmed Ahmed
+    Last Updated:    03/31/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model CommunityResourceWeb.Models.EventDetailViewModel
+@{
+    ViewData["Title"] = Model.Event.EventName;
+    ViewData["ActivePage"] = "Events";
+}
+
+@section Styles {
+    <style>
+        .detail-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .detail-section-header {
+            background: var(--crs-accent);
+            padding: 12px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--crs-primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #C8E6EE;
+        }
+
+        .detail-section-body {
+            padding: 20px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--crs-muted);
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            color: var(--crs-text);
+            margin-bottom: 16px;
+            overflow: hidden;
+            white-space: normal;
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .status-inactive {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .volunteer-progress {
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        .event-image-large {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .image-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1050;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+            .image-overlay img {
+                max-width: 90%;
+                max-height: 90%;
+                object-fit: contain;
+            }
+
+        .page-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        .breadcrumb-item {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 200px;
+        }
+
+        /* Ensure proper wrapping for description and notes */
+        .detail-section-body p {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow: hidden;
+            max-width: 100%;
+            margin: 0;
+        }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="Event" asp-action="Index">Events</a>
+                </li>
+                <li class="breadcrumb-item active">@Model.Event.EventName</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">@Model.Event.EventName</h1>
+        <div class="mt-2">
+            <span class="status-badge @Model.StatusBadgeClass">
+                <i class="bi bi-@Model.StatusIcon me-1"></i>
+                @Model.StatusText
+            </span>
+            @if (Model.Event.GroupID > 0)
+            {
+                <span class="ms-2" style="font-size: 13px; color: var(--crs-muted);">
+                    <i class="bi bi-building me-1"></i> @Model.Event.GroupName
+                </span>
+            }
+        </div>
+    </div>
+    @if (Model.CanEdit)
+    {
+        <div>
+            <a asp-controller="Event" asp-action="Edit" asp-route-id="@Model.Event.EventID"
+               class="btn btn-crs-primary">
+                <i class="bi bi-pencil me-1"></i> Edit Event
+            </a>
+            @if (Model.CanDeactivate)
+            {
+                <a asp-controller="Event" asp-action="Deactivate" asp-route-id="@Model.Event.EventID"
+                   class="btn btn-outline-danger ms-2">
+                    <i class="bi bi-toggle-off me-1"></i> Deactivate
+                </a>
+            }
+            else if (Model.CanActivate)
+            {
+                <a asp-controller="Event" asp-action="Activate" asp-route-id="@Model.Event.EventID"
+                   class="btn btn-outline-success ms-2">
+                    <i class="bi bi-toggle-on me-1"></i> Activate
+                </a>
+            }
+        </div>
+    }
+</div>
+
+<div class="row g-4">
+    <!-- Left Column - Event Image -->
+    <div class="col-lg-5">
+        <div class="detail-section">
+            <div class="detail-section-header">
+                <i class="bi bi-image"></i> Event Image
+            </div>
+            <div class="detail-section-body text-center">
+                @if (Model.HasImage)
+                {
+                    <img src="data:image/jpeg;base64,@Model.ImageBase64"
+                         id="eventImage" class="event-image-large" alt="@Model.Event.EventName"
+                         style="cursor: pointer;" />
+                    <p class="small text-muted mt-2">Click image to enlarge</p>
+                }
+                else
+                {
+                    <div class="py-5">
+                        <i class="bi bi-image" style="font-size: 64px; color: var(--crs-muted);"></i>
+                        <p class="mt-2 text-muted">No image available for this event</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-header">
+                <i class="bi bi-people"></i> Volunteer Status
+            </div>
+            <div class="detail-section-body">
+                <div class="mb-3">
+                    <div class="detail-label">Volunteers Needed</div>
+                    <div class="detail-value fw-bold" style="font-size: 24px;">
+                        @Model.Event.VolunteersNeeded / @Model.Event.VolunteersRequested
+                    </div>
+                    <div class="progress volunteer-progress">
+                        <div class="progress-bar @Model.VolunteerProgressBarClass"
+                             style="width: @Model.FilledPercentage%"
+                             role="progressbar"></div>
+                    </div>
+                    <p class="small text-muted mt-2">
+                        @Model.VolunteersFilled volunteers filled,
+                        @Model.Event.VolunteersNeeded more needed
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column - Event Details -->
+    <div class="col-lg-7">
+        <div class="detail-section">
+            <div class="detail-section-header">
+                <i class="bi bi-info-circle"></i> Event Details
+            </div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-label">Event Name</div>
+                        <div class="detail-value">@Model.Event.EventName</div>
+
+                        <div class="detail-label">Location</div>
+                        <div class="detail-value">@Model.Event.Location</div>
+
+                        <div class="detail-label">Date & Time</div>
+                        <div class="detail-value">
+                            @Model.FormattedDateTime
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-label">Group</div>
+                        <div class="detail-value">@(Model.Event.GroupName ?? "Not Assigned")</div>
+
+                        <div class="detail-label">Event ID</div>
+                        <div class="detail-value">@Model.Event.EventID</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.HasDescription)
+        {
+            <div class="detail-section">
+                <div class="detail-section-header">
+                    <i class="bi bi-file-text"></i> Description
+                </div>
+                <div class="detail-section-body">
+                    <p style="white-space: pre-wrap;">@Model.Event.Description</p>
+                </div>
+            </div>
+        }
+
+        @if (Model.HasNotes)
+        {
+            <div class="detail-section">
+                <div class="detail-section-header">
+                    <i class="bi bi-pencil-square"></i> Additional Notes
+                </div>
+                <div class="detail-section-body">
+                    <p style="white-space: pre-wrap;">@Model.Event.Notes</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Image Overlay Modal -->
+<div id="imageOverlay" class="image-overlay" style="display: none;" onclick="closeImageOverlay()">
+    <img id="overlayImage" src="" alt="Enlarged event image" />
+</div>
+
+@section Scripts {
+    <script>
+        // Image overlay functionality
+        const eventImage = document.getElementById('eventImage');
+        const imageOverlay = document.getElementById('imageOverlay');
+        const overlayImage = document.getElementById('overlayImage');
+
+        if (eventImage) {
+            eventImage.addEventListener('click', function() {
+                overlayImage.src = this.src;
+                imageOverlay.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        function closeImageOverlay() {
+            imageOverlay.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // Close overlay with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && imageOverlay.style.display === 'flex') {
+                closeImageOverlay();
+            }
+        });
+    </script>
+}

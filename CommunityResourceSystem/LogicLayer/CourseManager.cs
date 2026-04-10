@@ -347,5 +347,35 @@ namespace LogicLayer
             }
             return course;
         }
+
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-04-03
+        /// Summary: returns a view model list of all courses active and inactive
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 2026-04-02
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<CourseVM> GetAllCoursesVM()
+        {
+            List<CourseVM> courses = new List<CourseVM>();
+
+            try
+            {
+                courses = _courseAccessor.GetAllCoursesVM();
+                if (courses.Count == 0)
+                {
+                    throw new ApplicationException("There are no courses");
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Data not available", ex);
+            }
+
+            return courses;
+        }
+
     }
 }

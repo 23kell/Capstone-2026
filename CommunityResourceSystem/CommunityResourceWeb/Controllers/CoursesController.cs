@@ -19,14 +19,23 @@ namespace CommunityResourceWeb.Controllers
     ///         does not require authentication. Create, Edit, Update, 
     ///         and Delete require authentication as a Service Provider or Admin  
     /// Last Updated By: Cameron Bredberg
-    /// Last Updated: 2026-01-12
-    /// What Was Changed: Added summary
+    /// Last Updated: 04/01/2026
+    /// What Was Changed: fixed constructor
 
     /// </summary>
     public class CoursesController : Controller
     {
-        private ICourseManager _courseManager = new CourseManager();
-        private IServiceProviderManager _serviceProviderManager = new ServiceProviderManager();
+        private readonly ICourseManager _courseManager;
+        private readonly IServiceProviderManager _serviceProviderManager;
+
+        // code by contract whereyou code to interface not implementation
+
+        public CoursesController()
+        {
+            _courseManager = new CourseManager();
+            _serviceProviderManager = new ServiceProviderManager();
+        }
+
 
         // GET: CoursesController
         /// <summary>
@@ -329,7 +338,7 @@ namespace CommunityResourceWeb.Controllers
                 {
                     TempData["SuccessMessage"] = $"Unable to deactivate course.";
                 }
-                    return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
@@ -355,6 +364,7 @@ namespace CommunityResourceWeb.Controllers
             List<string> Organization = new List<string>();
 
             List<DataDomain.ServiceProvider> serviceProviders = new List<DataDomain.ServiceProvider>();
+
             try
             {
                 // returns ordered by organization name
