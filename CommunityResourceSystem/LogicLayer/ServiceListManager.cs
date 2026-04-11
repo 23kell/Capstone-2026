@@ -50,7 +50,7 @@ namespace LogicLayer
             catch (Exception ex)
             {
 
-                throw new ApplicationException("Unable to add service.", ex);
+                throw ex;
             }
 
             return result;
@@ -77,7 +77,7 @@ namespace LogicLayer
             catch (Exception ex)
             {
 
-                throw new ApplicationException("Unable to edit service.", ex);
+                throw ex;
             }
 
             return result;
@@ -102,7 +102,7 @@ namespace LogicLayer
             catch (Exception ex)
             {
 
-                throw new ApplicationException("Data not available", ex);
+                throw ex;
             }
 
             return serviceListVMs;
@@ -127,7 +127,7 @@ namespace LogicLayer
             catch (Exception ex)
             {
 
-                throw new ApplicationException("Data not available", ex);
+                throw ex;
             }
 
             return serviceListVMs;
@@ -151,7 +151,7 @@ namespace LogicLayer
             catch (Exception ex)
             {
 
-                throw new ApplicationException("Data not available", ex);
+                throw ex;
             }
 
             return serviceListVM;
@@ -175,7 +175,7 @@ namespace LogicLayer
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("Data not available", ex);
+                throw ex;
             }
 
             return result;
