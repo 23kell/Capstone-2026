@@ -165,6 +165,7 @@ CREATE PROCEDURE [dbo].[sp_update_item_by_ID]
 		@OldAvgValue		[decimal](9,2),
 		@OldQtyOnHand		[int],
 		@OldQtyReserved		[int],
+		
 		@NewWeight			[decimal](9,2),
 		@NewFragile			[bit],
 		@NewItemTypeID		[nvarchar](150),

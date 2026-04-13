@@ -13,9 +13,9 @@ namespace DataDomain
     /// Domain model for Service Provider
     /// Summary: Maps to ServiceProvider table in database
     /// 		Uses DataAnnotations for validation
-    /// Last updated by: Edward McKeown
-	/// Last updated: 02/03/2026
-	/// Changes: Initial Creation.
+    /// Last updated by: Cameron Bredberg
+	/// Last updated: 04/11/2026
+	/// Changes: Added summaries
 	/// </summary>
     public class ServiceProvider
     {
@@ -102,7 +102,9 @@ namespace DataDomain
         public string AfterInstructions { get; set; }
 
         public bool OnlineBooking { get; set; }
+       
         public bool PhoneCheckIn { get; set; }
+        
         public bool OnlineQueueSystem { get; set; }
 
         [StringLength(500, ErrorMessage = "Recommended Arrival Window cannot exceed 500 characters")]
@@ -175,6 +177,15 @@ namespace DataDomain
             "Group"
         };
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 02/03/2026
+        /// Summary: method handles validation and nulls
+        /// Last updated by: Edward McKeown
+        /// Last updated: 02/03/2026
+        /// Changes: Initial Creation.
+        /// </summary>
+        /// <returns></returns>
         protected override ValidationResult IsValid(object value, ValidationContext validationContext)
         {
             if (value == null)

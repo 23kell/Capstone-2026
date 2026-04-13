@@ -1,6 +1,7 @@
 ﻿using Azure.Core;
 using DataDomain;
 using LogicLayer;
+using LogicLayerInterfaces;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
@@ -30,22 +31,22 @@ namespace WpfPresentation.Pages
     ///                    of a selected user from the SelectUsersAdminPage, it retrieves the user details from 
     ///                    the database and displays them in various data grids, also includes toggle buttons 
     ///                    to show/hide the different sections of user details for better organization and readability.
-    ///Last Updated By:	Gabriel Dillon
-    ///Last Updated:		02/06/2026	
-    ///What Was Changed:	Update Summary
+    ///Last Updated By:	Cameron Bredberg
+    ///Last Updated:		04/12/2026	
+    ///What Was Changed:	Moved _banManager = new BanManager(); into constructor, applied interfaces
     ///<Summary>
     public partial class SelectUserAdminPage : Page
     {
 
         public ObservableCollection<string> UserAccountInfo { get; set; }
         private User _detailUser;
-        private UserManager userManager;
-        private DependencyGroupManager _dependencyGroupManager;
+        private IUserManager _userManager;
+        private IDependencyGroupManager _dependencyGroupManager;
         private List<string> systemRoles;
         private List<string> userRoles;
         private List<DependencyGroup> systemDependencyGroups;
         private List<UserClaim> userDependencyGroups;
-        private BanManager _banManager = new BanManager();
+        private IRestrictedUserManager _banManager;
 
         private DispatcherTimer _rolesPopupTimer;
         private DispatcherTimer _groupsPopupTimer;
@@ -67,15 +68,29 @@ namespace WpfPresentation.Pages
                 throw new ArgumentNullException(nameof(detailUser));
             }
 
-            userManager = new UserManager();
+            _userManager = new UserManager();
             _dependencyGroupManager = new DependencyGroupManager();
+            _banManager = new BanManager();
             _detailUser = detailUser;
             setPageLoadStyling();
             getUserDetails();
-            userRoles = userManager.GetUserRoles(_detailUser.Email);
-            userDependencyGroups = _dependencyGroupManager.GetSingleUserClaims(_detailUser.UserID);
-            systemRoles = userManager.GetRoles();
-            systemDependencyGroups = _dependencyGroupManager.GetAllDependencyGroups();
+
+            try
+            {
+                userRoles = _userManager.GetUserRoles(_detailUser.Email);
+                userDependencyGroups = _dependencyGroupManager.GetSingleUserClaims(_detailUser.UserID);
+                systemRoles = _userManager.GetRoles();
+                systemDependencyGroups = _dependencyGroupManager.GetAllDependencyGroups();
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(
+                    $"An unexpected error occurred:\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
 
             _rolesPopupTimer = new DispatcherTimer();
             _rolesPopupTimer.Interval = TimeSpan.FromMilliseconds(200);
@@ -94,17 +109,21 @@ namespace WpfPresentation.Pages
         ///Created:			   01/29/2026
         ///Summary:			   Method to get the user details from the database and display them on the page, 
         ///                    also sets the user's given name as the header for the details section
-        ///Last Updated By:	   Emilia Keller
-        ///Last Updated:	   03/04/2026	
-        ///What Was Changed:   Update Summary: Retrieves info about the current banned state of a user and displays it.
+        ///Last Updated By:	   Cameron Bredberg
+        ///Last Updated:	   04/12/2026	
+        ///What Was Changed:   Added try/catch to _userManager.GetUser(_detailUser.UserID);
         ///<Summary>
         private void getUserDetails()
         {
-            var userInfo = userManager.GetUser(_detailUser.UserID);
-
-            if (userInfo != null)
+            var userInfo = new User();
+            try
             {
-                UserAccountInfo = new ObservableCollection<string>
+
+                userInfo = _userManager.GetUser(_detailUser.UserID);
+
+                if (userInfo != null)
+                {
+                    UserAccountInfo = new ObservableCollection<string>
                 {
                     $"User ID: {userInfo.UserID}",
                     $"Family Name: {userInfo.FamilyName}",
@@ -116,8 +135,19 @@ namespace WpfPresentation.Pages
                     $"Message Status: {userInfo.MessagesStatus}"
 
                 };
-                UserInfoNameTextBlock.Text = userInfo.GivenName;
+                    UserInfoNameTextBlock.Text = userInfo.GivenName;
+                }
             }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(
+                    $"An unexpected error occurred:\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+
 
             try
             {
@@ -394,47 +424,85 @@ namespace WpfPresentation.Pages
         ///Creator:			   Gabriel Dillon
         ///Created:			   02/23/2026
         ///Summary:			   Method to refresh the roles text box whenever the page is loaded
-        ///Last Updated By:	   Gabriel Dillon
-        ///Last Updated:	   02/23/2026	
-        ///What Was Changed:   Initial Creation
+        ///Last Updated By:	   Cameron Bredberg
+        ///Last Updated:	   04/12/2026
+        ///What Was Changed:   Added try/catch to  _userManager.GetUserRoles(_detailUser.Email);
         ///<Summary>
+        ///
         private void txt_userRoles_Loaded(object sender, RoutedEventArgs e)
         {
             // Fetch data
-            var roles = userManager.GetUserRoles(_detailUser.Email);
+            var roles = new List<string>();
 
-            if (roles != null && roles.Any())
+            try
             {
-                lstUserRoles.ItemsSource = roles;
-                lstUserRoles.FontStyle = FontStyles.Normal;
-                lstUserRoles.Foreground = Brushes.Black;
+                roles = _userManager.GetUserRoles(_detailUser.Email);
+
+                if (roles != null && roles.Any())
+                {
+                    lstUserRoles.ItemsSource = roles;
+                    lstUserRoles.FontStyle = FontStyles.Normal;
+                    lstUserRoles.Foreground = Brushes.Black;
+                }
+                else
+                {
+                    // Explicitly show "None" if list is empty
+                    lstUserRoles.ItemsSource = new List<string> { "None" };
+                    lstUserRoles.FontStyle = FontStyles.Italic;
+                    lstUserRoles.Foreground = Brushes.Gray;
+                }
             }
-            else
+            catch (Exception ex)
             {
-                // Explicitly show "None" if list is empty
-                lstUserRoles.ItemsSource = new List<string> { "None" };
-                lstUserRoles.FontStyle = FontStyles.Italic;
-                lstUserRoles.Foreground = Brushes.Gray;
+
+                MessageBox.Show(
+                    $"An unexpected error occurred:\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
+
         }
 
+        /// <summary>
+        ///Creator:			   Gabriel Dillon
+        ///Created:			   02/23/2026
+        ///Summary:			   Method to refresh the user dependency groups whenever the page is loaded
+        ///Last Updated By:	   Cameron Bredberg
+        ///Last Updated:	   04/12/2026
+        ///What Was Changed:   Added try/catch to _dependencyGroupManager.GetSingleUserClaims(_detailUser.UserID);
+        /// </summary>
         private void txt_userDependencyGroups_Loaded(object sender, RoutedEventArgs e)
         {
             // Fetch data
-            var groups = _dependencyGroupManager.GetSingleUserClaims(_detailUser.UserID);
+            var groups  = new List<UserClaim>();
+            try
+            {
+                groups = _dependencyGroupManager.GetSingleUserClaims(_detailUser.UserID);
 
-            if (groups != null && groups.Any())
-            {
-                lstUserGroups.ItemsSource = groups.Select(g => g.DependencyGroupID).ToList();
-                lstUserGroups.FontStyle = FontStyles.Normal;
-                lstUserGroups.Foreground = Brushes.Black;
+                if (groups != null && groups.Any())
+                {
+                    lstUserGroups.ItemsSource = groups.Select(g => g.DependencyGroupID).ToList();
+                    lstUserGroups.FontStyle = FontStyles.Normal;
+                    lstUserGroups.Foreground = Brushes.Black;
+                }
+                else
+                {
+                    lstUserGroups.ItemsSource = new List<string> { "None" };
+                    lstUserGroups.FontStyle = FontStyles.Italic;
+                    lstUserGroups.Foreground = Brushes.Gray;
+                }
             }
-            else
+            catch (Exception ex)
             {
-                lstUserGroups.ItemsSource = new List<string> { "None" };
-                lstUserGroups.FontStyle = FontStyles.Italic;
-                lstUserGroups.Foreground = Brushes.Gray;
+
+                MessageBox.Show(
+                    $"An unexpected error occurred:\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
+            
         }
 
         private void StackPanel_MouseLeftButtonDown_1(object sender, MouseButtonEventArgs e)
