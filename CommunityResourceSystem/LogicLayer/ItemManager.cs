@@ -217,14 +217,51 @@ namespace LogicLayer
         /// Creator: Nicole Shireman
         /// Created: 03/08/2026
         /// Summary: Adds a new item to the list
-        /// Last Updated By: Nicole Shireman
-        /// Last Updated: 03/08/2026
-        /// What Was Changed: Initial creation
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 04/14/2026
+        /// What Was Changed: Added error checking for item values
         /// </summary>
         public bool AddNewItem(Item item)
         {
             bool added = false;
             int rowsAffected = 0;
+            List<Item> itemIDs = null;
+            try
+            {
+
+                itemIDs = _itemAccessor.GetAllItems();
+                foreach (Item id in itemIDs)
+                {
+                    if (id.ItemID.Equals(item.ItemID))
+                    {
+                        throw new ApplicationException("Item ID already exists. Please use a different ID");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to validate item ID." + ex);
+            }
+
+            if (item.ItemID == null || item.ItemID.ToString().Trim() == "")
+            {
+                throw new ApplicationException("Item ID cannot be empty.");
+            }
+
+            if (item.ItemTypeID == null)
+            {
+                throw new ApplicationException("Item Type ID cannot be empty string.");
+            }
+
+            if (item.ItemTypeID.ToString().Trim() == "")
+            {
+                throw new ApplicationException("Item Type ID cannot be empty string.");
+            }
+
+            if (item.QtyOnHand == int.MinValue)
+            {
+                throw new ApplicationException("Quantity on hand cannot be empty.");
+            }
 
             try
             {
