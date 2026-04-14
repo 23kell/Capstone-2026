@@ -2,15 +2,20 @@
     Creator: Cameron Bredberg
     Created: 2026-03-14
     Summary: An edit view for courseVM
-    Last Updated By: Cameron Bredberg
-    Last Updated: 2026-03-14
-    What Was Changed: Initial Creation
+    Last Updated By: Emilia Keller
+    Last Updated: 2026-04-10
+    What Was Changed: Fixed dropdown bug in relation to prefilled info
 *@
 
 @model DataDomain.CourseVM
 
 @{
     ViewData["Title"] = "Edit";
+    
+    var orgList = (List<SelectListItem>)ViewBag.Organization;
+    var itemToSelect = orgList.FirstOrDefault(x => x.Value == Model.Organization.ToString());
+    if (itemToSelect != null) { itemToSelect.Selected = true; }
+
 }
 
 <h1>Edit</h1>
@@ -37,8 +42,7 @@
 
                 @Html.DropDownListFor(
                 m => m.ServiceProviderID,
-                                (List<SelectListItem>)ViewBag.Organization,
-                                $"{Model.Organization}",
+                                orgList,
                                 new { @class = "form-control" }
                                 )
 
@@ -64,16 +68,16 @@
                 <input asp-for="CourseSyllabus" class="form-control" />
                 <span asp-validation-for="CourseSyllabus" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            @* <div class="form-group">
                 <label asp-for="CourseID" class="control-label"></label>
                 <input asp-for="CourseID" class="form-control" />
                 <span asp-validation-for="CourseID" class="text-danger"></span>
-            </div>
+            </div> *@
             @* <div class="form-group">
                 <label asp-for="ServiceProviderID" class="control-label"></label>
                 <input asp-for="ServiceProviderID" class="form-control" />
                 <span asp-validation-for="ServiceProviderID" class="text-danger"></span>
-            </div> *@
+            </div>
             @* <div class="form-group">
                 <label asp-for="CreatedAt" class="control-label"></label>
                 <input asp-for="CreatedAt" class="form-control" />
@@ -84,11 +88,11 @@
                 <input asp-for="UpdatedAt" class="form-control" />
                 <span asp-validation-for="UpdatedAt" class="text-danger"></span>
             </div> *@
-            <div class="form-group form-check">
+            @* <div class="form-group form-check">
                 <label class="form-check-label">
                     <input class="form-check-input" asp-for="Active" /> @Html.DisplayNameFor(model => model.Active)
                 </label>
-            </div>
+            </div> *@
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
             </div>

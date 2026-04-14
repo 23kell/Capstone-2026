@@ -16,9 +16,9 @@ namespace LogicLayerTests
     /// Creator: Cameron Bredberg
     /// Created: 2026-01-26
     /// Summary: This class contains the test for the course logic layer
-    /// Last Updated By: Cameron Bredberg
-    /// Last Updated: 2026-02-12
-    /// What Was Changed: Added comments
+    /// Last Updated By: Emilia Keller
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Added more tests for filters.
     /// </summary>
     [TestClass()]
     public class CourseManagerTests
@@ -74,6 +74,44 @@ namespace LogicLayerTests
 
             //assert red, green, refactor. 
             Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        [TestMethod()]
+        [ExpectedException(typeof(ArgumentException))]
+        
+        public void AddNewCourseThrowsExeptionForNegitiveCredits()
+        {
+            // arrange: set up conditions and say what expect to happen
+            const bool expectedResult = false;
+            bool actualResult = false;
+
+            const int courseID = 100;
+            const string serviceProviderID = "6";
+            const string courseName = "Spelling 101";
+            const string courseCategory = "English";
+            const int courseCredits = -1;
+            const string courseDescription = "Spelling Description";
+            const string courseSyllabus = "Spelling Syllabus";
+            DateTime createdAt = DateTime.Now;
+            DateTime updatedAt = DateTime.Now;
+            const bool active = true;
+
+            Course course = new Course();
+            course.CourseID = courseID;
+            course.ServiceProviderID = serviceProviderID;
+            course.CourseName = courseName;
+            course.CourseCategory = courseCategory;
+            course.CourseCredits = courseCredits;
+            course.CourseDescription = courseDescription;
+            course.CourseSyllabus = courseSyllabus;
+            course.CreatedAt = createdAt;
+            course.UpdatedAt = updatedAt;
+            course.Active = active;
+
+            //act
+            actualResult = _courseManager.AddNewCourse(course);
+
+            // exeption
         }
 
         [TestMethod()]
@@ -227,6 +265,17 @@ namespace LogicLayerTests
         }
 
         [TestMethod()]
+        public void FilterCoursesByServiceProviderIDReturnsFalse()
+        {
+            const int expectedCount = 0;
+            int actualCount = 0;
+
+            actualCount = _courseManager.FilterCourses("9999").Count();
+
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod()]
         public void FilterCoursesByCourseNameReturnsTrue()
         {
 
@@ -234,6 +283,18 @@ namespace LogicLayerTests
             int actualCount = 0;
 
             actualCount = _courseManager.FilterCourses(courseName: "Baking 101").Count();
+
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod()]
+        public void FilterCoursesByCourseNameReturnsFalse()
+        {
+
+            const int expectedCount = 0;
+            int actualCount = 0;
+
+            actualCount = _courseManager.FilterCourses(courseName: "Inventing rocket bomb defusal surgery").Count();
 
             Assert.AreEqual(expectedCount, actualCount);
         }
@@ -251,12 +312,35 @@ namespace LogicLayerTests
         }
 
         [TestMethod()]
+        public void FilterCoursesByCategoryReturnsFalse()
+        {
+
+            const int expectedCount = 0;
+            int actualCount = 0;
+
+            actualCount = _courseManager.FilterCourses(courseCategory: "Underwater Basketweaving").Count();
+
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod()]
         public void SearchCoursesForKeyWordReturnsAccurateCount()
         {
             const int expectedCount = 1;
             int actualCount = 0;
 
             actualCount = _courseManager.FilterCourses(searchText: "operator").Count;
+
+            Assert.AreEqual(expectedCount, actualCount);
+        }
+
+        [TestMethod()]
+        public void SearchCoursesForNonsenseKeyWordReturnsAccurateCount()
+        {
+            const int expectedCount = 0;
+            int actualCount = 0;
+
+            actualCount = _courseManager.FilterCourses(searchText: "ahjdklsfhklasjdhfklhasdlkjfhalksdjhf").Count;
 
             Assert.AreEqual(expectedCount, actualCount);
         }
@@ -308,7 +392,7 @@ namespace LogicLayerTests
             Assert.IsNull(_courseManager.GetCourseVMByID(0));
         }
 
-        
+
 
     }
 

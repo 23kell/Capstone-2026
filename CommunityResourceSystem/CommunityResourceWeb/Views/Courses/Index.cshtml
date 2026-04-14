@@ -2,10 +2,9 @@
     Creator: Cameron Bredberg
     Created: 2026-03-10
     Summary: A list view model of all the courses
-    Last Updated By: Cameron Bredberg
-    Last Updated: 2026-03-26
-    What Was Changed: Added search, sort, and filter options. 
-                Added if clause for no results
+    Last Updated By: Emilia Keller
+    Last Updated: 2026-04-10
+    What Was Changed: limited length of search queries
 *@
 
 @model IEnumerable<DataDomain.CourseVM>
@@ -59,7 +58,7 @@
                 <label class="form-label fw-semibold" style="font-size:12px;">Search</label>
                 <div class="input-group input-group-sm">
                     <span class="input-group-text"><i class="bi bi-search"></i></span>
-                    <input type="text" name="searchText" value="@searchText"
+                    <input type="text" name="searchText" value="@searchText" maxlength="200"
                            class="form-control" placeholder="Course name or description…" />
                 </div>
             </div>
@@ -171,7 +170,7 @@
                     <td>
                         @Html.ActionLink("Edit", "Edit", new { id = item.CourseID }) |
                         @Html.ActionLink("Details", "Details", new { id = item.CourseID }) |
-                        @Html.ActionLink("Delete", "Delete", new { id = item.CourseID })
+                        @Html.ActionLink("Deactivate", "Delete", new { id = item.CourseID })
                     </td>
                 </tr>
             }
