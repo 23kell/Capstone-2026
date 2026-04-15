@@ -361,117 +361,71 @@ Created:
 Summary:
 	The SectionUser Table
 
-Last Updated By: Abe Kidane
+Last Updated By: Ryan VandenBerg
 
 Last Updated:
-03/22/2026
+04/14/2026
 
 What Was Changed:
-	Kept no ALTER usage and aligned Section feature with Section table updates.
+	Changed the SectionUser table to match the Data Dictionary, and changed the sample data to match.
 <Summary>
 */
 /*****************************************************************/
 
-print '' print '*** Creating the SectionUser table'
+print '' print '*** Creating SectionUser table ***'
 GO
-IF OBJECT_ID('dbo.SectionUser', 'U') IS NULL
-BEGIN
-	CREATE TABLE [dbo].[SectionUser] (
-		[SectionID]		nvarchar(50)	NOT NULL,
-		[UserID]		nvarchar(50)	NOT NULL,
-		[LetterGrade]	char(2)			NULL,
-		[CreatedAt]		datetime		NULL	DEFAULT GETDATE(),
-		[UpdatedAt]		datetime		NULL	DEFAULT GETDATE(),
-		[Active]		bit				NOT NULL	DEFAULT 1,
-		CONSTRAINT [pk_sectionuser] PRIMARY KEY([SectionID] ASC, [UserID] ASC),
-
-		CONSTRAINT [fk_sectionuser_sectionid]
-			FOREIGN KEY ([SectionID])
-			REFERENCES [dbo].[Section]([SectionID]),
-
-		CONSTRAINT [fk_sectionuser_userid]
-			FOREIGN KEY ([UserID])
-			REFERENCES [dbo].[User]([UserID])
-	)
-END
+CREATE TABLE [dbo].[SectionUser]
+(
+	[SectionID]			[nvarchar](50)	NOT NULL,
+	[UserID]			[nvarchar](50)	NOT NULL,
+	[LetterGrade]		[char]			NOT NULL,
+	[CreatedAt]			[datetime]		NOT NULL,
+	[UpdatedAt]			[datetime]		NOT NULL,
+	[Active]			[bit]			NOT NULL	DEFAULT 1,
+	CONSTRAINT [fk_sectionuser_sectionid] FOREIGN KEY ([SectionID])
+		REFERENCES [dbo].[Section] ([SectionID]),
+	CONSTRAINT [fk_sectionuser_userid] FOREIGN KEY ([UserID])
+		REFERENCES [dbo].[User] ([UserID])
+)
 GO
 
-print '' print '*** inserting sectionuser records'
+print '' print '*** Inserting SectionUser sample data ***'
 GO
-
-DECLARE @UserId1 nvarchar(50) = NULL;
-DECLARE @UserId2 nvarchar(50) = NULL;
-
-SELECT TOP 1 @UserId1 = UserID
-FROM dbo.[User]
-ORDER BY UserID;
-
-SELECT TOP 1 @UserId2 = UserID
-FROM dbo.[User]
-WHERE UserID <> @UserId1
-ORDER BY UserID;
-
-IF @UserId2 IS NULL
-BEGIN
-	SET @UserId2 = @UserId1;
-END
-
-IF @UserId1 IS NULL
-BEGIN
-	print '*** Skipping SectionUser seed inserts: no rows exist in dbo.[User].'
-END
-ELSE IF NOT EXISTS (SELECT 1 FROM dbo.Section WHERE SectionID = 'Nvar-Sec1')
-BEGIN
-	print '*** Skipping SectionUser seed inserts: Section ''Nvar-Sec1'' does not exist.'
-END
-ELSE
-BEGIN
-	IF NOT EXISTS (
-		SELECT 1
-		FROM dbo.SectionUser
-		WHERE SectionID = 'Nvar-Sec1'
-		  AND UserID = @UserId1
+INSERT INTO [dbo].[SectionUser] (
+	[SectionID], [UserID], [LetterGrade], [CreatedAt], [UpdatedAt], [Active]
+) VALUES
+	(
+		'Nvar-Sec1', 
+		'11111111-1111-1111-1111-111111111111', 
+		'A', 
+		GETDATE(), 
+		GETDATE(), 
+		1
+	),
+	(
+		'Nvar-Sec1', 
+		'22222222-2222-2222-2222-222222222222', 
+		'B', 
+		GETDATE(), 
+		GETDATE(), 
+		1
+	),
+	(
+		'Nvar-Sec2', 
+		'11111111-1111-1111-1111-111111111111', 
+		'C', 
+		GETDATE(), 
+		GETDATE(), 
+		1
+	),
+	(
+		'Nvar-Sec2', 
+		'33333333-3333-3333-3333-333333333333', 
+		'F', 
+		GETDATE(), 
+		GETDATE(), 
+		0
 	)
-	BEGIN
-		INSERT INTO [dbo].[SectionUser]
-		(
-			[SectionID],
-			[UserID],
-			[LetterGrade],
-			[Active]
-		)
-		VALUES
-		(
-			'Nvar-Sec1',
-			@UserId1,
-			NULL,
-			1
-		)
-	END
-
-	IF NOT EXISTS (
-		SELECT 1
-		FROM dbo.SectionUser
-		WHERE SectionID = 'Nvar-Sec1'
-		  AND UserID = @UserId2
-	)
-	BEGIN
-		INSERT INTO [dbo].[SectionUser]
-		(
-			[SectionID],
-			[UserID],
-			[LetterGrade],
-			[Active]
-		)
-		VALUES
-		(
-			'Nvar-Sec1',
-			@UserId2,
-			'A',
-			1
-		)
-	END
-END
 GO
 
 /**************************** SECTIONUSER STORED PROCEDURES ****************************/
@@ -485,7 +439,7 @@ CREATE PROCEDURE [dbo].[sp_insert_sectionuser]
 (
 	@SectionID		nvarchar(50),
 	@UserID			nvarchar(50),
-	@LetterGrade	char(2) = NULL,
+	@LetterGrade	char,
 	@Active			bit
 )
 AS
@@ -497,6 +451,8 @@ BEGIN
 		[SectionID],
 		[UserID],
 		[LetterGrade],
+		[CreatedAt],
+		[UpdatedAt],
 		[Active]
 	)
 	VALUES
@@ -504,6 +460,8 @@ BEGIN
 		@SectionID,
 		@UserID,
 		@LetterGrade,
+		GETDATE(),
+		GETDATE(),	
 		@Active
 	);
 
@@ -522,7 +480,7 @@ CREATE PROCEDURE [dbo].[sp_update_sectionuser_by_id]
 (
 	@SectionID		nvarchar(50),
 	@UserID			nvarchar(50),
-	@LetterGrade	char(2) = NULL,
+	@LetterGrade	char,
 	@Active			bit
 )
 AS

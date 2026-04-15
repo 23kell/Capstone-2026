@@ -189,6 +189,7 @@
                 <MenuItem x:Name="mnuCreateNoticePage" Header="Create Notice Page" Click="mnuNoticePage_Click"/>
                 <MenuItem x:Name="mnuViewNoticesPage" Header="View Notices Page" Click="mnuViewNoticesPage_Click"/>
                 <MenuItem x:Name="mnuManageShipTo" Header="Manage Shipping Addresses" Click="mnuManageShipTo_Click" />
+                <MenuItem x:Name="mnuViewSectionUsers" Header="View Section Users" Click="mnuViewSectionUsers_Click" />
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>
