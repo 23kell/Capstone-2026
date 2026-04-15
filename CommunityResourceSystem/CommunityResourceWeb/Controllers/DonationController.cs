@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using LogicLayerInterfaces;
+using LogicLayer;
 using DataDomain;
 using Microsoft.AspNetCore.Authorization;
 using CommunityResourceWeb.Models;
@@ -118,6 +119,17 @@ namespace CommunityResourceWeb.Controllers
                 ViewData["ActivePage"] = "Donations";
                 ViewData["ServiceProviders"] = _serviceProviderManager.GetAllServiceProviders();
                 
+                try
+                {
+                    var itemManager = new ItemManager();
+                    var items = itemManager.GetAllItems();
+                    ViewData["AcceptedItems"] = items;
+                }
+                catch
+                {
+                    ViewData["AcceptedItems"] = new List<DataDomain.Item>();
+                }
+                
                 var viewModel = new DonationCreateViewModel
                 {
                     HandoffType = "Drop-off"
@@ -142,83 +154,109 @@ namespace CommunityResourceWeb.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Create(DonationCreateViewModel viewModel)
         {
-            if (!ModelState.IsValid)
-            {
-                try
-                {
-                    ViewData["ActivePage"] = "Donations";
-                    ViewData["ServiceProviders"] = _serviceProviderManager.GetAllServiceProviders();
-                }
-                catch
-                {
-                    // If we can't load service providers, still return the view with errors
-                }
-                return View(viewModel);
-            }
-
-            try
+            // Handle POST
+            if (Request.Method == "POST")
             {
                 var userId = GetCurrentUserId();
                 var userEmail = GetUserEmail();
 
-                // Validate service provider if selected (like WPF)
-                if (!string.IsNullOrEmpty(viewModel.ProviderID))
+                string itemID = null;
+                string itemName = "";
+
+                // Handle item selection (like WPF)
+                if (viewModel.SelectedItemID == "OTHER")
                 {
-                    try
-                    {
-                        var serviceProvider = _serviceProviderManager.GetServiceProviderById(viewModel.ProviderID);
-                        if (serviceProvider == null || !serviceProvider.Active)
-                        {
-                            ModelState.AddModelError("", "The selected service provider is not valid or is inactive. Please select a different provider.");
-                            ViewData["ServiceProviders"] = _serviceProviderManager.GetAllServiceProviders();
-                            return View(viewModel);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        ModelState.AddModelError("", $"Error validating service provider: {ex.Message}");
-                        ViewData["ServiceProviders"] = _serviceProviderManager.GetAllServiceProviders();
-                        return View(viewModel);
-                    }
+                    itemName = string.IsNullOrWhiteSpace(viewModel.OtherItemName) ? "Unknown Item" : viewModel.OtherItemName;
+                    itemID = null;
+                }
+                else if (!string.IsNullOrEmpty(viewModel.SelectedItemID))
+                {
+                    itemID = viewModel.SelectedItemID;
+                    itemName = viewModel.SelectedItemID;
+                }
+                else
+                {
+                    // No selection - use Other as default
+                    itemName = string.IsNullOrWhiteSpace(viewModel.OtherItemName) ? "Unknown Item" : viewModel.OtherItemName;
+                    itemID = null;
                 }
 
-                // Generate description like WPF does: "5 Canned Beans scheduled for Drop-off"
-                string description = $"{viewModel.Quantity} {viewModel.ItemName} scheduled for {viewModel.HandoffType}";
-                if (!string.IsNullOrEmpty(viewModel.Notes))
-                {
-                    description += $"\nNotes: {viewModel.Notes}";
-                }
-
-                // Create the donation header
-                var donationId = _donationManager.AddDonation(userId, userEmail, description, DateTime.Now, viewModel.ProviderID ?? "", viewModel.HandoffType);
-
-                // Create a donation line item (like WPF does)
-                var donationLine = new DataDomain.DonationLine
-                {
-                    DonationID = donationId,
-                    ItemQuantity = viewModel.Quantity,
-                    LineDescription = viewModel.ItemName,
-                    Perishable = viewModel.IsPerishable
-                };
-                _donationManager.AddDonationLine(donationLine);
-
-                TempData["SuccessMessage"] = "Donation created successfully!";
-                return RedirectToAction(nameof(Details), new { id = donationId });
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError("", "Unable to create donation. Please try again: " + ex.Message);
                 try
                 {
-                    ViewData["ActivePage"] = "Donations";
-                    ViewData["ServiceProviders"] = _serviceProviderManager.GetAllServiceProviders();
+                    // Generate description like WPF
+                    string displayType = viewModel.HandoffType == "Drop-off" ? "Delivery" : "Pickup";
+                    string description = $"{viewModel.Quantity} {itemName} scheduled for {displayType}";
+                    if (!string.IsNullOrEmpty(viewModel.Notes))
+                    {
+                        description += $"\nNotes: {viewModel.Notes}";
+                    }
+
+                    // Create donation header using AddDonationV2 like WPF
+                    var donationId = _donationManager.AddDonationV2(userId, userEmail, description, DateTime.Now, viewModel.ProviderID ?? "", viewModel.HandoffType);
+
+                    // If "Other" was selected, create new item
+                    if (viewModel.SelectedItemID == "OTHER" && !string.IsNullOrWhiteSpace(viewModel.OtherItemName))
+                    {
+                        try
+                        {
+                            var newItem = new Item
+                            {
+                                ItemID = viewModel.OtherItemName,
+                                ItemTypeID = "General",
+                                Weight = 0,
+                                IsFragile = false,
+                                QtyOnHand = 0,
+                                QtyReserved = 0,
+                                IsActive = true
+                            };
+                            new ItemManager().AddNewItem(newItem);
+                        }
+                        catch { }
+                    }
+
+                    // Create donation line with ItemID
+                    var donationLine = new DonationLine
+                    {
+                        DonationID = donationId,
+                        ItemID = itemID,
+                        ItemQuantity = viewModel.Quantity,
+                        LineDescription = itemName,
+                        Perishable = viewModel.IsPerishable
+                    };
+                    _donationManager.AddDonationLine(donationLine);
+
+                    try
+                    {
+                        _notificationManager.CreateDonationConfirmationNotification(donationId);
+                    }
+                    catch { }
+
+                    TempData["SuccessMessage"] = "Donation created successfully!";
+                    return RedirectToAction(nameof(Receipt), new { id = donationId });
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError("", "Error creating donation: " + ex.Message);
+                }
+            }
+
+            // GET - load the form
+            try
+            {
+                ViewData["ActivePage"] = "Donations";
+                ViewData["ServiceProviders"] = _serviceProviderManager.GetAllServiceProviders();
+                try
+                {
+                    ViewData["AcceptedItems"] = new ItemManager().GetAllItems();
                 }
                 catch
                 {
-                    // If we can't load service providers, still return the view with errors
+                    ViewData["AcceptedItems"] = new List<DataDomain.Item>();
                 }
-                return View(viewModel);
             }
+            catch { }
+
+            return View(new DonationCreateViewModel { HandoffType = "Drop-off" });
         }
 
         /// <summary>
@@ -542,11 +580,23 @@ namespace CommunityResourceWeb.Controllers
             var lines = _donationManager.GetDonationLines(id);
             var firstLine = lines?.FirstOrDefault();
 
+            try
+            {
+                var itemManager = new ItemManager();
+                var items = itemManager.GetAllItems();
+                ViewData["AcceptedItems"] = items;
+            }
+            catch
+            {
+                ViewData["AcceptedItems"] = new List<DataDomain.Item>();
+            }
+
             var model = new DonationEditViewModel
             {
                 DonationID = id,
                 Email = donation.Email,
-                ItemName = firstLine?.LineDescription ?? "",
+                SelectedItemID = firstLine?.ItemID ?? "",
+                OtherItemName = firstLine?.LineDescription ?? "",
                 Quantity = firstLine?.ItemQuantity ?? 1,
                 HandoffType = donation.HandoffType,
                 IsPerishable = firstLine?.Perishable ?? false,
@@ -555,34 +605,64 @@ namespace CommunityResourceWeb.Controllers
                 Notes = donation.Notes
             };
 
+            if (!string.IsNullOrEmpty(firstLine?.ItemID))
+            {
+                model.SelectedItemID = firstLine.ItemID;
+                model.OtherItemName = "";
+            }
+            else if (!string.IsNullOrEmpty(firstLine?.LineDescription))
+            {
+                model.SelectedItemID = "OTHER";
+                model.OtherItemName = firstLine.LineDescription;
+            }
+
             return View(model);
         }
 
         [HttpPost]
         public IActionResult Edit(DonationEditViewModel model)
         {
-            if (ModelState.IsValid)
+            // Handle POST
+            if (Request.Method == "POST")
             {
                 try
                 {
-                    // Retrieve original donation to get the correct UserID (required by SQL SP)
+                    // Get existing donation
                     var existingDonation = _donationManager.GetDonationByDonationID(model.DonationID);
                     if (existingDonation == null) return NotFound();
 
-                    // Use original UserID to satisfy the SP WHERE clause
                     string ownerId = existingDonation.UserID;
-                    
-                    // Generate new description like WPF/Create
-                    string newDescription = $"{model.Quantity} {model.ItemName} scheduled for {model.HandoffType}";
+                    string itemID = null;
+                    string itemName = "";
+
+                    // Handle item selection
+                    if (model.SelectedItemID == "OTHER")
+                    {
+                        itemName = string.IsNullOrWhiteSpace(model.OtherItemName) ? existingDonation.DonationDescription : model.OtherItemName;
+                        itemID = null;
+                    }
+                    else if (!string.IsNullOrEmpty(model.SelectedItemID))
+                    {
+                        itemID = model.SelectedItemID;
+                        itemName = model.SelectedItemID;
+                    }
+                    else
+                    {
+                        itemName = existingDonation.DonationDescription;
+                    }
+
+                    // Generate new description
+                    string displayType = model.HandoffType == "Drop-off" ? "Delivery" : "Pickup";
+                    string newDescription = $"{model.Quantity} {itemName} scheduled for {displayType}";
                     if (!string.IsNullOrEmpty(model.Notes))
                     {
                         newDescription += $"\nNotes: {model.Notes}";
                     }
 
-                    // 1. Edit Donation Header
+                    // Edit donation header
                     _donationManager.EditDonation(model.DonationID, model.Email ?? "", ownerId, model.OriginalDescription ?? "", newDescription);
 
-                    // 2. Edit Donation Line
+                    // Edit donation line
                     var lines = _donationManager.GetDonationLines(model.DonationID);
                     if (lines != null && lines.Any())
                     {
@@ -590,12 +670,19 @@ namespace CommunityResourceWeb.Controllers
                         var newLine = new DonationLine
                         {
                             DonationID = model.DonationID,
+                            ItemID = itemID,
                             ItemQuantity = model.Quantity,
-                            LineDescription = model.ItemName,
+                            LineDescription = itemName,
                             Perishable = model.IsPerishable
                         };
                         _donationManager.EditDonationLine(oldLine, newLine);
                     }
+
+                    try
+                    {
+                        _notificationManager.CreateCustomNotification(ownerId, "Donation Updated", $"Your donation ({model.DonationID}) has been successfully updated.", "Donation");
+                    }
+                    catch { }
 
                     TempData["SuccessMessage"] = "Donation updated successfully!";
                     return RedirectToAction(nameof(Details), new { id = model.DonationID });
@@ -605,6 +692,17 @@ namespace CommunityResourceWeb.Controllers
                     TempData["ErrorMessage"] = "Error updating donation: " + ex.Message;
                 }
             }
+
+            // GET - reload items
+            try
+            {
+                ViewData["AcceptedItems"] = new ItemManager().GetAllItems();
+            }
+            catch
+            {
+                ViewData["AcceptedItems"] = new List<DataDomain.Item>();
+            }
+
             return View(model);
         }
 

@@ -1574,6 +1574,29 @@ namespace WpfPresentation
             }
         }
 
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/10/2026
+        /// Summary: Navigates to the Check In Donation page.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/10/2026
+        /// What Was Changed: Initial Creation - Add menu and navigation for Check in Donation
+        /// </summary>
+        private void mnuCheckInDonation_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to check in donations.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            FeatureFrame.Navigate(new CheckInDonationWindow(_accessToken));
+        }
+
 
         /// <summary>
         /// Creator: Celeste Brammer

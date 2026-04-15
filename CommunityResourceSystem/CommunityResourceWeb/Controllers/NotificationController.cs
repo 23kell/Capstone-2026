@@ -18,13 +18,31 @@ namespace CommunityResourceWeb.Controllers
         public IActionResult Index()
         {
             ViewData["ActivePage"] = "Notifications";
-            var userId = User.Identity?.Name ?? "11111111-1111-1111-1111-111111111111";
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "11111111-1111-1111-1111-111111111111";
             var notifications = _notificationManager.GetUserNotifications(userId);
             return View(notifications);
         }
 
         [HttpPost]
+        [IgnoreAntiforgeryToken]
         public IActionResult MarkRead(string id)
+        {
+            try
+            {
+                if (_notificationManager.MarkNotificationAsRead(id))
+                {
+                    return Json(new { success = true });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+            return Json(new { success = false });
+        }
+
+        [HttpGet]
+        public IActionResult MarkAsRead(string id)
         {
             try
             {
@@ -43,7 +61,7 @@ namespace CommunityResourceWeb.Controllers
         [HttpGet]
         public IActionResult GetRecent()
         {
-            var userId = User.Identity?.Name ?? "11111111-1111-1111-1111-111111111111";
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "11111111-1111-1111-1111-111111111111";
             var notifications = _notificationManager.GetUserNotifications(userId)
                 .OrderByDescending(n => n.CreatedAt)
                 .Take(5)

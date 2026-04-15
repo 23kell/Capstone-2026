@@ -127,6 +127,7 @@ GO
 CREATE TABLE [dbo].[DonationLine] (
     [DonationLineID]	[int] IDENTITY(100000,1) NOT NULL,
     [DonationID]		[nvarchar](50)			NOT NULL,
+    [ItemID]			[nvarchar](100)			NULL,
     [ItemQuantity]		[int]					NOT NULL DEFAULT 1,
     [LineDescription]	[nvarchar](500)			NULL,
     [Perishable]		[bit]					NOT NULL DEFAULT 0,

@@ -18,6 +18,8 @@ namespace CommunityResourceWeb.Models
         public bool CanReschedule { get; set; }
         public bool CanPause { get; set; }
         public bool CanResume { get; set; }
+        public int TotalItemCount => DonationLines?.Sum(l => l.ItemQuantity) ?? 0;
+        public decimal TotalValue => TotalItemCount * 10m;
         public string StatusBadgeClass => GetStatusBadgeClass(Donation.Status);
         public string HandoffTypeIcon => GetHandoffTypeIcon(Donation.HandoffType);
 

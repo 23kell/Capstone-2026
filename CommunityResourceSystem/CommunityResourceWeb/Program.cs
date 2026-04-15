@@ -74,6 +74,7 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IDonationManager, DonationManager>();
             builder.Services.AddScoped<IRestrictedUserManager, RestrictedUserManager>();
             builder.Services.AddScoped<IReceivingRecordManager, ReceivingRecordManager>();
+            builder.Services.AddScoped<IDonationCheckInManager, DonationCheckInManager>();
             builder.Services.AddScoped<INotificationManager, NotificationManager>();
             builder.Services.AddScoped<IBatchManager, BatchManager>();
 

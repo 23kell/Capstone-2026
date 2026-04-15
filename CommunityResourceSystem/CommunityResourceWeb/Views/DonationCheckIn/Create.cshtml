@@ -1,0 +1,161 @@
+@model DataDomain.DonationCheckIn
+@{
+    ViewData["Title"] = "Check In Donation";
+}
+
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index">Check In Donation</a></li>
+                <li class="breadcrumb-item active">New Check-In</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Check In Donation</h1>
+        <p class="page-subtitle">Log received donation and add to inventory</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="crs-card">
+            <div class="crs-card-header">
+                <span>Donation Check-In Form</span>
+            </div>
+            <div class="crs-card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <!-- Donation Selection -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="DonationID" class="form-label fw-bold">Donation ID</label>
+                            <select asp-for="DonationID" class="form-select">
+                                <option value="">-- Select Donation --</option>
+                                @if (ViewBag.Donations != null)
+                                {
+                                    foreach (var d in ViewBag.Donations)
+                                    {
+                                        <option value="@d.DonationID">@d.DonationID - @d.DonationDescription</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="DonationID" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ItemID" class="form-label fw-bold">Item</label>
+                            <select asp-for="ItemID" class="form-select">
+                                <option value="">-- Select Item --</option>
+                                @if (ViewBag.Items != null)
+                                {
+                                    foreach (var i in ViewBag.Items)
+                                    {
+                                        <option value="@i.ItemID">@i.ItemID</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="ItemID" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="ItemQuantity" class="form-label fw-bold">Quantity</label>
+                            <input asp-for="ItemQuantity" class="form-control" min="1" value="1" />
+                            <span asp-validation-for="ItemQuantity" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Classification" class="form-label fw-bold">Classification</label>
+                            <select asp-for="Classification" class="form-select">
+                                <option value="General">General</option>
+                                <option value="Food">Food</option>
+                                <option value="Tools">Tools</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Education">Education</option>
+                                <option value="Medical">Medical</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span asp-validation-for="Classification" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <!-- Temperature Logging -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Temperature (°F)</label>
+                            <input asp-for="Temperature" class="form-control" placeholder="72.0" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Correct Temperature (°F)</label>
+                            <input value="40.0" class="form-control" readonly title="40°F or below for perishables" />
+                        </div>
+                    </div>
+
+                    <!-- Storage Information -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="StorageStatus" class="form-label fw-bold">Storage Status</label>
+                            <select asp-for="StorageStatus" class="form-select">
+                                <option value="Pending">Pending</option>
+                                <option value="In Storage">In Storage</option>
+                                <option value="Ready for Shipping">Ready for Shipping</option>
+                                <option value="Assigned">Assigned</option>
+                            </select>
+                            <span asp-validation-for="StorageStatus" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="StorageLocation" class="form-label fw-bold">Storage Location</label>
+                            <input asp-for="StorageLocation" class="form-control" placeholder="e.g. Warehouse A, Shelf B-2" />
+                            <span asp-validation-for="StorageLocation" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Notes" class="form-label fw-bold">Notes</label>
+                        <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Additional notes about the donation..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger small"></span>
+                    </div>
+
+                    <div class="pt-3 border-top">
+                        <button type="submit" class="btn btn-crs-primary px-4">
+                            <i class="bi bi-check-circle me-2"></i>Check In Donation
+                        </button>
+                        <a asp-action="Index" class="btn btn-link text-muted">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="mission-banner">
+            <h6 class="fw-bold mb-2"><i class="bi bi-info-circle-fill me-2"></i>Check-In Process</h6>
+            <p class="mb-2 small">
+                <strong>Normal Flow:</strong>
+            </p>
+            <ol class="small mb-3">
+                <li>Select donation to check in</li>
+                <li>Enter item details and classification</li>
+                <li>Log temperature (for perishables)</li>
+                <li>Set storage status and location</li>
+                <li>Submit to add to inventory</li>
+            </ol>
+            <p class="mb-0 small text-muted">
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                After check-in, use "Complete" to log temperature and add item to inventory.
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Temperature validation for perishables
+        document.querySelector('input[name="Temperature"]').addEventListener('change', function() {
+            var temp = parseFloat(this.value);
+            if (temp > 40) {
+                alert('Warning: Temperature exceeds 40°F. This item may not be safe for storage.');
+            }
+        });
+    </script>
+}

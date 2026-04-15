@@ -184,22 +184,44 @@ namespace DataAccessLayer
         {
             int donationLineID = 0;
             var conn = DBConnection.GetConnection();
+            
             var cmdText = "sp_insert_donationline";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
-            cmd.Parameters.Add("@DonationID", System.Data.SqlDbType.NVarChar, 50);
-            cmd.Parameters["@DonationID"].Value = donationLine.DonationID;
-            cmd.Parameters.Add("@ItemQuantity", System.Data.SqlDbType.Int);
-            cmd.Parameters["@ItemQuantity"].Value = donationLine.ItemQuantity;
-            cmd.Parameters.Add("@LineDescription", System.Data.SqlDbType.NVarChar, 500);
-            cmd.Parameters["@LineDescription"].Value = (object?)donationLine.LineDescription ?? DBNull.Value;
-            cmd.Parameters.Add("@Perishable", System.Data.SqlDbType.Bit);
-            cmd.Parameters["@Perishable"].Value = donationLine.Perishable;
-            cmd.Parameters.Add("@Notes", System.Data.SqlDbType.Text);
-            cmd.Parameters["@Notes"].Value = (object?)donationLine.Notes ?? DBNull.Value;
-
+            
             try
             {
+                cmd.Parameters.Add("@DonationID", System.Data.SqlDbType.NVarChar, 50);
+                cmd.Parameters["@DonationID"].Value = donationLine.DonationID;
+                cmd.Parameters.Add("@ItemID", System.Data.SqlDbType.NVarChar, 100);
+                cmd.Parameters["@ItemID"].Value = (object?)donationLine.ItemID ?? DBNull.Value;
+                cmd.Parameters.Add("@ItemQuantity", System.Data.SqlDbType.Int);
+                cmd.Parameters["@ItemQuantity"].Value = donationLine.ItemQuantity;
+                cmd.Parameters.Add("@LineDescription", System.Data.SqlDbType.NVarChar, 500);
+                cmd.Parameters["@LineDescription"].Value = (object?)donationLine.LineDescription ?? DBNull.Value;
+                cmd.Parameters.Add("@Perishable", System.Data.SqlDbType.Bit);
+                cmd.Parameters["@Perishable"].Value = donationLine.Perishable;
+                cmd.Parameters.Add("@Notes", System.Data.SqlDbType.Text);
+                cmd.Parameters["@Notes"].Value = (object?)donationLine.Notes ?? DBNull.Value;
+
+                conn.Open();
+                donationLineID = Convert.ToInt32(cmd.ExecuteScalar());
+            }
+            catch (SqlException)
+            {
+                cmd.Parameters.Clear();
+                cmd.Parameters.Add("@DonationID", System.Data.SqlDbType.NVarChar, 50);
+                cmd.Parameters["@DonationID"].Value = donationLine.DonationID;
+                cmd.Parameters.Add("@ItemQuantity", System.Data.SqlDbType.Int);
+                cmd.Parameters["@ItemQuantity"].Value = donationLine.ItemQuantity;
+                cmd.Parameters.Add("@LineDescription", System.Data.SqlDbType.NVarChar, 500);
+                cmd.Parameters["@LineDescription"].Value = (object?)donationLine.LineDescription ?? DBNull.Value;
+                cmd.Parameters.Add("@Perishable", System.Data.SqlDbType.Bit);
+                cmd.Parameters["@Perishable"].Value = donationLine.Perishable;
+                cmd.Parameters.Add("@Notes", System.Data.SqlDbType.Text);
+                cmd.Parameters["@Notes"].Value = (object?)donationLine.Notes ?? DBNull.Value;
+
+                conn.Close();
                 conn.Open();
                 donationLineID = Convert.ToInt32(cmd.ExecuteScalar());
             }
@@ -474,41 +496,93 @@ namespace DataAccessLayer
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
 
-            cmd.Parameters.Add("@DonationLineID", System.Data.SqlDbType.Int);
-            cmd.Parameters["@DonationLineID"].Value = oldLine.DonationLineID;
-
-            cmd.Parameters.Add("@ItemQuantity", System.Data.SqlDbType.Int);
-            cmd.Parameters["@ItemQuantity"].Value = oldLine.ItemQuantity;
-
-            cmd.Parameters.Add("@LineDescription", System.Data.SqlDbType.NVarChar, 500);
-            cmd.Parameters["@LineDescription"].Value = (object?)oldLine.LineDescription ?? DBNull.Value;
-
-            cmd.Parameters.Add("@Perishable", System.Data.SqlDbType.Bit);
-            cmd.Parameters["@Perishable"].Value = oldLine.Perishable;
-
-            cmd.Parameters.Add("@Active", System.Data.SqlDbType.Bit);
-            cmd.Parameters["@Active"].Value = oldLine.Active;
-
-            cmd.Parameters.Add("@Notes", System.Data.SqlDbType.Text);
-            cmd.Parameters["@Notes"].Value = (object?)oldLine.Notes ?? DBNull.Value;
-
-            cmd.Parameters.Add("@NewItemQuantity", System.Data.SqlDbType.Int);
-            cmd.Parameters["@NewItemQuantity"].Value = newLine.ItemQuantity;
-
-            cmd.Parameters.Add("@NewLineDescription", System.Data.SqlDbType.NVarChar, 500);
-            cmd.Parameters["@NewLineDescription"].Value = (object?)newLine.LineDescription ?? DBNull.Value;
-
-            cmd.Parameters.Add("@NewPerishable", System.Data.SqlDbType.Bit);
-            cmd.Parameters["@NewPerishable"].Value = newLine.Perishable;
-
-            cmd.Parameters.Add("@NewActive", System.Data.SqlDbType.Bit);
-            cmd.Parameters["@NewActive"].Value = newLine.Active;
-
-            cmd.Parameters.Add("@NewNotes", System.Data.SqlDbType.Text);
-            cmd.Parameters["@NewNotes"].Value = (object?)newLine.Notes ?? DBNull.Value;
-
             try
             {
+                cmd.Parameters.Add("@DonationLineID", System.Data.SqlDbType.Int);
+                cmd.Parameters["@DonationLineID"].Value = oldLine.DonationLineID;
+
+                // Try with ItemID first
+                cmd.Parameters.Add("@ItemID", System.Data.SqlDbType.NVarChar, 100);
+                cmd.Parameters["@ItemID"].Value = (object?)oldLine.ItemID ?? DBNull.Value;
+
+                cmd.Parameters.Add("@ItemQuantity", System.Data.SqlDbType.Int);
+                cmd.Parameters["@ItemQuantity"].Value = oldLine.ItemQuantity;
+
+                cmd.Parameters.Add("@LineDescription", System.Data.SqlDbType.NVarChar, 500);
+                cmd.Parameters["@LineDescription"].Value = (object?)oldLine.LineDescription ?? DBNull.Value;
+
+                cmd.Parameters.Add("@Perishable", System.Data.SqlDbType.Bit);
+                cmd.Parameters["@Perishable"].Value = oldLine.Perishable;
+
+                cmd.Parameters.Add("@Active", System.Data.SqlDbType.Bit);
+                cmd.Parameters["@Active"].Value = oldLine.Active;
+
+                cmd.Parameters.Add("@Notes", System.Data.SqlDbType.Text);
+                cmd.Parameters["@Notes"].Value = (object?)oldLine.Notes ?? DBNull.Value;
+
+                cmd.Parameters.Add("@NewItemID", System.Data.SqlDbType.NVarChar, 100);
+                cmd.Parameters["@NewItemID"].Value = (object?)newLine.ItemID ?? DBNull.Value;
+
+                cmd.Parameters.Add("@NewItemQuantity", System.Data.SqlDbType.Int);
+                cmd.Parameters["@NewItemQuantity"].Value = newLine.ItemQuantity;
+
+                cmd.Parameters.Add("@NewLineDescription", System.Data.SqlDbType.NVarChar, 500);
+                cmd.Parameters["@NewLineDescription"].Value = (object?)newLine.LineDescription ?? DBNull.Value;
+
+                cmd.Parameters.Add("@NewPerishable", System.Data.SqlDbType.Bit);
+                cmd.Parameters["@NewPerishable"].Value = newLine.Perishable;
+
+                cmd.Parameters.Add("@NewActive", System.Data.SqlDbType.Bit);
+                cmd.Parameters["@NewActive"].Value = newLine.Active;
+
+                cmd.Parameters.Add("@NewNotes", System.Data.SqlDbType.Text);
+                cmd.Parameters["@NewNotes"].Value = (object?)newLine.Notes ?? DBNull.Value;
+
+                conn.Open();
+                var result = cmd.ExecuteScalar();
+                if (result != null && result != DBNull.Value)
+                {
+                    rows = Convert.ToInt32(result);
+                }
+            }
+            catch (SqlException)
+            {
+                // Stored procedure doesn't have ItemID parameters - retry without them
+                cmd.Parameters.Clear();
+                cmd.Parameters.Add("@DonationLineID", System.Data.SqlDbType.Int);
+                cmd.Parameters["@DonationLineID"].Value = oldLine.DonationLineID;
+
+                cmd.Parameters.Add("@ItemQuantity", System.Data.SqlDbType.Int);
+                cmd.Parameters["@ItemQuantity"].Value = oldLine.ItemQuantity;
+
+                cmd.Parameters.Add("@LineDescription", System.Data.SqlDbType.NVarChar, 500);
+                cmd.Parameters["@LineDescription"].Value = (object?)oldLine.LineDescription ?? DBNull.Value;
+
+                cmd.Parameters.Add("@Perishable", System.Data.SqlDbType.Bit);
+                cmd.Parameters["@Perishable"].Value = oldLine.Perishable;
+
+                cmd.Parameters.Add("@Active", System.Data.SqlDbType.Bit);
+                cmd.Parameters["@Active"].Value = oldLine.Active;
+
+                cmd.Parameters.Add("@Notes", System.Data.SqlDbType.Text);
+                cmd.Parameters["@Notes"].Value = (object?)oldLine.Notes ?? DBNull.Value;
+
+                cmd.Parameters.Add("@NewItemQuantity", System.Data.SqlDbType.Int);
+                cmd.Parameters["@NewItemQuantity"].Value = newLine.ItemQuantity;
+
+                cmd.Parameters.Add("@NewLineDescription", System.Data.SqlDbType.NVarChar, 500);
+                cmd.Parameters["@NewLineDescription"].Value = (object?)newLine.LineDescription ?? DBNull.Value;
+
+                cmd.Parameters.Add("@NewPerishable", System.Data.SqlDbType.Bit);
+                cmd.Parameters["@NewPerishable"].Value = newLine.Perishable;
+
+                cmd.Parameters.Add("@NewActive", System.Data.SqlDbType.Bit);
+                cmd.Parameters["@NewActive"].Value = newLine.Active;
+
+                cmd.Parameters.Add("@NewNotes", System.Data.SqlDbType.Text);
+                cmd.Parameters["@NewNotes"].Value = (object?)newLine.Notes ?? DBNull.Value;
+
+                conn.Close();
                 conn.Open();
                 var result = cmd.ExecuteScalar();
                 if (result != null && result != DBNull.Value)
@@ -1659,11 +1733,22 @@ namespace DataAccessLayer
         /// <returns>DonationLine object populated with data</returns>
         private DonationLine ReadDonationLineFromReader(SqlDataReader reader)
         {
+            string itemID = null;
+            try
+            {
+                itemID = reader["ItemID"] as string;
+            }
+            catch
+            {
+                // Column might not exist in older database
+            }
+
             return new DonationLine
             {
                 DonationLineID = reader.GetInt32(reader.GetOrdinal("DonationLineID")),
                 DonationID = reader.GetString(reader.GetOrdinal("DonationID")),
-                LineDescription = reader.GetString(reader.GetOrdinal("LineDescription")),
+                ItemID = itemID,
+                LineDescription = reader["LineDescription"] as string,
                 ItemQuantity = reader.GetInt32(reader.GetOrdinal("ItemQuantity")),
                 Perishable = reader.GetBoolean(reader.GetOrdinal("Perishable")),
                 Active = reader.GetBoolean(reader.GetOrdinal("Active"))

@@ -37,6 +37,7 @@
     {
         public int DonationLineID { get; set; }
         public required string DonationID { get; set; }
+        public string? ItemID { get; set; }
         public int ItemQuantity { get; set; }
         public string? LineDescription { get; set; }
         public bool Perishable { get; set; }

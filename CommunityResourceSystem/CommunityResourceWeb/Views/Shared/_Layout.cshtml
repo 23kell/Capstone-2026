@@ -104,9 +104,17 @@
 
             @if (!User.IsInRole("Banned"))
             {
-                <button class="btn-icon" title="Notifications" aria-label="Notifications">
-                    <i class="bi bi-bell"></i>
-                </button>
+                <div class="dropdown d-inline-block">
+                    <button class="btn-icon position-relative" title="Notifications" aria-label="Notifications" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false" onclick="fetchNotifications()">
+                        <i class="bi bi-bell"></i>
+                        <span id="unreadBadge" class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle" style="display:none;">
+                            <span class="visually-hidden">New alerts</span>
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="notificationDropdown" id="notificationList" style="width: 300px; max-height: 400px; overflow-y: auto;">
+                        <li><span class="dropdown-item text-muted small text-center">Loading notifications...</span></li>
+                    </ul>
+                </div>
                 <button class="btn-icon d-md-none" title="Search" aria-label="Search">
                     <i class="bi bi-search"></i>
                 </button>
@@ -297,6 +305,11 @@
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AcceptedItems" ? "active" : "")">
                     <i class="bi bi-list-ul"></i>Accepted Items
                 </a>
+
+                <a asp-controller="DonationCheckIn" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "DonationCheckIn" ? "active" : "")">
+                    <i class="bi bi-box-seam"></i> Check In Donation
+                </a>
             }
 
             <!-- ── Temp Dev Access ─────────────────────────────────────────── -->
@@ -440,6 +453,61 @@
                 bsAlert.close();
             }, 5000);
         });
+
+        // Notifications logic
+        function loadNotificationBadge() {
+            fetch('/Notification/GetRecent')
+                .then(r => r.json())
+                .then(data => {
+                    if(data.unreadCount > 0) {
+                        document.getElementById('unreadBadge').style.display = 'block';
+                    } else {
+                        document.getElementById('unreadBadge').style.display = 'none';
+                    }
+                }).catch(e => console.error("Could not load notifications count", e));
+        }
+        
+        // Initial load
+        loadNotificationBadge();
+
+        function fetchNotifications() {
+            const list = document.getElementById('notificationList');
+            list.innerHTML = '<li><span class="dropdown-item text-muted small text-center">Loading notifications...</span></li>';
+            
+            fetch('/Notification/GetRecent')
+                .then(r => r.json())
+                .then(data => {
+                    list.innerHTML = '';
+                    
+                    if(data.unreadCount > 0) {
+                        document.getElementById('unreadBadge').style.display = 'block';
+                    } else {
+                        document.getElementById('unreadBadge').style.display = 'none';
+                    }
+                    
+                    if(data.notifications && data.notifications.length > 0) {
+                        data.notifications.forEach(n => {
+                            let item = `<li class="border-bottom">
+                                <a class="dropdown-item ${n.isRead ? '' : 'fw-bold bg-light'}" href="/Notification">
+                                    <div class="d-flex justify-content-between">
+                                        <small class="text-primary">${n.title}</small>
+                                        <small class="text-muted" style="font-size: 0.7em;">${n.time}</small>
+                                    </div>
+                                    <div class="text-wrap small" style="width: 260px;">
+                                        ${n.message}
+                                    </div>
+                                </a>
+                            </li>`;
+                            list.insertAdjacentHTML('beforeend', item);
+                        });
+                        list.insertAdjacentHTML('beforeend', `<li><a class="dropdown-item text-center text-primary small" href="/Notification">View all notifications</a></li>`);
+                    } else {
+                        list.innerHTML = '<li><span class="dropdown-item text-muted small text-center">No recent notifications</span></li>';
+                    }
+                }).catch(e => {
+                    list.innerHTML = '<li><span class="dropdown-item text-danger small text-center">Could not load notifications</span></li>';
+                });
+        }
     </script>
 
     @* Allow child views to inject page-specific scripts at the bottom *@

@@ -12,10 +12,10 @@ namespace CommunityResourceWeb.Controllers
     /// Summary: Controller for "Where to Donate" page displaying service provider cards
     ///          with filtering, search, and donation initiation capabilities.
     /// Last Updated By: Yahya Halim
-    /// Last Updated: 03/14/2026
-    /// What Was Changed: Initial creation
+    /// Last Updated: 04/14/2026
+    /// What Was Changed: Removed [Authorize] to allow guest access
     /// </summary>
-    [Authorize]
+    [AllowAnonymous]
     public class WhereToDonateController : Controller
     {
         private readonly IServiceProviderManager _serviceProviderManager;

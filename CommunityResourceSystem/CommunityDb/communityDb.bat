@@ -44,6 +44,8 @@ sqlcmd -S localhost -E -i YahyaHalim\ViewRequestStatus.sql
 sqlcmd -S localhost -E -i YahyaHalim\DonationDrive.sql
 sqlcmd -S localhost -E -i YahyaHalim\DonationRequirements.sql
 sqlcmd -S localhost -E -i YahyaHalim\AdminDonationDeactivation.sql
+sqlcmd -S localhost -E -i YahyaHalim\DonationLineItemIDUpdate.sql
+sqlcmd -S localhost -E -i YahyaHalim\CheckInDonation.sql
 
 
 

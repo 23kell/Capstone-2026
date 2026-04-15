@@ -7,9 +7,10 @@ namespace CommunityResourceWeb.Models
         [Required]
         public string DonationID { get; set; }
 
-        [Required]
-        [Display(Name = "Item Name")]
-        public string ItemName { get; set; }
+        public string SelectedItemID { get; set; } = "";
+
+        [StringLength(100, MinimumLength = 2, ErrorMessage = "Item name must be between 2 and 100 characters.")]
+        public string OtherItemName { get; set; } = "";
 
         [Required]
         [Range(1, 10000)]
@@ -28,5 +29,17 @@ namespace CommunityResourceWeb.Models
         public string? CurrentStatus { get; set; }
         public string? Email { get; set; }
         public string? OriginalDescription { get; set; }
+
+        public string ItemName 
+        { 
+            get 
+            {
+                if (!string.IsNullOrEmpty(SelectedItemID) && SelectedItemID != "OTHER")
+                {
+                    return SelectedItemID;
+                }
+                return OtherItemName;
+            }
+        }
     }
 }

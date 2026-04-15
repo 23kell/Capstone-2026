@@ -50,12 +50,21 @@
                             <span asp-validation-for="ProviderID" class="text-danger x-small mt-1 d-block"></span>
                         </div>
 
-                        <!-- Item Name & Quantity -->
+                        <!-- Item Selection & Quantity -->
                         <div class="col-md-8">
-                            <label asp-for="ItemName" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Item Name</label>
-                            <input asp-for="ItemName" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" placeholder="e.g. Canned Beans, Blankets..." />
-                            <span asp-validation-for="ItemName" class="text-danger x-small mt-1 d-block"></span>
-
+                            <label class="form-label small fw-bold text-uppercase tracking-wider text-muted">Select Item</label>
+                            <select id="SelectedItemID" name="SelectedItemID" class="form-select border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring">
+                                <option value="">-- Select an Item --</option>
+                                @if (ViewData["AcceptedItems"] is IEnumerable<DataDomain.Item> items)
+                                {
+                                    @foreach (var item in items)
+                                    {
+                                        <option value="@item.ItemID">@item.ItemID</option>
+                                    }
+                                }
+                                <option value="OTHER">-- Other (Enter New Item) --</option>
+                            </select>
+                            <span asp-validation-for="SelectedItemID" class="text-danger x-small mt-1 d-block"></span>
                         </div>
                         <div class="col-md-4">
                             <label asp-for="Quantity" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Quantity</label>
@@ -63,6 +72,13 @@
                                 <input asp-for="Quantity" type="number" class="form-control border-0 bg-light py-2 px-3 rounded-start-3 shadow-none focus-ring" min="1" />
                             </div>
                             <span asp-validation-for="Quantity" class="text-danger x-small mt-1 d-block"></span>
+                        </div>
+
+                        <!-- Other Item Name (hidden by default) -->
+                        <div class="col-12" id="otherItemSection" style="display: none;">
+                            <label asp-for="OtherItemName" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Other Item Name</label>
+                            <input asp-for="OtherItemName" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" placeholder="Enter the item name..." />
+                            <span asp-validation-for="OtherItemName" class="text-danger x-small mt-1 d-block"></span>
                         </div>
 
                         <!-- Delivery Type -->
@@ -114,16 +130,45 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const itemName = document.getElementById('ItemName');
+        const selectedItem = document.getElementById('SelectedItemID');
+        const otherItemSection = document.getElementById('otherItemSection');
+        const otherItemName = document.getElementById('OtherItemName');
         const quantity = document.getElementById('Quantity');
         const handoffType = document.getElementById('HandoffType');
         const notes = document.getElementById('Notes');
         const summaryPreview = document.getElementById('summaryPreview');
 
+        selectedItem.addEventListener('change', function() {
+            if (this.value === 'OTHER') {
+                otherItemSection.style.display = 'block';
+                otherItemName.focus();
+            } else {
+                otherItemSection.style.display = 'none';
+                otherItemName.value = '';
+            }
+            updateSummary();
+        });
+
+        otherItemName.addEventListener('input', updateSummary);
+        quantity.addEventListener('input', updateSummary);
+        handoffType.addEventListener('change', updateSummary);
+        notes.addEventListener('input', updateSummary);
+
         function updateSummary() {
             const qty = quantity.value || '0';
-            const item = itemName.value.trim() || 'items';
-            const type = handoffType.options[handoffType.selectedIndex].text.split(' ')[0]; // Just 'Drop-off' or 'Pick-up'
+            let item = '';
+
+            if (selectedItem.value === 'OTHER') {
+                item = otherItemName.value.trim();
+            } else if (selectedItem.value) {
+                item = selectedItem.options[selectedItem.selectedIndex].text;
+            }
+
+            if (!item) item = 'items';
+
+            let type = handoffType.options[handoffType.selectedIndex].text.split(' ')[0];
+            if (type === 'Drop-off') type = 'Delivery';
+            if (type === 'Pick-up') type = 'Pickup';
             const noteText = notes.value.trim();
 
             let summary = `${qty} ${item} scheduled for ${type}`;
@@ -133,12 +178,7 @@
             summaryPreview.value = summary;
         }
 
-        itemName.addEventListener('input', updateSummary);
-        quantity.addEventListener('input', updateSummary);
-        handoffType.addEventListener('change', updateSummary);
-        notes.addEventListener('input', updateSummary);
-
-        updateSummary(); // Initial run
+        updateSummary();
     });
 </script>
 

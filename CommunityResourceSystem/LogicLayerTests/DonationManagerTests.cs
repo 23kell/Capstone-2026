@@ -43,7 +43,7 @@ namespace LogicLayerTests
         {
             _fakeAccessor = new DonationAccessorFake();
             _fakeNotificationManager = new NotificationManagerFake();
-            _manager = new DonationManager();
+            _manager = new DonationManager(_fakeAccessor, _fakeNotificationManager);
         }
 
         /// <summary>

@@ -7,6 +7,7 @@ using LogicLayer;
 using LogicLayerInterfaces;
 using DataAccessFakes;
 using DataAccessLayer;
+using System.Collections.Generic;
 
 namespace WpfPresentation.Pages
 {
@@ -14,10 +15,13 @@ namespace WpfPresentation.Pages
     {
         private IDonationManager _donationManager;
         private IServiceProviderManager _serviceProviderManager;
+        private IItemManager _itemManager;
         private Donation _existingDonation;
         private ServiceProvider _serviceProvider;
         private bool _isAddMode;
         private MainWindow _parent;
+        private List<Item> _acceptedItems;
+        private string? _selectedItemID;
 
         // When true, Input_Changed will skip calling UpdateDescription.
         // Used to prevent programmatic field population from overwriting an existing saved description.
@@ -64,8 +68,18 @@ namespace WpfPresentation.Pages
                 var notificationManager = new NotificationManager();
                 _donationManager = new DonationManager();
                 _serviceProviderManager = new ServiceProviderManager();
+                _itemManager = new ItemManager();
                 _isAddMode = true;
                 LoadUsers();
+
+                try
+                {
+                    LoadAcceptedItems();
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("Could not load accepted items: " + ex.Message);
+                }
 
                 // Default quantity to 1 for new donations
                 if (txtQuantity != null)
@@ -134,9 +148,20 @@ namespace WpfPresentation.Pages
                 var notificationManager = new NotificationManager();
                 _donationManager = new DonationManager();
                 _serviceProviderManager = new ServiceProviderManager();
+                _itemManager = new ItemManager();
                 _existingDonation = existingDonation;
                 _isAddMode = false;
                 LoadUsers();
+
+                try
+                {
+                    LoadAcceptedItems();
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("Could not load accepted items: " + ex.Message);
+                }
+
                 SetupEditMode();
             }
             catch (Exception ex)
@@ -176,6 +201,60 @@ namespace WpfPresentation.Pages
                 cboUsers.ItemsSource = users;
                 cboUsers.SelectedIndex = 0;
             }
+        }
+
+        private void LoadAcceptedItems()
+        {
+            try
+            {
+                _acceptedItems = _itemManager.GetAllItems();
+                var displayList = new List<ItemDisplayModel>
+                {
+                    new ItemDisplayModel { ItemID = "", DisplayName = "-- Select an Item --" }
+                };
+                foreach (var item in _acceptedItems)
+                {
+                    displayList.Add(new ItemDisplayModel { ItemID = item.ItemID, DisplayName = item.ItemID });
+                }
+                displayList.Add(new ItemDisplayModel { ItemID = "OTHER", DisplayName = "-- Other (Enter New Item) --" });
+                cboAcceptedItems.ItemsSource = displayList;
+                cboAcceptedItems.DisplayMemberPath = "DisplayName";
+                cboAcceptedItems.SelectedValuePath = "ItemID";
+                cboAcceptedItems.SelectedIndex = 0;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading accepted items: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void cboAcceptedItems_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cboAcceptedItems.SelectedValue == null) return;
+
+            string selectedValue = cboAcceptedItems.SelectedValue.ToString() ?? "";
+
+            if (selectedValue == "OTHER")
+            {
+                txtOtherItemLabel.Visibility = Visibility.Visible;
+                txtOtherItemName.Visibility = Visibility.Visible;
+                txtOtherItemName.Focus();
+            }
+            else
+            {
+                txtOtherItemLabel.Visibility = Visibility.Collapsed;
+                txtOtherItemName.Visibility = Visibility.Collapsed;
+                txtOtherItemName.Text = "";
+            }
+
+            _selectedItemID = selectedValue == "OTHER" ? null : (selectedValue == "" ? null : selectedValue);
+            UpdateSummary();
+        }
+
+        public class ItemDisplayModel
+        {
+            public string ItemID { get; set; } = "";
+            public string DisplayName { get; set; } = "";
         }
 
         /// <summary>
@@ -244,11 +323,32 @@ namespace WpfPresentation.Pages
                 if (lines != null && lines.Count > 0)
                 {
                     var firstLine = lines[0];
-                    // set the fields programmatically; because _suppressDescriptionUpdate is true,
-                    // the TextChanged handlers won't overwrite txtSummary.
-                    txtItemName.Text = firstLine.LineDescription;
                     txtQuantity.Text = firstLine.ItemQuantity.ToString();
                     chkIsPerishable.IsChecked = firstLine.Perishable;
+
+                    if (!string.IsNullOrEmpty(firstLine.ItemID))
+                    {
+                        foreach (ItemDisplayModel item in cboAcceptedItems.Items)
+                        {
+                            if (item.ItemID == firstLine.ItemID)
+                            {
+                                cboAcceptedItems.SelectedItem = item;
+                                break;
+                            }
+                        }
+                    }
+                    else if (!string.IsNullOrEmpty(firstLine.LineDescription))
+                    {
+                        foreach (ItemDisplayModel item in cboAcceptedItems.Items)
+                        {
+                            if (item.ItemID == "OTHER")
+                            {
+                                cboAcceptedItems.SelectedItem = item;
+                                txtOtherItemName.Text = firstLine.LineDescription;
+                                break;
+                            }
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -291,9 +391,20 @@ namespace WpfPresentation.Pages
     /// </summary>
         private void UpdateSummary()
         {
-            if (txtQuantity == null || cboDeliveryType == null || txtSummary == null || txtItemName == null || txtNotes == null) return;
+            if (txtQuantity == null || cboDeliveryType == null || txtSummary == null || cboAcceptedItems == null || txtNotes == null) return;
 
-            string itemName = txtItemName.Text.Trim();
+            string itemName = "";
+            string selectedValue = cboAcceptedItems.SelectedValue?.ToString() ?? "";
+
+            if (selectedValue == "OTHER")
+            {
+                itemName = txtOtherItemName.Text.Trim();
+            }
+            else if (!string.IsNullOrEmpty(selectedValue))
+            {
+                itemName = selectedValue;
+            }
+
             if (string.IsNullOrEmpty(itemName)) itemName = "items";
 
             string qty = txtQuantity.Text.Trim();
@@ -302,7 +413,6 @@ namespace WpfPresentation.Pages
             string type = (cboDeliveryType.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Pickup";
             string notes = txtNotes.Text.Trim();
 
-            // Example result: "5 Canned Beans scheduled for Pickup\nNotes: Leave on porch"
             string summary = $"{qty} {itemName} scheduled for {type}";
             if (!string.IsNullOrEmpty(notes))
             {
@@ -331,13 +441,32 @@ namespace WpfPresentation.Pages
                 return;
             }
 
-            // 2. Item Name Validation
-            string itemName = txtItemName.Text.Trim();
-            if (!IsValidString(itemName, 2, 100))
+            // 2. Item Selection Validation
+            string selectedValue = cboAcceptedItems.SelectedValue?.ToString() ?? "";
+            string itemID = null;
+            string itemName = "";
+
+            if (selectedValue == "")
             {
-                MessageBox.Show("Please enter a valid item name (2-100 characters).", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-                txtItemName.Focus();
+                MessageBox.Show("Please select an item from the list.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                cboAcceptedItems.Focus();
                 return;
+            }
+            else if (selectedValue == "OTHER")
+            {
+                itemName = txtOtherItemName.Text.Trim();
+                if (!IsValidString(itemName, 2, 100))
+                {
+                    MessageBox.Show("Please enter a valid item name (2-100 characters).", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    txtOtherItemName.Focus();
+                    return;
+                }
+                itemID = null;
+            }
+            else
+            {
+                itemID = selectedValue;
+                itemName = selectedValue;
             }
 
             // 3. Quantity Validation
@@ -358,12 +487,9 @@ namespace WpfPresentation.Pages
             }
 
             // 5. Summary/Description Validation
-            // Because Summary is generated, we validate it (length) but focus inputs if failed?
-            // Actually, Description max length is 500.
             string description = txtSummary.Text.Trim();
             if (!IsValidString(description, 5, 500))
             {
-                // If it's too long, it's likely the Notes.
                 if (description.Length > 500)
                 {
                     MessageBox.Show("The generated summary is too long (max 500 chars). Please shorten your notes.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -371,7 +497,6 @@ namespace WpfPresentation.Pages
                 }
                 else
                 {
-                    // Too short? "0 items scheduled for Pickup" is > 5 chars.
                     MessageBox.Show("The generated summary is invalid.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
                 return;
@@ -388,17 +513,14 @@ namespace WpfPresentation.Pages
                     {
                         MessageBox.Show("Please select a service provider for your donation on the 'Where to Donate' page.", "Service Provider Required", MessageBoxButton.OK, MessageBoxImage.Information);
                         
-                        // Navigate back to the "Where to Donate" page to select a provider
                         _parent.FeatureFrame.Navigate(new pgWhereToDonate(_parent));
                         return;
                     }
                     
                     string handoffType = (cboDeliveryType.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Drop-off";
-                    // Standardize naming to match DB (Drop-off, Pick-up)
                     if (handoffType == "Delivery") handoffType = "Drop-off";
                     if (handoffType == "Pickup") handoffType = "Pick-up";
 
-                    // Validate that the provider exists in the database before creating donation
                     try
                     {
                         var serviceProvider = _serviceProviderManager.GetServiceProviderById(providerID);
@@ -427,12 +549,36 @@ namespace WpfPresentation.Pages
                         return;
                     }
 
-                    // Also adding a single donation line so it persists in details
+                    // If "Other" was selected, create a new item in the accepted items list
+                    if (selectedValue == "OTHER")
+                    {
+                        try
+                        {
+                            var newItem = new Item
+                            {
+                                ItemID = itemName,
+                                ItemTypeID = "General",
+                                Weight = 0,
+                                IsFragile = false,
+                                QtyOnHand = 0,
+                                QtyReserved = 0,
+                                IsActive = true
+                            };
+                            _itemManager.AddNewItem(newItem);
+                        }
+                        catch (Exception ex)
+                        {
+                            System.Diagnostics.Debug.WriteLine($"Could not add new item to accepted list: {ex.Message}");
+                        }
+                    }
+
+                    // Adding a single donation line with ItemID
                     try
                     {
                         _donationManager.AddDonationLine(new DonationLine
                         {
                             DonationID = newId,
+                            ItemID = itemID,
                             ItemQuantity = quantity,
                             LineDescription = itemName,
                             Perishable = chkIsPerishable.IsChecked ?? false
@@ -446,7 +592,6 @@ namespace WpfPresentation.Pages
 
                     MessageBox.Show("Donation added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                    // Create notification for the user about successful donation
                     try
                     {
                         var notificationManager = new NotificationManager();
@@ -458,10 +603,8 @@ namespace WpfPresentation.Pages
                         System.Diagnostics.Debug.WriteLine($"Failed to create donation notification: {notifEx.Message}");
                     }
                     
-                    // Show donation receipt as pop-up window after successful donation creation
                     try
                     {
-                        // Create the receipt page as a pop-up window
                         var receiptWindow = new Window
                         {
                             Title = "Donation Receipt",
@@ -473,15 +616,14 @@ namespace WpfPresentation.Pages
                             ShowInTaskbar = true
                         };
                         
-                        receiptWindow.Owner = _parent; // Set owner to center on main window
-                        receiptWindow.ShowDialog(); // Show as modal dialog
+                        receiptWindow.Owner = _parent;
+                        receiptWindow.ShowDialog();
                         
                         System.Diagnostics.Debug.WriteLine($"Receipt pop-up shown for donation {newId}");
                     }
                     catch (Exception popupEx)
                     {
                         System.Diagnostics.Debug.WriteLine($"Error showing receipt pop-up: {popupEx.Message}");
-                        // If pop-up fails, show a simple message
                         MessageBox.Show($"Your donation receipt has been generated!\n\nDonation ID: {newId}\n\nYou can access your receipt from the Receipts page.", "Receipt Information", MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                 }
@@ -495,7 +637,6 @@ namespace WpfPresentation.Pages
                         description
                     );
 
-                    // Try to update the first donation line if it exists
                     var lines = _donationManager.GetDonationLines(_existingDonation.DonationID);
                     if (lines != null && lines.Count > 0)
                     {
@@ -503,6 +644,7 @@ namespace WpfPresentation.Pages
                         var newLine = new DonationLine
                         {
                             DonationID = _existingDonation.DonationID,
+                            ItemID = itemID,
                             ItemQuantity = quantity,
                             LineDescription = itemName,
                             Perishable = chkIsPerishable.IsChecked ?? false
