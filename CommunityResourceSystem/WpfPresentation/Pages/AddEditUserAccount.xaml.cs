@@ -100,6 +100,7 @@ namespace WpfPresentation
             lblZipCodeError.FontSize = 15;
             lblStreetAddressError.FontSize = 15;
 
+            // HashSha256 can throw exceptions
             if (pwdPassword.Password.Trim().Length > 0)
             {
                 password = _userManager.HashSha256(pwdPassword.Password);

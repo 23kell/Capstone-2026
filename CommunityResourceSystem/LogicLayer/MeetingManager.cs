@@ -196,20 +196,13 @@ namespace LogicLayer
         public List<Meeting> SortMeetingsByDateAscending(List<Meeting> meetings)
         {
             List<Meeting> sortedMeetings = new List<Meeting>();
-            if (meetings.Count <= 0)
+            try
             {
-                throw new ArgumentException("No meetings found");
+                sortedMeetings = meetings.OrderBy(meeting => DateTime.Parse(meeting.MeetingDay)).ToList();
             }
-            else
+            catch (Exception ex)
             {
-                try
-                {
-                    sortedMeetings = meetings.OrderBy(meeting => DateTime.Parse(meeting.MeetingDay)).ToList();
-                }
-                catch (Exception ex)
-                {
-                    throw new FormatException(ex.Message);
-                }
+                throw new FormatException(ex.Message);
             }
             return sortedMeetings;
         }
@@ -225,21 +218,14 @@ namespace LogicLayer
         public List<Meeting> SortMeetingsByDateDescending(List<Meeting> meetings)
         {
             List<Meeting> sortedMeetings = new List<Meeting>();
-            if (meetings.Count <= 0)
+            try
             {
-                throw new ArgumentException("No meetings found");
+                sortedMeetings = meetings.OrderByDescending(meeting => DateTime.Parse(meeting.MeetingDay)).ToList();
             }
-            else
+            catch (Exception ex)
             {
-                try
-                {
-                    sortedMeetings = meetings.OrderByDescending(meeting => DateTime.Parse(meeting.MeetingDay)).ToList();
-                }
-                catch (Exception ex)
-                {
-                    throw new FormatException(ex.Message);
-                }
-            }
+                throw new FormatException(ex.Message);
+            }            
             return sortedMeetings;
         }
 
@@ -254,26 +240,19 @@ namespace LogicLayer
         public List<Meeting> SortMeetingsByTypeThenNameAToZ(List<Meeting> meetings, string meetingType)
         {
             List<Meeting> sortedMeetings = new List<Meeting>();
-            if (meetings.Count <= 0)
+            try
             {
-                throw new ArgumentException("No meetings found");
+                if (GetAllMeetingTypes().Contains(meetingType))
+                {
+                    sortedMeetings = meetings
+                        .OrderBy(meeting => meeting.MeetingName)
+                        .Where(meeting => meeting.MeetingType.Equals(meetingType))
+                        .ToList();
+                }
             }
-            else
+            catch (Exception ex)
             {
-                try
-                {
-                    if (GetAllMeetingTypes().Contains(meetingType))
-                    {
-                        sortedMeetings = meetings
-                            .OrderBy(meeting => meeting.MeetingName)
-                            .Where(meeting => meeting.MeetingType.Equals(meetingType))
-                            .ToList();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    throw new Exception(ex.Message);
-                }
+                throw new Exception(ex.Message);
             }
             return sortedMeetings;
         }

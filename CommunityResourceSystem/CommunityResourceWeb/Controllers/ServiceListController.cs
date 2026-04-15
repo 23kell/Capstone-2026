@@ -22,12 +22,9 @@ namespace CommunityResourceWeb.Controllers
 	/// Creator: Emilia Keller
     /// Created: 03/27/2026     
     /// Summary: Controller class for servicelists.
-    /// Last Updated By: Edward McKeown
-    /// Last Updated: 03/27/2026
-    /// What Was Changed: Guest-facing MVC controller for CRS-SYS-02 (View Featured Services).
-    ///          Index displays active service listings with keyword search, location
-    ///          filter, and server-side pagination. Detail shows a single service.
-    ///          No authentication required.
+    /// Last Updated By: Cameron BRedberg
+    /// Last Updated: 04/10/2026
+    /// What Was Changed: Added error messages
     /// </summary>
     public class ServiceListController : Controller
     {
@@ -85,8 +82,9 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception)
             {
-                // If an error occurs during filtering, return an empty list to avoid crashing the view
-                return View(new List<ServiceListVM>());
+                TempData["ErrorMessage"] = "Failed to load service list"; 
+                ViewBag.FriendlyMessage = "Service list not available. Please try again later.";
+                return RedirectToAction("Error", "Home");
             }
 
             return View(serviceLists);
@@ -133,8 +131,9 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception)
             {
-                // If an error occurs during filtering, return an empty list to avoid crashing the view
-                return View(new List<ServiceListVM>());
+                TempData["ErrorMessage"] = "Failed to load service list";
+                ViewBag.FriendlyMessage = "Service list not available. Please try again later.";
+                return RedirectToAction("Error", "Home");
             }
 
             return View(serviceLists);
@@ -158,10 +157,10 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception)
             {
+                TempData["ErrorMessage"] = "Failed to load service details";
                 return RedirectToAction(nameof(Index));
 
             }
-
             return View(serviceList);
         }
 
@@ -221,8 +220,7 @@ namespace CommunityResourceWeb.Controllers
         /// What Was Changed: inital creation
         /// </summary>
         public ActionResult Edit(int id)
-        {
-            
+        {            
             try
             {
                 
@@ -231,7 +229,7 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception)
             {
-
+                TempData["ErrorMessage"] = "Failed to update service";
                 return RedirectToAction(nameof(Index));
             }
 
