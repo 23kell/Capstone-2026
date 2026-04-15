@@ -189,6 +189,9 @@
         <a asp-action="Index" class="btn btn-crs-outline">
             <i class="fas fa-arrow-left"></i> Back to Shipments
         </a>
+        <a asp-action="Label" asp-route-id="@Model.Shipment.ShipmentID" class="btn btn-crs-secondary" target="_blank" style="border: 2px solid #4A90A4;">
+            <i class="fas fa-print"></i> Print Label
+        </a>
         @if (Model.CanEdit)
         {
             <a asp-action="Edit" asp-route-id="@Model.Shipment.ShipmentID" class="btn btn-crs-primary">

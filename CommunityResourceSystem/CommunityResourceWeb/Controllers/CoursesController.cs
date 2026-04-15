@@ -25,20 +25,27 @@ namespace CommunityResourceWeb.Controllers
     /// </summary>
     public class CoursesController : Controller
     {
-        private ICourseManager _courseManager = new CourseManager();
-        private IServiceProviderManager _serviceProviderManager = new ServiceProviderManager();
+        private readonly ICourseManager _courseManager;
+        private readonly IServiceProviderManager _serviceProviderManager;
 
+        // code by contract whereyou code to interface not implementation
+
+        public CoursesController()
+        {
+            _courseManager = new CourseManager();
+            _serviceProviderManager = new ServiceProviderManager();
+        }
         // GET: CoursesController
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-03-10
         /// Summary: Gets a view model list of active courses.
-        /// Last Updated By: Cameron Bredberg
-        /// Last Updated: 2026-03-26
-        /// What Was Changed: Added summary
+        /// Last Updated By: Emilia Keller
+        /// Last Updated: 2026-04-01
+        /// What Was Changed: Spacing to sortoptions
         /// </summary>
         public ActionResult Index(string searchText, string courseCategory,
-                                    string organization, string sortBy = "CourseName")
+                                    string organization, string sortBy = "Course Name")
         {
             List<CourseVM> allCourses = null;
             try
@@ -69,10 +76,10 @@ namespace CommunityResourceWeb.Controllers
 
             ViewBag.SortOptions = new List<string>
             {
-                "CourseName",
+                "Course Name",
                 "Organization",
-                "CourseCategory",
-                "CourseCredits"
+                "Course Category",
+                "Course Credits"
             };
 
             // sae current filter values
@@ -102,8 +109,8 @@ namespace CommunityResourceWeb.Controllers
             filtered = sortBy switch
             {
                 "Organization" => filtered.OrderBy(c => c.Organization),
-                "CourseCategory" => filtered.OrderBy(c => c.CourseCategory),
-                "CourseCredits" => filtered.OrderByDescending(c => c.CourseCredits),
+                "Course Category" => filtered.OrderBy(c => c.CourseCategory),
+                "Course Credits" => filtered.OrderByDescending(c => c.CourseCredits),
                 _ => filtered.OrderBy(c => c.CourseName)  // default: CourseName A-Z
             };
 
@@ -166,9 +173,9 @@ namespace CommunityResourceWeb.Controllers
         /// Creator: Cameron Bredberg
         /// Created: 2026-03-14
         /// Summary: takes in course input and if valid adds new course
-        /// Last Updated By: Cameron Bredberg
-        /// Last Updated: 2026-03-14
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Emilia Keller
+        /// Last Updated: 2026-04-01
+        /// What Was Changed: Syntax fix
         /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -187,7 +194,7 @@ namespace CommunityResourceWeb.Controllers
                     if (success)
                     {
                         // display message saying course.CourseName successfully created
-                        TempData["SuccessMessage"] = "Course  created successfully!";
+                        TempData["SuccessMessage"] = "Course created successfully!";
                     }
                     else
                     {
@@ -329,7 +336,7 @@ namespace CommunityResourceWeb.Controllers
                 {
                     TempData["SuccessMessage"] = $"Unable to deactivate course.";
                 }
-                    return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
@@ -392,7 +399,7 @@ namespace CommunityResourceWeb.Controllers
             }
 
             if (organizationList.Count > 0)
-            {
+            { 
                 ViewBag.Organization = organizationList;
             }
             else

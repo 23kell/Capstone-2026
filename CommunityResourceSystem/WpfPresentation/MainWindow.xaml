@@ -178,6 +178,7 @@
                 <MenuItem x:Name="mnuShipment" Header="Shipments" Click="mnuShipment_Click" />
                 <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="View All Service Provider Restrictions" Click="mnuViewAllProviderRestrictions_Click" />
                 <MenuItem x:Name="mnuAdminPanelPage" Header="Manage Admin Panel" Click="mnuAdminPanelPage_Click" />
+                <MenuItem x:Name="mnuAllAppointmentServices" Header="View all appointment services" Click="mnuAllAppointmentServices_Click" />
                 <MenuItem x:Name="mnuWalkInSearch" Header="Find Walk-In Services" Click="mnuWalkInSearch_Click" />
                 <MenuItem x:Name="mnuFeaturedServices" Header="Featured Services" Click="mnuFeaturedServices_Click" />
                 <MenuItem x:Name="mnuMyReferrals" Header="My Referrals" Click="mnuMyReferrals_Click"/>
@@ -185,6 +186,9 @@
                 <MenuItem x:Name="mnuAnnouncementSubscription" Header="Subscribe to Announcements" Click="mnuAnnouncementSubscription_Click"/>
                 <MenuItem x:Name="mnuResourceUpdates" Header="Resource Updates" Click="mnuResourceUpdates_Click"/>
                 <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
+                <MenuItem x:Name="mnuProfileImagePage" Header="Profile Image" Click="mnuProfileImage_Click"/>
+                <MenuItem x:Name="mnuCreateNoticePage" Header="Create Notice Page" Click="mnuNoticePage_Click"/>
+                <MenuItem x:Name="mnuViewNoticesPage" Header="View Notices Page" Click="mnuViewNoticesPage_Click"/>
                 <MenuItem x:Name="mnuManageShipTo" Header="Manage Shipping Addresses" Click="mnuManageShipTo_Click" />
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />

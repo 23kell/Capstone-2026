@@ -26,7 +26,7 @@ namespace LogicLayerTests
     [TestClass()]
     public sealed class DependencyGroupManagerTests
     {
-        private DependencyGroupManager _dependencyGroupManager = null;
+        private DependencyGroupManager _dependencyGroupManager;
 
         ///<summary>
         /// Creator:            Gabriel Dillon

@@ -15,8 +15,8 @@ namespace DataAccessLayer
     /// Created: 2026-01-26
     /// Summary: Connects to the database to access the ItemLocation Table
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-01-26
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Added implementation for ReactivateItemLocation and GetItemLocationVMByID
     /// </summary>
     public class ItemLocationDataAccess : IItemLocationDataAccess
     {
@@ -55,7 +55,7 @@ namespace DataAccessLayer
             try
             {
                 conn.Open();
-                count = cmd.ExecuteNonQuery();
+                count = Convert.ToInt32(cmd.ExecuteScalar());
             }
             catch (Exception ex)
             {
@@ -279,6 +279,109 @@ namespace DataAccessLayer
             }
 
             return results;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Returns an ItemLocationVM from the database
+        ///          where the ids match
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public ItemLocationVM SelectItemLocationVMByID(int itemLocationID)
+        {
+            ItemLocationVM itemLocation = null;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_select_item_location_by_id";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@ItemLocationID", System.Data.SqlDbType.Int);
+
+            cmd.Parameters["@ItemLocationID"].Value = itemLocationID;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                if(reader.HasRows)
+                {
+                    reader.Read();
+                    itemLocation = new ItemLocationVM()
+                    {
+                        ItemLocationID = reader.GetInt32(0),
+                        ItemLocationTypeID = reader.GetString(1),
+                        IsFull = reader.GetBoolean(2),
+                        StorageSize = reader.GetDecimal(3),
+                        MaxWeight = reader.GetDecimal(4),
+                        Active = reader.GetBoolean(5),
+                    };
+
+                    if (!reader.IsDBNull(6))
+                    {
+                        itemLocation.ItemID = reader.GetString(6);    
+                    }
+
+                    if (!reader.IsDBNull(7) && !reader.IsDBNull(8))
+                    {
+                        itemLocation.CurrentWeight = reader.GetDecimal(7) * reader.GetInt32(8);    
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            finally
+            {
+                conn.Close();
+            }
+
+            return itemLocation;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Returns an number of rows affected
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int ReactivateItemLocation(int itemLocationID)
+        {
+            int count = 0;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_reactivate_item_location";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@ItemLocationID", System.Data.SqlDbType.Int);
+
+            cmd.Parameters["@ItemLocationID"].Value = itemLocationID;
+
+            try
+            {
+                conn.Open();
+                count = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            finally
+            {
+                conn.Close();
+            }
+
+            return count;
         }
     }
 }

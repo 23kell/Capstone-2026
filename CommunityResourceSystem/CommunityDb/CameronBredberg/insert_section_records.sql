@@ -27,13 +27,18 @@ BEGIN
 		[IsOnlineOnly],
 		[SectionStartDate],
 		[SectionEndDate],
-		[MondayStartTime],
-		[MondayEndTime],
-		[WednesdayStartTime],
-		[WednesdayEndTime],
+		
+		[Monday],
+		[Tuesday],
+		[Wednesday],
+		[Thursday],
+		[Friday],
+		
 		[LastDayToDrop],
+		
 		[SectionSummary],
 		[SectionDetails],
+		
 		[Active]
 	)
 	VALUES(
@@ -45,11 +50,15 @@ BEGIN
 		0,
 		'2026-02-03',
 		'2026-05-16',
-		'10:30',
-		'11:45',
-		'10:30',
-		'11:45',
+		
+		0,
+		1,
+		1,
+		1,
+		0,
+		
 		'2026-02-11',
+		
 		NULL,
 		NULL,
 		1
@@ -65,12 +74,14 @@ BEGIN
 		[LocationID],
 		[UserCapacity],
 		[IsOnlineOnly],
+		
 		[SectionStartDate],
 		[SectionEndDate],
-		[MondayStartTime],
-		[MondayEndTime],
-		[WednesdayStartTime],
-		[WednesdayEndTime],
+		[Monday],
+		[Tuesday],
+		[Wednesday],
+		[Thursday],
+		[Friday],
 		[LastDayToDrop],
 		[SectionSummary],
 		[SectionDetails],
@@ -86,11 +97,15 @@ BEGIN
 		1,
 		'2026-02-04',
 		'2026-05-17',
-		NULL,
-		NULL,
-		NULL,
-		NULL,
+		
+		1,
+		1,
+		1,
+		1,
+		0,
+		
 		'2026-02-12',
+		
 		NULL,
 		NULL,
 		1
@@ -108,13 +123,18 @@ BEGIN
 		[IsOnlineOnly],
 		[SectionStartDate],
 		[SectionEndDate],
-		[MondayStartTime],
-		[MondayEndTime],
-		[WednesdayStartTime],
-		[WednesdayEndTime],
+		
+		[Monday],
+		[Tuesday],
+		[Wednesday],
+		[Thursday],
+		[Friday],
+		
 		[LastDayToDrop],
+		
 		[SectionSummary],
 		[SectionDetails],
+		
 		[Active]
 	)
 	VALUES
@@ -127,11 +147,15 @@ BEGIN
 		0,
 		'2026-02-05',
 		'2026-05-18',
-		'13:00',
-		'14:15',
-		'13:00',
-		'14:15',
+		
+		0,
+		0,
+		1,
+		1,
+		1,
+		
 		'2026-02-13',
+		
 		NULL,
 		NULL,
 		1
@@ -149,11 +173,15 @@ BEGIN
 		[IsOnlineOnly],
 		[SectionStartDate],
 		[SectionEndDate],
-		[MondayStartTime],
-		[MondayEndTime],
-		[WednesdayStartTime],
-		[WednesdayEndTime],
+		
+		[Monday],
+		[Tuesday],
+		[Wednesday],
+		[Thursday],
+		[Friday],
+		
 		[LastDayToDrop],
+		
 		[SectionSummary],
 		[SectionDetails],
 		[Active]
@@ -168,11 +196,15 @@ BEGIN
 		0,
 		'2026-02-06',
 		'2026-05-19',
-		'15:00',
-		'16:15',
-		'15:00',
-		'16:15',
+		
+		0,
+		0,
+		0,
+		1,
+		1,
+		
 		'2026-02-14',
+		
 		NULL,
 		NULL,
 		1
@@ -187,14 +219,18 @@ BEGIN
 		[InstructorID],
 		[LocationID],
 		[UserCapacity],
-		[IsOnlineOnly],
+		[IsOnlineOnly],		
 		[SectionStartDate],
 		[SectionEndDate],
-		[MondayStartTime],
-		[MondayEndTime],
-		[WednesdayStartTime],
-		[WednesdayEndTime],
+		
+		[Monday],
+		[Tuesday],
+		[Wednesday],
+		[Thursday],
+		[Friday],
+		
 		[LastDayToDrop],
+		
 		[SectionSummary],
 		[SectionDetails],
 		[Active]
@@ -209,11 +245,15 @@ BEGIN
 		1,
 		'2026-02-07',
 		'2026-05-20',
-		NULL,
-		NULL,
-		NULL,
-		NULL,
+		
+		0,
+		0,
+		1,
+		0,
+		1,
+		
 		'2026-02-15',
+		
 		NULL,
 		NULL,
 		1
@@ -231,11 +271,15 @@ BEGIN
 		[IsOnlineOnly],
 		[SectionStartDate],
 		[SectionEndDate],
-		[MondayStartTime],
-		[MondayEndTime],
-		[WednesdayStartTime],
-		[WednesdayEndTime],
+		
+		[Monday],
+		[Tuesday],
+		[Wednesday],
+		[Thursday],
+		[Friday],
+		
 		[LastDayToDrop],
+		
 		[SectionSummary],
 		[SectionDetails],
 		[Active]
@@ -249,11 +293,15 @@ BEGIN
 		0,
 		'2026-02-08',
 		'2026-05-21',
-		'08:00',
-		'09:15',
-		'08:00',
-		'09:15',
+		
+		1,
+		0,
+		0,
+		0,
+		0,
+		
 		'2026-02-16',
+		
 		NULL,
 		NULL,
 		1
@@ -271,11 +319,15 @@ BEGIN
 		[IsOnlineOnly],
 		[SectionStartDate],
 		[SectionEndDate],
-		[MondayStartTime],
-		[MondayEndTime],
-		[WednesdayStartTime],
-		[WednesdayEndTime],
+		
+		[Monday],
+		[Tuesday],
+		[Wednesday],
+		[Thursday],
+		[Friday],
+		
 		[LastDayToDrop],
+		
 		[SectionSummary],
 		[SectionDetails],
 		[Active]
@@ -290,11 +342,15 @@ BEGIN
 		0,
 		'2026-02-09',
 		'2026-05-22',
-		'11:00',
-		'12:15',
-		'11:00',
-		'12:15',
+		
+		0,
+		0,
+		0,
+		0,
+		1,
+		
 		'2026-02-17',
+		
 		NULL,
 		NULL,
 		1

@@ -11,9 +11,9 @@ namespace DataDomain
     /// Creator: Cameron Bredberg
     /// Created: 2026-01-30
     /// Summary: A class for a course that can be taught to a service recipient
-    /// Last Updated By: Cameron Bredberg
-    /// Last Updated: 2026-01-30
-    /// What Was Changed: Added required and display
+    /// Last Updated By: Emilia Keller
+    /// Last Updated: 2026-04-10
+    /// What Was Changed: revised service provider id display name, and added range for course credits
     /// </summary>
     public class Course
     {
@@ -21,8 +21,8 @@ namespace DataDomain
         [Display(Name = "Course ID")]
         public int CourseID { get; set; }
 
-        [Required(ErrorMessage = "Please enter a Service Provider ID")]
-        [Display(Name = "Service Provider ID")]
+        [Required(ErrorMessage = "Please enter a Organization")]
+        [Display(Name = "Organization")]
         public string ServiceProviderID { get; set; }
 
         [Required(ErrorMessage = "Please enter a Course Name")]
@@ -33,8 +33,9 @@ namespace DataDomain
         [Display(Name = "Course Category")]
         public string CourseCategory { get; set; }
 
-        [Required(ErrorMessage = "Please enter a Course Credits")]
+        [Required(ErrorMessage = "Please enter total Course Credit between 0-10")]
         [Display(Name = "Course Credits")]
+        [Range(0,10,ErrorMessage = "Must enter a number between 0 and 10")]
         public int CourseCredits { get; set; }
 
         [Required(ErrorMessage = "Please enter a Course Description")]

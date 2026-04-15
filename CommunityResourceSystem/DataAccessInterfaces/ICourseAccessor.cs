@@ -135,10 +135,10 @@ namespace DataAccessInterfaces
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-03-10
-        /// Summary: returns a view model list of all courses
+        /// Summary: returns a view model list of all courses active and inactive
         /// Last Updated By: Cameron Bredberg
-        /// Last Updated: 2026-03-10
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 2026-04-03
+        /// What Was Changed: Updated stored procedure name
         /// </summary>
         public List<CourseVM> GetAllCoursesVM();
 

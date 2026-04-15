@@ -15,8 +15,8 @@ namespace LogicLayer
     /// Created: 2026-01-26
     /// Summary: Manage's the PerishableLocations for StorageLocations
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-01-26
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Added implementation for ReactivatePerishableLocation and GetPerishableLocationVMbyID
     /// </summary>
     public class PerishableLocationManager : IPerishableLocationManager
     {
@@ -218,6 +218,55 @@ namespace LogicLayer
             }
 
             return results;
+        }
+        
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Gets a single PerishableLocationVM based on the id
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PerishableLocationVM GetPerishableLocationVMbyID(int perishableLocationID)
+        {
+            PerishableLocationVM itemLocation = null;
+
+            try
+            {
+                itemLocation = _perishableLocationDataAccess.SelectPerishableLocationVMbyID(perishableLocationID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to get a perishable location by id.", ex);
+            }
+
+            return itemLocation;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Reactivates the PerishableLocation with a matching ID
+        /// returns true if successful false otherwise
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool ReactivatePerishableLocation(int perishableLocationID)
+        {
+            bool wasReactivated = false;
+
+            try
+            {
+                wasReactivated = (1 == _perishableLocationDataAccess.ReactivatePerishableLocation(perishableLocationID));
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to reactivate an Item Location.", ex);
+            }
+
+            return wasReactivated;
         }
     }
 }

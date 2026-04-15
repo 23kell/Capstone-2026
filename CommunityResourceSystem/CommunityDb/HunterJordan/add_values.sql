@@ -40,9 +40,9 @@ GO
 INSERT INTO [dbo].[PerishableLocation]
 	([PerishableLocationTypeID],[IsFull],[MaxWeight],[StorageSize],[Active])
 VALUES
-	('WALK-IN-FREEZER', 0, 320, 89, 1),
-    ('REFRIG-SHELF',    0, 100, 100, 0),
-    ('DRY-STORAGE',     1, 120, 40, 1)
+	('WALK-IN-FREEZER', 0, 3220, 410, 1),
+    ('REFRIG-SHELF',    0, 1030, 230, 0),
+    ('DRY-STORAGE',     1, 1200, 140, 1)
 GO
 
 /*
@@ -123,8 +123,8 @@ INSERT INTO [dbo].[Item]
 	([ItemID],[ItemLocationID],[Weight],[Fragile],[ItemTypeID],
 	[AvgValue],[QtyOnHand],[QtyReserved])
 VALUES
-	('Dell Laptop',10000,6.7,0,'Laptop',800,1,5),
-	('HP Laptop',null,6.5,0,'Laptop',800,3,1),
+	('Dell Laptop',10000,6.7,0,'Laptop',8,1,5),
+	('HP Laptop',null,6.5,0,'Laptop',10,3,1),
 	('Mug',null,1.3,1,'Cup',8,23,4),
 	('Glass Cup',10001,1,1,'Cup',8,45,2),
 	('Plastic Cup',10002,1.7,0,'Cup',4,20,0),
@@ -221,7 +221,7 @@ INSERT INTO [dbo].[AppointmentService]
 VALUES
 
 (
-'47474747-4747-4747-4747-474747474747',
+'98989898-9898-9898-9898-989898989898',
 'Housing Law Consultation',
 'Free legal advice and consultation for individuals and families facing housing issues including eviction, landlord disputes, and housing discrimination.',
 '2026-03-10',
@@ -254,7 +254,7 @@ NULL
 ),
 
 (
-'47474747-4747-4747-4747-474747474747',
+'98989898-9898-9898-9898-989898989898',
 'Family Law Consultation',
 'Consultation services for divorce, custody, domestic violence, and child support matters.',
 '2026-03-12',
@@ -287,7 +287,7 @@ NULL
 ),
 
 (
-'47474747-4747-4747-4747-474747474747',
+'98989898-9898-9898-9898-989898989898',
 'Benefits & Assistance Help Session',
 'Guidance with SNAP, Medicaid, disability benefits, and Social Security applications.',
 '2026-03-15',
@@ -320,7 +320,7 @@ NULL
 ),
 
 (
-'47474747-4747-4747-4747-474747474747',
+'98989898-9898-9898-9898-989898989898',
 'Consumer Protection Consultation',
 'Legal assistance for debt collection issues, bankruptcy alternatives, and consumer fraud cases.',
 '2026-03-18',
@@ -353,7 +353,7 @@ NULL
 ),
 
 (
-'47474747-4747-4747-4747-474747474747',
+'62626262-6262-6262-6262-626262626262',
 'Chronic Care Management Visit',
 'Medical appointment focused on managing long-term conditions such as diabetes and hypertension.',
 '2026-04-05',
@@ -584,7 +584,7 @@ NULL
 ),
 
 (
-'47474747-4747-4747-4747-474747474747',
+'62626262-6262-6262-6262-626262626262',
 'Community Health Primary Care Visit for the Elderly',
 'This primary care appointment focuses on preventive health services and management of ongoing medical conditions. Patients may discuss symptoms, chronic illnesses, medication adjustments, and preventative screenings. The provider will conduct a physical examination, review vital signs, and assess overall wellness. This service emphasizes early detection of medical issues, patient education, and coordinated care planning to promote long-term health outcomes.',
 '2026-04-16',
@@ -617,7 +617,7 @@ NULL
 ),
 
 (
-'47474747-4747-4747-4747-474747474747',
+'62626262-6262-6262-6262-626262626262',
 'Community Health Secondary Care',
 'This primary care appointment focuses on preventive health services and management of ongoing medical conditions. Patients may discuss symptoms, chronic illnesses, medication adjustments, and preventative screenings. The provider will conduct a physical examination, review vital signs, and assess overall wellness. This service emphasizes early detection of medical issues, patient education, and coordinated care planning to promote long-term health outcomes.',
 '2026-04-16',
@@ -650,7 +650,7 @@ NULL
 ),
 
 (
-'47474747-4747-4747-4747-474747474747',
+'62626262-6262-6262-6262-626262626262',
 'Individual Mental Health Counseling Session',
 'This confidential counseling session provides support for individuals experiencing anxiety, depression, trauma, or significant life stressors. A licensed mental health professional will guide the discussion in a safe and supportive environment, helping clients explore emotional challenges and develop practical coping strategies. The session may include cognitive-behavioral techniques, goal-setting exercises, and referrals to additional community resources when appropriate.',
 '2026-04-17',
@@ -683,7 +683,7 @@ NULL
 ),
 
 (
-'47474747-4747-4747-4747-474747474747',
+'62626262-6262-6262-6262-626262626262',
 'Employment Rights & Workplace Consultation',
 'This appointment provides guidance to individuals facing workplace discrimination, wrongful termination, wage disputes, or hostile work environments. During the consultation, a professional advisor will review employment contracts, disciplinary notices, and relevant documentation. The session focuses on clarifying legal protections, outlining potential complaint procedures, and identifying whether mediation or legal escalation may be appropriate.',
 '2026-04-18',
@@ -716,7 +716,7 @@ NULL
 ),
 
 (
-'47474747-4747-4747-4747-474747474747',
+'62626262-6262-6262-6262-626262626262',
 'Employment Rights',
 'This appointment provides guidance to individuals facing workplace discrimination, wrongful termination, wage disputes, or hostile work environments. During the consultation, a professional advisor will review employment contracts, disciplinary notices, and relevant documentation. The session focuses on clarifying legal protections, outlining potential complaint procedures, and identifying whether mediation or legal escalation may be appropriate.',
 '2026-04-18',

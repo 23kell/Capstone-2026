@@ -104,6 +104,8 @@ sqlcmd -S localhost -E -i CaspianWilson\Receiving_Record_DB.sql
 
 REM Abe Kidane DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql
+sqlcmd -S localhost -E -i AbeKidane\Notices.sql
+sqlcmd -S localhost -E -i AbeKidane\Image_Uploading.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i CelesteBrammer\view_accepted_donations.sql
@@ -117,6 +119,11 @@ sqlcmd -S localhost -E -i CelesteBrammer\create_update_referral_record.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i CelesteBrammer\view_and_retract_from_accepted_requests.sql
+
+
+REM Cameron Bredberg DB Additions: Latest 2026-03-22
+sqlcmd -S localhost -E -i CameronBredberg\insert_section_records.sql
+
 
 echo .
 echo if no error messages appear, the db was created 

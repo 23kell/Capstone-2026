@@ -15,8 +15,8 @@ namespace LogicLayer
     /// Created: 2026-01-26
     /// Summary: Manage's the ItemLocations for StorageLocations
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-01-26
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Added implementation for ReactivateItemLocation and GetItemLocationVMByID
     /// </summary>
     public class ItemLocationManager : IItemLocationManager
     {
@@ -210,6 +210,55 @@ namespace LogicLayer
             }
 
             return results;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Gets a single ItemLocationVM based on the id
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public ItemLocationVM GetItemLocationVMByID(int itemLocationID)
+        {
+            ItemLocationVM itemLocation = null;
+
+            try
+            {
+                itemLocation = _itemLocationDataAccess.SelectItemLocationVMByID(itemLocationID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to get an item location by id.",ex);
+            }
+
+            return itemLocation;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Reactivates the ItemLocation with a matching ID
+        /// returns true if successful false otherwise
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool ReactivateItemLocation(int itemLocationID)
+        {
+            bool wasReactivated = false;
+
+            try
+            {
+                wasReactivated = (1 == _itemLocationDataAccess.ReactivateItemLocation(itemLocationID));
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to reactivate an Item Location.", ex);
+            }
+
+            return wasReactivated;
         }
     }
 }

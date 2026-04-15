@@ -788,5 +788,173 @@ namespace LogicLayerTests
             // Assert
             Assert.AreEqual(expectedResult, actualResult);
         }
+
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 04/02/2026
+        /// Summary: Tests add item raises exception if item id is null
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 04/02/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestAddItemRaisesExceptionIfItemIDNull()
+        {
+            // Arrange
+
+            Item itemBadItemID = new Item()
+            {
+                ItemID = null,
+                ItemLocationID = 1,
+                ItemTypeID = "Coat",
+                Weight = 10.0m,
+                IsFragile = false,
+                AvgValue = 80.0m,
+                QtyOnHand = 3,
+                QtyReserved = 4,
+                ItemImage = null
+            };
+
+            // Act
+            _itemManager.AddNewItem(itemBadItemID);
+            // Assert
+            // Exception expected
+        }
+
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 04/02/2026
+        /// Summary: Tests add item raises exception if item id is empty string
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 04/02/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestAddItemRaisesExceptionIfItemIDIsEmptyString()
+        {
+            // Arrange
+
+            Item itemBadItemID = new Item()
+            {
+                ItemID = "",
+                ItemLocationID = 1,
+                ItemTypeID = "Coat",
+                Weight = 10.0m,
+                IsFragile = false,
+                AvgValue = 80.0m,
+                QtyOnHand = 3,
+                QtyReserved = 4,
+                ItemImage = null
+            };
+
+            // Act
+            _itemManager.AddNewItem(itemBadItemID);
+            // Assert
+            // Exception expected
+        }
+
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 04/02/2026
+        /// Summary: Tests add item raises exception if qtyonhand is min value for int
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 04/02/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestAddItemRaisesExceptionIfQtyOnHandIsIntMinValue()
+        {
+            // Arrange
+
+            Item itemBadItemID = new Item()
+            {
+                ItemID = "EvilFrog",
+                ItemLocationID = 1,
+                ItemTypeID = "Coat",
+                Weight = 10.0m,
+                IsFragile = false,
+                AvgValue = 80.0m,
+                QtyOnHand = int.MinValue,
+                QtyReserved = 4,
+                ItemImage = null
+            };
+
+            // Act
+            _itemManager.AddNewItem(itemBadItemID);
+            // Assert
+            // Exception expected
+        }
+
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 04/02/2026
+        /// Summary: Tests add item raises exception if ItemTypeID is null 
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 04/02/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestAddItemRaisesExceptionIfItemTypeIDNull()
+        {
+            // Arrange
+
+            Item itemBadItemID = new Item()
+            {
+                ItemID = "EvilFrog",
+                ItemLocationID = 1,
+                ItemTypeID = null,
+                Weight = 10.0m,
+                IsFragile = false,
+                AvgValue = 80.0m,
+                QtyOnHand = 3,
+                QtyReserved = 4,
+                ItemImage = null
+            };
+
+            // Act
+            _itemManager.AddNewItem(itemBadItemID);
+            // Assert
+            // Exception expected
+        }
+
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 04/02/2026
+        /// Summary: Tests add item raises exception if item id is empty string
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 04/02/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestAddItemRaisesExceptionIfItemIDAlreadyExists()
+        {
+            // Arrange
+
+            Item itemBadItemID = new Item()
+            {
+                ItemID = "Black Coat",
+                ItemLocationID = 1,
+                ItemTypeID = "Coat",
+                Weight = 10.0m,
+                IsFragile = false,
+                AvgValue = 80.0m,
+                QtyOnHand = 3,
+                QtyReserved = 4,
+                ItemImage = null
+            };
+
+
+            // Act
+            _itemManager.AddNewItem(itemBadItemID);
+            // Assert
+            // Exception expected
+        }
+
+       
     }
 }

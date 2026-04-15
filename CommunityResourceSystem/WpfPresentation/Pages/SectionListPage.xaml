@@ -28,7 +28,7 @@ What Was Changed: Initial Creation
 
         <!-- Header -->
         <TextBlock Grid.Row="0"
-                   Text="Existing Class Sections"
+                   Text="Viewing Class Sections"
                    FontSize="22"
                    FontWeight="Bold"
                    Margin="0,0,0,12"/>

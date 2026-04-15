@@ -2,9 +2,9 @@
     Creator: Cameron Bredberg
     Created: 2026-03-14
     Summary: An delete view for courseVM
-    Last Updated By: Cameron Bredberg
-    Last Updated: 2026-03-14
-    What Was Changed: Initial Creation
+    Last Updated By: Emilia Keller
+    Last Updated: 2026-04-10
+    What Was Changed: removed mention of "courseVM" and also corrected delete to deactivate. Also commented out redundant fields
 *@
 
 @model DataDomain.CourseVM
@@ -13,11 +13,11 @@
     ViewData["Title"] = "Delete";
 }
 
-<h1>Delete</h1>
+<h1>Deactivate</h1>
 
 <h3>Are you sure you want to deactivate this course?</h3>
 <div>
-    <h4>CourseVM</h4>
+    <h4>@Model.CourseName</h4>
     <hr />
     <dl class="row">
         <dt class="col-sm-2">
@@ -62,12 +62,12 @@
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.CourseID)
         </dd>
-        <dt class="col-sm-2">
+        @* <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ServiceProviderID)
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ServiceProviderID)
-        </dd>
+        </dd> *@
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.CreatedAt)
         </dt>
@@ -80,15 +80,15 @@
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.UpdatedAt)
         </dd>
-        <dt class="col-sm-2">
+        @* <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Active)
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Active)
-        </dd>
+        </dd> *@
     </dl>
 
-    <form asp-action="Delete">
+    <form asp-action="Deactivate">
         <input type="submit" value="Delete" class="btn btn-danger" /> |
         <a asp-action="Index">Back to List</a>
     </form>

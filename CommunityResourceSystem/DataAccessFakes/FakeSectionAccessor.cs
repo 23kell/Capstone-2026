@@ -3,9 +3,8 @@ using DataDomain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using static System.Collections.Specialized.BitVector32;
+
 
 namespace DataAccessFakes
 {
@@ -14,32 +13,46 @@ namespace DataAccessFakes
     /// Creator: Abraham Kidane
     /// Created: 02/04/2026
     /// Summary: Fake data-access implementation for section operations used for unit testing. Stores SectionRequest objects in memory and simulates insert, select, and update behavior without a database.
-    /// Last Updated By: Cameron Bredberg
+    /// Last Updated By: Abraham Kidane
     /// Last Updated: 03/25/2026
-    /// What Was Changed: Added fake data and a section by course id method
+    /// What Was Changed: Added starter data, proper update logic, and SelectFirstValidCourseId method.
     /// </Summary>
     /// </summary>
     public class FakeSectionAccessor : ISectionAccessor
     {
-        private readonly List<SectionRequest> _sections;
+        private readonly List<SectionRequest> sections = new List<SectionRequest>();
 
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 03/25/2026
+        /// Summary: Initializes the fake accessor with sample section data for testing purposes.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 03/25/2026
+        /// What Was Changed: Added initial test data similar to NoticeAccessorFake.
+        /// </Summary>
+        /// </summary>
         public FakeSectionAccessor()
         {
-            _sections = new List<SectionRequest>();
-            _sections.Add(new SectionRequest()
+            sections.Add(new SectionRequest
             {
-                SectionId = "Section 1",
-                CourseId = 100001,
-                SectionSummary = "Section 1 Summary",
-                SectionDetails = "section 1 details",
+                SectionId = "Nvar-Sec1",
+                CourseId = 1,
+                SectionSummary = "Sample Section",
+                SectionDetails = "This is a fake section for testing.",
+                UserCapacity = 30,
                 IsOnlineOnly = false,
                 SectionStartDate = DateTime.Now,
-                SectionEndDate = DateTime.MaxValue,
-                LastDayToDrop = DateTime.MaxValue,
-                UserCapacity = 10,
+                SectionEndDate = DateTime.Now.AddMonths(3),
+                Monday = true,
+                Tuesday = false,
+                Wednesday = true,
+                Thursday = false,
+                Friday = true,
+                LastDayToDrop = null,
                 Active = true
             });
-            _sections.Add(new SectionRequest()
+            sections.Add(new SectionRequest()
             {
                 SectionId = "Section 2",
                 CourseId = 100001,
@@ -52,7 +65,7 @@ namespace DataAccessFakes
                 UserCapacity = 10,
                 Active = true
             });
-            _sections.Add(new SectionRequest()
+            sections.Add(new SectionRequest()
             {
                 SectionId = "Section 3",
                 CourseId = 100002,
@@ -65,7 +78,7 @@ namespace DataAccessFakes
                 UserCapacity = 20,
                 Active = true
             });
-            _sections.Add(new SectionRequest()
+            sections.Add(new SectionRequest()
             {
                 SectionId = "Section 4",
                 CourseId = 100003,
@@ -78,7 +91,24 @@ namespace DataAccessFakes
                 UserCapacity = 10,
                 Active = false
             });
+
+            // Added inactive fake section
+            sections.Add(new SectionRequest()
+            {
+                SectionId = "Section 5",
+                CourseId = 100004,
+                SectionSummary = "Inactive Section 5",
+                SectionDetails = "section 5 details",
+                IsOnlineOnly = false,
+                SectionStartDate = DateTime.Now,
+                SectionEndDate = DateTime.MaxValue,
+                LastDayToDrop = DateTime.MaxValue,
+                UserCapacity = 15,
+                Active = false
+            });
         }
+
+
 
         /// <summary>
         /// Creator: Cameron Bredberg
@@ -86,12 +116,12 @@ namespace DataAccessFakes
         /// Summary: Returns a list of sections for a specific course ID
         /// Last Updated By: Cameron Bredberg
         /// Last Updated: 03/24/2026
-        /// What Was Changed: Initial Creation 
+        /// What Was Changed: Initial Creation
         /// </summary>
         public List<SectionRequest> SelectSectionsForCourseID(int id)
         {
             List<SectionRequest> sections = new List<SectionRequest>();
-            foreach (SectionRequest s in _sections)
+            foreach (SectionRequest s in sections)
             {
                 if (s.CourseId == id)
                 {
@@ -101,19 +131,33 @@ namespace DataAccessFakes
             return sections;
         }
 
+        public List<SectionRequest> GetSectionsForCourseID(int courseId)
+        {
+            List<SectionRequest> result = new List<SectionRequest>();
 
+            foreach (var section in sections)
+            {
+                if (section.CourseId == courseId)
+                {
+                    result.Add(section);
+                }
+            }
+
+            return result;
+        }
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/06/2026
         /// Summary: Simulates inserting a section by adding the request to an in-memory list and returning 1 to indicate success.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/06/2026
-        /// What Was Changed: correct method name from InsertSectionRequest to InsertSection
+        /// Last Updated: 03/25/2026
+        /// What Was Changed: No changes.
+        /// </Summary>
         /// </summary>
         public int InsertSection(SectionRequest request)
         {
-            _sections.Add(request);
+            sections.Add(request);
             return 1;
         }
 
@@ -123,31 +167,74 @@ namespace DataAccessFakes
         /// Created: 02/04/2026
         /// Summary: Returns all section requests currently stored in the in-memory list.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/04/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 03/25/2026
+        /// What Was Changed: No changes.
         /// </Summary>
         /// </summary>
         public List<SectionRequest> SelectSections()
         {
-            return _sections;
+            return sections;
         }
-
-
 
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/03/2026
-        /// Summary: Simulates updating a section by adding the provided request to the in-memory list and returning 1 to indicate success.
+        /// Summary: Simulates updating a section by finding it by SectionId and replacing its values.
         /// Last Updated By: Abraham Kidane
-        /// Last Updated: 02/06/2026
-        /// What Was Changed: changed method name from UpdateSectionRequest to UpdateSection and corrected implementation to add the request to the list instead of updating an existing entry for simplicity in this fake accessor.
+        /// Last Updated: 03/25/2026
+        /// What Was Changed: Updated logic to modify existing section instead of adding duplicate.
         /// </Summary>
         /// </summary>
         public int UpdateSection(SectionRequest request)
         {
-            _sections.Add(request);
+            SectionRequest existing = sections.FirstOrDefault(s => s.SectionId == request.SectionId);
+
+            if (existing == null)
+            {
+                return 0;
+            }
+
+            existing.CourseId = request.CourseId;
+            existing.SectionSummary = request.SectionSummary;
+            existing.SectionDetails = request.SectionDetails;
+            existing.UserCapacity = request.UserCapacity;
+            existing.IsOnlineOnly = request.IsOnlineOnly;
+            existing.SectionStartDate = request.SectionStartDate;
+            existing.SectionEndDate = request.SectionEndDate;
+
+            existing.Monday = request.Monday;
+            existing.Tuesday = request.Tuesday;
+            existing.Wednesday = request.Wednesday;
+            existing.Thursday = request.Thursday;
+            existing.Friday = request.Friday;
+
+            existing.LastDayToDrop = request.LastDayToDrop;
+            existing.Active = request.Active;
+
             return 1;
         }
+
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 03/25/2026
+        /// Summary: Returns the first valid CourseId from the in-memory list to simulate database lookup.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 03/25/2026
+        /// What Was Changed: Added method to match ISectionAccessor implementation.
+        /// </Summary>
+        /// </summary>
+        public int SelectFirstValidCourseId()
+        {
+            if (sections.Count == 0)
+            {
+                throw new ApplicationException("No sections available to retrieve CourseID.");
+            }
+
+            return sections.First().CourseId;
+        }
+
+
     }
 }

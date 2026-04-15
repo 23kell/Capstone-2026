@@ -1,0 +1,115 @@
+﻿@*
+    Creator: Hunter Jordan
+    Created: 2026-04-01
+    Summary: MVC Razor view for the Item Location edit page.
+			 User updates content into the form and then the system will
+             try to save the new storage location into the database.
+             Also has a deactive and reactivate button
+    Last Updated By: Hunter Jordan
+    Last Updated: 2026-04-01
+    What Was Changed: Initial Creation
+*@
+
+@using DataDomain
+@model DataDomain.ItemLocationVM
+
+@{
+	ViewData["Title"] = "Edit a Storage Location";
+	ViewData["ActivePage"] = "Item Storage Location";
+
+	IEnumerable<ItemLocationType> storageTypes = ViewBag.StorageTypes;
+}
+
+<h1>Edit</h1>
+
+<h4>Item Location: @Model.ItemLocationID</h4>
+<hr />
+<div class="row">
+	<div class="col-md-4">
+		<form asp-action="Edit">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<input asp-for="ItemLocationID" type="hidden" class="form-control" />
+			<input asp-for="IsFull" type="hidden" class="form-control" />
+			<input asp-for="Active" type="hidden" class="form-control" />
+
+
+			@if (!String.IsNullOrWhiteSpace(Model.ItemID))
+			{
+				<div class="form-group">
+					<label asp-for="ItemID" class="control-label">Item Stored</label>
+					<input asp-for="ItemID" value="@Model.ItemID" class="form-control" readonly/>
+				</div>
+			}
+
+			<div class="form-group">
+				<label asp-for="ItemLocationTypeID" class="control-label">Storage Type</label>
+				<select asp-for="ItemLocationTypeID" class="form-control">
+					<option value="">Select a Storage Type</option>
+					@foreach (ItemLocationType type in storageTypes)
+					{
+						<option value="@type.ItemLocationTypeID">@type.ItemLocationTypeID</option>
+					}
+				</select>
+				<span asp-validation-for="ItemLocationTypeID" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="MaxWeight" class="control-label">
+					Max Weight
+					<span style="color:var(--crs-muted); font-size:12px;">(Pounds)</span>
+				</label>
+				<input asp-for="MaxWeight" type="number" class="form-control" />
+				<span asp-validation-for="MaxWeight" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="StorageSize" class="control-label">
+					Storage Size
+					<span style="color:var(--crs-muted); font-size:12px;">(Volume)</span>
+				</label>
+				<input asp-for="StorageSize" type="number" class="form-control" />
+				<span asp-validation-for="StorageSize" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<input type="submit" value="Save" class="btn flex-grow-1 fw-bold btn-primary" />
+			</div>
+		</form>
+	</div>
+	<div class="row-cols-md-4">
+		@if (Model.Active)
+		{
+			<form asp-controller="ItemLocation" asp-action="Deactivate" method="post">
+				<input type="hidden" name="id" value="@Model.ItemLocationID" />
+
+				<button type="submit" class="btn btn-danger flex-grow-1 fw-bold"
+						style="margin:1% 0;"
+						onclick="return confirm('Deactivate this item location?')">
+					<i class="bi bi-slash-circle me-1"></i>Deactivate
+				</button>
+			</form>
+		}
+		else
+		{
+			<form asp-controller="ItemLocation" asp-action="Reactivate" method="post">
+				<input type="hidden" name="id" value="@Model.ItemLocationID" />
+
+				<button type="submit" class="btn flex-grow-1 fw-bold"
+						style="background:#E8941A; color:white; border:none; margin:1% 0;"
+						onclick="return confirm('Reactivate this item location?')">
+					<i class="bi bi-save me-1"></i>Reactivate
+				</button>
+			</form>
+		}
+	</div>
+</div>
+
+<div>
+	<a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

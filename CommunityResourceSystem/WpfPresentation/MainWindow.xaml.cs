@@ -1,7 +1,9 @@
 ﻿using Azure.Core;
+using DataAccessLayer;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using System.Security.Authentication;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,11 +14,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfPresentation.Controls;
 using WpfPresentation.Features.DonationRequest;
 using WpfPresentation.Features.MODULE;
 using WpfPresentation.Pages;
-using WpfPresentation.Controls;
-using System.Security.Authentication;
 using WpfPresentation.Themes;
 
 namespace WpfPresentation
@@ -1364,6 +1365,130 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new ClassProvidersHubPage());
         }
 
+
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 02/27/2026
+        /// Summary: Navigates to ProfileImagePage when the Profile Image menu item is clicked. If the user is not authenticated, navigates to LoginPage.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 02/27/2026
+        /// What Was Changed: Initial Creation
+        /// </Summary>
+        /// </summary>
+        /// <param name="sender">Menu item that triggered the click event.</param>
+        /// <param name="e">Routed event arguments.</param>
+        private void mnuProfileImage_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Check authentication
+                if (_accessToken == null)
+                {
+                    MessageBox.Show(
+                        "Please log in to manage your profile image.",
+                        "Authentication Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    FeatureFrame.Navigate(new LoginPage(this));
+                    return;
+                }
+
+                FeatureFrame.Navigate(new ProfileImagePage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "An error occurred while navigating to the Profile Image page.\n\n" + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 03/02/2026
+        /// Summary: Handles navigation to the Create Notice page. Ensures the user is authenticated
+        ///          before allowing access to the notice creation feature.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 03/02/2026
+        /// What Was Changed: Initial Creation
+        /// </Summary>
+        /// </summary>
+        private void mnuNoticePage_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Check authentication before allowing access to the Create Notice feature
+                if (Object.Equals(_accessToken, null))
+                {
+                    MessageBox.Show(
+                        "Please log in to create notices.",
+                        "Authentication Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    // Redirect user to login page if not authenticated
+                    FeatureFrame.Navigate(new LoginPage(this));
+                    return;
+                }
+
+                FeatureFrame.Navigate(new CreateNoticePage(_accessToken, new NoticeManager(new NoticeAccessor())));
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "An error occurred while navigating to the Create Notice page.\n\n" + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 03/03/2026
+        /// Summary: Handles navigation to the View Notices page so administrators can view all system notifications.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 03/03/2026
+        /// What Was Changed: Initial Creation
+        /// </Summary>
+        /// </summary>
+        private void mnuViewNoticesPage_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Ensure the user is authenticated before allowing access to the notifications list
+                if (Object.Equals(_accessToken, null))
+                {
+                    MessageBox.Show(
+                        "Please log in to view notifications.",
+                        "Authentication Required",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    // Redirect user to login page if they are not authenticated
+                    FeatureFrame.Navigate(new LoginPage(this));
+                    return;
+                }
+
+                // Navigate to the View Notices page for authenticated users
+                FeatureFrame.Navigate(new ViewNoticesPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "An error occurred while navigating to the View Notices page.\n\n" + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 02/16/2026
@@ -1898,6 +2023,33 @@ namespace WpfPresentation
         }
 
         /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Temporary Location for View Appointment Services.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Replaced direct LoginPage navigate with RequireLoginThenNavigate.
+        ///                   Standardized authentication MessageBox. Removed duplicate definition.
+        /// </summary>
+        private void mnuAllAppointmentServices_Click(object sender, RoutedEventArgs e)
+		{
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view all appointment services.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    return new ViewAllAppointmentServices();
+                });
+                return;
+            }
+            FeatureFrame.Navigate(new ViewAllAppointmentServices());
+		}
+
+		/// <summary>
         /// Creator:			Celeste Brammer
         /// Created:			3/25/2026
         /// Summary:			Navigates user to view their accepted requests, only if the user
@@ -1906,7 +2058,7 @@ namespace WpfPresentation
         /// Last Updated:		3/25/2026
         /// What Was Changed:	Initial creation
         /// </summary>
-        private void mnuAcceptedRequestList_Click(object sender, RoutedEventArgs e)
+         private void mnuAcceptedRequestList_Click(object sender, RoutedEventArgs e)
         {
             if (_accessToken == null)
             {
@@ -2136,7 +2288,6 @@ namespace WpfPresentation
                 return;
             }
             FeatureFrame.Navigate(new ManageShipTo(_accessToken));
-
         }
     }
 }

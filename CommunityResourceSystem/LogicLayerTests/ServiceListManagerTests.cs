@@ -18,11 +18,18 @@ namespace LogicLayerTests;
 /// Creator: Emilia Keller
 /// Created: 01/28/2026     
 /// Summary: Holds Tests for Service Manager Class
+<<<<<<< HEAD
 /// Last Updated By: Emilia Keller
 /// Last Updated: 02/05/2026
 /// What Was Changed: Added Tests for Get Active/Inactive ServiceLists
 
     /// </summary>
+=======
+/// Last Updated By: Cameron Bredberg
+/// Last Updated: 04/10/2026
+/// What Was Changed: Added missing TestMethod notation
+/// </summary>
+>>>>>>> origin/main
 public class ServiceListManagerTests
 {
     ServiceListManager _serviceListManager = null;
@@ -57,13 +64,10 @@ public class ServiceListManagerTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
-
-
+    [ExpectedException(typeof(ArgumentException), "Information Length Exceeded.")]
     public void CreateServiceListFailFromServiceNameLength()
     {
         // arrange
-        bool expectedResult = false;
         ServiceList serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -75,19 +79,17 @@ public class ServiceListManagerTests
             Phone = "800-555-5567",
             GeneralAvailability = "GeneralAvalibility6"
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
+        // act, assert throws an exception due to name length
+        _serviceListManager.AddServiceList(serviceListVM);
 
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
     }
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
 
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException), "Information Length Exceeded.")]
     public void CreateServiceListFailFromServiceDescriptionLength()
     {
         // arrange
-        bool expectedResult = false;
         ServiceList serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -99,22 +101,16 @@ public class ServiceListManagerTests
             Phone = "800-555-5567",
             GeneralAvailability = "GeneralAvalibility6"
         };
-        // act
+        // act, assert fails due to information length
         bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
-
-
-
-
+    [ExpectedException(typeof(ArgumentException), "Information Length Exceeded.")]
     public void CreateServiceListFailFromListingRequirementsLength()
     {
         // arrange
-        bool expectedResult = false;
         ServiceList serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -126,19 +122,16 @@ public class ServiceListManagerTests
             Phone = "800-555-5567",
             GeneralAvailability = "GeneralAvalibility6"
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert fails due to information length
+        _serviceListManager.AddServiceList(serviceListVM);
     }
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
 
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException), "Information Length Exceeded.")]
     public void CreateServiceListFailFromWebsiteLinkLength()
     {
         // arrange
-        bool expectedResult = false;
         ServiceList serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -151,20 +144,15 @@ public class ServiceListManagerTests
             Phone = "800-555-5567",
             GeneralAvailability = "GeneralAvalibility6"
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert fails due to information length
+        _serviceListManager.AddServiceList(serviceListVM);
     }
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Website is in non valid format")]
-
     public void CreateServiceListFailFromWebsiteLinkBadFormat()
     {
         // arrange
-        bool expectedResult = false;
         ServiceList serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -177,21 +165,16 @@ public class ServiceListManagerTests
             Phone = "800-555-5567",
             GeneralAvailability = "GeneralAvalibility6"
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert fails due to information length
+        _serviceListManager.AddServiceList(serviceListVM);
     }
 
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
-
+    [ExpectedException(typeof(ArgumentException), "Information Length Exceeded.")]
     public void CreateServiceListFailFromEmailLength()
     {
         // arrange
-        bool expectedResult = false;
         ServiceList serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -203,15 +186,14 @@ public class ServiceListManagerTests
             Phone = "800-555-5567",
             GeneralAvailability = "GeneralAvalibility6"
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
+        // act, assert fails due to information length
+        _serviceListManager.AddServiceList(serviceListVM);
 
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
     }
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
 
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException), "Information Length Exceeded.")]
     public void CreateServiceListFailFromPhoneLength()
     {
         // arrange
@@ -227,12 +209,11 @@ public class ServiceListManagerTests
             Phone = "800-555-55673429087508923740589723409852347890572374895790234785789234759082374859230",
             GeneralAvailability = "GeneralAvalibility6"
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert fails due to information length
+        _serviceListManager.AddServiceList(serviceListVM);
     }
+
+
     [TestMethod]
     public void CreateServiceListSucceedsWithNullEmail()
     {
@@ -280,11 +261,10 @@ public class ServiceListManagerTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
+    [ExpectedException(typeof(ArgumentException), "Information Length Exceeded.")]
     public void CreateServiceListFailsFromGeneralAvailabilityLength()
     {
         // arrange
-        bool expectedResult = false;
         ServiceList serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -296,15 +276,12 @@ public class ServiceListManagerTests
             Phone = "800-555-5567",
             GeneralAvailability = "GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6GeneralAvalibility6"
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert fails due to information length
+        _serviceListManager.AddServiceList(serviceListVM);
     }
+    
 
     [TestMethod]
-
     public void CreateServiceListVMSuccessfully()
     {
         // arrange
@@ -337,7 +314,6 @@ public class ServiceListManagerTests
     public void CreateServiceListVMFailsWithJustNullState()
     {
         // arrange
-        bool expectedResult = true;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -353,18 +329,16 @@ public class ServiceListManagerTests
             ZipCode = "52302",
             Address = "123 Casino Lane",
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert throws exception
+        _serviceListManager.AddServiceList(serviceListVM);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information cannot be partially filled")]
     public void CreateServiceListVMFailsWithJustNullCity()
     {
         // arrange
-        bool expectedResult = true;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -380,18 +354,16 @@ public class ServiceListManagerTests
             ZipCode = "52302",
             Address = "123 Casino Lane",
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert throws exception
+        _serviceListManager.AddServiceList(serviceListVM);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information cannot be partially filled")]
     public void CreateServiceListVMFailsWithJustNullZipCode()
     {
         // arrange
-        bool expectedResult = true;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -407,16 +379,16 @@ public class ServiceListManagerTests
             ZipCode = null,
             Address = "123 Casino Lane",
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert throws exception 
+        _serviceListManager.AddServiceList(serviceListVM);
     }
+
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void CreateServiceListVMFailsWithJustNullAddress()
     {
         // arrange
-        bool expectedResult = true;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -434,11 +406,10 @@ public class ServiceListManagerTests
             Address = null,
         };
         // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        _serviceListManager.AddServiceList(serviceListVM);
     }
+
+
     [TestMethod]
     public void CreateServiceListSuccessfullyWithNullVMValues()
     {
@@ -465,12 +436,13 @@ public class ServiceListManagerTests
         // assert
         Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information Length Exceeded.")]
     public void CreateServiceListVMFailsWithWrongStateLength()
     {
         // arrange
-        bool expectedResult = true;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -486,18 +458,16 @@ public class ServiceListManagerTests
             ZipCode = "52302",
             Address = "123 Casino Lane",
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert throws exception
+        _serviceListManager.AddServiceList(serviceListVM);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information Length Exceeded.")]
     public void CreateServiceListVMFailsWithWrongCityLength()
     {
         // arrange
-        bool expectedResult = true;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -513,18 +483,16 @@ public class ServiceListManagerTests
             ZipCode = "52302",
             Address = "123 Casino Lane",
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert throws exception
+        _serviceListManager.AddServiceList(serviceListVM);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information Length Exceeded.")]
     public void CreateServiceListVMFailsWithWrongZipCodeLength()
     {
         // arrange
-        bool expectedResult = true;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -540,18 +508,16 @@ public class ServiceListManagerTests
             ZipCode = "676767",
             Address = "123 Casino Lane",
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert throws exception
+        _serviceListManager.AddServiceList(serviceListVM);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information Length Exceeded.")]
     public void CreateServiceListVMFailsWithWrongAddressLength()
     {
         // arrange
-        bool expectedResult = true;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
             ServiceListID = 99105,
@@ -567,12 +533,10 @@ public class ServiceListManagerTests
             ZipCode = "52302",
             Address = "kjsdhfuhasdkjlfhasdifuyasdoifuioasdyfuiasdyfoiuasdyfiouasydfiuoasdyfiuoasdyfouiyasdouifyasdouifyasdoifuasydoifuyasdfydasioyfuyaosydfi",
         };
-        // act
-        bool actualResult = _serviceListManager.AddServiceList(serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert throws exception
+        _serviceListManager.AddServiceList(serviceListVM);
     }
+
 
     [TestMethod]
     public void SelectActiveServiceListVMsSuccess()
@@ -644,6 +608,7 @@ public class ServiceListManagerTests
         Assert.AreEqual(expectedItemsCount, actualServiceLists.Count());
     }
 
+
     [TestMethod]
     public void SelectInActiveServiceListVMsFailsToGetActiveServiceList()
     {
@@ -667,6 +632,7 @@ public class ServiceListManagerTests
         Assert.AreNotEqual(expectedPhoneNumber, actualServiceLists[0].Phone);
         Assert.AreNotEqual(expectedItemsCount, actualServiceLists.Count());
     }
+
 
     [TestMethod]
     public void SetActiveServiceListToInactive()
@@ -696,6 +662,8 @@ public class ServiceListManagerTests
         // assert
         Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     public void SetActiveServiceListToInactiveFailsDueToNotUsedServiceListID()
     {
@@ -709,6 +677,7 @@ public class ServiceListManagerTests
         // assert
         Assert.AreEqual(expectedResult, actualResult);
     }
+
 
     [TestMethod]
     public void SetInactiveServiceListToActive()
@@ -725,6 +694,7 @@ public class ServiceListManagerTests
         Assert.AreEqual(expectedResult, actualResult);
     }
 
+
     [TestMethod]
     public void SetInactiveServiceListToActiveFailsDueToActiveServiceListID()
     {
@@ -740,6 +710,7 @@ public class ServiceListManagerTests
         Assert.AreEqual(expectedResult, actualResult);
     }
 
+
     [TestMethod]
     public void SetInactiveServiceListToActiveFailsDueToNotUsedServiceListID()
     {
@@ -754,8 +725,6 @@ public class ServiceListManagerTests
         // assert
         Assert.AreEqual(expectedResult, actualResult);
     }
-
-
 
 
     [TestMethod]
@@ -782,14 +751,12 @@ public class ServiceListManagerTests
         Assert.AreEqual(expectedResult, actualResult);
     }
 
+
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
-
-
+    [ExpectedException(typeof(ArgumentException), "Information Length Exceeded.")]
     public void UpdateServiceListFailFromServiceNameLength()
     {
         // arrange
-        bool expectedResult = false;
         int serviceListID = 99105;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
@@ -802,19 +769,16 @@ public class ServiceListManagerTests
             Phone = "800-555-5567",
             GeneralAvailability = "GeneralAvalibility6"
         };
-        // act
-        bool actualResult = _serviceListManager.EditServiceList(serviceListID, serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert throws exception
+        _serviceListManager.EditServiceList(serviceListID, serviceListVM);
     }
-    [TestMethod]
-    [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
 
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException), "Information Length Exceeded.")]
     public void UpdateServiceListFailFromServiceDescriptionLength()
     {
         // arrange
-        bool expectedResult = false;
         int serviceListID = 99105;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
@@ -827,21 +791,15 @@ public class ServiceListManagerTests
             GeneralAvailability = "GeneralAvalibility6"
         };
         // act
-        bool actualResult = _serviceListManager.EditServiceList(serviceListID, serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        _serviceListManager.EditServiceList(serviceListID, serviceListVM);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
-
-
-
-
     public void UpdateServiceListFailFromListingRequirementsLength()
     {
         // arrange
-        bool expectedResult = false;
         int serviceListID = 99105;
         ServiceListVM serviceListVM = new ServiceListVM()
         {
@@ -854,14 +812,13 @@ public class ServiceListManagerTests
             Phone = "800-555-5567",
             GeneralAvailability = "GeneralAvalibility6"
         };
-        // act
-        bool actualResult = _serviceListManager.EditServiceList(serviceListID, serviceListVM);
-
-        // assert
-        //Assert.AreEqual(expectedResult, actualResult);
+        // act, assert throws exception
+        _serviceListManager.EditServiceList(serviceListID, serviceListVM);
     }
+
+
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
+    [ExpectedException(typeof(ArgumentException), "Information Length Exceeded.")]
 
     public void UpdateServiceListFailFromWebsiteLinkLength()
     {
@@ -887,9 +844,9 @@ public class ServiceListManagerTests
         //Assert.AreEqual(expectedResult, actualResult);
     }
 
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Website is in non valid format")]
-
     public void UpdateServiceListFailFromWebsiteLinkBadFormat()
     {
         // arrange
@@ -916,7 +873,6 @@ public class ServiceListManagerTests
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
-
     public void UpdateServiceListFailFromEmailLength()
     {
         // arrange
@@ -939,9 +895,10 @@ public class ServiceListManagerTests
         // assert
         //Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
-
     public void UpdateServiceListFailFromPhoneLength()
     {
         // arrange
@@ -964,6 +921,8 @@ public class ServiceListManagerTests
         // assert
         //Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     public void UpdateServiceListSucceedsWithNullEmail()
     {
@@ -988,6 +947,8 @@ public class ServiceListManagerTests
         // assert
         Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     public void UpdateServiceListSucceedsWithNullPhone()
     {
@@ -1011,6 +972,7 @@ public class ServiceListManagerTests
         // assert
         Assert.AreEqual(expectedResult, actualResult);
     }
+
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), " information Length Exceeded.")]
@@ -1037,8 +999,8 @@ public class ServiceListManagerTests
         //Assert.AreEqual(expectedResult, actualResult);
     }
 
-    [TestMethod]
 
+    [TestMethod]
     public void UpdateServiceListVMSuccessfully()
     {
         // arrange
@@ -1095,6 +1057,8 @@ public class ServiceListManagerTests
         // assert
         //Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information cannot be partially filled")]
     public void UpdateServiceListVMFailsWithJustNullCity()
@@ -1123,6 +1087,8 @@ public class ServiceListManagerTests
         // assert
         //Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information cannot be partially filled")]
     public void UpdateServiceListVMFailsWithJustNullZipCode()
@@ -1151,6 +1117,9 @@ public class ServiceListManagerTests
         // assert
         //Assert.AreEqual(expectedResult, actualResult);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void UpdateServiceListVMFailsWithJustNullAddress()
     {
         // arrange
@@ -1178,6 +1147,8 @@ public class ServiceListManagerTests
         // assert
         //Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     public void UpdateServiceListSuccessfullyWithNullVMValues()
     {
@@ -1205,6 +1176,8 @@ public class ServiceListManagerTests
         // assert
         Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information Length Exceeded.")]
     public void UpdateServiceListVMFailsWithWrongStateLength()
@@ -1233,6 +1206,8 @@ public class ServiceListManagerTests
         // assert
         //Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information Length Exceeded.")]
     public void UpdateServiceListVMFailsWithWrongCityLength()
@@ -1260,6 +1235,8 @@ public class ServiceListManagerTests
         // assert
         //Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information Length Exceeded.")]
     public void UpdateServiceListVMFailsWithWrongZipCodeLength()
@@ -1288,6 +1265,8 @@ public class ServiceListManagerTests
         // assert
         //Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException), "Address information Length Exceeded.")]
     public void UpdateServiceListVMFailsWithWrongAddressLength()
@@ -1316,6 +1295,8 @@ public class ServiceListManagerTests
         // assert
         //Assert.AreEqual(expectedResult, actualResult);
     }
+
+
     [TestMethod]
     public void SelectServiceListVMByIDSuccess()
     {
@@ -1354,6 +1335,7 @@ public class ServiceListManagerTests
 
     }
 
+
     [TestMethod]
     public void SelectServiceListVMByIDSuccessWithNullValues()
     {
@@ -1390,6 +1372,7 @@ public class ServiceListManagerTests
         Assert.AreEqual(expectedCity, actualServiceList.City);
     }
 
+
     [TestMethod]
     public void SelectServiceListVMByIDFailsWithBadID()
     {
@@ -1413,10 +1396,6 @@ public class ServiceListManagerTests
         Assert.IsNull(actualServiceList.Address);
         Assert.IsNull(actualServiceList.City);
     }
-
-
-
-
 
 
     [TestMethod]
@@ -1455,6 +1434,7 @@ public class ServiceListManagerTests
         Assert.AreEqual(expectedAddress, actualServiceLists[0].Address);
         Assert.AreEqual(1, actualServiceLists.Count);
     }
+
 
     [TestMethod]
     public void SelectServiceListVMFilterDetailsGetsInactiveWithoutLocation()

@@ -6,12 +6,9 @@
                     footer, and shared CSS/JS references. All styles live in
                     wwwroot/css/site.css. All tag helpers use asp-controller /
                     asp-action (MVC routing) — no asp-page references.
-    Last Updated By: Edward McKeown
-    Last Updated:    03/09/2026
-    What Was Changed: Replaced ASP.NET Core Identity SignInManager references with
-                      User.Identity.IsAuthenticated / User.IsInRole() (cookie auth).
-                      Added banned-user sidebar suppression to mirror WPF ShowBannedUserMode.
-                      User display name now reads from ClaimTypes.Name claim.
+    Last Updated By: Cameron Bredberg
+    Last Updated:    04/13/2026
+    What Was Changed: Added active link to the list of accepted donation items
 *@
 <!DOCTYPE html>
 <html lang="en">
@@ -238,10 +235,10 @@
             <!-- ── Service Delivery ────────────────────────────────────────── -->
             <span class="nav-section-label">Services</span>
 
-            <span class="sidebar-link sidebar-link-soon">
+            <a asp-controller="Appointment" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Appointment" ? "active" : "")">
                 <i class="bi bi-calendar2-check"></i> Appointments
-                <span class="soon-badge">Coming Soon</span>
-            </span>
+            </a>
 
             <a asp-controller="WalkIn" asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WalkIn" ? "active" : "")">
@@ -253,8 +250,15 @@
                 <i class="bi bi-search"></i> Find Walk-In Services
             </a>
 
-            <a asp-controller="Courses" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Courses" ? "active" : "")">
+            @* Cameron Bredberg: link to Education is user not Admin or service provider *@
+            @{
+                var isAdmin = User.IsInRole("Admin");
+                var controller = isAdmin ? "Courses" : "Education";
+                var activePage = isAdmin ? "Courses" : "Education";
+            }
+
+            <a asp-controller="@controller" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == activePage ? "active" : "")">
                 <i class="bi bi-mortarboard"></i> Courses &amp; Classes
             </a>
 
@@ -266,6 +270,7 @@
             <!-- ── Community ───────────────────────────────────────────────── -->
             <span class="nav-section-label">Community</span>
 
+<<<<<<< HEAD
             <a asp-controller="Donation" asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Donations" ? "active" : "")">
                 <i class="bi bi-gift"></i> Donations
@@ -274,12 +279,23 @@
             <a asp-controller="WhereToDonate" asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WhereToDonate" ? "active" : "")">
                 <i class="bi bi-geo-alt"></i> Where to Donate
+=======
+            <a asp-controller="Item" asp-action="Index"
+               class="sidebar-link  @(ViewData["ActivePage"]?.ToString() == "Items" ? "active" : "")">
+                <i class="bi bi-gift"></i>Donation Items
+>>>>>>> origin/main
             </a>
 
             <span class="sidebar-link sidebar-link-soon">
                 <i class="bi bi-hand-thumbs-up"></i> Volunteering
-                <span class="soon-badge">Coming Soon</span>
+				 <span class="soon-badge">Coming Soon</span>
             </span>
+			
+            <a asp-controller="Sponsor" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Sponsors" ? "active" : "")">
+                <i class="bi bi-currency-dollar"></i> Sponsors
+            </a>
+               
 
             <!-- ── Staff ───────────────────────────────────────────────────── -->
             @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Guest"))
@@ -322,7 +338,19 @@
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ServiceList" ? "active" : "")">
                 <i class="bi bi-tools"></i> Service List
             </a>
+<<<<<<< HEAD
 
+=======
+			<a asp-controller="ItemLocation" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Item Storage Location" ? "active" : "")">
+                <i class="bi bi-tools"></i> Storage Locations
+            </a>
+
+            <a asp-controller="PerishableLocation" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Perishable Storage Location" ? "active" : "")">
+                <i class="bi bi-tools"></i> Perishable Storage Locations
+            </a>
+>>>>>>> origin/main
             <!-- ── Admin (role-gated) ──────────────────────────────────────── -->
             @if (User.IsInRole("Admin"))
             {

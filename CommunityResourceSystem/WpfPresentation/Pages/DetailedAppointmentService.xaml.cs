@@ -101,7 +101,7 @@ namespace WpfPresentation.Pages
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             MainWindow mainWindow = (MainWindow)Window.GetWindow(this);
-            mainWindow.FeatureFrame.Navigate(new ViewAppointmentServices(_serviceProvider, _appointmentServiceManager));
+            mainWindow.FeatureFrame.GoBack();
         }
 
         /// <summary>
@@ -148,7 +148,7 @@ namespace WpfPresentation.Pages
             txtAvailableDate.Text = _appointmentService.SlotDate.ToString() + " at " + _appointmentService.SlotTime.ToString();
             DisplayBookingMethods();
             txtNotice.Text = _appointmentService.AdvanceNotice;
-            int remainingSpots = _appointmentService.Capacity - _appointmentService.BookedCount;
+            int remainingSpots = (int)(_appointmentService.Capacity - _appointmentService.BookedCount);
             txtRemainingSpot.Text = remainingSpots.ToString();
 
             // Location
@@ -280,7 +280,7 @@ namespace WpfPresentation.Pages
             if (_appointmentService.OnlineBooking)
             {
                 TextBlock txtBooking = new TextBlock()
-                { 
+                {
                     Text = "• Online Booking",
                     Margin = new Thickness(40, 2, 0, 2),
                 };
@@ -300,7 +300,7 @@ namespace WpfPresentation.Pages
             if (_appointmentService.OnlineQueueSystem)
             {
                 TextBlock txtBooking = new TextBlock()
-                { 
+                {
                     Text = "• Online Queue System",
                     Margin = new Thickness(40, 2, 0, 2),
                 };
@@ -386,7 +386,7 @@ namespace WpfPresentation.Pages
             MainWindow mainWindow = (MainWindow)Window.GetWindow(this);
             if (mainWindow != null)
             {
-                mainWindow.FeatureFrame.Navigate(new ViewAppointmentServices(_serviceProvider, _appointmentServiceManager));
+                mainWindow.FeatureFrame.GoBack();
             }
         }
     }

@@ -128,7 +128,7 @@ Created:			2026-02-06
 Summary:			Creation for Item Table
 Last Updated By:	Hunter Jordan
 Last Updated:		2026-02-06
-What Was Changed:	Initial Creation
+What Was Changed:	Added active field
 <Summary>
 */
 print '' print '*** creating Item Table ***'
@@ -146,7 +146,6 @@ CREATE TABLE [dbo].[Item]
 	[ItemImage]					[varbinary](max)NULL,
 	[Active]					[bit]			NOT NULL	DEFAULT 1,
 
-	
 	CONSTRAINT [pk_item_itemid] PRIMARY KEY ([ItemID] ASC),
 	CONSTRAINT [fk_item_itemtypeid] FOREIGN KEY ([ItemTypeID]) REFERENCES [ItemType]([ItemTypeID]),
 	CONSTRAINT [fk_item_itemlocationid] FOREIGN KEY ([ItemLocationID]) REFERENCES [ItemLocation]([ItemLocationID])
