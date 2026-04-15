@@ -2289,5 +2289,28 @@ namespace WpfPresentation
             }
             FeatureFrame.Navigate(new ManageShipTo(_accessToken));
         }
+
+        ///<summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 04/15/2026
+        /// Summary: This button brings the user to view a list of section users.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 04/15/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuViewSectionUsers_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view section users.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new SectionUserPage());
+                return;
+            }
+            FeatureFrame.Navigate(new SectionUserPage());
+        }
     }
 }

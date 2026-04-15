@@ -78,6 +78,7 @@ sqlcmd -S localhost -E -i NicoleShireman\acceptableDonationItems.sql
 
 REM Ryan VandenBerg DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -E -i RyanVandenBerg\sponsor.sql
+sqlcmd -S localhost -E -i RyanVandenBerg\appointmentslot.sql
 
 REM Cooper Wilson DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i CooperWilson\userSP.sql
@@ -106,6 +107,9 @@ REM Abe Kidane DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql
 sqlcmd -S localhost -E -i AbeKidane\Notices.sql
 sqlcmd -S localhost -E -i AbeKidane\Image_Uploading.sql
+
+REM Ryan VandenBerg DB Additions: Latest 2026-04-13
+sqlcmd -S localhost -E -i RyanVandenBerg\sectionuser.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i CelesteBrammer\view_accepted_donations.sql

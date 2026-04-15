@@ -1,0 +1,142 @@
+﻿<!-- 
+    <Summary>
+    Creator: Ryan VandenBerg
+    Created: 04/15/2026
+    Summary: A page to display detailed information for a specific section user, including user details.
+    Last Updated By: Ryan VandenBerg
+    Last Updated: 04/15/2026
+    What Was Changed: Initial Creation.
+    </Summary>
+-->
+    <Page x:Class="WpfPresentation.Pages.SectionUserDetailPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="SectionUserDetailPage" Loaded="Page_Loaded">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="View Section User Details" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Content Area -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    
+                    <!-- Section Information -->
+                    <TextBlock Text="Section Information" FontSize="18" FontWeight="Bold" Foreground="#4682B4" Margin="0,0,0,10" />
+                    <Separator Margin="0,0,0,15" />
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Section ID:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtSectionID" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="User ID:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtSectionUserID" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Letter Grade:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtLetterGrade" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Created At:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtCreatedAt" Grid.Row="0" Grid.Column="3" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Updated At:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtUpdatedAt" Grid.Row="1" Grid.Column="3" VerticalAlignment="Center" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="2" Text="Active Status:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtSectionActive" Grid.Row="2" Grid.Column="3" VerticalAlignment="Center" />
+                    </Grid>
+
+                    <!-- User Information -->
+                    <TextBlock Text="User Information" FontSize="18" FontWeight="Bold" Foreground="#4A90A4" Margin="0,10,0,10" />
+                    <Separator Margin="0,0,0,15" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Given Name:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtGivenName" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" Text="N/A" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Family Name:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtFamilyName" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Text="N/A" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Email:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtEmail" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Text="N/A" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Phone Number:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtPhone" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" Text="N/A" />
+
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="User ID:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtUserID" Grid.Row="0" Grid.Column="3" VerticalAlignment="Center" Text="N/A" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Address:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtAddress" Grid.Row="1" Grid.Column="3" VerticalAlignment="Center" Text="N/A" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="2" Text="Zip Code:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtZipCode" Grid.Row="2" Grid.Column="3" VerticalAlignment="Center" Text="N/A" />
+
+                        <TextBlock Grid.Row="3" Grid.Column="2" Text="User Active:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtUserActive" Grid.Row="3" Grid.Column="3" VerticalAlignment="Center" Text="N/A" />
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer / Action Area -->
+        <Border Grid.Row="2" Background="#F5F5F5" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="15,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                
+                <Button x:Name="btnBack" Grid.Column="0" Content="← Back" Width="100" Height="35" HorizontalAlignment="Left" VerticalAlignment="Center"
+                        Background="White" Foreground="#4682B4" BorderBrush="#4682B4" BorderThickness="1"
+                        FontWeight="Bold" Click="btnBack_Click"/>
+                
+                <Button x:Name="btnEdit" Grid.Column="1" Content="Edit Details" Width="120" Height="35" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Background="#4682B4" Foreground="White" BorderThickness="0"
+                        FontWeight="Bold" Click="btnEdit_Click"/>
+            </Grid>
+        </Border>
+
+    </Grid>
+</Page>
+
