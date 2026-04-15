@@ -194,7 +194,7 @@ namespace WpfPresentation.Pages
             }
             else
             {
-                imgItem.Source = new BitmapImage(new Uri("E:\\2026-Spring-Semester\\Capstone\\FirstWebBuild\\CommunityResourceSystem\\WpfPresentation\\Images\\BlankImage(NoImageSelected)\\noimage.png", UriKind.Absolute));
+                imgItem.Source = new BitmapImage(new Uri("pack://application:,,,/Images/BlankImage(NoImageSelected)/noimage.png", UriKind.Absolute));
             }
             // Make boxes non -editable if action is view
             if (action == "view")
