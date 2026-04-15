@@ -271,9 +271,21 @@ namespace LogicLayer
                     var existingItem = _itemManager.GetAllItems().FirstOrDefault(i => i.ItemID == checkIn.ItemID && i.IsActive);
                     if (existingItem != null)
                     {
+                        var oldItem = new Item
+                        {
+                            ItemID = existingItem.ItemID,
+                            ItemLocationID = existingItem.ItemLocationID,
+                            Weight = existingItem.Weight,
+                            IsFragile = existingItem.IsFragile,
+                            ItemTypeID = existingItem.ItemTypeID,
+                            AvgValue = existingItem.AvgValue,
+                            QtyOnHand = existingItem.QtyOnHand,
+                            QtyReserved = existingItem.QtyReserved
+                        };
                         existingItem.QtyOnHand += checkIn.ItemQuantity;
                         existingItem.ItemLocationID = itemLocationID ?? existingItem.ItemLocationID;
-                        result = true;
+
+                        result = _itemManager.UpdateItemByID(checkIn.ItemID, oldItem, existingItem);
                     }
                     else
                     {

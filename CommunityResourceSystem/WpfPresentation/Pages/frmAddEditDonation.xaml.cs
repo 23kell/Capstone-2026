@@ -379,6 +379,20 @@ namespace WpfPresentation.Pages
             UpdateSummary();
         }
 
+        private void chkAreaOfGreatestNeed_Changed(object sender, RoutedEventArgs e)
+        {
+            if (chkAreaOfGreatestNeed.IsChecked == true)
+            {
+                txtOrganization.Text = "Area of Greatest Need";
+                txtOrganization.IsReadOnly = true;
+            }
+            else
+            {
+                txtOrganization.Text = "";
+                txtOrganization.IsReadOnly = false;
+            }
+        }
+
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/10/2026
@@ -508,7 +522,16 @@ namespace WpfPresentation.Pages
             {
                 if (_isAddMode)
                 {
-                    string providerID = _serviceProvider?.ProviderID;
+                    string providerID;
+                    if (chkAreaOfGreatestNeed.IsChecked == true)
+                    {
+                        providerID = "47474747-4747-4747-4747-474747474747"; // Area of Greatest Need
+                    }
+                    else
+                    {
+                        providerID = _serviceProvider?.ProviderID;
+                    }
+
                     if (string.IsNullOrEmpty(providerID))
                     {
                         MessageBox.Show("Please select a service provider for your donation on the 'Where to Donate' page.", "Service Provider Required", MessageBoxButton.OK, MessageBoxImage.Information);

@@ -267,10 +267,9 @@
                 <span class="soon-badge">Coming Soon</span>
             </span>
 
-            <!-- ── Community ───────────────────────────────────────────────── -->
+<!-- ── Community ───────────────────────────────────────────────── -->
             <span class="nav-section-label">Community</span>
 
-<<<<<<< HEAD
             <a asp-controller="Donation" asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Donations" ? "active" : "")">
                 <i class="bi bi-gift"></i> Donations
@@ -279,11 +278,6 @@
             <a asp-controller="WhereToDonate" asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WhereToDonate" ? "active" : "")">
                 <i class="bi bi-geo-alt"></i> Where to Donate
-=======
-            <a asp-controller="Item" asp-action="Index"
-               class="sidebar-link  @(ViewData["ActivePage"]?.ToString() == "Items" ? "active" : "")">
-                <i class="bi bi-gift"></i>Donation Items
->>>>>>> origin/main
             </a>
 
             <span class="sidebar-link sidebar-link-soon">
@@ -338,19 +332,6 @@
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ServiceList" ? "active" : "")">
                 <i class="bi bi-tools"></i> Service List
             </a>
-<<<<<<< HEAD
-
-=======
-			<a asp-controller="ItemLocation" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Item Storage Location" ? "active" : "")">
-                <i class="bi bi-tools"></i> Storage Locations
-            </a>
-
-            <a asp-controller="PerishableLocation" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Perishable Storage Location" ? "active" : "")">
-                <i class="bi bi-tools"></i> Perishable Storage Locations
-            </a>
->>>>>>> origin/main
             <!-- ── Admin (role-gated) ──────────────────────────────────────── -->
             @if (User.IsInRole("Admin"))
             {

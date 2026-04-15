@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Numerics;
@@ -18,18 +18,10 @@ namespace LogicLayerTests;
 /// Creator: Emilia Keller
 /// Created: 01/28/2026     
 /// Summary: Holds Tests for Service Manager Class
-<<<<<<< HEAD
-/// Last Updated By: Emilia Keller
-/// Last Updated: 02/05/2026
-/// What Was Changed: Added Tests for Get Active/Inactive ServiceLists
-
-    /// </summary>
-=======
 /// Last Updated By: Cameron Bredberg
 /// Last Updated: 04/10/2026
 /// What Was Changed: Added missing TestMethod notation
 /// </summary>
->>>>>>> origin/main
 public class ServiceListManagerTests
 {
     ServiceListManager _serviceListManager = null;

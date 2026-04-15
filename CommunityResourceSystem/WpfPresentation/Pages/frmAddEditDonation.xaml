@@ -1,4 +1,4 @@
-﻿<!--
+<!--
     Creator:    Yahya Halim
     Created:    01/30/2026
     Summary:    The Add/Edit Donation form allows users to create a new donation or edit
@@ -154,6 +154,11 @@
 
                     <!-- Service Provider -->
                     <TextBlock Text="SERVICE PROVIDER" Style="{StaticResource FormLabel}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                        <CheckBox x:Name="chkAreaOfGreatestNeed" Content="Area of Greatest Need" 
+                                  VerticalAlignment="Center" FontSize="13"
+                                  Checked="chkAreaOfGreatestNeed_Changed" Unchecked="chkAreaOfGreatestNeed_Changed"/>
+                    </StackPanel>
                     <TextBox x:Name="txtOrganization" Style="{StaticResource ReadOnlyInput}"/>
 
                     <!-- Two columns: Item Selection + Quantity -->

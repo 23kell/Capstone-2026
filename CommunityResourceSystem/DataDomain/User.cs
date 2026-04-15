@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,20 +9,14 @@ using System.ComponentModel;
 
 namespace DataDomain
 {
-    ///<summary>
+///<summary>
     /// Creator: Mohmed Ahmed
     /// Created: 01/27/2026
     /// Summary: This class represents a user within the system,
     ///          including all information related to them.
-<<<<<<< HEAD
-    /// Last updated by: Yahya Halim
-    /// Last updated: 03/17/2026
-    /// Changes: Added notification preferences property for CRS-VT-48.
-=======
     /// Last updated by: Cameron Bredberg
     /// Last updated: 04/11/2026
     /// Changes: Added data annotations
->>>>>>> origin/main
     /// </summary>
     public class User
     {

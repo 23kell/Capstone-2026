@@ -3,6 +3,7 @@ using DataDomain;
 using DataAccessInterfaces;
 using LogicLayerInterfaces;
 using System.Text;
+using System.Linq;
 
 namespace LogicLayer
 {
@@ -11,22 +12,23 @@ namespace LogicLayer
     /// Created: 02/02/2026
     /// Summary: Manages donation operations including creation, approval, and retrieval.
     /// Last Updated By: Yahya Halim
-    /// Last Updated: 03/17/2026
-    /// What Was Changed: Enhanced for CRS-VT-48 - Integrated with DonationNotificationService for real-time alerts
+    /// Last Updated: 04/14/2026
+    /// What Was Changed: Auto-add approved donation items to accepted items list
     /// </summary>
     public class DonationManager : IDonationManager
     {
         private readonly IDonationAccessor _accessor;
         private readonly INotificationManager _notificationManager;
         private readonly IDonationNotificationService _donationNotificationService;
+        private readonly ItemManager _itemManager;
 
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Constructor for DonationManager with dependency injection.
         /// Last Updated By: Yahya Halim
-        /// Last Updated: 03/17/2026
-        /// What Was Changed: Added DonationNotificationService for CRS-VT-48
+        /// Last Updated: 04/14/2026
+        /// What Was Changed: Added ItemManager for auto-adding accepted items
         /// </summary>
         /// <param name="accessor">The donation data accessor</param>
         /// <param name="notificationManager">The notification manager</param>
@@ -36,6 +38,7 @@ namespace LogicLayer
             _accessor = accessor;
             _notificationManager = notificationManager;
             _donationNotificationService = donationNotificationService ?? new DonationNotificationService();
+            _itemManager = new ItemManager();
         }
 
         /// <summary>
@@ -48,6 +51,7 @@ namespace LogicLayer
             _accessor = new DataAccessLayer.DonationAccessor();
             _notificationManager = new LogicLayer.NotificationManager();
             _donationNotificationService = new LogicLayer.DonationNotificationService();
+            _itemManager = new ItemManager();
         }
 
         /// <summary>
@@ -307,6 +311,44 @@ namespace LogicLayer
                 // Update donation status to Approved
                 bool success = _accessor.UpdateDonationStatus(donationID, "Approved") > 0;
 
+                // Auto-add donation items to accepted items list
+                if (success)
+                {
+                    try
+                    {
+                        var donationLines = GetDonationLines(donationID);
+                        if (donationLines != null && donationLines.Any())
+                        {
+                            var allItems = _itemManager.GetAllItems();
+
+                            foreach (var line in donationLines)
+                            {
+                                var existingItem = allItems.FirstOrDefault(i => i.ItemID == line.LineDescription && i.IsActive);
+                                if (existingItem == null)
+                                {
+                                    var newItem = new Item
+                                    {
+                                        ItemID = line.LineDescription ?? line.LineDescription,
+                                        ItemLocationID = 1,
+                                        ItemTypeID = "General",
+                                        QtyOnHand = 0,
+                                        QtyReserved = 0,
+                                        IsActive = true,
+                                        Weight = 0,
+                                        IsFragile = false,
+                                        AvgValue = 0
+                                    };
+                                    _itemManager.AddNewItem(newItem);
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception autoAddEx)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Failed to auto-add accepted items: {autoAddEx.Message}");;
+                    }
+                }
+
                 // Create approval notification for the user with enhanced real-time alerts
                 if (success)
                 {
@@ -545,6 +587,46 @@ namespace LogicLayer
                 string oldStatus = donation?.Status ?? "Unknown";
                 
                 bool success = _accessor.UpdateDonationStatus(donationID, "Completed") > 0;
+                
+                // For "Area of Greatest Need" donations, add items to inventory on completion
+                if (success && donation != null && donation.ProviderID == "47474747-4747-4747-4747-474747474747")
+                {
+                    try
+                    {
+                        var donationLines = GetDonationLines(donationID);
+                        if (donationLines != null && donationLines.Any())
+                        {
+                            var allItems = _itemManager.GetAllItems();
+
+                            foreach (var line in donationLines)
+                            {
+                                var existingItem = allItems.FirstOrDefault(i => i.ItemID == line.LineDescription && i.IsActive);
+                                if (existingItem != null)
+                                {
+                                    // Update quantity - add line quantity to existing
+                                    var oldItem = new Item
+                                    {
+                                        ItemID = existingItem.ItemID,
+                                        ItemLocationID = existingItem.ItemLocationID,
+                                        Weight = existingItem.Weight,
+                                        IsFragile = existingItem.IsFragile,
+                                        ItemTypeID = existingItem.ItemTypeID,
+                                        AvgValue = existingItem.AvgValue,
+                                        QtyOnHand = existingItem.QtyOnHand,
+                                        QtyReserved = existingItem.QtyReserved
+                                    };
+                                    existingItem.QtyOnHand += line.ItemQuantity;
+                                    _itemManager.UpdateItemByID(line.LineDescription, oldItem, existingItem);
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception inventoryEx)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"Failed to add items to inventory: {inventoryEx.Message}");
+                    }
+                }
+
                 if (success)
                 {
                     // Use the enhanced donation notification service for fulfillment notification with real-time alerts
