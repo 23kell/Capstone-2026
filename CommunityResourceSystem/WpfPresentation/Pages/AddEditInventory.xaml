@@ -77,6 +77,8 @@
             Cancel
         </Button>
 
+        <TextBlock x:Name="txtNoImage" Grid.Column="1" Grid.Row="2" Grid.RowSpan="4" FontSize="60" Margin="10,5,10,5" TextWrapping="Wrap" TextAlignment="Center" Text="No Image Found" FontWeight="DemiBold" Visibility="Hidden"/>
+
         <Image x:Name="imgItem" Grid.Column="1" Grid.Row="1" Grid.RowSpan="6" Margin="10" Stretch="UniformToFill" Source="/Images/BlankImage(NoImageSelected)/noimage.png" />
         <!-- ="D:\2026-Spring-Semester\Capstone\FunMaxxing\CommunityResourceSystem\WpfPresentation\Images\headshots\edward_mckeown.jpg"/> -->
 
