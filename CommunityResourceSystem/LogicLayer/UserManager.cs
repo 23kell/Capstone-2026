@@ -514,5 +514,29 @@ namespace LogicLayer
             }
             return _roles;
         }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeactivateUserByEmail(string userEmail)
+        {
+            bool result = false;
+
+            try
+            {
+                result = (1 == _userAccessor.DeactivateUserByEmail(userEmail) ? true : false);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to deactivate user.", ex);
+            }
+
+            return result;
+        }
     }
 }

@@ -2402,6 +2402,8 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new ManageShipTo(_accessToken));
         }
 
+
+
         ///<summary>
         /// Creator: Ryan VandenBerg
         /// Created: 04/15/2026
@@ -2423,6 +2425,33 @@ namespace WpfPresentation
                 return;
             }
             FeatureFrame.Navigate(new SectionUserPage());
+		}
+
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: This button brings an admin to the deactivate user page
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuDeleteUser_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Please log in to delete a user.",
+                    "Authentication Required", MessageBoxButton.OK, MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new DeleteUser(_userManager, _accessToken));
+                return;
+            }
+            if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show("You must be an Admin to delete a user.",
+                    "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            FeatureFrame.Navigate(new DeleteUser(_userManager, _accessToken));
         }
 
         /// <summary>

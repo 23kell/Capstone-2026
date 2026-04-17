@@ -573,5 +573,63 @@ namespace CommunityResourceWeb.Controllers
             }
             return output;
         }
+
+        [HttpGet]
+        [Authorize]
+        public IActionResult ChangePassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public IActionResult ChangePassword(ChangePasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            else
+            {
+                var userID = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                try
+                {
+                    User user = _userManager.GetUser(userID);
+                    if(user is null)
+                    {
+                        TempData["ErrorMessage"] = "An unexpected error occured.";
+                        return RedirectToAction("Index", "Home");
+                    }
+                    if (!_userManager.AuthenticateUser(user.Email, model.OldPassword)) 
+                    {
+                        TempData["ErrorMessage"] = "Old password does not match.";
+
+                        return View(model);
+                    }
+                    else
+                    {
+                        bool isUpdated = false;
+                        isUpdated = _userManager.ResetPassword(userID, model.OldPassword , model.NewPassword);
+                        if (isUpdated)
+                        {
+                            TempData["SuccessMessage"] = "Password successfully updated!";
+                            return RedirectToAction("Settings", "Account");
+                        }
+                        else
+                        {
+                            TempData["ErrorMessage"] = "Failed to update password, please try again later.";
+                            return RedirectToAction("Settings", "Account");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error saving settings for user {UserID}", userID);
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    return View("~/Views/Account/ChangePassword.cshtml", model);
+                }
+            }
+        }
     }
 }

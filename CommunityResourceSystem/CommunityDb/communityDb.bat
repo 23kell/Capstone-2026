@@ -82,10 +82,9 @@ sqlcmd -S localhost -E -i RyanVandenBerg\sponsor.sql
 sqlcmd -S localhost -E -i RyanVandenBerg\appointmentslot.sql
 
 REM Cooper Wilson DB Additions: Latest 2026-02-13
-sqlcmd -S localhost -E -i CooperWilson\userSP.sql
+sqlcmd -S localhost -E -i CooperWilson\user_SP.sql
 sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
 REM Cooper Wilson DB Additions: Latest 2026-04-16 (UC-EPK-02)
-sqlcmd -S localhost -E -i CooperWilson\donation_request_tables.sql
 sqlcmd -S localhost -E -i CooperWilson\donation_request_SP.sql
 
 
@@ -115,6 +114,9 @@ sqlcmd -S localhost -E -i AbeKidane\Image_Uploading.sql
 REM Ryan VandenBerg DB Additions: Latest 2026-04-13
 sqlcmd -S localhost -E -i RyanVandenBerg\sectionuser.sql
 
+REM Cooper Wilson DB Additions: Latest 2026-04-16
+sqlcmd -S localhost -E -i CooperWilson\section_user_record.sql
+
 REM Celeste Brammer DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -E -i CelesteBrammer\view_accepted_donations.sql
 
@@ -134,6 +136,8 @@ sqlcmd -S localhost -E -i CameronBredberg\insert_section_records.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-04-08
 sqlcmd -S localhost -E -i CelesteBrammer\view_and_deactivate_section.sql
+
+
 
 echo .
 echo if no error messages appear, the db was created 

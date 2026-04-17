@@ -1,0 +1,223 @@
+﻿@* 
+    <Summary>
+    Creator: Cooper Wilson
+    Created: 04/17/2026
+    Summary: Page for a user to edit their donation request
+    Last Updated By: Cooper Wilson
+    Last Updated: 04/17/2026
+    What Was Changed: Initial Creation
+    <Summary> 
+*@
+@model DataDomain.DonationRequest
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h2>Edit DonationRequest</h2>
+<hr />
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="DonationRequestID" />
+    <input type="hidden" asp-for="UserID" />
+    <input type="hidden" asp-for="PickupDeliveryDetailsID" />
+    <input type="hidden" asp-for="RequestDate" />
+    <input type="hidden" asp-for="IsActive" />
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group mb-3">
+                <label asp-for="StreetAddress" class="fw-bold"></label>
+                <input asp-for="StreetAddress" class="form-control" />
+                <span asp-validation-for="StreetAddress" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="City" class="fw-bold"></label>
+                    <input asp-for="City" class="form-control" />
+                    <span asp-validation-for="City" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="State" class="fw-bold"></label>
+                    <input asp-for="State" class="form-control" />
+                    <span asp-validation-for="State" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="ZipCode" class="fw-bold"></label>
+                    <input asp-for="ZipCode" class="form-control" />
+                    <span asp-validation-for="ZipCode" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="StatusID" class="fw-bold"></label>
+                <input disabled asp-for="StatusID" readonly="readonly" class="form-control" />
+                <input type="hidden" asp-for="StatusID" readonly="readonly" class="form-control" />
+                <span asp-validation-for="StatusID" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row flex-column">
+            <div class="col-md-6 mt-4">
+                <h4 class="mb-3">Line Items</h4>
+                <table class="table table-bordered" id="itemsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Item Name</th>
+                            <th style="width: 120px;">Quantity</th>
+                            <th style="width: 100px;">Perishable</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lineItemContainer">
+                        @if (Model.RequestLines != null)
+                        {
+                            @for (int i = 0; i < Model.RequestLines.Count; i++)
+                            {
+                                <tr>
+                                    <td>
+                                        <input type="hidden" name="RequestLines.Index" value="@i" />
+                                        <input asp-for="RequestLines[i].ItemID" class="form-control" />
+                                        <span asp-validation-for="RequestLines[i].ItemID" class="text-danger"></span>
+                                        <input type="hidden" asp-for="RequestLines[i].DonationRequestID" />
+                                        <input type="hidden" asp-for="RequestLines[i].StatusID" />
+                                    </td>
+                                    <td>
+                                        <input asp-for="RequestLines[i].Quantity" class="form-control text-center" type="number" />
+                                    </td>
+                                    <td class="text-center align-middle">
+                                        <input asp-for="RequestLines[i].Perishable" class="form-check-input" />
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="this.closest('tr').remove();">Remove</button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+
+                <div class="card bg-light mt-2">
+                    <div class="card-body">
+                        <div class="row align-items-end">
+                            <div class="col-md-5">
+                                <label class="fw-bold">Item</label>
+                                <input type="text" id="newItemID" class="form-control" placeholder="Enter item name..." />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="fw-bold">Quantity</label>
+                                <input type="number" id="newQuantity" class="form-control text-center" value="1" />
+
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <label class="fw-bold d-block">Perishable?</label>
+                                <input type="checkbox" id="newPerishable" class="form-check-input mb-2" style="transform: scale(1.5);" />
+                            </div>
+                            <div class="col-md-5">
+                                <span id="newItemError" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <span id="newQuantityError" class="text-danger"></span>
+                            </div>
+                            <div class="col-mb-10 mb-1">
+                                <div class="col-md-3">
+                                    <button type="button" id="btnAddLine" class="btn w-100" style="background-color: #4A90A4; color: white;">Add Item</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+        </div>
+
+        </div>
+    </div>
+
+    <div class="form-group mt-4">
+        <input type="submit" value="Save Changes" class="btn btn-primary btn-lg" />
+        <a asp-action="Index" class="btn btn-secondary btn-lg">Cancel</a>
+    </div>
+</form>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Select the button and add the click event listener
+            const btnAddLine = document.getElementById("btnAddLine");
+
+            btnAddLine.addEventListener("click", () => {
+                const container = document.getElementById("lineItemContainer");
+
+                // Calculate the next index by counting <tr> children
+                const index = container.querySelectorAll("tr").length;
+
+                // Get values from inputs
+                const itemId = document.getElementById("newItemID").value;
+                const qty = document.getElementById("newQuantity").value;
+                const isPerishable = document.getElementById("newPerishable").checked ? "checked" : "";
+
+                // Get error spans
+                const itemError = document.getElementById("newItemError");
+                const qtyError = document.getElementById("newQuantityError");
+
+                // Clear old errors
+                itemError.innerHTML = "";
+                qtyError.innerHTML = "";
+
+                // Validation
+                const errors = 0;
+                if (!itemId) {
+                    itemError.innerText = ("Please enter an item name.");
+                    errors++;
+                } else if(itemId.length > 150){
+                    itemError.innerText = ("Item name must be less than 150 characters.");
+                    errors++;
+                }
+                if(qty == ""){
+                    qtyError.innerText = "Must have a quantity";
+                    errors++;
+                } else if(qty <= 1){
+                    qtyError.innerText = "Quantity must be greater than 0";
+                    errors++;
+                }
+                if(errors > 0){
+                    return;
+                }
+
+                // Create the row template
+                const row = `
+                    <tr>
+                        <td>
+                            <input name="RequestLines[${index}].ItemID" value="${itemId}" class="form-control" />
+                            <input type="hidden" name="RequestLines.Index" value="${index}" />
+                            <input type="hidden" name="RequestLines[${index}].DonationRequestID" value="@Model.DonationRequestID" />
+                            <input type="hidden" name="RequestLines[${index}].StatusID" value="@Model.StatusID" />
+                        </td>
+                        <td>
+                            <input name="RequestLines[${index}].Quantity" value="${qty}" class="form-control text-center" type="number" />
+                        </td>
+                        <td class="text-center align-middle">
+                            <input name="RequestLines[${index}].Perishable" type="checkbox" value="true" class="form-check-input" ${isPerishable} />
+                            <input name="RequestLines[${index}].Perishable" type="hidden" value="false" />
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-outline-danger btn-sm" onclick="this.closest('tr').remove();">Remove</button>
+                        </td>
+                    </tr>`;
+
+                // Append the new row to the container
+                container.insertAdjacentHTML('beforeend', row);
+
+                // Clear inputs
+                document.getElementById("newItemID").value = "";
+                document.getElementById("newQuantity").value = "1";
+                document.getElementById("newPerishable").checked = false;
+            });
+        });
+    </script>
+}

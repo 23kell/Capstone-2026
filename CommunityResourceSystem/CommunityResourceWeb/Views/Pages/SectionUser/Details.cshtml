@@ -2,9 +2,9 @@
     Creator: Ryan VandenBerg
     Created: 04/17/2026
     Summary: Details view for displaying information of a specific section user.
-    Last updated by: Ryan VandenBerg
+    Last updated by: Cooper Wilson
     Last updated: 04/17/2026
-    Changes: Details View Initial Creation.
+    Changes: Added submit final grade button
 *@
 
 @model DataDomain.SectionUser
@@ -126,7 +126,13 @@
     <div class="card-footer" style="background-color: #F5F5F5; border-top: 1px solid #CCCCCC;">
         <div class="d-flex justify-content-between">
             <a asp-action="Index" class="btn fw-bold px-4" style="background-color: white; color: #4682B4; border: 1px solid #4682B4;">&#8592; Back</a>
-            <a asp-action="Edit" asp-route-sectionid="@Model?.SectionID" asp-route-userid="@Model?.UserID" class="btn fw-bold px-4" style="background-color: #4682B4; color: white;">Edit Details</a>
+            <div>
+                @if(Model.Active == true)
+                {
+                    <a asp-action="SubmitFinalGrade" asp-route-sectionid="@Model?.SectionID" asp-route-userid="@Model?.UserID" asp-route-createdat="@Model?.CreatedAt" class="btn fw-bold px-4 me-1" style="background-color: #4682B4; color: white;">Submit Final Grade</a>
+                }
+                <a asp-action="Edit" asp-route-sectionid="@Model?.SectionID" asp-route-userid="@Model?.UserID" class="btn fw-bold px-4" style="background-color: #4682B4; color: white;">Edit Details</a>
+            </div>
         </div>
     </div>
 </div>

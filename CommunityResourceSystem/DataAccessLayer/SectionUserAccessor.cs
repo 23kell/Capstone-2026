@@ -302,5 +302,43 @@ namespace DataAccessLayer
 
             return result;
         }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a section user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeactivateSectionUser(SectionUser sectionUser)
+        {
+            int result = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_deactivate_section_user";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@SectionID", sectionUser.SectionID);
+            cmd.Parameters.AddWithValue("@UserID", sectionUser.UserID);
+            cmd.Parameters.AddWithValue("@CreatedAt", sectionUser.CreatedAt);
+
+
+            try
+            {
+                conn.Open();
+                result = cmd.ExecuteNonQuery();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return result;
+        }
     }
 }

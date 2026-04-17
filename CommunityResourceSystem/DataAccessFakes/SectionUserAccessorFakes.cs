@@ -12,9 +12,9 @@ namespace DataAccessFakes
     /// Creator: Ryan VandenBerg
     /// Created: 04/15/2026
     /// Summary: This class provides fake data access implementation for SectionUser methods for unit testing.
-    /// Last updated by: Ryan VandenBerg
-    /// Last updated: 04/15/2026
-    /// Changes: Populated fake data and implemented interface methods.
+    /// Last updated by: Cooper Wilson
+    /// Last updated: 04/17/2026
+    /// Changes: Added method for deactivating a section user
     /// </summary>
     public class SectionUserAccessorFakes : ISectionUserAccessor
     {
@@ -66,6 +66,29 @@ namespace DataAccessFakes
                 UpdatedAt = DateTime.Now,
                 Active = true
             });
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Fake method for deactivating a section user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeactivateSectionUser(SectionUser sectionUser)
+        {
+            int result = 0;
+            for (int i = 0; i < _sectionUsers.Count; i++)
+            {
+                if (_sectionUsers[i].SectionID.Equals(sectionUser.SectionID)
+                    && _sectionUsers[i].UserID.Equals(sectionUser.UserID))
+                {
+                    _sectionUsers[i].Active = false;
+                    result++;
+                }
+            }
+            return result;
         }
 
         ///<summary>

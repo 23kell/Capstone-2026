@@ -50,4 +50,8 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Views\DonationRequest\" />
+  </ItemGroup>
 </Project>

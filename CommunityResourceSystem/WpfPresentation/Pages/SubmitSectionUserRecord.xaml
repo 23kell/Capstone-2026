@@ -1,0 +1,102 @@
+﻿<!--
+	<Summary>
+	Creator: Cooper Wilson
+	Created: 04/17/2026
+	Summary: Page for submitting a section user record
+	Last Updated By: Cooper Wilson
+	Last Updated: 04/17/2026
+	What Was Changed: Initial Creation
+	<Summary>
+-->
+    <Page x:Class="WpfPresentation.Pages.SubmitSectionUserRecord"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="SubmitSectionUserRecord">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Submit Final Grade" 
+                   FontSize="20" FontWeight="Bold" 
+                   Foreground="White"/>
+        </Border>
+
+        <!-- Content Area -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+        BorderThickness="1" Margin="10" Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+
+                    <TextBlock x:Name="txtSectionSubtitle" Text="Section User Record Information" FontSize="18" FontWeight="Bold" Foreground="#4682B4" Margin="0,0,0,10" />
+                    <Separator Margin="0,0,0,15" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="300"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="45"/>
+                            <RowDefinition Height="45"/>
+                            <RowDefinition Height="45"/>
+                            <RowDefinition Height="45"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Section ID -->
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Section ID:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtSectionID" Text="" Grid.Row="0" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="5,0" IsEnabled="False"/>
+
+                        <!-- User ID -->
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="User ID:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBox x:Name="txtUserID" Text="" Grid.Row="1" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="5,0" IsEnabled="False"/>
+
+                        <!-- Letter Grade -->
+                        <TextBlock x:Name="lblLetterGrade" Grid.Row="2" Grid.Column="0" Text="Letter Grade:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="cmbLetterGrade" Grid.Row="2" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="5,0">
+                            <ComboBoxItem Content="*" />
+                            <ComboBoxItem Content="A" />
+                            <ComboBoxItem Content="B" />
+                            <ComboBoxItem Content="C" />
+                            <ComboBoxItem Content="D" />
+                            <ComboBoxItem Content="F" />
+                        </ComboBox>
+
+                        <!-- Result -->
+                        <TextBlock x:Name="lblResult" Grid.Row="3" Grid.Column="0" Text="Result:" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="cmbResult" Grid.Row="3" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Padding="5,0">
+                            <ComboBoxItem Content="Passed" />
+                            <ComboBoxItem Content="Failed" />
+                            <ComboBoxItem Content="Withdrew" />
+                            <ComboBoxItem Content="Banned" />
+                        </ComboBox>
+                        
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer / Action Area -->
+        <Border Grid.Row="2" Background="#F5F5F5" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="15,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="btnSubmit" Content="Submit" Width="100" Height="35" Margin="0,0,10,0"
+                Background="#4682B4" Foreground="White" BorderThickness="0"
+                FontWeight="Bold" Click="btnSubmit_Click"/>
+                <Button x:Name="btnCancel" Content="Cancel" Width="100" Height="35"
+                Background="White" Foreground="#4682B4" BorderBrush="#4682B4" BorderThickness="1"
+                FontWeight="Bold" Click="btnCancel_Click"/>
+            </StackPanel>
+        </Border>
+        
+    </Grid>
+</Page>

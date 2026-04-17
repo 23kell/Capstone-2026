@@ -2,9 +2,9 @@
     Creator: Ryan VandenBerg
     Created: 04/17/2026
     Summary: Create view for creating a new section user.
-    Last updated by: Ryan VandenBerg
+    Last updated by: Cooper Wilson
     Last updated: 04/17/2026
-    Changes: Create View Initial Creation.
+    Changes: Added button for unbanning a section user
 *@
 @model DataDomain.SectionUser
 
@@ -49,10 +49,42 @@
     </div>
 </div>
 
+<div class="modal fade" id="unbanModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title">Action Required</h5>
+            </div>
+            <div class="modal-body">
+                This user is banned. Would you like to unban them?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form asp-action="UnbanUser" method="post">
+                    <input type="hidden" name="userID" value="@TempData["UserID"]" />
+                    <button type="submit" class="btn btn-primary">Yes, Unban User</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Check if the server sent the signal to show the modal
+            var showModal = '@TempData["ShowUnbanModal"]' === 'True';
+
+            if (showModal) {
+                var myModal = new bootstrap.Modal(document.getElementById('unbanModal'));
+                myModal.show();
+            }
+        });
+    </script>
 }

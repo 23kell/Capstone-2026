@@ -34,6 +34,32 @@ AS
 	END
 GO
 
+/*
+<Summary>
+Creator: 			Cooper Wilson
+Created:			02/03/2026
+Summary:			Stored procedure for deactivating a user
+Last Updated By:
+Last Updated:
+What Was Changed:	Initial Creation
+<Summary>
+*/
+print '' print '*** create procedure sp_deactivate_user_by_email'
+GO
+CREATE PROCEDURE [dbo].[sp_deactivate_user_by_email]
+(
+	@Email		[NVARCHAR](255)
+)
+AS
+	BEGIN
+		UPDATE [User]
+		SET 
+			[IsActive] = 0
+		WHERE [Email] = @Email
+		RETURN @@ROWCOUNT
+	END
+GO
+
 
 print '' print ' Ending Cooper Wilson '
 GO

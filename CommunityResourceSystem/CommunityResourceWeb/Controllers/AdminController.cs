@@ -31,9 +31,9 @@ namespace CommunityResourceWeb.Controllers
     ///          organized by the same six categories: User Management, Service
     ///          Providers, Donations, Programs, Inventory, and Communications.
     ///          The About page mirrors the WPF AboutWindow.xaml content.
-    /// Last Updated By: Gabriel Dillon
-    /// Last Updated: 04/03/2026
-    /// What Was Changed: Updated to include needed interfaces for admin functionality
+    /// Last Updated By: Cooper Wilson
+    /// Last Updated: 04/13/2026
+    /// What Was Changed: Updated to allow admin to deactivate a user
     /// </summary>
     [Authorize(Roles = "Admin")]
     public class AdminController : Controller
@@ -434,6 +434,39 @@ namespace CommunityResourceWeb.Controllers
             {
                 _logger.LogError(ex, "Error modifying user dependency groups");
                 return Json(new { success = false, message = "Error modifying user dependency groups" });
+            }
+        }
+
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/13/2026
+        /// Summary: Handles button in user detail view for deactivating that user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/13/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [HttpGet]
+        public IActionResult DeactivateUser(string email)
+        {
+            try
+            {
+                bool deactivated = _userManager.DeactivateUserByEmail(email);
+                if(deactivated)
+                {
+                    TempData["SuccessMessage"] = "Successfully deactivated account associated with " + email;
+                    return RedirectToAction("AdminUsers");
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = "Failed to deactivate account associated with " + email;
+                    return RedirectToAction("AdminUsers");
+                }
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = "Failed to deactivate account associated with " + email + ".\n" + ex.Message;
+                return View();
             }
         }
     }

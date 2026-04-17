@@ -14,9 +14,9 @@ namespace LogicLayer
     /// Creator: Ryan VandenBerg
     /// Created: 04/14/2026
     /// Summary: This class contains methods that define the logic operations of section users.
-    /// Last updated by: Ryan VandenBerg
-    /// Last updated: 04/15/2026
-    /// Changes: Updated Insert and Update validations to handle NOCOUNT ON (-1) responses correctly.
+    /// Last updated by: Cooper Wilson
+    /// Last updated: 04/17/2026
+    /// Changes: Added method for deactivating a section user
     /// </summary>
     public class SectionUserManager : ISectionUserManager
     {
@@ -57,6 +57,32 @@ namespace LogicLayer
             catch (Exception)
             {
                 throw;
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a section user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeactivateSectionUser(SectionUser sectionUser)
+        {
+            bool result = false;
+            try
+            {
+                result = (1 == _sectionUserAccessor.DeactivateSectionUser(sectionUser) ? true : false);
+                if (!result)
+                {
+                    throw new ApplicationException("No records were deactivated.");
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to deactivate section user.", ex);
             }
             return result;
         }
@@ -180,5 +206,7 @@ namespace LogicLayer
             }
             return result;
         }
+
+        
     }
 }

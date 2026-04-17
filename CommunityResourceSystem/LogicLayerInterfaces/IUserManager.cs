@@ -210,5 +210,15 @@ namespace LogicLayerInterfaces
         /// Changes: GetUser Initial Creation.
         /// </summary>
         public List<string> GetRoles();
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeactivateUserByEmail(string userEmail);
     }
 }

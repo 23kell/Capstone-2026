@@ -76,5 +76,15 @@ namespace DataAccessInterfaces
         /// Changes: UpdateSectionUser Initial Creation.
         /// </summary>
         public int UpdateSectionUser(SectionUser sectionUser);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a section user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeactivateSectionUser(SectionUser sectionUser);
     }
 }
