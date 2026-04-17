@@ -144,7 +144,7 @@ namespace WpfPresentation.Pages
             datShipToGrid.ItemsSource = null;
             datShipToGrid.Items.Clear();
 
-            var logs = _shipToManager.GetAllActiveShipToLogs(_accessToken);
+            var logs = _shipToManager.GetAllActiveShipToLogs(_accessToken.UserID);
             datShipToGrid.ItemsSource = logs;
         }
     }

@@ -253,5 +253,35 @@ namespace DataAccessFakes
 
             return activeWasteLogs;
         }
+
+        ///<summary>
+        /// Creator: Camren Munn
+        /// Created: 03/13/2026
+        /// Summary: This method retrieves a specific waste log from the fake data collection 
+        ///          using its integer ID.
+        /// Last updated by: Camren Munn
+        /// Last updated: 04/15/2026
+        /// Changes: Changed parameter from WasteLog object to int.
+        /// </summary>
+        public WasteLog SelectWasteLogByID(int wasteLogID)
+        {
+            WasteLog wastelog = null;
+
+            foreach (var log in _wasteLogs)
+            {
+                if (log.WasteLogID == wasteLogID)
+                {
+                    wastelog = log;
+                    break;
+                }
+            }
+
+            if (wastelog == null)
+            {
+                throw new ApplicationException("Waste log not found");
+            }
+
+            return wastelog;
+        }
     }
-}
+    }

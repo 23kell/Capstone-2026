@@ -383,8 +383,12 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
+<<<<<<< HEAD
+                return Json(new { userDependencyUserDependencyGroups = new string[0], AllDependencyGroups = new string[0], error = "Could not get User DependencyGroups" });
+=======
                 _logger.LogError(ex, "Error loading user dependency groups");
                 return Json(new { userDependencyUserDependencyGroups = new string[0], AllDependencyGroups = new string[0], error = "Error loading user dependency groups" });
+>>>>>>> 27eb48968e1caf10cb779c9ad9fe1f4bb589ea8e
             }
         }
 
