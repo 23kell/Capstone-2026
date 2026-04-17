@@ -196,18 +196,6 @@ namespace LogicLayerTests
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
-        public void TestSortMeetingsByDateAscendingThrowsExceptionIfPassedEmptyListOfMeetings()
-        {
-            // Arrange
-            List<Meeting> emptyList = new List<Meeting>();
-            // Act
-            List<Meeting> sortedMeetings = _manager.SortMeetingsByDateAscending(emptyList);
-            // Assert
-            // Nothing to do
-        }
-
-        [TestMethod]
         [ExpectedException(typeof(FormatException))]
         public void TestSortMeetingsByDateAscendingThrowsExceptionIfMeetingDayIsNotParseableToDateTime()
         {
@@ -252,18 +240,6 @@ namespace LogicLayerTests
             // Assert
             Assert.AreEqual(expectedFirstMeeting, actualFirstMeeting);
             Assert.AreEqual(expectedLastMeeting, actualLastMeeting);
-        }
-
-        [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
-        public void TestSortMeetingsByDateDescendingThrowsExceptionIfPassedEmptyListOfMeetings()
-        {
-            // Arrange
-            List<Meeting> emptyList = new List<Meeting>();
-            // Act
-            List<Meeting> sortedMeetings = _manager.SortMeetingsByDateDescending(emptyList);
-            // Assert
-            // Nothing to do
         }
 
         [TestMethod]
@@ -312,18 +288,6 @@ namespace LogicLayerTests
             Assert.AreEqual(2, sortedMeetings.Count);
             Assert.AreEqual(expectedFirstMeeting, actualFirstMeeting);
             Assert.AreEqual(expectedLastMeeting, actualLastMeeting);
-        }
-
-        [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
-        public void TestSortMeetingsByTypeThenNameAToZThrowsExceptionIfPassedEmptyListOfMeetings()
-        {
-            // Arrange
-            List<Meeting> emptyList = new List<Meeting>();
-            // Act
-            List<Meeting> sortedMeetings = _manager.SortMeetingsByTypeThenNameAToZ(emptyList, "AA");
-            // Assert
-            // Nothing to do
         }
 
         [TestMethod]

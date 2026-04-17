@@ -20,9 +20,9 @@ namespace DataAccessLayer
     /// Last updated by: Celeste Brammer
     /// Last updated: 02/06/2026
     /// Changes: Added account creation and email retrieval functionality
-    /// Last updated by: Gabriel Dillon
-    /// Last updated: 02/06/2026
-    /// Changes: Added Get User and Get Users functions.
+    /// Last updated by: Cameron Bredberg
+    /// Last updated: 04/11/2026
+    /// Changes: Changed email nvarchar to 255 to match sql script
     /// </summary>
     public class UserAccessor : IUserAccessor
     {
@@ -126,9 +126,9 @@ namespace DataAccessLayer
         /// Created: 01/28/2026
         /// Summary: This method retrieves all roles associated with a user by executing
         ///          the sp_select_roles_by_email stored procedure.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes: SelectRolesByEmail Initial Creation.
+        /// Last updated by: Cameron Bredberg
+        /// Last updated: 04/11/2026
+        /// Changes: Changed email to 255 nvarchar to match sql script
         /// </summary>
         public List<string> SelectRolesByEmail(string email)
         {
@@ -138,7 +138,7 @@ namespace DataAccessLayer
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.Parameters.
-                Add("@Email", System.Data.SqlDbType.NVarChar, 250);
+                Add("@Email", System.Data.SqlDbType.NVarChar, 255);
             cmd.Parameters["@Email"].Value = email;
 
             try
@@ -267,7 +267,7 @@ namespace DataAccessLayer
         /// <Summary>
         /// Creator:			Gabriel Dillon
         /// Created:			01/23/2026
-        /// Summary:			Get's all of the users stored in the database
+        /// Summary:			Gets all of the users stored in the database
         /// Last Updated By:	Gabriel Dillon
         /// Last Updated:		1/23/2026	
         /// What Was Changed:	Initial Creation
@@ -434,7 +434,7 @@ namespace DataAccessLayer
         /// <summary>
         /// Creator: Cooper Wilson
         /// Created: 02/03/2026
-        /// Summary: Calls the sp to update a users password
+        /// Summary: Calls the sp to update a user's password
         /// Last Updated By: Cooper Wilson
         /// Last Updated: 02/03/2026
         /// What Was Changed: Initial Creation

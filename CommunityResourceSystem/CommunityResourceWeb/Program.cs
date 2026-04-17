@@ -67,6 +67,7 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IVolunteerManager, VolunteerManager>();
             builder.Services.AddScoped<IRequestManager, RequestManager>();
             builder.Services.AddScoped<IServiceListManager, ServiceListManager>();
+            builder.Services.AddScoped<IMeetingManager, MeetingManager>();
             builder.Services.AddScoped<ISponsorManager, SponsorManager>();
             builder.Services.AddScoped<IReferralManager, ReferralManager>();
             builder.Services.AddScoped<IRoleManager, RoleManager>();

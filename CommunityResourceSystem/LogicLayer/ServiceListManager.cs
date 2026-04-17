@@ -34,9 +34,9 @@ namespace LogicLayer
         /// Creator: Emilia Keller
         /// Created: 01/28/2026     
         /// Summary: Adds servicelist method sending to data access
-        /// Last Updated By: Emilia Keller
-        /// Last Updated: 01/28/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/10/2026
+        /// What Was Changed: Added messages to thrown exceptions
         /// </summary>
         public bool AddServiceList(ServiceList serviceList)
         {

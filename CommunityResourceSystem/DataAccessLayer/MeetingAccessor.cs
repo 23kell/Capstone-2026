@@ -179,9 +179,9 @@ namespace DataAccessLayer
         /// Creator: Lawson Brandenburg
         /// Created: 2/9/2026
         /// Summary: A method for selecting a single meeting by its ID.
-        /// Last updated by: Lawson Brandenburg
-        /// Last updated: 02/9/2026
-        /// Changes: Initial Creation.
+        /// Last updated by: Cooper Wilson
+        /// Last updated: 04/08/2026
+        /// Changes: Added lines to retrive CreatedAt and UpdatedAt
         /// </summary>
         public Meeting SelectAMeetingByID(int id)
         {
@@ -223,6 +223,9 @@ namespace DataAccessLayer
                         SponsorID = reader.GetInt32(10),
                         Notes = reader.GetString(11),
                         MeetingType = reader.GetString(12),
+                        CreatedAt = reader.GetDateTime(13),
+                        UpdatedAt = reader.IsDBNull(14) ? reader.GetDateTime(13) : reader.GetDateTime(14),
+                        Active = reader.GetBoolean(15),
                     };
                 }
             }

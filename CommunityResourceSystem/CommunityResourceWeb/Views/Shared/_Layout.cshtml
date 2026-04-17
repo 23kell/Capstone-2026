@@ -6,12 +6,9 @@
                     footer, and shared CSS/JS references. All styles live in
                     wwwroot/css/site.css. All tag helpers use asp-controller /
                     asp-action (MVC routing) — no asp-page references.
-    Last Updated By: Edward McKeown
-    Last Updated:    03/09/2026
-    What Was Changed: Replaced ASP.NET Core Identity SignInManager references with
-                      User.Identity.IsAuthenticated / User.IsInRole() (cookie auth).
-                      Added banned-user sidebar suppression to mirror WPF ShowBannedUserMode.
-                      User display name now reads from ClaimTypes.Name claim.
+    Last Updated By: Cameron Bredberg
+    Last Updated:    04/13/2026
+    What Was Changed: Added active link to the list of accepted donation items
 *@
 <!DOCTYPE html>
 <html lang="en">
@@ -277,10 +274,10 @@
             <!-- ── Community ───────────────────────────────────────────────── -->
             <span class="nav-section-label">Community</span>
 
-            <span class="sidebar-link sidebar-link-soon">
-                <i class="bi bi-gift"></i> Donations
-                <span class="soon-badge">Coming Soon</span>
-            </span>
+            <a asp-controller="Item" asp-action="Index"
+               class="sidebar-link  @(ViewData["ActivePage"]?.ToString() == "Items" ? "active" : "")">
+                <i class="bi bi-gift"></i>Donation Items
+            </a>
 
             <span class="sidebar-link sidebar-link-soon">
                 <i class="bi bi-hand-thumbs-up"></i> Volunteering

@@ -17,8 +17,8 @@ namespace CommunityResourceWeb.Controllers
     ///          listing shipments with filtering, creating, editing, viewing details,
     ///          and managing shipment activation status for authorized users.
     /// Last Updated By: Mohmed Ahmed
-    /// Last Updated: 04/02/2026
-    /// Changes: ShipmentController Initial creation following EventController pattern.
+    /// Last Updated: 04/08/2026
+    /// Changes: Add Label ShipmentController Initial creation.
     /// </summary>
     [Authorize]
     public class ShipmentController : Controller
@@ -54,18 +54,11 @@ namespace CommunityResourceWeb.Controllers
         /// Changes: Index Initial creation.
         /// </summary>
         // GET: ShipmentController
+        [Authorize(Roles = "Admin,Manager,Shipping Clerk")]
         public IActionResult Index(DateTime? fromDate, DateTime? toDate, string searchTerm, int? statusFilter)
         {
             try
             {
-                bool isAuthorized = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Shipping Clerk");
-
-                if (!isAuthorized)
-                {
-                    TempData["ErrorMessage"] = "You do not have permission to view shipments.";
-                    return RedirectToAction("Index", "Home");
-                }
-
                 // Get all shipments
                 var allShipments = _shipmentManager.GetAllShipments() ?? new List<ShipmentVM>();
 
@@ -140,6 +133,50 @@ namespace CommunityResourceWeb.Controllers
             catch (Exception)
             {
                 TempData["ErrorMessage"] = "Unexpected error occurred while retrieving shipment details.";
+                return RedirectToAction("Error", "Home");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Mohmed Ahmed
+        /// Created: 04/08/2026
+        /// Summary: This method displays a printable shipping label for a specific shipment,
+        ///          formatted for standard label printing with all shipment details.
+        /// Last Updated By: Mohmed Ahmed
+        /// Last Updated: 04/08/2026
+        /// Changes: Label Initial creation.
+        /// </summary>
+        // GET: ShipmentController/Label/5
+        [Authorize(Roles = "Admin,Manager,Shipping Clerk")]
+        public IActionResult Label(int id)
+        {
+            try
+            {
+                var shipments = _shipmentManager.GetAllShipments();
+                var shipmentVM = shipments?.FirstOrDefault(s => s.ShipmentID == id);
+
+                if (shipmentVM == null)
+                {
+                    TempData["ErrorMessage"] = "Shipment not found.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                // Get the associated donation request for destination info
+                var requests = _donationRequestManager.GetAllDonationRequests();
+                var donationRequest = requests?.FirstOrDefault(r => r.DonationRequestID == shipmentVM.DonationRequestID);
+
+                var viewModel = new ShipmentLabelViewModel(shipmentVM, donationRequest!);
+                return View(viewModel);
+            }
+            catch (ApplicationException ex)
+            {
+                string userMessage = GetUserFriendlyErrorMessage(ex.InnerException?.Message ?? ex.Message);
+                TempData["ErrorMessage"] = userMessage;
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception)
+            {
+                TempData["ErrorMessage"] = "Unexpected error occurred while generating shipment label.";
                 return RedirectToAction("Error", "Home");
             }
         }
@@ -349,8 +386,6 @@ namespace CommunityResourceWeb.Controllers
                 shipmentDomain.UserID = originalShipment.UserID;
 
                 bool result = _shipmentManager.EditShipment(shipmentDomain, originalShipment);
-
-                System.Diagnostics.Debug.WriteLine($"EditShipment result: {result}");
 
                 if (!result)
                 {
@@ -638,12 +673,9 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                // Log the actual error for debugging
-                System.Diagnostics.Debug.WriteLine($"Error loading donation requests: {ex.Message}");
-                
                 return new List<SelectListItem>
                 {
-                    new SelectListItem { Value = "", Text = "Error loading requests" }
+                    new SelectListItem { Value = "", Text = $"Error loading requests: {ex.Message}" }
                 };
             }
         }
@@ -681,12 +713,9 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                // Log the actual error for debugging
-                System.Diagnostics.Debug.WriteLine($"Error loading shippers: {ex.Message}");
-                
                 return new List<SelectListItem>
                 {
-                    new SelectListItem { Value = "", Text = "Error loading shippers" }
+                    new SelectListItem { Value = "", Text = $"Error loading shippers: {ex.Message}" }
                 };
             }
         }

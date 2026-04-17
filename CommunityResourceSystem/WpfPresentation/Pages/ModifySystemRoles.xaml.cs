@@ -54,13 +54,25 @@ namespace WpfPresentation.Pages
         ///Created:			    02/21/2026
         ///Summary:			    Generates a radio button and functionality for each system role in the database, 
         ///                     allowing the user to select a role and view its details
-        ///Last Updated By:	    Gabriel Dillon
-        ///Last Updated:		02/21/2026	
-        ///What Was Changed:	Initial Creation
+        ///Last Updated By:	    Cameron Bredberg
+        ///Last Updated:		04/12/2026
+        ///What Was Changed:	Addded try/catch to _userManager.GetRoles()
         ///<Summary>
         private void generateSystemRoleRadioButtons()
         {
-            _systemRoles = _userManager.GetRoles();
+            try
+            {
+                _systemRoles = _userManager.GetRoles();
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(
+                    $"An unexpected error occurred:\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
             bool isFirst = true;
 
             foreach (var role in _systemRoles)
@@ -100,9 +112,9 @@ namespace WpfPresentation.Pages
         ///Creator:			    Gabriel Dillon
         ///Created:			    02/21/2026
         ///Summary:			    A click event that handles updating the role details and users list when a new role is selected by the user
-        ///Last Updated By:	    Gabriel Dillon
-        ///Last Updated:		02/21/2026	
-        ///What Was Changed:	Initial Creation
+        ///Last Updated By:	    Cameron Bredberg
+        ///Last Updated:		04/12/2026
+        ///What Was Changed:	Added try/catches
         ///<Summary>
         private void RadioButton_Checked(object sender, RoutedEventArgs e)
         {
@@ -116,11 +128,26 @@ namespace WpfPresentation.Pages
             {
                 return;
             }
-            roleDetails = _roleManager.GetRoleDetails(roleText);
-            if (roleDetails == null)
+
+            try
             {
-                return;
+
+                roleDetails = _roleManager.GetRoleDetails(roleText);
+                if (roleDetails == null)
+                {
+                    return;
+                }
             }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(
+                    $"An unexpected error occurred:\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+
             // Clear and Update role details UI
             txt_systemRoleModifierHeader.Text = $"Modify {roleDetails.RoleID.ToString()} Role:";
             txt_RoleDescription.Text = $"Role Description: {roleDetails.RoleDescription.ToString()}";
@@ -128,7 +155,21 @@ namespace WpfPresentation.Pages
             txt_RoleIsActive.Text = $"Is Role Currently Active: {roleDetails.Active.ToString()}";
 
             // Update users list
-            var users = _roleManager.GetUsersByRole(roleText);
+            var users = new List<User>();
+            try
+            {
+                users = _roleManager.GetUsersByRole(roleText);
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(
+                    $"An unexpected error occurred:\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }            
+
             UsersWithSpecificRole.Clear();
             foreach (var user in users)
             {
@@ -167,7 +208,7 @@ namespace WpfPresentation.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"An error occurred while activating the role.");
+                MessageBox.Show($"An error occurred while activating the role. \n\n{ex.Message}");
                 return;
             }
         }
@@ -209,7 +250,7 @@ namespace WpfPresentation.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"An error occurred while deactivating the role.");
+                MessageBox.Show($"An error occurred while deactivating the role. \n\n{ex.Message}");
                 return;
             }
 
