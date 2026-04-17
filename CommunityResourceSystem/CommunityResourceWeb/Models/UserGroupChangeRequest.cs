@@ -11,9 +11,13 @@
     public class UserGroupChangeRequest
     {
         public string UserId { get; set; }
+        
         public string Email { get; set; }
+        
         public string UserGroup { get; set; }
+        
         public string SystemGroup { get; set; }
+        
         public string Action { get; set; }
     }
 }

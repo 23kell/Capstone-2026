@@ -505,38 +505,66 @@ namespace WpfPresentation.Pages
             
         }
 
+        /// <summary>
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
+        /// </summary>
         private void StackPanel_MouseLeftButtonDown_1(object sender, MouseButtonEventArgs e)
         {
             NavigationService.Navigate(new EditUserDependencyGroups(_detailUser, userDependencyGroups, systemDependencyGroups));
         }
 
 
+        /// <summary>
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
+        /// </summary>
         // Ensure the Click events trigger the Popups
         private void txt_userRoles_Click(object sender, MouseButtonEventArgs e)
         {
             popupUserRoles.IsOpen = true;
         }
 
+        /// <summary>
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
+        /// </summary>
         private void txt_userDependencyGroups_Click(object sender, MouseButtonEventArgs e)
         {
             popupUserGroups.IsOpen = true;
         }
 
+        /// <summary>
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
+        /// </summary>
         private void popupUserRoles_MouseLeave(object sender, MouseEventArgs e)
         {
             _rolesPopupTimer.Start();
         }
 
+        /// <summary>
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
+        /// </summary>
         private void popupUserRoles_MouseEnter(object sender, MouseEventArgs e)
         {
             _rolesPopupTimer.Stop();
         }
 
+        /// <summary>
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
+        /// </summary>
         private void popupUserGroups_MouseLeave(object sender, MouseEventArgs e)
         {
             _groupsPopupTimer.Start();
         }
 
+        /// <summary>
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
+        /// </summary>
         private void popupUserGroups_MouseEnter(object sender, MouseEventArgs e)
         {
             _groupsPopupTimer.Stop();
@@ -548,6 +576,10 @@ namespace WpfPresentation.Pages
             popupUserRoles.IsOpen = false;
         }
 
+        /// <summary>
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
+        /// </summary>
         private void GroupsPopupTimer_Tick(object sender, EventArgs e)
         {
             _groupsPopupTimer.Stop();
