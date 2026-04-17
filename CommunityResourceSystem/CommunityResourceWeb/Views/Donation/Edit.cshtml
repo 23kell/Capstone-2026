@@ -1,0 +1,182 @@
+@model CommunityResourceWeb.Models.DonationEditViewModel
+@{
+    ViewData["Title"] = "Edit Donation";
+}
+
+<div class="page-header mb-4">
+    <div class="breadcrumb mb-2 small text-muted">
+        <a asp-action="Index" class="text-decoration-none text-muted">My Donations</a> / 
+        <a asp-action="Details" asp-route-id="@Model.DonationID" class="text-decoration-none text-muted">Details</a> / 
+        <span class="fw-bold">Edit</span>
+    </div>
+    <h1 class="h3 fw-bold mb-1" style="color: var(--crs-dark); font-family: var(--font-heading);">Edit Donation #@Model.DonationID</h1>
+    <p class="text-muted small">Update your donation information</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-header border-0 py-3 px-4" style="background: linear-gradient(90deg, #4A90A4 0%, #5AA3B8 100%);">
+                <h5 class="card-title mb-0 text-white fw-bold">
+                    <i class="bi bi-pencil-square me-2"></i> Update Donation Details
+                </h5>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="DonationID" />
+                    <input type="hidden" asp-for="Email" />
+                    <input type="hidden" asp-for="OriginalDescription" />
+                    <input type="hidden" asp-for="CurrentStatus" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4 rounded-3"></div>
+                    
+                    <div class="row g-4 mb-4">
+                        <!-- Status Badge (Read-only) -->
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-uppercase tracking-wider text-muted">Current Status</label>
+                            <div>
+                                <span class="badge rounded-pill 
+                                    @(Model.CurrentStatus == "Approved" ? "bg-success" : 
+                                      Model.CurrentStatus == "Pending" ? "bg-warning text-dark" : 
+                                      Model.CurrentStatus == "Paused" ? "bg-secondary" : "bg-info")">
+                                    @Model.CurrentStatus
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Item Selection & Quantity -->
+                        <div class="col-md-8">
+                            <label class="form-label small fw-bold text-uppercase tracking-wider text-muted">Select Item</label>
+                            <select id="SelectedItemID" name="SelectedItemID" class="form-select border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring">
+                                <option value="">-- Select an Item --</option>
+                                @if (ViewData["AcceptedItems"] is IEnumerable<DataDomain.Item> items)
+                                {
+                                    @foreach (var item in items)
+                                    {
+                                        <option value="@item.ItemID" selected="@(Model.SelectedItemID == item.ItemID)">@item.ItemID</option>
+                                    }
+                                }
+                                <option value="OTHER" selected="@(Model.SelectedItemID == "OTHER")">-- Other (Enter New Item) --</option>
+                            </select>
+                            <span asp-validation-for="SelectedItemID" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Quantity" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Quantity</label>
+                            <input asp-for="Quantity" type="number" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" min="1" />
+                            <span asp-validation-for="Quantity" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Other Item Name (hidden by default) -->
+                        <div class="col-12" id="otherItemSection" style="display: @(Model.SelectedItemID == "OTHER" ? "block" : "none");">
+                            <label asp-for="OtherItemName" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Other Item Name</label>
+                            <input asp-for="OtherItemName" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" placeholder="Enter the item name..." />
+                            <span asp-validation-for="OtherItemName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Handoff Type -->
+                        <div class="col-12">
+                            <label asp-for="HandoffType" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Delivery Type</label>
+                            <select asp-for="HandoffType" class="form-select border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring">
+                                <option value="Drop-off">Drop-off (I will deliver)</option>
+                                <option value="Pick-up">Pick-up (Request pickup)</option>
+                            </select>
+                            <span asp-validation-for="HandoffType" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="col-12">
+                            <label asp-for="Notes" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Notes</label>
+                            <textarea asp-for="Notes" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" rows="3"></textarea>
+                            <span asp-validation-for="Notes" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Summary Preview -->
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-uppercase tracking-wider text-muted">Updated Summary Preview</label>
+                            <textarea id="summaryPreview" class="form-control bg-light border-0 py-2 px-3 text-muted rounded-3" rows="2" readonly style="font-style: italic;"></textarea>
+                        </div>
+
+                        <!-- Perishable -->
+                        <div class="col-12 mt-2">
+                            <div class="form-check">
+                                <input asp-for="IsPerishable" class="form-check-input shadow-none" type="checkbox">
+                                <label asp-for="IsPerishable" class="form-check-label small fw-semibold text-muted ms-2">
+                                    Contains Perishable Items
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a asp-action="Details" asp-route-id="@Model.DonationID" class="btn px-4 py-2 rounded-3 fw-semibold text-muted bg-light text-decoration-none">Cancel</a>
+                        <button type="submit" class="btn px-4 py-2 rounded-3 fw-bold text-white shadow-sm" style="background: #4A90A4;">
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const selectedItem = document.getElementById('SelectedItemID');
+        const otherItemSection = document.getElementById('otherItemSection');
+        const otherItemName = document.getElementById('OtherItemName');
+        const quantity = document.getElementById('Quantity');
+        const handoffType = document.getElementById('HandoffType');
+        const notes = document.getElementById('Notes');
+        const summaryPreview = document.getElementById('summaryPreview');
+
+        selectedItem.addEventListener('change', function() {
+            if (this.value === 'OTHER') {
+                otherItemSection.style.display = 'block';
+                otherItemName.focus();
+            } else {
+                otherItemSection.style.display = 'none';
+            }
+            updateSummary();
+        });
+
+        otherItemName.addEventListener('input', updateSummary);
+        quantity.addEventListener('input', updateSummary);
+        handoffType.addEventListener('change', updateSummary);
+        notes.addEventListener('input', updateSummary);
+
+        function updateSummary() {
+            const qty = quantity.value || '0';
+            let item = '';
+
+            if (selectedItem.value === 'OTHER') {
+                item = otherItemName.value.trim();
+            } else if (selectedItem.value) {
+                item = selectedItem.options[selectedItem.selectedIndex].text;
+            }
+
+            if (!item) item = 'items';
+
+            let type = handoffType.options[handoffType.selectedIndex].text.split(' ')[0];
+            if (type === 'Drop-off') type = 'Delivery';
+            if (type === 'Pick-up') type = 'Pickup';
+            const noteText = notes.value.trim();
+
+            let summary = `${qty} ${item} scheduled for ${type}`;
+            if (noteText) {
+                summary += `\nNotes: ${noteText}`;
+            }
+            summaryPreview.value = summary;
+        }
+
+        updateSummary();
+    });
+</script>
+
+<style>
+    .tracking-wider { letter-spacing: 0.05em; }
+    .focus-ring:focus {
+        box-shadow: 0 0 0 0.25rem rgba(74, 144, 164, 0.15) !important;
+    }
+    textarea.form-control { resize: none; }
+</style>

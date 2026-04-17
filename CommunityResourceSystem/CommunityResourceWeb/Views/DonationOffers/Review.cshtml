@@ -1,0 +1,479 @@
+@*
+    Creator: Yahya Halim
+    Created: 04/15/2026
+    Summary: Manager review page for donation offers (UC-ADO-01).
+             Allows Receiving Clerk and Storage Manager to approve/deny offers.
+    Last Updated By: Yahya Halim
+    Last Updated: 04/15/2026
+    What Was Changed: Initial Creation - UC-ADO-01 Review Donation Offers
+*@
+
+@model ReviewDonationOffersViewModel
+@{
+    ViewData["Title"] = "Review Donation Offers";
+}
+
+@section Styles {
+    <style>
+        .review-header {
+            background: linear-gradient(135deg, var(--crs-primary) 0%, var(--crs-primary-dark) 100%);
+            border-radius: 16px;
+            padding: 32px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .review-title {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .review-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .review-card-header {
+            background: #f8f9fa;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--crs-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .review-card-title {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--crs-dark);
+        }
+
+        .offer-table {
+            margin: 0;
+        }
+
+        .offer-table th {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--crs-muted);
+            font-weight: 600;
+            background: #f8f9fa;
+            padding: 12px 16px;
+            border: none;
+        }
+
+        .offer-table td {
+            padding: 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--crs-border);
+        }
+
+        .offer-id {
+            font-family: monospace;
+            font-size: 13px;
+            color: var(--crs-muted);
+        }
+
+        .offer-description {
+            font-weight: 500;
+            color: var(--crs-dark);
+            max-width: 250px;
+        }
+
+        .donor-info {
+            font-size: 13px;
+        }
+
+        .donor-name {
+            font-weight: 500;
+            color: var(--crs-dark);
+        }
+
+        .donor-email {
+            color: var(--crs-muted);
+            font-size: 12px;
+        }
+
+        .items-summary {
+            font-size: 13px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .decline-reason-modal .modal-header {
+            background: #dc3545;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--crs-muted);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: #CBD5E0;
+            margin-bottom: 16px;
+        }
+
+        .tab-content {
+            padding: 0;
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--crs-muted);
+            font-weight: 500;
+            padding: 12px 20px;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--crs-primary);
+            border-bottom-color: var(--crs-primary);
+            background: none;
+        }
+
+        .nav-tabs .nav-link:hover {
+            border-color: transparent;
+            color: var(--crs-dark);
+        }
+    </style>
+}
+
+<!-- Review Header -->
+<div class="review-header">
+    <h1 class="review-title">
+        <i class="bi bi-clipboard-check me-3"></i>Review Donation Offers
+    </h1>
+    <p class="mb-4">Review and process incoming donation offers from donors.</p>
+    <div class="stats-row">
+        <div class="stat-item">
+            <div class="stat-number">@Model.TotalPending</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">@Model.TotalApproved</div>
+            <div class="stat-label">Approved</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">@Model.TotalDeclined</div>
+            <div class="stat-label">Declined</div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Review Tabs -->
+<div class="review-card">
+    <ul class="nav nav-tabs" id="reviewTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button" role="tab">
+                <i class="bi bi-hourglass-split me-2"></i>Pending Review
+                <span class="badge bg-warning text-dark ms-2">@Model.TotalPending</span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="approved-tab" data-bs-toggle="tab" data-bs-target="#approved" type="button" role="tab">
+                <i class="bi bi-check-circle me-2"></i>Approved
+                <span class="badge bg-success ms-2">@Model.TotalApproved</span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="declined-tab" data-bs-toggle="tab" data-bs-target="#declined" type="button" role="tab">
+                <i class="bi bi-x-circle me-2"></i>Declined
+                <span class="badge bg-danger ms-2">@Model.TotalDeclined</span>
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="reviewTabContent">
+        <!-- Pending Tab -->
+        <div class="tab-pane fade show active" id="pending" role="tabpanel">
+            @if (Model.PendingOffers.Any())
+            {
+                <table class="table offer-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Donor</th>
+                            <th>Items</th>
+                            <th>Date</th>
+                            <th>Handoff</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var offer in Model.PendingOffers)
+                        {
+                            <tr>
+                                <td><span class="offer-id">@offer.DonationID</span></td>
+                                <td>
+                                    <div class="offer-description text-truncate" style="max-width: 200px;">
+                                        @offer.DonationDescription
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="donor-info">
+                                        <div class="donor-name">@offer.DisplayName</div>
+                                        <div class="donor-email">@offer.Email</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="items-summary">
+                                        <span class="badge bg-light text-dark border">
+                                            @offer.OfferLines.Count types
+                                        </span>
+                                        <span class="badge bg-primary">
+                                            @offer.TotalQuantityAvailable items
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>@offer.DonationDate.ToString("MMM d, yyyy")</td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">
+                                        <i class="bi @(offer.HandoffType == "Drop-off" ? "bi-box-arrow-in-down" : "bi-truck") me-1"></i>
+                                        @offer.HandoffType
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <div class="action-buttons">
+                                        <a asp-action="Details" asp-route-id="@offer.DonationID" 
+                                           class="btn btn-light border btn-sm" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <form asp-action="Approve" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@offer.DonationID" />
+                                            <button type="submit" class="btn btn-success btn-action">
+                                                <i class="bi bi-check-lg me-1"></i>Approve
+                                            </button>
+                                        </form>
+                                        <button type="button" class="btn btn-outline-danger btn-action" 
+                                                data-bs-toggle="modal" data-bs-target="#declineModal-@offer.DonationID.Replace("-", "_")">
+                                            <i class="bi bi-x-lg me-1"></i>Decline
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <!-- Decline Modals -->
+                @foreach (var offer in Model.PendingOffers)
+                {
+                    <div class="modal fade" id="declineModal-@offer.DonationID.Replace("-", "_")" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header bg-danger text-white">
+                                    <h5 class="modal-title">
+                                        <i class="bi bi-x-circle me-2"></i>Decline Donation Offer
+                                    </h5>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                </div>
+                                <form asp-action="Decline" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <div class="modal-body">
+                                        <input type="hidden" name="id" value="@offer.DonationID" />
+                                        <p>Are you sure you want to decline this donation offer?</p>
+                                        <div class="mb-3">
+                                            <label class="form-label">Reason for declining (optional):</label>
+                                            <textarea name="reason" class="form-control" rows="3" 
+                                                      placeholder="Provide a reason that will be sent to the donor..."></textarea>
+                                            <div class="form-text">This message will be included in the notification to the donor.</div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn btn-danger">
+                                            <i class="bi bi-x-lg me-2"></i>Decline Offer
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <h5>No Pending Offers</h5>
+                    <p>There are currently no donation offers pending review.</p>
+                </div>
+            }
+        </div>
+
+        <!-- Approved Tab -->
+        <div class="tab-pane fade" id="approved" role="tabpanel">
+            @if (Model.ApprovedOffers.Any())
+            {
+                <table class="table offer-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Donor</th>
+                            <th>Items Available</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var offer in Model.ApprovedOffers)
+                        {
+                            <tr>
+                                <td><span class="offer-id">@offer.DonationID</span></td>
+                                <td>
+                                    <div class="offer-description text-truncate" style="max-width: 200px;">
+                                        @offer.DonationDescription
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="donor-info">
+                                        <div class="donor-name">@offer.DisplayName</div>
+                                        <div class="donor-email">@offer.Email</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">
+                                        @offer.QuantityRemaining / @offer.TotalQuantityAvailable available
+                                    </span>
+                                </td>
+                                <td>@offer.DonationDate.ToString("MMM d, yyyy")</td>
+                                <td>
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-check-circle me-1"></i>Active
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="bi bi-check-circle"></i>
+                    <h5>No Approved Offers</h5>
+                    <p>No donation offers have been approved yet.</p>
+                </div>
+            }
+        </div>
+
+        <!-- Declined Tab -->
+        <div class="tab-pane fade" id="declined" role="tabpanel">
+            @if (Model.DeclinedOffers.Any())
+            {
+                <table class="table offer-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Donor</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var offer in Model.DeclinedOffers)
+                        {
+                            <tr>
+                                <td><span class="offer-id">@offer.DonationID</span></td>
+                                <td>
+                                    <div class="offer-description text-truncate" style="max-width: 200px;">
+                                        @offer.DonationDescription
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="donor-info">
+                                        <div class="donor-name">@offer.DisplayName</div>
+                                        <div class="donor-email">@offer.Email</div>
+                                    </div>
+                                </td>
+                                <td>@offer.DonationDate.ToString("MMM d, yyyy")</td>
+                                <td>
+                                    <span class="badge bg-danger">
+                                        <i class="bi bi-x-circle me-1"></i>Declined
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="bi bi-x-circle"></i>
+                    <h5>No Declined Offers</h5>
+                    <p>No donation offers have been declined.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>Back to Public Offers
+    </a>
+</div>

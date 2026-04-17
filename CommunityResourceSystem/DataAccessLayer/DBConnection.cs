@@ -30,7 +30,7 @@ namespace DataAccessLayer
         public static SqlConnection GetConnection()
         {
             SqlConnection conn = null;
-
+            
             string connectionString = "Data Source=localhost;Initial Catalog=communityDb;Integrated Security=True;Encrypt=True;Trust Server Certificate=True";
             conn = new SqlConnection(connectionString);
 

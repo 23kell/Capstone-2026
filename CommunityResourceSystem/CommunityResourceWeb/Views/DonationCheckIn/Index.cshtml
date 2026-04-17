@@ -1,0 +1,238 @@
+@model IEnumerable<DataDomain.DonationCheckIn>
+@{
+    ViewData["Title"] = "Check In Donation";
+}
+
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Check In Donation</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Check In Donation</h1>
+        <p class="page-subtitle">Process and check in received donations — completing a check-in adds items to inventory</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Create" class="btn btn-crs-primary">
+            <i class="bi bi-plus-circle me-2"></i>New Check-In
+        </a>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@{
+    var checkInsList = Model?.ToList() ?? new List<DataDomain.DonationCheckIn>();
+    var pendingCheckIns = checkInsList.Where(c => c.Active && c.StorageStatus == "Pending").ToList();
+    var completedCheckIns = checkInsList.Where(c => c.StorageStatus == "In Storage").ToList();
+    var pendingDonationIDs = pendingCheckIns.Select(c => c.DonationID).Distinct().ToList();
+}
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="crs-card">
+            <div class="crs-card-body text-center">
+                <h3 class="mb-0 text-primary">@checkInsList.Count</h3>
+                <small class="text-muted">Total Check-Ins</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="crs-card">
+            <div class="crs-card-body text-center">
+                <h3 class="mb-0 text-warning">@pendingCheckIns.Count</h3>
+                <small class="text-muted">Pending (Awaiting Inventory)</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="crs-card">
+            <div class="crs-card-body text-center">
+                <h3 class="mb-0 text-success">@completedCheckIns.Count</h3>
+                <small class="text-muted">Added to Inventory</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="crs-card">
+            <div class="crs-card-body text-center">
+                <h3 class="mb-0 text-info">@completedCheckIns.Sum(c => c.ItemQuantity)</h3>
+                <small class="text-muted">Total Items in Inventory</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Complete All Pending for a Donation -->
+@if (pendingDonationIDs.Any())
+{
+    <div class="crs-card mb-4">
+        <div class="crs-card-header">
+            <span><i class="bi bi-lightning me-2"></i>Quick Complete — Add All Pending to Inventory</span>
+        </div>
+        <div class="crs-card-body">
+            <p class="text-muted small mb-3">
+                Select a donation to complete all its pending check-ins at once. 
+                This will log temperature, update storage status to "In Storage", and add all items to inventory.
+            </p>
+            <form asp-action="CompleteAll" method="post" class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Donation</label>
+                    <select name="donationID" class="form-select" required>
+                        <option value="">-- Select --</option>
+                        @foreach (var dId in pendingDonationIDs)
+                        {
+                            var count = pendingCheckIns.Count(c => c.DonationID == dId);
+                            <option value="@dId">@dId (@count pending item(s))</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-bold">Temperature (°F)</label>
+                    <input type="number" name="temperature" class="form-control" step="0.1" value="72.0" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Storage Location</label>
+                    <input type="text" name="storageLocation" class="form-control" placeholder="e.g. Warehouse A" required />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100"
+                        onclick="return confirm('Complete all pending check-ins for this donation and add items to inventory?');">
+                        <i class="bi bi-box-arrow-in-down me-1"></i>Complete All
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+<!-- Check-In Records Table -->
+<div class="row">
+    <div class="col-12">
+        <div class="crs-card">
+            <div class="crs-card-header">
+                <span>Donation Check-In Records</span>
+            </div>
+            <div class="crs-card-body p-0">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Check-In ID</th>
+                                    <th>Donation ID</th>
+                                    <th>Item</th>
+                                    <th>Qty</th>
+                                    <th>Classification</th>
+                                    <th>Temperature</th>
+                                    <th>Storage Status</th>
+                                    <th>Location</th>
+                                    <th>Check-In Date</th>
+                                    <th>Inventory</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var checkIn in Model)
+                                {
+                                    <tr class="@(checkIn.StorageStatus == "In Storage" ? "table-success" : "")">
+                                        <td><strong>@checkIn.DonationCheckInID</strong></td>
+                                        <td>@checkIn.DonationID</td>
+                                        <td>@checkIn.ItemID</td>
+                                        <td>@checkIn.ItemQuantity</td>
+                                        <td>
+                                            <span class="badge bg-info">@checkIn.Classification</span>
+                                        </td>
+                                        <td>@(checkIn.Temperature.HasValue ? checkIn.Temperature.Value.ToString("F1") + "°F" : "-")</td>
+                                        <td>
+                                            @if (checkIn.StorageStatus == "In Storage")
+                                            {
+                                                <span class="badge bg-success">@checkIn.StorageStatus</span>
+                                            }
+                                            else if (checkIn.StorageStatus == "Pending")
+                                            {
+                                                <span class="badge bg-warning">@checkIn.StorageStatus</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">@checkIn.StorageStatus</span>
+                                            }
+                                        </td>
+                                        <td>@checkIn.StorageLocation</td>
+                                        <td>@checkIn.CheckInDate.ToString("MM/dd/yyyy")</td>
+                                        <td>
+                                            @if (checkIn.StorageStatus == "In Storage")
+                                            {
+                                                <span class="badge bg-success" title="Added to inventory">
+                                                    <i class="bi bi-box-seam"></i> Added
+                                                </span>
+                                            }
+                                            else if (checkIn.StorageStatus == "Pending" && checkIn.Active)
+                                            {
+                                                <span class="badge bg-warning text-dark" title="Not yet added to inventory">
+                                                    <i class="bi bi-clock"></i> Pending
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary">-</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <a asp-action="Details" asp-route-id="@checkIn.DonationCheckInID" 
+                                                   class="btn btn-outline-primary" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                @if (checkIn.StorageStatus == "Pending" && checkIn.Active)
+                                                {
+                                                    <form asp-action="Complete" method="post" class="d-inline">
+                                                        <input type="hidden" name="donationCheckInID" value="@checkIn.DonationCheckInID" />
+                                                        <input type="hidden" name="temperature" value="@(checkIn.Temperature ?? 72)" />
+                                                        <input type="hidden" name="correctTemperature" value="40" />
+                                                        <input type="hidden" name="storageStatus" value="In Storage" />
+                                                        <button type="submit" class="btn btn-outline-success" 
+                                                                title="Complete & Add to Inventory"
+                                                                onclick="return confirm('Complete this check-in and add item to inventory?');">
+                                                            <i class="bi bi-box-arrow-in-down"></i>
+                                                        </button>
+                                                    </form>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-inbox fs-1 text-muted"></i>
+                        <p class="text-muted mt-3">No donation check-ins found.</p>
+                        <a asp-action="Create" class="btn btn-crs-primary">Create First Check-In</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

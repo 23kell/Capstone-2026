@@ -10,6 +10,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public interface IDonationDropOffTimeManager
     {
@@ -20,7 +21,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to get drop-off times for</param>
         /// <returns>A list of active drop-off times for the specified user</returns>
         List<DonationDropOffTime> GetDropOffTimesByUser(string userID);
@@ -32,7 +34,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="dropOffTimeID">The ID of the drop-off time to retrieve</param>
         /// <param name="userID">The ID of the user who owns the drop-off time</param>
         /// <returns>The drop-off time object, or null if not found</returns>
@@ -44,7 +47,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="dropOffTimeID">The ID of the drop-off time to retrieve</param>
         /// <param name="userID">The ID of the user who owns the drop-off time</param>
         /// <returns>The drop-off time object, or null if not found</returns>
@@ -56,7 +60,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="dropOffTimeID">The ID of the drop-off time to retrieve</param>
         /// <param name="userID">The ID of the user who owns the drop-off time</param>
         /// <returns>The drop-off time object, or null if not found</returns>
@@ -69,7 +74,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="dropOffTimeID">The ID of the drop-off time to delete</param>
         /// <param name="userID">The ID of the user who owns the drop-off time</param>
         /// <returns>True if the deletion was successful, false otherwise</returns>
@@ -82,7 +88,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="dropOffTime">The drop-off time object to add</param>
         /// <returns>True if the addition was successful, false otherwise</returns>
         bool AddDropOffTime(DonationDropOffTime dropOffTime);

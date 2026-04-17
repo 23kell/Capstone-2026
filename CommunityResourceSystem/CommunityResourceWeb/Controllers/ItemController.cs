@@ -1,4 +1,4 @@
-﻿using LogicLayerInterfaces;
+using LogicLayerInterfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -39,6 +39,49 @@ namespace CommunityResourceWeb.Controllers
             {
                 ViewBag.SortBy = sortBy;
                 var items = _itemManager.GetAllItems();
+                
+                // Calculate incoming quantities from approved donations
+                LogicLayer.DonationManager donationManager = new LogicLayer.DonationManager();
+                var incomingQuantities = new Dictionary<string, int>();
+                var approvedDonations = donationManager.GetDonationsByStatus("Approved");
+                
+                foreach (var donation in approvedDonations)
+                {
+                    var lines = donationManager.GetDonationLines(donation.DonationID);
+                    foreach (var line in lines)
+                    {
+                        string targetItemID = !string.IsNullOrEmpty(line.ItemID) ? line.ItemID : line.LineDescription;
+                        if (!string.IsNullOrEmpty(targetItemID))
+                        {
+                            if (!incomingQuantities.ContainsKey(targetItemID))
+                                incomingQuantities[targetItemID] = 0;
+                            incomingQuantities[targetItemID] += line.ItemQuantity;
+                        }
+                    }
+                }
+                ViewBag.IncomingQuantities = incomingQuantities;
+
+                // Calculate received quantities from already completed check-ins
+                LogicLayer.DonationCheckInManager checkInManager = new LogicLayer.DonationCheckInManager();
+                var receivedQuantities = new Dictionary<string, int>();
+                try
+                {
+                    var allCheckIns = checkInManager.GetAllDonationCheckIns();
+                    var completedCheckIns = allCheckIns?.Where(c => c.StorageStatus == "In Storage" && c.Active).ToList() ?? new List<DataDomain.DonationCheckIn>();
+                    
+                    foreach (var checkIn in completedCheckIns)
+                    {
+                        if (!string.IsNullOrEmpty(checkIn.ItemID))
+                        {
+                            if (!receivedQuantities.ContainsKey(checkIn.ItemID))
+                                receivedQuantities[checkIn.ItemID] = 0;
+                            receivedQuantities[checkIn.ItemID] += checkIn.ItemQuantity;
+                        }
+                    }
+                }
+                catch { }
+                ViewBag.ReceivedQuantities = receivedQuantities;
+
                 // populate item filter
                 List<string> itemTypes = new List<string>();
                 foreach (var item in items)
@@ -49,6 +92,7 @@ namespace CommunityResourceWeb.Controllers
                     }
                 }
                 ViewBag.ItemTypes = itemTypes;
+                
                 // search if search string is present
                 if (!String.IsNullOrWhiteSpace(searchText))
                 {

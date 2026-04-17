@@ -1,4 +1,4 @@
-﻿using Azure.Core;
+using Azure.Core;
 using DataDomain;
 using LogicLayer;
 using Microsoft.Data.SqlClient;
@@ -66,14 +66,18 @@ namespace WpfPresentation
                 cmbDonorPicker.Items.Add("null");
                 foreach (var i in _receivingRecordList)
                 {
-                        if (!cmbDonorPicker.Items.Cast<string>().Contains(_userManager.GetUser(i.DonorID).Email)){
-                            cmbDonorPicker.Items.Add(_userManager.GetUser(i.DonorID).Email);
-                        }
+                    if (!cmbDonorPicker.Items.Cast<string>().Contains(_userManager.GetUser(i.DonorID).Email))
+                    {
+                        cmbDonorPicker.Items.Add(_userManager.GetUser(i.DonorID).Email);
+                    }
                 }
                 cmbDonorPicker.SelectedIndex = 0;
 
-                itemsControl_ReceivingRecordList.ItemsSource = _receivingRecordList;
-            }
+                    itemsControl_ReceivingRecordList.ItemsSource = _receivingRecordList;
+
+                    this.Loaded += Page_Loaded;
+
+                }
             catch (Exception ex)
             {
                 MessageBox.Show("Could not access database", ex.Message);
@@ -99,6 +103,13 @@ namespace WpfPresentation
             
             itemsControl_ReceivingRecordList.ItemsSource = newlist;
             _accessToken = accessToken;
+
+            this.Loaded += Page_Loaded;
+        }
+
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            ChangeList();
         }
 
         ///<summary>

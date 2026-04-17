@@ -379,6 +379,7 @@
                         desc.textContent = data.RoleDescription || data.roleDescription;
                         isAdmin.textContent = `Is Admin: ${data.IsAdmin ?? data.isAdmin}`;
                         active.textContent = `Active: ${data.Active ?? data.active}`;
+                        refreshSystemRoleDetailsBox()
                     }
                 })
                 .catch(err => console.error("Error fetching role details:", err));
@@ -593,6 +594,18 @@
 
                 document.querySelector('#txt_RoleIsActive')
 					.textContent = `Active: ${data.Active ?? data.active}`;
+
+                const isActiveRaw = data.active ?? data.Active;
+                const isActive = String(isActiveRaw).toLowerCase() == "true";
+                console.log(typeof isActiveRaw, isActiveRaw);
+                if (isActive == true) {
+                    document.getElementById("btn_ActivateRole").style.display = "none";
+                    document.getElementById("btn_DeactivateRole").style.display = "inline-block";
+                } else {
+                    document.getElementById("btn_ActivateRole").style.display = "inline-block";
+                    document.getElementById("btn_DeactivateRole").style.display = "none";
+                }
+
             })
             .catch(err => console.error("Error refreshing details:", err));
     }

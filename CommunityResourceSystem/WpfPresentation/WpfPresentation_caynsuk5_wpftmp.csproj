@@ -1,0 +1,405 @@
+<Project>
+  <PropertyGroup>
+    <AssemblyName>WpfPresentation</AssemblyName>
+    <IntermediateOutputPath>obj\Debug\</IntermediateOutputPath>
+    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\</MSBuildProjectExtensionsPath>
+    <_TargetAssemblyProjectName>WpfPresentation</_TargetAssemblyProjectName>
+    <RootNamespace>WpfPresentation</RootNamespace>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Images\headshots\edward_mckeown.jpg" />
+    <None Remove="Images\headshots\wilson_cooper.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Emoji.Wpf" Version="0.3.4" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DataDomain\DataDomain.csproj" />
+    <ProjectReference Include="..\LogicLayerInterfaces\LogicLayerInterfaces.csproj" />
+    <ProjectReference Include="..\LogicLayer\LogicLayer.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Emoji.Wpf" Version="0.3.4" />
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Images\Shipping Labels\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\Accessibility.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\azure.core\1.50.0\lib\net8.0\Azure.Core.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\azure.identity\1.17.1\lib\net8.0\Azure.Identity.dll" />
+    <ReferencePath Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\DataAccessFakes\bin\Debug\net8.0\DataAccessFakes.dll" />
+    <ReferencePath Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\DataAccessInterfaces\bin\Debug\net8.0\DataAccessInterfaces.dll" />
+    <ReferencePath Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\DataAccessLayer\bin\Debug\net8.0\DataAccessLayer.dll" />
+    <ReferencePath Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\DataDomain\bin\Debug\net8.0\DataDomain.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\emoji.wpf\0.3.4\lib\netcoreapp3.1\Emoji.Wpf.dll" />
+    <ReferencePath Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\LogicLayer\bin\Debug\net8.0\LogicLayer.dll" />
+    <ReferencePath Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\LogicLayerInterfaces\bin\Debug\net8.0\LogicLayerInterfaces.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.bcl.asyncinterfaces\8.0.0\lib\netstandard2.1\Microsoft.Bcl.AsyncInterfaces.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\Microsoft.CSharp.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.data.sqlclient\6.1.4\ref\net8.0\Microsoft.Data.SqlClient.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.extensions.dependencyinjection.abstractions\8.0.2\lib\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.extensions.logging.abstractions\8.0.3\lib\net8.0\Microsoft.Extensions.Logging.Abstractions.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.identity.client\4.80.0\lib\net8.0\Microsoft.Identity.Client.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.identity.client.extensions.msal\4.78.0\lib\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.identitymodel.abstractions\8.14.0\lib\net8.0\Microsoft.IdentityModel.Abstractions.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.identitymodel.jsonwebtokens\7.7.1\lib\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.identitymodel.logging\7.7.1\lib\net8.0\Microsoft.IdentityModel.Logging.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.identitymodel.protocols\7.7.1\lib\net8.0\Microsoft.IdentityModel.Protocols.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.identitymodel.protocols.openidconnect\7.7.1\lib\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.identitymodel.tokens\7.7.1\lib\net8.0\Microsoft.IdentityModel.Tokens.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\microsoft.sqlserver.server\1.0.0\lib\netstandard2.0\Microsoft.SqlServer.Server.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\Microsoft.VisualBasic.Core.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\Microsoft.VisualBasic.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\Microsoft.Win32.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\Microsoft.Win32.Registry.AccessControl.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\Microsoft.Win32.Registry.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\Microsoft.Win32.SystemEvents.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\mscorlib.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\netstandard.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\PresentationCore.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\PresentationFramework.Aero.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\PresentationFramework.Aero2.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\PresentationFramework.AeroLite.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\PresentationFramework.Classic.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\PresentationFramework.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\PresentationFramework.Luna.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\PresentationFramework.Royale.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\PresentationUI.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\ReachFramework.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\stfu\0.1.1\lib\netcoreapp3.1\Stfu.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.AppContext.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Buffers.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\system.clientmodel\1.8.0\lib\net8.0\System.ClientModel.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.CodeDom.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Collections.Concurrent.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Collections.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Collections.Immutable.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Collections.NonGeneric.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Collections.Specialized.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.ComponentModel.Annotations.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.ComponentModel.DataAnnotations.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.ComponentModel.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.ComponentModel.EventBasedAsync.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.ComponentModel.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.ComponentModel.TypeConverter.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Configuration.ConfigurationManager.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Configuration.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Console.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Core.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Data.Common.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Data.DataSetExtensions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Data.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.Contracts.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.Debug.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.DiagnosticSource.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.EventLog.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.FileVersionInfo.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.PerformanceCounter.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.Process.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.StackTrace.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.TextWriterTraceListener.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.Tools.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.TraceSource.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Diagnostics.Tracing.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.DirectoryServices.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Drawing.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Drawing.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Dynamic.Runtime.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Formats.Asn1.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Formats.Tar.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Globalization.Calendars.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Globalization.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Globalization.Extensions.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\system.identitymodel.tokens.jwt\7.7.1\lib\net8.0\System.IdentityModel.Tokens.Jwt.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.Compression.Brotli.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.Compression.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.Compression.FileSystem.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.Compression.ZipFile.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.FileSystem.AccessControl.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.FileSystem.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.FileSystem.DriveInfo.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.FileSystem.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.FileSystem.Watcher.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.IsolatedStorage.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.MemoryMappedFiles.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.IO.Packaging.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.Pipes.AccessControl.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.Pipes.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.IO.UnmanagedMemoryStream.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Linq.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Linq.Expressions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Linq.Parallel.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Linq.Queryable.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\system.memory.data\8.0.1\lib\net8.0\System.Memory.Data.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Memory.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.Http.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.Http.Json.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.HttpListener.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.Mail.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.NameResolution.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.NetworkInformation.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.Ping.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.Quic.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.Requests.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.Security.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.ServicePoint.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.Sockets.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.WebClient.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.WebHeaderCollection.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.WebProxy.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.WebSockets.Client.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Net.WebSockets.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Numerics.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Numerics.Vectors.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.ObjectModel.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Printing.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Reflection.DispatchProxy.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Reflection.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Reflection.Emit.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Reflection.Emit.ILGeneration.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Reflection.Emit.Lightweight.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Reflection.Extensions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Reflection.Metadata.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Reflection.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Reflection.TypeExtensions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Resources.Extensions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Resources.Reader.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Resources.ResourceManager.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Resources.Writer.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.CompilerServices.Unsafe.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.CompilerServices.VisualC.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.Extensions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.Handles.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.InteropServices.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.InteropServices.JavaScript.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.InteropServices.RuntimeInformation.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.Intrinsics.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.Loader.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.Numerics.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.Serialization.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.Serialization.Formatters.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.Serialization.Json.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.Serialization.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Runtime.Serialization.Xml.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.AccessControl.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Claims.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.Algorithms.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.Cng.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.Csp.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.Encoding.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.OpenSsl.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.Pkcs.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.Primitives.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.ProtectedData.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.X509Certificates.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Security.Cryptography.Xml.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Security.Permissions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Principal.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.Principal.Windows.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Security.SecureString.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.ServiceModel.Web.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.ServiceProcess.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Text.Encoding.CodePages.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Text.Encoding.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Text.Encoding.Extensions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Text.Encodings.Web.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Text.Json.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Text.RegularExpressions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Threading.AccessControl.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Threading.Channels.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Threading.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Threading.Overlapped.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Threading.Tasks.Dataflow.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Threading.Tasks.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Threading.Tasks.Extensions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Threading.Tasks.Parallel.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Threading.Thread.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Threading.ThreadPool.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Threading.Timer.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Transactions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Transactions.Local.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.ValueTuple.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Web.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Web.HttpUtility.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Windows.Controls.Ribbon.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Windows.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Windows.Extensions.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Windows.Input.Manipulations.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Windows.Presentation.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\System.Xaml.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Xml.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Xml.Linq.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Xml.ReaderWriter.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Xml.Serialization.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Xml.XDocument.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Xml.XmlDocument.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Xml.XmlSerializer.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Xml.XPath.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\ref\net8.0\System.Xml.XPath.XDocument.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\emoji.wpf\0.3.4\lib\netcoreapp3.1\Typography.GlyphLayout.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\emoji.wpf\0.3.4\lib\netcoreapp3.1\Typography.OpenFont.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\UIAutomationClient.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\UIAutomationClientSideProviders.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\UIAutomationProvider.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\UIAutomationTypes.dll" />
+    <ReferencePath Include="C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.25\ref\net8.0\WindowsBase.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\extended.wpf.toolkit\5.0.0\lib\net5.0\Xceed.Wpf.AvalonDock.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\extended.wpf.toolkit\5.0.0\lib\net5.0\Xceed.Wpf.AvalonDock.Themes.Aero.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\extended.wpf.toolkit\5.0.0\lib\net5.0\Xceed.Wpf.AvalonDock.Themes.Metro.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\extended.wpf.toolkit\5.0.0\lib\net5.0\Xceed.Wpf.AvalonDock.Themes.VS2010.dll" />
+    <ReferencePath Include="C:\Users\Lenovo\.nuget\packages\extended.wpf.toolkit\5.0.0\lib\net5.0\Xceed.Wpf.Toolkit.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Controls\NotificationCenter.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\MainWindow.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AboutWindow.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AcceptedDonationList.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AccountRecoveryControl.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AddAcceptedDonationItem.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AddACourse.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AddEditSponsorPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AddEditUserAccount.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AddShipToLog.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AddWasteLog.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AdminDeactivationManagement.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AdminPanelPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\AnnouncementAddEditViewPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\BannedUserPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\BasicFeaturePage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ChangePassword.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ChangePasswordOTP.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CheckInDonationWindow.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ClassProvidersHubPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ContactWindow.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateAppointmentServicePage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateDonationRequestPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateEditReceivingRecord.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateEditServiceAreaPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateEventPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateItemLocation.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateOrEditMeetingPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateOrEditProviderRestriction.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateOrEditRequestPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreatePerishableLocation.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateReferralRecord.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateSectionPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\CreateShipmentPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\DetailedAppointmentService.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\DonationRequestDetailView.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\DonationRequirementDetailsWindow.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\DonationRequirementsPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\EditDeactivateAcceptableDonationItem.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\EditDonationRequest.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\EditRolePopup.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\EditShipTo.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\EditUserDependencyGroups.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\EditWasteLog.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\EducationDetails.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\EducationList.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\EventDetailPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\EventsPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\FeaturedServiceDetailPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\FeaturedServicesPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\frmAddEditBan.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\frmAddEditDonation.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\frmDonationDetails.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\frmDonationReceipt.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\frmDonationReschedule.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\frmEditDriveTotal.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\HomePage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\LoginPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ManageServiceProviderPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ManageServiceProviderStatusPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ManageShipTo.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ManageWalkInPeriodPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ManageWasteLogPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\MeetingListPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ModifyDependencyGroups.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ModifySystemRoles.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\pgDonationApproval.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\pgManageBans.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\pgManageDonationDrives.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\pgManageDonations.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\pgViewRequestStatus.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\pgWhereToDonate.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\PrintPreview.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ReceivingRecordList.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ReferralDetailPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ReferralListPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ResourceUpdateDetailPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ResourceUpdateListPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ResourceUpdateManagePage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\RoleListPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\SearchResultsPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\SectionListPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\SelectUserAdminPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\SelectUsersAdminPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ServiceProviderDetailPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ShipmentDetailPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ShipmentPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\SponsorDetailPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\SponsorPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\SubscribeAnnouncementsPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\UserSettingsPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\VehicleAddEditPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\VehicleListPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewAcceptedRequestList.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewAllCourses.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewAllProviderRestrictions.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewAllRequestsRecipientPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewAllServiceProvidersPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewAppointmentServices.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewCourseDetails.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewDetailMeetingPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewDonationRequestsForUser.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewInventory.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewItemLocations.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewListOfServiceAreasPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewPerishableLocations.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewProviderRestrictionDetail.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\ViewSingleAcceptedRequest.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\WalkInPeriodDetailPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\WalkInPeriodListPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\WalkInProviderDetailPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Pages\WalkInSearchPage.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Windows\DeactivationReasonDialog.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\Windows\DonationReceiptPopup.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\App.g.cs" />
+    <Compile Include="D:\Kirkwood\Capstone_SoftwareDev\Capstone\New Cloned Repo\Test Clone file\Capstone-2026\CommunityResourceSystem\WpfPresentation\obj\Debug\net8.0-windows\GeneratedInternalTypeHelper.g.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="C:\Program Files\dotnet\sdk\9.0.312\Sdks\Microsoft.NET.Sdk\targets\..\analyzers\Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll" />
+    <Analyzer Include="C:\Program Files\dotnet\sdk\9.0.312\Sdks\Microsoft.NET.Sdk\targets\..\analyzers\Microsoft.CodeAnalysis.NetAnalyzers.dll" />
+    <Analyzer Include="C:\Users\Lenovo\.nuget\packages\microsoft.extensions.logging.abstractions\8.0.3\analyzers\dotnet\roslyn4.4\cs\Microsoft.Extensions.Logging.Generators.dll" />
+    <Analyzer Include="C:\Users\Lenovo\.nuget\packages\microsoft.extensions.options\8.0.2\analyzers\dotnet\roslyn4.4\cs\Microsoft.Extensions.Options.SourceGeneration.dll" />
+    <Analyzer Include="C:\Users\Lenovo\.nuget\packages\system.clientmodel\1.8.0\analyzers\dotnet\cs\System.ClientModel.SourceGeneration.dll" />
+    <Analyzer Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\analyzers/dotnet/cs/Microsoft.Interop.ComInterfaceGenerator.dll" />
+    <Analyzer Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\analyzers/dotnet/cs/Microsoft.Interop.JavaScript.JSImportGenerator.dll" />
+    <Analyzer Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\analyzers/dotnet/cs/Microsoft.Interop.LibraryImportGenerator.dll" />
+    <Analyzer Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\analyzers/dotnet/cs/Microsoft.Interop.SourceGeneration.dll" />
+    <Analyzer Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\analyzers/dotnet/cs/System.Text.Json.SourceGeneration.dll" />
+    <Analyzer Include="C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\8.0.25\analyzers/dotnet/cs/System.Text.RegularExpressions.Generator.dll" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

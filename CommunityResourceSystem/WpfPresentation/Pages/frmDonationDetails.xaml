@@ -127,11 +127,20 @@
                     <GradientStop Color="#5AA3B8" Offset="1"/>
                 </LinearGradientBrush>
             </Border.Background>
-            <StackPanel>
-                <TextBlock Text="Donation Details" FontSize="22" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="Review the full details of this donation" 
-                           FontSize="12" Foreground="#D0EBF3" Margin="0,3,0,0"/>
-            </StackPanel>
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="Donation Details" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="Review the full details of this donation" 
+                               FontSize="12" Foreground="#D0EBF3" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Border x:Name="brdDeactivated" Background="#E74C3C" CornerRadius="4" Padding="10,5" 
+                        HorizontalAlignment="Right" VerticalAlignment="Top" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="✕" Foreground="White" FontWeight="Bold" Margin="0,0,5,0"/>
+                        <TextBlock Text="Deactivated" Foreground="White" FontWeight="Bold" FontSize="12"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
         </Border>
 
         <!-- Content Card -->
@@ -345,6 +354,12 @@
         <!-- Footer -->
         <Border Grid.Row="2" Padding="20,10,20,15">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnApprove" Content="✓  Approve" Width="110" Height="38" 
+                        Margin="0,0,10,0" Style="{StaticResource BtnPrimary}" 
+                        Click="btnApprove_Click" Visibility="Collapsed"/>
+                <Button x:Name="btnDecline" Content="✕  Decline" Width="110" Height="38" 
+                        Margin="0,0,10,0" Background="#E74C3C" Foreground="White" BorderThickness="0"
+                        Click="btnDecline_Click" Visibility="Collapsed"/>
                 <Button x:Name="btnEdit" Content="✏️  Edit Donation" Width="140" Height="38" 
                         Margin="0,0,10,0"
                         Style="{StaticResource BtnPrimary}" Click="btnEdit_Click"/>

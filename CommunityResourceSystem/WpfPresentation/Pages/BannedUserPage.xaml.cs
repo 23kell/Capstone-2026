@@ -23,6 +23,7 @@ namespace WpfPresentation.Pages
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public partial class BannedUserPage : Page
     {
@@ -36,7 +37,8 @@ namespace WpfPresentation.Pages
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="parent">The parent window for navigation</param>
         /// <param name="activeRestrictions">List of active restrictions for the user</param>
         public BannedUserPage(MainWindow parent, List<RestrictedUser> activeRestrictions)
@@ -86,7 +88,8 @@ namespace WpfPresentation.Pages
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="sender">The sender object</param>
         /// <param name="e">Routed event arguments</param>
         private void btnBackToLogin_Click(object sender, RoutedEventArgs e)

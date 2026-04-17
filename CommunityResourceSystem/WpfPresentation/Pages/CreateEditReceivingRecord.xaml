@@ -15,9 +15,10 @@
     /// Creator: Caspian Wilson
     /// Created: 02/13/2026   
     /// Summary: Xaml file for displaying receiving record data, and editing.
-    /// Last Updated By: Caspian Wilson
-    /// Last Updated: 2/13/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 03/27/2026
+    /// What Was Changed: Accomodating the Tag in View details
+    
     /// </summary>
     -->
     
@@ -52,6 +53,7 @@
                         <RowDefinition/>
                         <RowDefinition Height="25"/>
                         <RowDefinition Height="105"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="25"/>
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
@@ -186,10 +188,39 @@
                         <TextBox x:Name="Unit_Input" MaxLength="50" TextChanged="Unit_Input_TextChanged" BorderBrush="Black" Height="20"></TextBox>
                     </Grid>
 
-                    <Rectangle Grid.Row="7" Grid.Column="6" Fill="LightSlateGray" />
+                    <!-- Category Row -->
+                    <Rectangle Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="7" Fill="LightSlateGray" Height="1"/>
+                    <Grid Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="5" Margin="0,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock Text="Category Tag" FontWeight="Bold" Margin="0,0,10,5"/>
+                            <Border BorderThickness="1" BorderBrush="Gray" x:Name="Category_Display_Border" Visibility="Collapsed" Padding="5,2">
+                                <TextBlock x:Name="Category_Display" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="13" Foreground="#1565C0"/>
+                            </Border>
+                            <TextBox x:Name="Category_Input" Width="150" HorizontalAlignment="Left" BorderBrush="Black"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Vertical" Margin="10,0,0,0">
+                            <TextBlock   Text="Quick Tags" FontStyle="Italic" FontSize="10" Margin="0,0,0,5"/>
+                            <Label x:Name="lbl_view_tag"></Label>
+                            <WrapPanel x:Name="pnlCategoryTags">
+                                <Button x:Name="btnFrozen" Content="Frozen" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#E3F2FD" BorderBrush="#2196F3"/>
+                                <Button x:Name="btnCanned" Content="Canned" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#FFF3E0" BorderBrush="#FF9800"/>
+                                <Button x:Name="btnProduce" Content="Produce" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#E8F5E9" BorderBrush="#4CAF50"/>
+                                <Button x:Name="btnDairy" Content="Dairy" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#F3E5F5" BorderBrush="#9C27B0"/>
+                                <Button x:Name="btnBakery" Content="Bakery" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#FFFDE7" BorderBrush="#FBC02D"/>
+                                <Button x:Name="btnMeat" Content="Meat" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#FFEBEE" BorderBrush="#F44336"/>
+                                <Button x:Name="btnOther" Content="Other" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#ECEFF1" BorderBrush="#607D8B"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
 
-                    <Rectangle Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="7" Fill="#ededed" />
-                    <Grid Grid.Row="9" Grid.Column="1">
+                    <Rectangle Grid.Row="9" Grid.Column="6" Fill="LightSlateGray" />
+
+                    <Rectangle Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="7" Fill="#ededed" />
+                    <Grid Grid.Row="10" Grid.Column="1">
                         <Button x:Name="btn_Submit" Content="Submit" Width="70" Height="20" Click="btn_Submit_Click"></Button>
                     </Grid>
 

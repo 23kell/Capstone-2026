@@ -4,8 +4,8 @@ Creator: 			Yahya Halim
 Created:			01/26/2026
 Summary:			Displays organizations where users can donate.
 Last Updated By:	Yahya Halim
-Last Updated:		02/03/2026
-What Was Changed:	Enforced login for the entire page and added documentation summary.
+Last Updated:		04/14/2026
+What Was Changed:	Removed login requirement to allow guest access
 <Summary>
 */
 using System;
@@ -21,6 +21,8 @@ namespace WpfPresentation.Pages
 {
     /// <summary>
     /// Interaction logic for pgWhereToDonate.xaml
+
+
     /// </summary>
     public partial class pgWhereToDonate : Page
     {
@@ -28,6 +30,7 @@ namespace WpfPresentation.Pages
         private MainWindow _parent;
 
         public bool IsAdmin => _parent?._accessToken?.Roles.Contains("Admin") ?? false;
+        public bool IsLoggedIn => _parent?._accessToken != null;
 
         public pgWhereToDonate(MainWindow parent)
         {
@@ -55,7 +58,7 @@ namespace WpfPresentation.Pages
                 return;
             }
 
-            // Check if user is banned
+            // Check if user is banned (only if logged in)
             if (_parent._accessToken != null && !string.IsNullOrEmpty(_parent._accessToken.UserID))
             {
                 var banManager = new BanManager();
@@ -67,13 +70,7 @@ namespace WpfPresentation.Pages
                 }
             }
 
-            if (_parent._accessToken == null)
-            {
-                MessageBox.Show("Please log in to view donation opportunities.", "Log In Required", MessageBoxButton.OK, MessageBoxImage.Information);
-                _parent.FeatureFrame.Navigate(new LoginPage(_parent));
-                return;
-            }
-
+            // Show Admin button only if admin
             if (IsAdmin)
             {
                 btnAddOrganization.Visibility = Visibility.Visible;
@@ -83,8 +80,8 @@ namespace WpfPresentation.Pages
                 btnAddOrganization.Visibility = Visibility.Collapsed;
             }
 
-            // Show Manage Donation button for all logged-in users
-            if (_parent._accessToken != null)
+            // Show Manage Donation button only if logged in
+            if (IsLoggedIn)
             {
                 btnManageDonation.Visibility = Visibility.Visible;
             }
@@ -108,16 +105,9 @@ namespace WpfPresentation.Pages
             _parent.FeatureFrame.Navigate(new ManageServiceProviderPage());
         }
 
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is Button btn && btn.Tag is ServiceProvider provider)
-            {
-                _parent.FeatureFrame.Navigate(new ManageServiceProviderPage(provider.ProviderID));
-            }
-        }
-
         private void btnDonateNow_Click(object sender, RoutedEventArgs e)
         {
+            // Require login only when trying to donate
             if (_parent == null || _parent._accessToken == null)
             {
                 MessageBox.Show("Please log in to donate.", "Log In Required", MessageBoxButton.OK, MessageBoxImage.Information);

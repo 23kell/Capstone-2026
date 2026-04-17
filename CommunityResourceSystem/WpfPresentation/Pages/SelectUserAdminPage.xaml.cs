@@ -506,6 +506,12 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
+        ///Creator:			   Gabriel Dillon
+        ///Created:			   04/04/2026
+        ///Summary:			   Navigates to the EditUserDependecnyGroup Page
+        ///Last Updated By:	   Gabriel Dillon
+        ///Last Updated:	   04/16/2026
+        ///What Was Changed:   Added Summary Comment
         /// Final Check By:	   Cameron Bredberg
         /// Review Date:	       04/15/2026
         /// </summary>
@@ -516,6 +522,13 @@ namespace WpfPresentation.Pages
 
 
         /// <summary>
+        ///Creator:			   Gabriel Dillon
+        ///Created:			   04/04/2026
+        ///Summary:			   Opens the Roles Popup
+        ///Last Updated By:	   Gabriel Dillon
+        ///Last Updated:	   04/16/2026
+        ///What Was Changed:   Added Summary Comment
+        /// </summary>
         /// Final Check By:	   Cameron Bredberg
         /// Review Date:	       04/15/2026
         /// </summary>
@@ -526,6 +539,12 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
+        ///Creator:			   Gabriel Dillon
+        ///Created:			   04/04/2026
+        ///Summary:			   Opens the Dependency Group Popup
+        ///Last Updated By:	   Gabriel Dillon
+        ///Last Updated:	   04/16/2026
+        ///What Was Changed:   Added Summary Comment
         /// Final Check By:	   Cameron Bredberg
         /// Review Date:	       04/15/2026
         /// </summary>
@@ -535,6 +554,12 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
+        ///Creator:			   Gabriel Dillon
+        ///Created:			   04/04/2026
+        ///Summary:			   Starts a timer until the popup closes
+        ///Last Updated By:	   Gabriel Dillon
+        ///Last Updated:	   04/16/2026
+        ///What Was Changed:   Added Summary Comment
         /// Final Check By:	   Cameron Bredberg
         /// Review Date:	       04/15/2026
         /// </summary>
@@ -544,6 +569,12 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
+        ///Creator:			   Gabriel Dillon
+        ///Created:			   04/04/2026
+        ///Summary:			   stops the timer to hide the popup
+        ///Last Updated By:	   Gabriel Dillon
+        ///Last Updated:	   04/16/2026
+        ///What Was Changed:   Added Summary Comment
         /// Final Check By:	   Cameron Bredberg
         /// Review Date:	       04/15/2026
         /// </summary>
@@ -553,6 +584,12 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
+        ///Creator:			   Gabriel Dillon
+        ///Created:			   04/04/2026
+        ///Summary:			   Starts a timer until the popup closes
+        ///Last Updated By:	   Gabriel Dillon
+        ///Last Updated:	   04/16/2026
+        ///What Was Changed:   Added Summary Comment
         /// Final Check By:	   Cameron Bredberg
         /// Review Date:	       04/15/2026
         /// </summary>
@@ -562,6 +599,12 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
+        ///Creator:			   Gabriel Dillon
+        ///Created:			   04/04/2026
+        ///Summary:			   stops the timer to hide the popup
+        ///Last Updated By:	   Gabriel Dillon
+        ///Last Updated:	   04/16/2026
+        ///What Was Changed:   Added Summary Comment
         /// Final Check By:	   Cameron Bredberg
         /// Review Date:	       04/15/2026
         /// </summary>
@@ -570,6 +613,14 @@ namespace WpfPresentation.Pages
             _groupsPopupTimer.Stop();
         }
 
+        /// <summary>
+        ///Creator:			   Gabriel Dillon
+        ///Created:			   04/04/2026
+        ///Summary:			   Closes the Roles popup
+        ///Last Updated By:	   Gabriel Dillon
+        ///Last Updated:	   04/16/2026
+        ///What Was Changed:   Added Summary Comment
+        /// </summary>
         private void RolesPopupTimer_Tick(object sender, EventArgs e)
         {
             _rolesPopupTimer.Stop();
@@ -577,6 +628,12 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
+        ///Creator:			   Gabriel Dillon
+        ///Created:			   04/04/2026
+        ///Summary:			   Closes the Dependency Group popup
+        ///Last Updated By:	   Gabriel Dillon
+        ///Last Updated:	   04/16/2026
+        ///What Was Changed:   Added Summary Comment
         /// Final Check By:	   Cameron Bredberg
         /// Review Date:	       04/15/2026
         /// </summary>

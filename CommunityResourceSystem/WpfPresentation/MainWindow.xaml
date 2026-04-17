@@ -1,4 +1,4 @@
-﻿<!--
+<!--
      <summary>
      Creator: Edward McKeown
      Created: 01/16/2026
@@ -150,6 +150,7 @@
                 <MenuItem x:Name="mnuItemLocation" Header="Item Storage Locations" Click="mnuItemLocation_Checked" Checked="mnuItemLocation_Checked" />
                 <MenuItem x:Name="mnuPreishableLocation" Header="Perishable Storage Locations" Click="mnuPreishableLocation_Click" Checked="mnuPreishableLocation_Click" />
                 <MenuItem x:Name="mnuReceivingRecords" Header="Access Receiving Records" Click="mnuViewReceivingRecordList_Click"/>
+                <MenuItem x:Name="mnuCheckInDonation" Header="Check In Donation" Click="mnuCheckInDonation_Click"/>
                 <MenuItem x:Name="mnuVehicles" Header="Vehicles" Click="mnuVehicles_Click" />
                 <MenuItem x:Name="mnuAddAccount" Header="Create Account" Click="mnuAddAccount_Click" />
                 <MenuItem x:Name="mnuEditAccount" Header="Edit Account" Click="mnuEditAccount_Click"/>
@@ -207,12 +208,17 @@
                 <MenuItem x:Name="mnuAccountRecovery"
                             Header="Account Recovery" 
                             Click="mnuAccountRecovery_Click" />
-                
+
             </MenuItem>
             <MenuItem x:Name="mnuSupport" Header="Support">
                 <MenuItem x:Name="mnuDonation" Header="My Donation" Click="mnuDonation_Click" />
+                <MenuItem x:Name="mnuScheduleDropOff" Header="Schedule Drop-off" Click="mnuScheduleDropOff_Click" />
+                <MenuItem x:Name="mnuDonationOffers" Header="Donation Offers" Click="mnuDonationOffers_Click" />
                 <MenuItem x:Name="mnuBan" Header="User Banned" Click="mnuBan_Click" />
                 <MenuItem x:Name="mnuDonationApproval" Header="Donation Approval" Click="mnuDonationApproval_Click" />
+                <MenuItem x:Name="mnuViewDropOffAppointments" Header="My Drop-off Appointments" Click="mnuViewDropOffAppointments_Click" />
+                <MenuItem x:Name="mnuProcessExpiredRequests" Header="Process Expired Requests" Click="mnuProcessExpiredRequests_Click" />
+                <MenuItem x:Name="mnuReviewDonationOffers" Header="Review Donation Offers" Click="mnuReviewDonationOffers_Click" />
             </MenuItem>
 
         </Menu>

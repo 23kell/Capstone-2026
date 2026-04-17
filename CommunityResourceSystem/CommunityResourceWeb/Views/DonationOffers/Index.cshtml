@@ -1,0 +1,396 @@
+@*
+    Creator: Yahya Halim
+    Created: 04/15/2026
+    Summary: Shopping-style catalog view for available donation offers.
+             Users in need can browse, filter, and request items.
+    Last Updated By: Yahya Halim
+    Last Updated: 04/15/2026
+    What Was Changed: Initial Creation - UC-ADO-01 Donation Offers Shopping Experience
+*@
+
+@model DonationOffersIndexViewModel
+@{
+    ViewData["Title"] = "Donation Offers";
+}
+
+@section Styles {
+    <style>
+        .offer-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.2s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card:hover {
+            box-shadow: 0 8px 24px rgba(74,144,164,0.15);
+            border-color: var(--crs-primary-light);
+            transform: translateY(-2px);
+        }
+
+        .offer-card.unavailable {
+            opacity: 0.7;
+            background: #f8f9fa;
+        }
+
+        .offer-image {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, var(--crs-primary-light) 0%, var(--crs-primary) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            color: white;
+            font-size: 48px;
+        }
+
+        .offer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .offer-title {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--crs-dark);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .offer-donor {
+            font-size: 13px;
+            color: var(--crs-muted);
+            margin-bottom: 12px;
+        }
+
+        .offer-description {
+            font-size: 13px;
+            color: var(--crs-body);
+            line-height: 1.5;
+            margin-bottom: 12px;
+            flex-grow: 1;
+        }
+
+        .offer-items {
+            font-size: 12px;
+            color: var(--crs-primary);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .offer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--crs-border);
+        }
+
+        .availability-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .stats-bar {
+            background: linear-gradient(135deg, var(--crs-primary) 0%, var(--crs-primary-dark) 100%);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .stats-number {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .stats-label {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--crs-dark);
+        }
+
+        .handoff-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255,255,255,0.95);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--crs-primary-dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--crs-muted);
+        }
+
+        .no-results i {
+            font-size: 64px;
+            color: #CBD5E0;
+            margin-bottom: 16px;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .status-available { background: #28a745; }
+        .status-limited { background: #ffc107; }
+        .status-unavailable { background: #dc3545; }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header mb-4">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item active">Donation Offers</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-gift me-2" style="color:var(--crs-primary)"></i>Donation Offers
+        </h1>
+        <p class="page-subtitle">Browse available donations and request items you need - completely free</p>
+    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Receiving Clerk"))
+    {
+        <div>
+            <a asp-action="Review" class="btn btn-crs-primary">
+                <i class="bi bi-clipboard-check me-2"></i>Review Offers
+            </a>
+        </div>
+    }
+</div>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="stats-number">@Model.AvailableOffers.Count</div>
+            <div class="stats-label">Available Offers</div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-number">@Model.TotalAvailable</div>
+            <div class="stats-label">Items Available</div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-number">@Model.PendingOffers.Count</div>
+            <div class="stats-label">Coming Soon</div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <form asp-action="Index" method="get">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" style="font-size:13px;">
+                    <i class="bi bi-search me-1"></i>Search
+                </label>
+                <input type="text" name="searchTerm" value="@Model.SearchTerm"
+                       class="form-control" placeholder="Search items, descriptions..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" style="font-size:13px;">
+                    <i class="bi bi-tag me-1"></i>Item Type
+                </label>
+                <select name="itemTypeFilter" class="form-select">
+                    <option value="">All Types</option>
+                    @foreach (var type in Model.AvailableItemTypes)
+                    {
+                        <option value="@type" selected="@(Model.ItemTypeFilter == type ? "selected" : null)">@type</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" style="font-size:13px;">
+                    <i class="bi bi-funnel me-1"></i>Status
+                </label>
+                <select name="statusFilter" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="Approved" selected="@(Model.StatusFilter == "Approved" ? "selected" : null)">Available Now</option>
+                    <option value="Pending" selected="@(Model.StatusFilter == "Pending" ? "selected" : null)">Coming Soon</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary w-100">
+                    <i class="bi bi-funnel-fill"></i> Filter
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Available Offers Section -->
+@if (Model.AvailableOffers.Any())
+{
+    <div class="section-header">
+        <h2 class="section-title">
+            <i class="bi bi-check-circle-fill text-success me-2"></i>Available Now
+        </h2>
+        <span class="text-muted">@Model.AvailableOffers.Count offers</span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mb-5">
+        @foreach (var offer in Model.AvailableOffers)
+        {
+            <div class="col">
+                <div class="offer-card">
+                    <span class="handoff-badge">
+                        <i class="bi @(offer.HandoffType == "Drop-off" ? "bi-box-arrow-in-down" : "bi-truck") me-1"></i>
+                        @offer.HandoffType
+                    </span>
+                    <div class="offer-image">
+                        <i class="bi bi-gift"></i>
+                    </div>
+                    <h3 class="offer-title">@offer.DonationDescription</h3>
+                    <div class="offer-donor">
+                        <i class="bi bi-person-circle me-1"></i>From: @offer.DisplayName
+                    </div>
+                    <div class="offer-description">
+                        @(offer.Notes?.Substring(0, Math.Min(offer.Notes?.Length ?? 0, 100)) ?? "No additional details provided.")
+                        @if ((offer.Notes?.Length ?? 0) > 100)
+                        {
+                            <span>...</span>
+                        }
+                    </div>
+                    <div class="offer-items">
+                        <i class="bi bi-box-seam me-1"></i>
+                        @offer.OfferLines.Count item type(s) - 
+                        @foreach (var line in offer.OfferLines)
+                        {
+                            <span class="badge bg-light text-dark border me-1">@line.DisplayName</span>
+                        }
+                    </div>
+                    <div class="offer-footer">
+                        <span class="availability-badge @offer.AvailabilityBadgeClass">
+                            <span class="status-indicator @(offer.QuantityRemaining > 5 ? "status-available" : offer.QuantityRemaining > 0 ? "status-limited" : "status-unavailable")"></span>
+                            @offer.AvailabilityText
+                        </span>
+                        <a asp-action="Details" asp-route-id="@offer.DonationID" class="btn btn-crs-primary btn-sm">
+                            View Details <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else if (!string.IsNullOrEmpty(Model.SearchTerm) || !string.IsNullOrEmpty(Model.ItemTypeFilter) || !string.IsNullOrEmpty(Model.StatusFilter))
+{
+    <div class="no-results mb-5">
+        <i class="bi bi-search"></i>
+        <h4>No offers match your filters</h4>
+        <p>Try adjusting your search criteria or filters to find available donations.</p>
+        <a asp-action="Index" class="btn btn-crs-outline mt-3">Clear Filters</a>
+    </div>
+}
+
+<!-- Coming Soon Section -->
+@if (Model.PendingOffers.Any() && string.IsNullOrEmpty(Model.StatusFilter))
+{
+    <div class="section-header">
+        <h2 class="section-title">
+            <i class="bi bi-clock text-warning me-2"></i>Coming Soon
+        </h2>
+        <span class="text-muted">@Model.PendingOffers.Count offers pending approval</span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        @foreach (var offer in Model.PendingOffers.Take(4))
+        {
+            <div class="col">
+                <div class="offer-card unavailable">
+                    <span class="handoff-badge">
+                        <i class="bi bi-clock me-1"></i>
+                        Pending
+                    </span>
+                    <div class="offer-image" style="opacity: 0.6;">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <h3 class="offer-title">@offer.DonationDescription</h3>
+                    <div class="offer-donor">
+                        <i class="bi bi-person-circle me-1"></i>From: @offer.DisplayName
+                    </div>
+                    <div class="offer-description">
+                        This donation is pending review. Check back soon!
+                    </div>
+                    <div class="offer-items">
+                        <i class="bi bi-box-seam me-1"></i>
+                        @offer.OfferLines.Count item type(s)
+                    </div>
+                    <div class="offer-footer">
+                        <span class="availability-badge bg-secondary text-white">
+                            <span class="status-indicator status-unavailable"></span>
+                            Pending Review
+                        </span>
+                        <button class="btn btn-outline-secondary btn-sm" disabled>
+                            Not Available
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (!Model.AvailableOffers.Any() && !Model.PendingOffers.Any())
+{
+    <div class="no-results">
+        <i class="bi bi-inbox"></i>
+        <h4>No Donation Offers Available</h4>
+        <p>There are currently no donation offers available. Please check back later!</p>
+    </div>
+}

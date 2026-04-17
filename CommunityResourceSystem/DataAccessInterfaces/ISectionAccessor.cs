@@ -4,14 +4,15 @@ using DataDomain;
 namespace DataAccessInterfaces
 {
     /// <summary>
-    /// <Summary>
     /// Creator: Abraham Kidane
     /// Created: 02/04/2026
     /// Summary: Defines the contract for section data access operations, including inserting, updating, and retrieving section records.
     /// Last Updated By: Abraham Kidane
     /// Last Updated: 03/25/2026
     /// What Was Changed: Added SelectFirstValidCourseId for section creation support.
-    /// </Summary>
+    /// Last Updated By: Celeste Brammer
+    /// Last Updated: 04/08/2026
+    /// What Was Changed: Added SelectSectionByID and DeactivateSectionByID
     /// </summary>
     public interface ISectionAccessor
     {
@@ -64,5 +65,29 @@ namespace DataAccessInterfaces
         /// </Summary>
         /// </summary>
         int SelectFirstValidCourseId();
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Returns a SectionRequest with data based on the given Section ID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="id">The id of the section</param>
+        /// <returns>A SectionRequest object containing Section data</returns>
+        SectionRequest SelectSectionByID(string id);
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Deactivates a section with the given id, returning the number of rows affected
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="id">The id of the section</param>
+        /// <returns>The number of rows affected</returns>
+        int DeactivateSectionByID(string id);
     }
 }

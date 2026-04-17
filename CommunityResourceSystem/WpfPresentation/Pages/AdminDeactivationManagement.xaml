@@ -1,0 +1,96 @@
+<Page x:Class="WpfPresentation.Pages.AdminDeactivationManagement"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="Admin - Donation Deactivation Management"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20">
+            <TextBlock Text="Donation Deactivation Management" 
+                       FontSize="24" 
+                       FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Pending Requests -->
+        <Border Grid.Row="1" BorderBrush="Gray" Padding="15" Margin="0,0,10,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Pending Requests List -->
+                <ListView Grid.Column="0" x:Name="PendingRequestsList" 
+                          ItemsSource="{Binding PendingRequests}"
+                          SelectionMode="Single">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Request ID" DisplayMemberBinding="DeactivationRequestID" Width="120"/>
+                            <GridViewColumn Header="Donation ID" DisplayMemberBinding="DonationID" Width="100"/>
+                            <GridViewColumn Header="User" DisplayMemberBinding="UserEmail" Width="150"/>
+                            <GridViewColumn Header="Request Date" DisplayMemberBinding="RequestDate" Width="120"/>
+                            <GridViewColumn Header="Reason" DisplayMemberBinding="RequestReason" Width="200"/>
+                            <GridViewColumn Header="Status" DisplayMemberBinding="Status" Width="100"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <!-- Action Buttons -->
+                <StackPanel Grid.Column="1" Orientation="Vertical" Margin="10">
+                    <Button x:Name="ApproveButton" 
+                            Content="Approve" 
+                            Width="100" 
+                            Height="35" 
+                            Margin="0,0,0,10"
+                            Click="ApproveButton_Click"
+                            Background="#4CAF50"
+                            Foreground="White"
+                            FontWeight="Bold"/>
+                    
+                    <Button x:Name="RejectButton" 
+                            Content="Reject" 
+                            Width="100" 
+                            Height="35" 
+                            Margin="0,5,0,10"
+                            Click="RejectButton_Click"
+                            Background="#F44336"
+                            Foreground="White"
+                            FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" Padding="10" Background="#F0F0F0">
+            <TextBlock x:Name="StatusText" 
+                       Text="Ready" 
+                       FontSize="14" 
+                       Foreground="#333333"/>
+        </Border>
+    </Grid>
+
+    <Page.Triggers>
+        <!-- Enable/disable buttons based on selection -->
+        <DataTrigger Binding="{Binding ElementName=PendingRequestsList, Path=SelectedItems.Count}" Value="0">
+            <Setter TargetName="ApproveButton" Property="Button.IsEnabled" Value="False"/>
+            <Setter TargetName="RejectButton" Property="Button.IsEnabled" Value="False"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding ElementName=PendingRequestsList, Path=SelectedItems.Count}" Value="1">
+            <Setter TargetName="ApproveButton" Property="Button.IsEnabled" Value="True"/>
+            <Setter TargetName="RejectButton" Property="Button.IsEnabled" Value="True"/>
+        </DataTrigger>
+    </Page.Triggers>
+</Page>

@@ -1,0 +1,182 @@
+<Page x:Class="WpfPresentation.Pages.pgViewDropOffAppointments"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="900"
+      Title="My Drop-off Appointments" Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <!-- Status Colors -->
+        <SolidColorBrush x:Key="AvailableBrush" Color="#27AE60"/>
+        <SolidColorBrush x:Key="BookedBrush" Color="#4A90A4"/>
+        <SolidColorBrush x:Key="CompletedBrush" Color="#3498DB"/>
+        <SolidColorBrush x:Key="CancelledBrush" Color="#C0392B"/>
+        
+        <!-- Action Button Style -->
+        <Style x:Key="ActionBtn" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D5D8DC"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="1" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#F0F4F8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="25,18">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#4A90A4" Offset="0"/>
+                    <GradientStop Color="#3A7A94" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel>
+                <TextBlock Text="📅 My Drop-off Appointments" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Overview of your scheduled donation drop-off times" 
+                           FontSize="12" Foreground="#D0EBF3" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Search/Filters (Optional, simplified for now) -->
+        <Border Grid.Row="1" Background="White" Margin="20,15,20,0" CornerRadius="10,10,0,0" Padding="15,10">
+             <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Filter by Status:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
+                <ComboBox x:Name="cmbStatusFilter" Width="150" Padding="5,2" SelectionChanged="cmbStatusFilter_SelectionChanged">
+                    <ComboBoxItem Content="All" IsSelected="True"/>
+                    <ComboBoxItem Content="Booked"/>
+                    <ComboBoxItem Content="Available"/>
+                    <ComboBoxItem Content="Completed"/>
+                    <ComboBoxItem Content="Cancelled"/>
+                </ComboBox>
+                <Button x:Name="btnRefresh" Content="↻ Refresh" Margin="20,0,0,0" Click="btnRefresh_Click" Padding="15,4"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Appointments List -->
+        <Border Grid.Row="2" Background="White" Margin="20,0,20,20" CornerRadius="0,0,10,10">
+            <DataGrid x:Name="dgAppointments" AutoGenerateColumns="False" CanUserAddRows="False"
+                      IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                      RowHeaderWidth="0" GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="#F0F0F0" SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Drop-off Date" Binding="{Binding DropOffDate, StringFormat=d}" Width="150">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="10,0"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <DataGridTemplateColumn Header="Time Window" Width="180">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+                                    <TextBlock Text="{Binding DropOffStartTime, StringFormat=\{0:hh\\:mm\}}"/>
+                                    <TextBlock Text=" - "/>
+                                    <TextBlock Text="{Binding DropOffEndTime, StringFormat=\{0:hh\\:mm\}}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="Donation ID" Binding="{Binding DonationID}" Width="120">
+                         <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="10,0"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTemplateColumn Header="Status" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="4" Padding="8,2" HorizontalAlignment="Left" Margin="10,0" VerticalAlignment="Center">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="Booked">
+                                                    <Setter Property="Background" Value="#EBF5FB"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Available">
+                                                    <Setter Property="Background" Value="#EAFAF1"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                    <Setter Property="Background" Value="#E8F8FF"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                                                    <Setter Property="Background" Value="#FDEDEC"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding Status}" FontWeight="Bold">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Booked">
+                                                        <Setter Property="Foreground" Value="{StaticResource BookedBrush}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Available">
+                                                        <Setter Property="Foreground" Value="{StaticResource AvailableBrush}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                                        <Setter Property="Foreground" Value="{StaticResource CompletedBrush}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                                                        <Setter Property="Foreground" Value="{StaticResource CancelledBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*">
+                         <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Margin" Value="10,0"/>
+                                <Setter Property="TextWrapping" Value="NoWrap"/>
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTemplateColumn Header="Actions" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Cancel" Style="{StaticResource ActionBtn}" Click="btnCancelAppointment_Click" Tag="{Binding}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

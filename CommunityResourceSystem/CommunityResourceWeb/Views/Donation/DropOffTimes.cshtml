@@ -1,0 +1,158 @@
+@model IEnumerable<DataDomain.DonationDropOffTime>
+@{
+    ViewData["Title"] = "My Drop-off Appointments";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">My Drop-off Appointments</h1>
+        <p class="page-subtitle">View and manage your scheduled donation drop-off times.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-crs-outline">
+            <i class="bi bi-arrow-left me-1"></i> Back to Donations
+        </a>
+    </div>
+</div>
+
+<div class="crs-card shadow-sm border-0 overflow-hidden" style="background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px);">
+    <div class="crs-card-header bg-white border-bottom-0 pt-4 px-4">
+        <h5 class="mb-0 fw-bold text-primary">Scheduled Times</h5>
+    </div>
+    <div class="crs-card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead style="background: rgba(74, 144, 164, 0.05);">
+                    <tr>
+                        <th class="ps-4 py-3 text-uppercase small fw-bold text-muted">Date & Time</th>
+                        <th class="py-3 text-uppercase small fw-bold text-muted">Donation ID</th>
+                        <th class="py-3 text-uppercase small fw-bold text-muted">Status</th>
+                        <th class="py-3 text-uppercase small fw-bold text-muted">Notes</th>
+                        <th class="text-end pe-4 py-3 text-uppercase small fw-bold text-muted">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr class="transition-all hover-bg-light">
+                                <td class="ps-4 py-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="date-badge me-3 text-center p-2 rounded-3 bg-crs-accent" style="min-width: 60px;">
+                                            <div class="small fw-bold text-uppercase" style="font-size: 0.7rem;">@item.DropOffDate.ToString("MMM")</div>
+                                            <div class="h5 mb-0 fw-bold text-primary">@item.DropOffDate.Day</div>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark">@item.DropOffDate.ToLongDateString()</div>
+                                            <div class="text-muted small">
+                                                <i class="bi bi-clock me-1"></i>
+                                                @DateTime.Today.Add(item.DropOffStartTime).ToShortTimeString() - @DateTime.Today.Add(item.DropOffEndTime).ToShortTimeString()
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4">
+                                    @if (!string.IsNullOrEmpty(item.DonationID))
+                                    {
+                                        <a asp-action="Details" asp-route-id="@item.DonationID" class="badge bg-light text-primary text-decoration-none p-2 border border-primary border-opacity-10">
+                                            <i class="bi bi-hash me-1"></i>@item.DonationID
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted italic small">No Donation Linked</span>
+                                    }
+                                </td>
+                                <td class="py-4">
+                                    @{
+                                        var statusClass = item.Status switch
+                                        {
+                                            "Available" => "bg-success text-white",
+                                            "Booked" => "bg-primary text-white",
+                                            "Completed" => "bg-info text-white",
+                                            "Cancelled" => "bg-danger text-white",
+                                            _ => "bg-secondary text-white"
+                                        };
+                                        var statusIcon = item.Status switch
+                                        {
+                                            "Available" => "bi-check-circle",
+                                            "Booked" => "bi-calendar-check",
+                                            "Completed" => "bi-check2-all",
+                                            "Cancelled" => "bi-x-circle",
+                                            _ => "bi-question-circle"
+                                        };
+                                    }
+                                    <span class="badge rounded-pill @statusClass px-3 py-2">
+                                        <i class="bi @statusIcon me-1"></i> @item.Status
+                                    </span>
+                                </td>
+                                <td class="py-4 text-muted small" style="max-width: 250px;">
+                                    <div class="text-truncate" title="@item.Notes">
+                                        @(string.IsNullOrEmpty(item.Notes) ? "---" : item.Notes)
+                                    </div>
+                                </td>
+                                <td class="text-end pe-4 py-4">
+                                    @if (item.Status != "Cancelled" && item.Status != "Completed")
+                                    {
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-light border-0" data-bs-toggle="dropdown" style="background: rgba(0,0,0,0.03);">
+                                                <i class="bi bi-three-dots-vertical"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                                @if (!string.IsNullOrEmpty(item.DonationID))
+                                                {
+                                                    <li>
+                                                        <a class="dropdown-item py-2" asp-action="Details" asp-route-id="@item.DonationID">
+                                                            <i class="bi bi-eye me-2 text-primary"></i> View Donation
+                                                        </a>
+                                                    </li>
+                                                }
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li>
+                                                    <a class="dropdown-item py-2 text-danger" href="#">
+                                                        <i class="bi bi-calendar-x me-2"></i> Cancel Appointment
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="py-5 text-center text-muted">
+                                <div class="opacity-25 mb-3">
+                                    <i class="bi bi-calendar-range" style="font-size: 4rem;"></i>
+                                </div>
+                                <h5 class="fw-bold">No appointments found</h5>
+                                <p class="mb-4">You haven't scheduled any drop-off times yet.</p>
+                                <a asp-action="Create" class="btn btn-crs-primary">
+                                    Schedule a Drop-off
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-crs-accent {
+        background-color: rgba(74, 144, 164, 0.1);
+    }
+    .hover-bg-light:hover {
+        background-color: rgba(74, 144, 164, 0.02);
+    }
+    .transition-all {
+        transition: all 0.2s ease-in-out;
+    }
+    .italic {
+        font-style: italic;
+    }
+</style>

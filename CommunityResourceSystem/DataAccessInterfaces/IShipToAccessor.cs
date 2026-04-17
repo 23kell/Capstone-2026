@@ -49,7 +49,7 @@ namespace DataAccessInterfaces
          Last Updated: 3/11/2026
          What Was Changed: Initial Creation
          */
-        List<ShipTo> SelectAllActiveShipToLogs(UserVM userID);
+        List<ShipTo> SelectAllActiveShipToLogs(string userID);
 
         /*                                                                
          <Summary>                                                         
@@ -62,6 +62,16 @@ namespace DataAccessInterfaces
          */
         public int UpdateShipToLog(ShipTo selectedShipToLog, ShipTo newShipToLog);
 
+        /*                                                                
+            <Summary>                                                         
+            Creator: Camren Munn
+            Created: 4/16/2026
+            Summary: This method defines the method for getting a ship to log by its ID
+            Last Updated By: Camren Munn
+            Last Updated: 4/16/2026
+            What Was Changed: Initial Creation
+            */
+        public ShipTo SelectShipToByID(int shipToID);
 
     }
 }

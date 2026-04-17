@@ -1,4 +1,4 @@
-﻿// Creator:        Edward McKeown
+// Creator:        Edward McKeown
 // Created:        03/09/2026
 // Summary:        Application entry point for the CRS ASP.NET Core MVC web application.
 //                 Configures cookie-based authentication using the CRS UserManager/UserAccessor
@@ -70,7 +70,6 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IMeetingManager, MeetingManager>();
             builder.Services.AddScoped<ISponsorManager, SponsorManager>();
             builder.Services.AddScoped<IReferralManager, ReferralManager>();
-            builder.Services.AddScoped<IRoleManager, RoleManager>();
             builder.Services.AddScoped<IAnnouncementSubscriptionManager, AnnouncementSubscriptionManager>();
             builder.Services.AddScoped<IResourceUpdateManager, ResourceUpdateManager>();
             builder.Services.AddScoped<IEventManager, EventManager>();
@@ -79,7 +78,15 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IShipperManager, ShipperManager>();
             builder.Services.AddScoped<IUserSettingsManager, UserSettingsManager>();
             builder.Services.AddScoped<IItemManager, ItemManager>();
+            builder.Services.AddScoped<IDonationManager, DonationManager>();
+            builder.Services.AddScoped<IRestrictedUserManager, RestrictedUserManager>();
+            builder.Services.AddScoped<IReceivingRecordManager, ReceivingRecordManager>();
+            builder.Services.AddScoped<IDonationCheckInManager, DonationCheckInManager>();
+            builder.Services.AddScoped<INotificationManager, NotificationManager>();
             builder.Services.AddScoped<IBatchManager, BatchManager>();
+            builder.Services.AddScoped<IDonationDropOffTimeManager, DonationDropOffTimeManager>();
+            builder.Services.AddScoped<IShipToManager, ShipToManager>();
+            builder.Services.AddScoped<IWasteLogManager, WasteLogManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();

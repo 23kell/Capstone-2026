@@ -27,7 +27,7 @@ namespace LogicLayerInterfaces
         Last Updated: 3/11/2026
         What Was Changed: Initial Creation
         */
-        int CreateShipToLog(string userID, string streetAddress, string city, string state, string zip, string notes);
+        int CreateShipToLog(string userID, string streetAddress, string city, string state, string zip, string? notes);
 
         /*                                                                
         <Summary>                                                         
@@ -49,7 +49,7 @@ namespace LogicLayerInterfaces
         Last Updated: 3/11/2026
         What Was Changed: Initial Creation
         */
-        List<ShipTo> GetAllActiveShipToLogs(UserVM userID);
+        List<ShipTo> GetAllActiveShipToLogs(string userID);
 
         /*                                                                
         <Summary>                                                         
@@ -62,6 +62,16 @@ namespace LogicLayerInterfaces
         */
         public int UpdateShipToLog(ShipTo selectedShipToLog, ShipTo newShipToLog);
 
+        /*                                                                
+       <Summary>                                                         
+       Creator: Camren Munn
+       Created: 4/16/2026
+       Summary: This method defines the logic involved in the retrieval of a ship to log by its ID
+       Last Updated By: Camren Munn
+       Last Updated: 4/16/2026
+       What Was Changed: Initial Creation
+       */
+        public ShipTo GetShipToByiD(int shipToID);
 
     }
 }

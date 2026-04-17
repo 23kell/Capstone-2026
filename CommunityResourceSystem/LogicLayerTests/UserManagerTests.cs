@@ -22,6 +22,9 @@ namespace LogicLayerTests
     /// Last updated by: Gabriel Dilloon
     /// Last updated: 02/20/2026
     /// Changes: Added Select User and Select users tests
+    /// Last updated by: Celeste Brammer
+    /// Last updated: 04/13/2026
+    /// Changes: Removed IsValidStreetAddress tests due to the method's removal
     /// </summary>
     [TestClass]
     public sealed class UserManagerTests
@@ -643,78 +646,6 @@ namespace LogicLayerTests
             const string input = "12345678";
             bool expected = false;
             bool actual = _manager.IsValidZipCode(input);
-            Assert.AreEqual(expected, actual);
-        }
-
-        ///<summary>
-        /// Creator: Celeste Brammer
-        /// Created: 02/11/2026
-        /// Summary: Tests that IsValidStreetAddress returns
-        ///          true with a valid street pattern "101 Test Lane"
-        /// Last updated by: Celeste Brammer
-        /// Last updated: 02/11/2026
-        /// Changes: Initial creation
-        /// </summary>
-        [TestMethod]
-        public void TestIsValidStreetAddressReturnsTrueWithValidPattern()
-        {
-            const string input = "101 Test Lane";
-            bool expected = true;
-            bool actual = _manager.IsValidStreetAddress(input);
-            Assert.AreEqual(expected, actual);
-        }
-
-        ///<summary>
-        /// Creator: Celeste Brammer
-        /// Created: 02/11/2026
-        /// Summary: Tests that IsValidStreetAddress returns
-        ///          false with numbers in the wrong spot "Invalid 101 Pattern"
-        /// Last updated by: Celeste Brammer
-        /// Last updated: 02/11/2026
-        /// Changes: Initial creation
-        /// </summary>
-        [TestMethod]
-        public void TestIsValidStreetAddressReturnsFalseWithoutLeadingNumbers()
-        {
-            const string input = "Invalid 101 Pattern";
-            bool expected = false;
-            bool actual = _manager.IsValidStreetAddress(input);
-            Assert.AreEqual(expected, actual);
-        }
-
-        ///<summary>
-        /// Creator: Celeste Brammer
-        /// Created: 02/11/2026
-        /// Summary: Tests that IsValidStreetAddress returns
-        ///          false when given empty string
-        /// Last updated by: Celeste Brammer
-        /// Last updated: 02/11/2026
-        /// Changes: Initial creation
-        /// </summary>
-        [TestMethod]
-        public void TestIsValidStreetAddressReturnsFalseWithEmptyString()
-        {
-            const string input = "";
-            bool expected = false;
-            bool actual = _manager.IsValidStreetAddress(input);
-            Assert.AreEqual(expected, actual);
-        }
-
-        ///<summary>
-        /// Creator: Celeste Brammer
-        /// Created: 02/11/2026
-        /// Summary: Tests that IsValidStreetAddress returns
-        ///          false with an input of keyboard mashing
-        /// Last updated by: Celeste Brammer
-        /// Last updated: 02/11/2026
-        /// Changes: Initial creation
-        /// </summary>
-        [TestMethod]
-        public void TestIsValidStreetAddressReturnsFalseWithGibberish()
-        {
-            const string input = "hiyuyhcvbjlikfjdcfjhjydhsxdg";
-            bool expected = false;
-            bool actual = _manager.IsValidStreetAddress(input);
             Assert.AreEqual(expected, actual);
         }
 

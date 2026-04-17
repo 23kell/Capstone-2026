@@ -1,0 +1,284 @@
+<!--
+    Creator:    Yahya Halim
+    Created:    04/15/2026
+    Summary:    Form for users to request a donation offer. Collects quantity,
+                pickup date, contact information, and additional notes.
+    Last Updated By:    Yahya Halim
+    Last Updated:       04/15/2026
+    What Was Changed:   Initial Creation - UC-ADO-01 WPF Request Donation Offer
+-->
+<Page x:Class="WpfPresentation.Pages.pgRequestDonationOffer"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="650" d:DesignWidth="900"
+      Title="Request Donation Offer">
+
+    <Page.Resources>
+        <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#4A90A4" Offset="0"/>
+            <GradientStop Color="#3A7A94" Offset="1"/>
+        </LinearGradientBrush>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#4A90A4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="30,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3A7A94"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#F7F9FA"/>
+            <Setter Property="Foreground" Value="#5A6C7D"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="BorderBrush" Value="#D5D8DC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E4E7EB"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="FormLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#2C3E50"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="FormInput" TargetType="Control">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="BorderBrush" Value="#D5D8DC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#F0F4F8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderGradient}" Padding="30,20">
+            <StackPanel>
+                <TextBlock Text="🛒 Request Donation Offer" FontSize="26" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Complete the form below to request items from this donation" 
+                           FontSize="13" Foreground="#D5EEF5" Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="300"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Form -->
+                <Border Grid.Column="0" Background="White" BorderBrush="#E0E6ED" BorderThickness="1" 
+                        CornerRadius="12" Padding="30" Margin="0,0,20,0">
+                    <StackPanel>
+                        <TextBlock Text="Your Request Details" FontSize="18" FontWeight="SemiBold" 
+                                   Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+                        <!-- Quantity -->
+                        <TextBlock Text="Quantity Needed *" Style="{StaticResource FormLabel}"/>
+                        <Border Background="#F7F9FA" CornerRadius="8" Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="🔢" FontSize="18" Margin="12,0" VerticalAlignment="Center"/>
+                                <TextBox x:Name="txtQuantity" Grid.Column="1" BorderThickness="0" Background="Transparent"
+                                         FontSize="14" Padding="10" Text="1" PreviewTextInput="NumberValidation"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="txtQtyHint" FontSize="11" Foreground="#7F8C8D" Margin="0,-10,0,15"/>
+
+                        <!-- Pickup Date -->
+                        <TextBlock Text="Preferred Pickup Date *" Style="{StaticResource FormLabel}"/>
+                        <Border Background="#F7F9FA" CornerRadius="8" Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="📅" FontSize="18" Margin="12,0" VerticalAlignment="Center"/>
+                                <DatePicker x:Name="dpPickupDate" Grid.Column="1" BorderThickness="0" 
+                                            Background="Transparent" FontSize="14" Padding="10"
+                                            SelectedDateChanged="dpPickupDate_SelectedDateChanged"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock FontSize="11" Foreground="#7F8C8D" Margin="0,-10,0,15" 
+                                   Text="Select a date at least 1 day from today"/>
+
+                        <!-- Handoff Type -->
+                        <TextBlock Text="Handoff Preference" Style="{StaticResource FormLabel}"/>
+                        <Border Background="#F7F9FA" CornerRadius="8" Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="🚚" FontSize="18" Margin="12,0" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="cmbHandoff" Grid.Column="1" BorderThickness="0" 
+                                          Background="Transparent" FontSize="14" Padding="10">
+                                    <ComboBoxItem Content="I'll pick up the items" IsSelected="True"/>
+                                    <ComboBoxItem Content="Please deliver (if available)"/>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+
+                        <!-- Contact Phone -->
+                        <TextBlock Text="Contact Phone" Style="{StaticResource FormLabel}"/>
+                        <Border Background="#F7F9FA" CornerRadius="8" Margin="0,0,0,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="📞" FontSize="18" Margin="12,0" VerticalAlignment="Center"/>
+                                <TextBox x:Name="txtPhone" Grid.Column="1" BorderThickness="0" Background="Transparent"
+                                         FontSize="14" Padding="10" Text="{Binding User.Phone}"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock FontSize="11" Foreground="#7F8C8D" Margin="0,-10,0,15" 
+                                   Text="We'll use this to coordinate pickup arrangements"/>
+
+                        <!-- Notes -->
+                        <TextBlock Text="Additional Notes" Style="{StaticResource FormLabel}"/>
+                        <Border Background="#F7F9FA" CornerRadius="8" Margin="0,0,0,15">
+                            <TextBox x:Name="txtNotes" BorderThickness="0" Background="Transparent"
+                                     FontSize="14" Padding="12" TextWrapping="Wrap" AcceptsReturn="True"
+                                     Height="80" VerticalScrollBarVisibility="Auto"/>
+                        </Border>
+                        <TextBlock FontSize="11" Foreground="#7F8C8D" Margin="0,-10,0,20" 
+                                   Text="Optional: Special requirements, preferred time, accessibility needs..."/>
+
+                        <!-- Buttons -->
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="btnSubmit" Content="✓ Submit Request" Style="{StaticResource PrimaryButton}" 
+                                    Click="btnSubmit_Click" Margin="0,0,10,0"/>
+                            <Button Content="← Cancel" Style="{StaticResource SecondaryButton}" 
+                                    Click="btnCancel_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Summary -->
+                <Border Grid.Column="1" Background="#F8F9FA" BorderBrush="#E0E6ED" BorderThickness="1" 
+                        CornerRadius="12" Padding="20" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="📋 Request Summary" FontSize="16" FontWeight="SemiBold" 
+                                   Foreground="#2C3E50" Margin="0,0,0,15"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Donation" FontSize="12" Foreground="#7F8C8D" Grid.Column="0"/>
+                            <TextBlock x:Name="txtSummaryDonation" FontSize="12" FontWeight="SemiBold" 
+                                       Foreground="#2C3E50" Grid.Column="1" TextTrimming="CharacterEllipsis"/>
+                        </Grid>
+                        <Separator Margin="0,10"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="From" FontSize="12" Foreground="#7F8C8D" Grid.Column="0"/>
+                            <TextBlock x:Name="txtSummaryDonor" FontSize="12" FontWeight="SemiBold" 
+                                       Foreground="#2C3E50" Grid.Column="1"/>
+                        </Grid>
+                        <Separator Margin="0,10"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Item Types" FontSize="12" Foreground="#7F8C8D" Grid.Column="0"/>
+                            <TextBlock x:Name="txtSummaryTypes" FontSize="12" FontWeight="SemiBold" 
+                                       Foreground="#2C3E50" Grid.Column="1"/>
+                        </Grid>
+                        <Separator Margin="0,10"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Available" FontSize="12" Foreground="#7F8C8D" Grid.Column="0"/>
+                            <TextBlock x:Name="txtSummaryAvailable" FontSize="12" FontWeight="SemiBold" 
+                                       Foreground="#2C3E50" Grid.Column="1"/>
+                        </Grid>
+                        <Separator Margin="0,10"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Your Cost" FontSize="12" Foreground="#7F8C8D" Grid.Column="0"/>
+                            <TextBlock Text="FREE" FontSize="14" FontWeight="Bold" 
+                                       Foreground="#28A745" Grid.Column="1"/>
+                        </Grid>
+
+                        <!-- Availability Notice -->
+                        <Border x:Name="borderAvailability" Background="#D4EDDA" BorderBrush="#28A745" 
+                                BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,20,0,0">
+                            <StackPanel>
+                                <TextBlock x:Name="txtAvailabilityIcon" Text="✓" FontSize="16" 
+                                           Foreground="#28A745" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="txtAvailabilityMessage" FontSize="12" 
+                                           Foreground="#155724" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

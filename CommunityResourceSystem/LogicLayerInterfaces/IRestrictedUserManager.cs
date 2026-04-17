@@ -14,6 +14,7 @@ namespace LogicLayerInterfaces
     /// Last Updated By: Yahya Halim
     /// Last Updated: 02/08/2026
     /// What Was Changed: Enhanced documentation for all methods.
+    
     /// </summary>
     public interface IRestrictedUserManager
     {
@@ -24,7 +25,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="restrictedUser">The restricted user object containing ban details</param>
         /// <returns>The ID of the newly created restriction record</returns>
         int BanUser(RestrictedUser restrictedUser);
@@ -36,7 +38,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="restrictedUserID">The ID of the restriction to retrieve</param>
         /// <returns>The restricted user object with details, or null if not found</returns>
         RestrictedUser? GetRestrictionDetails(int restrictedUserID);
@@ -48,7 +51,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to retrieve restrictions for</param>
         /// <returns>A list of all restrictions for the specified user</returns>
         List<RestrictedUser> GetUserRestrictions(string userID);
@@ -60,7 +64,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="oldRestrictedUser">The original restricted user object before changes</param>
         /// <param name="newRestrictedUser">The updated restricted user object with new information</param>
         /// <returns>True if the update was successful, false otherwise</returns>
@@ -73,7 +78,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="restrictedUserID">The ID of the restriction to lift/remove</param>
         /// <returns>True if the lift operation was successful, false otherwise</returns>
         bool LiftRestriction(int restrictedUserID);
@@ -85,7 +91,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to retrieve active restrictions for</param>
         /// <returns>A list of active restrictions for the specified user</returns>
         List<RestrictedUser> GetActiveRestrictions(string userID);
@@ -97,7 +104,8 @@ namespace LogicLayerInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to check</param>
         /// <returns>True if the user has active restrictions, false otherwise</returns>
         bool IsUserRestricted(string userID);
@@ -105,8 +113,17 @@ namespace LogicLayerInterfaces
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
+        
+    /// </summary>
+        /// <returns>List of all restriction records</returns>
+        List<RestrictedUser> GetAllRestrictions();
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 02/12/2026
         /// Summary: Retrieves all active users for ban management dropdown.
-        /// </summary>
+        
+    /// </summary>
         /// <returns>List of active users available for ban management</returns>
         List<User> GetUsersForBan();
     }

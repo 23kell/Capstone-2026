@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -256,48 +256,36 @@ namespace DataAccessLayer
         /// <summary>
         /// Creator: Cooper Wilson
         /// Created: 03/05/2026
-        /// Summary: Selects a donation request by its id including
-        ///          the donation request lines and pickup delivery details
-        /// Last Updated By: Cooper Wilson
-        /// Last Updated: 03/05/2026
-        /// What Was Changed: Initial Creation
+        /// Summary: Selects a donation request by its id using existing stored procedure
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/13/2026
+        /// What Was Changed: Updated to use sp_select_donation_request_by_id from ViewRequestStatus.sql
         /// </summary>
         public DonationRequest SelectDonationRequestByID(int donationRequestID)
         {
-            DonationRequest request = new DonationRequest();
+            DonationRequest donationRequest = null;
 
             var conn = DBConnection.GetConnection();
-
-            var cmdText = "sp_select_donation_request_by_donationrequestid";
-
+            var cmdText = "sp_select_donation_request_by_id";
             var cmd = new SqlCommand(cmdText, conn);
-
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
-
-            cmd.Parameters.AddWithValue("DonationRequestID", donationRequestID);
+            cmd.Parameters.AddWithValue("@DonationRequestID", donationRequestID);
 
             try
             {
                 conn.Open();
-
                 var reader = cmd.ExecuteReader();
 
-                if (reader.HasRows)
+                if (reader.Read())
                 {
-                    while (reader.Read())
+                    donationRequest = new DonationRequest
                     {
-                        request.DonationRequestID = reader.GetInt32(0);
-                        request.UserID = reader.GetString(1);
-                        request.StreetAddress = reader.GetString(2);
-                        request.City = reader.GetString(3);
-                        request.State = reader.GetString(4);
-                        request.ZipCode = reader.GetString(5);
-                        request.StatusID = reader.GetString(6);
-                        request.PickupDeliveryDetailsID = reader.GetInt32(7);
-                        request.RequestDate = reader.GetDateTime(8);
-                        request.IsActive = reader.GetBoolean(9);
-                        request.RequestLines = SelectDonationRequestLines(reader.GetInt32(0));
-                    }
+                        DonationRequestID = (int)reader["DonationRequestID"],
+                        UserID = reader["UserID"].ToString(),
+                        StatusID = reader["StatusID"].ToString(),
+                        PickupDeliveryDetailsID = reader["PickupDeliveryDetailsID"] != DBNull.Value ? (int)reader["PickupDeliveryDetailsID"] : 0,
+                        RequestDate = (DateTime)reader["RequestDate"]
+                    };
                 }
             }
             catch (Exception ex)
@@ -310,7 +298,7 @@ namespace DataAccessLayer
                 conn.Close();
             }
 
-            return request;
+            return donationRequest;
         }
 
         /// <summary>
@@ -685,6 +673,102 @@ namespace DataAccessLayer
                 conn.Open();
 
                 // Execute the command and capture the results
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Retrieves all active donation requests that have expired based on days threshold
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        public List<ExpiredDonationRequestVM> SelectExpiredDonationRequests(int daysThreshold = 30)
+        {
+            List<ExpiredDonationRequestVM> expiredRequests = new List<ExpiredDonationRequestVM>();
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_expired_donation_requests";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DaysThreshold", daysThreshold);
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        expiredRequests.Add(new ExpiredDonationRequestVM
+                        {
+                            DonationRequestID = reader.GetInt32(reader.GetOrdinal("DonationRequestID")),
+                            UserID = reader.GetString(reader.GetOrdinal("UserID")),
+                            Email = reader.GetString(reader.GetOrdinal("Email")),
+                            GivenName = reader.GetString(reader.GetOrdinal("GivenName")),
+                            FamilyName = reader.GetString(reader.GetOrdinal("FamilyName")),
+                            StreetAddress = reader.GetString(reader.GetOrdinal("StreetAddress")),
+                            City = reader.GetString(reader.GetOrdinal("City")),
+                            State = reader.GetString(reader.GetOrdinal("State")),
+                            ZipCode = reader.GetString(reader.GetOrdinal("ZipCode")),
+                            StatusID = reader.GetString(reader.GetOrdinal("StatusID")),
+                            PickupDeliveryDetailsID = reader.GetInt32(reader.GetOrdinal("PickupDeliveryDetailsID")),
+                            RequestDate = reader.GetDateTime(reader.GetOrdinal("RequestDate")),
+                            IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive")),
+                            ItemsSummary = reader.IsDBNull(reader.GetOrdinal("ItemsSummary")) 
+                                ? "" 
+                                : reader.GetString(reader.GetOrdinal("ItemsSummary"))
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return expiredRequests;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Updates a donation request status to Expired
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        public int UpdateDonationRequestToExpired(int donationRequestID)
+        {
+            int rows = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_update_donation_request_to_expired";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DonationRequestID", donationRequestID);
+
+            try
+            {
+                conn.Open();
                 rows = cmd.ExecuteNonQuery();
             }
             catch (Exception ex)

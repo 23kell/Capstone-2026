@@ -1,0 +1,427 @@
+@*
+    Creator: Yahya Halim
+    Created: 04/15/2026
+    Summary: Detailed view of a specific donation offer with request functionality.
+    Last Updated By: Yahya Halim
+    Last Updated: 04/15/2026
+    What Was Changed: Initial Creation - UC-ADO-01 Donation Offers Details
+*@
+
+@model DonationOfferViewModel
+@{
+    ViewData["Title"] = "Donation Offer Details";
+}
+
+@section Styles {
+    <style>
+        .offer-header {
+            background: linear-gradient(135deg, var(--crs-primary) 0%, var(--crs-primary-dark) 100%);
+            border-radius: 16px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .offer-title {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .offer-meta {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .offer-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .offer-meta-item i {
+            font-size: 18px;
+        }
+
+        .availability-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .item-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .item-name {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--crs-dark);
+        }
+
+        .item-quantity {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--crs-primary);
+        }
+
+        .item-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--crs-border);
+        }
+
+        .item-detail {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--crs-muted);
+        }
+
+        .item-detail i {
+            color: var(--crs-primary);
+        }
+
+        .donor-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .donor-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .donor-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--crs-primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--crs-primary-dark);
+            font-size: 24px;
+        }
+
+        .donor-name {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--crs-dark);
+        }
+
+        .donor-type {
+            font-size: 13px;
+            color: var(--crs-muted);
+        }
+
+        .action-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 12px;
+            padding: 24px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .action-price {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--crs-border);
+        }
+
+        .price-free {
+            font-family: var(--font-heading);
+            font-size: 48px;
+            font-weight: 700;
+            color: #28a745;
+        }
+
+        .price-label {
+            font-size: 14px;
+            color: var(--crs-muted);
+        }
+
+        .btn-request {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .btn-back {
+            width: 100%;
+            padding: 12px;
+        }
+
+        .notes-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .notes-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--crs-dark);
+            margin-bottom: 8px;
+        }
+
+        .notes-content {
+            font-size: 14px;
+            color: var(--crs-body);
+            line-height: 1.6;
+        }
+
+        .unavailable-banner {
+            background: #dc3545;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .unavailable-banner i {
+            font-size: 24px;
+        }
+    </style>
+}
+
+<!-- Unavailable Banner -->
+@if (!Model.IsAvailable)
+{
+    <div class="unavailable-banner">
+        <i class="bi bi-x-circle-fill"></i>
+        <div>
+            <strong>This offer is no longer available</strong>
+            <p class="mb-0">@(Model.QuantityRemaining <= 0 ? "All items have been claimed." : $"Status: {Model.Status}")</p>
+        </div>
+    </div>
+}
+
+<!-- Offer Header -->
+<div class="offer-header">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div>
+            <h1 class="offer-title">@Model.DonationDescription</h1>
+            <div class="offer-meta">
+                <div class="offer-meta-item">
+                    <i class="bi bi-person-circle"></i>
+                    <span>From: @Model.DisplayName</span>
+                </div>
+                <div class="offer-meta-item">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>Donated: @Model.DonationDate.ToString("MMM d, yyyy")</span>
+                </div>
+                <div class="offer-meta-item">
+                    <i class="bi @(Model.HandoffType == "Drop-off" ? "bi-box-arrow-in-down" : "bi-truck")"></i>
+                    <span>@Model.HandoffType</span>
+                </div>
+            </div>
+        </div>
+        <span class="availability-large @Model.AvailabilityBadgeClass">
+            <span class="status-indicator @(Model.QuantityRemaining > 5 ? "status-available" : Model.QuantityRemaining > 0 ? "status-limited" : "status-unavailable")"></span>
+            @Model.AvailabilityText
+        </span>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Left Column: Items and Details -->
+    <div class="col-lg-8">
+        <h3 class="mb-4" style="font-family: var(--font-heading); font-weight: 600;">
+            <i class="bi bi-box-seam me-2 text-primary"></i>Items Included
+        </h3>
+
+        @foreach (var line in Model.OfferLines)
+        {
+            <div class="item-card">
+                <div class="item-header">
+                    <div>
+                        <div class="item-name">
+                            <i class="bi bi-gift me-2 text-primary"></i>@line.DisplayName
+                            @if (line.Perishable)
+                            {
+                                <span class="badge bg-warning text-dark ms-2">
+                                    <i class="bi bi-clock"></i> Perishable
+                                </span>
+                            }
+                            @if (line.IsFragile)
+                            {
+                                <span class="badge bg-info ms-2">
+                                    <i class="bi bi-exclamation-triangle"></i> Fragile
+                                </span>
+                            }
+                        </div>
+                        @if (!string.IsNullOrEmpty(line.ItemType))
+                        {
+                            <span class="badge bg-light text-dark border mt-2">@line.ItemType</span>
+                        }
+                    </div>
+                    <div class="text-end">
+                        <div class="item-quantity">@line.ItemQuantity</div>
+                        <small class="text-muted">available</small>
+                    </div>
+                </div>
+                <div class="item-details">
+                    @if (line.Weight.HasValue && line.Weight.Value > 0)
+                    {
+                        <div class="item-detail">
+                            <i class="bi bi-weight"></i>
+                            <span>@line.Weight.Value lbs each</span>
+                        </div>
+                    }
+                    <div class="item-detail">
+                        <i class="bi bi-check-circle"></i>
+                        <span>@(line.IsAvailable ? "Available" : "Out of Stock")</span>
+                    </div>
+                    <div class="item-detail">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Quality Checked</span>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.Notes))
+        {
+            <div class="notes-section">
+                <div class="notes-title">
+                    <i class="bi bi-info-circle me-2"></i>Additional Notes from Donor
+                </div>
+                <div class="notes-content">
+                    @Model.Notes
+                </div>
+            </div>
+        }
+
+        <!-- Donor Information -->
+        <h3 class="mb-4 mt-5" style="font-family: var(--font-heading); font-weight: 600;">
+            <i class="bi bi-shop me-2 text-primary"></i>About the Donor
+        </h3>
+        <div class="donor-card">
+            <div class="donor-header">
+                <div class="donor-avatar">
+                    <i class="bi bi-person"></i>
+                </div>
+                <div>
+                    <div class="donor-name">@Model.DisplayName</div>
+                    <div class="donor-type">@Model.ProviderName</div>
+                </div>
+            </div>
+            <div class="text-muted" style="font-size: 14px;">
+                <p>This donor has generously contributed items to help those in need. 
+                All donations are reviewed and approved by our team before being made available.</p>
+                @if (Model.HandoffType == "Drop-off")
+                {
+                    <p><i class="bi bi-info-circle me-2 text-primary"></i>This is a drop-off donation. Items are ready for pickup at our location.</p>
+                }
+                else
+                {
+                    <p><i class="bi bi-info-circle me-2 text-primary"></i>This is a pickup donation. Arrangements will be made for item collection.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Action Card -->
+    <div class="col-lg-4">
+        <div class="action-card">
+            <div class="action-price">
+                <div class="price-free">FREE</div>
+                <div class="price-label">No cost - Community Support</div>
+            </div>
+
+            @if (Model.IsAvailable)
+            {
+                <a asp-action="RequestOffer" asp-route-id="@Model.DonationID" class="btn btn-crs-primary btn-request">
+                    <i class="bi bi-cart-plus me-2"></i>Request This Offer
+                </a>
+                <p class="text-center text-muted mb-0" style="font-size: 13px;">
+                    <i class="bi bi-shield-check me-1"></i>Your request will be reviewed
+                </p>
+            }
+            else
+            {
+                <button class="btn btn-secondary btn-request" disabled>
+                    <i class="bi bi-x-circle me-2"></i>Not Available
+                </button>
+                @if (Model.QuantityRemaining <= 0)
+                {
+                    <p class="text-center text-muted mb-0" style="font-size: 13px;">
+                        All items have been claimed
+                    </p>
+                }
+                else
+                {
+                    <p class="text-center text-muted mb-0" style="font-size: 13px;">
+                        This offer is @Model.Status.ToLower()
+                    </p>
+                }
+            }
+
+            <hr class="my-4">
+
+            <a asp-action="Index" class="btn btn-outline-secondary btn-back">
+                <i class="bi bi-arrow-left me-2"></i>Back to Offers
+            </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-body">
+                <h6 class="card-title" style="font-family: var(--font-heading);">
+                    <i class="bi bi-graph-up me-2 text-primary"></i>Offer Stats
+                </h6>
+                <div class="d-flex justify-content-between mt-3">
+                    <div class="text-center">
+                        <div class="h4 mb-1">@Model.OfferLines.Count</div>
+                        <small class="text-muted">Item Types</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="h4 mb-1">@Model.TotalQuantityAvailable</div>
+                        <small class="text-muted">Total Items</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="h4 mb-1">@Model.QuantityRemaining</div>
+                        <small class="text-muted">Remaining</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

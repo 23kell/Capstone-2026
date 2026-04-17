@@ -77,5 +77,17 @@ namespace LogicLayerInterfaces
         What Was Changed: Initial Creation
         */
         List<Item> RetrieveAllItems();
+
+        /*                                                                
+       <Summary>                                                         
+       Creator: Camren Munn
+       Created: 3/13/2026
+       Summary: This method defines the logic involved with retrieving a wastelog and its information by ID
+       Last Updated By: Camren Munn
+       Last Updated: 3/13/2026
+       What Was Changed: Initial Creation
+       */
+        public WasteLog RetrieveWasteLogByID(int selectedWasteLogID);
+
     }
 }

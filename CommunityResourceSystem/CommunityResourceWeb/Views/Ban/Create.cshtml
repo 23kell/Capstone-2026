@@ -1,0 +1,90 @@
+@model DataDomain.RestrictedUser
+@{
+    ViewData["Title"] = "New Restriction";
+}
+
+<div class="page-header">
+    <div class="breadcrumb">
+        <a asp-action="Index">User Restrictions</a> / New Restriction
+    </div>
+    <h1 class="page-title">Restrict User Access</h1>
+    <p class="page-subtitle">Select a user and apply a restriction or ban.</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="crs-card shadow-sm border-0 bg-white">
+            <div class="crs-card-header border-0 pb-0">
+                <i class="bi bi-person-slash me-2 text-danger"></i> Ban Configuration
+            </div>
+            <div class="crs-card-body pt-3">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="UserID" class="form-label fw-bold">Select User</label>
+                        <select asp-for="UserID" class="form-select form-select-lg rounded-3 border-2 border-primary border-opacity-10 position-relative shadow-sm hover-border transition-all">
+                            @if(ViewBag.Users != null)
+                            {
+                                @foreach(var u in (IEnumerable<DataDomain.User>)ViewBag.Users)
+                                {
+                                    <option value="@u.UserID">@u.GivenName @u.FamilyName (@u.Email)</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="UserID" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <label asp-for="RestrictionType" class="form-label fw-bold">Restriction Type</label>
+                            <select asp-for="RestrictionType" class="form-select border-2 border-primary border-opacity-10 shadow-sm transition-all">
+                                <option value="Banned">Full Ban (Login Blocked)</option>
+                                <option value="Warning">Warning (Access Restricted)</option>
+                                <option value="Timeout">Temporary Timeout</option>
+                            </select>
+                            <span asp-validation-for="RestrictionType" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ExpirationDate" class="form-label fw-bold">Expires On</label>
+                            <input type="date" asp-for="ExpirationDate" class="form-control border-2 border-primary border-opacity-10 shadow-sm transition-all" />
+                            <div class="form-text small opacity-50">Leave blank for permanent.</div>
+                            <span asp-validation-for="ExpirationDate" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="RestrictionReason" class="form-label fw-bold">Reason for Restriction</label>
+                        <textarea asp-for="RestrictionReason" class="form-control border-2 border-primary border-opacity-10 shadow-sm transition-all" rows="4" placeholder="Detail the policy violations..."></textarea>
+                        <span asp-validation-for="RestrictionReason" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-crs-primary px-4 py-2">Apply Restriction</button>
+                        <a asp-action="Index" class="btn btn-crs-outline px-4 py-2">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="crs-card shadow-sm border-0 border-danger border-opacity-25 bg-danger bg-opacity-10">
+            <div class="crs-card-header border-0 pb-0 d-flex align-items-center">
+                <i class="bi bi-exclamation-triangle-fill me-2 text-danger"></i> <span class="fw-bold text-danger-emphasis">Policy Enforcement</span>
+            </div>
+            <div class="crs-card-body pt-2 position-relative">
+                <p class="small text-danger-emphasis mb-3 lh-sm">Banning a user is a serious action that prevents them from accessing the platform. Please ensure:</p>
+                <ul class="small text-danger-emphasis ps-3 mb-0">
+                    <li class="mb-2">Evidence of violation has been documented.</li>
+                    <li class="mb-2">The user has been previously warned if applicable.</li>
+                    <li>The restriction type matches the severity of the offense.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-border:hover { border-color: var(--crs-primary) !important; }
+    .transition-all { transition: all 0.2s ease-in-out; }
+</style>

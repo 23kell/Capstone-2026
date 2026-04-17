@@ -56,7 +56,7 @@ public sealed class ReceivingRecordTests
         int actualResult = 0;
 
         // act
-        actualResult = _manager.EditReceivingRecord(receivingRecordID, perishableBatchID, itemID, donorID, receivingUserID, dateReceived, notes, unit);
+        actualResult = _manager.EditReceivingRecord(receivingRecordID, perishableBatchID, itemID, donorID, receivingUserID, dateReceived, notes, unit, "Test Category");
 
         // assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -80,7 +80,7 @@ public sealed class ReceivingRecordTests
 
         int expectedresult = 0;
         // act
-        int actualResult = _manager.EditReceivingRecord(3, 12, "", "", "", DateTime.Now, "", "");
+        int actualResult = _manager.EditReceivingRecord(3, 12, "", "", "", DateTime.Now, "", "", "Test Category");
 
         // assert
         Assert.AreEqual(expectedresult, actualResult);
@@ -110,7 +110,7 @@ public sealed class ReceivingRecordTests
         const bool expectedResult = true;
 
         // act
-        bool actualResult = _manager.AddReceivingRecord(perishableBatchID, itemID, donorID, receivingUserID, dateReceived, notes, unit);
+        bool actualResult = _manager.AddReceivingRecord(perishableBatchID, itemID, donorID, receivingUserID, dateReceived, notes, unit, "Test Category");
 
         // assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -134,7 +134,7 @@ public sealed class ReceivingRecordTests
         bool actualResult = true;
 
         // assert
-        Assert.AreNotEqual(_manager.AddReceivingRecord(1, receivingRecord.ItemID, receivingRecord.ReceivingUserID, receivingRecord.DonorID, receivingRecord.DateReceived, receivingRecord.Notes, receivingRecord.Unit), actualResult);
+        Assert.AreNotEqual(_manager.AddReceivingRecord(1, receivingRecord.ItemID, receivingRecord.ReceivingUserID, receivingRecord.DonorID, receivingRecord.DateReceived, receivingRecord.Notes, receivingRecord.Unit, "Test Category"), actualResult);
     }
 
 
@@ -164,7 +164,7 @@ public sealed class ReceivingRecordTests
         const string unit = null;
 
         // act
-        bool actualResult = _manager.AddReceivingRecord(perishableBatchID, null, null, null, dateReceived, null, null);
+        bool actualResult = _manager.AddReceivingRecord(perishableBatchID, null, null, null, dateReceived, null, null, "Test Category");
 
         // assert
         Assert.IsNull(actualResult);
