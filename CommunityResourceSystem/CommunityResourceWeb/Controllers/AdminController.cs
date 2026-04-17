@@ -258,7 +258,7 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new { userRoles = new string[0], systemRoles = new string[0], error = ex.Message });
+                return Json(new { userRoles = new string[0], systemRoles = new string[0], error = "Could not get roles for user" });
             }
         }
 
@@ -373,7 +373,7 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new { userDependencyUserDependencyGroups = new string[0], AllDependencyGroups = new string[0], error = ex.Message });
+                return Json(new { userDependencyUserDependencyGroups = new string[0], AllDependencyGroups = new string[0], error = "Could not get User DependencyGroups" });
             }
         }
 

@@ -449,6 +449,7 @@
                         }
                         else{
                             generateDependencyGroupInformation(depGroupDetails);
+                            refreshDependencyGroupDetailsBox()
                         }
                     })
                     .catch(err => console.error("Error fetching dependencyGroupDetails:", err));
@@ -686,6 +687,17 @@
 
                 document.querySelector('#txt_DependencyGroupIsActive')
                     .textContent = `Active: ${data.active ?? data.Active}`;
+
+                const isActiveRaw = data.active ?? data.Active;
+                const isActive = String(isActiveRaw).toLowerCase() === "true";
+
+                if (isActive) {
+                    document.getElementById("btn_ActivateDependencyGroup").style.display = "none";
+                    document.getElementById("btn_DeactivateDependencyGroup").style.display = "inline-block";
+                } else {
+                    document.getElementById("btn_ActivateDependencyGroup").style.display = "inline-block";
+                    document.getElementById("btn_DeactivateDependencyGroup").style.display = "none";
+                }
             })
             .catch(err => console.error("Error refreshing details:", err));
     }
