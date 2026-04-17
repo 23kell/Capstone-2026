@@ -22,7 +22,7 @@ namespace LogicLayerTests;
     [TestClass]
     public sealed class WasteLogManagerTests
     {
-        private WasteLogManager _manager = null;
+        private WasteLogManager _wasteLogManager = null;
 
         ///<summary>
         /// Creator: Camren Munn
@@ -36,7 +36,7 @@ namespace LogicLayerTests;
         [TestInitialize]
         public void TestSetup()
         {
-            _manager = new WasteLogManager(new WasteLogAccessorFake());
+            _wasteLogManager = new WasteLogManager(new WasteLogAccessorFake());
         }
 
         ///<summary>
@@ -56,7 +56,7 @@ namespace LogicLayerTests;
             List<Item> actualItems = null;
 
             // act
-            actualItems = _manager.RetrieveAllItems();
+            actualItems = _wasteLogManager.RetrieveAllItems();
 
             // assert
             Assert.IsNotNull(actualItems);
@@ -81,7 +81,7 @@ namespace LogicLayerTests;
             List<Item> actualItems = null;
 
             // act
-            actualItems = _manager.RetrieveAllItems();
+            actualItems = _wasteLogManager.RetrieveAllItems();
 
             // assert
             Assert.AreEqual(expectedFirstItemID, actualItems[0].ItemID);
@@ -105,7 +105,7 @@ namespace LogicLayerTests;
             List<WasteLog> actualWasteLogs = null;
 
             // act
-            actualWasteLogs = _manager.RetrieveAllActiveWasteLogs();
+            actualWasteLogs = _wasteLogManager.RetrieveAllActiveWasteLogs();
 
             // assert
             Assert.IsNotNull(actualWasteLogs);
@@ -128,7 +128,7 @@ namespace LogicLayerTests;
             List<WasteLog> actualWasteLogs = null;
 
             // act
-            actualWasteLogs = _manager.RetrieveAllActiveWasteLogs();
+            actualWasteLogs = _wasteLogManager.RetrieveAllActiveWasteLogs();
 
             // assert
             foreach (var wasteLog in actualWasteLogs)
@@ -157,7 +157,7 @@ namespace LogicLayerTests;
             int actualResult = 0;
 
             // act
-            actualResult = _manager.CreateWasteLog(itemID, itemCount, wasteReason);
+            actualResult = _wasteLogManager.CreateWasteLog(itemID, itemCount, wasteReason);
 
             // assert
             Assert.AreEqual(expectedResult, actualResult);
@@ -182,7 +182,7 @@ namespace LogicLayerTests;
             const string wasteReason = "Damaged";
 
             // act
-            _manager.CreateWasteLog(itemID, itemCount, wasteReason);
+            _wasteLogManager.CreateWasteLog(itemID, itemCount, wasteReason);
 
             // assert
             // Exception expected
@@ -211,7 +211,7 @@ namespace LogicLayerTests;
             int actualResult = 0;
 
             // act
-            actualResult = _manager.DeleteWasteLog(wasteLogToDelete);
+            actualResult = _wasteLogManager.DeleteWasteLog(wasteLogToDelete);
 
             // assert
             Assert.AreEqual(expectedResult, actualResult);
@@ -239,7 +239,7 @@ namespace LogicLayerTests;
             };
 
             // act
-            _manager.DeleteWasteLog(wasteLogToDelete);
+            _wasteLogManager.DeleteWasteLog(wasteLogToDelete);
 
             // assert
             // Exception expected
@@ -268,12 +268,12 @@ namespace LogicLayerTests;
             const int expectedActiveCountAfter = 1;
 
             // act
-            List<WasteLog> wasteLogsBeforeDelete = _manager.RetrieveAllActiveWasteLogs();
+            List<WasteLog> wasteLogsBeforeDelete = _wasteLogManager.RetrieveAllActiveWasteLogs();
             int activeCountBefore = wasteLogsBeforeDelete.Count;
 
-            _manager.DeleteWasteLog(wasteLogToDelete);
+            _wasteLogManager.DeleteWasteLog(wasteLogToDelete);
 
-            List<WasteLog> wasteLogsAfterDelete = _manager.RetrieveAllActiveWasteLogs();
+            List<WasteLog> wasteLogsAfterDelete = _wasteLogManager.RetrieveAllActiveWasteLogs();
             int activeCountAfter = wasteLogsAfterDelete.Count;
 
             // assert
@@ -308,7 +308,7 @@ namespace LogicLayerTests;
         int actualResult = 0;
 
         // act
-        actualResult = _manager.EditWasteLog(selectedWasteLog, newWasteLog);
+        actualResult = _wasteLogManager.EditWasteLog(selectedWasteLog, newWasteLog);
 
         // assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -340,7 +340,7 @@ namespace LogicLayerTests;
         };
 
         // act
-        _manager.EditWasteLog(selectedWasteLog, newWasteLog);
+        _wasteLogManager.EditWasteLog(selectedWasteLog, newWasteLog);
 
         // assert
         // Exception expected
@@ -373,8 +373,8 @@ namespace LogicLayerTests;
         const string expectedWasteReason = "Water Damage";
 
         // act
-        _manager.EditWasteLog(selectedWasteLog, newWasteLog);
-        List<WasteLog> activeLogs = _manager.RetrieveAllActiveWasteLogs();
+        _wasteLogManager.EditWasteLog(selectedWasteLog, newWasteLog);
+        List<WasteLog> activeLogs = _wasteLogManager.RetrieveAllActiveWasteLogs();
         WasteLog updatedLog = activeLogs.FirstOrDefault(w => w.WasteReason == "Water Damage");
 
         // assert
@@ -383,4 +383,44 @@ namespace LogicLayerTests;
         Assert.AreEqual(expectedWasteReason, updatedLog.WasteReason);
     }
 
+    /// <summary>
+    /// Creator: Camren Munn
+    /// Created: 04/15/2026
+    /// Summary: Tests that RetrieveWasteLogByID returns the correct log when 
+    ///          provided with a valid integer ID.
+    /// </summary>
+    [TestMethod]
+    public void TestRetrieveWasteLogByIDValidIDReturnsCorrectLog()
+    {
+        // Arrange
+        const int validID = 1000000;
+        WasteLog resultLog = null;
+
+        // Act
+        resultLog = _wasteLogManager.RetrieveWasteLogByID(validID);
+
+        // Assert
+        Assert.IsNotNull(resultLog);
+        Assert.AreEqual(validID, resultLog.WasteLogID);
+        Assert.AreEqual("Fake Sneakers", resultLog.ItemID);
+    }
+
+    /// <summary>
+    /// Creator: Camren Munn
+    /// Created: 04/15/2026
+    /// Summary: Tests that RetrieveWasteLogByID throws an ApplicationException 
+    ///          when an ID that does not exist is provided.
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ApplicationException))]
+    public void TestRetrieveWasteLogByIDInvalidIDThrowsApplicationException()
+    {
+        // Arrange
+        int invalidID = 9999999;
+
+        // Act
+        _wasteLogManager.RetrieveWasteLogByID(invalidID);
+
+        // Assert - Handled by ExpectedException
+    }
 }

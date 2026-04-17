@@ -148,7 +148,14 @@
                                     <i class="bi bi-gear me-2"></i>Settings
                                 </a>
                             </li>
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-controller="ShipTo" asp-action="Index">
+                                    <i class="bi bi-gear me-2"></i>Manage Shipping Addresses
+                                </a>
+                            </li>
                             <li><hr class="dropdown-divider" /></li>
+
                         }
                         else
                         {
@@ -365,6 +372,11 @@
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AdminBans" ? "active" : "")">
                     <i class="bi bi-slash-circle"></i> Bans &amp; Restrictions
                 </a>
+
+                <a asp-controller="WasteLog" asp-action="Index" 
+                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WasteLogs" ? "active" : "")">
+                    <i class="bi bi-trash3"></i> Manage WasteLogs
+                </a>
             }
         </nav>
     }
@@ -428,6 +440,7 @@
 
     <!-- ─── Scripts ───────────────────────────────────────────────────────── -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery-validation-unobtrusive.js"></script>
 
     <script>
         // Sidebar toggle (mobile)

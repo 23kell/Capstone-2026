@@ -1,0 +1,89 @@
+﻿@*
+    Creator:        Camren Munn
+    Created:        04/10/2026
+    Summary:        Razor view for the WasteLog list page. Displays all active
+                    waste logs in a table with columns for ID, ItemID, ItemCount,
+                    WasteReason, DateRemoved, and Active status. Includes an
+                    error alert driven by TempData and action links for Edit,
+                    Details, and Deactivate on each row.
+    Last Updated By: Camren Munn
+    Last Updated:    04/10/2026
+    What Was Changed: Initial creation
+*@
+
+@model IEnumerable<DataDomain.WasteLog>
+
+@{
+    ViewData["Title"] = "Index";
+    ViewData["ActivePage"] = "WasteLogs";
+}
+
+<h1>Index</h1>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>Error!</strong> @TempData["ErrorMessage"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.WasteLogID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ItemID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ItemCount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.WasteReason)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateRemoved)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Active)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.WasteLogID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ItemID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ItemCount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.WasteReason)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateRemoved)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Active)
+            </td>
+            <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.WasteLogID }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.WasteLogID }) |
+                    @Html.ActionLink("Deactivate", "Deactivate", new { id = item.WasteLogID })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

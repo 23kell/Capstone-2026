@@ -1,0 +1,68 @@
+﻿@*
+    Creator:        Camren Munn
+    Created:        04/13/2026
+    Summary:        Razor view for creating a new WasteLog record. Renders a
+                    form bound to WasteLog with a dropdown for ItemID populated
+                    from ViewBag.itemList, and inputs for ItemCount, WasteReason,
+                    and DateRemoved. Includes client-side validation scripts.
+    Last Updated By: Camren Munn
+    Last Updated:    04/13/2026
+    What Was Changed: Initial creation
+*@
+
+@model DataDomain.WasteLog
+
+@{
+    ViewData["Title"] = "Create";
+    ViewData["ActivePage"] = "WasteLogs";
+
+}
+
+<h1>Create</h1>
+
+<h4>WasteLog</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           
+            <div class="form-group">
+                <label asp-for="ItemID" class="control-label"></label>
+                <select asp-for="ItemID"
+                        class="form-control"
+                        asp-items="@(ViewBag.itemList as SelectList)">
+                    <option value="">-- Select an Item --</option>
+                </select>                
+                <span asp-validation-for="ItemID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ItemCount" class="control-label"></label>
+                <input asp-for="ItemCount" class="form-control" />
+                <span asp-validation-for="ItemCount" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="WasteReason" class="control-label"></label>
+                <input asp-for="WasteReason" class="form-control" />
+                <span asp-validation-for="WasteReason" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DateRemoved" class="control-label"></label>
+                <input asp-for="DateRemoved" class="form-control" />
+                <span asp-validation-for="DateRemoved" class="text-danger"></span>
+            </div>
+           
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
