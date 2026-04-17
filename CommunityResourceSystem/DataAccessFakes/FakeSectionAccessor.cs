@@ -9,14 +9,15 @@ using static System.Collections.Specialized.BitVector32;
 namespace DataAccessFakes
 {
     /// <summary>
-    /// <Summary>
     /// Creator: Abraham Kidane
     /// Created: 02/04/2026
     /// Summary: Fake data-access implementation for section operations used for unit testing. Stores SectionRequest objects in memory and simulates insert, select, and update behavior without a database.
     /// Last Updated By: Abraham Kidane
     /// Last Updated: 03/25/2026
     /// What Was Changed: Added starter data, proper update logic, and SelectFirstValidCourseId method.
-    /// </Summary>
+    /// Last Updated By: Celeste Brammer
+    /// Last Updated: 04/08/2026
+    /// What Was Changed: Added SelectSectionByID and DeactivateSectionByID
     /// </summary>
     public class FakeSectionAccessor : ISectionAccessor
     {
@@ -235,6 +236,57 @@ namespace DataAccessFakes
             return sections.First().CourseId;
         }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Returns a SectionRequest with data based on the given Section ID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="id">The id of the section</param>
+        /// <returns>A SectionRequest object containing Section data</returns>
+        public SectionRequest SelectSectionByID(string id)
+        {
+            SectionRequest result = null;
 
+            foreach (SectionRequest section in sections)
+            {
+                if (section.SectionId.Equals(id))
+                {
+                    result = section;
+                    break;
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Deactivates a section with the given id, returning the number of rows affected
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="id">The id of the section</param>
+        /// <returns>The number of rows affected</returns>
+        public int DeactivateSectionByID(string id)
+        {
+            int rows = 0;
+
+            foreach (SectionRequest section in sections)
+            {
+                if (section.SectionId.Equals(id))
+                {
+                    section.Active = false;
+                    rows++;
+                    break;
+                }
+            }
+
+            return rows;
+        }
     }
 }

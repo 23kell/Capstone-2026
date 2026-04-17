@@ -105,14 +105,15 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/11/2026
         /// Summary: Creates or updates a section by collecting UI values, sending them to SectionManager, and displaying any returned errors or success messages.
         /// Last Updated By: Abraham Kidane
         /// Last Updated: 04/03/2026
         /// What Was Changed:Added validation to make sure a course is selected before saving
-        /// </Summary>
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/14/2026
+        /// What Was Changed: Previous implementation could cause infinite loops, so now just sends user to section list once done editing/creating
         /// </summary>
         private void BtnPost_Click(object sender, RoutedEventArgs e)
         {
@@ -200,15 +201,11 @@ namespace WpfPresentation.Pages
                 }
 
                 MessageBox.Show(
-                    "Section saved successfully.\nReturning to previous page.",
+                    "Section saved successfully.\nReturning to list.",
                     "Success",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
-
-                if (NavigationService != null && NavigationService.CanGoBack)
-                {
-                    NavigationService.GoBack();
-                }
+                NavigationService?.Navigate(new SectionListPage());
             }
             catch (Exception ex)
             {
@@ -221,28 +218,27 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// <Summary>
         /// Creator: Abraham Kidane
         /// Created: 02/11/2026
         /// Summary: Returns the user to the previous page when navigation history exists.
         /// Last Updated By: Abraham Kidane
         /// Last Updated: 02/11/2026
         /// What Was Changed: Initial Creation
-        /// </Summary>
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/14/2026
+        /// What Was Changed: Previous implementation could cause infinite loops, so now just sends user to the section's details
+        ///                   if editing a section, or back to Hub if creating
         /// </summary>
         private void BtnReturn_Click(object sender, RoutedEventArgs e)
         {
-            if (NavigationService != null && NavigationService.CanGoBack)
+            if (_sectionToEdit != null)
             {
-                NavigationService.GoBack();
-                return;
+                NavigationService?.Navigate(new ViewSection(_sectionToEdit));
             }
-
-            MessageBox.Show(
-                "No previous page to return to.\nPlease use the main navigation.",
-                "Return",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            else
+            {
+                NavigationService?.Navigate(new ClassProvidersHubPage());
+            }
         }
 
         /// <summary>
