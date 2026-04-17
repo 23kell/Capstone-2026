@@ -69,6 +69,8 @@ namespace DataDomain
         /// </summary>
         public NotificationPreferences? NotificationPreferences { get; set; }
     }
+
+
     ///<summary>
     /// Creator: Mohmed Ahmed
     /// Created: 01/27/2026
