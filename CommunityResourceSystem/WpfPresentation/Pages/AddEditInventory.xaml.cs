@@ -157,8 +157,8 @@ namespace WpfPresentation.Pages
         /// Created: 04/08/2026
         /// Summary: Constuctor that creates page for edit or view based on action.
         /// Last Updated By: Asle Hagen
-        /// Last Updated: 04/08/2026
-        /// What was Changed: Initial Creation
+        /// Last Updated: 04/15/2026
+        /// What was Changed: Change from loading in image for null image to showing a text block
         /// <paramref name="action"/> view or edit, determines what to show user.
         /// <paramref name="item"/> the item to view or edit, null if adding an item.
         /// </summary>
@@ -194,7 +194,8 @@ namespace WpfPresentation.Pages
             }
             else
             {
-                imgItem.Source = new BitmapImage(new Uri("pack://application:,,,/Images/BlankImage(NoImageSelected)/noimage.png", UriKind.Absolute));
+                imgItem.Visibility = Visibility.Hidden;
+                txtNoImage.Visibility = Visibility.Visible;
             }
             // Make boxes non -editable if action is view
             if (action == "view")
