@@ -187,6 +187,30 @@ GO
         END
 GO
 
+
+/*                                                                
+<Summary>                                                         
+Creator: Camren Munn
+Created: 3/13/2026
+Summary: A select procedure to procure a wastelog by its ID.
+Last Updated By: Camren Munn
+Last Updated: 3/13/2026
+What Was Changed: Initial Creation
+*/
+
+PRINT "" PRINT "*** creating sp_select_wastelog_by_id"
+GO
+	CREATE PROCEDURE	[dbo].[sp_select_wastelog_by_id](
+	@WasteLogID			[INT]
+	)
+	AS
+		BEGIN
+			SELECT WasteLogID, ItemID, ItemCount, WasteReason, DateRemoved, Active
+			FROM [dbo].[ItemWasteLogs]                            
+			WHERE [WasteLogID] = @WasteLogID;                             	
+        END
+GO
+
 /*                                                                
 <Summary>                                                         
 Creator: Camren Munn

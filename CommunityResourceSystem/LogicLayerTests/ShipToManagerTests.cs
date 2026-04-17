@@ -2,6 +2,7 @@
 using DataAccessFakes;
 using DataDomain;
 using LogicLayer;
+using LogicLayerInterfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,7 +22,7 @@ namespace LogicLayerTests;
 [TestClass]
 public sealed class ShipToManagerTests
 {
-    private ShipToManager _manager = null;
+    private ShipToManager _shipToManager = null;
     private UserVM _fakeUser = null;
 
     ///<summary>
@@ -36,7 +37,7 @@ public sealed class ShipToManagerTests
     [TestInitialize]
     public void TestSetup()
     {
-        _manager = new ShipToManager(new ShipToAccessorFake());
+        _shipToManager = new ShipToManager(new ShipToAccessorFake());
         _fakeUser = new UserVM() { UserID = "FakeUser01" };
     }
 
@@ -57,7 +58,7 @@ public sealed class ShipToManagerTests
         List<ShipTo> actualShipToLogs = null;
 
         // act
-        actualShipToLogs = _manager.GetAllActiveShipToLogs(_fakeUser);
+        actualShipToLogs = _shipToManager.GetAllActiveShipToLogs(_fakeUser.UserID);
 
         // assert
         Assert.IsNotNull(actualShipToLogs);
@@ -80,7 +81,7 @@ public sealed class ShipToManagerTests
         List<ShipTo> actualShipToLogs = null;
 
         // act
-        actualShipToLogs = _manager.GetAllActiveShipToLogs(_fakeUser);
+        actualShipToLogs = _shipToManager.GetAllActiveShipToLogs(_fakeUser.UserID);
 
         // assert
         foreach (var shipToLog in actualShipToLogs)
@@ -112,7 +113,7 @@ public sealed class ShipToManagerTests
         int actualResult = 0;
 
         // act
-        actualResult = _manager.CreateShipToLog(userID, streetAddress, city, state, zip, notes);
+        actualResult = _shipToManager.CreateShipToLog(userID, streetAddress, city, state, zip, notes);
 
         // assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -135,9 +136,9 @@ public sealed class ShipToManagerTests
         const int expectedActiveCountAfter = 3;
 
         // act
-        int activeCountBefore = _manager.GetAllActiveShipToLogs(_fakeUser).Count;
-        _manager.CreateShipToLog("FakeUser01", "999 New Street", "Marion", "IA", "52302", "");
-        int activeCountAfter = _manager.GetAllActiveShipToLogs(_fakeUser).Count;
+        int activeCountBefore = _shipToManager.GetAllActiveShipToLogs(_fakeUser.UserID).Count;
+        _shipToManager.CreateShipToLog("FakeUser01", "999 New Street", "Marion", "IA", "52302", "");
+        int activeCountAfter = _shipToManager.GetAllActiveShipToLogs(_fakeUser.UserID).Count;
 
         // assert
         Assert.AreEqual(expectedActiveCountBefore, activeCountBefore);
@@ -165,7 +166,7 @@ public sealed class ShipToManagerTests
         int actualResult = 0;
 
         // act
-        actualResult = _manager.DeactivateShipToLog(shipToLogToDeactivate);
+        actualResult = _shipToManager.DeactivateShipToLog(shipToLogToDeactivate);
 
         // assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -191,7 +192,7 @@ public sealed class ShipToManagerTests
         };
 
         // act
-        _manager.DeactivateShipToLog(shipToLogToDeactivate);
+        _shipToManager.DeactivateShipToLog(shipToLogToDeactivate);
 
         // assert
         // Exception expected
@@ -218,9 +219,9 @@ public sealed class ShipToManagerTests
         const int expectedActiveCountAfter = 1;
 
         // act
-        int activeCountBefore = _manager.GetAllActiveShipToLogs(_fakeUser).Count;
-        _manager.DeactivateShipToLog(shipToLogToDeactivate);
-        int activeCountAfter = _manager.GetAllActiveShipToLogs(_fakeUser).Count;
+        int activeCountBefore = _shipToManager.GetAllActiveShipToLogs(_fakeUser.UserID).Count;
+        _shipToManager.DeactivateShipToLog(shipToLogToDeactivate);
+        int activeCountAfter = _shipToManager.GetAllActiveShipToLogs(_fakeUser.UserID).Count;
 
         // assert
         Assert.AreEqual(expectedActiveCountBefore, activeCountBefore);
@@ -260,7 +261,7 @@ public sealed class ShipToManagerTests
         int actualResult = 0;
 
         // act
-        actualResult = _manager.UpdateShipToLog(selectedShipToLog, newShipToLog);
+        actualResult = _shipToManager.UpdateShipToLog(selectedShipToLog, newShipToLog);
 
         // assert
         Assert.AreEqual(expectedResult, actualResult);
@@ -298,7 +299,7 @@ public sealed class ShipToManagerTests
         };
 
         // act
-        _manager.UpdateShipToLog(selectedShipToLog, newShipToLog);
+        _shipToManager.UpdateShipToLog(selectedShipToLog, newShipToLog);
 
         // assert
         // Exception expected
@@ -336,13 +337,53 @@ public sealed class ShipToManagerTests
         const string expectedNotes = "Leave at back door";
 
         // act
-        _manager.UpdateShipToLog(selectedShipToLog, newShipToLog);
-        List<ShipTo> activeLogs = _manager.GetAllActiveShipToLogs(_fakeUser);
+        _shipToManager.UpdateShipToLog(selectedShipToLog, newShipToLog);
+        List<ShipTo> activeLogs = _shipToManager.GetAllActiveShipToLogs(_fakeUser.UserID);
         ShipTo updatedLog = activeLogs.FirstOrDefault(s => s.Notes == "Leave at back door");
 
         // assert
         Assert.IsNotNull(updatedLog);
         Assert.AreEqual(expectedNotes, updatedLog.Notes);
+    }
+
+    /// <summary>
+    /// Creator: Camren Munn
+    /// Created: 04/16/2026
+    /// Summary: Tests that GetShipToByID returns the correct shipping address 
+    ///          when a valid ID is provided.
+    /// </summary>
+    [TestMethod]
+    public void TestGetShipToByIDValidIDReturnsCorrectShipTo()
+    {
+        // Arrange
+        const int validID = 1000000; 
+        ShipTo result = null;
+
+        // Act
+        result = _shipToManager.GetShipToByiD(validID);
+
+        // Assert
+        Assert.IsNotNull(result);
+        Assert.AreEqual(validID, result.ShipToID);
+    }
+
+    /// <summary>
+    /// Creator: Camren Munn
+    /// Created: 04/16/2026
+    /// Summary: Tests that GetShipToByID throws an ApplicationException 
+    ///          when a non-existent ID is searched.
+    /// </summary>
+    [TestMethod]
+    [ExpectedException(typeof(ApplicationException))]
+    public void TestGetShipToByIDInvalidIDThrowsApplicationException()
+    {
+        // Arrange
+        int invalidID = 999999;
+
+        // Act
+        _shipToManager.GetShipToByiD(invalidID);
+
+        // Assert - Handled by ExpectedException
     }
 }
     

@@ -74,5 +74,17 @@ namespace DataAccessInterfaces
         */
         List<Item> GetAllItems();
 
+        /*                                                                
+          <Summary>                                                         
+          Creator: Camren Munn
+          Created: 3/13/2026
+          Summary: This method defines the retrieval of a wastelog's information by ID number.
+          Last Updated By: Camren Munn
+          Last Updated: 3/13/2026
+          What Was Changed: Initial Creation
+          */
+        public WasteLog SelectWasteLogByID(int selectedWasteLogID);
+
+
     }
 }

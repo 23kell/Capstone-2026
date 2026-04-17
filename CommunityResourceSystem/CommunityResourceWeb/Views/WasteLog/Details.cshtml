@@ -1,0 +1,68 @@
+﻿@*
+    Creator:        Camren Munn
+    Created:        04/10/2026
+    Summary:        Razor view for displaying a single WasteLog record in a
+                    definition list layout. Shows WasteLogID, ItemID, ItemCount,
+                    WasteReason, DateRemoved, and Active status. Provides links
+                    to Edit and Back to List.
+    Last Updated By: Camren Munn
+    Last Updated:    04/10/2026
+    What Was Changed: Initial creation
+*@
+
+@model DataDomain.WasteLog
+
+@{
+    ViewData["Title"] = "Details";
+    ViewData["ActivePage"] = "WasteLogs";
+
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>WasteLog</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.WasteLogID)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.WasteLogID)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ItemID)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ItemID)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ItemCount)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ItemCount)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.WasteReason)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.WasteReason)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.DateRemoved)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DateRemoved)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Active)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Active)
+        </dd>
+    </dl>
+</div>
+<div>
+    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
+    <a asp-action="Index">Back to List</a>
+</div>

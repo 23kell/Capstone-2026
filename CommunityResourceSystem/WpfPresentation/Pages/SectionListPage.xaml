@@ -6,6 +6,9 @@ Summary: Defines the UI layout for displaying a list of existing class sections,
 Last Updated By: Abraham Kidane
 Last Updated: 02/08/2026
 What Was Changed: Initial Creation
+Last Updated By: Celeste Brammer
+Last Updated: 04/10/2026
+What Was Changed: Added search/filter bar
 </Summary>
 -->
 <Page x:Class="WpfPresentation.Pages.SectionListPage"
@@ -22,6 +25,8 @@ What Was Changed: Initial Creation
     <Grid Background="White" Margin="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -33,8 +38,89 @@ What Was Changed: Initial Creation
                    FontWeight="Bold"
                    Margin="0,0,0,12"/>
 
+        <!-- Search Bar -->
+        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#CCCCCC" 
+                BorderThickness="0,1" Padding="15,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="130"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="txtSearch" Grid.Column="0" 
+                         Height="35" VerticalContentAlignment="Center"
+                         FontSize="14" Padding="10,0"
+                         Text="Search by section ID or details..."
+                         Foreground="Gray" GotFocus="txtSearch_GotFocus" LostFocus="txtSearch_LostFocus"/>
+
+                <Button x:Name="btnSearch" Grid.Column="1" 
+                        Content="🔍 Search" Width="120" Height="35" 
+                        Margin="10,0,0,0"
+                        Background="#4682B4" Foreground="White"
+                        FontWeight="Bold" Click="btnSearch_Click"/>
+            </Grid>
+        </Border>
+        <!-- Filter Controls -->
+        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#CCCCCC" 
+                BorderThickness="0,1" Padding="15,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Filter Label -->
+                <TextBlock Grid.Column="0" Text="Filter by Course:" 
+                           VerticalAlignment="Center" 
+                           FontWeight="Bold" FontSize="12"
+                           Margin="0,0,10,0"/>
+
+                <!-- Item Type Filter -->
+                <ComboBox x:Name="cmbCourseFilter" Grid.Column="1" 
+                          Height="28" VerticalContentAlignment="Center"
+                          FontSize="12" SelectionChanged="cmbCourseFilter_SelectionChanged">
+                    <ComboBoxItem Content="All Courses" IsSelected="True"/>
+                </ComboBox>
+
+                <!-- Sort By Label -->
+                <TextBlock Grid.Column="3" Text="Sort by ID:" 
+                           VerticalAlignment="Center" 
+                           HorizontalAlignment="Right"
+                           FontWeight="Bold" FontSize="12"
+                           Margin="0,0,10,0"/>
+
+                <!-- Sort Order -->
+                <ComboBox x:Name="cmbSortOrder" Grid.Column="5" 
+                          Height="28" VerticalContentAlignment="Center"
+                          FontSize="12" SelectionChanged="cmbSortOrder_SelectionChanged">
+                    <ComboBoxItem Content="Ascending" IsSelected="True"/>
+                    <ComboBoxItem Content="Descending"/>
+                </ComboBox>
+
+                <!-- Results Count -->
+                <TextBlock x:Name="txtItemCount" Grid.Column="7"
+                           Text="Showing all sections"
+                           VerticalAlignment="Center"
+                           FontSize="11" Foreground="#666666"
+                           Margin="10,0,10,0"/>
+
+                <!-- Clear Filters Button -->
+                <Button x:Name="btnClearFilters" Grid.Column="8" 
+                        Content="Clear All" Width="80" Height="28" 
+                        Foreground="#4682B4" Background="White"
+                        BorderBrush="#4682B4" BorderThickness="1"
+                        FontWeight="Bold" FontSize="11" Click="btnClearFilters_Click"/>
+            </Grid>
+        </Border>
         <!-- List -->
-        <Border Grid.Row="1"
+        <Border Grid.Row="3"
                 BorderBrush="#D0D0D0"
                 BorderThickness="1"
                 CornerRadius="6"
@@ -49,7 +135,7 @@ What Was Changed: Initial Creation
                            FontWeight="Bold"
                            Margin="0,0,0,8"/>
 
-                <ListView x:Name="lvSections" Grid.Row="1">
+                <ListView x:Name="lvSections" Grid.Row="3">
                     <ListView.View>
                         <GridView>
                             <GridViewColumn Header="Section ID" DisplayMemberBinding="{Binding SectionId}" Width="220"/>
@@ -62,7 +148,7 @@ What Was Changed: Initial Creation
         </Border>
 
         <!-- Bottom buttons -->
-        <Grid Grid.Row="2" Margin="0,12,0,0">
+        <Grid Grid.Row="4" Margin="0,12,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="12"/>
@@ -76,7 +162,7 @@ What Was Changed: Initial Creation
                     Foreground="White"
                     FontWeight="Bold"
                     Click="BtnEditSelected_Click"
-                    Content="Edit Selected"/>
+                    Content="View Selected"/>
 
             <Button x:Name="btnReturn"
                     Grid.Column="2"

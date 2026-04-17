@@ -512,6 +512,8 @@ namespace WpfPresentation.Pages
         ///Last Updated By:	   Gabriel Dillon
         ///Last Updated:	   04/16/2026
         ///What Was Changed:   Added Summary Comment
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
         /// </summary>
         private void StackPanel_MouseLeftButtonDown_1(object sender, MouseButtonEventArgs e)
         {
@@ -527,6 +529,10 @@ namespace WpfPresentation.Pages
         ///Last Updated:	   04/16/2026
         ///What Was Changed:   Added Summary Comment
         /// </summary>
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
+        /// </summary>
+        // Ensure the Click events trigger the Popups
         private void txt_userRoles_Click(object sender, MouseButtonEventArgs e)
         {
             popupUserRoles.IsOpen = true;
@@ -539,6 +545,8 @@ namespace WpfPresentation.Pages
         ///Last Updated By:	   Gabriel Dillon
         ///Last Updated:	   04/16/2026
         ///What Was Changed:   Added Summary Comment
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
         /// </summary>
         private void txt_userDependencyGroups_Click(object sender, MouseButtonEventArgs e)
         {
@@ -552,6 +560,8 @@ namespace WpfPresentation.Pages
         ///Last Updated By:	   Gabriel Dillon
         ///Last Updated:	   04/16/2026
         ///What Was Changed:   Added Summary Comment
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
         /// </summary>
         private void popupUserRoles_MouseLeave(object sender, MouseEventArgs e)
         {
@@ -565,6 +575,8 @@ namespace WpfPresentation.Pages
         ///Last Updated By:	   Gabriel Dillon
         ///Last Updated:	   04/16/2026
         ///What Was Changed:   Added Summary Comment
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
         /// </summary>
         private void popupUserRoles_MouseEnter(object sender, MouseEventArgs e)
         {
@@ -578,6 +590,8 @@ namespace WpfPresentation.Pages
         ///Last Updated By:	   Gabriel Dillon
         ///Last Updated:	   04/16/2026
         ///What Was Changed:   Added Summary Comment
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
         /// </summary>
         private void popupUserGroups_MouseLeave(object sender, MouseEventArgs e)
         {
@@ -591,6 +605,8 @@ namespace WpfPresentation.Pages
         ///Last Updated By:	   Gabriel Dillon
         ///Last Updated:	   04/16/2026
         ///What Was Changed:   Added Summary Comment
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
         /// </summary>
         private void popupUserGroups_MouseEnter(object sender, MouseEventArgs e)
         {
@@ -618,6 +634,8 @@ namespace WpfPresentation.Pages
         ///Last Updated By:	   Gabriel Dillon
         ///Last Updated:	   04/16/2026
         ///What Was Changed:   Added Summary Comment
+        /// Final Check By:	   Cameron Bredberg
+        /// Review Date:	       04/15/2026
         /// </summary>
         private void GroupsPopupTimer_Tick(object sender, EventArgs e)
         {

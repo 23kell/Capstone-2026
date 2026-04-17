@@ -4,14 +4,15 @@ using System.Collections.Generic;
 namespace LogicLayerInterfaces
 {
     /// <summary>
-    /// <Summary>
     /// Creator: Abraham Kidane
     /// Created: 02/04/2026
     /// Summary: Defines the logic-layer contract for section-related operations that can be implemented by manager classes.
     /// Last Updated By: Abraham Kidane
     /// Last Updated: 03/28/2026
     /// What Was Changed: Added SelectSections so the presentation layer can load sections through the manager instead of calling the accessor directly.
-    /// </Summary>
+    /// Last Updated By: Celeste Brammer
+    /// Last Updated: 04/08/2026
+    /// What Was Changed: Added GetSection, DeactivateSection, and FilterAndSortSections methods
     /// </summary>
     public interface ISectionManager
     {
@@ -88,6 +89,44 @@ namespace LogicLayerInterfaces
         /// </summary>
         string[] UpdateSection(SectionRequest request);
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Returns a SectionRequest with data based on the given Section ID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="id">The id of the section</param>
+        /// <returns>A SectionRequest object containing Section data</returns>
+        SectionRequest GetSection(string id);
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Deactivates a section with the given id
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="id">The id of the section</param>
+        /// <returns>True if deactivation was successful, false otherwise</returns>
+        bool DeactivateSection(string id);
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Filters and sorts through the given IEnumerable collection of requests based on the filters given
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="sections">The IEnumerable collection to filter</param>
+        /// <param name="courseFilter">The course to filter for, defaulting to none</param>
+        /// <param name="searchText">The text to match. Will search through SectionId and description. Defaults to an empty string</param>
+        /// <param name="sortAscending">Whether to sort in ascending order, ordered by SectionId, with a false value sorting in descending order. Defaults to true</param>
+        /// <returns>The filtered/sorted IEnumerable collection</returns>
+        List<SectionRequest> FilterAndSortSections(IEnumerable<SectionRequest> sections, Course? courseFilter = null, string searchText = "", bool sortAscending = true);
 
 
     }

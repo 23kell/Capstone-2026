@@ -12,9 +12,9 @@ namespace CommunityResourceWeb.Controllers
     /// Created: 03/14/2026
     /// Summary: Controller for the Education view.
     ///         Service Recipients can search, sort, and filter active courses
-    /// Last Updated By: Cameron Bredberg
-    /// Last Updated: 04/01/2026
-    /// What Was Changed: Fixed constructor
+    /// Last Updated By: Emilia Keller
+    /// Last Updated: 04/17/2026
+    /// What Was Changed: Minor textbox fix
     /// </summary>
     public class EducationController : Controller
     {
@@ -131,6 +131,14 @@ namespace CommunityResourceWeb.Controllers
             }
         }
 
+        /// <summary>
+        /// Creator: Cameron Bredberg
+        /// Created: 2026-03-28
+        /// Summary: Populates the Organizations and course categories Drop Downs with appropriate data objects
+        /// Last Updated By: Emilia Keller
+        /// Last Updated: 2026-04-17
+        /// What Was Changed: Added missing summary comment.
+        /// </summary>
         private void PopulateDropDowns()
         {
             ViewBag.CourseCategories = _allCourses
@@ -149,10 +157,10 @@ namespace CommunityResourceWeb.Controllers
 
             ViewBag.SortOptions = new List<string>
             {
-                "CourseName",
+                "Course Name",
                 "Organization",
-                "CourseCategory",
-                "CourseCredits"
+                "Course Category",
+                "Course Credits"
             };
         }
 

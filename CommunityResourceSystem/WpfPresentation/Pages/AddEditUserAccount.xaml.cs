@@ -100,19 +100,33 @@ namespace WpfPresentation
             lblZipCodeError.FontSize = 15;
             lblStreetAddressError.FontSize = 15;
 
-            // HashSha256 can throw exceptions
-            if (pwdPassword.Password.Trim().Length > 0)
-            {
-                password = _userManager.HashSha256(pwdPassword.Password);
-            }
 
-            // Only deal with confirming password in create mode
-            if (!_isEdit)
+            try
             {
-                if (pwdConfirmPassword.Password.Trim().Length > 0)
+                // HashSha256 can throw exceptions
+                if (pwdPassword.Password.Trim().Length > 0)
+
                 {
-                    confirmPassword = _userManager.HashSha256(pwdConfirmPassword.Password);
+                    if (pwdPassword.Password.Trim().Length > 0)
+                    {
+                        password = _userManager.HashSha256(pwdPassword.Password);
+                    }
+
+                    // Only deal with confirming password in create mode
+                    if (!_isEdit)
+                    {
+                        if (pwdConfirmPassword.Password.Trim().Length > 0)
+                        {
+                            confirmPassword = _userManager.HashSha256(pwdConfirmPassword.Password);
+                        }
+                    }
                 }
+            }
+            // Shouldn't ever be called, but just in case
+            catch (ArgumentOutOfRangeException)
+            {
+                MessageBox.Show("Please enter a password");
+                return;
             }
 
             bool valid = ValidateUserInput(givenName, familyName, zipCode, email, phoneNumber, password, confirmPassword, streetAddress);
@@ -263,15 +277,6 @@ namespace WpfPresentation
                     valid = false;
                     lblPhoneNumberError.FontSize = 10;
                     lblPhoneNumberError.Text = "Phone number is invalid. Please enter only 10 digits. (ex: 111 111 1111)";
-                }
-            }
-            if (streetAddress.Length != 0)
-            {
-                if (!_userManager.IsValidStreetAddress(streetAddress))
-                {
-                    valid = false;
-                    lblStreetAddressError.FontSize = 10;
-                    lblStreetAddressError.Text = "Invalid street address (Enter in the pattern \"101 Example Road\")";
                 }
             }
 
