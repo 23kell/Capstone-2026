@@ -89,10 +89,10 @@ namespace DataAccessFakes
         /// Created: 04/15/2026
         /// Summary: Retrieves a section user by their UserID from the fake list.
         /// </summary>
-        public SectionUser SelectSectionUserById(string userId)
+        public SectionUser SelectSectionUserById(string sectionId, string userId)
         {
             // Mimics the real accessor by returning a new empty object if not found
-            return _sectionUsers.FirstOrDefault(su => su.UserID == userId) ?? new SectionUser();
+            return _sectionUsers.FirstOrDefault(su => su.UserID == userId && su.SectionID == sectionId) ?? new SectionUser();
         }
 
         ///<summary>

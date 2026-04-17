@@ -1,0 +1,132 @@
+﻿@*
+    Creator: Ryan VandenBerg
+    Created: 04/17/2026
+    Summary: Details view for displaying information of a specific section user.
+    Last updated by: Ryan VandenBerg
+    Last updated: 04/17/2026
+    Changes: Details View Initial Creation.
+*@
+
+@model DataDomain.SectionUser
+
+@{
+    ViewData["Title"] = "Section User Details";
+    var userProfile = ViewBag.UserProfile as DataDomain.User;
+}
+
+<div class="card my-4" style="border: 1px solid #CCCCCC;">
+    <div class="card-header" style="background-color: #4A90A4; color: white;">
+        <h4 class="mb-0 fw-bold">View Section User Details</h4>
+    </div>
+    <div class="card-body px-4 py-4">
+        
+        <!-- Section Information -->
+        <h5 style="color: #4682B4; font-weight: bold;" class="mb-2">Section Information</h5>
+        <hr class="mt-0 mb-4" />
+        
+        <div class="row mb-5">
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Section ID:</div>
+                    <div class="col-sm-7">@Model.SectionID</div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Created At:</div>
+                    <div class="col-sm-7">@Model.CreatedAt.ToString("MM/dd/yyyy")</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">User ID:</div>
+                    <div class="col-sm-7">@Model.UserID</div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Updated At:</div>
+                    <div class="col-sm-7">@Model.UpdatedAt.ToString("MM/dd/yyyy")</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Letter Grade:</div>
+                    <div class="col-sm-7">@Model.LetterGrade</div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Active Status:</div>
+                    <div class="col-sm-7">@(Model.Active ? "Yes" : "No")</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Information -->
+        <h5 style="color: #4A90A4; font-weight: bold;" class="mb-2">User Information</h5>
+        <hr class="mt-0 mb-4" />
+        
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Given Name:</div>
+                    <div class="col-sm-7">@(userProfile?.GivenName ?? "N/A")</div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">User ID:</div>
+                    <div class="col-sm-7">@(userProfile?.UserID ?? "N/A")</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Family Name:</div>
+                    <div class="col-sm-7">@(userProfile?.FamilyName ?? "N/A")</div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Address:</div>
+                    <div class="col-sm-7">@(userProfile?.StreetAddress ?? "N/A")</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Email:</div>
+                    <div class="col-sm-7">@(userProfile?.Email ?? "N/A")</div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Zip Code:</div>
+                    <div class="col-sm-7">@(userProfile?.ZipCode ?? "N/A")</div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">Phone Number:</div>
+                    <div class="col-sm-7">@(userProfile?.PhoneNumber ?? "N/A")</div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="row">
+                    <div class="col-sm-5 fw-bold">User Active:</div>
+                    <div class="col-sm-7">@(userProfile == null ? "N/A" : (userProfile.IsActive ? "Yes" : "No"))</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer" style="background-color: #F5F5F5; border-top: 1px solid #CCCCCC;">
+        <div class="d-flex justify-content-between">
+            <a asp-action="Index" class="btn fw-bold px-4" style="background-color: white; color: #4682B4; border: 1px solid #4682B4;">&#8592; Back</a>
+            <a asp-action="Edit" asp-route-sectionid="@Model?.SectionID" asp-route-userid="@Model?.UserID" class="btn fw-bold px-4" style="background-color: #4682B4; color: white;">Edit Details</a>
+        </div>
+    </div>
+</div>

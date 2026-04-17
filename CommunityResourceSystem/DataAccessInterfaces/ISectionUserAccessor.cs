@@ -35,7 +35,7 @@ namespace DataAccessInterfaces
         /// Last updated: 04/14/2026
         /// Changes: SelectSectionUserById Initial Creation.
         /// </summary>
-        public SectionUser SelectSectionUserById(string userId);
+        public SectionUser SelectSectionUserById(string sectionId, string userId);
 
         ///<summary>
         /// Creator: Ryan VandenBerg

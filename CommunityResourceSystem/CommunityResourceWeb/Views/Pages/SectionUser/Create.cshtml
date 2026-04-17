@@ -1,0 +1,58 @@
+﻿@*
+    Creator: Ryan VandenBerg
+    Created: 04/17/2026
+    Summary: Create view for creating a new section user.
+    Last updated by: Ryan VandenBerg
+    Last updated: 04/17/2026
+    Changes: Create View Initial Creation.
+*@
+@model DataDomain.SectionUser
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>SectionUser</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="SectionID" class="control-label"></label>
+                <input asp-for="SectionID" class="form-control" />
+                <span asp-validation-for="SectionID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserID" class="control-label"></label>
+                <input asp-for="UserID" class="form-control" />
+                <span asp-validation-for="UserID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="hidden" asp-for="LetterGrade" value="*" />
+            </div>
+            <div class="form-group">
+                <input type="hidden" asp-for="CreatedAt" value="@DateTime.UtcNow" />
+            </div>
+            <div class="form-group">
+                <input type="hidden" asp-for="UpdatedAt" value="@DateTime.UtcNow" />
+            </div>
+            <div class="form-group form-check">
+                <input type="hidden" class="form-check-input" asp-for="Active" value="true" />
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

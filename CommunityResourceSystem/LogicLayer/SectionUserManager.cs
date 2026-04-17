@@ -69,12 +69,12 @@ namespace LogicLayer
         /// Last updated: 04/14/2026
         /// Changes: GetSectionUserById Initial Creation.
         /// </summary>
-        public SectionUser GetSectionUserById(string userid)
+        public SectionUser GetSectionUserById(string sectionId, string userid)
         {
             SectionUser sectionUser = null;
             try
             {
-                sectionUser = _sectionUserAccessor.SelectSectionUserById(userid);
+                sectionUser = _sectionUserAccessor.SelectSectionUserById(sectionId, userid);
             }
             catch (ArgumentNullException anex)
             {

@@ -34,7 +34,7 @@ namespace LogicLayerInterfaces
         /// Last updated: 04/14/2026
         /// Changes: GetSectionUsers Initial Creation.
         /// </summary>
-        SectionUser GetSectionUserById(string userid);
+        SectionUser GetSectionUserById(string sectionid, string userid);
         ///<summary>
         /// Creator: Ryan VandenBerg
         /// Created: 04/14/2026

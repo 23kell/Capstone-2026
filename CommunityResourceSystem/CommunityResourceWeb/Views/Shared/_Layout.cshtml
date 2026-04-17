@@ -287,7 +287,10 @@
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Sponsors" ? "active" : "")">
                 <i class="bi bi-currency-dollar"></i> Sponsors
             </a>
-               
+            <a asp-controller="SectionUser" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "SectionUsers" ? "active" : "")">
+                <i class="bi bi-people"></i> Section Users
+            </a>
 
             <!-- ── Staff ───────────────────────────────────────────────────── -->
             @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Guest"))

@@ -42,17 +42,19 @@ Last Updated:		04/13/2026
 What Was Changed:	Initial Creation
 <Summary>
 */
-print '' print '*** creating procedure sp_select_sectionuser_by_userid ***'
+print '' print '*** creating procedure sp_select_sectionuser_by_id ***'
 GO
-CREATE PROCEDURE [dbo].[sp_select_sectionuser_by_userid]
+CREATE PROCEDURE [dbo].[sp_select_sectionuser_by_id]
 (
-	@UserID	nvarchar(50)
+	@SectionID	nvarchar(50),
+	@UserID		nvarchar(50)
 )
 AS
 	BEGIN
 		SELECT	[SectionID], [UserID], [LetterGrade], [CreatedAt], [UpdatedAt], [Active]
 		FROM	[SectionUser]
 		WHERE	[UserID] = @UserID
+		AND		[SectionID] = @SectionID
 	END
 GO
 
