@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DataAccessInterfaces;
+﻿using DataAccessInterfaces;
 using DataDomain;
 
 namespace DataAccessFakes
@@ -13,8 +8,8 @@ namespace DataAccessFakes
     /// Created: 2026-01-26
     /// Summary: Holds Fake Data about PerishableLocation
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-02-09
-    /// What Was Changed: Added feature to select a list of PerishableLocations
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Added implementation for ReactivatePerishableLocation and GetPerishableLocationVMbyID
     /// </summary>
     public class PerishableLocationDataAccessFake : IPerishableLocationDataAccess
     {
@@ -282,6 +277,63 @@ namespace DataAccessFakes
             }
 
             return results;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Returns the PerishableLocationVM where the ids match
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PerishableLocationVM SelectPerishableLocationVMbyID(int perishableLocationID)
+        {
+            PerishableLocation storageLocation = _perishableLocations.Where(l => l.PerishableLocationID == perishableLocationID)
+                                                                     .FirstOrDefault();
+            PerishableBatch batch = _perishableBatch.Where(i => i.PerishableLocationID == perishableLocationID)
+                                                    .FirstOrDefault();
+
+            PerishableLocationVM result = new PerishableLocationVM()
+            {
+                PerishableLocationID = perishableLocationID,
+                PerishableLocationTypeID = storageLocation.PerishableLocationTypeID,
+                IsFull = storageLocation.IsFull,
+                MaxWeight = storageLocation.MaxWeight,
+                StorageSize = storageLocation.StorageSize,
+                Active = storageLocation.Active,
+                CurrentWeight = (decimal)(batch.Weight * batch.ItemCount),
+                PerishableItemTypeID = batch.PerishableItemTypeID,
+                ItemCount = batch.ItemCount,
+                ExpirationDate = batch.ExpirationDate,
+            };
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Reactivate the ItemLocation where the ids match
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int ReactivatePerishableLocation(int perishableLocationID)
+        {
+            int count = 0;
+
+            foreach (var location in _perishableLocations)
+            {
+                if (location.PerishableLocationID == perishableLocationID)
+                {
+                    count = 1;
+                    location.Active = true;
+                    break;
+                }
+            }
+
+            return count;
         }
     }
 }

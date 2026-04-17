@@ -27,12 +27,12 @@ namespace CommunityResourceWeb.Controllers
         /// Created: 04/03/2026
         /// Summary: Shows a list of items matching provided filters. If no
         ///          filters are provided, will show all items
-        /// Last Updated By: Celeste Brammer
-        /// Last Updated: 04/03/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/13/2026
+        /// What Was Changed: Removed Staff,Admin requirements to view the page. 
+        ///         We want everyone to be able to see what items can be donated
         /// </summary>
         [HttpGet]
-        [Authorize(Roles = "Staff, Admin")]
         public ActionResult Index(string searchText, string itemTypeFilter, string sortBy = "ascending")
         {
             try

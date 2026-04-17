@@ -385,7 +385,7 @@
 
                 const roles = data.userRoles || [];
                 if (roles.length === 0) {
-                    list.innerHTML = "<li><em>No roles assigned</em></li>";
+                    list.innerHTML = data.error;
                 } else {
                     let html = "";
                     roles.forEach(role => {

@@ -100,19 +100,25 @@ namespace WpfPresentation
             lblZipCodeError.FontSize = 15;
             lblStreetAddressError.FontSize = 15;
 
+
             try
             {
+                // HashSha256 can throw exceptions
                 if (pwdPassword.Password.Trim().Length > 0)
-                {
-                    password = _userManager.HashSha256(pwdPassword.Password);
-                }
 
-                // Only deal with confirming password in create mode
-                if (!_isEdit)
                 {
-                    if (pwdConfirmPassword.Password.Trim().Length > 0)
+                    if (pwdPassword.Password.Trim().Length > 0)
                     {
-                        confirmPassword = _userManager.HashSha256(pwdConfirmPassword.Password);
+                        password = _userManager.HashSha256(pwdPassword.Password);
+                    }
+
+                    // Only deal with confirming password in create mode
+                    if (!_isEdit)
+                    {
+                        if (pwdConfirmPassword.Password.Trim().Length > 0)
+                        {
+                            confirmPassword = _userManager.HashSha256(pwdConfirmPassword.Password);
+                        }
                     }
                 }
             }

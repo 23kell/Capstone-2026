@@ -37,6 +37,8 @@ namespace WpfPresentation
         private IServiceListManager _serviceListManager;
         bool _focusNewItem = false;
         private ServiceListVM _serviceListVM = new ServiceListVM();
+
+
         public ViewListOfServiceAreasPage(UserVM accessToken)
         {
             _accessToken = accessToken;
@@ -46,6 +48,7 @@ namespace WpfPresentation
             InitializeComponent();
         }
 
+
         public ViewListOfServiceAreasPage(UserVM accessToken, ServiceListVM serviceListVM)
         {
             _accessToken = accessToken;
@@ -54,7 +57,6 @@ namespace WpfPresentation
             _serviceListManager = new ServiceListManager();
             _userManager = new UserManager();
             InitializeComponent();
-
 
         }
 
@@ -119,9 +121,9 @@ namespace WpfPresentation
             }
             catch (Exception ex)
             {
-
                 MessageBox.Show(ex.Message);
             }
+
             datServiceList.ItemsSource = null;
             datServiceList.Items.Clear();
             datServiceList.ItemsSource = _serviceListVMs;
@@ -259,6 +261,7 @@ namespace WpfPresentation
             }
             SetUpServiceGridUI();
         }
+
         /// <summary>
         /// Creator: Emilia Keller
         /// Created: 02/03/2026     
@@ -422,7 +425,6 @@ namespace WpfPresentation
             else  // virtual only
             {
 
-
                 SetUpServiceGridUI();
                 cmbStateFilter.Visibility = Visibility.Hidden;
             }
@@ -433,14 +435,15 @@ namespace WpfPresentation
         /// Created: 02/27/2026     
         /// Summary: event handler for selecting filter by state
         /// Last Updated By: Emilia Keller
-        /// Last Updated: 02/27/2026
-        /// What Was Changed: Inital Creation
+        /// Last Updated: 04/10/2026
+        /// What Was Changed: Added {} to meet coding standards
         /// </summary>
         private void cmbStateFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (cmbStateFilter.SelectedValue.ToString() != "System.Windows.Controls.ComboBoxItem: Filter By State")
-            
-                SetUpServiceGridUI();
+            { 
+                SetUpServiceGridUI(); 
+            }
             
         }
     }

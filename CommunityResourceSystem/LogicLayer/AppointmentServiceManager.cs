@@ -16,8 +16,8 @@ namespace LogicLayer
     /// Created: 2026-02-16
     /// Summary: Manages AppointmentServices for get, and storing data
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-02-16
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-03-23
+    /// What Was Changed: Added implementation for GetAppointmentServicePaginated
     /// </summary>
     public class AppointmentServiceManager : IAppointmentServiceManager
     {
@@ -112,13 +112,13 @@ namespace LogicLayer
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-16
-        /// Summary: Gets a PaginatedResults List of AppointmentServiceVMs that
-        ///          have OperationResults to validate the operation was successful
+        /// Summary: Gets a PaginatedResults List of AppointmentServiceVMs
+        ///          for a single provider based on the providerID
         /// Last Updated By: Hunter Jordan
         /// Last Updated: 2026-02-16
         /// What Was Changed: Initial Creation
         /// </summary>
-        public PaginatedResult<AppointmentServiceVM> GetAppointmentServicePaginated(string providerID, string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20)
+        public PaginatedResult<AppointmentServiceVM> GetAppointmentServiceByProviderPaginated(string providerID, string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20)
         {
             // Initialize all components of the results to avoid a null object returning
             PaginatedResult<AppointmentServiceVM> results = new PaginatedResult<AppointmentServiceVM>();
@@ -143,11 +143,47 @@ namespace LogicLayer
             }
             catch (Exception ex)
             {
-                throw new ApplicationException("Failed to retrieve a list of appointment services.",ex);
+                throw new ApplicationException("Failed to retrieve a list of appointment services by provider id.",ex);
             }
 
             return results;
-        } 
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Gets a PaginatedResults List of AppointmentServiceVMs
+        ///          of all providers
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> GetAppointmentServicePaginated(string status = "All", string serviceType = "All", int pageNumber = 1, int pageSize = 20)
+        {
+            // Initialize all components of the results to avoid a null object returning
+            PaginatedResult<AppointmentServiceVM> results = new PaginatedResult<AppointmentServiceVM>();
+            results.Item = new List<AppointmentServiceVM>();
+
+            if (status == null)
+            {
+                throw new ArgumentNullException("status cannot be null");
+            }
+            if (serviceType == null)
+            {
+                throw new ArgumentNullException("serviceType cannot be null");
+            }
+
+            try
+            {
+                results = _dataAccessor.SelectAppointmentServicePaginated(status, serviceType, pageNumber, pageSize);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to retrieve a list of appointment services.", ex);
+            }
+
+            return results;
+        }
 
         /// <summary>
         /// Creator: Hunter Jordan

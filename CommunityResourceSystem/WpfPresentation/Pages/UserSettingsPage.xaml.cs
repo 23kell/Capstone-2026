@@ -124,9 +124,9 @@ namespace WpfPresentation.Pages
         /// Created: 03/28/2026
         /// Summary: Saves settings to DB and AppPreferences. Applies both theme
         ///          and font size to ensure live state matches what was saved.
-        /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/28/2026
-        /// What Was Changed: Added FontSizeManager.ApplyFontSize() and AppPreferences.Save().
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Navigates to homepage if settings are saved successfully
         /// </summary>
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
@@ -156,6 +156,7 @@ namespace WpfPresentation.Pages
 
                     MessageBox.Show("Settings saved successfully.", "Settings",
                         MessageBoxButton.OK, MessageBoxImage.Information);
+                    this.NavigationService.Navigate(new HomePage());
                 }
                 else
                 {
@@ -175,15 +176,16 @@ namespace WpfPresentation.Pages
         /// Created: 03/28/2026
         /// Summary: Reverts BOTH theme and font size to last saved AppPreferences
         ///          values, then navigates back without saving.
-        /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/28/2026
-        /// What Was Changed: Added FontSizeManager revert alongside ThemeManager revert.
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Changed go back naviation to rediret to home page 
+        ///         so the user is not stuck in a loop with the log in page
         /// </summary>
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             ThemeManager.ApplyTheme(AppPreferences.LoadTheme());
             FontSizeManager.ApplyFontSize(AppPreferences.LoadFontSize());
-            NavigationService?.GoBack();
+            this.NavigationService.Navigate(new HomePage());
         }
     }
 }

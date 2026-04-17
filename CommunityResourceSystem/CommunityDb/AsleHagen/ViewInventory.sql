@@ -52,14 +52,13 @@ GO
 INSERT INTO [dbo].[PerishableLocation] 
 ([PerishableLocationTypeID], [IsFull], [MaxWeight], [StorageSize], [Active])
 VALUES 
-('WALK-IN-FREEZER', 0, 1000.00, 500.00, 1),
-('REFRIG-SHELF', 0, 200.00, 50.00, 1),
-('COLD-VAULT', 0, 150.00, 30.00, 1),
-('DEEP-CHILL', 0, 800.00, 400.00, 1),
-('WALK-IN-FREEZER', 0, 1000.00, 500.00, 1),
-('REFRIG-SHELF', 0, 200.00, 50.00, 1)
+('WALK-IN-FREEZER', 0, 9000.00, 500.00, 1),
+('REFRIG-SHELF', 0, 20000.00, 50.00, 1),
+('COLD-VAULT', 0, 31500.00, 30.00, 1),
+('DEEP-CHILL', 0, 31230.00, 400.00, 1),
+('WALK-IN-FREEZER',0, 3000.00, 500.00, 1),
+('REFRIG-SHELF', 0, 10000.00, 50.00, 1)
 GO
-
 
 print '' print '*** Inserting PerishableBatch Data ***'
 GO
@@ -84,8 +83,8 @@ VALUES
 ('Cheese', 10006, 80, 'Cheddar Block Batch B', '2026-04-15', GETDATE(), 85.00, 0, 1),
 
 -- Banana batches → WALK-IN-FREEZER #2 (10004)
-('Banana', 10007, 150, 'Banana Batch A', '2026-02-22', GETDATE(), 90.00, 0, 1),
-('Banana', 10007, 130, 'Banana Batch B', '2026-02-24', GETDATE(), 85.00, 0, 1),
+('Banana', 10007, 150, 'Banana Batch A', '2026-02-22', GETDATE(), 5.00, 0, 1),
+('Banana', 10007, 130, 'Banana Batch B', '2026-02-24', GETDATE(), 5.00, 0, 1),
 
 -- Yogurt batches → REFRIG-SHELF #2 (10005)
 ('Yogurt', 10008, 90, 'Greek Yogurt Batch A', '2026-03-05', GETDATE(), 60.00, 1, 1),
@@ -120,10 +119,10 @@ print '' print '*** Inserting ItemLocationType Data ***'
 GO
 INSERT INTO [dbo].[ItemLocationType] ([ItemLocationTypeID], [Description])
 VALUES 
-(1, 'General Warehouse Aisle'),
-(2, 'Secure Electronics Cage'),
-(3, 'Hazardous Material Rack'),
-(4, 'Bulk Storage Floor')
+('General Warehouse Aisle',''),
+('Secure Electronics Cage',''),
+('Hazardous Material Rack',''),
+('Bulk Storage Floor','')
 GO
 
 print '' print '*** Inserting ItemLocation Data ***'
@@ -131,12 +130,12 @@ GO
 INSERT INTO [dbo].[ItemLocation] 
 ([ItemLocationTypeID], [IsFull], [MaxWeight], [StorageSize], [Active])
 VALUES 
-('1', 0, 5000.00, 1000.00, 1),
-('2', 0, 500.00, 100.00, 1),
-('3', 0, 1200.00, 200.00, 1),
-('4', 0, 10000.00, 5000.00, 1),
-('1', 0, 3000.00, 800.00, 1),
-('2', 0, 400.00, 150.00, 1)
+('General Warehouse Aisle', 0, 5000.00, 1000.00, 1),
+('Secure Electronics Cage', 0, 500.00, 100.00, 1),
+('Hazardous Material Rack', 0, 1200.00, 200.00, 1),
+('Bulk Storage Floor', 0, 10000.00, 5000.00, 1),
+('General Warehouse Aisle', 0, 3000.00, 800.00, 1),
+('Secure Electronics Cage', 0, 400.00, 150.00, 1)
 GO
 
 print '' print '*** Inserting Item Data ***'

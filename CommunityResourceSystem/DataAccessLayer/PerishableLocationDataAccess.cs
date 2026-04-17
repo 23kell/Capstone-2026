@@ -14,8 +14,8 @@ namespace DataAccessLayer
     /// Created: 2026-01-26
     /// Summary: Connects to the database to access the PerishableLocation Table
     /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-01-26
-    /// What Was Changed: Initial Creation
+    /// Last Updated: 2026-04-01
+    /// What Was Changed: Added implementation for ReactivatePerishableLocation and GetPerishableLocationVMbyID
     /// </summary>
     public class PerishableLocationDataAccess : IPerishableLocationDataAccess
     {
@@ -54,7 +54,7 @@ namespace DataAccessLayer
             try
             {
                 conn.Open();
-                count = cmd.ExecuteNonQuery();
+                count = Convert.ToInt32(cmd.ExecuteScalar());
             }
             catch (Exception ex)
             {
@@ -307,8 +307,8 @@ namespace DataAccessLayer
                     {
                         int perishableLocationID = reader.GetInt32(0);
                         if (!results.ContainsKey(perishableLocationID))
-                        { 
-                            results.Add(perishableLocationID,new List<double>());
+                        {
+                            results.Add(perishableLocationID, new List<double>());
                         }
                         results[perishableLocationID].Add(Convert.ToDouble(reader.GetDecimal(1)));
                     }
@@ -325,6 +325,119 @@ namespace DataAccessLayer
             }
 
             return results;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Returns an PerishableLocationVM from the database
+        ///          where the ids match
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public PerishableLocationVM SelectPerishableLocationVMbyID(int perishableLocationID)
+        {
+            PerishableLocationVM result = null;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_select_perishable_location_by_id";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@PerishableLocationID", System.Data.SqlDbType.Int);
+
+            cmd.Parameters["@PerishableLocationID"].Value = perishableLocationID;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    if (result == null)
+                    {
+                        result = new PerishableLocationVM()
+                        {
+                            PerishableLocationID = reader.GetInt32(0),
+                            PerishableLocationTypeID = reader.GetString(1),
+                            IsFull = reader.GetBoolean(2),
+                            MaxWeight = reader.GetDecimal(3),
+                            StorageSize = reader.GetDecimal(4),
+                            Active = reader.GetBoolean(5),
+                            TempLog = new List<double>(),
+                        };
+
+                        // If the perishable location does not appear in the perishable batch table
+                        // the PerishableItemTypeID will return null meaning all other fields from that table
+                        // would be null
+                        if (!reader.IsDBNull(6))
+                        {
+                            result.PerishableItemTypeID = reader.GetString(6);
+                            result.ItemCount = reader.GetInt32(7);
+                            result.CurrentWeight = reader.GetInt32(7) * reader.GetDecimal(8);
+                            result.ExpirationDate = reader.GetDateTime(9);
+                        }
+                    }
+
+                    // Check if the Perishable location appears in the TempLog table
+                    if (!reader.IsDBNull(10))
+                    {
+                        result.TempLog.Add((double)reader.GetDecimal(10));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            finally
+            {
+                conn.Close();
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-01
+        /// Summary: Returns an number of rows affected
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated 2026-04-01
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int ReactivatePerishableLocation(int perishableLocationID)
+        {
+            int count = 0;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_reactivate_perishable_location";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@PerishableLocationID", System.Data.SqlDbType.Int);
+
+            cmd.Parameters["@PerishableLocationID"].Value = perishableLocationID;
+
+            try
+            {
+                conn.Open();
+                count = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            finally
+            {
+                conn.Close();
+            }
+
+            return count;
         }
     }
 }

@@ -171,7 +171,7 @@ namespace DataAccessFakes
                 }
                 if (serviceListVM.Email.Length > 100)
                 {
-                    throw new ArgumentException(" information Length Exceeded.");
+                    throw new ArgumentException("Information Length Exceeded.");
                 }
             }
             // regex from https://ihateregex.io/expr/email
@@ -189,7 +189,7 @@ namespace DataAccessFakes
                 || serviceListVM.GeneralAvailability.Length > 400
                 )
             {
-                throw new ArgumentException(" information Length Exceeded.");
+                throw new ArgumentException("Information Length Exceeded.");
             }
             else if (serviceListVM.ServiceName == null
                     || serviceListVM.ServiceDescription == null

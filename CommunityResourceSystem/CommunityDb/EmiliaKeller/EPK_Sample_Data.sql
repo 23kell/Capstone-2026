@@ -1,3 +1,14 @@
+/* 
+<summary>
+Creator: 			Emilia Keller
+Created: 			01/28/2026     
+Summary: 			Sample data for Location table and ServiceList table
+Last Updated By: 	Cameron Bredberg
+Last Updated: 		04/10/2026
+What Was Changed: 	Added summary
+</summary>
+*/
+
 USE [communityDb]
 
 

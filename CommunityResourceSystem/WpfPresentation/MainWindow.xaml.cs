@@ -57,11 +57,16 @@ namespace WpfPresentation
         /// </summary>
         internal Func<Page> _pendingNavigation = null;
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pageFactory"></param>
         internal void RequireLoginThenNavigate(Func<Page> pageFactory)
         {
             _pendingNavigation = pageFactory;
             FeatureFrame.Navigate(new LoginPage(this));
         }
+
 
         public MainWindow()
         {
@@ -72,6 +77,11 @@ namespace WpfPresentation
             InitializeComponent();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             LogOut();
@@ -89,6 +99,11 @@ namespace WpfPresentation
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
 
@@ -2000,6 +2015,33 @@ namespace WpfPresentation
         }
 
         /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Temporary Location for View Appointment Services.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 2026-03-23
+        /// What Was Changed: Replaced direct LoginPage navigate with RequireLoginThenNavigate.
+        ///                   Standardized authentication MessageBox. Removed duplicate definition.
+        /// </summary>
+        private void mnuAllAppointmentServices_Click(object sender, RoutedEventArgs e)
+		{
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view all appointment services.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    return new ViewAllAppointmentServices();
+                });
+                return;
+            }
+            FeatureFrame.Navigate(new ViewAllAppointmentServices());
+		}
+
+		/// <summary>
         /// Creator:			Celeste Brammer
         /// Created:			3/25/2026
         /// Summary:			Navigates user to view their accepted requests, only if the user
@@ -2008,7 +2050,7 @@ namespace WpfPresentation
         /// Last Updated:		3/25/2026
         /// What Was Changed:	Initial creation
         /// </summary>
-        private void mnuAcceptedRequestList_Click(object sender, RoutedEventArgs e)
+         private void mnuAcceptedRequestList_Click(object sender, RoutedEventArgs e)
         {
             if (_accessToken == null)
             {
@@ -2238,7 +2280,29 @@ namespace WpfPresentation
                 return;
             }
             FeatureFrame.Navigate(new ManageShipTo(_accessToken));
+        }
 
+        ///<summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 04/15/2026
+        /// Summary: This button brings the user to view a list of section users.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 04/15/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuViewSectionUsers_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view section users.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new SectionUserPage());
+                return;
+            }
+            FeatureFrame.Navigate(new SectionUserPage());
         }
     }
 }

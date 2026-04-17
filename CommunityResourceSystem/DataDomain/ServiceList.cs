@@ -20,34 +20,42 @@ namespace DataDomain
         [Key]
         [Display(Name ="Service List ID")]
         public int ServiceListID { get; set; }
+        
         [Required (ErrorMessage = "Add a Service Name")]
         [StringLength(250, ErrorMessage = "Service Name Length Exceeded")]
         [Display(Name = "Service Name")]
         public string? ServiceName { get; set; }
+        
         [Required (ErrorMessage = "Add a Service Description")]
         [StringLength(400, ErrorMessage = "Service Description Length Exceeded")]
         [Display(Name = "Service Description")]
         public string? ServiceDescription { get; set; }
+        
         [Required(ErrorMessage = "Add Listing Requirements and Elegability")]
         [StringLength(400, ErrorMessage = "Listing Requirements Length Exceeded")]
         [Display(Name = "Listing Requirements")]
         public string? ListingRequirements { get; set; }
+        
         [Required(ErrorMessage = "Add a Website Link")]
         [StringLength(250, ErrorMessage = "Website Link Length Exceeded")]
         [Display(Name = "Website Link")]
         [RegularExpression(@"^https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$|^[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&\/=]*)$", ErrorMessage= "Website must be in a Proper Format")]
         public string? WebsiteLink { get; set; }
+        
         [StringLength(100, ErrorMessage = "Email Address Length Exceeded")]
         [RegularExpression(@"[^@ \t\r\n]+@[^@ \t\r\n]+\.[^@ \t\r\n]+", ErrorMessage = "Email Address must be in proper format.")]
         public string? Email { get; set; }
+        
         [StringLength(20, ErrorMessage = "Phone Number Length Exceeded")]
         [RegularExpression (@"^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$", ErrorMessage = "Phone Number must be in proper format.")]
         [Display(Name = "Phone Number")]
         public string? Phone { get; set; }
+        
         [Required(ErrorMessage = "Add Days and Times Available")]
         [StringLength(400, ErrorMessage = "Availability Description Length Exceeded")]
         [Display(Name = "General Availability")]
         public string? GeneralAvailability { get; set; }
+        
         public bool Active { get; set; }
     }
     /// <summary>
@@ -64,11 +72,14 @@ namespace DataDomain
         [StringLength(2, ErrorMessage = "State must be a 2 character state code")]
         [Display(Name = "State/Territory")]
         public string? USState { get; set; }
+        
         [StringLength(60, ErrorMessage = "City Name Length Exceeded")]
         public string? City { get; set; }
+        
         [StringLength(5, ErrorMessage = "ZipCode Length Exceeded")]
         [RegularExpression(@"^[0-9]{5}(?:-[0-9]{4})?$", ErrorMessage = "ZipCode must be in proper format.")]
         public string? ZipCode { get; set; }
+        
         [StringLength(100, ErrorMessage = "Address Info Length Exceeded")]
         public string? Address { get; set; }
     }

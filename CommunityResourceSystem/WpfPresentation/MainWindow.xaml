@@ -3,10 +3,9 @@
      Creator: Edward McKeown
      Created: 01/16/2026
      Summary: This is the MainWindow.xaml, where all desktop applications begin
-     Last Updated By: Edward McKeown
-     Last Updated: 03/27/2026
-     What was Changed: Adding new features
-     Fixed: Button visual design with emojis and modern styling
+     Last Updated By: Cameron Bredberg
+     Last Updated: 04/16/2026
+     What was Changed: Hid the stack panel saying "account, settings, etc" because it was an inactive button
     </summary>
 -->
 <Window x:Name="Community_Support_System" x:Class="WpfPresentation.MainWindow"
@@ -177,6 +176,7 @@
                 <MenuItem x:Name="mnuShipment" Header="Shipments" Click="mnuShipment_Click" />
                 <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="View All Service Provider Restrictions" Click="mnuViewAllProviderRestrictions_Click" />
                 <MenuItem x:Name="mnuAdminPanelPage" Header="Manage Admin Panel" Click="mnuAdminPanelPage_Click" />
+                <MenuItem x:Name="mnuAllAppointmentServices" Header="View all appointment services" Click="mnuAllAppointmentServices_Click" />
                 <MenuItem x:Name="mnuWalkInSearch" Header="Find Walk-In Services" Click="mnuWalkInSearch_Click" />
                 <MenuItem x:Name="mnuFeaturedServices" Header="Featured Services" Click="mnuFeaturedServices_Click" />
                 <MenuItem x:Name="mnuMyReferrals" Header="My Referrals" Click="mnuMyReferrals_Click"/>
@@ -188,6 +188,7 @@
                 <MenuItem x:Name="mnuCreateNoticePage" Header="Create Notice Page" Click="mnuNoticePage_Click"/>
                 <MenuItem x:Name="mnuViewNoticesPage" Header="View Notices Page" Click="mnuViewNoticesPage_Click"/>
                 <MenuItem x:Name="mnuManageShipTo" Header="Manage Shipping Addresses" Click="mnuManageShipTo_Click" />
+                <MenuItem x:Name="mnuViewSectionUsers" Header="View Section Users" Click="mnuViewSectionUsers_Click" />
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>
@@ -253,7 +254,11 @@
                         <RowDefinition />
                     </Grid.RowDefinitions>
 
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="61,0,0,0" Width="182">
+                    <StackPanel Grid.Row="0" 
+                                Orientation="Horizontal" 
+                                HorizontalAlignment="Left" 
+                                Margin="61,0,0,0" 
+                                Width="182">
                         <TextBlock Text="⚙️" Style="{StaticResource EmojiTextStyle}" FontSize="14" Margin="0,2,5,0"/>
                         <Label x:Name="lblAccountSettings" FontSize="12"
                                Content="Accounts, Settings, &amp; Info"

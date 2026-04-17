@@ -36,6 +36,7 @@ namespace WpfPresentation
         private UserVM _accessToken = null;
         private ServiceListVM _existingServiceListVM;
         private bool _isEdit = false;
+
         public CreateEditServiceAreaPage(UserVM accessToken)
         {
             _serviceListManager = new ServiceListManager();

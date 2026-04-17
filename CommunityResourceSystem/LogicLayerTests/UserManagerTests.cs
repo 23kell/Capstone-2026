@@ -30,6 +30,8 @@ namespace LogicLayerTests
     public sealed class UserManagerTests
     {
         private UserManager _manager = null;
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -44,6 +46,8 @@ namespace LogicLayerTests
         {
             _manager = new UserManager(new UserAccessorFake());
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -67,6 +71,8 @@ namespace LogicLayerTests
             // assert
             Assert.AreEqual(expectedValue, actualValue);
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -85,9 +91,10 @@ namespace LogicLayerTests
             string actualValue = null;
             // act
             actualValue = _manager.HashSha256(password);
-            // assert
-            // nothing to do
+            // assert throws exception
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -106,9 +113,10 @@ namespace LogicLayerTests
             string acualValue = null;
             // act
             acualValue = _manager.HashSha256(password);
-            // assert
-            // nothing to do
+            // assert throws exception
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -131,6 +139,8 @@ namespace LogicLayerTests
             // assert
             Assert.AreEqual(expectedResult, actualResult);
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -153,6 +163,8 @@ namespace LogicLayerTests
             // assert
             Assert.AreEqual(expectedResult, actualResult);
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -175,6 +187,8 @@ namespace LogicLayerTests
             // assert
             Assert.AreEqual(expectedResult, actualResult);
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -196,6 +210,8 @@ namespace LogicLayerTests
             // assert
             Assert.AreEqual(expectedResult, actualResult);
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -205,6 +221,7 @@ namespace LogicLayerTests
         /// Last updated: 
         /// Changes: TestGetUserByEmailReturnsCorrectUser Initial Creation.
         /// </summary>
+        /// 
         [TestMethod]
         public void TestGetUserByEmailReturnsCorrectUser()
         {
@@ -218,6 +235,8 @@ namespace LogicLayerTests
             // assert
             Assert.AreEqual(expectedUserID, actualUserID);
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -241,6 +260,8 @@ namespace LogicLayerTests
             Assert.AreEqual("Admin", actualRoles[0]);
             Assert.AreEqual("User", actualRoles[1]);
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/29/2026
@@ -321,15 +342,18 @@ namespace LogicLayerTests
         /// Created: 02/06/2026
         /// Summary: Ensures that the account fails to get created
         ///          with an invalid email pattern
-        /// Last updated by: Celeste Brammer
-        /// Last updated: 02/06/2026
-        /// Changes: Added summary comments
+        /// Last updated by: Cameron Bredberg
+        /// Last updated: 04/11/2026
+        /// Changes: Updated to meet coding standards
         /// </summary>
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
         public void TestCreateAccountFailsWithInvalidEmail()
         {
-            User user = new User() { Email = "InvalidPattern" };
+            User user = new User() 
+            { 
+                Email = "InvalidPattern" 
+            };
             string password = "test";
 
             _manager.CreateAccount(user, password);
@@ -773,7 +797,6 @@ namespace LogicLayerTests
             string userId = "11111111-1111-1111-1111-111111111111";
             string oldPassword = "password";
             string newPassword = "newpassword";
-            const bool expectedResult = true;
             bool actualResult = false;
             // Act
             actualResult = _manager.ResetPassword(userId, oldPassword, newPassword);

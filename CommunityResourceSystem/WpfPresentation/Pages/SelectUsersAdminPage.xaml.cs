@@ -27,9 +27,9 @@ namespace WpfPresentation.Pages
     ///Summary:			        Initialize Page for selecting a user to view details 
     ///                         for, displays a list of all users in the system and 
     ///                         allows navigation to the user detail page for each user
-    ///Last Updated By:	        Gabriel Dillon
-    ///Last Updated:		    02/06/2026	
-    ///What Was Changed:	    Update Summary
+    ///Last Updated By:	        Cameron Bredberg
+    ///Last Updated:		    04/12/2026
+    ///What Was Changed:	    Added try/catch
     ///<Summary>
     public partial class SelectUsersAdminPage : Page
     {
@@ -57,19 +57,33 @@ namespace WpfPresentation.Pages
         ///<Summary>
         ///Creator:			    Gabriel Dillon
         ///Created:			    01/29/2026
-        ///Summary:			    Method to get the user accounts from the logic layer and add them to the observable collection for display
-        ///Last Updated By:	    Gabriel Dillon
-        ///Last Updated:		02/06/2026	
-        ///What Was Changed:	Update Summary
+        ///Summary:			    Method to get the user accounts from the logic layer and 
+        ///             add them to the observable collection for display
+        ///Last Updated By:	        Cameron Bredberg
+        ///Last Updated:		    04/12/2026
+        ///What Was Changed:	    Added try/catch
         ///<Summary>
         private void GetUserAccounts()
         {
-            var users = userManager.GetUsers();
-            UserAccounts.Clear();
-            foreach (var user in users)
+            try
             {
-                UserAccounts.Add(user);
+                var users = userManager.GetUsers();
+                UserAccounts.Clear();
+                foreach (var user in users)
+                {
+                    UserAccounts.Add(user);
+                }
             }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(
+                    $"An unexpected error occurred:\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            
         }
 
         ///<Summary>
