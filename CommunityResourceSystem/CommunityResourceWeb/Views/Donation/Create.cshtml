@@ -34,7 +34,15 @@
                         <!-- Service Provider / Facility -->
                         <div class="col-12">
                             <label asp-for="ProviderID" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Service Provider</label>
-                            <select asp-for="ProviderID" class="form-select border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring">
+                            
+                            <div class="form-check mb-2">
+                                <input asp-for="IsAreaOfGreatestNeed" class="form-check-input shadow-none" type="checkbox" id="chkAreaOfGreatestNeed">
+                                <label asp-for="IsAreaOfGreatestNeed" class="form-check-label small fw-semibold text-muted ms-2">
+                                    Donate to Area of Greatest Need
+                                </label>
+                            </div>
+
+                            <select asp-for="ProviderID" id="providerSelect" class="form-select border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring">
                                 @if (ViewData["ServiceProviders"] is IEnumerable<DataDomain.ServiceProvider> providers)
                                 {
                                     @foreach (var p in providers)
@@ -44,7 +52,7 @@
                                 }
                                 else
                                 {
-                                    <option value="47474747-4747-4747-4747-474747474747">Cedar Rapids Food Pantry (Default)</option>
+                                    <option value="47474747-4747-4747-4747-474747474747">Area of Greatest Need (Default)</option>
                                 }
                             </select>
                             <span asp-validation-for="ProviderID" class="text-danger x-small mt-1 d-block"></span>
@@ -137,6 +145,37 @@
         const handoffType = document.getElementById('HandoffType');
         const notes = document.getElementById('Notes');
         const summaryPreview = document.getElementById('summaryPreview');
+        const providerSelect = document.getElementById('providerSelect');
+        const chkAreaOfGreatestNeed = document.getElementById('chkAreaOfGreatestNeed');
+
+        let previousProvider = providerSelect.value;
+        
+        chkAreaOfGreatestNeed.addEventListener('change', function() {
+            if (this.checked) {
+                if (providerSelect.value !== '47474747-4747-4747-4747-474747474747') {
+                    previousProvider = providerSelect.value;
+                }
+                providerSelect.value = '47474747-4747-4747-4747-474747474747';
+                providerSelect.style.pointerEvents = 'none';
+                providerSelect.style.opacity = '0.7';
+            } else {
+                providerSelect.value = previousProvider;
+                providerSelect.style.pointerEvents = 'auto';
+                providerSelect.style.opacity = '1';
+            }
+        });
+
+        providerSelect.addEventListener('change', function() {
+            if (!chkAreaOfGreatestNeed.checked) {
+                previousProvider = this.value;
+            }
+        });
+
+        if (chkAreaOfGreatestNeed.checked) {
+            providerSelect.value = '47474747-4747-4747-4747-474747474747';
+            providerSelect.style.pointerEvents = 'none';
+            providerSelect.style.opacity = '0.7';
+        }
 
         selectedItem.addEventListener('change', function() {
             if (this.value === 'OTHER') {

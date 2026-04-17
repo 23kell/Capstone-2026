@@ -20,6 +20,8 @@ namespace CommunityResourceWeb.Models
 
         public bool IsPerishable { get; set; } = false;
 
+        public bool IsAreaOfGreatestNeed { get; set; } = false;
+
         [StringLength(500, ErrorMessage = "Notes cannot exceed 500 characters.")]
         public string? Notes { get; set; }
 

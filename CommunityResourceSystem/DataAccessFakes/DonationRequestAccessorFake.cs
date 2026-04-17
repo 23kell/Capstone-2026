@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -594,6 +594,113 @@ namespace DataAccessFakes
             }
 
             return detail;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Fakes retrieving expired donation requests based on days threshold
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        public List<ExpiredDonationRequestVM> SelectExpiredDonationRequests(int daysThreshold = 30)
+        {
+            List<ExpiredDonationRequestVM> expiredRequests = new List<ExpiredDonationRequestVM>();
+
+            var thresholdDate = DateTime.Now.AddDays(-daysThreshold);
+
+            foreach (var request in _requests)
+            {
+                if (request.IsActive && request.StatusID == "Pending" && request.RequestDate < thresholdDate)
+                {
+                    string userEmail = "";
+                    string givenName = "";
+                    string familyName = "";
+
+                    switch (request.UserID)
+                    {
+                        case "77777777-7777-7777-7777-777777777777":
+                            userEmail = "Robert.C@CommunityResource.com";
+                            givenName = "Robert";
+                            familyName = "Clark";
+                            break;
+                        case "88888888-8888-8888-8888-888888888888":
+                            userEmail = "Lisa.M@CommunityResource.com";
+                            givenName = "Lisa";
+                            familyName = "Martinez";
+                            break;
+                        case "99999999-9999-9999-9999-999999999999":
+                            userEmail = "James.T@CommunityResource.com";
+                            givenName = "James";
+                            familyName = "Taylor";
+                            break;
+                        case "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa":
+                            userEmail = "Patricia.L@CommunityResource.com";
+                            givenName = "Patricia";
+                            familyName = "Lewis";
+                            break;
+                        case "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb":
+                            userEmail = "Charles.H@CommunityResource.com";
+                            givenName = "Charles";
+                            familyName = "Harris";
+                            break;
+                    }
+
+                    string itemsSummary = "";
+                    if (request.RequestLines != null && request.RequestLines.Any())
+                    {
+                        itemsSummary = string.Join(", ", request.RequestLines.Select(rl => $"{rl.ItemID} (Qty: {rl.Quantity})"));
+                    }
+
+                    expiredRequests.Add(new ExpiredDonationRequestVM
+                    {
+                        DonationRequestID = request.DonationRequestID,
+                        UserID = request.UserID,
+                        Email = userEmail,
+                        GivenName = givenName,
+                        FamilyName = familyName,
+                        StreetAddress = request.StreetAddress,
+                        City = request.City,
+                        State = request.State,
+                        ZipCode = request.ZipCode,
+                        StatusID = request.StatusID,
+                        PickupDeliveryDetailsID = request.PickupDeliveryDetailsID,
+                        RequestDate = request.RequestDate,
+                        IsActive = request.IsActive,
+                        ItemsSummary = itemsSummary
+                    });
+                }
+            }
+
+            return expiredRequests;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Fakes updating a donation request status to Expired
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        public int UpdateDonationRequestToExpired(int donationRequestID)
+        {
+            int rows = 0;
+
+            foreach (var request in _requests)
+            {
+                if (request.DonationRequestID == donationRequestID && 
+                    request.IsActive && 
+                    request.StatusID == "Pending")
+                {
+                    request.StatusID = "Expired";
+                    rows = 1;
+                    break;
+                }
+            }
+
+            return rows;
         }
     }
 }

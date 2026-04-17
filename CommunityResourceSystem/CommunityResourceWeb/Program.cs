@@ -1,4 +1,4 @@
-﻿// Creator:        Edward McKeown
+// Creator:        Edward McKeown
 // Created:        03/09/2026
 // Summary:        Application entry point for the CRS ASP.NET Core MVC web application.
 //                 Configures cookie-based authentication using the CRS UserManager/UserAccessor
@@ -84,6 +84,7 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IDonationCheckInManager, DonationCheckInManager>();
             builder.Services.AddScoped<INotificationManager, NotificationManager>();
             builder.Services.AddScoped<IBatchManager, BatchManager>();
+            builder.Services.AddScoped<IDonationDropOffTimeManager, DonationDropOffTimeManager>();
 
 
             // ─────────────────────────────────────────────────────────────────

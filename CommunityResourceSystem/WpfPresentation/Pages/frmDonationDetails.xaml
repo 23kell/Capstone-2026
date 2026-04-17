@@ -354,6 +354,12 @@
         <!-- Footer -->
         <Border Grid.Row="2" Padding="20,10,20,15">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnApprove" Content="✓  Approve" Width="110" Height="38" 
+                        Margin="0,0,10,0" Style="{StaticResource BtnPrimary}" 
+                        Click="btnApprove_Click" Visibility="Collapsed"/>
+                <Button x:Name="btnDecline" Content="✕  Decline" Width="110" Height="38" 
+                        Margin="0,0,10,0" Background="#E74C3C" Foreground="White" BorderThickness="0"
+                        Click="btnDecline_Click" Visibility="Collapsed"/>
                 <Button x:Name="btnEdit" Content="✏️  Edit Donation" Width="140" Height="38" 
                         Margin="0,0,10,0"
                         Style="{StaticResource BtnPrimary}" Click="btnEdit_Click"/>

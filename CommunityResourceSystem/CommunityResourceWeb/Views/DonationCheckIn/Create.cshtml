@@ -12,7 +12,7 @@
             </ol>
         </nav>
         <h1 class="page-title">Check In Donation</h1>
-        <p class="page-subtitle">Log received donation and add to inventory</p>
+        <p class="page-subtitle">Log received donation items and add to inventory</p>
     </div>
 </div>
 
@@ -20,13 +20,155 @@
     <div class="col-lg-8">
         <div class="crs-card">
             <div class="crs-card-header">
-                <span>Donation Check-In Form</span>
+                <span>Step 1: Select Donation</span>
+            </div>
+            <div class="crs-card-body">
+                <!-- Donation Selection -->
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold">Select an Approved Donation</label>
+                        <select id="donationSelect" class="form-select">
+                            <option value="">-- Select a Donation --</option>
+                            @if (ViewBag.Donations != null)
+                            {
+                                foreach (var d in ViewBag.Donations)
+                                {
+                                    if (Model.DonationID == d.DonationID)
+                                    {
+                                        <option value="@d.DonationID" selected="selected">@d.DonationID - @d.DonationDescription</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@d.DonationID">@d.DonationID - @d.DonationDescription</option>
+                                    }
+                                }
+                            }
+                        </select>
+                        <small class="text-muted">Only Approved and Active donations are shown</small>
+                    </div>
+                </div>
+
+                <!-- Donation Info (populated dynamically) -->
+                <div id="donationInfo" class="mb-3" style="display:none;">
+                    <div class="alert alert-info mb-0">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <small class="text-muted">Donor</small>
+                                <p class="mb-0 fw-bold" id="donorEmail"></p>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">Description</small>
+                                <p class="mb-0" id="donationDesc"></p>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">Status</small>
+                                <p class="mb-0"><span class="badge bg-success" id="donationStatus"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Donation Line Items (auto-populated) -->
+        <div id="donationLinesCard" class="crs-card" style="display:none;">
+            <div class="crs-card-header">
+                <span>Step 2: Select Items to Check In</span>
+            </div>
+            <div class="crs-card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width:50px;">
+                                    <input type="checkbox" id="selectAll" checked class="form-check-input" />
+                                </th>
+                                <th>Item</th>
+                                <th>Description</th>
+                                <th>Perishable</th>
+                                <th style="width:120px;">Check-In Qty</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donationLinesBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Check-In Details -->
+        <div id="checkInDetailsCard" class="crs-card" style="display:none;">
+            <div class="crs-card-header">
+                <span>Step 3: Check-In Details</span>
+            </div>
+            <div class="crs-card-body">
+                <form id="batchCheckInForm" asp-action="BatchCheckIn" method="post">
+                    <input type="hidden" name="donationID" id="hiddenDonationID" />
+                    <div id="hiddenItemInputs"></div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Classification</label>
+                            <select name="classification" class="form-select">
+                                <option value="General">General</option>
+                                <option value="Food">Food</option>
+                                <option value="Tools">Tools</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Education">Education</option>
+                                <option value="Medical">Medical</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Temperature (°F)</label>
+                            <input type="number" name="temperature" class="form-control" 
+                                   step="0.1" value="72.0" id="temperatureInput" />
+                            <small class="text-muted">Required for perishable items (40°F threshold)</small>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Storage Status</label>
+                            <select name="storageStatus" class="form-select">
+                                <option value="Pending">Pending</option>
+                                <option value="In Storage">In Storage</option>
+                                <option value="Ready for Shipping">Ready for Shipping</option>
+                                <option value="Assigned">Assigned</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Storage Location</label>
+                            <input type="text" name="storageLocation" class="form-control" 
+                                   placeholder="e.g. Warehouse A, Shelf B-2" />
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Notes</label>
+                        <textarea name="notes" class="form-control" rows="3" 
+                                  placeholder="Additional notes about the donation..."></textarea>
+                    </div>
+
+                    <div class="pt-3 border-top">
+                        <button type="submit" class="btn btn-crs-primary px-4" id="btnBatchCheckIn">
+                            <i class="bi bi-box-arrow-in-down me-2"></i>Check In Selected Items
+                        </button>
+                        <a asp-action="Index" class="btn btn-link text-muted">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Single Item Check-In (fallback) -->
+        <div id="singleCheckInCard" class="crs-card" style="display:none;">
+            <div class="crs-card-header">
+                <span>Manual Check-In (Single Item)</span>
             </div>
             <div class="crs-card-body">
                 <form asp-action="Create" method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-                    <!-- Donation Selection -->
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label asp-for="DonationID" class="form-label fw-bold">Donation ID</label>
@@ -75,11 +217,9 @@
                                 <option value="Medical">Medical</option>
                                 <option value="Other">Other</option>
                             </select>
-                            <span asp-validation-for="Classification" class="text-danger small"></span>
                         </div>
                     </div>
 
-                    <!-- Temperature Logging -->
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Temperature (°F)</label>
@@ -91,7 +231,6 @@
                         </div>
                     </div>
 
-                    <!-- Storage Information -->
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label asp-for="StorageStatus" class="form-label fw-bold">Storage Status</label>
@@ -101,19 +240,16 @@
                                 <option value="Ready for Shipping">Ready for Shipping</option>
                                 <option value="Assigned">Assigned</option>
                             </select>
-                            <span asp-validation-for="StorageStatus" class="text-danger small"></span>
                         </div>
                         <div class="col-md-6">
                             <label asp-for="StorageLocation" class="form-label fw-bold">Storage Location</label>
                             <input asp-for="StorageLocation" class="form-control" placeholder="e.g. Warehouse A, Shelf B-2" />
-                            <span asp-validation-for="StorageLocation" class="text-danger small"></span>
                         </div>
                     </div>
 
                     <div class="mb-4">
                         <label asp-for="Notes" class="form-label fw-bold">Notes</label>
-                        <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Additional notes about the donation..."></textarea>
-                        <span asp-validation-for="Notes" class="text-danger small"></span>
+                        <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Additional notes..."></textarea>
                     </div>
 
                     <div class="pt-3 border-top">
@@ -134,27 +270,186 @@
                 <strong>Normal Flow:</strong>
             </p>
             <ol class="small mb-3">
-                <li>Select donation to check in</li>
-                <li>Enter item details and classification</li>
-                <li>Log temperature (for perishables)</li>
-                <li>Set storage status and location</li>
-                <li>Submit to add to inventory</li>
+                <li>Select an approved donation</li>
+                <li>Review and select items to check in</li>
+                <li>Set classification, temperature, and storage details</li>
+                <li>Submit to create check-in records</li>
+                <li>Use "Complete" to finalize and <strong>add items to inventory</strong></li>
             </ol>
-            <p class="mb-0 small text-muted">
-                <i class="bi bi-exclamation-triangle me-1"></i>
-                After check-in, use "Complete" to log temperature and add item to inventory.
+            <hr />
+            <p class="mb-2 small">
+                <strong><i class="bi bi-box-seam me-1"></i>Inventory Integration:</strong>
             </p>
+            <ul class="small mb-0">
+                <li>When "Complete" is clicked, the item's <strong>Qty On Hand</strong> in inventory is automatically increased</li>
+                <li>Temperature is logged for perishable items (40°F threshold)</li>
+                <li>Admins and managers are notified</li>
+            </ul>
+        </div>
+
+        <div class="crs-card mt-3">
+            <div class="crs-card-header">
+                <span>Quick Actions</span>
+            </div>
+            <div class="crs-card-body">
+                <a href="javascript:void(0)" id="toggleManualMode" class="btn btn-outline-secondary btn-sm w-100 mb-2">
+                    <i class="bi bi-pencil me-1"></i>Switch to Manual Entry
+                </a>
+                <a asp-action="Index" class="btn btn-outline-primary btn-sm w-100">
+                    <i class="bi bi-list me-1"></i>View All Check-Ins
+                </a>
+            </div>
         </div>
     </div>
 </div>
 
 @section Scripts {
     <script>
+        // Auto-load donation lines when a donation is selected
+        document.getElementById('donationSelect').addEventListener('change', function () {
+            var donationID = this.value;
+            var donationInfo = document.getElementById('donationInfo');
+            var linesCard = document.getElementById('donationLinesCard');
+            var detailsCard = document.getElementById('checkInDetailsCard');
+            var linesBody = document.getElementById('donationLinesBody');
+
+            if (!donationID) {
+                donationInfo.style.display = 'none';
+                linesCard.style.display = 'none';
+                detailsCard.style.display = 'none';
+                return;
+            }
+
+            // AJAX call to load donation lines
+            fetch('@Url.Action("GetDonationLines")' + '?donationID=' + encodeURIComponent(donationID))
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Show donation info
+                        document.getElementById('donorEmail').textContent = data.donation.email;
+                        document.getElementById('donationDesc').textContent = data.donation.description;
+                        document.getElementById('donationStatus').textContent = data.donation.status;
+                        donationInfo.style.display = 'block';
+
+                        // Populate hidden donation ID
+                        document.getElementById('hiddenDonationID').value = donationID;
+
+                        // Populate lines table
+                        linesBody.innerHTML = '';
+                        if (data.lines && data.lines.length > 0) {
+                            data.lines.forEach(function (line, index) {
+                                var row = document.createElement('tr');
+                                row.innerHTML =
+                                    '<td><input type="checkbox" class="form-check-input line-checkbox" data-index="' + index + '" checked /></td>' +
+                                    '<td><strong>' + escapeHtml(line.itemID || line.lineDescription) + '</strong></td>' +
+                                    '<td>' + escapeHtml(line.lineDescription) + '</td>' +
+                                    '<td>' + (line.perishable ? '<span class="badge bg-warning">Yes</span>' : '<span class="badge bg-secondary">No</span>') + '</td>' +
+                                    '<td><input type="number" class="form-control form-control-sm qty-input" data-index="' + index + '" min="1" value="' + line.itemQuantity + '" /></td>';
+
+                                row.dataset.itemId = line.itemID || line.lineDescription;
+                                row.dataset.lineDesc = line.lineDescription;
+                                row.dataset.qty = line.itemQuantity;
+                                row.dataset.perishable = line.perishable;
+                                linesBody.appendChild(row);
+                            });
+                            linesCard.style.display = 'block';
+                            detailsCard.style.display = 'block';
+                        } else {
+                            linesBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">No line items found for this donation.</td></tr>';
+                            linesCard.style.display = 'block';
+                            detailsCard.style.display = 'block';
+                        }
+                    } else {
+                        alert(data.message || 'Error loading donation lines.');
+                    }
+                })
+                .catch(err => {
+                    console.error('Error:', err);
+                    alert('Error loading donation lines. Please try again.');
+                });
+        });
+
+        // Select All checkbox
+        document.getElementById('selectAll').addEventListener('change', function () {
+            var checkboxes = document.querySelectorAll('.line-checkbox');
+            checkboxes.forEach(cb => cb.checked = this.checked);
+        });
+
+        // Before batch submit, populate hidden inputs for selected items
+        document.getElementById('batchCheckInForm').addEventListener('submit', function (e) {
+            var hiddenInputs = document.getElementById('hiddenItemInputs');
+            hiddenInputs.innerHTML = '';
+
+            var rows = document.querySelectorAll('#donationLinesBody tr');
+            var hasSelected = false;
+
+            rows.forEach(function (row) {
+                var cb = row.querySelector('.line-checkbox');
+                if (cb && cb.checked) {
+                    hasSelected = true;
+                    var qtyInput = row.querySelector('.qty-input');
+                    var qty = qtyInput ? qtyInput.value : row.dataset.qty;
+                    var itemId = row.dataset.itemId;
+                    var lineDesc = row.dataset.lineDesc;
+                    var perishable = row.dataset.perishable === 'true';
+
+                    hiddenInputs.innerHTML +=
+                        '<input type="hidden" name="itemIDs" value="' + escapeHtml(itemId) + '" />' +
+                        '<input type="hidden" name="quantities" value="' + qty + '" />' +
+                        '<input type="hidden" name="lineDescriptions" value="' + escapeHtml(lineDesc) + '" />' +
+                        '<input type="hidden" name="perishableFlags" value="' + perishable + '" />';
+                }
+            });
+
+            if (!hasSelected) {
+                e.preventDefault();
+                alert('Please select at least one item to check in.');
+            }
+        });
+
+        // Toggle manual mode
+        document.getElementById('toggleManualMode').addEventListener('click', function () {
+            var singleCard = document.getElementById('singleCheckInCard');
+            var batchCards = document.querySelectorAll('#donationLinesCard, #checkInDetailsCard');
+            
+            if (singleCard.style.display === 'none') {
+                singleCard.style.display = 'block';
+                this.innerHTML = '<i class="bi bi-grid me-1"></i>Switch to Batch Mode';
+                batchCards.forEach(c => c.style.display = 'none');
+            } else {
+                singleCard.style.display = 'none';
+                this.innerHTML = '<i class="bi bi-pencil me-1"></i>Switch to Manual Entry';
+                // Re-trigger selection if a donation is selected
+                var sel = document.getElementById('donationSelect');
+                if (sel.value) {
+                    sel.dispatchEvent(new Event('change'));
+                }
+            }
+        });
+
         // Temperature validation for perishables
-        document.querySelector('input[name="Temperature"]').addEventListener('change', function() {
-            var temp = parseFloat(this.value);
-            if (temp > 40) {
-                alert('Warning: Temperature exceeds 40°F. This item may not be safe for storage.');
+        var tempInput = document.getElementById('temperatureInput');
+        if (tempInput) {
+            tempInput.addEventListener('change', function () {
+                var temp = parseFloat(this.value);
+                if (temp > 40) {
+                    alert('Warning: Temperature exceeds 40°F. Perishable items may not be safe for storage.');
+                }
+            });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            var div = document.createElement('div');
+            div.appendChild(document.createTextNode(text));
+            return div.innerHTML;
+        }
+
+        // If a donation was pre-selected (via query string), trigger load
+        window.addEventListener('DOMContentLoaded', function () {
+            var sel = document.getElementById('donationSelect');
+            if (sel.value) {
+                sel.dispatchEvent(new Event('change'));
             }
         });
     </script>

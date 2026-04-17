@@ -1,13 +1,14 @@
-﻿<!--
+<!--
      <summary>
      Creator: Celeste Brammer
      Created: 02/20/2026
      Summary: Shows list of Accepted Donations (Items)
               Results can be filtered by ItemType and Name, as well as sorted by name
               in either ascending or descending order
-     Last Updated By: Celeste Brammer
-     Last Updated: 02/20/2026
-     What was Changed: Initial Creation.
+     Last Updated By: Yahya Halim
+     Last Updated: 04/15/2026
+     What was Changed: Added donation check-in summary banner, From Donation Check-In
+                       filter, and Refresh button for inventory integration.
     </summary>
 -->
     <Page x:Class="WpfPresentation.Pages.AcceptedDonationList"
@@ -25,9 +26,10 @@
         <Grid.RowDefinitions>
             <!-- Header -->
             <RowDefinition Height="50"/>
+            <!-- Check-In Summary -->
+            <RowDefinition Height="Auto"/>
             <!-- Content Area -->
             <RowDefinition />
-            <!-- Content Area -->
         </Grid.RowDefinitions>
 
         <!-- Header Section -->
@@ -37,8 +39,16 @@
                        Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+        <!-- Donation Check-In Summary Banner -->
+        <Border Grid.Row="1" Background="#E8F5E9" Padding="10,8" Margin="10,5,10,0">
+            <TextBlock x:Name="txtCheckInSummary"
+                       FontSize="12" Foreground="#2E7D32"
+                       FontWeight="SemiBold"
+                       Visibility="Collapsed"/>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Border Grid.Row="2" BorderBrush="#CCCCCC" 
                 BorderThickness="1" Margin="10" Padding="15">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
@@ -76,6 +86,12 @@
                         Margin="10,0,0,0"
                         Background="DarkSlateBlue" Foreground="White"
                         FontWeight="Bold" Click="btnViewEditDeactivateItemDetail_Click"  />
+
+                            <Button x:Name="btnRefresh" Grid.Column="3" 
+                        Content="🔄 Refresh" Width="80" Height="35"
+                        Margin="10,0,0,0"
+                        Background="#4A90A4" Foreground="White"
+                        FontWeight="Bold" Click="btnRefresh_Click" />
                         </Grid>
                     </Border>
                     <!-- Filter Controls -->
@@ -105,6 +121,7 @@
                           Height="28" VerticalContentAlignment="Center"
                           FontSize="12" SelectionChanged="cmbItemTypeFilter_SelectionChanged">
                                 <ComboBoxItem Content="All Item Types" IsSelected="True"/>
+                                <ComboBoxItem Content="From Donation Check-In"/>
                                 <ComboBoxItem Content="Cup"/>
                             </ComboBox>
 

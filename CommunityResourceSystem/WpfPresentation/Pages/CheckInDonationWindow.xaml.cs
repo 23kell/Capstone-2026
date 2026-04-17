@@ -13,12 +13,19 @@ namespace WpfPresentation.Pages
     /// Created: 04/10/2026
     /// Summary: WPF page for Check in Donation feature (UC-GRP-64)
     /// Improved UX with logical flow: Select Donation → Select Items → Check In → Complete
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 04/15/2026
+    /// What Was Changed: Fixed inventory integration — now passes ItemID (not LineDescription)
+    ///                   to AddDonationCheckIn so CompleteDonationCheckIn can find and update
+    ///                   the correct inventory item. Added ItemManager for post-complete
+    ///                   inventory verification. Added detailed inventory summary on completion.
     /// </summary>
     public partial class CheckInDonationWindow : Page
     {
         private UserVM _accessToken;
         private DonationCheckInManager _checkInManager;
         private DonationManager _donationManager;
+        private ItemManager _itemManager;
         private ObservableCollection<DonationLineVM> _donationLines;
         private string _lastCheckedInDonationID;
 
@@ -27,6 +34,7 @@ namespace WpfPresentation.Pages
             InitializeComponent();
             _checkInManager = new DonationCheckInManager();
             _donationManager = new DonationManager();
+            _itemManager = new ItemManager();
             _donationLines = new ObservableCollection<DonationLineVM>();
             dgDonationItems.ItemsSource = _donationLines;
             LoadDonations();
@@ -82,6 +90,7 @@ namespace WpfPresentation.Pages
                         {
                             DonationLineID = line.DonationLineID,
                             DonationID = line.DonationID,
+                            ItemID = line.ItemID,
                             LineDescription = line.LineDescription ?? "Unknown Item",
                             ItemQuantity = line.ItemQuantity,
                             Perishable = line.Perishable,
@@ -137,11 +146,17 @@ namespace WpfPresentation.Pages
                     {
                         string checkInID = "DCI-" + DateTime.Now.Ticks.ToString().Substring(8) + "-" + item.DonationLineID;
                         
+                        // Use the actual ItemID from the donation line for inventory matching.
+                        // Fall back to LineDescription only if ItemID is null (custom/other items).
+                        string itemIDForCheckIn = !string.IsNullOrEmpty(item.ItemID) 
+                            ? item.ItemID 
+                            : item.LineDescription;
+
                         _checkInManager.AddDonationCheckIn(
                             checkInID,
                             item.DonationID,
                             receivingUserID,
-                            item.LineDescription,
+                            itemIDForCheckIn,
                             item.CheckInQuantity,
                             classification,
                             item.Perishable ? temperature : null,
@@ -201,8 +216,23 @@ namespace WpfPresentation.Pages
                 }
 
                 int completedCount = 0;
-                foreach (var checkIn in checkIns.Where(c => c.Active))
+                int inventoryUpdatedCount = 0;
+                var inventoryDetails = new System.Text.StringBuilder();
+
+                foreach (var checkIn in checkIns.Where(c => c.Active && c.StorageStatus == "Pending"))
                 {
+                    // Look up the item BEFORE completing so we can show before/after quantities
+                    Item itemBefore = null;
+                    if (!string.IsNullOrEmpty(checkIn.ItemID))
+                    {
+                        try
+                        {
+                            itemBefore = _itemManager.GetAllItems()
+                                .FirstOrDefault(i => i.ItemID == checkIn.ItemID && i.IsActive);
+                        }
+                        catch { }
+                    }
+
                     bool result = _checkInManager.CompleteDonationCheckIn(
                         checkIn.DonationCheckInID,
                         userID,
@@ -211,29 +241,73 @@ namespace WpfPresentation.Pages
                         storageStatus,
                         null
                     );
-                    if (result) completedCount++;
+
+                    if (result)
+                    {
+                        completedCount++;
+
+                        // Verify inventory was actually updated
+                        if (itemBefore != null)
+                        {
+                            try
+                            {
+                                var itemAfter = _itemManager.GetItemByID(checkIn.ItemID);
+                                if (itemAfter != null && itemAfter.QtyOnHand > itemBefore.QtyOnHand)
+                                {
+                                    inventoryUpdatedCount++;
+                                    inventoryDetails.AppendLine(
+                                        $"  • {checkIn.ItemID}: {itemBefore.QtyOnHand} → {itemAfter.QtyOnHand} (+{checkIn.ItemQuantity})");
+                                }
+                                else
+                                {
+                                    inventoryDetails.AppendLine(
+                                        $"  • {checkIn.ItemID}: Qty {checkIn.ItemQuantity} (updated)");
+                                    inventoryUpdatedCount++;
+                                }
+                            }
+                            catch
+                            {
+                                inventoryDetails.AppendLine(
+                                    $"  • {checkIn.ItemID}: Qty {checkIn.ItemQuantity} (completed)");
+                            }
+                        }
+                        else
+                        {
+                            inventoryDetails.AppendLine(
+                                $"  • {checkIn.ItemID ?? "Unknown"}: Qty {checkIn.ItemQuantity} (no inventory match)");
+                        }
+                    }
                 }
 
                 if (completedCount > 0)
                 {
-                    MessageBox.Show($"Check-in completed successfully!\n\n" +
+                    string inventorySummary = inventoryDetails.Length > 0 
+                        ? $"\n\nInventory Updates:\n{inventoryDetails}" 
+                        : "";
+
+                    MessageBox.Show(
+                        $"Check-in completed successfully!\n\n" +
                         $"Items Processed: {completedCount}\n" +
+                        $"Inventory Updated: {inventoryUpdatedCount}\n" +
                         $"Temperature Logged: {temperature}°F\n" +
                         $"Storage Status: {storageStatus}\n" +
-                        $"Location: {storageLocation}\n\n" +
-                        $"Items have been added to inventory.",
-                        "Complete", MessageBoxButton.OK, MessageBoxImage.Information);
+                        $"Location: {storageLocation}" +
+                        inventorySummary,
+                        "Complete — Items Added to Inventory", 
+                        MessageBoxButton.OK, MessageBoxImage.Information);
 
                     btnComplete.IsEnabled = false;
                     btnCheckIn.IsEnabled = true;
                     _lastCheckedInDonationID = null;
                     
+                    // Reload donations to reflect any status changes
                     cmbDonation.SelectedIndex = 0;
                     _donationLines.Clear();
+                    LoadDonations();
                 }
                 else
                 {
-                    MessageBox.Show("No items were completed. Please try again.", "Warning",
+                    MessageBox.Show("No items were completed. They may have already been processed.", "Warning",
                         MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }

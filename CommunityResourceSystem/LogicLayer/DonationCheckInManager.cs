@@ -256,8 +256,9 @@ namespace LogicLayer
         /// Created: 04/10/2026
         /// Summary: Complete the donation check-in process (update status + add to inventory)
         /// Last Updated By: Yahya Halim
-        /// Last Updated: 04/14/2026
-        /// What Was Changed: Use ItemManager, skip temp logging to avoid column issues
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added StorageStatus update after inventory addition to prevent
+        ///                   double-completion. Only processes Pending check-ins.
         /// </summary>
         public bool CompleteDonationCheckIn(string donationCheckInID, string userID, decimal temperature,
             decimal correctTemperature, string storageStatus, int? itemLocationID)
@@ -266,7 +267,18 @@ namespace LogicLayer
             try
             {
                 var checkIn = _checkInAccessor.SelectDonationCheckInByID(donationCheckInID);
-                if (checkIn != null && !string.IsNullOrEmpty(checkIn.ItemID))
+                if (checkIn == null)
+                {
+                    return false;
+                }
+
+                // Prevent double-completion: only process Pending check-ins
+                if (checkIn.StorageStatus != "Pending")
+                {
+                    return true; // Already completed — not an error, just skip
+                }
+
+                if (!string.IsNullOrEmpty(checkIn.ItemID))
                 {
                     var existingItem = _itemManager.GetAllItems().FirstOrDefault(i => i.ItemID == checkIn.ItemID && i.IsActive);
                     if (existingItem != null)
@@ -289,8 +301,24 @@ namespace LogicLayer
                     }
                     else
                     {
+                        // Item not found in inventory — still mark check-in as complete
                         result = true;
                     }
+                }
+                else
+                {
+                    // No ItemID on check-in — still mark as complete
+                    result = true;
+                }
+
+                // Update the check-in record's storage status so it can't be double-completed
+                if (result)
+                {
+                    try
+                    {
+                        _checkInAccessor.UpdateDonationCheckInStatus(donationCheckInID, storageStatus ?? "In Storage");
+                    }
+                    catch { /* Status update is best-effort; inventory was already updated */ }
                 }
             }
             catch (Exception ex)

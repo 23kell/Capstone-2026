@@ -112,6 +112,8 @@ namespace WpfPresentation.Pages
             {
                 brdDeactivated.Visibility = Visibility.Visible;
                 btnEdit.Visibility = Visibility.Collapsed;
+                if (btnApprove != null) btnApprove.Visibility = Visibility.Collapsed;
+                if (btnDecline != null) btnDecline.Visibility = Visibility.Collapsed;
             }
             else
             {
@@ -119,10 +121,14 @@ namespace WpfPresentation.Pages
                 if (_donation.Status == "Pending" || _donation.Status == "Paused" || _donation.Status == "Rescheduled")
                 {
                     btnEdit.Visibility = Visibility.Visible;
+                    if (btnApprove != null) btnApprove.Visibility = Visibility.Visible;
+                    if (btnDecline != null) btnDecline.Visibility = Visibility.Visible;
                 }
                 else
                 {
                     btnEdit.Visibility = Visibility.Collapsed;
+                    if (btnApprove != null) btnApprove.Visibility = Visibility.Collapsed;
+                    if (btnDecline != null) btnDecline.Visibility = Visibility.Collapsed;
                 }
             }
 
@@ -451,6 +457,54 @@ namespace WpfPresentation.Pages
             catch (Exception ex)
             {
                 MessageBox.Show("Error updating handoff: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void btnApprove_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to approve this donation?", "Confirm Approval", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    if (_donationManager.ApproveDonation(_donation.DonationID))
+                    {
+                        MessageBox.Show("Donation approved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                        _donation.Status = "Approved";
+                        PopulateDetails();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to approve donation.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error approving donation: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        private void btnDecline_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to decline this donation?", "Confirm Decline", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    if (_donationManager.DeclineDonation(_donation.DonationID))
+                    {
+                        MessageBox.Show("Donation declined.", "Declined", MessageBoxButton.OK, MessageBoxImage.Information);
+                        _donation.Status = "Declined";
+                        PopulateDetails();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to decline donation.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error declining donation: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
     }

@@ -323,12 +323,17 @@ namespace LogicLayer
 
                             foreach (var line in donationLines)
                             {
-                                var existingItem = allItems.FirstOrDefault(i => i.ItemID == line.LineDescription && i.IsActive);
+                                // Determine the ID to use: use ItemID if available, else fallback to LineDescription
+                                string effectiveItemID = !string.IsNullOrEmpty(line.ItemID) ? line.ItemID : line.LineDescription;
+                                
+                                if (string.IsNullOrEmpty(effectiveItemID)) continue; // Skip if both are null
+
+                                var existingItem = allItems.FirstOrDefault(i => i.ItemID == effectiveItemID && i.IsActive);
                                 if (existingItem == null)
                                 {
                                     var newItem = new Item
                                     {
-                                        ItemID = line.LineDescription ?? line.LineDescription,
+                                        ItemID = effectiveItemID,
                                         ItemLocationID = 1,
                                         ItemTypeID = "General",
                                         QtyOnHand = 0,
@@ -617,6 +622,25 @@ namespace LogicLayer
                                     };
                                     existingItem.QtyOnHand += line.ItemQuantity;
                                     _itemManager.UpdateItemByID(line.LineDescription, oldItem, existingItem);
+
+                                    try
+                                    {
+                                        var receivingRecordManager = new ReceivingRecordManager();
+                                        receivingRecordManager.AddReceivingRecord(
+                                            null,
+                                            existingItem.ItemID,
+                                            donation.UserID,
+                                            donation.UserID,
+                                            DateTime.Now,
+                                            "Donation Received: Area of Greatest Need",
+                                            "Each",
+                                            "Donation"
+                                        );
+                                    }
+                                    catch (Exception rrEx)
+                                    {
+                                        System.Diagnostics.Debug.WriteLine($"Failed to add receiving record for inventory update: {rrEx.Message}");
+                                    }
                                 }
                             }
                         }

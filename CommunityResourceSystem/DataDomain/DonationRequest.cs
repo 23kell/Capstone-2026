@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -29,6 +29,32 @@ namespace DataDomain
         public DateTime RequestDate { get; set; }
         public bool IsActive { get; set; }
 		public List<DonationRequestLine>? RequestLines { get; set; }
+    }
+
+    /// <summary>
+    /// Creator: Yahya Halim
+    /// Created: 04/16/2026
+    /// Summary: View model for expired donation request with user information
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 04/16/2026
+    /// What Was Changed: Initial Creation - UC-EPK-02
+    /// </summary>
+    public class ExpiredDonationRequestVM
+    {
+        public int DonationRequestID { get; set; }
+        public string UserID { get; set; }
+        public string Email { get; set; }
+        public string GivenName { get; set; }
+        public string FamilyName { get; set; }
+        public string StreetAddress { get; set; }
+        public string City { get; set; }
+        public string State { get; set; }
+        public string ZipCode { get; set; }
+        public string StatusID { get; set; }
+        public int PickupDeliveryDetailsID { get; set; }
+        public DateTime RequestDate { get; set; }
+        public bool IsActive { get; set; }
+        public string ItemsSummary { get; set; }
     }
 }
 

@@ -115,6 +115,36 @@
 
     <!-- Sidebar Actions -->
     <div class="col-lg-4">
+        <!-- Manager Review Actions -->
+        @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Receiving Clerk"))
+        {
+            @if (donation.Status == "Pending" || donation.Status == "Paused" || donation.Status == "Rescheduled")
+            {
+                <div class="crs-card shadow-sm mb-4 border-warning border-opacity-50 bg-warning bg-opacity-10">
+                    <div class="crs-card-header bg-transparent">
+                        <i class="bi bi-shield-check me-2 text-warning" style="filter: brightness(0.8);"></i> Manager Review
+                    </div>
+                    <div class="crs-card-body">
+                        <p class="small text-muted mb-3">Review this donation offer and decide whether to approve or decline it.</p>
+                        <div class="d-flex gap-2">
+                            <form asp-action="Approve" method="post" class="w-50">
+                                <input type="hidden" name="id" value="@donation.DonationID" />
+                                <button type="submit" class="btn btn-sm btn-success w-100 fw-bold shadow-sm">
+                                    <i class="bi bi-check-circle me-1"></i> Approve
+                                </button>
+                            </form>
+                            <form asp-action="Decline" method="post" class="w-50">
+                                <input type="hidden" name="id" value="@donation.DonationID" />
+                                <button type="submit" class="btn btn-sm btn-danger w-100 fw-bold shadow-sm">
+                                    <i class="bi bi-x-circle me-1"></i> Decline
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+
         <!-- Status Specific Actions -->
         @if (donation.Status == "Pending" || donation.Status == "Approved")
         {

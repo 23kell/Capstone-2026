@@ -13,6 +13,7 @@ namespace WpfPresentation.Pages
 
         public int DonationLineID { get; set; }
         public string DonationID { get; set; }
+        public string ItemID { get; set; }
         public string LineDescription { get; set; }
         public int ItemQuantity { get; set; }
         public bool Perishable { get; set; }

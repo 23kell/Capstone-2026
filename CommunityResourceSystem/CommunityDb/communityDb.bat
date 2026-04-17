@@ -46,6 +46,7 @@ sqlcmd -S localhost -E -i YahyaHalim\DonationRequirements.sql
 sqlcmd -S localhost -E -i YahyaHalim\AdminDonationDeactivation.sql
 sqlcmd -S localhost -E -i YahyaHalim\DonationLineItemIDUpdate.sql
 sqlcmd -S localhost -E -i YahyaHalim\CheckInDonation.sql
+sqlcmd -S localhost -E -i YahyaHalim\DonationDropOffTime.sql
 
 
 
@@ -83,6 +84,9 @@ sqlcmd -S localhost -E -i RyanVandenBerg\appointmentslot.sql
 REM Cooper Wilson DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -E -i CooperWilson\userSP.sql
 sqlcmd -S localhost -E -i CooperWilson\meetingSP.sql
+REM Cooper Wilson DB Additions: Latest 2026-04-16 (UC-EPK-02)
+sqlcmd -S localhost -E -i CooperWilson\donation_request_tables.sql
+sqlcmd -S localhost -E -i CooperWilson\donation_request_SP.sql
 
 
 REM Luke Hackman DB Additions: Latest 2026-02-18

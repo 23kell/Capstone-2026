@@ -204,8 +204,10 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="Item" Binding="{Binding LineDescription}" Width="*" IsReadOnly="True"/>
-                                <DataGridTextColumn Header="Qty" Binding="{Binding ItemQuantity}" Width="50" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Item ID" Binding="{Binding ItemID}" Width="80" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Description" Binding="{Binding LineDescription}" Width="*" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Qty" Binding="{Binding ItemQuantity}" Width="45" IsReadOnly="True"/>
+                                <DataGridCheckBoxColumn Header="Perish" Binding="{Binding Perishable}" Width="50" IsReadOnly="True"/>
                                 <DataGridTemplateColumn Header="Check Qty" Width="70">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>

@@ -613,6 +613,9 @@ namespace WpfPresentation.Pages
                         return;
                     }
 
+                    // Auto-approve the donation so its items get auto-added to the accepted tracking list
+                    _donationManager.ApproveDonation(newId);
+
                     MessageBox.Show("Donation added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
 
                     try

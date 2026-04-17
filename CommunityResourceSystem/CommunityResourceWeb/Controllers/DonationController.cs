@@ -28,6 +28,7 @@ namespace CommunityResourceWeb.Controllers
         private readonly INotificationManager _notificationManager;
         private readonly IServiceProviderManager _serviceProviderManager;
         private readonly IRoleManager _roleManager;
+        private readonly IDonationDropOffTimeManager _dropOffTimeManager;
 
         /// <summary>
         /// Constructor for DonationController with dependency injection.
@@ -35,12 +36,14 @@ namespace CommunityResourceWeb.Controllers
         public DonationController(IDonationManager donationManager, 
                                 INotificationManager notificationManager,
                                 IServiceProviderManager serviceProviderManager,
-                                IRoleManager roleManager)
+                                IRoleManager roleManager,
+                                IDonationDropOffTimeManager dropOffTimeManager)
         {
             _donationManager = donationManager;
             _notificationManager = notificationManager;
             _serviceProviderManager = serviceProviderManager;
             _roleManager = roleManager;
+            _dropOffTimeManager = dropOffTimeManager;
         }
 
         /// <summary>
@@ -59,6 +62,27 @@ namespace CommunityResourceWeb.Controllers
             {
                 TempData["ErrorMessage"] = "Unable to retrieve donations. Please try again.";
                 return View(new List<Donation>());
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim (implemented by Antigravity)
+        /// Created: 04/17/2026
+        /// Summary: Displays the list of donation drop-off appointments for the current user.
+        /// </summary>
+        public IActionResult DropOffTimes()
+        {
+            try
+            {
+                ViewData["ActivePage"] = "DropOffTimes";
+                var userId = GetCurrentUserId();
+                var appointments = _dropOffTimeManager.GetDropOffTimesByUser(userId);
+                return View(appointments);
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = "Unable to retrieve drop-off appointments. Please try again.";
+                return RedirectToAction(nameof(Index));
             }
         }
 
@@ -191,6 +215,12 @@ namespace CommunityResourceWeb.Controllers
                         description += $"\nNotes: {viewModel.Notes}";
                     }
 
+                    // Override Provider if Area of Greatest Need is checked
+                    if (viewModel.IsAreaOfGreatestNeed)
+                    {
+                        viewModel.ProviderID = "47474747-4747-4747-4747-474747474747";
+                    }
+
                     // Create donation header using AddDonationV2 like WPF
                     var donationId = _donationManager.AddDonationV2(userId, userEmail, description, DateTime.Now, viewModel.ProviderID ?? "", viewModel.HandoffType);
 
@@ -224,6 +254,9 @@ namespace CommunityResourceWeb.Controllers
                         Perishable = viewModel.IsPerishable
                     };
                     _donationManager.AddDonationLine(donationLine);
+
+                    // Auto-approve the donation which will automatically map its items to the accepted list
+                    _donationManager.ApproveDonation(donationId);
 
                     try
                     {
@@ -745,6 +778,7 @@ namespace CommunityResourceWeb.Controllers
         // --- MANAGEMENT FEATURES ---
 
         [HttpGet]
+        [Authorize(Roles = "Admin, Manager, Receiving Clerk")]
         public IActionResult Approval()
         {
             ViewData["ActivePage"] = "DonationApproval";
@@ -761,6 +795,7 @@ namespace CommunityResourceWeb.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin, Manager, Receiving Clerk")]
         public IActionResult Approve(string id)
         {
             try
@@ -797,6 +832,7 @@ namespace CommunityResourceWeb.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin, Manager, Receiving Clerk")]
         public IActionResult Decline(string id)
         {
             try

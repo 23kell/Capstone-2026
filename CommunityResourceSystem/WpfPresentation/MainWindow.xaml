@@ -1,4 +1,4 @@
-﻿<!--
+<!--
      <summary>
      Creator: Edward McKeown
      Created: 01/16/2026
@@ -213,8 +213,13 @@
             </MenuItem>
             <MenuItem x:Name="mnuSupport" Header="Support">
                 <MenuItem x:Name="mnuDonation" Header="My Donation" Click="mnuDonation_Click" />
+                <MenuItem x:Name="mnuScheduleDropOff" Header="Schedule Drop-off" Click="mnuScheduleDropOff_Click" />
+                <MenuItem x:Name="mnuDonationOffers" Header="Donation Offers" Click="mnuDonationOffers_Click" />
                 <MenuItem x:Name="mnuBan" Header="User Banned" Click="mnuBan_Click" />
                 <MenuItem x:Name="mnuDonationApproval" Header="Donation Approval" Click="mnuDonationApproval_Click" />
+                <MenuItem x:Name="mnuViewDropOffAppointments" Header="My Drop-off Appointments" Click="mnuViewDropOffAppointments_Click" />
+                <MenuItem x:Name="mnuProcessExpiredRequests" Header="Process Expired Requests" Click="mnuProcessExpiredRequests_Click" />
+                <MenuItem x:Name="mnuReviewDonationOffers" Header="Review Donation Offers" Click="mnuReviewDonationOffers_Click" />
             </MenuItem>
 
         </Menu>

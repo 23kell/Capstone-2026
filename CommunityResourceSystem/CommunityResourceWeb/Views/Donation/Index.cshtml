@@ -8,9 +8,14 @@
         <h1 class="page-title">My Donations</h1>
         <p class="page-subtitle">Track your contributions and their status.</p>
     </div>
-    <a asp-action="Create" class="btn btn-crs-primary">
-        <i class="bi bi-plus-lg me-1"></i> New Donation
-    </a>
+    <div class="d-flex gap-2">
+        <a asp-action="DropOffTimes" class="btn btn-crs-outline">
+            <i class="bi bi-calendar-event me-1"></i> My Appointments
+        </a>
+        <a asp-action="Create" class="btn btn-crs-primary">
+            <i class="bi bi-plus-lg me-1"></i> New Donation
+        </a>
+    </div>
 </div>
 
 <div class="crs-card shadow-sm">
