@@ -2,25 +2,25 @@
 using DataAccessLayer;
 using DataDomain;
 using LogicLayerInterfaces;
-using LogicLayerInterfaces;
 using System;
 using System.Collections.Generic;
 
 namespace LogicLayer
 {
     /// <summary>
-    /// <Summary>
     /// Creator: Abraham Kidane
     /// Created: 02/01/2026
     /// Summary: Manages Section business logic by validating input, applying default values, and calling ISectionAccessor to create and update Section records.
     /// Last Updated By: Abraham Kidane
     /// Last Updated: 03/28/2026
     /// What Was Changed: Added a parameterless constructor so the presentation layer can use SectionManager without directly referencing DataAccessLayer.
-    /// </Summary>
+    /// Last Updated By: Celeste Brammer
+    /// Last Updated: 04/08/2026
+    /// What Was Changed: Implemented updated interface
     /// </summary>
     public class SectionManager : ISectionManager
     {
-        private ISectionAccessor sectionAccessor;
+        private ISectionAccessor _sectionAccessor;
 
         /// <summary>
         /// <Summary>
@@ -34,7 +34,7 @@ namespace LogicLayer
         /// </summary>
         public SectionManager()
         {
-            sectionAccessor = new SectionAccessor();
+            _sectionAccessor = new SectionAccessor();
         }
 
         /// <summary>
@@ -49,7 +49,7 @@ namespace LogicLayer
         /// </summary>
         public SectionManager(ISectionAccessor accessor)
         {
-            sectionAccessor = accessor;
+            _sectionAccessor = accessor;
         }
 
         /// <summary>
@@ -75,7 +75,7 @@ namespace LogicLayer
 
             try
             {
-                int rows = sectionAccessor.InsertSection(request);
+                int rows = _sectionAccessor.InsertSection(request);
                 if (rows == 0)
                 {
                     return new string[] { "Insert failed." };
@@ -176,7 +176,7 @@ namespace LogicLayer
         {
             try
             {
-                return sectionAccessor.SelectFirstValidCourseId();
+                return _sectionAccessor.SelectFirstValidCourseId();
             }
             catch (Exception ex)
             {
@@ -198,7 +198,7 @@ namespace LogicLayer
         {
             try
             {
-                return sectionAccessor.SelectSections();
+                return _sectionAccessor.SelectSections();
             }
             catch (Exception ex)
             {
@@ -221,7 +221,7 @@ namespace LogicLayer
         {
             try
             {
-                return sectionAccessor.GetSectionsForCourseID(courseId);
+                return _sectionAccessor.GetSectionsForCourseID(courseId);
             }
             catch (Exception ex)
             {
@@ -262,7 +262,7 @@ namespace LogicLayer
 
             try
             {
-                int rows = sectionAccessor.UpdateSection(request);
+                int rows = _sectionAccessor.UpdateSection(request);
                 if (rows == 0)
                 {
                     return new string[] { "Update failed." };
@@ -276,5 +276,169 @@ namespace LogicLayer
             }
         }
 
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Returns a SectionRequest with data based on the given Section ID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="id">The id of the section</param>
+        /// <returns>A SectionRequest object containing Section data</returns>
+        public SectionRequest GetSection(string id)
+        {
+            SectionRequest section = null;
+
+            try
+            {
+                section = _sectionAccessor.SelectSectionByID(id);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Section retrieval failed.", ex);
+            }
+
+            if(section == null)
+            {
+                throw new ArgumentException("No sections were found with the id: \"" + id + "\"");
+            }
+
+            return section;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Deactivates a section with the given id
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="id">The id of the section</param>
+        /// <returns>True if deactivation was successful, false otherwise</returns>
+        public bool DeactivateSection(string id)
+        {
+            bool result = false;
+
+            try
+            {
+                result = 1 == _sectionAccessor.DeactivateSectionByID(id);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to deactivate section", ex);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Filters and sorts through the given IEnumerable collection of requests based on the filters given
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="sections">The IEnumerable collection to filter</param>
+        /// <param name="courseFilter">The course to filter for, defaulting to none</param>
+        /// <param name="searchText">The text to match. Will search through SectionId and description. Defaults to an empty string</param>
+        /// <param name="sortAscending">Whether to sort in ascending order, ordered by SectionId, with a false value sorting in descending order. Defaults to true</param>
+        /// <returns>The filtered/sorted IEnumerable collection</returns>
+        public List<SectionRequest> FilterAndSortSections(IEnumerable<SectionRequest> sections, Course? courseFilter = null, string searchText = "", bool sortAscending = true)
+        {
+            IEnumerable<SectionRequest> filteredSections = null;
+            
+            filteredSections = SearchSections(sections, searchText.ToLower());
+
+            if (courseFilter != null)
+            {
+                filteredSections = FilterByCourse(filteredSections, courseFilter);
+            }
+
+            filteredSections = SortSections(filteredSections, sortAscending);
+
+            return filteredSections.ToList();
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/10/2026
+        /// Summary: Handles the sorting functionality of FilterAndSortSections
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/10/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="sections">The IEnumerable collection to filter</param>
+        /// <param name="sortAscending">Whether to sort in ascending order, ordered by SectionId, with a false value sorting in descending order. Defaults to true</param>
+        /// <returns></returns>
+        private IEnumerable<SectionRequest> SortSections(IEnumerable<SectionRequest> sections, bool sortAscending)
+        {
+            List<SectionRequest> filteredSections = new List<SectionRequest>();
+
+            if (sortAscending)
+            {
+                filteredSections = sections.OrderBy(r => (r.SectionId)).ToList();
+            }
+            else
+            {
+                filteredSections = sections.OrderByDescending(r => (r.SectionId)).ToList();
+            }
+
+            return filteredSections;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/10/2026
+        /// Summary: Handles the course filtering functionality of FilterAndSortSections
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/10/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="sections">The IEnumerable collection to filter</param>
+        /// <param name="courseFilter">The course to filter for</param>
+        /// <returns></returns>
+        private IEnumerable<SectionRequest> FilterByCourse(IEnumerable<SectionRequest> sections, Course courseFilter)
+        {
+            List<SectionRequest> filteredSections = new List<SectionRequest>();
+
+            filteredSections = sections.Where(r =>
+            (r.CourseId).Equals(courseFilter.CourseID)
+            ).ToList();
+
+            return filteredSections;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/10/2026
+        /// Summary: Handles the searching functionality of FilterAndSortSections
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/10/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="sections">The IEnumerable collection to filter</param>
+        /// <param name="searchText">The text to match. Will search through SectionId and description</param>
+        /// <returns></returns>
+        private IEnumerable<SectionRequest> SearchSections(IEnumerable<SectionRequest> sections, string searchText)
+        {
+            List<SectionRequest> filteredSections = new List<SectionRequest>();
+
+            if (String.IsNullOrEmpty(searchText))
+            {
+                filteredSections = sections.ToList();
+            }
+            else
+            {
+                filteredSections = sections.Where(r =>
+                    (r.SectionId ?? "").ToLower().Contains(searchText) ||
+                    (r.SectionDetails ?? "").ToLower().Contains(searchText))
+                    .ToList();
+            }
+
+            return filteredSections;
+        }
     }
 }

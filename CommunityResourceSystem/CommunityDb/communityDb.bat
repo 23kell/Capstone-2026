@@ -119,6 +119,8 @@ sqlcmd -S localhost -E -i CelesteBrammer\view_and_retract_from_accepted_requests
 REM Cameron Bredberg DB Additions: Latest 2026-03-22
 sqlcmd -S localhost -E -i CameronBredberg\insert_section_records.sql
 
+REM Celeste Brammer DB Additions: Latest 2026-04-08
+sqlcmd -S localhost -E -i CelesteBrammer\view_and_deactivate_section.sql
 
 echo .
 echo if no error messages appear, the db was created 
