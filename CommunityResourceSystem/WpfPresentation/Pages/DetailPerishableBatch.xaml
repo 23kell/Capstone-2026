@@ -1,0 +1,100 @@
+﻿<!--
+/// <summary>
+/// Creator: Hunter Jordan
+/// Created: 2026-04-10
+/// Summary: Displays a single PerishableBatch
+/// Last Updated By: Hunter Jordan
+/// Last Updated: 2026-04-10
+/// What Was Changed: Initial Creation
+/// </summary>
+-->
+    <Page x:Class="WpfPresentation.Pages.DetailPerishableBatch"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="Detail Perishable Batch" Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="80"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <StackPanel>
+                <TextBlock x:Name="txtTitle" Text="View Detailed Perishable Batch" 
+            FontSize="20" FontWeight="Bold" 
+            Foreground="White" />
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+        BorderThickness="1" Margin="10" Padding="0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="250"/>
+                        <ColumnDefinition Width="150"/>  <!-- Right side Margin -->
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Perishable Batch ID -->
+                    <Label FontSize="18" FontWeight="bold" Content="Perishable Batch: "
+                            VerticalAlignment="Center" Margin="10"/>
+                    <TextBlock x:Name="txtBatchID" FontSize="16" Grid.Column="1" Margin="10 16"
+                               VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="0" Grid.Row="1" Margin="15 10 5 0">
+                        <Label FontSize="14" FontWeight="bold" Content="Item Type: "/>
+                        <Label FontSize="14" FontWeight="bold" Content="Storage Location: "/>
+                        <Label FontSize="14" FontWeight="bold" Content="Item Count: "/>
+                        <Label FontSize="14" FontWeight="bold" Content="Description: "/>
+                        <Label FontSize="14" FontWeight="bold" Content="Expiration Date: "/>
+                        <Label FontSize="14" FontWeight="bold" Content="Date Obtained: "/>
+                        <Label FontSize="14" FontWeight="bold" Content="Weight: "/>
+                        <Label FontSize="14" FontWeight="bold" Content="Fragile: "/>
+                        <Label FontSize="14" FontWeight="bold" Content="Active: "/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Grid.Row="1" Margin="15 10 5 0">
+                        <TextBlock x:Name="txtItemType" FontSize="12" Margin="6"/>
+                        <TextBlock x:Name="txtLocationID" FontSize="12" Margin="6"/>
+                        <TextBlock x:Name="txtItemCount" FontSize="12" Margin="6"/>
+                        <TextBlock x:Name="txtDescription" FontSize="12" Margin="6" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="txtExpirationDate"  FontSize="12" Margin="6"/>
+                        <TextBlock x:Name="txtDateObtained" FontSize="12" Margin="6" />
+                        <TextBlock x:Name="txtWeight" FontSize="12" Margin="6" />
+                        <TextBlock x:Name="txtFragile" FontSize="12" Margin="6" />
+                        <TextBlock x:Name="txtActive" FontSize="12" Margin="6" />
+                    </StackPanel>
+
+                    <Image x:Name="imgNutritionLabel" Grid.RowSpan="2" Grid.Column="2" Width="200" Height="300" 
+                           Margin="10" Stretch="Uniform" VerticalAlignment="Top"/>
+                    
+                    <Image x:Name="imgItemType" Grid.RowSpan="2" Grid.Column="3" Width="125" Height="125" 
+                           Margin="10" Stretch="Uniform" VerticalAlignment="Top"/>
+
+                    <Button x:Name="btnGoBack" Grid.Row="1" Grid.Column="3" Width="75" Height="28" Content="Go back" Margin="6 20"
+                        HorizontalAlignment="Right" VerticalAlignment="Bottom" VerticalContentAlignment="Center" Click="btnGoBack_Click"/>
+
+
+
+                </Grid>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

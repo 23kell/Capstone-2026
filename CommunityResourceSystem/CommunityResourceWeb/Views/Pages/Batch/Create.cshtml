@@ -1,0 +1,83 @@
+﻿@*
+    Creator: Hunter Jordan
+    Created: 2026-04-14
+    Summary: MVC Razor view for Perishable Batch create page.
+    Last Updated By: Hunter Jordan
+    Last Updated: 2026-04-14
+    What Was Changed: Initial Creation
+*@
+
+@model CommunityResourceWeb.Models.BatchFormViewModel
+
+@{
+    ViewData["Title"] = "Create a Batch";
+    ViewData["ActivePage"] = "PerishableBatch";
+}
+
+<h1>Create a Batch</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Batch.PerishableItemTypeID" class="control-label"></label>
+                <select asp-for="Batch.PerishableItemTypeID" class="form-control">
+                    <option value="">-- Select an Item Type --</option>
+                    @foreach (string id in Model.ItemTypeIDs)
+                    { 
+                        <option value="@id">@id</option>
+                    }
+                </select>
+                <span asp-validation-for="Batch.PerishableItemTypeID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Batch.PerishableLocationID" class="control-label"></label>
+                <select asp-for="Batch.PerishableLocationID" class="form-control">
+                    <option value="0">-- Select a Storage Location --</option>
+                    @foreach (int id in Model.LocationIDs)
+                    {
+                        <option value="@id">@id</option>    
+                    }
+                </select>
+                <span asp-validation-for="Batch.PerishableLocationID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Batch.ItemCount" class="control-label"></label>
+                <input asp-for="Batch.ItemCount" class="form-control" />
+                <span asp-validation-for="Batch.ItemCount" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Batch.Description" class="control-label"></label>
+                <input asp-for="Batch.Description" class="form-control" />
+                <span asp-validation-for="Batch.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Batch.ExpirationDate" class="control-label"></label>
+                <input asp-for="Batch.ExpirationDate" class="form-control" type="date"/>
+                <span asp-validation-for="Batch.ExpirationDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Batch.Weight" class="control-label"></label>
+                <input asp-for="Batch.Weight" class="form-control" />
+                <span asp-validation-for="Batch.Weight" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Batch.Fragile" /> @Html.DisplayNameFor(model => model.Batch.Fragile)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

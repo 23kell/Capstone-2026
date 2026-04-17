@@ -19,5 +19,47 @@ namespace DataAccessInterfaces
     {
         public List<PerishableBatch> GetAllPerishableBatches();
         public List<PerishableBatch> GetPerishableBatchesByType(string perishableItemTypeID);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Select a perishable batch based on the id
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public PerishableBatchVM SelectPerishableBatchByID(int perishableBatchID);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-13
+        /// Summary: Selects distinct PerishableItemTypeIDs
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-13
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public List<string> SelectPerishableItemTypeIDs();
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Inserts a new perishable batch
+        ///          returns the new batch's id
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int InsertPerishableBatch(PerishableBatch perishableBatch);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Updates the PerishableBatch at the id.
+        ///          Returns number of rows affected.
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int UpdatePerishableBatch(PerishableBatch perishableBatch);
     }
 }

@@ -21,6 +21,7 @@ namespace DataAccessFakes
     public class BatchAccessorFakes : IBatchAccessor
     {
         List<PerishableBatch> _perishablesList = new List<PerishableBatch>();
+        List<PerishableBatchVM> _perishableVMs = new List<PerishableBatchVM>();
 
         public BatchAccessorFakes() 
         {
@@ -91,6 +92,55 @@ namespace DataAccessFakes
                 Fragile = true,
                 Active = true
             });
+
+            _perishableVMs.Add(new PerishableBatchVM()
+            {
+                PerishableBatchID = 1,
+                PerishableItemTypeID = "Fruits",
+                PerishableLocationID = 1,
+                ItemCount = 5,
+                Description = "A batch of apples",
+                ExpirationDate = new DateTime(2004, 1, 2),
+                DateObtained = new DateTime(2004, 1, 1),
+                Weight = (decimal)2.4,
+                Fragile = true,
+                Active = true,
+                CorrectTemperature = (decimal)45.1,
+                PerishableItemTypeImage = new byte[255],
+                NuritionLabelImage =new byte[255],
+            });
+            _perishableVMs.Add(new PerishableBatchVM()
+            {
+                PerishableBatchID = 2,
+                PerishableItemTypeID = "Fruits",
+                PerishableLocationID = 1,
+                ItemCount = 15,
+                Description = "A batch of apples",
+                ExpirationDate = new DateTime(2004, 1, 2),
+                DateObtained = new DateTime(2004, 1, 1),
+                Weight = (decimal)2.4,
+                Fragile = true,
+                Active = true,
+                CorrectTemperature = (decimal)45.1,
+                PerishableItemTypeImage = new byte[255],
+                NuritionLabelImage = new byte[255],
+            });
+            _perishableVMs.Add(new PerishableBatchVM()
+            {
+                PerishableBatchID = 3,
+                PerishableItemTypeID = "Fruits",
+                PerishableLocationID = 1,
+                ItemCount = 10,
+                Description = "A batch of apples",
+                ExpirationDate = new DateTime(2004, 1, 2),
+                DateObtained = new DateTime(2004, 1, 1),
+                Weight = (decimal)2.4,
+                Fragile = true,
+                Active = true,
+                CorrectTemperature = (decimal)45.1,
+                PerishableItemTypeImage = new byte[255],
+                NuritionLabelImage = new byte[255],
+            });
         }
 
         
@@ -131,6 +181,111 @@ namespace DataAccessFakes
             }
 
             return batchesByType;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Returns a PerishableBatch with a matching ID from the fake data
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public PerishableBatchVM SelectPerishableBatchByID(int perishableBatchID)
+        {
+            PerishableBatchVM result = _perishableVMs.Where(batch => batch.PerishableBatchID == perishableBatchID)
+                                                       .FirstOrDefault();
+            if (result == null)
+            {
+                throw new Exception($"Could not find perishable batch with id {perishableBatchID}");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Inserts a new PerishableBatch into 
+        ///          _perishablesList
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int InsertPerishableBatch(PerishableBatch perishableBatch)
+        {
+            int newID = 0;
+
+            string[] validTypes = new string[] { "Fruits", "Veggies", "Dairy" };
+            int[] validLocationIDs = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+            if (!validTypes.Contains(perishableBatch.PerishableItemTypeID))
+            {
+                throw new Exception("PerishabeItemTypeID is invalid.");
+            }
+
+            if (!validLocationIDs.Contains(perishableBatch.PerishableLocationID))
+            {
+                throw new Exception("PerishableLocationID is invalid.");
+            }
+
+            _perishablesList.Add(perishableBatch);
+            newID = _perishablesList.Count;
+
+            return newID;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Updates an existing PreishableBatch from the _perishableBatch list
+        ///          where the PerishableBatchID match
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int UpdatePerishableBatch(PerishableBatch perishableBatch)
+        {
+            int count = 0;
+
+            string[] validTypes = new string[] { "Fruits", "Veggies", "Dairy" };
+            int[] validLocationIDs = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+            if (!validTypes.Contains(perishableBatch.PerishableItemTypeID))
+            {
+                throw new Exception("PerishabeItemTypeID is invalid.");
+            }
+
+            if (!validLocationIDs.Contains(perishableBatch.PerishableLocationID))
+            {
+                throw new Exception("PerishableLocationID is invalid.");
+            }
+
+            for (int i = 0; i < _perishablesList.Count; i++)
+            {
+                if (_perishablesList[i].PerishableBatchID == perishableBatch.PerishableBatchID)
+                {
+                    _perishablesList[i] = perishableBatch;
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-13
+        /// Summary: Gets a list of all distinct PerishableItemTypeIDs
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-13
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public List<string> SelectPerishableItemTypeIDs()
+        {
+            List<string> results = new List<string>();
+            results = _perishablesList.Select(b => b.PerishableItemTypeID).Distinct().ToList();
+            return results;
         }
     }
 }

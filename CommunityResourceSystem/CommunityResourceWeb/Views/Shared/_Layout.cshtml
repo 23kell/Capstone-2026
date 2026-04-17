@@ -328,6 +328,12 @@
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Perishable Storage Location" ? "active" : "")">
                 <i class="bi bi-tools"></i> Perishable Storage Locations
             </a>
+
+            <a asp-controller="Batch" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "PerishableBatch" ? "active" : "")">
+                <i class="bi bi-tools"></i> Perishable Batches
+            </a>
+
             <!-- ── Admin (role-gated) ──────────────────────────────────────── -->
             @if (User.IsInRole("Admin"))
             {
