@@ -59,6 +59,8 @@ namespace DataDomain
         
         public bool MessagesStatus { get; set; }     // bit
     }
+
+
     ///<summary>
     /// Creator: Mohmed Ahmed
     /// Created: 01/27/2026

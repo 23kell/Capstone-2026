@@ -29,6 +29,7 @@ namespace LogicLayer
     public class UserManager : IUserManager
     {
         private IUserAccessor _userAccessor;
+
         public UserManager()
         {
             _userAccessor = new UserAccessor();
@@ -68,6 +69,8 @@ namespace LogicLayer
             result = hashOutput.ToString();
             return result;
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/28/2026
@@ -113,6 +116,8 @@ namespace LogicLayer
             }
             return user;
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/28/2026
@@ -134,6 +139,7 @@ namespace LogicLayer
             }
             return roles;
         }
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/28/2026

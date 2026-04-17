@@ -3,18 +3,18 @@
 Creator: 			Mohmed Ahmed
 Created:			01/26/2026
 Summary:			System Log In and Log Out 
-Last Updated By:
-Last Updated:
-What Was Changed:	Initial Creation
+Last Updated By:	Cameron Bredberg
+Last Updated:		04/17/2026
+What Was Changed:	Added *** to beginning of comments
 <Summary>
 */
 
-print '' print ' Using database communityDb '
+print '' print '*** Using database communityDb '
 GO
 USE [communityDb]
 GO
 
-print '' print ' Beginning Mohmed Ahmed Log In and Log Out '
+print '' print '*** Beginning Mohmed Ahmed Log In and Log Out '
 GO
 
 /* ############################ CREATING TABLES ############################# */
@@ -175,5 +175,5 @@ AS
 	END
 GO
 
-print '' print ' Ending Mohmed Ahmed Log In and Log Out '
+print '' print '*** Ending Mohmed Ahmed Log In and Log Out '
 GO

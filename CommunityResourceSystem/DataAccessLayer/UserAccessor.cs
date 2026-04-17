@@ -64,6 +64,8 @@ namespace DataAccessLayer
             }
             return count;
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/28/2026
@@ -121,6 +123,8 @@ namespace DataAccessLayer
             }
             return user;
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/28/2026

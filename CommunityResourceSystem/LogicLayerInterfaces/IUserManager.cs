@@ -28,6 +28,8 @@ namespace LogicLayerInterfaces
         /// Changes: HashSha256 Initial Creation.
         /// </summary>
         string HashSha256(string password);
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/27/2026
@@ -38,6 +40,8 @@ namespace LogicLayerInterfaces
         /// Changes: AuthenticateUser Initial Creation.
         /// </summary>
         public bool AuthenticateUser(string email, string password);
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/27/2026
@@ -48,6 +52,8 @@ namespace LogicLayerInterfaces
         /// Changes: GetUserByEmail Initial Creation.
         /// </summary>
         public User GetUserByEmail(string email);
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/27/2026
@@ -69,6 +75,7 @@ namespace LogicLayerInterfaces
         /// </summary>
         public UserVM LoginUser(string email, string password);
 
+
         /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 1/25/2026
@@ -83,6 +90,7 @@ namespace LogicLayerInterfaces
         /// <exception cref="ApplicationException">Database error</exception>
         /// <exception cref="ArgumentException">If any of the provided fields are invalid</exception>
         public string CreateAccount(User user, string passwordHash);
+
 
         /// <summary>
         /// Creator: Celeste Brammer

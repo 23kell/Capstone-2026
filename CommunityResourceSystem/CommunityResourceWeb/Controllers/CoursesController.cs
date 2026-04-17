@@ -198,7 +198,7 @@ namespace CommunityResourceWeb.Controllers
                     }
                     else
                     {
-                        TempData["SuccessMessage"] = "Unable to create course.";
+                        TempData["ErrorMessage"] = "Unable to create course.";
                     }
                     return RedirectToAction(nameof(Index));
                 }
