@@ -110,7 +110,7 @@ namespace DataAccessLayer
         Last Updated: 3/11/2026
         What Was Changed: Initial Creation
         */
-        public List<ShipTo> SelectAllActiveShipToLogs(UserVM userID)
+        public List<ShipTo> SelectAllActiveShipToLogs(string userID)
         {
             List<ShipTo> shipToLogs = new List<ShipTo>();
             var conn = DBConnection.GetConnection();
@@ -119,7 +119,7 @@ namespace DataAccessLayer
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
 
             cmd.Parameters.Add("@UserID", System.Data.SqlDbType.NVarChar, 50);
-            cmd.Parameters["@UserID"].Value = userID.UserID;
+            cmd.Parameters["@UserID"].Value = userID;
             try
             {
                 conn.Open();
@@ -205,6 +205,55 @@ namespace DataAccessLayer
                 conn.Close();
             }
             return rowsAffected;
+        }
+
+        /*                                                                
+       <Summary>                                                         
+       Creator: Camren Munn
+       Created: 4/16/2026
+       Summary: This method retrieves a ship to log by its ID
+       Last Updated By: Camren Munn
+       Last Updated: 4/16/2026
+       What Was Changed: Initial Creation
+       */
+        public ShipTo SelectShipToByID(int shipToID)
+        {
+            ShipTo selectedShipTo = new ShipTo();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_ship_to_by_id";
+            var cmd = new Microsoft.Data.SqlClient.SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@ShipToID", System.Data.SqlDbType.Int);
+            cmd.Parameters["@ShipToID"].Value = shipToID;
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    selectedShipTo = new ShipTo()
+                    {
+                        ShipToID = reader.GetInt32(0),
+                        UserID = reader.GetString(1),
+                        StreetAddress = reader.GetString(2),
+                        City = reader.GetString(3),
+                        State = reader.GetString(4),
+                        Zip = reader.GetString(5),
+                        Notes = reader.GetString(6),
+                        Active = reader.GetBoolean(7)
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to retrieve Ship To Log!", ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return selectedShipTo;
         }
     }
 }

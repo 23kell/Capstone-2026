@@ -8,14 +8,15 @@ using DataAccessInterfaces;
 namespace DataAccessLayer
 {
     /// <summary>
-    /// <Summary>
     /// Creator: Abraham Kidane
     /// Created: 02/01/2026
     /// Summary: Handles database operations for Section including insert, update, and retrieval using stored procedures.
     /// Last Updated By: Abraham Kidane
     /// Last Updated: 03/25/2026
     /// What Was Changed: Added try-catch blocks and improved error handling.
-    /// </Summary>
+    /// Last Updated By: Celeste Brammer
+    /// Last Updated: 04/08/2026
+    /// What Was Changed: Added SelectSectionByID and DeactivateSectionByID
     /// </summary>
     public class SectionAccessor : ISectionAccessor
     {
@@ -318,6 +319,98 @@ namespace DataAccessLayer
             }
 
             return rowsAffected;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Returns a SectionRequest with data based on the given Section ID
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="id">The id of the section</param>
+        /// <returns>A SectionRequest object containing Section data</returns>
+        public SectionRequest SelectSectionByID(string id)
+        {
+            SectionRequest section = null;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_section_by_id";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.Parameters.AddWithValue("@SectionID", id);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    section = new SectionRequest()
+                    {
+                        SectionId = reader.GetString(0),
+                        CourseId = reader.GetInt32(1),
+                        UserCapacity = reader.GetInt32(4),
+                        IsOnlineOnly = reader.GetBoolean(5),
+                        SectionStartDate = reader.GetDateTime(6),
+                        SectionEndDate = reader.GetDateTime(7),
+                        Monday = reader.GetBoolean(8),
+                        Tuesday = reader.GetBoolean(9),
+                        Wednesday = reader.GetBoolean(10),
+                        Thursday = reader.GetBoolean(11),
+                        Friday = reader.GetBoolean(12),
+                        LastDayToDrop = reader.GetDateTime(13),
+                        SectionSummary = reader.GetString(14),
+                        SectionDetails = reader.GetString(15),
+                        Active = reader.GetBoolean(18)
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally 
+            { 
+                conn.Close(); 
+            }
+
+            return section;
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/08/2026
+        /// Summary: Deactivates a section with the given id, returning the number of rows affected
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/08/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <param name="id">The id of the section</param>
+        /// <returns>The number of rows affected</returns>
+        public int DeactivateSectionByID(string id)
+        {
+            int rows = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_deactivate_section_by_id";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.Parameters.AddWithValue("@SectionID", id);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+
+            return rows;
         }
     }
 }

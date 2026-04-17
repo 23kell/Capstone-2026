@@ -97,7 +97,7 @@ namespace CommunityResourceWeb.Controllers
                 var _users = _roleManager.GetUsersByRole(roleID);
                 return Json(_users);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return Json(new { success = false, error = ex.Message });
             }
@@ -121,7 +121,7 @@ namespace CommunityResourceWeb.Controllers
                 var _role = _roleManager.GetRoleDetails(roleID);
                 return Json(_role);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return Json(new { success = false, error = ex.Message });
             }
@@ -174,5 +174,7 @@ namespace CommunityResourceWeb.Controllers
                 return Json(new { success = false, error = ex.Message });
             }
         }
+
+
     }
 }

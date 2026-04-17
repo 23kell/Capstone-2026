@@ -15,6 +15,9 @@ namespace LogicLayerInterfaces
     /// Last updated by: Gabriel Dillon
     /// Last updated: 02/06/2026
     /// Changes: Added Interface functions for GetUsers and GetUser.
+    /// Last updated by: Celeste Brammer
+    /// Last updated: 04/13/2026
+    /// Changes: Removed IsValidStreetAddress method
     /// </summary>
     public interface IUserManager
     {
@@ -142,18 +145,6 @@ namespace LogicLayerInterfaces
         /// <returns>True if email is a duplicate, false if not</returns>
         /// <exception cref="ApplicationException">If the database throws an error</exception>
         public bool IsDuplicateEmail(string input);
-
-        /// <summary>
-        /// Creator: Celeste Brammer
-        /// Created: 2/11/2026
-        /// Summary: Validates if the input is a valid street address pattern.
-        /// Last Updated By: Celeste Brammer
-        /// Last Updated: 2/11/2026
-        /// What Was Changed: Initial creation
-        /// </summary>
-        /// <param name="input">The address to check</param>
-        /// <returns>True if address is valid, false if not</returns>
-        public bool IsValidStreetAddress(string input);
 
         /// <summary>
         /// Creator: Celeste Brammer

@@ -85,7 +85,8 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<INotificationManager, NotificationManager>();
             builder.Services.AddScoped<IBatchManager, BatchManager>();
             builder.Services.AddScoped<IDonationDropOffTimeManager, DonationDropOffTimeManager>();
-
+            builder.Services.AddScoped<IShipToManager, ShipToManager>();
+            builder.Services.AddScoped<IWasteLogManager, WasteLogManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();

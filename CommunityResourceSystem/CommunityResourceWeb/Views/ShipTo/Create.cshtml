@@ -1,0 +1,70 @@
+﻿@*
+    Creator:        Camren Munn
+    Created:        04/16/2026
+    Summary:        Razor view for creating a new ShipTo record. Renders a
+                    form bound to ShipTo with a dropdown for State populated
+                    from ViewBag.stateList, and inputs for StreetAddress, City,
+                    Zip, and Notes. Includes client-side validation scripts.
+    Last Updated By: Camren Munn
+    Last Updated:    04/16/2026
+    What Was Changed: Initial creation
+*@
+
+@model DataDomain.ShipTo
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>ShipTo</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="UserID" class="control-label" hidden="hidden"></label>
+                <input asp-for="UserID" class="form-control" hidden="hidden" value="@(ViewBag.userID)">
+                <span asp-validation-for="UserID" class="text-danger" hidden="hidden"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StreetAddress" class="control-label"></label>
+                <input asp-for="StreetAddress" class="form-control" />
+                <span asp-validation-for="StreetAddress" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="City" class="control-label"></label>
+                <input asp-for="City" class="form-control" />
+                <span asp-validation-for="City" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="State" class="control-label"></label>
+                <select asp-for="State" class="form-control" asp-items="(@ViewBag.stateList as SelectList)"> <option value="">-- Select a State --</option></select>
+                <span asp-validation-for="State" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Zip" class="control-label"></label>
+                <input asp-for="Zip" class="form-control" />
+                <span asp-validation-for="Zip" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Notes" class="control-label"></label>
+                <input asp-for="Notes" class="form-control" />
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

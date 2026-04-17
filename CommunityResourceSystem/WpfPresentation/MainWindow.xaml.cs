@@ -57,11 +57,16 @@ namespace WpfPresentation
         /// </summary>
         internal Func<Page> _pendingNavigation = null;
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pageFactory"></param>
         internal void RequireLoginThenNavigate(Func<Page> pageFactory)
         {
             _pendingNavigation = pageFactory;
             FeatureFrame.Navigate(new LoginPage(this));
         }
+
 
         public MainWindow()
         {
@@ -72,6 +77,11 @@ namespace WpfPresentation
             InitializeComponent();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             LogOut();
@@ -89,6 +99,11 @@ namespace WpfPresentation
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
 

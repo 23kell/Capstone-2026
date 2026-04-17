@@ -45,7 +45,7 @@ namespace LogicLayer
         What Was Changed: Initial Creation
         */
 
-        public int CreateShipToLog(string userID, string streetAddress, string city, string state, string zip, string notes)
+        public int CreateShipToLog(string userID, string streetAddress, string city, string state, string zip, string? notes)
         {
             int rowsaffected = 0;
             try
@@ -93,7 +93,7 @@ namespace LogicLayer
         Last Updated: 3/11/2026
         What Was Changed: Initial Creation
         */
-        public List<ShipTo> GetAllActiveShipToLogs(UserVM userID)
+        public List<ShipTo> GetAllActiveShipToLogs(string userID)
         {
             List<ShipTo> shipToLogs = new List<ShipTo>();
 
@@ -136,6 +136,33 @@ namespace LogicLayer
             }
 
             return rowsaffected;
+        }
+
+        /*                                                                
+        <Summary>                                                         
+        Creator: Camren Munn
+        Created: 4/16/2026
+        Summary: This method provides the Logic for getting a ship to log by its ID.
+        Last Updated By: Camren Munn
+        Last Updated: 4/16/2026
+        What Was Changed: Initial Creation
+        */
+        public ShipTo GetShipToByiD(int shipToID)
+        {
+            ShipTo selectedShipTo = new ShipTo();
+
+            try
+            {
+                selectedShipTo = _shipToAccessor.SelectShipToByID(shipToID);
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Failed to get all active ship to logs!", ex);
+            }
+
+
+            return selectedShipTo ?? new ShipTo();
         }
     }
 }

@@ -158,5 +158,31 @@ What Was Changed: Initial Creation
             }
             return items;
         }
+
+        /*                                                                
+         <Summary>                                                         
+         Creator: Camren Munn
+         Created: 3/13/2026
+         Summary: This method retrieves a wastelog by its ID
+         Last Updated By: Camren Munn
+         Last Updated: 3/13/2026
+         What Was Changed: Initial Creation
+         */
+
+        public WasteLog RetrieveWasteLogByID(int selectedWasteLogID)
+        {
+            WasteLog wastelog = null;
+            try
+            {
+                wastelog = _WasteLogAccessor.SelectWasteLogByID(selectedWasteLogID);
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("Failed to retrieve Waste Log!", ex);
+            }
+
+            return wastelog;
+        }
     }
 }
