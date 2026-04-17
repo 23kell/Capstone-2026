@@ -129,19 +129,16 @@ namespace CommunityResourceWeb.Controllers
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/26/2026
-        /// Summary: GET — Redirects to Admin Index with info message. Placeholder
-        ///          until a dedicated web bans/restrictions page is built.
+        /// Summary: GET — Displays the Bans & Restrictions management page.
         ///          Route: /Admin/Bans
-        /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/26/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/04/2026
+        /// What Was Changed: Now properly routes to the Ban controller Index view.
         /// </summary>
         [HttpGet]
         public IActionResult Bans()
         {
-            // TODO: Replace with dedicated bans/restrictions view when available
-            TempData["InfoMessage"] = "Ban management is not yet available in the web application.";
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Index", "Ban");
         }
 		
 		/// <summary>

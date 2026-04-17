@@ -1,0 +1,386 @@
+@model Examples.MVC.Controllers.NotificationViewModel
+@{
+    ViewData["Title"] = "Notification Center";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-bell"></i> Notification Center
+                        <span class="badge badge-warning ml-2">@Model.UnreadCount</span>
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <!-- Notification Tabs -->
+                    <ul class="nav nav-tabs" id="notificationTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="all-tab" data-toggle="tab" href="#all" role="tab">
+                                All Notifications
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="unread-tab" data-toggle="tab" href="#unread" role="tab">
+                                Unread (@Model.UnreadCount)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="preferences-tab" data-toggle="tab" href="#preferences" role="tab">
+                                Preferences
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="notificationTabContent">
+                        <!-- All Notifications Tab -->
+                        <div class="tab-pane fade show active" id="all" role="tabpanel">
+                            <div class="mb-3">
+                                <button class="btn btn-sm btn-outline-primary" onclick="refreshNotifications()">
+                                    <i class="fas fa-sync-alt"></i> Refresh
+                                </button>
+                                <button class="btn btn-sm btn-outline-success ml-2" onclick="createTestNotification()">
+                                    <i class="fas fa-plus"></i> Create Test Notification
+                                </button>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Title</th>
+                                            <th>Priority</th>
+                                            <th>Read</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="allNotificationsTable">
+                                        @foreach (var notification in Model.Notifications.OrderByDescending(n => n.CreatedAt))
+                                        {
+                                            <tr class="@(notification.IsRead ? "" : "table-info")">
+                                                <td>@notification.CreatedAt.ToString("MM/dd/yyyy HH:mm")</td>
+                                                <td>
+                                                    <span class="badge badge-@(GetNotificationTypeClass(notification.Type))">
+                                                        @notification.Type
+                                                    </span>
+                                                </td>
+                                                <td>@notification.Title</td>
+                                                <td>
+                                                    <span class="badge badge-@(GetPriorityClass(notification.Priority))">
+                                                        @notification.Priority
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    @if (notification.IsRead)
+                                                    {
+                                                        <i class="fas fa-check-circle text-success"></i>
+                                                    }
+                                                    else
+                                                    {
+                                                        <i class="fas fa-envelope text-warning"></i>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    @if (!notification.IsRead)
+                                                    {
+                                                        <button class="btn btn-sm btn-outline-primary" 
+                                                                onclick="markAsRead('@notification.NotificationID')">
+                                                            Mark Read
+                                                        </button>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Unread Notifications Tab -->
+                        <div class="tab-pane fade" id="unread" role="tabpanel">
+                            <div class="mb-3">
+                                <button class="btn btn-sm btn-outline-primary" onclick="refreshUnreadNotifications()">
+                                    <i class="fas fa-sync-alt"></i> Refresh
+                                </button>
+                                <button class="btn btn-sm btn-outline-success ml-2" onclick="markAllAsRead()">
+                                    <i class="fas fa-check-double"></i> Mark All as Read
+                                </button>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Title</th>
+                                            <th>Priority</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="unreadNotificationsTable">
+                                        @foreach (var notification in Model.UnreadNotifications.OrderByDescending(n => n.CreatedAt))
+                                        {
+                                            <tr class="table-info">
+                                                <td>@notification.CreatedAt.ToString("MM/dd/yyyy HH:mm")</td>
+                                                <td>
+                                                    <span class="badge badge-@(GetNotificationTypeClass(notification.Type))">
+                                                        @notification.Type
+                                                    </span>
+                                                </td>
+                                                <td>@notification.Title</td>
+                                                <td>
+                                                    <span class="badge badge-@(GetPriorityClass(notification.Priority))">
+                                                        @notification.Priority
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary" 
+                                                            onclick="markAsRead('@notification.NotificationID')">
+                                                        Mark Read
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Preferences Tab -->
+                        <div class="tab-pane fade" id="preferences" role="tabpanel">
+                            <form asp-action="UpdatePreferences" method="post">
+                                <div class="form-group">
+                                    <h5>Notification Preferences</h5>
+                                    <hr />
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="EnableRealTimeAlerts" 
+                                               name="EnableRealTimeAlerts" value="true" 
+                                               @(Model.UserPreferences.EnableRealTimeAlerts ? "checked" : "")>
+                                        <label class="form-check-label" for="EnableRealTimeAlerts">
+                                            Enable Real-Time Alerts
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="EnableTransactionNotifications" 
+                                               name="EnableTransactionNotifications" value="true"
+                                               @(Model.UserPreferences.EnableTransactionNotifications ? "checked" : "")>
+                                        <label class="form-check-label" for="EnableTransactionNotifications">
+                                            Enable Transaction Notifications
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="EnableBusinessAnnouncements" 
+                                               name="EnableBusinessAnnouncements" value="true"
+                                               @(Model.UserPreferences.EnableBusinessAnnouncements ? "checked" : "")>
+                                        <label class="form-check-label" for="EnableBusinessAnnouncements">
+                                            Enable Business Announcements
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="EnableSystemAlerts" 
+                                               name="EnableSystemAlerts" value="true"
+                                               @(Model.UserPreferences.EnableSystemAlerts ? "checked" : "")>
+                                        <label class="form-check-label" for="EnableSystemAlerts">
+                                            Enable System Alerts
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="EnableEmailNotifications" 
+                                               name="EnableEmailNotifications" value="true"
+                                               @(Model.UserPreferences.EnableEmailNotifications ? "checked" : "")>
+                                        <label class="form-check-label" for="EnableEmailNotifications">
+                                            Enable Email Notifications
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="EnableSMSNotifications" 
+                                               name="EnableSMSNotifications" value="true"
+                                               @(Model.UserPreferences.EnableSMSNotifications ? "checked" : "")>
+                                        <label class="form-check-label" for="EnableSMSNotifications">
+                                            Enable SMS Notifications
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="MinimumAlertPriority">Minimum Alert Priority:</label>
+                                    <select class="form-control" id="MinimumAlertPriority" name="MinimumAlertPriority">
+                                        <option value="Low" @(Model.UserPreferences.MinimumAlertPriority == DataDomain.NotificationPriority.Low ? "selected" : "")>Low</option>
+                                        <option value="Medium" @(Model.UserPreferences.MinimumAlertPriority == DataDomain.NotificationPriority.Medium ? "selected" : "")>Medium</option>
+                                        <option value="High" @(Model.UserPreferences.MinimumAlertPriority == DataDomain.NotificationPriority.High ? "selected" : "")>High</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Preferences
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alert Messages -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+@if (TempData["Warning"] != null)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        @TempData["Warning"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Real-time notification polling
+        let notificationInterval;
+
+        $(document).ready(function() {
+            // Start polling for new notifications every 30 seconds
+            startNotificationPolling();
+        });
+
+        function startNotificationPolling() {
+            notificationInterval = setInterval(function() {
+                checkForNewNotifications();
+            }, 30000); // 30 seconds
+        }
+
+        function stopNotificationPolling() {
+            if (notificationInterval) {
+                clearInterval(notificationInterval);
+            }
+        }
+
+        function checkForNewNotifications() {
+            $.get('@Url.Action("GetUnreadCount")', function(data) {
+                if (data.success) {
+                    updateUnreadCount(data.count);
+                }
+            });
+        }
+
+        function updateUnreadCount(count) {
+            $('.badge-warning').text(count);
+            $('#unread-tab').html(`Unread (${count})`);
+        }
+
+        function refreshNotifications() {
+            location.reload();
+        }
+
+        function refreshUnreadNotifications() {
+            location.reload();
+        }
+
+        function markAsRead(notificationId) {
+            $.post('@Url.Action("MarkAsRead")', { notificationID: notificationId }, function(data) {
+                if (data.success) {
+                    updateUnreadCount(data.newCount);
+                    location.reload();
+                } else {
+                    alert('Error marking notification as read: ' + data.message);
+                }
+            });
+        }
+
+        function markAllAsRead() {
+            if (confirm('Are you sure you want to mark all notifications as read?')) {
+                $.post('@Url.Action("MarkAllAsRead")', function(data) {
+                    if (data.success) {
+                        updateUnreadCount(data.newCount);
+                        location.reload();
+                    } else {
+                        alert('Error marking all notifications as read: ' + data.message);
+                    }
+                });
+            }
+        }
+
+        function createTestNotification() {
+            $.post('@Url.Action("CreateTestNotification")', function(data) {
+                if (data.redirect) {
+                    location.reload();
+                }
+            });
+        }
+
+        // Clean up interval when page is unloaded
+        $(window).on('beforeunload', function() {
+            stopNotificationPolling();
+        });
+    </script>
+}
+
+@functions {
+    string GetNotificationTypeClass(DataDomain.NotificationType type)
+    {
+        return type switch
+        {
+            DataDomain.NotificationType.TransactionUpdate => "primary",
+            DataDomain.NotificationType.DonationStatus => "success",
+            DataDomain.NotificationType.BusinessAnnouncement => "info",
+            DataDomain.NotificationType.ReceiptGenerated => "secondary",
+            DataDomain.NotificationType.DeliveryReminder => "warning",
+            DataDomain.NotificationType.SystemAlert => "danger",
+            _ => "light"
+        };
+    }
+
+    string GetPriorityClass(DataDomain.NotificationPriority priority)
+    {
+        return priority switch
+        {
+            DataDomain.NotificationPriority.High => "danger",
+            DataDomain.NotificationPriority.Medium => "warning",
+            DataDomain.NotificationPriority.Low => "info",
+            _ => "secondary"
+        };
+    }
+}

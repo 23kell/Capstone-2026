@@ -26,7 +26,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Constructor for adding a new restriction (ban).
-        /// </summary>
+    
+
+    /// </summary>
         public frmAddEditBan(MainWindow parent) : this(parent, parent?._accessToken)
         {
         }
@@ -35,28 +37,38 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Constructor for adding a new restriction (ban) with access token.
-        /// </summary>
+    
+
+    /// </summary>
         public frmAddEditBan(MainWindow parent, UserVM accessToken)
         {
-            _parent = parent;
-            _accessToken = accessToken ?? parent?._accessToken;
-
-            // Check if current user is banned
-            if (_accessToken != null && !string.IsNullOrEmpty(_accessToken.UserID))
+            try
             {
-                var banManager = new BanManager();
-                if (banManager.IsUserRestricted(_accessToken.UserID))
-                {
-                    var activeRestrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
-                    _parent?.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
-                    return;
-                }
-            }
+                _parent = parent;
+                _accessToken = accessToken ?? parent?._accessToken;
 
-            InitializeComponent();
-            _isAddMode = true;
-            LoadActiveUsers();
-            SetupForm();
+                // Check if current user is banned
+                if (_accessToken != null && !string.IsNullOrEmpty(_accessToken.UserID))
+                {
+                    var banManager = new BanManager();
+                    if (banManager.IsUserRestricted(_accessToken.UserID))
+                    {
+                        var activeRestrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
+                        _parent?.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
+                        return;
+                    }
+                }
+
+                InitializeComponent();
+                _isAddMode = true;
+                LoadActiveUsers();
+                SetupForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error initializing ban management page: " + ex.Message, 
+                    "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         /// <summary>
@@ -64,60 +76,80 @@ namespace WpfPresentation.Pages
         /// Created: 03/03/2026
         /// Summary: Constructor for adding a new restriction (ban) with access token 
         /// with filled in ban info directed from select user admin page.
-        /// </summary>
+    
+
+    /// </summary>
         public frmAddEditBan(MainWindow parent, UserVM accessToken, User userSelected, bool isWarn)
         {
-            _parent = parent;
-            _accessToken = accessToken ?? parent?._accessToken;
-            _selectedUser = userSelected;
-            _isWarn = isWarn;
-
-            // Check if current user is banned
-            if (_accessToken != null && !string.IsNullOrEmpty(_accessToken.UserID))
+            try
             {
-                var banManager = new BanManager();
-                if (banManager.IsUserRestricted(_accessToken.UserID))
-                {
-                    var activeRestrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
-                    _parent?.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
-                    return;
-                }
-            }
+                _parent = parent;
+                _accessToken = accessToken ?? parent?._accessToken;
+                _selectedUser = userSelected;
+                _isWarn = isWarn;
 
-            InitializeComponent();
-            _isAddMode = true;
-            _isRedirected = true;
-            LoadActiveUsers();
-            SetupForm();
+                // Check if current user is banned
+                if (_accessToken != null && !string.IsNullOrEmpty(_accessToken.UserID))
+                {
+                    var banManager = new BanManager();
+                    if (banManager.IsUserRestricted(_accessToken.UserID))
+                    {
+                        var activeRestrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
+                        _parent?.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
+                        return;
+                    }
+                }
+
+                InitializeComponent();
+                _isAddMode = true;
+                _isRedirected = true;
+                LoadActiveUsers();
+                SetupForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error initializing ban management page: " + ex.Message, 
+                    "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Constructor for editing an existing restriction (ban).
-        /// </summary>
+    
+
+    /// </summary>
         public frmAddEditBan(RestrictedUser userRestriction, MainWindow parent, UserVM accessToken)
         {
-            _parent = parent;
-            _accessToken = accessToken ?? parent?._accessToken;
-            _userRestriction = userRestriction;
-
-            // Check if current user is banned
-            if (_accessToken != null && !string.IsNullOrEmpty(_accessToken.UserID))
+            try
             {
-                var banManager = new BanManager();
-                if (banManager.IsUserRestricted(_accessToken.UserID))
-                {
-                    var activeRestrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
-                    _parent?.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
-                    return;
-                }
-            }
+                _parent = parent;
+                _accessToken = accessToken ?? parent?._accessToken;
+                _userRestriction = userRestriction;
 
-            InitializeComponent();
-            _isAddMode = false;
-            LoadActiveUsers();
-            SetupForm();
+                // Check if current user is banned
+                if (_accessToken != null && !string.IsNullOrEmpty(_accessToken.UserID))
+                {
+                    var banManager = new BanManager();
+                    if (banManager.IsUserRestricted(_accessToken.UserID))
+                    {
+                        var activeRestrictions = banManager.GetActiveRestrictions(_accessToken.UserID);
+                        _parent?.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
+                        return;
+                    }
+                }
+
+                InitializeComponent();
+                _isAddMode = false;
+                LoadActiveUsers();
+                SetupForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error initializing ban management page: " + ex.Message, 
+                    "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         /// <summary>
@@ -127,7 +159,9 @@ namespace WpfPresentation.Pages
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/12/2026
         /// What Was Changed: Fixed to use GUID UserID from database and exclude banned users.
-        /// </summary>
+    
+
+    /// </summary>
         private void LoadActiveUsers()
         {
             try
@@ -182,7 +216,9 @@ namespace WpfPresentation.Pages
         /// Last Changed Date : 03/03/2026
         /// Updated By: Emilia Keller
         /// Reason Changed : Added nav functionality from selectuseradminpage.
-        /// </summary>
+    
+
+    /// </summary>
         private void SetupForm()
         {
             if (_isAddMode)
@@ -246,7 +282,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Gets the current admin's UserID as a valid GUID.
-        /// </summary>
+    
+
+    /// </summary>
         private string GetAdminUserId()
         {
             // Try to get from access token
@@ -280,7 +318,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Handles the submit button click event to save or update the restriction (ban).
-        /// </summary>
+    
+
+    /// </summary>
         private void btnSubmit_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -485,7 +525,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Clears the expiration date selection.
-        /// </summary>
+    
+
+    /// </summary>
         private void btnClearDate_Click(object sender, RoutedEventArgs e)
         {
             dtpExpiration.SelectedDate = null;
@@ -495,7 +537,9 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
         /// Summary: Cancels the operation and navigates back to Ban Management page.
-        /// </summary>
+    
+
+    /// </summary>
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             if (_parent != null)

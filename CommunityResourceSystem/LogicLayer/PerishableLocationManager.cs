@@ -195,9 +195,9 @@ namespace LogicLayer
                     // Then sets all VM properties related to the PerishableBatch
                     if (batchs.ContainsKey(entry.Key))
                     { 
-                        newVM.CurrentWeight = (decimal)batchs[entry.Key].Weight * batchs[entry.Key].ItemCount;
+                        newVM.CurrentWeight = (decimal)(batchs[entry.Key].Weight * batchs[entry.Key].ItemCount);
                         newVM.PerishableItemTypeID = batchs[entry.Key].PerishableItemTypeID;
-                        newVM.ItemCount = batchs[entry.Key].ItemCount;
+                        newVM.ItemCount = (int)batchs[entry.Key].ItemCount;
                         newVM.ExpirationDate = batchs[entry.Key].ExpirationDate;
                     }
 

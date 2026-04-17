@@ -8,7 +8,7 @@
       d:DesignHeight="485" d:DesignWidth="850"
       MaxHeight="485" MaxWidth="850"
       Title="View Inventory"
-      Background="White">
+      Background="White" Loaded="Page_Loaded">
 
     <Grid x:Name="grdMain">
         <Grid.RowDefinitions>
@@ -60,10 +60,10 @@
             <emoji:TextBlock Text="👕" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Button>
         <Button x:Name="btnAddPerishableInvView" Grid.Column="1" Grid.Row="5" Width="75" Height="42" FontWeight="Bold" FontSize="18"  
-                Background="#E8F4F8" BorderBrush="#4A90A4" Margin="70 0 0 0"  ToolTip="Add Perishable">
+                Background="#E8F4F8" BorderBrush="#4A90A4" Margin="70 0 0 0"  ToolTip="Add Perishable" Click="btnAddPerishableInvView_Click">
             <emoji:TextBlock Text="🍎" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Button>
-        <Button x:Name="btnEditItem" Grid.Column="2" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5">
+        <Button x:Name="btnEditItem" Grid.Column="2" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5" Click="btnEditItem_Click">
             Edit
         </Button>
         <Button x:Name="btnRemoveItem" Grid.Column="3" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5">

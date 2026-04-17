@@ -1,7 +1,7 @@
 ﻿using DataAccessInterfaces;
 using DataDomain;
 using Microsoft.Data.SqlClient;
-using System;
+using System.Data;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -161,6 +161,190 @@ namespace DataAccessLayer
                 conn.Close();
             }
             return batches;
+        }
+		
+		/// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Selects a PerishableBatch by the id
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public PerishableBatchVM SelectPerishableBatchByID(int perishableBatchID)
+        {
+            PerishableBatchVM result = null;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_select_perishable_batch_by_id";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@PerishableBatchID", perishableBatchID);
+
+            try
+            {
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                if (reader.Read())
+                {
+
+                    result = new PerishableBatchVM()
+                    {
+                        PerishableBatchID = reader.GetInt32(0),
+                        PerishableItemTypeID = reader.GetString(1),
+                        PerishableLocationID = reader.GetInt32(2),
+                        ItemCount = reader.GetInt32(3),
+                        Description = reader.GetString(4),
+                        ExpirationDate = reader.GetDateTime(5),
+                        DateObtained = reader.GetDateTime(6),
+                        Weight = reader.GetDecimal(7),
+                        Fragile = reader.GetBoolean(8),
+                        Active = reader.GetBoolean(9),
+                        CorrectTemperature = reader.GetDecimal(10),
+                        PerishableItemTypeImage = reader.IsDBNull(11) ? null : (byte[])reader[11],
+                        NuritionLabelImage = reader.IsDBNull(12) ? null : (byte[])reader[12],
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Inserts a new PerishableBatch into the database
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int InsertPerishableBatch(PerishableBatch perishableBatch)
+        {
+            int newID = 0;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_insert_perishable_batch";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@PerishableLocationID", perishableBatch.PerishableLocationID);
+            cmd.Parameters.AddWithValue("@PerishableItemTypeID", perishableBatch.PerishableItemTypeID);
+            cmd.Parameters.AddWithValue("@ItemCount", perishableBatch.ItemCount);
+            cmd.Parameters.AddWithValue("@Description", perishableBatch.Description);
+            cmd.Parameters.AddWithValue("@ExpirationDate", perishableBatch.ExpirationDate);
+            cmd.Parameters.AddWithValue("@Weight", perishableBatch.Weight);
+            cmd.Parameters.AddWithValue("@Fragile", perishableBatch.Fragile);
+
+            try
+            {
+                conn.Open();
+                newID = Convert.ToInt32(cmd.ExecuteScalar());
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return newID;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Updates an existing PerishableBatch in the database where the 
+        ///          PerishableBatchIDs match
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        public int UpdatePerishableBatch(PerishableBatch perishableBatch)
+        {
+            int rowCount = 0;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_update_perishable_batch";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@PerishableBatchID", perishableBatch.PerishableBatchID);
+            cmd.Parameters.AddWithValue("@PerishableItemTypeID", perishableBatch.PerishableItemTypeID);
+            cmd.Parameters.AddWithValue("@PerishableLocationID", perishableBatch.PerishableLocationID);
+            cmd.Parameters.AddWithValue("@ItemCount", perishableBatch.ItemCount);
+            cmd.Parameters.AddWithValue("@Description", perishableBatch.Description);
+            cmd.Parameters.AddWithValue("@ExpirationDate", perishableBatch.ExpirationDate);
+            cmd.Parameters.AddWithValue("@DateObtained", perishableBatch.DateObtained);
+            cmd.Parameters.AddWithValue("@Weight", perishableBatch.Weight);
+            cmd.Parameters.AddWithValue("@Fragile", perishableBatch.Fragile);
+            cmd.Parameters.AddWithValue("@Active", perishableBatch.Active);
+
+            try
+            {
+                conn.Open();
+                rowCount = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rowCount;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-13
+        /// Summary: Selects a list of all distinct PerishableItemTypeIDs
+        ///          from the database
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-13
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public List<string> SelectPerishableItemTypeIDs()
+        {
+            List<string> results = new List<string>();
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_select_perishable_item_type_ids";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    results.Add(reader.GetString(0));
+                }
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return results;
         }
     }
 }

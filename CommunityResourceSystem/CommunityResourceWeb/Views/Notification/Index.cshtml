@@ -1,0 +1,86 @@
+@model IEnumerable<DataDomain.Notification>
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Notification Center</h1>
+        <p class="page-subtitle">Stay updated on your contributions and activities.</p>
+    </div>
+</div>
+
+<div class="crs-card shadow-sm border-0 bg-white">
+    <div class="crs-card-header border-0 pb-0 d-flex align-items-center">
+        <i class="bi bi-bell-fill me-2 text-primary"></i> <span class="fw-bold tracking-tight">Recent Updates</span>
+        <button class="ms-auto btn btn-sm btn-link text-muted text-decoration-none">
+            <i class="bi bi-check-all me-1"></i> Mark all as read
+        </button>
+    </div>
+    <div class="crs-card-body pt-3 position-relative">
+        <div class="list-group list-group-flush rounded-3 overflow-hidden border">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var n in Model)
+                {
+                    <div class="list-group-item list-group-item-action d-flex align-items-start gap-3 p-3 position-relative @(!n.IsRead ? "bg-light-subtle rounded-1 mb-1 border-start-3" : "")" 
+                         onclick="markRead('@n.NotificationID')">
+                        <div class="flex-shrink-0 mt-1 d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; background: @(n.Type == DataDomain.NotificationType.TransactionUpdate ? "var(--crs-primary-light)" : n.Type == DataDomain.NotificationType.DonationStatus ? "#fff3cd" : n.Type == DataDomain.NotificationType.BusinessAnnouncement ? "#f8d7da" : "#e2e3e5"); border-radius: 12px; color: @(n.Type == DataDomain.NotificationType.TransactionUpdate ? "var(--crs-primary)" : n.Type == DataDomain.NotificationType.DonationStatus ? "#664d03" : n.Type == DataDomain.NotificationType.BusinessAnnouncement ? "#842029" : "#383d41");">
+                            <i class="bi @(n.Type == DataDomain.NotificationType.TransactionUpdate ? "bi-check-circle-fill" : n.Type == DataDomain.NotificationType.DonationStatus ? "bi-exclamation-triangle-fill" : n.Type == DataDomain.NotificationType.BusinessAnnouncement ? "bi-x-circle-fill" : "bi-info-circle-fill") fs-5"></i>
+                        </div>
+                        <div class="flex-grow-1 min-width-0">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="mb-0 fw-bold @(!n.IsRead ? "text-dark" : "text-muted")">@n.Title</h6>
+                                <span class="text-muted small">@n.CreatedAt.ToShortDateString()</span>
+                            </div>
+                            <p class="mb-2 @(!n.IsRead ? "text-dark" : "text-muted") fs-7 lh-sm">@n.Message</p>
+                            @if (!string.IsNullOrEmpty(n.DonationID))
+                            {
+                                <a asp-controller="Donation" asp-action="Details" asp-route-id="@n.DonationID" class="btn btn-sm btn-link p-0 text-decoration-none small text-primary fw-bold">
+                                    <i class="bi bi-arrow-right-short"></i> View Donation
+                                </a>
+                            }
+                        </div>
+                        @if (!n.IsRead)
+                        {
+                            <div class="position-absolute translate-middle-y top-50 end-0 pe-3">
+                                <button class="btn btn-sm btn-primary rounded-pill px-3">Mark as Read</button>
+                            </div>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="list-group-item text-center py-5 text-muted">
+                    <i class="bi bi-bell-slash fa-3x d-block mb-3 opacity-25"></i>
+                    <p>No new notifications at this time.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    function markRead(id) {
+        fetch(`/Notification/MarkRead/${id}`, { method: 'POST' })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    // Update UI locally
+                    const item = document.querySelector(`[onclick="markRead('${id}')"]`);
+                    if(item) {
+                        item.classList.remove('bg-light-subtle', 'border-start-3');
+                        item.querySelector('.badge')?.remove();
+                    }
+                }
+            });
+    }
+</script>
+
+<style>
+    .list-group-item-action:hover { background-color: #f8f9fa !important; }
+    .border-start-3 { border-left: 3px solid var(--crs-primary) !important; }
+    .fs-7 { font-size: 0.95rem; }
+    .min-width-0 { min-width: 0; }
+</style>

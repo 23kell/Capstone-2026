@@ -1,0 +1,131 @@
+﻿@*
+    Creator: Hunter Jordan
+    Created: 2026-04-13
+    Summary: MVC Razor view for the Perishable Batch details page.
+			 Displays all information about a single periahable batch.
+    Last Updated By: Hunter Jordan
+    Last Updated: 2026-04-13
+    What Was Changed: Initial Creation
+*@
+
+@model DataDomain.PerishableBatchVM
+
+@{
+	ViewData["Title"] = "Batch Details";
+	ViewData["ActivePage"] = "PerishableBatch";
+
+	var itemTypeImageSrc = ViewBag.ItemTypeImageSrc;
+	var nutritionLabelSrc = ViewBag.NutritionLabelSrc;
+}
+
+@section Styles {
+	<style>
+		.page-container {
+			display: flex;
+			align-items: flex-start;
+			gap: 150px;
+		}
+
+		.details {
+			display: grid;
+			grid-template-columns: 180px 1fr;
+			row-gap: 6px;
+			column-gap: 12px;
+		}
+
+		.label {
+			font-weight: 600;
+			white-space: nowrap;
+		}
+
+		.images {
+			display: flex;
+			flex-direction: row;
+			gap: 25px;
+		}
+
+			.images img {
+				width: 180px;
+				height: auto;
+				border-radius: 6px;
+				object-fit: contain;
+				padding: 4px;
+			}
+	</style>
+}
+
+<h1>Batch Details</h1>
+<h4>Perishable Batch: @Model.PerishableBatchID</h4>
+<hr />
+
+<div class="page-container">
+	<div class="details">
+
+		<div class="label">@Html.DisplayNameFor(model => model.PerishableItemTypeID)</div>
+		<div>@Model.PerishableItemTypeID</div>
+
+		<div class="label">@Html.DisplayNameFor(model => model.PerishableLocationID)</div>
+		<div>@Model.PerishableLocationID</div>
+
+		<div class="label">@Html.DisplayNameFor(model => model.ItemCount)</div>
+		<div>@Model.ItemCount</div>
+
+		<div class="label">@Html.DisplayNameFor(model => model.Weight)</div>
+		<div>@Model.Weight (lb.)</div>
+
+		<div class="label">@Html.DisplayNameFor(model => model.CorrectTemperature)</div>
+		<div>@Model.CorrectTemperature°F</div>
+
+		<div class="label">@Html.DisplayNameFor(model => model.DateObtained)</div>
+		<div>@Model.DateObtained.ToString("MM-dd-yyyy")</div>
+
+		<div class="label">@Html.DisplayNameFor(model => model.ExpirationDate)</div>
+		<div>@Model.ExpirationDate?.ToString("MM-dd-yyyy")</div>
+
+		<div class="label">@Html.DisplayNameFor(model => model.Description)</div>
+		<div style="text-wrap:wrap;">@Model.Description</div>
+
+		<div class="label">@Html.DisplayNameFor(model => model.Fragile)</div>
+		@if (Model.Fragile)
+		{
+			<div>Fragile</div>
+		}
+		else
+		{
+			<div>Not Fragile</div>
+		}
+
+		<div class="label">@Html.DisplayNameFor(model => model.Active)</div>
+		@if (Model.Active)
+		{
+			<div>Active</div>
+		}
+		else
+		{
+			<div>Inactive</div>	
+		}
+
+	</div>
+
+	<div class="images">
+		@if (nutritionLabelSrc != null)
+		{
+			<img src="@nutritionLabelSrc" alt="Nutrition Label" />
+		}
+
+		@if (itemTypeImageSrc != null)
+		{
+			<img src="@itemTypeImageSrc" alt="Item Type Image" />
+		}
+	</div>
+
+</div>
+
+<div style="margin-top: 15px;">
+	@if (User.IsInRole("Admin") || User.IsInRole("Staff"))
+	{
+		<a asp-controller="Batch" asp-action="Edit" asp-route-id="@Model.PerishableBatchID">Update this Batch</a>
+		<span> | </span>
+	}
+	<a asp-controller="Batch" asp-action="Index">Back to List</a>
+</div>

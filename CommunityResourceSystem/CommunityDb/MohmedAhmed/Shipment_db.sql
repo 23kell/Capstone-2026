@@ -108,7 +108,8 @@ VALUES
     ('Completed', 'Request has been completed'),
     ('Cancelled', 'Request was cancelled'),
     ('Delivered', 'Shipment delivered'),
-    ('InTransit', 'Shipment in transit');
+    ('InTransit', 'Shipment in transit'),
+    ('Expired', 'Request has expired');
 GO
 
 print '' print '*** Inserting additional User records (Requesters)***'

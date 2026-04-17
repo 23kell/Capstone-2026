@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,7 +9,7 @@ using System.ComponentModel;
 
 namespace DataDomain
 {
-    ///<summary>
+///<summary>
     /// Creator: Mohmed Ahmed
     /// Created: 01/27/2026
     /// Summary: This class represents a user within the system,
@@ -58,6 +58,16 @@ namespace DataDomain
         public DateTime CreatedAt { get; set; }      // datetime
         
         public bool MessagesStatus { get; set; }     // bit
+        
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 03/17/2026
+        /// Summary: User notification preferences for real-time alerts.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/17/2026
+        /// What Was Changed: Initial Creation - CRS-VT-48
+        /// </summary>
+        public NotificationPreferences? NotificationPreferences { get; set; }
     }
 
 

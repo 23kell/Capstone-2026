@@ -183,17 +183,10 @@
                                             <TextBlock Text="{Binding PhoneNumber}" FontSize="11" Foreground="#95A5A6" Margin="0,0,0,10"/>
                                         </StackPanel>
                                     </Border>
-                                    <UniformGrid Columns="2" Margin="0,0,0,6">
-                                        <Button x:Name="btnViewDetails" Content="View Details" Height="30" Margin="2"
+                                    <Button x:Name="btnViewDetails" Content="View Details" Height="30" Margin="2,0,0,6"
                                                 Background="#F7F9FA" Foreground="#2C3E50" BorderBrush="#D5D8DC"
                                                 Style="{StaticResource CardActionButton}"
                                                 Click="btnViewDetails_Click" Tag="{Binding}"/>
-                                        <Button x:Name="btnEdit" Content="Edit" Height="30" Margin="2"
-                                                Background="#F7F9FA" Foreground="#5A6C7D" BorderBrush="#D5D8DC"
-                                                Style="{StaticResource CardActionButton}"
-                                                Click="btnEdit_Click" Tag="{Binding}" 
-                                                Visibility="{Binding Path=IsAdmin, RelativeSource={RelativeSource AncestorType=Page}, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                                    </UniformGrid>
                                     <Button x:Name="btnDonateNow" Content="Donate Now" Height="34" 
                                             Style="{StaticResource DonateButton}"
                                             Click="btnDonateNow_Click" Tag="{Binding}"/>

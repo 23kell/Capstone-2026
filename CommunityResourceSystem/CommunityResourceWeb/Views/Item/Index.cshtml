@@ -1,4 +1,4 @@
-﻿@*
+@*
     Creator:        Celeste Brammer
     Created:        04/03/2026
     Summary:        Webpage for a list of accepted items with searching functionality
@@ -165,7 +165,27 @@
 
                     <div><span class="service-type-badge">@i.ItemTypeID</span></div>
 
-                    <div class="meta-row">Quantity: @i.QtyOnHand</div>
+                    <div class="meta-row">Quantity On Hand: @i.QtyOnHand</div>
+                    @{
+                        var incomingQuantities = ViewBag.IncomingQuantities as Dictionary<string, int>;
+                        var receivedQuantities = ViewBag.ReceivedQuantities as Dictionary<string, int>;
+                        int incomingQty = (incomingQuantities != null && incomingQuantities.ContainsKey(i.ItemID)) ? incomingQuantities[i.ItemID] : 0;
+                        int receivedQty = (receivedQuantities != null && receivedQuantities.ContainsKey(i.ItemID)) ? receivedQuantities[i.ItemID] : 0;
+                    }
+                    
+                    @if (incomingQty > 0)
+                    {
+                        <div class="meta-row" style="color: var(--crs-accent-dark); font-weight: 500;">
+                            <i class="bi bi-box-arrow-in-down"></i> Incoming (Approved): @incomingQty
+                        </div>
+                    }
+
+                    @if (receivedQty > 0)
+                    {
+                        <div class="meta-row" style="color: #2e7d32; font-weight: 500;">
+                            <i class="bi bi-check-circle"></i> Received via Check-In: @receivedQty
+                        </div>
+                    }
 
                     <div class="card-footer-row">
                         <a asp-controller="Item" asp-action="Detail"

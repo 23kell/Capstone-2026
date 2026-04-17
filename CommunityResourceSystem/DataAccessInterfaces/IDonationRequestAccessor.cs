@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -154,6 +154,30 @@ namespace DataAccessInterfaces
         /// Changes: SelectAllDonationRequests Initial creation.
         /// </summary>
         List<DonationRequest> SelectAllDonationRequests();
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Retrieves all active donation requests that have expired based on days threshold
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        /// <param name="daysThreshold">Number of days after which a request is considered expired</param>
+        /// <returns>List of expired donation requests with user email information</returns>
+        List<ExpiredDonationRequestVM> SelectExpiredDonationRequests(int daysThreshold = 30);
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Updates a donation request status to Expired
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        /// <param name="donationRequestID">The ID of the donation request to expire</param>
+        /// <returns>1 if updated, 0 if not found or not eligible</returns>
+        int UpdateDonationRequestToExpired(int donationRequestID);
     }
 }
 
