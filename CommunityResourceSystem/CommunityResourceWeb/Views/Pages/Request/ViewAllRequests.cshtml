@@ -1,0 +1,86 @@
+﻿@*
+    Creator:        Lawson Brandenburg
+    Created:        04/15/2026
+    Summary:        MVC Razor view for viewing all requests placed by users.
+    Last Updated By: Lawson Brandenburg
+    Last Updated:    04/15/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model IEnumerable<DataDomain.RequestVM>
+
+@{
+    ViewData["Title"] = "ViewAllRequests";
+}
+
+<h1>View All Requests</h1>
+
+<p>
+    <a asp-action="Create">Create New Request</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FullName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UserID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RequestTypeID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RequestDescription)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StartDateTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StartAddress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EndDateTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EndAddress)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RequestTypeID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RequestDescription)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StartDateTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StartAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EndDateTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EndAddress)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new {  id=item.RequestID  }) |
+                @Html.ActionLink("Details", "Details", new {  id=item.RequestID }) |
+                @Html.ActionLink("Delete", "Delete", new {  id=item.RequestID  })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

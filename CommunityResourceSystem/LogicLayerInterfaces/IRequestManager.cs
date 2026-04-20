@@ -15,7 +15,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Azure.Core;
 using DataDomain;
+using Request = DataDomain.Request;
 
 namespace LogicLayerInterfaces
 {
@@ -136,6 +138,16 @@ namespace LogicLayerInterfaces
         /// What Was Changed: Initial creation
         /// </summary>
         bool CancelRequestSignup(int requestID);
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/12/2026
+        /// Summary: Retrieves all active requests and turns them into RequestVMs.
+        /// Last Updated By: Lawson Brandenburg
+        /// Last Updated: 04/12/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        List<RequestVM> GetListOfActiveRequests();
     }
 
 }

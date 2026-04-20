@@ -190,5 +190,27 @@ namespace LogicLayerTests
 
             Assert.AreEqual(expectedCount, actualCount);
         }
+
+        [TestMethod]
+        public void ReactivateProviderRestrictionSucceedsWithCorrectID()
+        {
+            bool actualResult = false;
+            const int restrictionID = 1;
+
+            actualResult = _providerRestrictionManager.ReactivateProviderRestriction(restrictionID);
+
+            Assert.IsTrue(actualResult);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void ReactivateProviderRestrictionThrowsIfNoRecordExists()
+        {
+            bool actualResult = false;
+            const int restrictionID = 10;
+
+            actualResult = _providerRestrictionManager.ReactivateProviderRestriction(restrictionID);
+
+        }
     }
 }

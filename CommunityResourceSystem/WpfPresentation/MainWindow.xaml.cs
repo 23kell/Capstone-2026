@@ -2505,5 +2505,28 @@ namespace WpfPresentation
 
             FeatureFrame.Navigate(new pgReviewDonationOffers(_accessToken, this));
         }
+
+        ///<summary>
+        /// Creator: Lawson brandenburg
+        /// Created: 04/12/2026
+        /// Summary: The dev access for viewing all requests.
+        /// Last updated by: Lawson Brandenburg
+        /// Last updated: 04/12/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuViewAllRequestsCoordinator_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view all requests",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new ViewAllVolunteerRequestsPage(_accessToken));
+        }
     }
 }

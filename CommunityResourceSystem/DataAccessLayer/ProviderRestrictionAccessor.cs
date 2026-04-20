@@ -508,5 +508,44 @@ namespace DataAccessLayer
 
             return rowsAffected;
         }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/17/2026
+        /// Summary: The method for reactiving a specific provider restriction by its id.
+        /// Last Updated By: Lawson Brandenburg
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int ReactivateProviderRestriction(int restrictionID)
+        {
+            int count = 0;
+
+            var conn = DBConnection.GetConnection();
+
+
+            var cmdText = "sp_reactivate_provider_restriction";
+
+            var cmd = new SqlCommand(cmdText, conn);
+
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@RestrictionID", restrictionID);
+
+            try
+            {
+                conn.Open();
+                count = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to reactivate a restriction record, " + ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return count;
+        }
     }
 }

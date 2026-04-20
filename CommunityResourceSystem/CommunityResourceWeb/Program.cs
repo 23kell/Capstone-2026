@@ -90,6 +90,7 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<ISectionUserManager, SectionUserManager>();
             builder.Services.AddScoped<IDonationRequestManager, DonationRequestManager>();
             builder.Services.AddScoped<ISectionUserRecordManager, SectionUserRecordManager>();
+            builder.Services.AddScoped<IProviderRestrictionManager, ProviderRestrictionManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();

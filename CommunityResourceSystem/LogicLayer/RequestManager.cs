@@ -1,4 +1,15 @@
-﻿using DataAccessInterfaces;
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading.Tasks;
+using Azure.Core;
+using DataAccessInterfaces;
+using DataAccessInterfaces;
+using DataAccessLayer;
 using DataAccessLayer;
 /// <summary>
 /// Creator: Mouftaou Orou Dramani
@@ -14,16 +25,7 @@ using DataAccessLayer;
 using DataDomain;
 using LogicLayerInterfaces;
 using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Common;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
-using DataAccessLayer;
-using DataAccessInterfaces;
+using Request = DataDomain.Request;
 
 namespace LogicLayer
 {
@@ -354,6 +356,31 @@ namespace LogicLayer
             }
 
             return success;
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/12/2026
+        /// Summary: Retrieves all active requests and turns them into RequestVMs.
+        /// Last Updated By: Lawson Brandenburg
+        /// Last Updated: 04/12/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<RequestVM> GetListOfActiveRequests()
+        {
+            List<RequestVM> requestVMs = new List<RequestVM>();
+
+            try
+            {
+                requestVMs = _requestAccessor.SelectListOfActiveRequests();
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("There was an issue getting all requests, " + ex);
+            }
+
+            return requestVMs;
         }
     }
 }
