@@ -29,6 +29,37 @@ namespace CommunityResourceWeb.Controllers
         }
 
         /// <summary>
+        /// Creator: Lawosn Brandenburg
+        /// Created: 04/13/2026
+        /// Summary: Shows a list of all active requests, meant for use by a volunteer coordinator.
+        /// Last Updated By: Lawson Brandenburg
+        /// Last Updated: 04/13/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        [HttpGet]
+        [Authorize(Roles = "Admin,Volunteer,Coordinator")]
+        public IActionResult ViewAllRequests()
+        {
+            List<RequestVM> requests;
+
+            try
+            {
+                requests = _requestManager.GetListOfActiveRequests();
+            }
+            catch (Exception ex)
+            {
+
+                ViewBag.Exception = ex;
+                ViewBag.Controller = "Request";
+                ViewBag.Action = "ViewAllRequests";
+                ViewBag.LinkText = "Return to Index";
+                return RedirectToAction("Error", "Home");
+            }
+
+            return View("~/Views/Pages/Request/ViewAllRequests.cshtml", requests);
+        }
+
+        /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 03/24/2026
         /// Summary: Shows a list of requests a user has accepted

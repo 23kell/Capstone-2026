@@ -235,5 +235,30 @@ namespace LogicLayer
             }
             return rowsAffected;
         }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/17/2026
+        /// Summary: The manager method for reactivating a providerrestriciton and returning
+        ///     if it was a success or not.
+        /// Last Updated By: Lawson Brandenburg
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool ReactivateProviderRestriction(int restrictionID)
+        {
+            bool reactivationSuccess;
+
+            try
+            {
+                reactivationSuccess = (1 == _providerRestrictionAccessor.ReactivateProviderRestriction(restrictionID));
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("There was an error deactvating a restriction. " + ex);
+            }
+
+            return reactivationSuccess;
+        }
     }
 }

@@ -1,10 +1,12 @@
 ﻿using System.Globalization;
+using CommunityResourceWeb.Models;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 namespace CommunityResourceWeb.Controllers
 {
@@ -107,24 +109,99 @@ namespace CommunityResourceWeb.Controllers
             return View(meeting);
         }
 
-        // GET: MeetingController/Create
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/14/2026
+        /// Summary: The controller for the GET method of the create function.
+        /// Last Updated By: Lawson Bradenburg
+        /// Last Updated: 04/14/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [HttpGet]
+        [Authorize(Roles = "Admin,Manager,User,Guest")]
         public ActionResult Create()
         {
-            return View();
-        }
-
-        // POST: MeetingController/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
-        {
+            MeetingViewModel meeting = new MeetingViewModel();
             try
             {
+                meeting.MeetingTypes = _meetingManager.GetAllMeetingTypes();
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Exception = ex;
+                ViewBag.Controller = "Meeting";
+                ViewBag.Action = "Create";
+                ViewBag.LinkText = "Return to Index";
+                return RedirectToAction("Error", "Home");
+            }
+
+            return View(meeting);
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/14/2026
+        /// Summary: The controller for the POST method of the create function.
+        /// Last Updated By: Lawson Bradenburg
+        /// Last Updated: 04/14/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [HttpPost]
+        [Authorize(Roles = "Admin,Manager,User,Guest")]
+        [ValidateAntiForgeryToken]
+        public ActionResult Create(MeetingViewModel meeting)
+        {
+            Meeting newMeeting;
+            if (!ModelState.IsValid)
+            {
+                try
+                {
+                    meeting.MeetingTypes = _meetingManager.GetAllMeetingTypes();
+                }
+                catch (Exception ex)
+                {
+                    ViewBag.Exception = ex;
+                    ViewBag.Controller = "Meeting";
+                    ViewBag.Action = "Create";
+                    ViewBag.LinkText = "Return to Index";
+                    return RedirectToAction("Error", "Home");
+                }
+                return View(meeting);
+            }
+            try
+            {
+                newMeeting = new Meeting
+                {
+                    MeetingAddress = meeting.MeetingAddress,
+                    MeetingType = meeting.MeetingType,
+                    Limitations = meeting.Limitations,
+                    MaxCapacity = meeting.MaxCapacity,
+                    MeetingDay = meeting.MeetingDay,
+                    MeetingDescription = meeting.MeetingDescription,
+                    MeetingFrequency = meeting.MeetingFrequency,
+                    MeetingName = meeting.MeetingName,
+                    StartTime = meeting.StartTime,
+                    Notes = meeting.Notes,
+                };
+                if (newMeeting.MaxCapacity == 0)
+                {
+                    newMeeting.MaxCapacity = 10;
+                }
+                if (newMeeting.Notes.IsNullOrEmpty())
+                {
+                    newMeeting.Notes = "None";
+                }
+                newMeeting.SponsorID = 100000;
+                _meetingManager.AddMeeting(newMeeting);
                 return RedirectToAction(nameof(Index));
             }
-            catch
+            catch (Exception ex)
             {
-                return View();
+                ViewBag.Exception = ex;
+                ViewBag.Controller = "Meeting";
+                ViewBag.Action = "Create";
+                ViewBag.LinkText = "Return to Index";
+                return RedirectToAction("Error", "Home");
             }
         }
 
@@ -215,25 +292,34 @@ namespace CommunityResourceWeb.Controllers
             return View("~/Views/Meeting/Edit.cshtml", meeting);
         }
 
-        // GET: MeetingController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: MeetingController/Delete/5
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/14/2026
+        /// Summary: The controller for dealing with deactivating a meeting.
+        /// Last Updated By: Lawson Bradenburg
+        /// Last Updated: 04/14/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [Authorize(Roles = "Admin,Manager")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public ActionResult Delete(int id)
         {
+
             try
             {
-                return RedirectToAction(nameof(Index));
+                _meetingManager.DeactivateMeetingByID(id);
+                TempData["SuccessMessage"] = "The meeting has been successfully deactivated.";
             }
-            catch
+            catch (Exception ex)
             {
-                return View();
+                ViewBag.Exception = ex;
+                ViewBag.Controller = "Meeting";
+                ViewBag.Action = "Delete";
+                ViewBag.LinkText = "Return to Index";
+                return RedirectToAction("Error", "Home");
             }
+            return RedirectToAction(nameof(Index));
         }
     }
 }

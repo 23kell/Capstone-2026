@@ -443,5 +443,16 @@ namespace LogicLayerTests
             bool actual = _requestManager.CancelRequestSignup(requestId);
             Assert.AreEqual(expected, actual);
         }
+
+        [TestMethod]
+        public void TestSelectListOfActiveRequestsSucceeds()
+        {
+            int actualCount = 0;
+            const int expectedCount = 1;
+
+            actualCount = _requestManager.GetListOfActiveRequests().Count;
+
+            Assert.AreEqual(expectedCount, actualCount);
+        }
     }
 }
