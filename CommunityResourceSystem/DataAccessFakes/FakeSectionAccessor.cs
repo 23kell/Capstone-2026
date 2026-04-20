@@ -23,6 +23,10 @@ namespace DataAccessFakes
     {
         private readonly List<SectionRequest> sections = new List<SectionRequest>();
 
+        private List<(string SectionId, string UserId, bool Active)> _sectionUsers
+                                  = new List<(string, string, bool)>();
+
+        private List<SectionRequest> _sections = new List<SectionRequest>();
         /// <summary>
         /// <Summary>
         /// Creator: Abraham Kidane
@@ -234,6 +238,109 @@ namespace DataAccessFakes
             }
 
             return sections.First().CourseId;
+        }
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Simulates inserting a user into a section in the fake data store and prevents duplicate entries.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public int InsertSectionUser(string sectionId, string userId)
+        {
+            var existing = _sectionUsers
+                .FirstOrDefault(su => su.SectionId == sectionId && su.UserId == userId);
+
+            if (existing.SectionId != null)
+            {
+                return 0; // simulate PK violation
+            }
+
+            _sectionUsers.Add((sectionId, userId, true));
+            return 1;
+        }
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Simulates canceling a user's section enrollment by marking the record as inactive in the fake data store.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public int CancelSectionUser(string sectionId, string userId)
+        {
+            for (int i = 0; i < _sectionUsers.Count; i++)
+            {
+                if (_sectionUsers[i].SectionId == sectionId &&
+                    _sectionUsers[i].UserId == userId)
+                {
+                    _sectionUsers[i] = (sectionId, userId, false);
+                    return 1;
+                }
+            }
+
+            return 0;
+        }
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Retrieves all active sections that a user is signed up for from the fake data store.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public List<SectionRequest> GetSignedUpSectionsForUser(string userId)
+        {
+            var signedUpSectionIds = _sectionUsers
+                .Where(su => su.UserId == userId && su.Active)
+                .Select(su => su.SectionId)
+                .ToList();
+
+            return _sections
+                .Where(s => signedUpSectionIds.Contains(s.SectionId))
+                .ToList();
+        }
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Checks whether a user is currently signed up for a specific section in the fake data store.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public bool IsUserSignedUpForSection(string sectionId, string userId)
+        {
+            return _sectionUsers.Any(su =>
+                su.SectionId == sectionId &&
+                su.UserId == userId &&
+                su.Active);
+        }
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Simulates reactivating a previously canceled section sign-up for a user in the fake data store.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public int ReactivateSectionUser(string sectionId, string userId)
+        {
+            for (int i = 0; i < _sectionUsers.Count; i++)
+            {
+                if (_sectionUsers[i].SectionId == sectionId &&
+                    _sectionUsers[i].UserId == userId)
+                {
+                    _sectionUsers[i] = (sectionId, userId, true);
+                    return 1;
+                }
+            }
+
+            return 0;
         }
 
         /// <summary>

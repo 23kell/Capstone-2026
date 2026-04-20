@@ -1,0 +1,83 @@
+﻿@model CommunityResourceWeb.Models.MySignedUpSectionsViewModel
+
+@{
+    ViewData["Title"] = "My Signed-Up Sections";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">My Signed-Up Sections</h2>
+        <a asp-controller="Section"
+           asp-action="BrowseSignUp"
+           class="btn btn-outline-primary">
+            Browse Sections
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (Model.Sections == null || Model.Sections.Count == 0)
+    {
+        <div class="alert alert-info">
+            You are not currently signed up for any sections.
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-header">
+                <strong>Your current sections</strong>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Section ID</th>
+                            <th>Course ID</th>
+                            <th>Summary</th>
+                            <th>Capacity</th>
+                            <th>Online Only</th>
+                            <th style="width: 180px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Sections)
+                        {
+                            <tr>
+                                <td>@item.SectionId</td>
+                                <td>@item.CourseId</td>
+                                <td>@item.SectionSummary</td>
+                                <td>@item.UserCapacity</td>
+                                <td>@(item.IsOnlineOnly ? "Yes" : "No")</td>
+                                <td>
+                                    <form asp-controller="Section"
+                                          asp-action="Cancel"
+                                          asp-route-id="@item.SectionId"
+                                          method="post"
+                                          class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            Cancel Sign-Up
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

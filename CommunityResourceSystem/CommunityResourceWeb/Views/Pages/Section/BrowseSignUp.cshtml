@@ -1,0 +1,148 @@
+﻿@model CommunityResourceWeb.Models.SectionIndexViewModel
+
+@{
+    ViewData["Title"] = "Browse Sections";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Browse Sections</h2>
+
+        <div>
+            @if (User.IsInRole("Education Seeker") || User.IsInRole("Student"))
+            {
+                <a asp-controller="Section"
+                   asp-action="MySignedUpSections"
+                   class="btn btn-outline-primary me-2">
+                    My Signed-Up Sections
+                </a>
+            }
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <strong>Filter Sections</strong>
+        </div>
+        <div class="card-body">
+            <form asp-controller="Section" asp-action="BrowseSignUp" method="get" class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="SearchText" class="form-label">Search</label>
+                    <input asp-for="SearchText" class="form-control" placeholder="Search by ID, summary, or details" />
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="CourseId" class="form-label">Course</label>
+                    <select asp-for="CourseId" class="form-select">
+                        <option value="">All Courses</option>
+                        @foreach (var course in Model.Courses)
+                        {
+                            <option value="@course.CourseID">@course.CourseName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label asp-for="ActiveFilter" class="form-label">Status</label>
+                    <select asp-for="ActiveFilter" class="form-select">
+                        <option value="active">Active Only</option>
+                        <option value="inactive">Inactive Only</option>
+                        <option value="all">All</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Apply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model.Sections == null || Model.Sections.Count == 0)
+    {
+        <div class="alert alert-info">
+            No sections were found.
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-header">
+                <strong>Available Sections</strong>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Section ID</th>
+                            <th>Course ID</th>
+                            <th>Summary</th>
+                            <th>Capacity</th>
+                            <th>Online Only</th>
+                            <th>Active</th>
+                            <th style="width: 160px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Sections)
+                        {
+                            <tr>
+                                <td>@item.SectionId</td>
+                                <td>@item.CourseId</td>
+                                <td>@item.SectionSummary</td>
+                                <td>@item.UserCapacity</td>
+                                <td>@(item.IsOnlineOnly ? "Yes" : "No")</td>
+                                <td>@(item.Active ? "Yes" : "No")</td>
+                                <td>
+                                    @if (Model.SignedUpSectionIds.Contains(item.SectionId))
+                                    {
+                                        <button type="button" class="btn btn-secondary" disabled>
+                                            Already Signed Up
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <form asp-controller="Section"
+                                              asp-action="SignUp"
+                                              asp-route-id="@item.SectionId"
+                                              method="post"
+                                              onsubmit="disableButton(this)"
+                                              class="d-inline">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit" class="btn btn-success">
+                                                Sign Up
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    <script>
+        function disableButton(form) {
+            const btn = form.querySelector("button");
+            btn.disabled = true;
+            btn.innerText = "Signing Up...";
+        }
+    </script>
+</div>

@@ -90,6 +90,46 @@ namespace LogicLayerInterfaces
         string[] UpdateSection(SectionRequest request);
 
         /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Signs up a user for a specified section and returns the number of rows affected.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        int SignUpUserForSection(string sectionId, string userId);
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Cancels a user's enrollment from a specified section and returns the number of rows affected.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        int CancelUserFromSection(string sectionId, string userId);
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Retrieves all sections that the specified user is currently signed up for.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        List<SectionRequest> GetSignedUpSectionsForUser(string userId);
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Determines whether a user is already signed up for a specific section.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        bool IsUserSignedUpForSection(string sectionId, string userId);
+
+        /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 04/08/2026
         /// Summary: Returns a SectionRequest with data based on the given Section ID

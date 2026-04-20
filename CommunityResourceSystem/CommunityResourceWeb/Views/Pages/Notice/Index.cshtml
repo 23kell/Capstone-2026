@@ -1,0 +1,160 @@
+﻿@*
+       Creator:        Abe Kidane
+    Created:       04/10/2026
+    Summary:       WebPage for a notice.
+    Last Updated By: Abe Kidane
+    Last Updated:    04/10/2026
+    What Was Changed: Initial Creation.
+*@
+
+
+@model CommunityResourceWeb.Models.NoticeIndexViewModel
+
+@{
+    ViewData["Title"] = "View Notices";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">View Notices</h2>
+
+        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+        {
+            <a asp-controller="Notice"
+               asp-action="Create"
+               class="btn btn-primary">
+                Create Notice
+            </a>
+        }
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <strong>Filter Notices</strong>
+        </div>
+        <div class="card-body">
+            <form asp-controller="Notice"
+                  asp-action="Index"
+                  method="get"
+                  class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Target Type</label>
+                    <select name="targetType" class="form-select">
+                        <option value="" selected="@(string.IsNullOrWhiteSpace(Model.TargetType) ? "selected" : null)">All</option>
+                        <option value="System" selected="@(Model.TargetType == "System" ? "selected" : null)">System</option>
+                        <option value="Course" selected="@(Model.TargetType == "Course" ? "selected" : null)">Course</option>
+                        <option value="Section" selected="@(Model.TargetType == "Section" ? "selected" : null)">Section</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Target ID</label>
+                    <input type="text"
+                           name="targetId"
+                           value="@Model.TargetID"
+                           class="form-control"
+                           placeholder="Enter Target ID" />
+                </div>
+
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary me-2">
+                        Refresh
+                    </button>
+
+                    <a asp-controller="Notice"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Clear
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model.Notices == null || Model.Notices.Count == 0)
+    {
+        <div class="alert alert-info">
+            No active notifications were found.
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-header">
+                <strong>Active Notices</strong>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Title</th>
+                            <th>Target Type</th>
+                            <th>Target ID</th>
+                            <th>Active</th>
+                            <th>Created At</th>
+                            <th style="width: 260px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Notices)
+                        {
+                            <tr>
+                                <td>@item.Title</td>
+                                <td>@item.TargetType</td>
+                                <td>@item.TargetID</td>
+                                <td>@(item.Active ? "Yes" : "No")</td>
+                                <td>@item.CreatedAt.ToString("MM/dd/yyyy hh:mm tt")</td>
+                                <td>
+                                    <a asp-controller="Notice"
+                                       asp-action="Detail"
+                                       asp-route-id="@item.NoticeID"
+                                       class="btn btn-sm btn-outline-secondary me-1">
+                                        Details
+                                    </a>
+
+                                    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                                    {
+                                        <a asp-controller="Notice"
+                                           asp-action="Edit"
+                                           asp-route-id="@item.NoticeID"
+                                           class="btn btn-sm btn-primary me-1">
+                                            Edit
+                                        </a>
+
+                                        <form asp-controller="Notice"
+                                              asp-action="Deactivate"
+                                              asp-route-id="@item.NoticeID"
+                                              method="post"
+                                              class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger"
+                                                    onclick="return confirm('Are you sure you want to deactivate this notice?');">
+                                                Deactivate
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

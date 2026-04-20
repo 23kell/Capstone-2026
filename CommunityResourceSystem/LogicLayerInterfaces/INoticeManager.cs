@@ -78,5 +78,26 @@ namespace LogicLayerInterfaces
         /// </Summary>
         /// </summary>
         List<Notice> GetActiveNotices(string targetType, string targetId);
+
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Retrieves whether notifications are enabled or disabled for the specified user.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        bool GetNotificationStatus(string userId);
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Updates the notification preference (enabled or disabled) for the specified user.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        int UpdateNotificationStatus(string userId, bool enabled);
     }
 }

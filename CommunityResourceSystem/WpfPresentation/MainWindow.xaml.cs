@@ -2505,5 +2505,55 @@ namespace WpfPresentation
 
             FeatureFrame.Navigate(new pgReviewDonationOffers(_accessToken, this));
         }
+
+        ///<summary>
+        /// Creator: Abe Kidane
+        /// Created: 04/15/2026
+        /// Summary: This button brings the user to the manage Ship To Page.
+        /// Last updated by: Abe Kidane
+        /// Last updated: 04/15/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuMySignedUpSections_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                FeatureFrame.Navigate(new MySignedUpSectionsPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to open your signed-up sections page.\n" + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/14/2026
+        /// Summary: Navigates the user to the NoticeSettingsPage where they can enable or disable notices.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/14/2026
+        /// What Was Changed: Initial Creation
+        /// </Summary>
+        /// </summary>
+        private void mnuNoticeSettings_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                FeatureFrame.Navigate(new NoticeSettingsPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error opening Notice Settings.\n" + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
     }
 }

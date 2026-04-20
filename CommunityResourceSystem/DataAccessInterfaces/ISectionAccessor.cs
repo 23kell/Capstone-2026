@@ -66,6 +66,57 @@ namespace DataAccessInterfaces
         /// </summary>
         int SelectFirstValidCourseId();
 
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/13/2026
+        /// Summary: inserts a new record into the SectionUser junction table to associate a user with a section, and returns an integer indicating success.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/13/2026
+        /// What Was Changed: initial creation 
+        /// </Summary>
+        /// </summary>
+        int InsertSectionUser(string sectionId, string userId);
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/13/2026
+        /// Summary: removes a record from the SectionUser junction table to disassociate a user from a section, and returns an integer indicating success.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/13/2026
+        /// What Was Changed: initial creation 
+        /// </Summary>
+        /// </summary>
+        int CancelSectionUser(string sectionId, string userId);
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Retrieves all sections that a specific user is currently signed up for.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        List<SectionRequest> GetSignedUpSectionsForUser(string userId);
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Determines whether a user is currently signed up for a specific section.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        bool IsUserSignedUpForSection(string sectionId, string userId);
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Reactivates a previously inactive section sign-up for a user.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        int ReactivateSectionUser(string sectionId, string userId);
+
         /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 04/08/2026

@@ -277,6 +277,128 @@ namespace LogicLayer
         }
 
         /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Cancels a user's enrollment from a section after validating required inputs and calls the accessor to perform the operation.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public int CancelUserFromSection(string sectionId, string userId)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(sectionId))
+                {
+                    throw new ApplicationException("SectionId is required.");
+                }
+
+                if (string.IsNullOrWhiteSpace(userId))
+                {
+                    throw new ApplicationException("UserId is required.");
+                }
+
+                return _sectionAccessor.CancelSectionUser(sectionId, userId);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Unable to cancel user from section.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Retrieves all sections that a user is currently signed up for after validating the user ID.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public List<SectionRequest> GetSignedUpSectionsForUser(string userId)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(userId))
+                {
+                    throw new ApplicationException("UserId is required.");
+                }
+
+                return _sectionAccessor.GetSignedUpSectionsForUser(userId);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Unable to retrieve signed-up sections for the user.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Signs a user up for a section by reactivating an existing record or inserting a new one if necessary.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public int SignUpUserForSection(string sectionId, string userId)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(sectionId))
+                {
+                    throw new ApplicationException("SectionId is required.");
+                }
+
+                if (string.IsNullOrWhiteSpace(userId))
+                {
+                    throw new ApplicationException("UserId is required.");
+                }
+
+                int rowsAffected = _sectionAccessor.ReactivateSectionUser(sectionId, userId);
+
+                if (rowsAffected > 0)
+                {
+                    return rowsAffected;
+                }
+
+                return _sectionAccessor.InsertSectionUser(sectionId, userId);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Unable to sign up user for section.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Checks whether a user is already signed up for a specific section.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public bool IsUserSignedUpForSection(string sectionId, string userId)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(sectionId))
+                {
+                    throw new ApplicationException("SectionId is required.");
+                }
+
+                if (string.IsNullOrWhiteSpace(userId))
+                {
+                    throw new ApplicationException("UserId is required.");
+                }
+
+                return _sectionAccessor.IsUserSignedUpForSection(sectionId, userId);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Unable to check sign-up status.", ex);
+            }
+        }
+
+        /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 04/08/2026
         /// Summary: Returns a SectionRequest with data based on the given Section ID
