@@ -1,0 +1,212 @@
+@model DataDomain.DonationCheckIn
+@{
+    ViewData["Title"] = "Check-In Details";
+}
+
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index">Check In Donation</a></li>
+                <li class="breadcrumb-item active">Details</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Check-In Details</h1>
+        <p class="page-subtitle">View donation check-in record details and inventory impact</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="crs-card">
+            <div class="crs-card-header">
+                <span>Check-In Information</span>
+            </div>
+            <div class="crs-card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted">Check-In ID</label>
+                        <p class="fw-bold">@Model.DonationCheckInID</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted">Donation ID</label>
+                        <p class="fw-bold">@Model.DonationID</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted">Receiving User</label>
+                        <p>@Model.ReceivingUserID</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted">Check-In Date</label>
+                        <p>@Model.CheckInDate.ToString("MM/dd/yyyy HH:mm")</p>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h6 class="fw-bold mb-3">Item Details</h6>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted">Item ID</label>
+                        <p>@Model.ItemID</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted">Quantity</label>
+                        <p>@Model.ItemQuantity</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted">Classification</label>
+                        <span class="badge bg-info">@Model.Classification</span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted">Temperature</label>
+                        <p>@(Model.Temperature.HasValue ? Model.Temperature.Value.ToString("F1") + "°F" : "Not recorded")</p>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h6 class="fw-bold mb-3">Storage Information</h6>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-muted">Storage Status</label>
+                        <p>
+                            @if (Model.StorageStatus == "In Storage")
+                            {
+                                <span class="badge bg-success">@Model.StorageStatus</span>
+                            }
+                            else if (Model.StorageStatus == "Pending")
+                            {
+                                <span class="badge bg-warning">@Model.StorageStatus</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@Model.StorageStatus</span>
+                            }
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label text-muted">Storage Location</label>
+                        <p>@(Model.StorageLocation ?? "Not assigned")</p>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Notes))
+                {
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Notes</label>
+                        <p>@Model.Notes</p>
+                    </div>
+                }
+
+                <div class="pt-3 border-top">
+                    @if (Model.StorageStatus == "Pending" && Model.Active)
+                    {
+                        <form asp-action="Complete" method="post" class="d-inline">
+                            <input type="hidden" name="donationCheckInID" value="@Model.DonationCheckInID" />
+                            <input type="hidden" name="temperature" value="@(Model.Temperature ?? 72)" />
+                            <input type="hidden" name="correctTemperature" value="40" />
+                            <input type="hidden" name="storageStatus" value="In Storage" />
+                            <button type="submit" class="btn btn-success me-2"
+                                    onclick="return confirm('Complete this check-in and add item to inventory?');">
+                                <i class="bi bi-box-arrow-in-down me-2"></i>Complete & Add to Inventory
+                            </button>
+                        </form>
+                    }
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="crs-card">
+            <div class="crs-card-header">
+                <span>Record Status</span>
+            </div>
+            <div class="crs-card-body">
+                <div class="mb-3">
+                    <label class="form-label text-muted">Active</label>
+                    <p>
+                        @if (Model.Active)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Deactivated</span>
+                        }
+                    </p>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted">Created At</label>
+                    <p class="small">@(Model.CreatedAt?.ToString("MM/dd/yyyy HH:mm") ?? "N/A")</p>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-muted">Last Updated</label>
+                    <p class="small">@(Model.UpdatedAt?.ToString("MM/dd/yyyy HH:mm") ?? "N/A")</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Impact Card -->
+        <div class="crs-card mt-3">
+            <div class="crs-card-header">
+                <span><i class="bi bi-box-seam me-2"></i>Inventory Impact</span>
+            </div>
+            <div class="crs-card-body">
+                @if (Model.StorageStatus == "In Storage")
+                {
+                    <div class="alert alert-success mb-3">
+                        <i class="bi bi-check-circle me-2"></i>
+                        <strong>Added to Inventory</strong><br />
+                        <small>@Model.ItemQuantity unit(s) of "@Model.ItemID" were added to inventory.</small>
+                    </div>
+                    @if (ViewBag.InventoryItem != null)
+                    {
+                        <div class="mb-2">
+                            <small class="text-muted">Current Qty On Hand</small>
+                            <p class="fw-bold mb-0">@ViewBag.CurrentQtyOnHand</p>
+                        </div>
+                    }
+                }
+                else if (Model.StorageStatus == "Pending" && Model.Active)
+                {
+                    <div class="alert alert-warning mb-3">
+                        <i class="bi bi-clock me-2"></i>
+                        <strong>Not Yet in Inventory</strong><br />
+                        <small>Click "Complete & Add to Inventory" to finalize this check-in and update the inventory.</small>
+                    </div>
+                    <div class="mb-2">
+                        <small class="text-muted">Item to be added</small>
+                        <p class="fw-bold mb-0">@Model.ItemID (x@Model.ItemQuantity)</p>
+                    </div>
+                    @if (ViewBag.InventoryItem != null)
+                    {
+                        <div class="mb-2">
+                            <small class="text-muted">Current Qty On Hand (before)</small>
+                            <p class="fw-bold mb-0">@ViewBag.CurrentQtyOnHand</p>
+                        </div>
+                        <div class="mb-2">
+                            <small class="text-muted">Qty After Completion</small>
+                            <p class="fw-bold mb-0 text-success">@(ViewBag.CurrentQtyOnHand + Model.ItemQuantity)</p>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-secondary mb-0">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <small>No inventory impact for this status.</small>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

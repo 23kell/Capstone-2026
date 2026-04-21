@@ -84,5 +84,103 @@ namespace LogicLayer
 
             return batches;
         }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Gets a PerishableBatch with a matching PerishableBatchID
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public PerishableBatchVM GetPerishableBatchByID(int perishableBatchID)
+        {
+            PerishableBatchVM result = null;
+
+            try
+            {
+                result = _batchAccessor.SelectPerishableBatchByID(perishableBatchID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException($"Could not find perishable batch with id {perishableBatchID}", ex);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Adds a new PerishableBatch to the database
+        ///          returns the new PerishableBatch's PerishableBatchID
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int AddPerishableBatch(PerishableBatch perishableBatch)
+        {
+            int newID = 0;
+
+            try
+            {
+                newID = _batchAccessor.InsertPerishableBatch(perishableBatch);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to add new perishable batch.", ex);
+            }
+
+            return newID;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Edits an existing PerishableBatch
+        ///          returns true if successfully updated false otherwise
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public bool EditPerishableBatch(PerishableBatch perishableBatch)
+        {
+            bool wasUpdated = false;
+
+            try
+            {
+                wasUpdated = (1 == _batchAccessor.UpdatePerishableBatch(perishableBatch));
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException($"Failed to updated perishable batch with id {perishableBatch.PerishableBatchID}", ex);
+            }
+
+            return wasUpdated;
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-13
+        /// Summary: Gets a list of all distinct PerishableItemTypeIDs
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-13
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public List<string> GetPerishableItemTypeIDs()
+        {
+            List<string> results = new List<string>();
+
+            try
+            {
+                results = _batchAccessor.SelectPerishableItemTypeIDs();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to get a list of perishable item types.", ex);
+            }
+
+            return results;
+        }
     }
 }

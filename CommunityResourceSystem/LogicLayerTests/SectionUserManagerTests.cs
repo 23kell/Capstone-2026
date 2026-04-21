@@ -13,9 +13,9 @@ namespace LogicLayerTests
     /// Creator: Ryan VandenBerg
     /// Created: 04/15/2026
     /// Summary: This class contains unit tests for the SectionUserManager class.
-    /// Last updated by: Ryan VandenBerg
-    /// Last updated: 04/15/2026
-    /// Changes: SectionUserManagerTests Initial Creation.
+    /// Last updated by: Cooper Wilson
+    /// Last updated: 04/17/2026
+    /// Changes: Added tests for deactivating a section user
     /// </summary>
     [TestClass]
     public sealed class SectionUserManagerTests
@@ -66,9 +66,10 @@ namespace LogicLayerTests
         public void TestGetSectionUserById()
         {
             const string userId = "user1@test.com";
+            const string sectionId = "SEC100";
             const string expectedResult = "SEC100";
             
-            string actualResult = _sectionUserManager.GetSectionUserById(userId).SectionID;
+            string actualResult = _sectionUserManager.GetSectionUserById(sectionId, userId).SectionID;
             
             Assert.AreEqual(expectedResult, actualResult);
         }
@@ -173,13 +174,14 @@ namespace LogicLayerTests
         public void TestUpdateSectionUsers()
         {
             string targetUserId = "user1@test.com";
-            SectionUser existingSectionUser = _sectionUserManager.GetSectionUserById(targetUserId);
+            const string sectionId = "SEC100";
+            SectionUser existingSectionUser = _sectionUserManager.GetSectionUserById(sectionId, targetUserId);
             
             // Alter a property
             existingSectionUser.LetterGrade = 'C';
             
             bool result = _sectionUserManager.UpdateSectionUsers(existingSectionUser);
-            SectionUser verifyingUser = _sectionUserManager.GetSectionUserById(targetUserId);
+            SectionUser verifyingUser = _sectionUserManager.GetSectionUserById(sectionId,  targetUserId);
 
             Assert.IsTrue(result);
             Assert.AreEqual('C', verifyingUser.LetterGrade);
@@ -206,6 +208,50 @@ namespace LogicLayerTests
             };
 
             _sectionUserManager.UpdateSectionUsers(unknownSectionUser);
+        }
+
+
+        [TestMethod]
+        public void TestDeactivateSectionUserSucceedsWithValidInput()
+        {
+            // Act
+            SectionUser user = new SectionUser()
+            {
+                SectionID = "SEC100",
+                UserID = "user1@test.com",
+                LetterGrade = 'A',
+                CreatedAt = DateTime.Now.AddDays(-30),
+                UpdatedAt = DateTime.Now.AddDays(-10),
+                Active = true
+            };
+            bool expected = true;
+            bool actual = false;
+            // Arrange
+            actual = _sectionUserManager.DeactivateSectionUser(user);
+            // Assert
+            Assert.AreEqual(expected, actual);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestDeactivateSectionUserThrowsErrorWithInvalidInput()
+        {
+            // Act
+            SectionUser user = new SectionUser()
+            {
+                SectionID = "SEC100",
+                UserID = "nonexistent@test.com",
+                LetterGrade = 'A',
+                CreatedAt = DateTime.Now.AddDays(-30),
+                UpdatedAt = DateTime.Now.AddDays(-10),
+                Active = true
+            };
+            bool expected = false;
+            bool actual = true;
+            // Arrange
+            actual = _sectionUserManager.DeactivateSectionUser(user);
+            // Assert
+            Assert.AreEqual(expected, actual);
         }
     }
 }

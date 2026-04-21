@@ -22,6 +22,12 @@ namespace LogicLayerTests
     /// Last updated by: Gabriel Dilloon
     /// Last updated: 02/20/2026
     /// Changes: Added Select User and Select users tests
+    /// Last updated by: Celeste Brammer
+    /// Last updated: 04/13/2026
+    /// Changes: Removed IsValidStreetAddress tests due to the method's removal
+    /// Last updated by: Cooper Wilson
+    /// Last updated: 04/17/2026
+    /// Changes: Added tests for deactivating a user
     /// </summary>
     [TestClass]
     public sealed class UserManagerTests
@@ -649,78 +655,6 @@ namespace LogicLayerTests
         ///<summary>
         /// Creator: Celeste Brammer
         /// Created: 02/11/2026
-        /// Summary: Tests that IsValidStreetAddress returns
-        ///          true with a valid street pattern "101 Test Lane"
-        /// Last updated by: Celeste Brammer
-        /// Last updated: 02/11/2026
-        /// Changes: Initial creation
-        /// </summary>
-        [TestMethod]
-        public void TestIsValidStreetAddressReturnsTrueWithValidPattern()
-        {
-            const string input = "101 Test Lane";
-            bool expected = true;
-            bool actual = _manager.IsValidStreetAddress(input);
-            Assert.AreEqual(expected, actual);
-        }
-
-        ///<summary>
-        /// Creator: Celeste Brammer
-        /// Created: 02/11/2026
-        /// Summary: Tests that IsValidStreetAddress returns
-        ///          false with numbers in the wrong spot "Invalid 101 Pattern"
-        /// Last updated by: Celeste Brammer
-        /// Last updated: 02/11/2026
-        /// Changes: Initial creation
-        /// </summary>
-        [TestMethod]
-        public void TestIsValidStreetAddressReturnsFalseWithoutLeadingNumbers()
-        {
-            const string input = "Invalid 101 Pattern";
-            bool expected = false;
-            bool actual = _manager.IsValidStreetAddress(input);
-            Assert.AreEqual(expected, actual);
-        }
-
-        ///<summary>
-        /// Creator: Celeste Brammer
-        /// Created: 02/11/2026
-        /// Summary: Tests that IsValidStreetAddress returns
-        ///          false when given empty string
-        /// Last updated by: Celeste Brammer
-        /// Last updated: 02/11/2026
-        /// Changes: Initial creation
-        /// </summary>
-        [TestMethod]
-        public void TestIsValidStreetAddressReturnsFalseWithEmptyString()
-        {
-            const string input = "";
-            bool expected = false;
-            bool actual = _manager.IsValidStreetAddress(input);
-            Assert.AreEqual(expected, actual);
-        }
-
-        ///<summary>
-        /// Creator: Celeste Brammer
-        /// Created: 02/11/2026
-        /// Summary: Tests that IsValidStreetAddress returns
-        ///          false with an input of keyboard mashing
-        /// Last updated by: Celeste Brammer
-        /// Last updated: 02/11/2026
-        /// Changes: Initial creation
-        /// </summary>
-        [TestMethod]
-        public void TestIsValidStreetAddressReturnsFalseWithGibberish()
-        {
-            const string input = "hiyuyhcvbjlikfjdcfjhjydhsxdg";
-            bool expected = false;
-            bool actual = _manager.IsValidStreetAddress(input);
-            Assert.AreEqual(expected, actual);
-        }
-
-        ///<summary>
-        /// Creator: Celeste Brammer
-        /// Created: 02/11/2026
         /// Summary: UpdateAccount should return true when supplied with valid info
         /// Last updated by: Celeste Brammer
         /// Last updated: 02/11/2026
@@ -897,6 +831,36 @@ namespace LogicLayerTests
             // Act
             _manager.ResetPassword(userId, oldPassword, newPassword);
             // Assert
+        }
+
+        [TestMethod]
+        public void TestDeactivateUserSucceedsWithValidInput()
+        {
+            // Arrange
+            string userEmail = "testuser1@CommunityResource.com";
+            bool expectedResult = true;
+            bool actualResult = false;
+
+            // Act
+            actualResult = _manager.DeactivateUserByEmail(userEmail);
+
+            // Assert
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        [TestMethod]
+        public void TestDeactivateUserFailsWithInvalidInput()
+        {
+            // Arrange
+            string userEmail = "nonExistent@CommunityResource.com";
+            bool expectedResult = false;
+            bool actualResult = true;
+
+            // Act
+            actualResult = _manager.DeactivateUserByEmail(userEmail);
+
+            // Assert
+            Assert.AreEqual(expectedResult, actualResult);
         }
     }
 }

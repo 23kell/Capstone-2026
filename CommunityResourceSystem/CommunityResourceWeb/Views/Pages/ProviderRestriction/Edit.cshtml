@@ -1,0 +1,84 @@
+﻿@*
+    Creator:        Lawson Brandenburg
+    Created:        04/08/2026
+    Summary:        MVC Razor view for editting a restriction on a given user from a provider.
+    Last Updated By: Lawson Brandenburg
+    Last Updated:    04/08/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model ProviderRestrictionFormViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>ProviderRestriction</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="UserID" />
+            <input type="hidden" asp-for="RestrictionID" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="OrganizationName" class="control-label"></label>
+                <select asp-for="ProviderID" class="form-control">
+                    @foreach (var provider in Model.ServiceProviders)
+                    {
+                        <option value="@provider.ProviderID">
+                            @provider.OrganizationName
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="OrganizationName" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="UserID" />
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input readonly asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RestrictionType" class="control-label"></label>
+                <select asp-for="RestrictionType" class="form-control">
+                    @foreach (var type in Model.RestrictionTypes)
+                    {
+                        <option value="@type" selected="@(type == Model.RestrictionType)">
+                            @type
+                        </option>
+                    }
+                    </select>
+                <span asp-validation-for="RestrictionType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RestrictionReason" class="control-label"></label>
+                <input asp-for="RestrictionReason" class="form-control" />
+                <span asp-validation-for="RestrictionReason" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RestrictionDuration" class="control-label"></label>
+                <input asp-for="RestrictionDuration" type="date" class="form-control" />
+                <span asp-validation-for="RestrictionDuration" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AdditionalNotes" class="control-label"></label>
+                <input asp-for="AdditionalNotes" class="form-control" />
+                <span asp-validation-for="AdditionalNotes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

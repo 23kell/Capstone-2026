@@ -1,12 +1,11 @@
-﻿<!--
+<!--
      <summary>
      Creator: Edward McKeown
      Created: 01/16/2026
      Summary: This is the MainWindow.xaml, where all desktop applications begin
-     Last Updated By: Edward McKeown
-     Last Updated: 03/27/2026
-     What was Changed: Adding new features
-     Fixed: Button visual design with emojis and modern styling
+     Last Updated By: Cameron Bredberg
+     Last Updated: 04/16/2026
+     What was Changed: Hid the stack panel saying "account, settings, etc" because it was an inactive button
     </summary>
 -->
 <Window x:Name="Community_Support_System" x:Class="WpfPresentation.MainWindow"
@@ -151,6 +150,7 @@
                 <MenuItem x:Name="mnuItemLocation" Header="Item Storage Locations" Click="mnuItemLocation_Checked" Checked="mnuItemLocation_Checked" />
                 <MenuItem x:Name="mnuPreishableLocation" Header="Perishable Storage Locations" Click="mnuPreishableLocation_Click" Checked="mnuPreishableLocation_Click" />
                 <MenuItem x:Name="mnuReceivingRecords" Header="Access Receiving Records" Click="mnuViewReceivingRecordList_Click"/>
+                <MenuItem x:Name="mnuCheckInDonation" Header="Check In Donation" Click="mnuCheckInDonation_Click"/>
                 <MenuItem x:Name="mnuVehicles" Header="Vehicles" Click="mnuVehicles_Click" />
                 <MenuItem x:Name="mnuPosts" Header="Community Posts" Click="mnuPosts_Click" />
                 <MenuItem x:Name="mnuAddAccount" Header="Create Account" Click="mnuAddAccount_Click" />
@@ -191,6 +191,11 @@
                 <MenuItem x:Name="mnuViewNoticesPage" Header="View Notices Page" Click="mnuViewNoticesPage_Click"/>
                 <MenuItem x:Name="mnuManageShipTo" Header="Manage Shipping Addresses" Click="mnuManageShipTo_Click" />
                 <MenuItem x:Name="mnuViewSectionUsers" Header="View Section Users" Click="mnuViewSectionUsers_Click" />
+                <MenuItem x:Name="mnuDeleteUser" Header="Delete User (Admin)" Click="mnuDeleteUser_Click" />
+                <MenuItem x:Name="mnuMySignedUpSections" Header="My Signed Up Sections" Click="mnuMySignedUpSections_Click"/>
+                <MenuItem x:Name="mnuNoticeSettings" Header="Notice Preferences"  Click="mnuNoticeSettings_Click"/>
+                <MenuItem x:Name="mnuViewAllRequestsCoordinator" Header="View All Requests" Click="mnuViewAllRequestsCoordinator_Click" />
+
                 <Separator />
                 <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
             </MenuItem>
@@ -209,12 +214,17 @@
                 <MenuItem x:Name="mnuAccountRecovery"
                             Header="Account Recovery" 
                             Click="mnuAccountRecovery_Click" />
-                
+
             </MenuItem>
             <MenuItem x:Name="mnuSupport" Header="Support">
                 <MenuItem x:Name="mnuDonation" Header="My Donation" Click="mnuDonation_Click" />
+                <MenuItem x:Name="mnuScheduleDropOff" Header="Schedule Drop-off" Click="mnuScheduleDropOff_Click" />
+                <MenuItem x:Name="mnuDonationOffers" Header="Donation Offers" Click="mnuDonationOffers_Click" />
                 <MenuItem x:Name="mnuBan" Header="User Banned" Click="mnuBan_Click" />
                 <MenuItem x:Name="mnuDonationApproval" Header="Donation Approval" Click="mnuDonationApproval_Click" />
+                <MenuItem x:Name="mnuViewDropOffAppointments" Header="My Drop-off Appointments" Click="mnuViewDropOffAppointments_Click" />
+                <MenuItem x:Name="mnuProcessExpiredRequests" Header="Process Expired Requests" Click="mnuProcessExpiredRequests_Click" />
+                <MenuItem x:Name="mnuReviewDonationOffers" Header="Review Donation Offers" Click="mnuReviewDonationOffers_Click" />
             </MenuItem>
 
         </Menu>
@@ -256,7 +266,11 @@
                         <RowDefinition />
                     </Grid.RowDefinitions>
 
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="61,0,0,0" Width="182">
+                    <StackPanel Grid.Row="0" 
+                                Orientation="Horizontal" 
+                                HorizontalAlignment="Left" 
+                                Margin="61,0,0,0" 
+                                Width="182">
                         <TextBlock Text="⚙️" Style="{StaticResource EmojiTextStyle}" FontSize="14" Margin="0,2,5,0"/>
                         <Label x:Name="lblAccountSettings" FontSize="12"
                                Content="Accounts, Settings, &amp; Info"

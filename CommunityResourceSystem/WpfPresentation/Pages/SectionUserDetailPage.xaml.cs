@@ -155,5 +155,21 @@ namespace WpfPresentation.Pages
                 NavigationService?.Navigate(new AddEditSectionUserPage(_sectionUser));
             }
         }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Navigates to the page to submit the final grade
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnSubmitGrade_Click(object sender, RoutedEventArgs e)
+        {
+            if (_sectionUser != null)
+            {
+                NavigationService?.Navigate(new SubmitSectionUserRecord(_sectionUser));
+            }
+        }
     }
 }

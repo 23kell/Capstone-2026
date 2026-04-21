@@ -329,5 +329,79 @@ namespace DataAccessLayer
                 command.Parameters.AddWithValue(parameterName, DBNull.Value);
             }
         }
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Retrieves the notification (messages) status for a specific user from the database.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public bool SelectNotificationStatusByUserId(string userId)
+        {
+            bool messagesStatus = false;
+
+            try
+            {
+                using (SqlConnection connection = DBConnection.GetConnection())
+                using (SqlCommand command = new SqlCommand(
+                    @"SELECT [MessagesStatus]
+              FROM [dbo].[User]
+              WHERE [UserID] = @UserID", connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", userId);
+
+                    connection.Open();
+
+                    object result = command.ExecuteScalar();
+
+                    if (!Object.Equals(result, null) && !Object.Equals(result, DBNull.Value))
+                    {
+                        messagesStatus = Convert.ToBoolean(result);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("An error occurred while selecting notification status.", ex);
+            }
+
+            return messagesStatus;
+        }
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Updates the notification (messages) status for a specific user in the database.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public int UpdateNotificationStatusByUserId(string userId, bool enabled)
+        {
+            int rowsAffected = 0;
+
+            try
+            {
+                using (SqlConnection connection = DBConnection.GetConnection())
+                using (SqlCommand command = new SqlCommand(
+                    @"UPDATE [dbo].[User]
+              SET [MessagesStatus] = @MessagesStatus
+              WHERE [UserID] = @UserID", connection))
+                {
+                    command.Parameters.AddWithValue("@MessagesStatus", enabled);
+                    command.Parameters.AddWithValue("@UserID", userId);
+
+                    connection.Open();
+                    rowsAffected = command.ExecuteNonQuery();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("An error occurred while updating notification status.", ex);
+            }
+
+            return rowsAffected;
+        }
     }
 }

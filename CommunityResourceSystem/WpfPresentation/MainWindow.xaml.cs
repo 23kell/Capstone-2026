@@ -1,4 +1,4 @@
-﻿using Azure.Core;
+using Azure.Core;
 using DataAccessLayer;
 using DataDomain;
 using LogicLayer;
@@ -57,11 +57,16 @@ namespace WpfPresentation
         /// </summary>
         internal Func<Page> _pendingNavigation = null;
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pageFactory"></param>
         internal void RequireLoginThenNavigate(Func<Page> pageFactory)
         {
             _pendingNavigation = pageFactory;
             FeatureFrame.Navigate(new LoginPage(this));
         }
+
 
         public MainWindow()
         {
@@ -72,6 +77,11 @@ namespace WpfPresentation
             InitializeComponent();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             LogOut();
@@ -89,6 +99,11 @@ namespace WpfPresentation
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
 
@@ -269,6 +284,52 @@ namespace WpfPresentation
         private void mnuDonation_Click(object sender, RoutedEventArgs e)
         {
             FeatureFrame.Navigate(new pgManageDonations(this));
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Navigates to the Schedule Drop-off page for donors to schedule
+        ///          a time to drop off their donations at a warehouse.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuScheduleDropOff_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to schedule a drop-off time.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new pgScheduleDropOff(_accessToken, this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new pgScheduleDropOff(_accessToken, this));
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim (implemented by Antigravity)
+        /// Created: 04/17/2026
+        /// Summary: Navigates to the View Drop-off Appointments page for the logged-in user.
+        /// </summary>
+        private void mnuViewDropOffAppointments_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view your drop-off appointments.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new pgViewDropOffAppointments(_accessToken, this));
+                return;
+            }
+
+            FeatureFrame.Navigate(new pgViewDropOffAppointments(_accessToken, this));
         }
 
         ///<summary>
@@ -682,8 +743,8 @@ namespace WpfPresentation
                     }
                     roleList += "and ";
                 }
-            
-        }
+
+            }
             txtStatusMessage.Text = "Hi, " + _accessToken.GivenName + "." + " You are signed in as: " + roleList + "." + warningMessage;
         }
 
@@ -1133,6 +1194,57 @@ namespace WpfPresentation
             }
 
             FeatureFrame.Navigate(new pgDonationApproval(this));
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Processes expired donation requests and sends email notifications
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        private void mnuProcessExpiredRequests_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to process expired requests.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            if (!_accessToken.Roles.Contains("Manager") && !_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "Access denied. Manager or Admin role required to process expired requests.",
+                    "Authorization Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                return;
+            }
+
+            try
+            {
+                var expirationService = new DonationRequestExpirationService();
+                int processedCount = expirationService.ProcessExpiredDonationRequests(30);
+
+                MessageBox.Show(
+                    $"Successfully processed {processedCount} expired donation request(s). Email notifications have been sent.",
+                    "Process Complete",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Error processing expired requests: {ex.Message}",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
         }
 
         /// <summary>
@@ -1673,7 +1785,7 @@ namespace WpfPresentation
         /// </summary>
         private void mnuViewDonationRequests_Click(object sender, RoutedEventArgs e)
         {
-           if (_accessToken == null)
+            if (_accessToken == null)
             {
                 MessageBox.Show(
                     "Please log in to view donation requests.",
@@ -1685,7 +1797,7 @@ namespace WpfPresentation
             }
 
             FeatureFrame.Navigate(new ViewDonationRequestsForUser(_accessToken));
-		}
+        }
 
         ///<summary>
         /// Creator: Edward McKeown, Caspian Wilson
@@ -1721,6 +1833,29 @@ namespace WpfPresentation
             {
                 FeatureFrame.Navigate(new ReceivingRecordList(_accessToken));
             }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/10/2026
+        /// Summary: Navigates to the Check In Donation page.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/10/2026
+        /// What Was Changed: Initial Creation - Add menu and navigation for Check in Donation
+        /// </summary>
+        private void mnuCheckInDonation_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to check in donations.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            FeatureFrame.Navigate(new CheckInDonationWindow(_accessToken));
         }
 
 
@@ -2291,6 +2426,8 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new ManageShipTo(_accessToken));
         }
 
+
+
         ///<summary>
         /// Creator: Ryan VandenBerg
         /// Created: 04/15/2026
@@ -2312,6 +2449,157 @@ namespace WpfPresentation
                 return;
             }
             FeatureFrame.Navigate(new SectionUserPage());
+		}
+
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: This button brings an admin to the deactivate user page
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void mnuDeleteUser_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Please log in to delete a user.",
+                    "Authentication Required", MessageBoxButton.OK, MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new DeleteUser(_userManager, _accessToken));
+                return;
+            }
+            if (!_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show("You must be an Admin to delete a user.",
+                    "Access Denied", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            FeatureFrame.Navigate(new DeleteUser(_userManager, _accessToken));
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/15/2026
+        /// Summary: Navigates to the Donation Offers catalog page for users to browse
+        ///          available donations and request items.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Initial Creation - UC-ADO-01 WPF Donation Offers
+        /// </summary>
+        private void mnuDonationOffers_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new pgDonationOffers(_accessToken, this));
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/15/2026
+        /// Summary: Navigates to the Review Donation Offers page for managers to 
+        ///          approve or decline donation offers (UC-ADO-01).
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Initial Creation - UC-ADO-01 WPF Review Donation Offers
+        /// </summary>
+        private void mnuReviewDonationOffers_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to review donation offers.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new pgReviewDonationOffers(_accessToken, this));
+                return;
+            }
+
+            // Check if user has Manager, Admin, or Receiving Clerk role
+            if (!_accessToken.Roles.Contains("Manager") && 
+                !_accessToken.Roles.Contains("Admin") && 
+                !_accessToken.Roles.Contains("Receiving Clerk"))
+            {
+                MessageBox.Show(
+                    "Access denied. Manager, Admin, or Receiving Clerk role required to review donation offers.",
+                    "Authorization Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                return;
+            }
+
+            FeatureFrame.Navigate(new pgReviewDonationOffers(_accessToken, this));
+        }
+
+        ///<summary>
+        /// Creator: Abe Kidane
+        /// Created: 04/15/2026
+        /// Summary: This button brings the user to the manage Ship To Page.
+        /// Last updated by: Abe Kidane
+        /// Last updated: 04/15/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuMySignedUpSections_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                FeatureFrame.Navigate(new MySignedUpSectionsPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to open your signed-up sections page.\n" + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+        /// <summary>
+        /// <Summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/14/2026
+        /// Summary: Navigates the user to the NoticeSettingsPage where they can enable or disable notices.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/14/2026
+        /// What Was Changed: Initial Creation
+        /// </Summary>
+        /// </summary>
+        private void mnuNoticeSettings_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                FeatureFrame.Navigate(new NoticeSettingsPage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error opening Notice Settings.\n" + ex.Message,
+                    "Navigation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
+		/// <summary>
+        /// Creator: Lawson brandenburg
+        /// Created: 04/12/2026
+        /// Summary: The dev access for viewing all requests.
+        /// Last updated by: Lawson Brandenburg
+        /// Last updated: 04/12/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void mnuViewAllRequestsCoordinator_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view all requests",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                FeatureFrame.Navigate(new LoginPage(this));
+                return;
+            }
+            FeatureFrame.Navigate(new ViewAllVolunteerRequestsPage(_accessToken));
         }
     }
 }

@@ -27,7 +27,7 @@ Created: 02/27/2026
 Summary: creating the receiving record table.
 Last Updated By: Caspian Wilson
 Last Updated: 02/27/2026 
-What Was Changed: Initial Creation	`
+What Was Changed: Added Category column
 <Summary>
 */
 
@@ -42,6 +42,7 @@ CREATE TABLE [dbo].[ReceivingRecord] (
 	[DateReceived]			[date]							NOT NULL DEFAULT GETDATE(),
 	[Notes]					[nvarchar](500)					NULL,
 	[Unit]					[nvarchar](50)					NOT NULL DEFAULT 'Each',
+	[Category]				[nvarchar](50)					NULL,
 	CONSTRAINT [pk_ReceivingRecordID] PRIMARY KEY([ReceivingRecordID] ASC), 
 	CONSTRAINT [ak_ReceivingRecordID] UNIQUE([ReceivingRecordID] ASC), 
 	CONSTRAINT [fk_PerishableBatchID] FOREIGN KEY([PerishableBatchID]) REFERENCES [PerishableBatch]([PerishableBatchID]), 
@@ -61,11 +62,12 @@ INSERT INTO [dbo].[ReceivingRecord]
 		[ReceivingUserID], 
 		[DateReceived], 
 		[Notes], 
-		[Unit]
+		[Unit],
+		[Category]
 		)
 	VALUES
-		(null, 'Ball Peen Hammer', '33333333-3333-3333-3333-333333333333', '55555555-5555-5555-5555-555555555555', '12-10-25', 'Consumes human flesh and turns oceans into pee', 'funny'),
-		(null, 'Ball Peen Hammer', '11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222', '12-12-25', 'E', 'funny')
+		(null, 'Ball Peen Hammer', '33333333-3333-3333-3333-333333333333', '55555555-5555-5555-5555-555555555555', '12-10-25', 'Consumes human flesh and turns oceans into pee', 'funny', 'frozen'),
+		(null, 'Ball Peen Hammer', '11111111-1111-1111-1111-111111111111', '22222222-2222-2222-2222-222222222222', '12-12-25', 'E', 'funny', 'other')
 GO
 
 /*
@@ -89,7 +91,8 @@ CREATE PROCEDURE [dbo].[sp_insert_receivingrecord]
 		@ReceivingUserID		[nvarchar](50),
 		@DateReceived			[date],
 		@Notes					[nvarchar](500),
-		@Unit					[nvarchar](50)
+		@Unit					[nvarchar](50),
+		@Category 				[nvarchar](50) = NULL
 	)
 AS
 	BEGIN
@@ -101,7 +104,8 @@ AS
 			[ReceivingUserID], 
 			[DateReceived], 
 			[Notes], 
-			[Unit]
+			[Unit],
+			[Category]
 			)
 		VALUES
 			(
@@ -111,7 +115,8 @@ AS
 			@ReceivingUserID, 
 			@DateReceived, 
 			@Notes, 
-			@Unit
+			@Unit,
+			@Category
 			)
 		RETURN SCOPE_IDENTITY()
 	END
@@ -120,8 +125,8 @@ GO
 
 print '' print '*** testing procedure sp_insert_receivingrecord'
 GO
-EXEC sp_insert_receivingrecord null, 'Steel Pickaxe', '44444444-4444-4444-4444-444444444444', '11111111-1111-1111-1111-111111111111', '11-12-23', 'Fills peoples lives with putrid scents', 'e'
-EXEC sp_insert_receivingrecord null, 'Ball Peen Hammer','55555555-5555-5555-5555-555555555555', '44444444-4444-4444-4444-444444444444', '09-02-24', 'Do not eat the blue mushroom', 'urp'
+EXEC sp_insert_receivingrecord null, 'Steel Pickaxe', '44444444-4444-4444-4444-444444444444', '11111111-1111-1111-1111-111111111111', '11-12-23', 'Fills peoples lives with putrid scents', 'e', null
+EXEC sp_insert_receivingrecord null, 'Ball Peen Hammer','55555555-5555-5555-5555-555555555555', '44444444-4444-4444-4444-444444444444', '09-02-24', 'Do not eat the blue mushroom', 'urp', null
 GO
 
 
@@ -132,7 +137,7 @@ Created: 02/27/2026
 Summary: Stored Procedure to select a receiving record by id
 Last Updated By: Caspian Wilson
 Last Updated: 02/27/2026 
-What Was Changed: Initial Creation
+What Was Changed: Added Category column
 <Summary>
 */
 
@@ -151,7 +156,8 @@ AS
 				[ReceivingUserID], 
 				[DateReceived], 
 				[Notes], 
-				[Unit]
+				[Unit],
+				[Category]
 		FROM 	[ReceivingRecord]
 		WHERE	[ReceivingRecordID] = @id
 	END
@@ -169,7 +175,8 @@ AS
 				[ReceivingUserID], 
 				[DateReceived], 
 				[Notes], 
-				[Unit]
+				[Unit],
+				[Category]
 		FROM 	[ReceivingRecord]
 	END
 GO
@@ -196,7 +203,8 @@ CREATE PROCEDURE [dbo].[sp_update_receivingrecord]
 		@ReceivingUserID		[nvarchar](50),
 		@DateReceived			[Date],
 		@Notes					[nvarchar](500),
-		@Unit					[nvarchar](50)
+		@Unit					[nvarchar](50),
+		@Category 				[nvarchar](50) = NULL
 	)
 AS
 	BEGIN
@@ -207,7 +215,8 @@ AS
 				[ReceivingUserID]	= @ReceivingUserID,	
 				[DateReceived]		= @DateReceived,		
 				[Notes]				= @Notes,				
-				[Unit]				= @Unit
+				[Unit]				= @Unit,
+				[Category]			= @Category
 		WHERE 	[ReceivingRecordID] = @id
 		RETURN @@ROWCOUNT
 	END

@@ -6,6 +6,8 @@ using System.Windows.Navigation;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using Xceed.Wpf.Toolkit;
+using MessageBox = System.Windows.MessageBox;
 
 namespace WpfPresentation.Pages
 {
@@ -13,14 +15,15 @@ namespace WpfPresentation.Pages
     /// Creator: Ryan VandenBerg
     /// Created: 04/15/2026
     /// Summary: This class provides interaction logic for AddEditSectionUserPage.xaml, facilitating the creation and updating of section users.
-    /// Last updated by: Ryan VandenBerg
-    /// Last updated: 04/15/2026
-    /// Changes: Added validation in the save method to ensure the entered UserID and SectionID exist in the database.
+    /// Last updated by: Cooper Wilson
+    /// Last updated: 04/17/2026
+    /// Changes: Made changes to add method
     /// </summary>
     public partial class AddEditSectionUserPage : Page
     {
         private SectionUser _sectionUser;
         private readonly ISectionUserManager _sectionUserManager;
+        private ISectionUserRecordManager _sectionUserRecordManager;
         private readonly bool _isEditMode;
 
         /// <summary>
@@ -35,6 +38,7 @@ namespace WpfPresentation.Pages
         {
             InitializeComponent();
             _sectionUserManager = new SectionUserManager();
+            _sectionUserRecordManager = new SectionUserRecordManager();
             _sectionUser = new SectionUser();
             _isEditMode = false;
         }
@@ -51,6 +55,7 @@ namespace WpfPresentation.Pages
         {
             InitializeComponent();
             _sectionUserManager = new SectionUserManager();
+            _sectionUserRecordManager = new SectionUserRecordManager();
             _sectionUser = sectionUser ?? throw new ArgumentNullException(nameof(sectionUser));
             _isEditMode = true;
         }
@@ -124,9 +129,11 @@ namespace WpfPresentation.Pages
         /// Creator: Ryan VandenBerg
         /// Created: 04/15/2026
         /// Summary: Event handler for saving the record logic based on current application state.
-        /// Last updated by: Ryan VandenBerg
-        /// Last updated: 04/15/2026
-        /// Changes: Refactored validation to automatically inject '*' as default grade during creation.
+        /// Last updated by: Cooper Wilson
+        /// Last updated: 04/17/2026
+        /// Changes: Added logic to not allow users who have previously been 
+        ///          banned from a class to be signed up for a new section.
+        ///          Also gives a way to unban the user.
         /// </summary>
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
@@ -145,9 +152,31 @@ namespace WpfPresentation.Pages
                 return;
             }
 
-            // Database Existence Validation ONLY during Creation (Add Mode) 
-            if (!_isEditMode)
+            // Add-Mode specific user validation
+            // Seeing if a user has ever been banned from a class
+            bool banned = _sectionUserRecordManager.GetAllSectionUserRecords()
+                .Any(record => record.Result.Equals("Banned") && record.UserID.Equals(txtUserID.Text));
+            if(!_isEditMode && banned)
             {
+                MessageBoxResult result = MessageBox.Show("That user has been banned before and is no longer allowed to take classes\nWould you like to unban them?", "Error", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if(result == MessageBoxResult.Yes)
+                {
+                    // Unban user
+                    bool unbanned = _sectionUserRecordManager.UnbanSectionUserRecord(txtUserID.Text);
+                    if(!unbanned)
+                    {
+                        MessageBox.Show("Failed to unban user, please try again later.", "Error", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                    }
+                }
+                else
+                {
+                    return;
+                }
+            }
+
+                // Database Existence Validation ONLY during Creation (Add Mode) 
+                if (!_isEditMode)
+            { 
                 try
                 {
                     // 1. Verify User exists

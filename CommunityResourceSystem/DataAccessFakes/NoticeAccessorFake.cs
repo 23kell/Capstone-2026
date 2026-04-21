@@ -21,6 +21,7 @@ namespace DataAccessFakes
     public class NoticeAccessorFake : INoticeAccessor
     {
         private readonly List<Notice> _notices = new List<Notice>();
+        private bool _messagesStatus = true;
 
         /// <summary>
         /// <Summary>
@@ -168,6 +169,32 @@ namespace DataAccessFakes
             }
 
             return query.OrderByDescending(n => n.CreatedAt).ToList();
+        }
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Retrieves the current notification (messages) status for a user from the in-memory fake data store.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public bool SelectNotificationStatusByUserId(string userId)
+        {
+            return _messagesStatus;
+        }
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Updates the notification (messages) status for a user in the in-memory fake data store and returns success.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        public int UpdateNotificationStatusByUserId(string userId, bool enabled)
+        {
+            _messagesStatus = enabled;
+            return 1;
         }
     }
 }

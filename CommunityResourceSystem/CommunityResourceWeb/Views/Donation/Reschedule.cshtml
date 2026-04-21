@@ -1,0 +1,126 @@
+@model CommunityResourceWeb.Models.RescheduleDonationViewModel
+@{
+    ViewData["Title"] = "Reschedule Donation";
+}
+
+<div class="page-header mb-4">
+    <div class="breadcrumb">
+        <a asp-action="Index" class="text-decoration-none text-muted small">My Donations</a> 
+        <span class="mx-2 text-muted small">/</span>
+        <a asp-action="Details" asp-route-id="@Model.DonationID" class="text-decoration-none text-muted small">Details</a> 
+        <span class="mx-2 text-muted small">/</span>
+        <span class="small fw-bold">Reschedule</span>
+    </div>
+    <h1 class="page-title h3 fw-bold" style="color: var(--crs-dark); font-family: var(--font-heading);">Reschedule Donation</h1>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="crs-card shadow">
+            <div class="crs-card-header bg-primary text-white">
+                <i class="bi bi-calendar-event me-2"></i>
+                Reschedule Donation @Model.DonationID
+            </div>
+            <div class="crs-card-body">
+                <form asp-action="Reschedule" method="post" id="rescheduleForm">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="DonationID" />
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong>Current Donation Information:</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted">Current Date:</label>
+                            <div class="form-control-plaintext bg-light">
+                                @Model.CurrentDonationDate.ToString("MMMM dd, yyyy")
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted">Status:</label>
+                            <div class="form-control-plaintext bg-light">
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <label asp-for="Description" class="form-label fw-bold text-muted">Description:</label>
+                            <div class="form-control-plaintext bg-light">
+                                @Model.Description
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h6 class="fw-bold text-primary">
+                                <i class="bi bi-calendar-plus me-2"></i>
+                                New Donation Schedule
+                            </h6>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="NewDonationDate" class="form-label"></label>
+                            <input asp-for="NewDonationDate" class="form-control" type="date" />
+                            <span asp-validation-for="NewDonationDate" class="text-danger"></span>
+                            <div class="form-text text-muted">
+                                <i class="bi bi-info-circle"></i>
+                                Select a new date for this donation. The donation will be set back to "Pending" status for re-approval.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <label asp-for="Reason" class="form-label">Reason for Rescheduling (Optional):</label>
+                            <textarea asp-for="Reason" class="form-control" rows="3" 
+                                      placeholder="Please provide a reason for rescheduling this donation..."></textarea>
+                            <span asp-validation-for="Reason" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    Reschedule Donation
+                                </button>
+                                <a asp-action="Details" asp-route-id="@Model.DonationID" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle me-2"></i>
+                                    Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+    // Set minimum date to tomorrow
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateInput = document.getElementById('NewDonationDate');
+        if (dateInput) {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dateInput.min = tomorrow.toISOString().split('T')[0];
+        }
+    });
+</script>
+}

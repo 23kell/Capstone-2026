@@ -5,9 +5,9 @@
                     tickets, volunteer history, service history, and other relevant data. Also
                     includes admin actions like timing out the user, viewing/modifying their
                     groups and roles, warning the user, and other processes.
-    Last Updated By: Gabriel Dillon
-    Last Updated:    04/03/2026
-    What Was Changed: Initial Creation.
+    Last Updated By: Cooper Wilson
+    Last Updated:    04/17/2026
+    What Was Changed: Added a button to deactivate the user
 *@
 
 @model DataDomain.User
@@ -112,6 +112,22 @@
         border-radius: 4px;
     }
     .back-btn:hover {
+        background-color: #d0d0d0;
+    }
+
+    .deactivate-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 5px 15px;
+        background-color: #e0e0e0;
+        border: 1px solid #ccc;
+        text-decoration: none;
+        color: black;
+        border-radius: 4px;
+        float: right;
+    }
+
+    .deactivate-btn:hover {
         background-color: #d0d0d0;
     }
     
@@ -292,6 +308,10 @@
         
 
         <a asp-action="AdminUsers" class="back-btn">Back to User List</a>
+        <a asp-action="DeactivateUser" asp-route-email="@Model.Email" class="deactivate-btn bg-danger text-white"
+            onclick="return confirm('Are you sure you want to deactive this user?')">
+            Deactivate User
+        </a>
 
     </div>
 </div>
@@ -347,19 +367,26 @@
     groupsBtn.addEventListener("click", function () {
         positionPopup(groupsPopup, groupsBtn);
         togglePopup(groupsPopup, rolesPopup);
-
+        const list = document.getElementById("user-groups-list");
         fetch(`/Admin/GetUserDependencyGroups?userId=${userID}`)
             .then(response => response.json())
             .then(data => {
                 //console.log("Groups response:", data);
-
-                const list = document.getElementById("user-groups-list");
                 list.innerHTML = "";
 
+
                 const groups = data.userDependencyGroupsList || [];
+
+                if(data.error){
+                    list.innerHTML = "<li><em>Could Not Get User Groups</em><li>";
+                    return;
+                }
+
                 if (groups.length === 0) {
                     list.innerHTML = "<li><em>No groups assigned</em></li>";
-                } else {
+                }
+
+                else {
                     let html = "";
                     groups.forEach(group => {
                         html += `<li>${group}</li>`;
@@ -367,9 +394,18 @@
                     list.innerHTML = html;
                 }
             })
-            .catch(err => console.error("Error fetching groups:", err));
+            .catch(err => list.html = "<li><em>Could Not Get User Groups</em><li>");
     });
 
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+    /// Summary: Handles getting the user's role and roles when the respective buttons are clicked,
+    /// populating the popup with the results, and ensuring proper popup behavior.
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
     // --- Roles Button ---
     rolesBtn.addEventListener("click", function () {
         positionPopup(rolesPopup, rolesBtn);
@@ -385,7 +421,7 @@
 
                 const roles = data.userRoles || [];
                 if (roles.length === 0) {
-                    list.innerHTML = "<li><em>No roles assigned</em></li>";
+                    list.innerHTML = data.error;
                 } else {
                     let html = "";
                     roles.forEach(role => {
@@ -397,6 +433,14 @@
         .catch(err => console.error("Error fetching roles:", err));
     });
 
+    /// <summary>
+    /// Creator: Gabriel Dillon
+    /// Created: 04/03/2026
+    /// Summary: Handles closing the popups after the user's mouse clicks somewhere else
+    /// Last Updated By: Gabriel Dillon
+    /// Last Updated: 04/03/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
     // Close when clicking outside
     document.addEventListener("click", function (e) {
         if (!e.target.closest(".action-button") && !e.target.closest(".popup-box")) {

@@ -15,6 +15,9 @@ namespace LogicLayerInterfaces
     /// Last updated by: Gabriel Dillon
     /// Last updated: 02/06/2026
     /// Changes: Added Interface functions for GetUsers and GetUser.
+    /// Last updated by: Celeste Brammer
+    /// Last updated: 04/13/2026
+    /// Changes: Removed IsValidStreetAddress method
     /// </summary>
     public interface IUserManager
     {
@@ -28,6 +31,8 @@ namespace LogicLayerInterfaces
         /// Changes: HashSha256 Initial Creation.
         /// </summary>
         string HashSha256(string password);
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/27/2026
@@ -38,6 +43,8 @@ namespace LogicLayerInterfaces
         /// Changes: AuthenticateUser Initial Creation.
         /// </summary>
         public bool AuthenticateUser(string email, string password);
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/27/2026
@@ -48,6 +55,8 @@ namespace LogicLayerInterfaces
         /// Changes: GetUserByEmail Initial Creation.
         /// </summary>
         public User GetUserByEmail(string email);
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/27/2026
@@ -69,6 +78,7 @@ namespace LogicLayerInterfaces
         /// </summary>
         public UserVM LoginUser(string email, string password);
 
+
         /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 1/25/2026
@@ -83,6 +93,7 @@ namespace LogicLayerInterfaces
         /// <exception cref="ApplicationException">Database error</exception>
         /// <exception cref="ArgumentException">If any of the provided fields are invalid</exception>
         public string CreateAccount(User user, string passwordHash);
+
 
         /// <summary>
         /// Creator: Celeste Brammer
@@ -145,18 +156,6 @@ namespace LogicLayerInterfaces
 
         /// <summary>
         /// Creator: Celeste Brammer
-        /// Created: 2/11/2026
-        /// Summary: Validates if the input is a valid street address pattern.
-        /// Last Updated By: Celeste Brammer
-        /// Last Updated: 2/11/2026
-        /// What Was Changed: Initial creation
-        /// </summary>
-        /// <param name="input">The address to check</param>
-        /// <returns>True if address is valid, false if not</returns>
-        public bool IsValidStreetAddress(string input);
-
-        /// <summary>
-        /// Creator: Celeste Brammer
         /// Created: 1/25/2026
         /// Summary: Calls the accessor's UpdateUserAccount method and returns a bool
         /// Last Updated By: Celeste Brammer
@@ -211,5 +210,15 @@ namespace LogicLayerInterfaces
         /// Changes: GetUser Initial Creation.
         /// </summary>
         public List<string> GetRoles();
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeactivateUserByEmail(string userEmail);
     }
 }

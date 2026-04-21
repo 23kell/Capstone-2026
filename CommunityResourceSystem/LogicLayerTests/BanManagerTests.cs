@@ -11,6 +11,7 @@ namespace LogicLayerTests
     /// Summary: Unit tests for the BanManager class using RestrictedUserAccessorFake.
     ///          Tests user ban/restriction functionality including soft deletes,
     ///          expiration handling, and the new "Banned" role system.
+    
     /// </summary>
     [TestClass]
     public sealed class BanManagerTests
@@ -25,7 +26,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestInitialize]
         public void TestSetup()
         {
@@ -40,7 +42,8 @@ namespace LogicLayerTests
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/12/2026
         /// What Was Changed: Updated test summary to specified format
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestBanUser_ValidRestriction_ReturnsRestrictionID()
         {
@@ -78,7 +81,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         [ExpectedException(typeof(ApplicationException))]
         public void TestBanUser_NullRestriction_ThrowsApplicationException()
@@ -99,7 +103,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetRestrictionDetails_ValidID_ReturnsRestriction()
         {
@@ -126,7 +131,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetRestrictionDetails_InvalidID_ReturnsNull()
         {
@@ -147,7 +153,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetUserRestrictions_ValidUserID_ReturnsAllRestrictions()
         {
@@ -170,7 +177,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetUserRestrictions_UserWithNoRestrictions_ReturnsEmptyList()
         {
@@ -192,7 +200,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetActiveRestrictions_ValidUserID_ReturnsActiveRestrictions()
         {
@@ -230,7 +239,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestIsUserRestricted_UserWithActiveRestriction_ReturnsTrue()
         {
@@ -251,7 +261,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestIsUserRestricted_UserWithNoRestrictions_ReturnsFalse()
         {
@@ -272,7 +283,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestIsUserRestricted_UserWithExpiredRestriction_ReturnsFalse()
         {
@@ -307,7 +319,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestIsUserRestricted_UserWithSoftDeletedRestriction_ReturnsFalse()
         {
@@ -340,7 +353,8 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that LiftRestriction performs soft delete on valid restriction.
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestLiftRestriction_ValidID_ReturnsTrue()
         {
@@ -370,7 +384,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestLiftRestriction_InvalidID_ReturnsFalse()
         {
@@ -398,7 +413,8 @@ namespace LogicLayerTests
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Tests that UpdateRestriction successfully updates an existing restriction.
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestUpdateRestriction_ValidUpdate_ReturnsTrue()
         {
@@ -441,7 +457,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestUpdateRestriction_InvalidID_ReturnsFalse()
         {
@@ -472,7 +489,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestPermanentBan_NeverExpires_AlwaysActive()
         {
@@ -509,7 +527,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestGetAllRestrictions_ReturnsAllRestrictions()
         {
@@ -556,7 +575,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestMultipleActiveRestrictions_AllAreActive()
         {
@@ -606,7 +626,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestAddBan_LegacyMethod_WorksCorrectly()
         {
@@ -640,7 +661,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestUpdateBan_LegacyMethod_WorksCorrectly()
         {
@@ -671,7 +693,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestCheckUserRestricted_LegacyMethod_ReturnsCorrectCount()
         {
@@ -692,7 +715,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         [ExpectedException(typeof(InvalidOperationException))]
         public void TestBanUser_DuplicateBanType_ThrowsInvalidOperationException()
@@ -738,7 +762,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestBanUser_DifferentRestrictionTypes_AllowsBoth()
         {
@@ -791,7 +816,8 @@ namespace LogicLayerTests
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         [TestMethod]
         public void TestBanUser_SameTypeAfterLift_AllowsNewBan()
         {

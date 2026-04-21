@@ -1,0 +1,246 @@
+@model CommunityResourceWeb.Models.DonationCreateViewModel
+@{
+    ViewData["Title"] = "New Donation";
+}
+
+<div class="page-header mb-4">
+    <div class="breadcrumb mb-2">
+        <a asp-controller="Donation" asp-action="Index" class="text-decoration-none text-muted small">My Donations</a> 
+        <span class="mx-2 text-muted small">/</span> 
+        <span class="small fw-bold">Create</span>
+    </div>
+    <h1 class="h3 fw-bold mb-1" style="color: var(--crs-dark); font-family: var(--font-heading);">Add New Donation</h1>
+    <p class="text-muted small">Fill in the details below to create a donation</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-header border-0 py-3 px-4" style="background: linear-gradient(90deg, #4A90A4 0%, #5AA3B8 100%);">
+                <h5 class="card-title mb-0 text-white fw-bold">
+                    <i class="bi bi-gift-fill me-2"></i> Donation Details
+                </h5>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4 rounded-3 border-0"></div>
+                    
+                    <div class="row g-4 mb-4">
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-uppercase tracking-wider text-muted">User</label>
+                            <input type="text" class="form-control bg-light border-0 py-2 px-3 text-muted" value="John Smith" readonly />
+                        </div>
+
+                        <!-- Service Provider / Facility -->
+                        <div class="col-12">
+                            <label asp-for="ProviderID" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Service Provider</label>
+                            
+                            <div class="form-check mb-2">
+                                <input asp-for="IsAreaOfGreatestNeed" class="form-check-input shadow-none" type="checkbox" id="chkAreaOfGreatestNeed">
+                                <label asp-for="IsAreaOfGreatestNeed" class="form-check-label small fw-semibold text-muted ms-2">
+                                    Donate to Area of Greatest Need
+                                </label>
+                            </div>
+
+                            <select asp-for="ProviderID" id="providerSelect" class="form-select border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring">
+                                @if (ViewData["ServiceProviders"] is IEnumerable<DataDomain.ServiceProvider> providers)
+                                {
+                                    @foreach (var p in providers)
+                                    {
+                                        <option value="@p.ProviderID">@p.OrganizationName</option>
+                                    }
+                                }
+                                else
+                                {
+                                    <option value="47474747-4747-4747-4747-474747474747">Area of Greatest Need (Default)</option>
+                                }
+                            </select>
+                            <span asp-validation-for="ProviderID" class="text-danger x-small mt-1 d-block"></span>
+                        </div>
+
+                        <!-- Item Selection & Quantity -->
+                        <div class="col-md-8">
+                            <label class="form-label small fw-bold text-uppercase tracking-wider text-muted">Select Item</label>
+                            <select id="SelectedItemID" name="SelectedItemID" class="form-select border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring">
+                                <option value="">-- Select an Item --</option>
+                                @if (ViewData["AcceptedItems"] is IEnumerable<DataDomain.Item> items)
+                                {
+                                    @foreach (var item in items)
+                                    {
+                                        <option value="@item.ItemID">@item.ItemID</option>
+                                    }
+                                }
+                                <option value="OTHER">-- Other (Enter New Item) --</option>
+                            </select>
+                            <span asp-validation-for="SelectedItemID" class="text-danger x-small mt-1 d-block"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Quantity" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Quantity</label>
+                            <div class="input-group">
+                                <input asp-for="Quantity" type="number" class="form-control border-0 bg-light py-2 px-3 rounded-start-3 shadow-none focus-ring" min="1" />
+                            </div>
+                            <span asp-validation-for="Quantity" class="text-danger x-small mt-1 d-block"></span>
+                        </div>
+
+                        <!-- Other Item Name (hidden by default) -->
+                        <div class="col-12" id="otherItemSection" style="display: none;">
+                            <label asp-for="OtherItemName" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Other Item Name</label>
+                            <input asp-for="OtherItemName" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" placeholder="Enter the item name..." />
+                            <span asp-validation-for="OtherItemName" class="text-danger x-small mt-1 d-block"></span>
+                        </div>
+
+                        <!-- Delivery Type -->
+                        <div class="col-12">
+                            <label asp-for="HandoffType" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Delivery Type</label>
+                            <select asp-for="HandoffType" class="form-select border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring">
+                                <option value="Drop-off">Drop-off (I will deliver)</option>
+                                <option value="Pick-up">Pick-up (Request pickup)</option>
+                            </select>
+                            <span asp-validation-for="HandoffType" class="text-danger x-small mt-1 d-block"></span>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="col-12">
+                            <label asp-for="Notes" class="form-label small fw-bold text-uppercase tracking-wider text-muted">Notes</label>
+                            <textarea asp-for="Notes" class="form-control border-0 bg-light py-2 px-3 rounded-3 shadow-none focus-ring" rows="3" placeholder="Add any special instructions or details..."></textarea>
+                            <span asp-validation-for="Notes" class="text-danger x-small mt-1 d-block"></span>
+                        </div>
+
+                        <!-- Summary Preview (Matching WPF) -->
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-uppercase tracking-wider text-muted">Summary Preview</label>
+                            <textarea id="summaryPreview" class="form-control bg-light border-0 py-2 px-3 text-muted rounded-3" rows="2" readonly style="font-style: italic;"></textarea>
+                        </div>
+
+                        <!-- Perishable Checkbox -->
+                        <div class="col-12 mt-2">
+                            <div class="form-check">
+                                <input asp-for="IsPerishable" class="form-check-input shadow-none" type="checkbox" id="chkPerishable">
+                                <label asp-for="IsPerishable" class="form-check-label small fw-semibold text-muted ms-2">
+                                    Contains Perishable Items
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a asp-action="Index" class="btn px-4 py-2 rounded-3 fw-semibold text-muted bg-light hover-bg-light-dark transition-all text-decoration-none">Cancel</a>
+                        <button type="submit" class="btn px-4 py-2 rounded-3 fw-bold text-white shadow-sm transition-all" style="background: #4A90A4;">
+                            Save Donation
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const selectedItem = document.getElementById('SelectedItemID');
+        const otherItemSection = document.getElementById('otherItemSection');
+        const otherItemName = document.getElementById('OtherItemName');
+        const quantity = document.getElementById('Quantity');
+        const handoffType = document.getElementById('HandoffType');
+        const notes = document.getElementById('Notes');
+        const summaryPreview = document.getElementById('summaryPreview');
+        const providerSelect = document.getElementById('providerSelect');
+        const chkAreaOfGreatestNeed = document.getElementById('chkAreaOfGreatestNeed');
+
+        let previousProvider = providerSelect.value;
+        
+        chkAreaOfGreatestNeed.addEventListener('change', function() {
+            if (this.checked) {
+                if (providerSelect.value !== '47474747-4747-4747-4747-474747474747') {
+                    previousProvider = providerSelect.value;
+                }
+                providerSelect.value = '47474747-4747-4747-4747-474747474747';
+                providerSelect.style.pointerEvents = 'none';
+                providerSelect.style.opacity = '0.7';
+            } else {
+                providerSelect.value = previousProvider;
+                providerSelect.style.pointerEvents = 'auto';
+                providerSelect.style.opacity = '1';
+            }
+        });
+
+        providerSelect.addEventListener('change', function() {
+            if (!chkAreaOfGreatestNeed.checked) {
+                previousProvider = this.value;
+            }
+        });
+
+        if (chkAreaOfGreatestNeed.checked) {
+            providerSelect.value = '47474747-4747-4747-4747-474747474747';
+            providerSelect.style.pointerEvents = 'none';
+            providerSelect.style.opacity = '0.7';
+        }
+
+        selectedItem.addEventListener('change', function() {
+            if (this.value === 'OTHER') {
+                otherItemSection.style.display = 'block';
+                otherItemName.focus();
+            } else {
+                otherItemSection.style.display = 'none';
+                otherItemName.value = '';
+            }
+            updateSummary();
+        });
+
+        otherItemName.addEventListener('input', updateSummary);
+        quantity.addEventListener('input', updateSummary);
+        handoffType.addEventListener('change', updateSummary);
+        notes.addEventListener('input', updateSummary);
+
+        function updateSummary() {
+            const qty = quantity.value || '0';
+            let item = '';
+
+            if (selectedItem.value === 'OTHER') {
+                item = otherItemName.value.trim();
+            } else if (selectedItem.value) {
+                item = selectedItem.options[selectedItem.selectedIndex].text;
+            }
+
+            if (!item) item = 'items';
+
+            let type = handoffType.options[handoffType.selectedIndex].text.split(' ')[0];
+            if (type === 'Drop-off') type = 'Delivery';
+            if (type === 'Pick-up') type = 'Pickup';
+            const noteText = notes.value.trim();
+
+            let summary = `${qty} ${item} scheduled for ${type}`;
+            if (noteText) {
+                summary += `\nNotes: ${noteText}`;
+            }
+            summaryPreview.value = summary;
+        }
+
+        updateSummary();
+    });
+</script>
+
+<style>
+    .tracking-wider { letter-spacing: 0.05em; }
+    .x-small { font-size: 0.75rem; }
+    .focus-ring:focus {
+        background-color: #f8f9fa !important;
+        box-shadow: 0 0 0 0.25rem rgba(74, 144, 164, 0.15) !important;
+    }
+    .hover-bg-light-dark:hover { background-color: #dfe3e8 !important; }
+    .transition-all { transition: all 0.2s ease; }
+    
+    /* Custom Scrollbar for Textarea */
+    textarea.form-control {
+        resize: none;
+    }
+    
+    /* Input Styling */
+    .form-control, .form-select {
+        border: 1px solid transparent !important;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: rgba(74, 144, 164, 0.3) !important;
+    }
+</style>

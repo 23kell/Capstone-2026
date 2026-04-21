@@ -21,5 +21,47 @@ namespace LogicLayerInterfaces
     {
         public List<PerishableBatch> GetAllPerishableBatches();
         public List<PerishableBatch> GetPerishableBatchesByType(string perishableItemTypeID);
+		
+		/// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Gets a perishable batch by id
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public PerishableBatchVM GetPerishableBatchByID(int perishableBatchID);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-13
+        /// Summary: Gets a list of perishable item type ids
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-13
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public List<string> GetPerishableItemTypeIDs();
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Adds a new perishable batch into the database
+        ///          returns the new id.
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int AddPerishableBatch(PerishableBatch perishableBatch);
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Updates the PerishableBatch at the id.
+        ///          Returns true if updated.
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public bool EditPerishableBatch(PerishableBatch perishableBatch);
     }
 }

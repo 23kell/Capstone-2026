@@ -8,12 +8,9 @@
 //                 Uses CRS IUserManager (ADO.NET) instead of ASP.NET Core Identity.
 //                 Roles from UserVM are stored as ClaimTypes.Role claims so that
 //                 [Authorize(Roles = "...")] and User.IsInRole() work throughout the app.
-// Last Updated By: Edward McKeown
-// Last Updated:    03/09/2026
-// What Was Changed: Initial Creation.
-// Last Updated By: Celeste Brammer
-// Last Updated:    03/30/2026
-// What Was Changed: Added functionality for creating and editing accounts
+// Last Updated By: Cameron Bredberg
+// Last Updated:    04/17/2026
+// What Was Changed: User gets a friendly message instead of the program's exception message
 
 using CommunityResourceWeb.Models;
 using DataDomain;
@@ -103,16 +100,15 @@ namespace CommunityResourceWeb.Controllers
         ///            PATH 2 — returnUrl set → Redirect(returnUrl).
         ///            PATH 3 — Normal login  → /Home/Index.
         ///          Route: POST /Account/Login
-        /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/09/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: User gets a friendly message instead of the program's exception message
+        ///     Redirects to error page
         /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel model, string returnUrl = null)
         {
-            ViewData["ReturnUrl"] = returnUrl;
-
             if (!ModelState.IsValid)
                 return View(model);
 
@@ -154,8 +150,8 @@ namespace CommunityResourceWeb.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Login error for {Email}", model.Email);
-                ModelState.AddModelError(string.Empty, ex.Message);
-                return View(model);
+                TempData["ErrorMessage"] = "A login error occured. Please try again later.";
+                return RedirectToAction("Error", "Home");
             }
         }
 
@@ -516,9 +512,10 @@ namespace CommunityResourceWeb.Controllers
         ///          On success, refreshes the page with a success flash message.
         ///          On validation or save failure, re-renders the form.
         ///          Route: POST /Account/Settings
-        /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/28/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: User gets a friendly message instead of the program's exception message
+        ///     Redirects to error home page
         /// </summary>
         [HttpPost]
         [Authorize]
@@ -550,8 +547,8 @@ namespace CommunityResourceWeb.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error saving settings for user {UserID}", userID);
-                ModelState.AddModelError(string.Empty, ex.Message);
-                return View("~/Views/Account/Settings.cshtml", vm);
+                TempData["ErrorMessage"] = "Unable to save your settings. Please try again later";
+                return RedirectToAction("Error", "Home");
             }
 
             return RedirectToAction(nameof(Settings));
@@ -575,6 +572,64 @@ namespace CommunityResourceWeb.Controllers
                 output = firstPart + secondPart;
             }
             return output;
+        }
+
+        [HttpGet]
+        [Authorize]
+        public IActionResult ChangePassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public IActionResult ChangePassword(ChangePasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            else
+            {
+                var userID = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                try
+                {
+                    User user = _userManager.GetUser(userID);
+                    if(user is null)
+                    {
+                        TempData["ErrorMessage"] = "An unexpected error occured.";
+                        return RedirectToAction("Index", "Home");
+                    }
+                    if (!_userManager.AuthenticateUser(user.Email, model.OldPassword)) 
+                    {
+                        TempData["ErrorMessage"] = "Old password does not match.";
+
+                        return View(model);
+                    }
+                    else
+                    {
+                        bool isUpdated = false;
+                        isUpdated = _userManager.ResetPassword(userID, model.OldPassword , model.NewPassword);
+                        if (isUpdated)
+                        {
+                            TempData["SuccessMessage"] = "Password successfully updated!";
+                            return RedirectToAction("Settings", "Account");
+                        }
+                        else
+                        {
+                            TempData["ErrorMessage"] = "Failed to update password, please try again later.";
+                            return RedirectToAction("Settings", "Account");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error saving settings for user {UserID}", userID);
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    return View("~/Views/Account/ChangePassword.cshtml", model);
+                }
+            }
         }
     }
 }

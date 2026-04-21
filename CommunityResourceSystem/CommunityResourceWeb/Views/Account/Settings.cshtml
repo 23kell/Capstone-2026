@@ -118,7 +118,7 @@
                     </div>
 
                     @* Font Size *@
-                    <div class="mb-0">
+                    <div class="mb-4">
                         <label asp-for="FontSize" class="form-label fw-semibold"></label>
                         <select asp-for="FontSize"
                                 class="form-select"
@@ -133,7 +133,11 @@
                             Changes preview instantly — click Save to keep them.
                         </div>
                     </div>
-
+                    <div class="mb-0">
+                        <a asp-controller="Account" asp-action="ChangePassword" class="btn btn-secondary px-4">
+                            Change Password
+                        </a>
+                    </div>
                 </div>
             </div>
 

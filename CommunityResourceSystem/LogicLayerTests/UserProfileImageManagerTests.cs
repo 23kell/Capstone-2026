@@ -10,7 +10,7 @@ using LogicLayerInterfaces;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 
-namespace LogicLayerTest
+namespace LogicLayerTests
 {
     /// <summary>
     /// <Summary>

@@ -1,0 +1,257 @@
+<Page x:Class="WpfPresentation.Pages.DonationRequirementsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="Donation Requirements">
+
+    <Page.Resources>
+        <local:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="20,15">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="📋" FontSize="24" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Donation Requirements" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           Foreground="White" 
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Filter Controls -->
+        <Border Grid.Row="1" Background="#F8F9FA" Padding="20,15" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="200"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🔍" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtSearch" 
+                             Width="300" 
+                             Height="30" 
+                             VerticalContentAlignment="Center"
+                             FontSize="14"
+                             Padding="10,0"
+                             TextChanged="txtSearch_TextChanged"/>
+                </StackPanel>
+
+                <ComboBox x:Name="cmbCategory" 
+                          Grid.Column="1" 
+                          Height="30" 
+                          Margin="10,0"
+                          FontSize="14"
+                          SelectionChanged="cmbCategory_SelectionChanged">
+                    <ComboBoxItem Content="All Categories" Tag="" IsSelected="True"/>
+                </ComboBox>
+
+                <Button x:Name="btnRefresh" 
+                        Grid.Column="2" 
+                        Content="🔄 Refresh" 
+                        Height="30" 
+                        Margin="10,0"
+                        Background="#5AA3B8" 
+                        Foreground="White"
+                        BorderThickness="0"
+                        Click="btnRefresh_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Categories Sidebar -->
+            <Border Grid.Column="0" Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Categories" 
+                               FontSize="16" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,15"
+                               Foreground="#333"/>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="400">
+                        <StackPanel x:Name="categoryPanel" Orientation="Vertical">
+                            <!-- Category buttons will be added dynamically -->
+                        </StackPanel>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+
+            <!-- Requirements List -->
+            <Border Grid.Column="1" Background="White">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Results Header -->
+                    <Border Grid.Row="0" Padding="15,10" Background="#F8F9FA" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="txtResultsCount" 
+                                       Text="Loading..." 
+                                       FontSize="14" 
+                                       Foreground="#666"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text=" requirements found" 
+                                       FontSize="14" 
+                                       Foreground="#666"
+                                       VerticalAlignment="Center"
+                                       Margin="5,0,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Requirements List -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="15">
+                        <ItemsControl x:Name="requirementsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="White" 
+                                            BorderBrush="#E0E0E0" 
+                                            BorderThickness="1" 
+                                            CornerRadius="8" 
+                                            Margin="0,0,0,15"
+                                            Padding="20">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="#000000" 
+                                                              Opacity="0.1" 
+                                                              BlurRadius="5" 
+                                                              ShadowDepth="2"/>
+                                        </Border.Effect>
+
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <!-- Title and Category -->
+                                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                                                <TextBlock Text="{Binding Title}" 
+                                                           FontSize="18" 
+                                                           FontWeight="Bold" 
+                                                           Foreground="#2C3E50"/>
+                                                <Border Background="#4A90A4" 
+                                                        CornerRadius="12" 
+                                                        Padding="8,4" 
+                                                        Margin="10,0,0,0">
+                                                    <TextBlock Text="{Binding Category}" 
+                                                               FontSize="12" 
+                                                               Foreground="White" 
+                                                               FontWeight="SemiBold"/>
+                                                </Border>
+                                            </StackPanel>
+
+                                            <!-- Description -->
+                                            <TextBlock Grid.Row="1" 
+                                                       Text="{Binding Description}" 
+                                                       FontSize="14" 
+                                                       Foreground="#555" 
+                                                       Margin="0,0,0,15"
+                                                       TextWrapping="Wrap"/>
+
+                                            <!-- Guidelines Section -->
+                                            <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                                                <TextBlock Text="📝 Guidelines" 
+                                                           FontSize="14" 
+                                                           FontWeight="SemiBold" 
+                                                           Foreground="#4A90A4" 
+                                                           Margin="0,0,0,5"/>
+                                                <TextBlock Text="{Binding Guidelines}" 
+                                                           FontSize="13" 
+                                                           Foreground="#666" 
+                                                           TextWrapping="Wrap"/>
+                                            </StackPanel>
+
+                                            <!-- Requirements Section -->
+                                            <StackPanel Grid.Row="3" Margin="0,0,0,10">
+                                                <TextBlock Text="✅ Requirements" 
+                                                           FontSize="14" 
+                                                           FontWeight="SemiBold" 
+                                                           Foreground="#27AE60" 
+                                                           Margin="0,0,0,5"/>
+                                                <TextBlock Text="{Binding Requirements}" 
+                                                           FontSize="13" 
+                                                           Foreground="#666" 
+                                                           TextWrapping="Wrap"/>
+                                            </StackPanel>
+
+                                            <!-- Prohibited Items Section -->
+                                            <StackPanel Grid.Row="4" Margin="0,0,0,10">
+                                                <TextBlock Text="❌ Prohibited Items" 
+                                                           FontSize="14" 
+                                                           FontWeight="SemiBold" 
+                                                           Foreground="#E74C3C" 
+                                                           Margin="0,0,0,5"/>
+                                                <TextBlock Text="{Binding ProhibitedItems}" 
+                                                           FontSize="13" 
+                                                           Foreground="#666" 
+                                                           TextWrapping="Wrap"/>
+                                            </StackPanel>
+
+                                            <!-- Action Buttons -->
+                                            <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,15,0,0">
+                                                <Button Content="📄 View Details" 
+                                                        Background="#3498DB" 
+                                                        Foreground="White" 
+                                                        BorderThickness="0" 
+                                                        Padding="15,8"
+                                                        Click="ViewDetails_Click"
+                                                        Tag="{Binding RequirementID}"/>
+                                                
+                                                <Button Content="📥 Download Guide" 
+                                                        Background="#27AE60" 
+                                                        Foreground="White" 
+                                                        BorderThickness="0" 
+                                                        Padding="15,8"
+                                                        Margin="10,0,0,0"
+                                                        Click="DownloadGuide_Click"
+                                                        Tag="{Binding DownloadURL}"
+                                                        Visibility="{Binding DownloadURL, Converter={StaticResource NullToVisibilityConverter}}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="3" Background="#F8F9FA" Padding="15,10" BorderBrush="#E0E0E0" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="txtStatus" 
+                           Text="Ready" 
+                           FontSize="12" 
+                           Foreground="#666"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

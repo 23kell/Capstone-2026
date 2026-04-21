@@ -23,15 +23,15 @@ GO
 INSERT INTO [dbo].[PerishableItemType] 
 ([PerishableItemTypeID], [Description], [CorrectTemperature], [PerishableItemTypeImage], [NutritionLabelImage])
 VALUES 
-('Honey Crisp Apple', 'Fresh Red Apples', 4.00, NULL, 0x010203),
-('Milk', 'Fresh Dairy Milk', 2.00, NULL, 0x040506),
-('Bread', 'Fresh Baked Bread', 20.00, NULL, 0x070809),
-('Cheese', 'Aged Cheddar Cheese', 3.00, NULL, 0x101112),
-('Banana', 'Ripe Yellow Bananas', 5.00, NULL, 0x131415),
-('Yogurt', 'Greek Yogurt Cups', 2.00, NULL, 0x161718),
-('Lettuce', 'Fresh Iceberg Lettuce', 4.00, NULL, 0x171819),
-('Chicken', 'Raw Chicken Breast', -2.00, NULL, 0x202122),
-('Eggs', 'Large Grade A Eggs', 3.00, NULL, 0x232425)
+('Honey Crisp Apple', 'Fresh Red Apples', 4.00, NULL, NULL),
+('Milk', 'Fresh Dairy Milk', 2.00, NULL, NULL),
+('Bread', 'Fresh Baked Bread', 20.00, NULL, NULL),
+('Cheese', 'Aged Cheddar Cheese', 3.00, NULL, NULL),
+('Banana', 'Ripe Yellow Bananas', 5.00, NULL, NULL),
+('Yogurt', 'Greek Yogurt Cups', 2.00, NULL, NULL),
+('Lettuce', 'Fresh Iceberg Lettuce', 4.00, NULL, NULL),
+('Chicken', 'Raw Chicken Breast', -2.00, NULL, NULL),
+('Eggs', 'Large Grade A Eggs', 3.00, NULL, NULL)
 GO
 
 /*

@@ -1,0 +1,124 @@
+﻿@*
+       Creator:        Abe Kidane
+    Created:       04/07/2026
+    Summary:       WepPage for the details of a notice.
+    Last Updated By: Abe Kidane
+    Last Updated:    04/07/2026
+    What Was Changed: Initial Creation.
+*@
+@model DataDomain.Notice
+
+@{
+    ViewData["Title"] = "Notice Details";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-0">Notice Details</h2>
+
+                <a asp-controller="Notice"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Return
+                </a>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <div class="card">
+                <div class="card-header">
+                    <strong>Notice Information</strong>
+                </div>
+
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Notice ID</dt>
+                        <dd class="col-sm-9">@Model.NoticeID</dd>
+
+                        <dt class="col-sm-3">Title</dt>
+                        <dd class="col-sm-9">@Model.Title</dd>
+
+                        <dt class="col-sm-3">Body</dt>
+                        <dd class="col-sm-9" style="white-space: pre-wrap;">@Model.Body</dd>
+
+                        <dt class="col-sm-3">Target Type</dt>
+                        <dd class="col-sm-9">@Model.TargetType</dd>
+
+                        <dt class="col-sm-3">Target ID</dt>
+                        <dd class="col-sm-9">@Model.TargetID</dd>
+
+                        @*   <dt class="col-sm-3">Starts At</dt>
+                        <dd class="col-sm-9">
+                            @(Model.StartsAt.HasValue? Model.StartsAt.Value.ToString("MM/dd/yyyy hh:mm tt") : "")
+                        </dd>*@
+
+                        @* <dt class="col-sm-3">Ends At</dt>
+                        <dd class="col-sm-9">
+                            @(Model.EndsAt.HasValue? Model.EndsAt.Value.ToString("MM/dd/yyyy hh:mm tt") : "")
+                        </dd>*@
+
+                        <dt class="col-sm-3">Created By User ID</dt>
+                        <dd class="col-sm-9">@Model.CreatedByUserID</dd>
+
+                        @* <dt class="col-sm-3">Created At</dt>
+                        <dd class="col-sm-9">@Model.CreatedAt.ToString("MM/dd/yyyy hh:mm tt")</dd>*@
+
+                        <dt class="col-sm-3">Updated At</dt>
+                        <dd class="col-sm-9">@Model.UpdatedAt.ToString("MM/dd/yyyy hh:mm tt")</dd>
+
+                        <dt class="col-sm-3">Active</dt>
+                        <dd class="col-sm-9">@(Model.Active ? "Yes" : "No")</dd>
+                    </dl>
+                </div>
+
+                <div class="card-footer d-flex gap-2">
+                    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                    {
+                        <a asp-controller="Notice"
+                           asp-action="Edit"
+                           asp-route-id="@Model.NoticeID"
+                           class="btn btn-primary">
+                            Edit
+                        </a>
+
+                        @if (Model.Active)
+                        {
+                            <form asp-controller="Notice"
+                                  asp-action="Deactivate"
+                                  asp-route-id="@Model.NoticeID"
+                                  method="post"
+                                  class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit"
+                                        class="btn btn-danger"
+                                        onclick="return confirm('Are you sure you want to deactivate this notice?');">
+                                    Deactivate
+                                </button>
+                            </form>
+                        }
+                    }
+
+                    <a asp-controller="Notice"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Back to Notices
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+﻿@*
+    Creator: Ryan VandenBerg
+    Created: 04/17/2026
+    Summary: Edit view for modifying an existing section user.
+    Last updated by: Ryan VandenBerg
+    Last updated: 04/17/2026
+    Changes: Edit View Initial Creation.
+*@
+@model DataDomain.SectionUser
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>SectionUser</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="SectionID" class="control-label"></label>
+                <input disabled asp-for="SectionID" class="form-control" />
+                <input type="hidden" asp-for="SectionID" class="form-control" />
+                <span asp-validation-for="SectionID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserID" class="control-label"></label>
+                <input disabled asp-for="UserID" class="form-control" />
+                <input type="hidden" asp-for="UserID" class="form-control" />
+                <span asp-validation-for="UserID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LetterGrade" class="control-label"></label>
+                <select asp-for="LetterGrade" class="form-control">
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                    <option>D</option>
+                    <option>F</option>
+                    <option>*</option>
+                </select>
+                <span asp-validation-for="LetterGrade" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="hidden" asp-for="CreatedAt" />
+            </div>
+            <div class="form-group">
+                <input type="hidden" asp-for="UpdatedAt" value="@DateTime.UtcNow" />
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Active" /> @Html.DisplayNameFor(model => model.Active)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

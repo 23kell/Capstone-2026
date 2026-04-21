@@ -1,0 +1,144 @@
+﻿@*
+    Creator:        Lawson Brandenburg
+    Created:        04/08/2026
+    Summary:        MVC Razor view for viewing all or a filtered list of provider restrictions.
+    Last Updated By: Lawson Brandenburg
+    Last Updated:    04/08/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model ProviderRestrictionIndexViewModel
+
+@{
+	ViewData["Title"] = "Provider Restrictions";
+	ViewData["ActivePage"] = "ServiceProviders";
+}
+
+<h1>Index</h1>
+
+
+<p>
+	<a asp-action="Create">Create New Provider Restriction</a>
+</p>
+<form method="get">
+	<div class="row mb-3">
+
+		<div class="col">
+			<label>Provider</label>
+			<select name="providerID" class="form-control">
+				@foreach (var p in Model.ServiceProviders)
+				{
+					<option value="@p.ProviderID" selected="@(p.ProviderID == Model.ProviderID)">
+						@p.OrganizationName
+					</option>
+				}
+			</select>
+		</div>
+
+		<div class="col">
+			<label>Status</label>
+			<select name="activeFilter" class="form-control">
+				<option value="Active" selected="@(Model.ActiveFilter == "Active")">Active</option>
+				<option value="Inactive" selected="@(Model.ActiveFilter == "Inactive")">Inactive</option>
+				<option value="All" selected="@(Model.ActiveFilter == "All")">All</option>
+			</select>
+		</div>
+
+		<div class="col">
+			<label>Restriction Type</label>
+			<select name="restrictionType" class="form-control">
+				<option value="">All</option>
+				@foreach (var type in Model.RestrictionTypes)
+				{
+					<option value="@type" selected="@(type == Model.RestrictionType)">
+						@type
+					</option>
+				}
+			</select>
+		</div>
+
+		<div class="col">
+			<label>Start Date</label>
+			<input type="date" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" class="form-control" />
+		</div>
+
+		<div class="col">
+			<label>End Date</label>
+			<input type="date" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" class="form-control" />
+		</div>
+
+		<div class="col d-flex align-items-end">
+			<button type="submit" class="btn btn-primary">Filter</button>
+		</div>
+
+	</div>
+</form>
+<table class="table">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.FullName)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.UserID)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.RestrictionReason)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.StatusLabel)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.ExpirationText)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.RestrictionDuration)
+			</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model.Restrictions)
+		{
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => item.FullName)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.UserID)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.RestrictionReason)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.StatusLabel)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.ExpirationText)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => item.RestrictionDuration)
+				</td>
+
+				<td>
+					@Html.ActionLink("Edit", "Edit", new { id = item.RestrictionID }) |
+					@Html.ActionLink("Details", "Details", new { id = item.RestrictionID }) |
+					@if (item.StatusLabel == "Active")
+					{
+						<form asp-action="Delete" method="post">
+							<input type="hidden" name="id" value="@item.RestrictionID" />
+							<button type="submit">Deactivate</button>
+						</form>
+					}
+					else
+					{
+						<form asp-action="Reactivate" method="post">
+							<input type="hidden" name="id" value="@item.RestrictionID" />
+							<button type="submit">Reactivate</button>
+						</form>
+					}
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

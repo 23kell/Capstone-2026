@@ -296,5 +296,31 @@ namespace DataAccessFakes
 
             return rowsAffected;
         }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/17/2026
+        /// Summary: The method for faking the reactivation of a restriction record.
+        /// Last Updated By: Lawson Brandenburg
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int ReactivateProviderRestriction(int restrictionID)
+        {
+            int count = 0;
+            if (restrictionID > _restrictions.Count)
+            {
+                throw new ApplicationException("No such restriction exists.");
+            }
+            foreach (ProviderRestriction rst in _restrictions)
+            {
+                if (rst.RestrictionID == restrictionID)
+                {
+                    rst.Active = true;
+                    count++;
+                }
+            }
+            return count;
+        }
     }
 }

@@ -14,6 +14,7 @@ namespace DataAccessLayer
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public class DonationDropOffTimeAccessor : IDonationDropOffTimeAccessor
     {
@@ -24,7 +25,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<DonationDropOffTime> SelectDropOffTimesByUserID(string userID)
         {
             List<DonationDropOffTime> dropOffTimes = new List<DonationDropOffTime>();
@@ -75,7 +77,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public DonationDropOffTime? SelectDropOffTimeByID(string dropOffTimeID, string userID)
         {
             DonationDropOffTime? dropOffTime = null;
@@ -128,7 +131,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int DeleteDropOffTime(string dropOffTimeID, string userID)
         {
             int rows = 0;
@@ -164,7 +168,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int InsertDropOffTime(DonationDropOffTime dropOffTime)
         {
             int rows = 0;
@@ -212,7 +217,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public DonationDropOffTime? SelectDropOffTimeByDonationID(string donationID, string userID)
         {
             
@@ -266,7 +272,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int UpdateDropOffTimeStatus(string dropOffTimeID, string userID, string status)
         {
             

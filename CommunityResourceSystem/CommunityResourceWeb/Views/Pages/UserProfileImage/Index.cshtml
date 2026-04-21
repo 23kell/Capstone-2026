@@ -1,0 +1,111 @@
+﻿@model CommunityResourceWeb.Models.UserProfileImageViewModel
+
+@{
+    ViewData["Title"] = "Profile Image";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-0">Profile Image</h2>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <div class="card">
+                <div class="card-header">
+                    <strong>Manage Profile Image</strong>
+                </div>
+
+                <div class="card-body">
+                    <div class="mb-4 text-center">
+                        @if (Model.ImageData != null && Model.ImageData.Length > 0)
+                        {
+                            var base64 = Convert.ToBase64String(Model.ImageData);
+                            var imageSrc = $"data:{Model.ContentType};base64,{base64}";
+
+                            <img src="@imageSrc"
+                                 alt="Profile Image"
+                                 class="img-thumbnail"
+                                 style="max-width:260px; max-height:260px;" />
+
+                            <div class="mt-2 text-muted">
+                                @Model.FileName
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="border rounded p-5 bg-light text-muted">
+                                No image selected.
+                            </div>
+                        }
+                    </div>
+
+                    <form asp-controller="UserProfileImage"
+                          asp-action="Upload"
+                          method="post"
+                          enctype="multipart/form-data"
+                          class="mb-3">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label asp-for="UploadedFile" class="form-label"></label>
+                            <input asp-for="UploadedFile"
+                                   type="file"
+                                   class="form-control"
+                                   id="UploadedFile"
+                                   accept=".png,.jpg,.jpeg,image/png,image/jpeg" />
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit"
+                                    id="btnSaveImage"
+                                    class="btn btn-primary"
+                                    disabled>
+                                Save
+                            </button>
+                        </div>
+                    </form>
+
+                    <form asp-controller="UserProfileImage"
+                          asp-action="Remove"
+                          method="post">
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="btn btn-outline-danger"
+                                onclick="return confirm('Are you sure you want to remove your profile image?');">
+                            Use No Image
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const fileInput = document.getElementById("UploadedFile");
+        const saveButton = document.getElementById("btnSaveImage");
+
+        if (fileInput && saveButton) {
+            fileInput.addEventListener("change", function () {
+                saveButton.disabled = !fileInput.files || fileInput.files.length === 0;
+            });
+        }
+    </script>
+}

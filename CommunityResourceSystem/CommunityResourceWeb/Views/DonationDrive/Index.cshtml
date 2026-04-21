@@ -1,0 +1,76 @@
+@model IEnumerable<DataDomain.DonationDrive>
+@{
+    ViewData["Title"] = "Donation Drives";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Community Donation Drives</h1>
+        <p class="page-subtitle">Supporting our community through collective action.</p>
+    </div>
+</div>
+
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="crs-card h-100 shadow-sm transition-transform hover-scale">
+                    <div class="crs-card-header d-block pb-0 border-0">
+                        <div class="badge bg-primary bg-opacity-10 text-primary mb-2 px-3 py-2 rounded-pill small fw-bold">Active Drive</div>
+                        <h4 class="fw-bold mb-1" style="font-family: var(--font-heading);">@item.DriveName</h4>
+                    </div>
+                    <div class="crs-card-body pt-2 position-relative">
+                        <div class="d-flex align-items-center mb-3 text-muted small">
+                            <i class="bi bi-geo-alt me-2"></i> @item.Location
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2 small fw-bold">
+                                <span>Total Raised</span>
+                                <span class="text-primary fs-5">$@item.TotalDonationAmount</span>
+                            </div>
+                            <div class="progress" style="height: 8px; border-radius: 4px;">
+                                <div class="progress-bar" role="progressbar" style="width: 75%; background-color: var(--crs-primary);" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        <div class="row g-2 mb-4 text-center">
+                            <div class="col-6">
+                                <div class="p-2 bg-light rounded-3 transition-bg hover-light">
+                                    <div class="small text-muted mb-0">Starts</div>
+                                    <div class="fw-bold fs-7">@item.StartDate.ToString("MMM dd")</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-2 bg-light rounded-3 transition-bg hover-light">
+                                    <div class="small text-muted mb-0">Ends</div>
+                                    <div class="fw-bold fs-7">@item.EndDate.ToString("MMM dd")</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <a asp-action="EditTotal" asp-route-id="@item.DriveID" class="btn btn-sm btn-crs-outline">
+                                <i class="bi bi-pencil-square me-2"></i> Update Totals
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12 py-5 text-center text-muted">
+            <i class="bi bi-megaphone fa-3x d-block mb-3 opacity-25"></i>
+            <p>No active donation drives at this time.</p>
+        </div>
+    }
+</div>
+
+<style>
+    .hover-scale { transition: transform 0.2s ease-in-out; }
+    .hover-scale:hover { transform: translateY(-5px); }
+    .hover-light:hover { background-color: #eef2f3 !important; }
+    .fs-7 { font-size: 0.9rem; }
+    .tracking-wide { letter-spacing: 0.05em; }
+</style>

@@ -10,6 +10,7 @@ namespace DataAccessInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public interface IDonationDropOffTimeAccessor
     {
@@ -20,7 +21,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to retrieve drop-off times for</param>
         /// <returns>A list of active drop-off times for the specified user</returns>
         List<DonationDropOffTime> SelectDropOffTimesByUserID(string userID);
@@ -32,7 +34,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="dropOffTimeID">The ID of the drop-off time to retrieve</param>
         /// <param name="userID">The ID of the user who owns the drop-off time</param>
         /// <returns>The drop-off time object, or null if not found</returns>
@@ -45,7 +48,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="dropOffTimeID">The ID of the drop-off time to delete</param>
         /// <param name="userID">The ID of the user who owns the drop-off time</param>
         /// <returns>The number of rows affected by the delete operation</returns>
@@ -58,7 +62,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="dropOffTime">The drop-off time object to insert</param>
         /// <returns>The number of rows affected by the insert operation</returns>
         int InsertDropOffTime(DonationDropOffTime dropOffTime);
@@ -69,7 +74,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="donationID">Select DropOff Time By DonationID</param>
         /// <returns>The number of rows affected by the insert operation</returns>
         DonationDropOffTime? SelectDropOffTimeByDonationID(string donationID, string userID);
@@ -80,7 +86,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="dropOffTimeID">Select DropOff Time By DonationID</param>
         /// <returns>The number of rows affected by the insert operation</returns>
         int UpdateDropOffTimeStatus(string dropOffTimeID, string userID, string status);

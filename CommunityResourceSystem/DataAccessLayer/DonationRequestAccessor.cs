@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -259,8 +259,9 @@ namespace DataAccessLayer
         /// Summary: Selects a donation request by its id including
         ///          the donation request lines and pickup delivery details
         /// Last Updated By: Cooper Wilson
-        /// Last Updated: 03/05/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Overwrote Yahya change to the method as it broke
+        ///                   the principla Open to addition closed to modification
         /// </summary>
         public DonationRequest SelectDonationRequestByID(int donationRequestID)
         {
@@ -685,6 +686,102 @@ namespace DataAccessLayer
                 conn.Open();
 
                 // Execute the command and capture the results
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Retrieves all active donation requests that have expired based on days threshold
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        public List<ExpiredDonationRequestVM> SelectExpiredDonationRequests(int daysThreshold = 30)
+        {
+            List<ExpiredDonationRequestVM> expiredRequests = new List<ExpiredDonationRequestVM>();
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_expired_donation_requests";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DaysThreshold", daysThreshold);
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        expiredRequests.Add(new ExpiredDonationRequestVM
+                        {
+                            DonationRequestID = reader.GetInt32(reader.GetOrdinal("DonationRequestID")),
+                            UserID = reader.GetString(reader.GetOrdinal("UserID")),
+                            Email = reader.GetString(reader.GetOrdinal("Email")),
+                            GivenName = reader.GetString(reader.GetOrdinal("GivenName")),
+                            FamilyName = reader.GetString(reader.GetOrdinal("FamilyName")),
+                            StreetAddress = reader.GetString(reader.GetOrdinal("StreetAddress")),
+                            City = reader.GetString(reader.GetOrdinal("City")),
+                            State = reader.GetString(reader.GetOrdinal("State")),
+                            ZipCode = reader.GetString(reader.GetOrdinal("ZipCode")),
+                            StatusID = reader.GetString(reader.GetOrdinal("StatusID")),
+                            PickupDeliveryDetailsID = reader.GetInt32(reader.GetOrdinal("PickupDeliveryDetailsID")),
+                            RequestDate = reader.GetDateTime(reader.GetOrdinal("RequestDate")),
+                            IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive")),
+                            ItemsSummary = reader.IsDBNull(reader.GetOrdinal("ItemsSummary")) 
+                                ? "" 
+                                : reader.GetString(reader.GetOrdinal("ItemsSummary"))
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return expiredRequests;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Updates a donation request status to Expired
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        public int UpdateDonationRequestToExpired(int donationRequestID)
+        {
+            int rows = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_update_donation_request_to_expired";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DonationRequestID", donationRequestID);
+
+            try
+            {
+                conn.Open();
                 rows = cmd.ExecuteNonQuery();
             }
             catch (Exception ex)

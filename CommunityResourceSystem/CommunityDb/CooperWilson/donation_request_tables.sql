@@ -8,11 +8,14 @@ GO
 print '' print '*** Creating Status table ***'
 GO
 
-CREATE TABLE [dbo].[Status] (
-    [StatusID]    NVARCHAR(50)   NOT NULL,
-    [Description] NVARCHAR(255)  NULL,
-    CONSTRAINT [pk_status] PRIMARY KEY ([StatusID] ASC)
-);
+IF OBJECT_ID('[dbo].[Status]', 'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[Status] (
+        [StatusID]    NVARCHAR(50)   NOT NULL,
+        [Description] NVARCHAR(255)  NULL,
+        CONSTRAINT [pk_status] PRIMARY KEY ([StatusID] ASC)
+    );
+END
 GO
 
 print '' print '*** Creating PickupDeliveryDetail table ***'
@@ -48,7 +51,7 @@ CREATE TABLE [dbo].[DonationRequest] (
     [State]                   NVARCHAR(50)             NOT NULL,
     [ZipCode]                 NVARCHAR(10)             NOT NULL,
     [StatusID]                NVARCHAR(50)             NOT NULL DEFAULT 'Pending',
-    [PickupDeliveryDetailID]  INT                      NOT NULL,
+    [PickupDeliveryDetailsID]  INT                      NOT NULL,
     [RequestDate]             DATE                	   NOT NULL DEFAULT GETDATE(),
     [IsActive]                BIT                      NOT NULL DEFAULT 1,
     CONSTRAINT [pk_donationrequest] PRIMARY KEY ([DonationRequestID] ASC),
@@ -56,7 +59,7 @@ CREATE TABLE [dbo].[DonationRequest] (
         REFERENCES [dbo].[User] ([UserID]),
     CONSTRAINT [fk_donationrequest_status] FOREIGN KEY ([StatusID]) 
         REFERENCES [dbo].[Status] ([StatusID]),
-	CONSTRAINT [fk_donationrequest_pickupdelivery] FOREIGN KEY ([PickupDeliveryDetailID])
+	CONSTRAINT [fk_donationrequest_pickupdelivery] FOREIGN KEY ([PickupDeliveryDetailsID])
 		REFERENCES [dbo].[PickupDeliveryDetail]([PickupDeliveryDetailID])
 );
 GO
@@ -83,15 +86,22 @@ GO
 
 print '' print '*** Inserting Status values ***'
 GO
-INSERT INTO [dbo].[Status] ([StatusID], [Description])
-VALUES
-    ('Pending', 'Request is pending review'),
-    ('Approved', 'Request has been approved'),
-    ('InProgress', 'Request is in progress'),
-    ('Completed', 'Request has been completed'),
-    ('Cancelled', 'Request was cancelled'),
-    ('Delivered', 'Shipment delivered'),
-    ('InTransit', 'Shipment in transit');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Pending')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Pending', 'Request is pending review');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Approved')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Approved', 'Request has been approved');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'InProgress')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('InProgress', 'Request is in progress');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Completed')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Completed', 'Request has been completed');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Cancelled')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Cancelled', 'Request was cancelled');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Delivered')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Delivered', 'Shipment delivered');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'InTransit')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('InTransit', 'Shipment in transit');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Expired')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Expired', 'Request has expired');
 
 
 print '' print '*** Inserting additional User records (Requesters)***'
@@ -141,7 +151,7 @@ print '' print '*** inserting sample DonationRequest data ***'
 GO
 INSERT INTO [dbo].[DonationRequest]
 	([UserID], [StreetAddress], [City], [State], [ZipCode], [StatusID], 
-	[PickupDeliveryDetailID], [RequestDate], [IsActive])
+	[PickupDeliveryDetailsID], [RequestDate], [IsActive])
 VALUES
 	 ('77777777-7777-7777-7777-777777777777', '707 Grand Ave', 'Des Moines',
 	 'IA', '50311', 'Pending', 10000, '2026-03-01', 1),

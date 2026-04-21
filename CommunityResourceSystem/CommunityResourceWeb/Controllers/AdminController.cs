@@ -31,9 +31,9 @@ namespace CommunityResourceWeb.Controllers
     ///          organized by the same six categories: User Management, Service
     ///          Providers, Donations, Programs, Inventory, and Communications.
     ///          The About page mirrors the WPF AboutWindow.xaml content.
-    /// Last Updated By: Gabriel Dillon
-    /// Last Updated: 04/03/2026
-    /// What Was Changed: Updated to include needed interfaces for admin functionality
+    /// Last Updated By: Cooper Wilson
+    /// Last Updated: 04/13/2026
+    /// What Was Changed: Updated to allow admin to deactivate a user
     /// </summary>
     [Authorize(Roles = "Admin")]
     public class AdminController : Controller
@@ -129,19 +129,16 @@ namespace CommunityResourceWeb.Controllers
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/26/2026
-        /// Summary: GET — Redirects to Admin Index with info message. Placeholder
-        ///          until a dedicated web bans/restrictions page is built.
+        /// Summary: GET — Displays the Bans & Restrictions management page.
         ///          Route: /Admin/Bans
-        /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/26/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/04/2026
+        /// What Was Changed: Now properly routes to the Ban controller Index view.
         /// </summary>
         [HttpGet]
         public IActionResult Bans()
         {
-            // TODO: Replace with dedicated bans/restrictions view when available
-            TempData["InfoMessage"] = "Ban management is not yet available in the web application.";
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Index", "Ban");
         }
 		
 		/// <summary>
@@ -149,9 +146,9 @@ namespace CommunityResourceWeb.Controllers
         /// Created: 04/03/2026
         /// Summary: Handles the GET request for the AdminUsers view, which displays a 
         /// list of all users in the system. The method retrieves
-        /// Last Updated By: Gabriel Dillon
-        /// Last Updated: 04/03/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Added error log and error messages
         /// </summary>
         [HttpGet]
         public IActionResult AdminUsers()
@@ -163,8 +160,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Exception = ex;
-                ViewBag.FriendlyMessage = "";
+                _logger.LogError(ex, "Error loading admin list of users");
+                TempData["ErrorMessage"] = "Unable to load list of users. Please try again later.";
                 return RedirectToAction("Error", "Home");
             }
         }
@@ -183,6 +180,7 @@ namespace CommunityResourceWeb.Controllers
         {
             try
             {
+
                 var userInfo = _userManager.GetUser(id);
                 var userRoles = _userManager.GetUserRoles(email);
                 var userDependencyGroups = _dependencyGroupManager.GetSingleUserClaims(id);
@@ -193,8 +191,9 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex) 
             {
-                ViewBag.Exception = ex;
-                ViewBag.FriendlyMessage = "";
+                _logger.LogError(ex, "Error loading user details");
+                TempData["ErrorMessage"] = "Unable to load user details. Please try again later.";
+                ViewBag.FriendlyMessage = "Unable to load user details. Please try again later.";
                 return RedirectToAction("Error", "Home");
             }
         }
@@ -230,9 +229,11 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Exception = ex;
-                ViewBag.FriendlyMessage = "Something went wrong!";
-                return View("Error");
+                _logger.LogError(ex, "Error loading user details");
+                string message = "Unable to load user details. Please try again later.";
+                TempData["ErrorMessage"] = message;
+                ViewBag.FriendlyMessage = message;
+                return RedirectToAction("Error", "Home");
             }
         }
 
@@ -240,7 +241,7 @@ namespace CommunityResourceWeb.Controllers
         /// Creator: Gabriel Dillon
         /// Created: 04/03/2026
         /// Summary: Handles the GET request to retrieve the roles assigned to a specific user 
-        /// and the list of all available roles in the system.
+        ///     and the list of all available roles in the system.
         /// Last Updated By: Gabriel Dillon
         /// Last Updated: 04/03/2026
         /// What Was Changed: Initial Creation.
@@ -258,14 +259,16 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new { userRoles = new string[0], systemRoles = new string[0], error = ex.Message });
+                _logger.LogError(ex, "Error loading user roles");
+                return Json(new { userRoles = new string[0], systemRoles = new string[0], error = "Error loading user roles" });
             }
         }
 
         /// <summary>
         /// Creator: Gabriel Dillon
         /// Created: 04/03/2026
-        /// Summary: Handles the POST request to modify the roles assigned to a specific user based on the action specified in the request.
+        /// Summary: Handles the POST request to modify the roles 
+        ///         assigned to a specific user based on the action specified in the request.
         /// Last Updated By: Gabriel Dillon
         /// Last Updated: 04/03/2026
         /// What Was Changed: Initial Creation.
@@ -302,7 +305,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new { success = false, message = ex.Message });
+                _logger.LogError(ex, "Error modifying user role assignment");
+                return Json(new { success = false, message = "Error modifying user role assignment" });
             }
         }
 
@@ -342,8 +346,11 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                // handle exception
-                return View("Error", ex);
+                _logger.LogError(ex, "Error loading user dependency groups");
+                string message = "Unable to load user dependency groups. Please try again later.";
+                TempData["ErrorMessage"] = message;
+                ViewBag.FriendlyMessage = message;
+                return RedirectToAction("Error", "Home");
             }
         }
 
@@ -351,7 +358,7 @@ namespace CommunityResourceWeb.Controllers
         /// Creator: Gabriel Dillon
         /// Created: 04/03/2026
         /// Summary: Handles the GET request to retrieve the dependency groups assigned to a 
-        /// specific user and the list of all available dependency groups in the system.
+        ///     specific user and the list of all available dependency groups in the system.
         /// Last Updated By: Gabriel Dillon
         /// Last Updated: 04/03/2026
         /// What Was Changed: Initial Creation.
@@ -373,7 +380,8 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new { userDependencyUserDependencyGroups = new string[0], AllDependencyGroups = new string[0], error = ex.Message });
+                _logger.LogError(ex, "Error loading user dependency groups");
+                return Json(new { userDependencyUserDependencyGroups = new string[0], AllDependencyGroups = new string[0], error = "Error loading user dependency groups" });
             }
         }
 
@@ -424,7 +432,41 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new { success = false, message = ex.Message });
+                _logger.LogError(ex, "Error modifying user dependency groups");
+                return Json(new { success = false, message = "Error modifying user dependency groups" });
+            }
+        }
+
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/13/2026
+        /// Summary: Handles button in user detail view for deactivating that user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/13/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [HttpGet]
+        public IActionResult DeactivateUser(string email)
+        {
+            try
+            {
+                bool deactivated = _userManager.DeactivateUserByEmail(email);
+                if(deactivated)
+                {
+                    TempData["SuccessMessage"] = "Successfully deactivated account associated with " + email;
+                    return RedirectToAction("AdminUsers");
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = "Failed to deactivate account associated with " + email;
+                    return RedirectToAction("AdminUsers");
+                }
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = "Failed to deactivate account associated with " + email + ".\n" + ex.Message;
+                return View();
             }
         }
     }

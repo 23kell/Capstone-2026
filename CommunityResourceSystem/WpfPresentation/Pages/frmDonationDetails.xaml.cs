@@ -14,9 +14,9 @@ namespace WpfPresentation.Pages
     /// Creator: Yahya Halim
     /// Created: 02/03/2026
     /// Summary: Page for displaying detailed information about a specific donation.
-    /// Last Updated By: 
-    /// Last Updated: 
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 03/08/2026
+    /// What Was Changed: Added comprehensive documentation and fixed formatting
     /// </summary>
     public partial class frmDonationDetails : Page
     {
@@ -30,45 +30,53 @@ namespace WpfPresentation.Pages
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
         /// Summary: Constructor for the donation details page.
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
         /// <param name="donation">The donation object to display details for</param>
         /// <param name="parent">The parent window for navigation purposes</param>
         public frmDonationDetails(Donation donation, MainWindow parent)
         {
-            _parent = parent;
-            
-            // Check if user is banned
-            if (_parent._accessToken != null && !string.IsNullOrEmpty(_parent._accessToken.UserID))
+            try
             {
-                var banManager = new BanManager();
-                if (banManager.IsUserRestricted(_parent._accessToken.UserID))
+                _parent = parent;
+
+                // Check if user is banned
+                if (_parent._accessToken != null && !string.IsNullOrEmpty(_parent._accessToken.UserID))
                 {
-                    var activeRestrictions = banManager.GetActiveRestrictions(_parent._accessToken.UserID);
-                    _parent.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
-                    return;
+                    var banManager = new BanManager();
+                    if (banManager.IsUserRestricted(_parent._accessToken.UserID))
+                    {
+                        var activeRestrictions = banManager.GetActiveRestrictions(_parent._accessToken.UserID);
+                        _parent.FeatureFrame.Navigate(new BannedUserPage(_parent, activeRestrictions));
+                        return;
+                    }
                 }
+
+                InitializeComponent();
+                _donation = donation;
+                var accessor = new DonationAccessor();
+                var notificationManager = new NotificationManager();
+                _donationManager = new DonationManager();
+                _dropOffTimeManager = new DonationDropOffTimeManager();
+                _serviceProviderManager = new ServiceProviderManager();
+                PopulateDetails();
             }
-            
-            InitializeComponent();
-            _donation = donation;
-            var accessor = new DonationAccessor();
-            var notificationManager = new NotificationManager();
-            _donationManager = new DonationManager(accessor, notificationManager);
-            _dropOffTimeManager = new DonationDropOffTimeManager();
-            _serviceProviderManager = new ServiceProviderManager();
-            PopulateDetails();
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error initializing donation details page: " + ex.Message,
+                    "Initialization Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
         /// Summary: Populates the UI with donation details.
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
         private void PopulateDetails()
         {
@@ -79,7 +87,7 @@ namespace WpfPresentation.Pages
             txtDescription.Text = _donation.DonationDescription;
 
             PopulateHandoff();
-            
+
             txtStatus.Text = _donation.Status;
             switch (_donation.Status)
             {
@@ -100,6 +108,30 @@ namespace WpfPresentation.Pages
                     break;
             }
 
+            if (!_donation.Active)
+            {
+                brdDeactivated.Visibility = Visibility.Visible;
+                btnEdit.Visibility = Visibility.Collapsed;
+                if (btnApprove != null) btnApprove.Visibility = Visibility.Collapsed;
+                if (btnDecline != null) btnDecline.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                brdDeactivated.Visibility = Visibility.Collapsed;
+                if (_donation.Status == "Pending" || _donation.Status == "Paused" || _donation.Status == "Rescheduled")
+                {
+                    btnEdit.Visibility = Visibility.Visible;
+                    if (btnApprove != null) btnApprove.Visibility = Visibility.Visible;
+                    if (btnDecline != null) btnDecline.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    btnEdit.Visibility = Visibility.Collapsed;
+                    if (btnApprove != null) btnApprove.Visibility = Visibility.Collapsed;
+                    if (btnDecline != null) btnDecline.Visibility = Visibility.Collapsed;
+                }
+            }
+
             if (!string.IsNullOrEmpty(_donation.ProviderID))
             {
                 try
@@ -118,19 +150,26 @@ namespace WpfPresentation.Pages
             {
                 var lines = _donationManager.GetDonationLines(_donation.DonationID);
                 icLineItems.ItemsSource = lines;
+                
+                // Hide delete buttons if donation is not active
+                if (!_donation.Active)
+                {
+                    icLineItems.IsEnabled = false;
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Could not load line items: " + ex.Message);
             }
         }
+
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
-        /// Summary: Populates the UI with donation details.
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Summary: Populates the handoff information section with location, time, and status details.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
         private void PopulateHandoff()
         {
@@ -286,7 +325,8 @@ namespace WpfPresentation.Pages
                 }
 
                 // Show Mark Completed button
-                bool canComplete = dropOffTime.Active
+                bool canComplete = _donation.Active 
+                    && dropOffTime.Active
                     && dropOffTime.Status != "Completed"
                     && dropOffTime.Status != "Cancelled"
                     && _donation.Status != "Completed";
@@ -303,10 +343,10 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
-        /// Summary: Handles edit button click to navigate to edit donation page
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Summary: Handles edit button click to navigate to edit donation page.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
         private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
@@ -324,10 +364,10 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/03/2026
-        /// Summary: Handles close button click to navigate back
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Summary: Handles close button click to navigate back to the previous page.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
         private void btnClose_Click(object sender, RoutedEventArgs e)
         {
@@ -337,20 +377,20 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
-        /// Summary: Handles the click event for deleting a donation line.
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Summary: Handles the click event for deleting a donation line item.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
-        /// <param name="sender">The sender object</param>
-        /// <param name="e">Routed event arguments</param>
+        /// <param name="sender">The button that was clicked</param>
+        /// <param name="e">The routed event arguments</param>
         private void btnDeleteLine_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button btn && btn.Tag is DonationLine lineToDelete)
             {
-                var result = MessageBox.Show($"Are you sure you want to remove '{lineToDelete.LineDescription}'?", 
+                var result = MessageBox.Show($"Are you sure you want to remove '{lineToDelete.LineDescription}'?",
                                            "Confirm Removal", MessageBoxButton.YesNo, MessageBoxImage.Question);
-                
+
                 if (result == MessageBoxResult.Yes)
                 {
                     try
@@ -367,16 +407,17 @@ namespace WpfPresentation.Pages
                 }
             }
         }
+
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 02/02/2026
-        /// Summary: Handles the click event for Mark Hand off Completed.
-        /// Last Updated By: 
-        /// Last Updated: 
-        /// What Was Changed: Initial Creation
+        /// Summary: Handles the click event for marking a handoff as completed.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 03/08/2026
+        /// What Was Changed: Added documentation
         /// </summary>
-        /// <param name="sender">The sender object</param>
-        /// <param name="e">Routed event arguments</param>
+        /// <param name="sender">The button that was clicked</param>
+        /// <param name="e">The routed event arguments</param>
         private void btnMarkHandoffCompleted_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -416,6 +457,54 @@ namespace WpfPresentation.Pages
             catch (Exception ex)
             {
                 MessageBox.Show("Error updating handoff: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void btnApprove_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to approve this donation?", "Confirm Approval", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    if (_donationManager.ApproveDonation(_donation.DonationID))
+                    {
+                        MessageBox.Show("Donation approved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                        _donation.Status = "Approved";
+                        PopulateDetails();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to approve donation.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error approving donation: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        private void btnDecline_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to decline this donation?", "Confirm Decline", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    if (_donationManager.DeclineDonation(_donation.DonationID))
+                    {
+                        MessageBox.Show("Donation declined.", "Declined", MessageBoxButton.OK, MessageBoxImage.Information);
+                        _donation.Status = "Declined";
+                        PopulateDetails();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to decline donation.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error declining donation: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
     }

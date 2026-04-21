@@ -31,6 +31,8 @@ namespace DataAccessInterfaces
         /// Changes: AuthenticateUserEmailPasswordHash Initial Creation.
         /// </summary>
         int AuthenticateUserEmailPasswordHash(string email, string passwordHash);
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/27/2026
@@ -41,6 +43,8 @@ namespace DataAccessInterfaces
         /// Changes: SelectUserbyEmail Initial Creation.
         /// </summary>
         User SelectUserbyEmail(string email);
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/27/2026
@@ -51,6 +55,7 @@ namespace DataAccessInterfaces
         /// Changes: SelectRolesByEmail Initial Creation.
         /// </summary>
         List<string> SelectRolesByEmail(string email);
+
 		
         /// <summary>
         /// Creator:    Celeste Brammer
@@ -66,6 +71,8 @@ namespace DataAccessInterfaces
         /// <returns>The auto-generated GUID of the created account</returns>
         /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
         public string InsertUserAccount(User userAccount, string passwordHash);
+
+
         /// <summary>
         /// Creator:    Celeste Brammer
         /// Created:    2/2/2026
@@ -78,6 +85,7 @@ namespace DataAccessInterfaces
         /// <returns>A list of all emails currently in use by accounts</returns>
         /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
         public List<string> SelectUserAccountEmails();
+
 
         /// <summary>
         /// Creator: Celeste Brammer
@@ -135,5 +143,15 @@ namespace DataAccessInterfaces
         /// Changes: SelectRoles Initial Creation.
         /// </summary>
         public List<string>? SelectRoles();
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeactivateUserByEmail(string userEmail);
     }
 }

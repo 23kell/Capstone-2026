@@ -1,4 +1,4 @@
-﻿<!--
+<!--
      <summary>
      Creator: Caspian Wilson
      Created: 02/12/2026
@@ -116,11 +116,12 @@
                             <RowDefinition Height="25"/>
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="80"/>
-                            <ColumnDefinition Width="100"/>
-                            <ColumnDefinition Width="155"/>
-                            <ColumnDefinition Width="155"/>
-                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="70"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="135"/>
+                            <ColumnDefinition Width="135"/>
+                            <ColumnDefinition Width="75"/>
+                            <ColumnDefinition Width="75"/>
                             <ColumnDefinition Width="50" />
                             <ColumnDefinition Width="50" />
                             <ColumnDefinition Width="50" />
@@ -151,16 +152,21 @@
                             </TextBlock>
                         </Grid>
                         <Grid Grid.Column="5" HorizontalAlignment="Center">
-                            <TextBlock Text="View" FontSize="15" FontWeight="Bold" x:Name="ReceivingRecord_edit_label">
+                            <TextBlock Text="Category" FontSize="15" FontWeight="Bold">
 
                             </TextBlock>
                         </Grid>
                         <Grid Grid.Column="6" HorizontalAlignment="Center">
-                            <TextBlock Text="Edit" FontSize="15" FontWeight="Bold">
+                            <TextBlock Text="View" FontSize="15" FontWeight="Bold" x:Name="ReceivingRecord_edit_label">
 
                             </TextBlock>
                         </Grid>
                         <Grid Grid.Column="7" HorizontalAlignment="Center">
+                            <TextBlock Text="Edit" FontSize="15" FontWeight="Bold">
+
+                            </TextBlock>
+                        </Grid>
+                        <Grid Grid.Column="8" HorizontalAlignment="Center">
                             <TextBlock Text="Delete" FontSize="15" FontWeight="Bold">
 
                             </TextBlock>
@@ -179,11 +185,12 @@
                                         <RowDefinition Height="5" />
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="80"/>
-                                        <ColumnDefinition Width="100"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="160"/>
                                         <ColumnDefinition Width="70"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="140"/>
+                                        <ColumnDefinition Width="140"/>
+                                        <ColumnDefinition Width="70"/>
+                                        <ColumnDefinition Width="75"/>
                                         <ColumnDefinition Width="50" />
                                         <ColumnDefinition Width="50" />
                                         <ColumnDefinition Width="50" />
@@ -204,13 +211,18 @@
                                     <Grid Grid.Column="4" Grid.Row="0" x:Name="ReceivingRecordList_dates_column" HorizontalAlignment="Center">
                                         <TextBlock x:Name="ReceivingRecordList_dates" Text="{Binding DateReceived, StringFormat='{}{0:MM/dd/yyyy}'}"  FontSize="12" FontStyle="Italic"></TextBlock>
                                     </Grid>
-                                    <Grid Grid.Column="5" Grid.Row="0" x:Name="ReceivingRecordList_btn_view" HorizontalAlignment="Center">
+                                    <Grid Grid.Column="5" Grid.Row="0" x:Name="ReceivingRecordList_category_column" HorizontalAlignment="Center">
+                                        <Border Background="#E3F2FD" CornerRadius="3" Padding="4,1">
+                                            <TextBlock x:Name="ReceivingRecordList_category" Text="{Binding Category}" FontSize="10" FontStyle="Italic" Foreground="#1565C0"></TextBlock>
+                                        </Border>
+                                    </Grid>
+                                    <Grid Grid.Column="6" Grid.Row="0" x:Name="ReceivingRecordList_btn_view" HorizontalAlignment="Center">
                                         <Button Content="View" Width="40" Click="ReceivingRecordList_btn_view_click"/>
                                     </Grid>
-                                    <Grid Grid.Column="6" Grid.Row="0" x:Name="ReceivingRecordList_btn_edit" HorizontalAlignment="Center">
+                                    <Grid Grid.Column="7" Grid.Row="0" x:Name="ReceivingRecordList_btn_edit" HorizontalAlignment="Center">
                                         <Button Content="Edit" Width="40" Click="ReceivingRecordList_btn_edit_click"/>
                                     </Grid>
-                                    <Grid Grid.Column="7" Grid.Row="0" x:Name="ReceivingRecordList_btn_delete" HorizontalAlignment="Center">
+                                    <Grid Grid.Column="8" Grid.Row="0" x:Name="ReceivingRecordList_btn_delete" HorizontalAlignment="Center">
                                         <Button Content="Delete" Width="40" Click="ReceivingRecordList_btn_delete_click"/>
                                     </Grid>
                                     <Grid Grid.Row="1"></Grid>

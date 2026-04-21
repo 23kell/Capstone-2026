@@ -25,10 +25,14 @@ namespace LogicLayer
     /// Last updated by: Gabriel Dillon
     /// Last updated: 02/06/2026
     /// Changes: Added Get User and Get Users functions.
+    /// Last updated by: Celeste Brammer
+    /// Last updated: 04/13/2026
+    /// Changes: Removed IsValidStreetAddress method
     /// </summary>
     public class UserManager : IUserManager
     {
         private IUserAccessor _userAccessor;
+
         public UserManager()
         {
             _userAccessor = new UserAccessor();
@@ -68,6 +72,8 @@ namespace LogicLayer
             result = hashOutput.ToString();
             return result;
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/28/2026
@@ -113,6 +119,8 @@ namespace LogicLayer
             }
             return user;
         }
+
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/28/2026
@@ -134,6 +142,7 @@ namespace LogicLayer
             }
             return roles;
         }
+
         ///<summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/28/2026
@@ -355,29 +364,6 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Celeste Brammer
-        /// Created: 2/11/2026
-        /// Summary: Validates if the input is a valid street address pattern.
-        /// Last Updated By: Celeste Brammer
-        /// Last Updated: 2/11/2026
-        /// What Was Changed: Initial creation
-        /// </summary>
-        /// <param name="input">The address to check</param>
-        /// <returns>True if address is valid, false if not</returns>
-        public bool IsValidStreetAddress(string input)
-        {
-            bool valid = false;
-            Regex addressRegex = new Regex("^\\d+ [a-zA-Z. ]+");
-
-            if (addressRegex.IsMatch(input))
-            {
-                valid = true;
-            }
-
-            return valid;
-        }
-
-        /// <summary>
-        /// Creator: Celeste Brammer
         /// Created: 1/25/2026
         /// Summary: Calls the accessor's UpdateUserAccount method and returns a bool
         /// Last Updated By: Celeste Brammer
@@ -527,6 +513,30 @@ namespace LogicLayer
                 throw new ApplicationException("Roles not found", ex);
             }
             return _roles;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeactivateUserByEmail(string userEmail)
+        {
+            bool result = false;
+
+            try
+            {
+                result = (1 == _userAccessor.DeactivateUserByEmail(userEmail) ? true : false);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to deactivate user.", ex);
+            }
+
+            return result;
         }
     }
 }

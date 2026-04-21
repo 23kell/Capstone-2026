@@ -127,13 +127,13 @@ namespace DataAccessFakes
         /// Last updated: 03/25/2026
         /// Changes: Initial Creation
         /// </summary>
-        public List<ShipTo> SelectAllActiveShipToLogs(UserVM userID)
+        public List<ShipTo> SelectAllActiveShipToLogs(string userID)
         {
             List<ShipTo> activeShipToLogs = new List<ShipTo>();
 
             foreach (ShipTo shipToLog in _shipToLogs)
             {
-                if (shipToLog.Active && shipToLog.UserID == userID.UserID)
+                if (shipToLog.Active && shipToLog.UserID == userID)
                 {
                     activeShipToLogs.Add(shipToLog);
                 }
@@ -183,6 +183,36 @@ namespace DataAccessFakes
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 04/16/2026
+        /// Summary: This method retrieves a specific ship to log from the fake data collection 
+        ///          using its integer ID.
+        /// Last updated by: Camren Munn
+        /// Last updated: 04/16/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        public ShipTo SelectShipToByID(int shipToID)
+        {
+            ShipTo shipTo = null;
+
+            foreach (var log in _shipToLogs)
+            {
+                if (log.ShipToID == shipToID)
+                {
+                    shipTo = log;
+                    break;
+                }
+            }
+
+            if (shipTo == null)
+            {
+                throw new ApplicationException("Shipping address not found");
+            }
+
+            return shipTo;
         }
     }
 }

@@ -92,7 +92,7 @@ namespace DataAccessLayer
                         {
                             SectionID = reader.GetString(0),
                             UserID = reader.GetString(1),
-                            LetterGrade = reader.GetChar(2),
+                            LetterGrade = reader.GetString(2)[0],
                             CreatedAt = reader.GetDateTime(3),
                             UpdatedAt = reader.GetDateTime(4),
                             Active = reader.GetBoolean(5)
@@ -143,7 +143,7 @@ namespace DataAccessLayer
                         {
                             SectionID = reader.GetString(0),
                             UserID = reader.GetString(1),
-                            LetterGrade = reader.GetChar(2),
+                            LetterGrade = reader.GetString(2)[0],
                             CreatedAt = reader.GetDateTime(3),
                             UpdatedAt = reader.GetDateTime(4),
                             Active = reader.GetBoolean(5)
@@ -171,15 +171,16 @@ namespace DataAccessLayer
         /// Last updated: 04/15/2026
         /// Changes: SelectSectionUserById Initial Creation.
         /// </summary>
-        public SectionUser SelectSectionUserById(string userId)
+        public SectionUser SelectSectionUserById(string sectionId, string userId)
         {
             SectionUser sectionUser = new SectionUser();
 
             var conn = DBConnection.GetConnection();
-            var cmdText = "sp_select_sectionuser_by_userid";
+            var cmdText = "sp_select_sectionuser_by_id";
             var cmd = new SqlCommand(cmdText, conn);
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@UserID", userId);
+            cmd.Parameters.AddWithValue("@SectionID", sectionId);
 
             try
             {
@@ -194,7 +195,7 @@ namespace DataAccessLayer
                         {
                             SectionID = reader.GetString(0),
                             UserID = reader.GetString(1),
-                            LetterGrade = reader.GetChar(2),
+                            LetterGrade = reader.GetString(2)[0],
                             CreatedAt = reader.GetDateTime(3),
                             UpdatedAt = reader.GetDateTime(4),
                             Active = reader.GetBoolean(5)
@@ -284,6 +285,44 @@ namespace DataAccessLayer
             cmd.Parameters.AddWithValue("@UserID", sectionUser.UserID);
             cmd.Parameters.AddWithValue("@LetterGrade", sectionUser.LetterGrade);
             cmd.Parameters.AddWithValue("@Active", sectionUser.Active);
+
+            try
+            {
+                conn.Open();
+                result = cmd.ExecuteNonQuery();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a section user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeactivateSectionUser(SectionUser sectionUser)
+        {
+            int result = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_deactivate_section_user";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@SectionID", sectionUser.SectionID);
+            cmd.Parameters.AddWithValue("@UserID", sectionUser.UserID);
+            cmd.Parameters.AddWithValue("@CreatedAt", sectionUser.CreatedAt);
+
 
             try
             {

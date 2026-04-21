@@ -502,5 +502,59 @@ namespace DataAccessLayer
 
             return rows;
         }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/12/2026
+        /// Summary: Gets a list of active Requests and puts them in as RequestVMs for use in views.
+        /// Last Updated By: Lawson Brandenburg
+        /// Last Updated: 04/12/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public List<RequestVM> SelectListOfActiveRequests()
+        {
+            List<RequestVM> requests = new List<RequestVM>();
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_active_requests";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    var request = new RequestVM()
+                    {
+                        RequestID = reader.GetInt32(0),
+                        FullName = reader.GetString(1) + " " + reader.GetString(2),
+                        UserID = reader.GetString(3),
+                        RequestTypeID = reader.GetString(4),
+                        RequestDescription = reader.GetString(5),
+                        StartAddress = reader.GetString(7),
+                        StartDateTime = reader.GetDateTime(6),
+                        EndAddress = reader.GetString(9),
+                        EndDateTime = reader.GetDateTime(8),
+                        Active = reader.GetBoolean(10),
+                    };
+                    requests.Add(request);
+                }
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException("There was an issue getting all the requests, " + ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return requests;
+
+        }
     }
 }

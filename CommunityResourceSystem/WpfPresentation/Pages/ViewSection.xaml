@@ -1,0 +1,183 @@
+﻿<!--
+<Summary>
+Creator: Celeste Brammer
+Created: 04/10/2026
+Summary: The UI for the details of a section
+Last Updated By: Celeste Brammer
+Last Updated: 04/10/2026
+What Was Changed: Initial Creation
+</Summary>
+-->    
+<Page x:Class="WpfPresentation.Pages.ViewSection"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="1000" d:DesignWidth="800"
+      Title="ViewSection">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+            <!-- Content Area -->
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Section ID for Course" x:Name="txtHeader"
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Grid Background="White">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- TOP -->
+                            <Grid Grid.Row="0" Margin="0,0,0,6">
+                                <Border Background="#2F74B5" CornerRadius="4" Padding="6">
+                                    <TextBlock Text="Section Summary"
+                               Foreground="White"
+                               FontWeight="Bold"/>
+                                </Border>
+                            </Grid>
+
+                            <TextBlock x:Name="txtSectionSummary"
+                                Grid.Row="1"
+                                Height="60"
+                                Margin="0,0,0,6"
+                                TextWrapping="Wrap"
+                                IsEnabled="False"/>
+
+                            <!-- DETAILS -->
+                            <Border Grid.Row="2"
+                    BorderBrush="#D0D0D0"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="6"
+                    Margin="0,0,0,6">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Border Background="#2F74B5" CornerRadius="4" Padding="6">
+                                        <TextBlock Text="Section Details"
+                                   Foreground="White"
+                                   FontWeight="Bold"/>
+                                    </Border>
+
+                                    <TextBlock x:Name="txtSectionDetails"
+                             Grid.Row="1"
+                             Margin="0,6,0,0"
+                             Height="140"
+                             TextWrapping="Wrap"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- DAYS -->
+                            <Border Grid.Row="3"
+        BorderBrush="#D0D0D0"
+        BorderThickness="1"
+        CornerRadius="6"
+        Padding="6"
+        Margin="0,0,0,6">
+
+                                <StackPanel>
+                                    <TextBlock Text="Schedule (Days)"
+                   FontWeight="Bold"
+                   Margin="0,0,0,6"/>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                                        <CheckBox x:Name="chkMonday" Content="Mon" Width="60" IsEnabled="False"/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <CheckBox x:Name="chkTuesday" Content="Tue" Width="60" IsEnabled="False"/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <CheckBox x:Name="chkWednesday" Content="Wed" Width="60" IsEnabled="False"/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <CheckBox x:Name="chkThursday" Content="Thu" Width="60" IsEnabled="False"/>
+                                    </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <CheckBox x:Name="chkFriday" Content="Fri" Width="60" IsEnabled="False"/>
+                                </StackPanel>
+                            </StackPanel>
+                            </Border>
+
+                            <!-- BUTTONS -->
+                            <Border Grid.Row="4"
+                    BorderBrush="#1E63E9"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="8"
+                    Background="#F8FBFF">
+
+                                <StackPanel>
+                                    <TextBlock Text="Navigation"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,8"/>
+
+                                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center">
+
+                                        <Button x:Name="btnEditSection"
+                                Width="150"
+                                Height="36"
+                                Margin="5"
+                                Background="#1E63E9"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                Content="Edit Section" Click="btnEditSection_Click"/>
+
+                                        <Button x:Name="btnReturn"
+                                Width="150"
+                                Height="36"
+                                Margin="5"
+                                Background="#1E63E9"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                                
+                                Content="Return to List" Click="btnReturn_Click"/>
+                                    <Button x:Name="btnDeactivate"
+                                Width="150"
+                                Height="36"
+                                Margin="5"
+                                Background="#FFD9534F"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                Content="Deactivate Section" Click="btnDeactivate_Click"/>
+
+                                </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+</Page>

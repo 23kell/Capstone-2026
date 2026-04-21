@@ -65,13 +65,20 @@ namespace WpfPresentation.Pages
         /// Created: 02/22/2026
         /// Summary: The click event handler for clicking the edit button.
         /// Last Updated By: Lawson Brandenburg
-        /// Last Updated: 03/01/2026
-        /// What was Changed: Made sure the RestrictionID was being passed.
+        /// Last Updated: 04/10/2026
+        /// What was Changed: Placed some dangerous code inside a try-catch.
         /// </summary>
         private void Edit_Click(object sender, RoutedEventArgs e)
         {
-            var restriction = (ProviderRestrictionVM)((Button)sender).DataContext;
-            _providerRestriction = _providerRestrictionManager.GetAProviderRestrictionByID(restriction.RestrictionID);
+            var restriction = (ProviderRestrictionVM)((Button)sender).DataContext; 
+            try
+            {
+                _providerRestriction = _providerRestrictionManager.GetAProviderRestrictionByID(restriction.RestrictionID);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("There was an issue getting the restriction for editting, " + ex);
+            }
             _providerRestriction.RestrictionID = restriction.RestrictionID;
             CreateOrEditProviderRestriction createOrEditProviderRestriction = new CreateOrEditProviderRestriction(_accessToken, _providerRestrictionManager, _providerRestriction);
             NavigationService.Navigate(createOrEditProviderRestriction);
@@ -82,27 +89,43 @@ namespace WpfPresentation.Pages
         /// Created: 02/22/2026
         /// Summary: The click event handler for clicking the deactivate button.
         /// Last Updated By: Lawson Brandenburg
-        /// Last Updated: 03/01/2026
-        /// What was Changed: Added deactivate functionality.
+        /// Last Updated: 04/17/2026
+        /// What was Changed: Added reactivating functionality.
         /// </summary>
         private void Deactivate_Click(object sender, RoutedEventArgs e)
         {
 
             var restriction = (ProviderRestrictionVM)((Button)sender).DataContext;
             int restrictionID = restriction.RestrictionID;
-            if (MessageBox.Show("Are your sure you want to deactivate this restriction?", "Question", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            bool isActive = restriction.StatusLabel == "Active";
+
+            string action = isActive ? "deactivate" : "activate";
+            string successMessage = isActive
+                ? "Restriction successfully deactivated"
+                : "Restriction successfully activated";
+
+            if (MessageBox.Show($"Are you sure you want to {action} this restriction?",
+                    "Question",
+                    MessageBoxButton.YesNo) == MessageBoxResult.Yes)
             {
                 try
                 {
-
-                    _providerRestrictionManager.DeactivateProviderRestriction(restrictionID);
+                    if (isActive)
+                    {
+                        _providerRestrictionManager.DeactivateProviderRestriction(restrictionID);
+                    }
+                    else
+                    {
+                        _providerRestrictionManager.ReactivateProviderRestriction(restrictionID);
+                    }
                 }
                 catch (Exception ex)
                 {
-
-                    MessageBox.Show("Deactivating the restriction failed");
+                    MessageBox.Show($"Failed to {action} the restriction because " + ex);
+                    return;
                 }
-                MessageBox.Show("Restriction successfully deactivated");
+
+                MessageBox.Show(successMessage);
                 FillRestrictionList();
 
             }

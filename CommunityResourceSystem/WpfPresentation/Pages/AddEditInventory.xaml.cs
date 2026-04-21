@@ -53,10 +53,13 @@ namespace WpfPresentation.Pages
             // create page
             AddItemTypesToDropDown();
             AddItemLocationsToDropDown();
-
+            AddDefaultImage();
 
         }
-
+        private void AddDefaultImage()
+        {
+            this.imgItem.Source = new BitmapImage(new Uri("pack://application:,,,/Images/BlankImage(NoImageSelected)/noimage.png"));
+        }
 
         /// <summary>
         /// Creator: Asle Hagen
@@ -144,7 +147,7 @@ namespace WpfPresentation.Pages
             // load item types and item locations into respective combo boxes
             AddItemTypesToDropDown();
             AddItemLocationsToDropDown();
-
+            AddDefaultImage();
 
 
 

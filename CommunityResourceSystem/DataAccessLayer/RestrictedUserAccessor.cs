@@ -13,6 +13,7 @@ namespace DataAccessLayer
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public class RestrictedUserAccessor : IRestrictedUserAccessor
     {
@@ -23,7 +24,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int InsertRestrictedUser(RestrictedUser restrictedUser)
         {
             int restrictedUserID = 0;
@@ -68,7 +70,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public RestrictedUser? SelectRestrictedUserByID(int restrictedUserID)
         {
             RestrictedUser? restrictedUser = null;
@@ -105,7 +108,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<RestrictedUser> SelectRestrictedUsersByUserID(string userID)
         {
             List<RestrictedUser> restrictedUsers = new List<RestrictedUser>();
@@ -145,7 +149,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int UpdateRestrictedUser(RestrictedUser oldRestrictedUser, RestrictedUser newRestrictedUser)
         {
             int rows = 0;
@@ -190,7 +195,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int DeleteRestrictedUser(int restrictedUserID)
         {
             int rows = 0;
@@ -223,7 +229,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<RestrictedUser> SelectActiveRestrictions(string userID)
         {
             List<RestrictedUser> restrictedUsers = new List<RestrictedUser>();
@@ -263,7 +270,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int CheckUserRestricted(string userID)
         {
             int count = 0;
@@ -296,7 +304,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<RestrictedUser> SelectAllRestrictions()
         {
             List<RestrictedUser> restrictedUsers = new List<RestrictedUser>();
@@ -335,7 +344,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<RestrictedUser> SelectActiveRestrictions()
         {
             List<RestrictedUser> restrictedUsers = new List<RestrictedUser>();
@@ -375,7 +385,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private RestrictedUser MapReaderToRestrictedUser(SqlDataReader reader)
         {
             return new RestrictedUser
@@ -403,7 +414,8 @@ namespace DataAccessLayer
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public List<User> SelectUsersForBan()
         {
             List<User> users = new List<User>();

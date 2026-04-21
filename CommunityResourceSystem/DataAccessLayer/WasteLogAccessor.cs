@@ -231,5 +231,52 @@ namespace DataAccessLayer
             }
             return items;
         }
+
+        /*                                                                
+       <Summary>                                                         
+       Creator: Camren Munn
+       Created: 3/13/2026
+       Summary: This method retrieves a wastelog's information by ID number.
+       Last Updated By: Camren Munn
+       Last Updated: 3/13/2026
+       What Was Changed: Initial Creation
+       */
+        public WasteLog SelectWasteLogByID(int selectedWasteLogID)
+        {
+            WasteLog wasteLog = new WasteLog();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_wastelog_by_id";
+            var cmd = new Microsoft.Data.SqlClient.SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@WasteLogID", System.Data.SqlDbType.Int);
+            cmd.Parameters["@WasteLogID"].Value = selectedWasteLogID;
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    wasteLog = new WasteLog()
+                    {
+                        WasteLogID = reader.GetInt32(0),
+                        ItemID = reader.GetString(1),
+                        ItemCount = reader.GetInt32(2),
+                        WasteReason = reader.GetString(3),
+                        DateRemoved = reader.GetDateTime(4),
+                        Active = reader.GetBoolean(5)
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to retrieve Waste Log!", ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return wasteLog;
+        }
     }
 }
