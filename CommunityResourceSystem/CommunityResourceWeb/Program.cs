@@ -79,6 +79,8 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IShipperManager, ShipperManager>();
             builder.Services.AddScoped<IUserSettingsManager, UserSettingsManager>();
             builder.Services.AddScoped<IItemManager, ItemManager>();
+            builder.Services.AddScoped<IVehicleManager, VehicleManager>();
+            builder.Services.AddScoped<IPostManager, PostManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();

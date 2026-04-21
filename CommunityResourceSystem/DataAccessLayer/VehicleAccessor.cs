@@ -116,7 +116,7 @@ namespace DataAccessLayer
                         Active = (bool)reader["Active"]
                     };
 
-                vehicles.Add(vehicle);
+                    vehicles.Add(vehicle);
                 }
             }
             catch (Exception ex)
@@ -160,7 +160,7 @@ namespace DataAccessLayer
             {
                 conn.Open();
                 rows = cmd.ExecuteNonQuery();
-            
+
             }
             catch (Exception ex)
             {
@@ -296,6 +296,59 @@ namespace DataAccessLayer
             return rows;
         }
 
+        /// <summary>
+        /// Creator: Blake Blong
+        /// Created: 04/05/2026
+        /// Summary: Initializes a new vehicle object and attempts to populate the properties using the 
+        ///          procedure sp_select_vehicle_by_id.
+        ///          
+        /// Last Updated By: N/A
+        /// Last Updated: 
+        /// Changes: 
+        /// </summary>
+        public Vehicle SelectVehicleByID(int id)
+        {
+            Vehicle vehicle = new Vehicle();
 
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_vehicle_by_id";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.Add("@VehicleID", SqlDbType.NVarChar, 50).Value = id;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    vehicle.UserID = reader["UserID"].ToString();
+                    vehicle.VehicleID = (int)reader["VehicleID"];
+                    vehicle.Make = reader["Make"].ToString();
+                    vehicle.Model = reader["Model"].ToString();
+                    vehicle.ModelYear = (int)reader["ModelYear"];
+                    vehicle.MaxCapacity = (int)reader["MaxCapacity"];
+                    vehicle.Accessible = (bool)reader["Accessible"];
+                    vehicle.Active = (bool)reader["Active"];
+                }
+                else
+                {
+                    throw new ApplicationException("Vehicle not found.");
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return vehicle;
+        }
     }
 }
+

@@ -712,6 +712,30 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new VehicleListPage(new VehicleManager(), _accessToken));
         }
 
+        /// <summary>
+        /// Creator: Blake Blong
+        /// Created: 04/14/2026
+        /// Summary: Opens the community post page from the file menu.
+        /// Last updated by: Blake Blong
+        /// Last updated: N/A
+        /// Changes: 
+        /// </summary>
+        private void mnuPosts_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view posts.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new PostListPage(new PostManager(), _accessToken));
+                return;
+            }
+
+            FeatureFrame.Navigate(new PostListPage(new PostManager(), _accessToken));
+        }
+
         ///<summary>
         /// Creator: Celeste Brammer
         /// Created: 02/10/2026

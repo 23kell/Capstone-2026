@@ -152,6 +152,7 @@
                 <MenuItem x:Name="mnuPreishableLocation" Header="Perishable Storage Locations" Click="mnuPreishableLocation_Click" Checked="mnuPreishableLocation_Click" />
                 <MenuItem x:Name="mnuReceivingRecords" Header="Access Receiving Records" Click="mnuViewReceivingRecordList_Click"/>
                 <MenuItem x:Name="mnuVehicles" Header="Vehicles" Click="mnuVehicles_Click" />
+                <MenuItem x:Name="mnuPosts" Header="Community Posts" Click="mnuPosts_Click" />
                 <MenuItem x:Name="mnuAddAccount" Header="Create Account" Click="mnuAddAccount_Click" />
                 <MenuItem x:Name="mnuEditAccount" Header="Edit Account" Click="mnuEditAccount_Click"/>
                 <MenuItem x:Name="mnuViewSponsors" Header="View Sponsors" Click="mnuViewSponsors_Click" />

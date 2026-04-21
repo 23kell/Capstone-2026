@@ -1,0 +1,101 @@
+﻿@*
+    Creator:        Blake Blong
+    Created:        04/05/2026
+    Summary:        Displays when a user navigates to the vehicle section of their profile. Displays a list
+                    of active or inactive vehicles
+    Last Updated By: N/A
+    Last Updated: N/A
+    What Was Changed:
+*@
+@model IEnumerable<DataDomain.Vehicle>
+
+@{
+    ViewData["Title"] = "My Vehicles";
+}
+
+<h1>My Vehicles</h1>
+
+<p>
+    <a asp-action="Create">Add Vehicle</a>
+</p>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="form-check">
+        <input type="checkbox"
+               class="form-check-input"
+               id="showInactive"
+               name="showInactive"
+               value="true"
+               @(ViewBag.ShowInactive ? "checked" : "")
+               onchange="this.form.submit();" />
+        <label class="form-check-label" for="showInactive">
+            Show Inactive Vehicles
+        </label>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Make)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Model)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ModelYear)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Make)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Model)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ModelYear)
+                </td>
+                <td>
+                    @if (ViewBag.ShowInactive)
+                    {
+                        <form asp-action="Activate" asp-route-id="@item.VehicleID"
+                              method="post" style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to reactivate this vehicle?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="VehicleID" value="@item.VehicleID" />
+                            <input type="hidden" name="UserID" value="@item.UserID" />
+                            <button type="submit" class="btn btn-sm"
+                                    style="background-color: var(--crs-primary); color: white;">
+                                Activate
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.VehicleID"
+                           class="btn btn-sm btn-outline-secondary">
+                            Edit
+                        </a>
+                        <form asp-action="Deactivate" asp-route-id="@item.VehicleID"
+                              method="post" style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to deactivate this vehicle?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="VehicleID" value="@item.VehicleID" />
+                            <input type="hidden" name="UserID" value="@item.UserID" />
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                Deactivate
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

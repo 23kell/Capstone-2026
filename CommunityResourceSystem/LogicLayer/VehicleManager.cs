@@ -169,6 +169,31 @@ namespace LogicLayer
 
             return vehicles;
         }
+
+        /// <summary>
+        /// Creator: Blake Blong
+        /// Created: 04/10/2026
+        /// Summary: Returns a single vehicle matching the supplied id
+        ///          
+        /// Last Updated By: N/A
+        /// Last Updated: 
+        /// Changes: 
+        /// </summary>
+        public Vehicle GetVehicleByID(int id)
+        {
+            Vehicle vehicle = null;
+
+            try
+            {
+                vehicle = _vehicleAccessor.SelectVehicleByID(id);
+            }
+            catch (Exception ex)
+            {
+                throw new ArgumentException("No vehicles found for vehcicle ID.", ex);
+            }
+
+            return vehicle;
+        }
     }
 
 }
