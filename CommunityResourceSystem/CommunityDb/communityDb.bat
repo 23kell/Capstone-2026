@@ -66,11 +66,6 @@ sqlcmd -S localhost -C -E -i CameronBredberg\course.sql
 REM Robert DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -C -E -i RobertBiggart\RBAnnouncementsCommunityDB.sql
 
-REM Hunter Jordan DB Additions: Latest 2026-01-23
-sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
-sqlcmd -S localhost -E -i HunterJordan/add_values.sql
-sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
-
 REM Celeste B DB Additions: Latest 2026-02-06
 sqlcmd -S localhost -C -E -i CelesteBrammer\create_account_db.sql
 

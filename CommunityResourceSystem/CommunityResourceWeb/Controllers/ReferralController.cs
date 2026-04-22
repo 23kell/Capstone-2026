@@ -244,12 +244,16 @@ namespace CommunityResourceWeb.Controllers
         /// Last Updated By: Edward McKeown
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Now sends referral id in ViewBag.ReferralID
         /// </summary>
         [HttpGet]
         public IActionResult Detail(int id)
         {
             try
             {
+                ViewBag.ReferralID = id;
                 var referral = _referralManager.GetReferralById(id);
 
                 // Access control — users may only see their own referrals
@@ -281,6 +285,122 @@ namespace CommunityResourceWeb.Controllers
                 _logger.LogError(ex, "Error loading referral detail {Id}", id);
                 TempData["ErrorMessage"] = $"Failed to load referral: {ex.Message}";
                 return RedirectToAction(nameof(MyReferrals));
+            }
+        }
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/17/2026
+        /// Summary: Shows the initial edit form populated
+        ///          with the chosen referral's details
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        /// <param name="id">The id of the referral to edit</param>
+        /// <returns>The edit page with the referral details</returns>
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            try
+            {
+                var referral = _referralManager.GetReferralById(id);
+                ReferralCreateViewModel vm = new ReferralCreateViewModel()
+                {
+                    ProviderID = referral.ProviderID,
+                    Title = referral.Title,
+                    Description = referral.Description,
+                    Priority = referral.Priority,
+                    ReferredGivenName = referral.ReferredGivenName,
+                    ReferredFamilyName = referral.ReferredFamilyName,
+                    ReferredEmail = referral.ReferredEmail,
+                    ReferredPhone = referral.ReferredPhone,
+                    PreferredContactMethod = referral.PreferredContactMethod,
+                    Considerations = referral.Considerations,
+                    IsVeteran = referral.IsVeteran,
+                    HasDisability = referral.HasDisability,
+                    IsSenior = referral.IsSenior
+                };
+                LoadProviders(vm);
+                ViewBag.ReferralID = referral.ReferralID;
+                return View("~/Views/Pages/Referral/Edit.cshtml", vm);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Exception = ex;
+                ViewBag.Controller = "Referral";
+                ViewBag.Action = "MyReferrals";
+                ViewBag.LinkText = "Return to Referral List";
+                return RedirectToAction("Error");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/17/2026
+        /// Summary: If input has no errors, updates the referral and returns
+        ///          user to the detail page
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        /// <param name="id">The id of the referral being edited</param>
+        /// <param name="vm">The view model of the referral to save</param>
+        /// <returns></returns>
+        [HttpPost]
+        public IActionResult Edit(int id, ReferralCreateViewModel vm)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    // Get the current user's ID from the auth cookie claim
+                    var userID = User.FindFirstValue(ClaimTypes.NameIdentifier)
+                                 ?? string.Empty;
+
+                    var referral = new Referral
+                    {
+                        UserID = userID,
+                        ProviderID = vm.ProviderID,
+                        Title = vm.Title.Trim(),
+                        Description = vm.Description?.Trim() ?? string.Empty,
+                        Status = "Submitted",
+                        Priority = vm.Priority,
+                        ReferredGivenName = vm.ReferredGivenName.Trim(),
+                        ReferredFamilyName = vm.ReferredFamilyName.Trim(),
+                        ReferredEmail = vm.ReferredEmail?.Trim() ?? string.Empty,
+                        ReferredPhone = vm.ReferredPhone?.Trim() ?? string.Empty,
+                        PreferredContactMethod = vm.PreferredContactMethod ?? string.Empty,
+                        Considerations = vm.Considerations?.Trim() ?? string.Empty,
+                        IsVeteran = vm.IsVeteran,
+                        HasDisability = vm.HasDisability,
+                        IsSenior = vm.IsSenior
+                    };
+                    if (_referralManager.UpdateReferral(referral, id))
+                    {
+                        TempData["SuccessMessage"] = "Successfully updated referral";
+                        return RedirectToAction("Detail", new { id = id });
+                    }
+                    else
+                    {
+                        LoadProviders(vm);
+                        TempData["ErrorMessage"] = "Failed to save changes. Please try again later.";
+                        return View("~/Views/Pages/Referral/Edit.cshtml", vm);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ViewBag.Exception = ex;
+                    ViewBag.Controller = "Referral";
+                    ViewBag.Action = "MyReferrals";
+                    ViewBag.LinkText = "Return to Referral List";
+                    return RedirectToAction("Error");
+                }
+            }
+            else
+            {
+                LoadProviders(vm);
+                ViewBag.ReferralID = id;
+                return View("~/Views/Pages/Referral/Edit.cshtml", vm);
             }
         }
 

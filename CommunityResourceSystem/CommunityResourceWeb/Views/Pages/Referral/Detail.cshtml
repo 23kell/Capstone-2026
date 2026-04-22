@@ -11,12 +11,16 @@
    Last Updated By: Edward McKeown
    Last Updated:    03/27/2026
    What Was Changed: Added summary block.
+   Last Updated By: Celeste Brammer
+   Last Updated:    04/17/2026
+   What Was Changed: Added navigation to the edit page
    ============================================================================ *@
 @model CommunityResourceWeb.Models.ReferralDetailViewModel
 @{
     ViewData["Title"]      = $"Referral #{Model.Referral.ReferralID}";
     ViewData["ActivePage"] = "MyReferrals";
     var steps = new[] { "Submitted", "Assigned", "In Progress", "Resolved" };
+    int? referralId = ViewBag.ReferralID == null ? null : (int)ViewBag.ReferralID;
 }
 <style>
     .ref-detail-header { background:#4A90A4;color:#fff;padding:1rem 1.25rem .9rem;
@@ -164,6 +168,10 @@
 <div class="d-flex justify-content-center gap-3 mt-3 mb-2">
     <a asp-action="MyReferrals" asp-controller="Referral"
        class="btn btn-dark px-4">← Back to My Referrals</a>
+    <a asp-action="Edit" asp-controller="Referral" asp-route-id="@(referralId == null ? "" : referralId)"
+       class="btn btn-crs-primary px-4">
+        <i class="bi bi-pencil me-1"></i>Edit Referral
+    </a>
     <a asp-action="Create" asp-controller="Referral"
        class="btn btn-crs-primary px-4">
         <i class="bi bi-plus-circle me-1"></i>New Referral
