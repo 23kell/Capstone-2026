@@ -1,0 +1,169 @@
+﻿<!--
+    Creator:        Edward McKeown
+    Created:        04/12/2026
+    Summary:        App-wide rounded button style resource dictionary for the CRS WPF application.
+                    Defines a shared ControlTemplate (RoundedBtnTemplate) and seven named Button
+                    styles covering every button color used across the project. Merged into
+                    App.xaml alongside LightTheme.xaml so all pages can reference these styles
+                    with Style="{StaticResource BtnPrimary}" etc. without any per-page
+                    Page.Resources block.
+
+                    Styles defined:
+                      BtnPrimary  — steel blue  #4682B4  (Submit, Save, Create actions)
+                      BtnDanger   — red          #DC3545  (Deactivate, Delete actions)
+                      BtnSuccess  — green        #28A745  (Activate, Confirm actions)
+                      BtnNeutral  — dark navy    #2C3E50  (Back / close navigation)
+                      BtnMuted    — grey         #6C757D  (Cancel / dismiss actions)
+                      BtnTeal     — CRS teal     #4A90A4  (Edit, secondary brand actions)
+                      BtnWarning  — amber        #856404  (Clear Filters, no-results actions)
+
+                    All styles share RoundedBtnTemplate which uses Opacity triggers for
+                    hover (0.85) and pressed (0.70) states so the same template works for
+                    any background color without needing per-style hover color overrides.
+                    IsEnabled=False reduces Opacity to 0.45 to indicate the disabled state.
+
+    Last Updated By: Edward McKeown
+    Last Updated:    04/12/2026
+    What Was Changed: Initial Creation.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         SHARED CONTROL TEMPLATE
+         All button styles below reference this template via StaticResource.
+         CornerRadius="5" matches the CRS inner-banner standard.
+         FocusVisualStyle is nulled on every style so the default WPF dotted
+         focus rectangle does not appear over the rounded corners on keyboard focus.
+         ══════════════════════════════════════════════════════════════════════ -->
+    <ControlTemplate x:Key="RoundedBtnTemplate" TargetType="Button">
+        <Border x:Name="border"
+                Background="{TemplateBinding Background}"
+                CornerRadius="5">
+            <ContentPresenter HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Margin="{TemplateBinding Padding}"/>
+        </Border>
+        <ControlTemplate.Triggers>
+            <!-- Hover: lighten slightly -->
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="border" Property="Opacity" Value="0.85"/>
+            </Trigger>
+            <!-- Pressed: darken more -->
+            <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="border" Property="Opacity" Value="0.70"/>
+            </Trigger>
+            <!-- Disabled: washed out -->
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="border" Property="Opacity" Value="0.45"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         BtnPrimary — steel blue #4682B4
+         Use for: Submit, Save, Create, primary action buttons
+         ══════════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="BtnPrimary" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Background"       Value="#4682B4"/>
+        <Setter Property="Foreground"       Value="White"/>
+        <Setter Property="FontWeight"       Value="Bold"/>
+        <Setter Property="BorderThickness"  Value="0"/>
+        <Setter Property="Cursor"           Value="Hand"/>
+        <Setter Property="Padding"          Value="0"/>
+        <Setter Property="Template"         Value="{StaticResource RoundedBtnTemplate}"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         BtnDanger — red #DC3545
+         Use for: Deactivate, Delete, Lift Ban, destructive actions
+         ══════════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="BtnDanger" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Background"       Value="#DC3545"/>
+        <Setter Property="Foreground"       Value="White"/>
+        <Setter Property="FontWeight"       Value="Bold"/>
+        <Setter Property="BorderThickness"  Value="0"/>
+        <Setter Property="Cursor"           Value="Hand"/>
+        <Setter Property="Padding"          Value="0"/>
+        <Setter Property="Template"         Value="{StaticResource RoundedBtnTemplate}"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         BtnSuccess — green #28A745
+         Use for: Activate, Confirm, positive outcome actions
+         ══════════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="BtnSuccess" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Background"       Value="#28A745"/>
+        <Setter Property="Foreground"       Value="White"/>
+        <Setter Property="FontWeight"       Value="Bold"/>
+        <Setter Property="BorderThickness"  Value="0"/>
+        <Setter Property="Cursor"           Value="Hand"/>
+        <Setter Property="Padding"          Value="0"/>
+        <Setter Property="Template"         Value="{StaticResource RoundedBtnTemplate}"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         BtnNeutral — dark navy #2C3E50
+         Use for: Back, Close, navigation-only buttons
+         ══════════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="BtnNeutral" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Background"       Value="#2C3E50"/>
+        <Setter Property="Foreground"       Value="White"/>
+        <Setter Property="FontWeight"       Value="Bold"/>
+        <Setter Property="BorderThickness"  Value="0"/>
+        <Setter Property="Cursor"           Value="Hand"/>
+        <Setter Property="Padding"          Value="0"/>
+        <Setter Property="Template"         Value="{StaticResource RoundedBtnTemplate}"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         BtnMuted — grey #6C757D
+         Use for: Cancel, dismiss, low-emphasis secondary actions
+         ══════════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="BtnMuted" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Background"       Value="#6C757D"/>
+        <Setter Property="Foreground"       Value="White"/>
+        <Setter Property="FontWeight"       Value="Bold"/>
+        <Setter Property="BorderThickness"  Value="0"/>
+        <Setter Property="Cursor"           Value="Hand"/>
+        <Setter Property="Padding"          Value="0"/>
+        <Setter Property="Template"         Value="{StaticResource RoundedBtnTemplate}"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         BtnTeal — CRS brand teal #4A90A4
+         Use for: Edit, secondary brand actions, inline card buttons
+         Note: Do NOT use for primary footer Submit/Save — use BtnPrimary.
+         ══════════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="BtnTeal" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Background"       Value="#4A90A4"/>
+        <Setter Property="Foreground"       Value="White"/>
+        <Setter Property="FontWeight"       Value="Bold"/>
+        <Setter Property="BorderThickness"  Value="0"/>
+        <Setter Property="Cursor"           Value="Hand"/>
+        <Setter Property="Padding"          Value="0"/>
+        <Setter Property="Template"         Value="{StaticResource RoundedBtnTemplate}"/>
+    </Style>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         BtnWarning — amber #856404
+         Use for: Clear Filters, no-results state buttons
+         ══════════════════════════════════════════════════════════════════════ -->
+    <Style x:Key="BtnWarning" TargetType="Button">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Background"       Value="#856404"/>
+        <Setter Property="Foreground"       Value="White"/>
+        <Setter Property="FontWeight"       Value="Bold"/>
+        <Setter Property="BorderThickness"  Value="0"/>
+        <Setter Property="Cursor"           Value="Hand"/>
+        <Setter Property="Padding"          Value="0"/>
+        <Setter Property="Template"         Value="{StaticResource RoundedBtnTemplate}"/>
+    </Style>
+
+</ResourceDictionary>

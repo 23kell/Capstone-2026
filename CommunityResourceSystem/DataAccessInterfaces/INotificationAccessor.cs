@@ -10,7 +10,11 @@ namespace DataAccessInterfaces
     /// Last Updated By: Yahya Halim
     /// Last Updated: 03/17/2026
     /// What Was Changed: Enhanced for CRS-VT-48 - Added notification preferences, business announcements, and real-time alerts
+    /// Last Updated By: Edward McKeown
+    ///   Last Updated:    04/05/2026
+    ///   What Was Changed: Added InsertApplicationDecisionNotification for CRS-SYS-110.
     /// </summary>
+
     public interface INotificationAccessor
     {
         #region Existing Methods
@@ -163,12 +167,6 @@ namespace DataAccessInterfaces
         /// <returns>The notification ID if successful, null otherwise</returns>
         string? InsertNotification(Notification notification);
 
-        
-
-        
-
-        
-
         /// <summary>
         /// Creator: Yahya Halim
         /// Created: 03/17/2026
@@ -266,6 +264,27 @@ namespace DataAccessInterfaces
         /// <param name="preferences">The notification preferences to update</param>
         /// <returns>Number of rows affected</returns>
         int UpdateUserNotificationPreferences(NotificationPreferences preferences);
+
+        /// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/29/2026
+        /// Summary:            Inserts a notification directly for a given UserID
+        ///                     with the supplied title, message, and type.
+        ///                     Used by CRS-SYS-110 to notify applicants of
+        ///                     approval or denial decisions.
+        ///                     Calls: sp_insert_application_decision_notification
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/29/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        /// <param name="userID">The applicant's UserID</param>
+        /// <param name="title">Short notification title</param>
+        /// <param name="message">Full notification message body</param>
+        /// <param name="type">Notification type   ApplicationApproved or ApplicationDenied</param>
+        /// <returns>1 on success, 0 on failure</returns>
+        int InsertApplicationDecisionNotification(string userID, string title,
+                                                  string message, string type);
+
 
     }
 }

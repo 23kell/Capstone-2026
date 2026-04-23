@@ -1,0 +1,58 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/05/2026
+    Summary:        Razor view shown after a successful donation request
+                    submission (UC-GRP-39). Displays a summary of the new
+                    request and a link back to the home page.
+    Last Updated By: Edward McKeown
+    Last Updated:   04/05/2026
+    What Was Changed: Initial Creation
+*@
+@model CommunityResourceWeb.Models.DonationRequestConfirmationViewModel
+
+@{
+    ViewData["Title"] = "Request Submitted";
+}
+
+<div class="page-header mb-4">
+    <h2 class="page-title">Donation Request Submitted</h2>
+</div>
+
+<div class="alert alert-success" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    Your donation request has been submitted successfully.
+</div>
+
+<div class="card mb-4">
+    <div class="card-header fw-semibold">Request Summary</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Request ID</dt>
+            <dd class="col-sm-8">@Model.DonationRequestID</dd>
+
+            <dt class="col-sm-4">Pickup Address</dt>
+            <dd class="col-sm-8">
+                @Model.StreetAddress, @Model.City, @Model.State @Model.ZipCode
+            </dd>
+
+            <dt class="col-sm-4">Items Requested</dt>
+            <dd class="col-sm-8">@Model.LineItemCount item(s)</dd>
+
+            <dt class="col-sm-4">Status</dt>
+            <dd class="col-sm-8">
+                <span class="badge bg-warning text-dark">Pending</span>
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-controller="DonationRequest" asp-action="Create"
+       class="btn btn-primary">
+        Submit Another Request
+    </a>
+    <a asp-controller="Home" asp-action="Index"
+       class="btn btn-outline-secondary">
+        Return to Home
+    </a>
+</div>

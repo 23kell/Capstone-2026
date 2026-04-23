@@ -1,0 +1,249 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/19/2026
+    Summary:        Admin "Create Ticket on Behalf of a User" form (CRS-SYS-40 admin path).
+                    Two-phase single-page workflow:
+                      Phase 1: admin types a name or email and clicks Search.
+                               Results render in a table below with a Select button.
+                      Phase 2: admin clicks Select on a row. The target user card
+                               appears and the Subject / Description fields become
+                               available.
+                    The form distinguishes the two POST steps via a hidden
+                    "formAction" value (search vs submit) read by the controller.
+                    Path: Views/Pages/SupportTicket/CreateOnBehalf.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   04/19/2026
+    What Was Changed: Replaced the raw UserID text input with a user search
+                      workflow (matches the CreateOrEditProviderRestriction
+                      pattern used elsewhere in the project).
+*@
+@model CommunityResourceWeb.Models.SupportTicketCreateOnBehalfViewModel
+
+@{
+    ViewData["Title"] = "Create Ticket on Behalf of User";
+    ViewData["ActivePage"] = "SupportTickets";
+}
+
+<div class="crs-page-header">
+    <h1 class="crs-page-title">
+        <i class="bi bi-person-plus me-2" style="color: var(--crs-primary);"></i>
+        Create Ticket on Behalf of a User
+    </h1>
+    <p class="crs-page-subtitle">
+        Record a support request from a user who reported it through a different channel.
+    </p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"
+             role="alert"></div>
+
+        @* =====================================================================
+           PHASE 1 — User search form
+           Always visible. Even after a user is picked, the admin can run another
+           search if they picked the wrong person — a new search clears the pick.
+           ==================================================================== *@
+        <div class="content-card mb-3">
+            <h2 class="h6 text-muted mb-2">
+                <span class="badge bg-secondary me-2">Step 1</span>
+                Find the user this ticket is for
+            </h2>
+
+            <form asp-controller="SupportTicket" asp-action="CreateOnBehalf"
+                  method="post" class="mb-0">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="formAction" value="search" />
+
+                @* Preserve any picked user across a re-search POST so the hidden
+                   state is consistent if the admin hits back. *@
+                <input type="hidden" asp-for="TargetUserID" />
+                <input type="hidden" asp-for="TargetUserFullName" />
+                <input type="hidden" asp-for="TargetUserEmail" />
+
+                <div class="row g-2 align-items-end">
+                    <div class="col">
+                        <label asp-for="SearchQuery" class="form-label fw-semibold mb-1">
+                            Search by name or email
+                        </label>
+                        <input asp-for="SearchQuery"
+                               class="form-control"
+                               placeholder="e.g. Jane Doe, jane@example.com"
+                               autofocus />
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-crs-primary">
+                            <i class="bi bi-search me-1"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            @* Results table — only when a search has been submitted. *@
+            @if (Model.SearchSubmitted)
+            {
+                <hr class="my-3" />
+
+                @if (!Model.HasSearchResults)
+                {
+                    <p class="text-muted small mb-0">
+                        <i class="bi bi-info-circle me-1"></i>
+                        No users matched "@Model.SearchQuery". Try a different name or email.
+                    </p>
+                }
+                else
+                {
+                    <p class="text-muted small mb-2">
+                        Showing @Model.SearchResults.Count match@(Model.SearchResults.Count == 1 ? "" : "es")
+                        for "<strong>@Model.SearchQuery</strong>". Click <strong>Select</strong>
+                        next to the right user.
+                    </p>
+
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th class="text-end"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var row in Model.SearchResults)
+                                {
+                                    <tr class="@(row.UserID == Model.TargetUserID ? "table-info" : "")">
+                                        <td class="fw-semibold">@row.FullName</td>
+                                        <td>@row.Email</td>
+                                        <td><span class="@row.ActiveBadgeClass">@row.ActiveLabel</span></td>
+                                        <td class="text-end">
+                                            @* One tiny per-row form — posts the selected UserID back
+                                               with formAction=search so the page re-renders with this
+                                               user highlighted, TargetUserID filled, and the Subject
+                                               / Description card revealed below. *@
+                                            <form asp-controller="SupportTicket" asp-action="CreateOnBehalf"
+                                                  method="post" class="d-inline m-0">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="formAction" value="search" />
+                                                <input type="hidden" name="SearchQuery" value="@Model.SearchQuery" />
+                                                <input type="hidden" name="TargetUserID" value="@row.UserID" />
+                                                <input type="hidden" name="TargetUserFullName" value="@row.FullName" />
+                                                <input type="hidden" name="TargetUserEmail" value="@row.Email" />
+                                                <button type="submit"
+                                                        class="btn btn-sm @(row.UserID == Model.TargetUserID ? "btn-success" : "btn-outline-primary")">
+                                                    @if (row.UserID == Model.TargetUserID)
+                                                    {
+                                                        <i class="bi bi-check2 me-1"></i>
+                                        
+                                                        @: Selected
+                                                    }
+                                                    else
+                                                    {
+                                                        @: Select
+                                                    }
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            }
+        </div>
+
+        @* =====================================================================
+           PHASE 2 — Selected user card + ticket submit form
+           Only visible once a user has been picked.
+           ==================================================================== *@
+        @if (Model.HasSelectedUser)
+        {
+            <div class="content-card mb-3"
+                 style="border-left: 4px solid var(--crs-primary);">
+                <div class="d-flex align-items-start gap-3 flex-wrap">
+                    <div class="flex-shrink-0">
+                        <i class="bi bi-person-check-fill"
+                           style="font-size:2rem; color: var(--crs-primary);"></i>
+                    </div>
+                    <div class="flex-grow-1" style="min-width:220px;">
+                        <div class="text-muted small text-uppercase mb-1">
+                            Selected user
+                        </div>
+                        <div class="fw-bold">@Model.TargetUserFullName</div>
+                        <div class="text-muted small">@Model.TargetUserEmail</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2 class="h6 text-muted mb-3">
+                    <span class="badge bg-secondary me-2">Step 2</span>
+                    Describe the issue
+                </h2>
+
+                <form asp-controller="SupportTicket" asp-action="CreateOnBehalf"
+                      method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="formAction" value="submit" />
+
+                    @* Carry forward the selected-user state + the last search
+                       query so the results table re-renders on validation failure. *@
+                    <input type="hidden" asp-for="SearchQuery" />
+                    <input type="hidden" name="SearchSubmitted" value="true" />
+                    <input type="hidden" asp-for="TargetUserID" />
+                    <input type="hidden" asp-for="TargetUserFullName" />
+                    <input type="hidden" asp-for="TargetUserEmail" />
+
+                    <div class="mb-3">
+                        <label asp-for="TicketSubject" class="form-label fw-semibold">
+                            Subject <span class="text-danger">*</span>
+                        </label>
+                        <input asp-for="TicketSubject"
+                               class="form-control"
+                               maxlength="255"
+                               placeholder="Short summary of the issue" />
+                        <span asp-validation-for="TicketSubject"
+                              class="text-danger small"></span>
+                        <div class="form-text">Up to 255 characters.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="TicketDescription" class="form-label fw-semibold">
+                            Description <span class="text-danger">*</span>
+                        </label>
+                        <textarea asp-for="TicketDescription"
+                                  class="form-control"
+                                  rows="8"
+                                  placeholder="Describe what the user reported, including any error messages, steps to reproduce, and how the user contacted support."></textarea>
+                        <span asp-validation-for="TicketDescription"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="alert alert-info small mb-3">
+                        <i class="bi bi-info-circle me-1"></i>
+                        The ticket will be created with status <strong>Open</strong>.
+                        You can update its status, assign a reviewer, or close it from
+                        the ticket detail page after submission.
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                        <a asp-controller="SupportTicket" asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-crs-primary">
+                            <i class="bi bi-send me-1"></i> Create Ticket
+                        </button>
+                    </div>
+                </form>
+            </div>
+        }
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

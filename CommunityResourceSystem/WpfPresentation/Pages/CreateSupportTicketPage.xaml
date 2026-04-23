@@ -1,0 +1,219 @@
+﻿<!--
+    <summary>
+    Creator:        Edward McKeown
+    Created:        04/19/2026
+    Summary:        WPF page for CRS-SYS-40 — Create Support Ticket. Used by both
+                    self-service (any authenticated user) and admin-on-behalf-of
+                    flows. The "Select User" section is only shown when the signed-in
+                    user is an Admin or Moderator (handled in code-behind via
+                    UserVM.Roles); regular users submit tickets against their
+                    own UserID and never see that section.
+                    Path: WpfPresentation/Pages/CreateSupportTicketPage.xaml
+    Last Updated By: Edward McKeown
+    Last Updated:   04/19/2026
+    What Was Changed: Replaced raw UserID text box with search box + results
+                      ListBox + selected-user card pattern (matches
+                      CreateOrEditProviderRestriction). Admins now type a name
+                      or email to find the user rather than pasting a GUID.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.CreateSupportTicketPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="Submit Support Ticket"
+      Background="White">
+
+    <Page.Resources>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+        <Style x:Key="FieldHint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="#888888"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock x:Name="txtPageTitle"
+                       Text="Submit Support Ticket"
+                       FontSize="20" FontWeight="Bold" Foreground="White"/>
+        </Border>
+
+        <!-- Content -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel MaxWidth="700" HorizontalAlignment="Left">
+
+                    <!-- Subtitle -->
+                    <TextBlock x:Name="txtSubtitle"
+                               Text="Tell us what's going on and our team will follow up."
+                               FontSize="13" Foreground="#555555"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,16"/>
+
+                    <!-- ============================================================
+                         Admin-only: User search block. Regular users never see this.
+                         Sub-sections stacked:
+                           1. Search row (TextBox + Search + Clear)
+                           2. Results ListBox (shown when matches exist)
+                           3. "No matches" hint (shown on zero-result searches)
+                           4. Selected user card (shown after a pick)
+                         ============================================================ -->
+                    <StackPanel x:Name="pnlTargetUser" Visibility="Collapsed">
+                        <TextBlock Text="Select User *" Style="{StaticResource FieldLabel}"/>
+
+                        <!-- Search row -->
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="txtUserSearch"
+                                     Grid.Column="0"
+                                     Height="28"
+                                     VerticalContentAlignment="Center"
+                                     Padding="6,0"
+                                     KeyDown="txtUserSearch_KeyDown"/>
+                            <Button x:Name="btnUserSearch"
+                                    Grid.Column="1"
+                                    Content="Search"
+                                    MinWidth="80" Height="28" Margin="6,0,0,0"
+                                    Style="{StaticResource BtnPrimary}"
+                                    Click="btnUserSearch_Click"/>
+                            <Button x:Name="btnClearSelectedUser"
+                                    Grid.Column="2"
+                                    Content="Clear"
+                                    MinWidth="60" Height="28" Margin="6,0,0,0"
+                                    Style="{StaticResource BtnMuted}"
+                                    Visibility="Collapsed"
+                                    Click="btnClearSelectedUser_Click"/>
+                        </Grid>
+                        <TextBlock Style="{StaticResource FieldHint}"
+                                   Text="Type a name or email, then press Enter or click Search."
+                                   Margin="0,0,0,6"/>
+
+                        <!-- Results list -->
+                        <ListBox x:Name="lbxUserResults"
+                                 MaxHeight="140"
+                                 Margin="0,0,0,8"
+                                 BorderBrush="#CCCCCC" BorderThickness="1"
+                                 Visibility="Collapsed"
+                                 SelectionChanged="lbxUserResults_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="4,3">
+                                        <TextBlock FontWeight="SemiBold" FontSize="12">
+                                            <Run Text="{Binding GivenName}"/>
+                                            <Run Text=" "/>
+                                            <Run Text="{Binding FamilyName}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Email}"
+                                                   FontSize="11" Foreground="#555555"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <!-- No-matches hint -->
+                        <TextBlock x:Name="txtNoUserResults"
+                                   Text="No matching users found."
+                                   FontSize="11" Foreground="#C0392B"
+                                   Margin="0,0,0,8"
+                                   Visibility="Collapsed"/>
+
+                        <!-- Selected user card -->
+                        <Border x:Name="pnlSelectedUser"
+                                BorderBrush="#4A90A4" BorderThickness="1"
+                                CornerRadius="4" Background="#F0F8FF"
+                                Padding="10,8" Margin="0,0,0,12"
+                                Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock FontSize="11" Foreground="#555555"
+                                           Text="Selected user:"/>
+                                <TextBlock x:Name="txtSelectedUserName"
+                                           FontSize="13" FontWeight="SemiBold"
+                                           Margin="0,2,0,0"/>
+                                <TextBlock x:Name="txtSelectedUserEmail"
+                                           FontSize="11" Foreground="#555555"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Subject -->
+                    <TextBlock Text="Subject *" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="txtSubject"
+                             Height="28" MaxLength="255"
+                             VerticalContentAlignment="Center"
+                             Padding="6,0"/>
+                    <TextBlock Style="{StaticResource FieldHint}"
+                               Text="Up to 255 characters. Be specific so the team can help quickly."
+                               TextWrapping="Wrap"
+                               Margin="0,3,0,12"/>
+
+                    <!-- Description -->
+                    <TextBlock Text="Description *" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="txtDescription"
+                             Height="160"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             Padding="6"/>
+                    <TextBlock Style="{StaticResource FieldHint}"
+                               Text="Describe what happened, what you expected, and any error messages you saw."
+                               TextWrapping="Wrap"/>
+
+                    <!-- Error feedback -->
+                    <Border x:Name="pnlError"
+                            Background="#FDECEA" BorderBrush="#C0392B"
+                            BorderThickness="1" CornerRadius="4"
+                            Padding="12,8" Margin="0,12,0,0"
+                            Visibility="Collapsed">
+                        <TextBlock x:Name="txtError"
+                                   Foreground="#C0392B" FontSize="12"
+                                   TextWrapping="Wrap"/>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnSubmit"
+                        Content="Submit Ticket"
+                        MinWidth="120" Height="32" Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        Click="btnSubmit_Click"/>
+                <Button x:Name="btnCancel"
+                        Content="Cancel"
+                        Width="90" Height="32"
+                        Style="{StaticResource BtnMuted}"
+                        Click="btnCancel_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

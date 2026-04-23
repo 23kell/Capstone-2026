@@ -9,6 +9,7 @@
 
 using DataDomain;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 
 namespace CommunityResourceWeb.Models
 {
@@ -142,11 +143,12 @@ namespace CommunityResourceWeb.Models
             ReferredFullName =
                 $"{r.ReferredGivenName} {r.ReferredFamilyName}".Trim();
 
-            StatusCssClass = r.Status switch
+            StatusCssClass = ReferralStatusHelper.NormalizeStatus(r.Status) switch
             {
                 "Assigned" => "badge-status-assigned",
-                "In Progress" => "badge-status-inprogress",
+                "InProgress" => "badge-status-inprogress",
                 "Resolved" => "badge-status-resolved",
+                "Closed" => "badge-status-closed",
                 _ => "badge-status-submitted"
             };
 
@@ -189,15 +191,55 @@ namespace CommunityResourceWeb.Models
         {
             Referral = referral;
             ProviderName = providerName;
-            StatusStep = referral.Status switch
+            StatusStep = ReferralStatusHelper.NormalizeStatus(referral.Status) switch
             {
                 "Assigned" => 2,
-                "In Progress" => 3,
+                "InProgress" => 3,
                 "Resolved" => 4,
-                _ => 1
+                "Closed" => 0,   // terminal — no step on the four-step bar lights up
+                _ => 1    // Submitted (or unknown — default to first step)
+            };
+        }
+    }
+
+    /// <summary>
+    /// Creator: Edward McKeown
+    /// Created: 04/19/2026
+    /// Summary: Web-layer helper for normalizing Referral.Status strings into
+    ///          their canonical PascalCase form. Mirrors the NormalizeStatus
+    ///          method on the WPF ReferralDetailPage / ReferralListPage so
+    ///          the web and desktop layers agree on what "InProgress",
+    ///          "In Progress", "in progress", and "IN PROGRESS" should map
+    ///          to. Sits in this file (rather than a separate Helpers folder)
+    ///          because it's only used by the Referral ViewModels — if a
+    ///          third file ever needs it, hoist it to its own file then.
+    ///
+    ///          Canonical forms returned:
+    ///            "Submitted" | "Assigned" | "InProgress" | "Resolved" | "Closed"
+    ///
+    ///          Closed is a distinct terminal state from Resolved (referrals
+    ///          that left the lifecycle without resolution). Unknown values
+    ///          are returned trimmed but otherwise unchanged.
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 04/19/2026
+    /// What Was Changed: Initial Creation.
+    /// </summary>
+    internal static class ReferralStatusHelper
+    {
+        public static string NormalizeStatus(string status)
+        {
+            if (string.IsNullOrWhiteSpace(status)) return string.Empty;
+            string collapsed = new string(
+                status.Where(c => !char.IsWhiteSpace(c)).ToArray()).ToLowerInvariant();
+            return collapsed switch
+            {
+                "submitted" => "Submitted",
+                "assigned" => "Assigned",
+                "inprogress" => "InProgress",
+                "resolved" => "Resolved",
+                "closed" => "Closed",
+                _ => status.Trim()
             };
         }
     }
 }
-
-

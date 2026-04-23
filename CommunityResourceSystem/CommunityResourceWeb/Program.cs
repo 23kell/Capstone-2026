@@ -15,6 +15,7 @@
 using LogicLayer;
 using LogicLayerInterfaces;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.Extensions.Configuration;
 
 namespace CommunityResourceWeb
 {
@@ -93,6 +94,13 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IDonationRequestManager, DonationRequestManager>();
             builder.Services.AddScoped<ISectionUserRecordManager, SectionUserRecordManager>();
             builder.Services.AddScoped<IProviderRestrictionManager, ProviderRestrictionManager>();
+            builder.Services.AddScoped<IServiceReferralCaseManager, ServiceReferralCaseManager>();
+            builder.Services.AddScoped<IServiceProviderApplicationManager, ServiceProviderApplicationManager>();
+            builder.Services.AddScoped<ISupportTicketManager, SupportTicketManager>();
+            builder.Services.AddScoped<IRestrictedUserManager, BanManager>();
+            builder.Services.AddScoped<IPasswordResetTokenManager>(sp =>
+                new PasswordResetTokenManager(sp.GetRequiredService<IConfiguration>()));
+            builder.Services.AddScoped<ICoordinatorGroupManager, CoordinatorGroupManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();

@@ -1,0 +1,209 @@
+﻿<!--
+    <summary>
+    Creator:        Edward McKeown
+    Created:        03/29/2026
+    Summary:        XAML page for CRS-SYS-105 — View Service Provider Application Details
+                    and CRS-SYS-106 — Approve or Deny a Service Provider Application.
+                    Admin-only page. Displays all submitted fields from a single application
+                    and provides Approve and Deny buttons with an optional notes field.
+                    Approve and Deny buttons are hidden if the application is already reviewed.
+    Last Updated By: Edward McKeown
+    Last Updated:   03/29/2026
+    What Was Changed: Initial Creation.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.ProviderApplicationDetailPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="Review Provider Application"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="65"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <Grid>
+                <TextBlock Text="Review Service Provider Application"
+                           FontSize="20" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="&lt;-- Back to Application List"
+                           HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                           Foreground="White" FontSize="12"
+                           TextDecorations="Underline" Cursor="Hand"
+                           MouseLeftButtonDown="txtBackLink_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Application Details -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC"
+                BorderThickness="1" Margin="10,10,10,0" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+
+                    <!-- Status Banner -->
+                    <Border x:Name="bdrStatusBanner" Background="#D1ECF1"
+                            BorderBrush="#BEE5EB" BorderThickness="1"
+                            Padding="12,8" Margin="0,0,0,15" CornerRadius="4">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Status: " FontWeight="Bold"
+                                       Foreground="#0C5460" FontSize="13"/>
+                            <TextBlock x:Name="txtStatusBadge" Text="Pending"
+                                       FontWeight="Bold" Foreground="#0C5460" FontSize="13"/>
+                            <TextBlock x:Name="txtReviewedInfo" Text=""
+                                       Foreground="#0C5460" FontSize="12" Margin="20,0,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Organization Info -->
+                    <TextBlock Text="Organization Information"
+                               FontSize="14" FontWeight="Bold"
+                               Foreground="#2C3E50" Margin="0,0,0,10"/>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="Organization Name:" FontWeight="Bold"
+                                   Foreground="#4A90A4" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtOrgName" Grid.Row="0" Grid.Column="1"
+                                   Text="" FontSize="13" Margin="0,0,0,8"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Row="0" Grid.Column="2"
+                                   Text="Service Type:" FontWeight="Bold"
+                                   Foreground="#4A90A4" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtServiceType" Grid.Row="0" Grid.Column="3"
+                                   Text="" FontSize="13" Margin="0,0,0,8"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                   Text="Contact Name:" FontWeight="Bold"
+                                   Foreground="#4A90A4" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtContactName" Grid.Row="1" Grid.Column="1"
+                                   Text="" FontSize="13" Margin="0,0,0,8"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="2"
+                                   Text="Email:" FontWeight="Bold"
+                                   Foreground="#4A90A4" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtEmail" Grid.Row="1" Grid.Column="3"
+                                   Text="" FontSize="13" Margin="0,0,0,8"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0"
+                                   Text="Phone Number:" FontWeight="Bold"
+                                   Foreground="#4A90A4" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtPhone" Grid.Row="2" Grid.Column="1"
+                                   Text="" FontSize="13" Margin="0,0,0,8"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="2"
+                                   Text="Website:" FontWeight="Bold"
+                                   Foreground="#4A90A4" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtWebsite" Grid.Row="2" Grid.Column="3"
+                                   Text="" FontSize="13" Margin="0,0,0,8"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- Location -->
+                    <TextBlock Text="Location"
+                               FontSize="14" FontWeight="Bold"
+                               Foreground="#2C3E50" Margin="0,10,0,8"/>
+                    <TextBlock x:Name="txtLocation" Text=""
+                               FontSize="13" Margin="0,0,0,10"/>
+
+                    <!-- Operating Hours -->
+                    <TextBlock Text="Operating Hours"
+                               FontSize="14" FontWeight="Bold"
+                               Foreground="#2C3E50" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="txtOperatingHours" Text="Not provided"
+                               FontSize="13" Foreground="#666666" Margin="0,0,0,10"/>
+
+                    <!-- Description -->
+                    <TextBlock Text="Description of Services"
+                               FontSize="14" FontWeight="Bold"
+                               Foreground="#2C3E50" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="txtDescription" Text="Not provided"
+                               FontSize="13" Foreground="#666666"
+                               TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                    <!-- Submission Info -->
+                    <TextBlock x:Name="txtSubmittedAt"
+                               Text="" FontSize="11"
+                               Foreground="#999999" FontStyle="Italic"
+                               Margin="0,5,0,0"/>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Review Notes (only shown for Pending applications) -->
+        <Border x:Name="bdrReviewPanel" Grid.Row="2"
+                Background="#F5F5F5" BorderBrush="#CCCCCC"
+                BorderThickness="1" Margin="10,5,10,0" Padding="15,10">
+            <StackPanel>
+                <TextBlock Text="Admin Notes (optional — visible to applicant on denial)"
+                           FontWeight="Bold" FontSize="12"
+                           Foreground="#2C3E50" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtReviewNotes"
+                         Height="55" TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         Padding="5"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Action Buttons -->
+        <Border Grid.Row="3" Background="#F5F5F5"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Padding="15,10">
+            <Grid>
+                <StatusBar HorizontalAlignment="Left" VerticalAlignment="Center"
+                           Background="Transparent">
+                    <StatusBarItem>
+                        <TextBlock x:Name="txtStatusMessage"
+                                   Text="" FontSize="11" Foreground="#555555"/>
+                    </StatusBarItem>
+                </StatusBar>
+
+                <StackPanel x:Name="pnlActionButtons"
+                            Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnApprove" Content="✓ Approve"
+                            Width="120" Height="35" Margin="5"
+                            Background="#28A745" Foreground="White"
+                            FontWeight="Bold" Click="btnApprove_Click"/>
+                    <Button x:Name="btnDeny" Content="✗ Deny"
+                            Width="120" Height="35" Margin="5"
+                            Background="#DC3545" Foreground="White"
+                            FontWeight="Bold" Click="btnDeny_Click"/>
+                    <Button x:Name="btnBack" Content="Back to List"
+                            Width="110" Height="35" Margin="5"
+                            Background="White" Foreground="#4682B4"
+                            BorderBrush="#4682B4" BorderThickness="1"
+                            Click="btnBack_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+    </Grid>
+</Page>

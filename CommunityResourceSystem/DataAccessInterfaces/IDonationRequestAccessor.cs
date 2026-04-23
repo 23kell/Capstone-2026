@@ -15,7 +15,11 @@ namespace DataAccessInterfaces
     /// Last Updated By: Cooper Wilson
     /// Last Updated: 03/05/2026
     /// What Was Changed: Added methods for deactivating and viewing donation requests
+    /// Last Updated By: Edward McKeown
+    ///   Last Updated:    04/05/2026
+    ///   What Was Changed: Added InsertPickupDeliveryDetail for UC-GRP-39 fix.
     /// </summary>
+
     public interface IDonationRequestAccessor
     {
         /// <summary>
@@ -178,6 +182,20 @@ namespace DataAccessInterfaces
         /// <param name="donationRequestID">The ID of the donation request to expire</param>
         /// <returns>1 if updated, 0 if not found or not eligible</returns>
         int UpdateDonationRequestToExpired(int donationRequestID);
+		
+		/// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/05/2026
+        /// Summary: Inserts a new PickupDeliveryDetail record and returns the
+        ///          auto-generated PickupDeliveryDetailID. Must be called before
+        ///          InsertDonationRequest so the caller has a valid FK value.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        int InsertPickupDeliveryDetail(string userID, string streetAddress, string city,
+            string state, string zipCode, string specialInstruction);
+
     }
 }
 

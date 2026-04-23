@@ -174,5 +174,22 @@ namespace DataAccessFakes
                 .OrderByDescending(r => r.ReferralID)
                 .ToList();
         }
+
+        /// <summary>
+        /// Creator:    Edward McKeown
+        /// Created:    04/19/2026
+        /// Summary:    Mocks retrieving every referral in the database,
+        ///             newest first. Used by CRS-SYS-55 tests for the
+        ///             Source Referral linking dropdown on Create Case.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public List<Referral> SelectAllReferrals()
+        {
+            return _referrals
+                .OrderByDescending(r => r.ReferralID)
+                .ToList();
+        }
     }
 }

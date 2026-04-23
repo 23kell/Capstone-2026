@@ -924,5 +924,49 @@ namespace DataAccessLayer
 
             return NotificationType.TransactionUpdate;
         }
+		
+		/// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/29/2026
+        /// Summary:            Inserts an application decision notification for
+        ///                     the specified UserID.
+        ///                     Calls: sp_insert_application_decision_notification
+        ///                     CRS-SYS-110   Notify Applicant of Application Decision.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/29/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        public int InsertApplicationDecisionNotification(string userID, string title,
+                                                         string message, string type)
+        {
+            int rows = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand(
+                "sp_insert_application_decision_notification", conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@UserID", userID);
+            cmd.Parameters.AddWithValue("@Title", title);
+            cmd.Parameters.AddWithValue("@Message", message);
+            cmd.Parameters.AddWithValue("@Type", type);
+
+            try
+            {
+                conn.Open();
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
+        }
+
     }
 }

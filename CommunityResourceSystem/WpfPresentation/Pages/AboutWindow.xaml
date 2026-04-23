@@ -193,23 +193,26 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- Mohmed Ahmed -->
-                            <Border Margin="10" Padding="10" Background="White" 
-                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
-                                <StackPanel HorizontalAlignment="Center">
-                                    <Border Width="100" Height="100" CornerRadius="50" 
-                                            BorderBrush="#CCCCCC" BorderThickness="2" 
-                                            Background="#E0E0E0" Margin="0,0,0,8">
-                                        <TextBlock Text="MA" FontSize="28" FontWeight="Bold" 
-                                                   Foreground="#888888" 
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Text="Mohmed Ahmed" FontWeight="Bold" 
-                                               HorizontalAlignment="Center" FontSize="13"/>
-                                    <TextBlock Text="Developer" Foreground="#666666" 
-                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
-                                </StackPanel>
-                            </Border>
+							<!-- Mohmed Ahmed -->
+							<Border Margin="10" Padding="10" Background="White" 
+									BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+								<StackPanel HorizontalAlignment="Center">
+									<Border Width="110" Height="110" CornerRadius="55" 
+											BorderBrush="#CCCCCC" BorderThickness="3" 
+											Background="#E0E0E0" Margin="0,0,0,10">
+										<Border.Clip>
+											<EllipseGeometry Center="55,55" RadiusX="52" RadiusY="52"/>
+										</Border.Clip>
+										<Image Source="/Images/headshots/MohmedAhmed.jpg"
+										   Width="110" Stretch="UniformToFill"
+										   Canvas.Top="-15"/>
+									</Border>
+									<TextBlock Text="Mohmed Ahmed" FontWeight="Bold" 
+											   HorizontalAlignment="Center" FontSize="13"/>
+									<TextBlock Text="Developer" Foreground="#666666" 
+											   FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+								</StackPanel>
+							</Border>
 
                             <!-- Celeste Brammer -->
                             <Border Margin="10" Padding="10" Background="White" 
@@ -320,7 +323,7 @@
                                     BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
                                 <StackPanel HorizontalAlignment="Center">
                                     <Border Width="110" Height="110" 
-                                        BorderBrush="#FFC107" BorderThickness="3" 
+                                        BorderBrush="#CCCCCC" BorderThickness="3" 
                                         CornerRadius="55" Margin="0,0,0,10">
                                         <Border.Clip>
                                             <EllipseGeometry Center="55,55" RadiusX="52" RadiusY="52"/>
@@ -365,24 +368,6 @@
                                     </Border>
                                     <TextBlock Text="Developer" Foreground="#666666" 
                                         FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
-                                </StackPanel>
-                            </Border>
-
-                            <!-- Asle Hagen -->
-                            <Border Margin="10" Padding="10" Background="White" 
-                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
-                                <StackPanel HorizontalAlignment="Center">
-                                    <Border Width="100" Height="100" CornerRadius="50" 
-                                            BorderBrush="#CCCCCC" BorderThickness="2" 
-                                            Background="#E0E0E0" Margin="0,0,0,8">
-                                        <TextBlock Text="AH" FontSize="28" FontWeight="Bold" 
-                                                   Foreground="#888888" 
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Text="Asle Hagen" FontWeight="Bold" 
-                                               HorizontalAlignment="Center" FontSize="13"/>
-                                    <TextBlock Text="Developer" Foreground="#666666" 
-                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
 
@@ -453,24 +438,25 @@
                                         FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
-
-                            <!-- Luke Hackman -->
+							
+							<!-- Lawson Brandenburg -->
                             <Border Margin="10" Padding="10" Background="White" 
                                     BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
                                 <StackPanel HorizontalAlignment="Center">
                                     <Border Width="100" Height="100" CornerRadius="50" 
                                             BorderBrush="#CCCCCC" BorderThickness="2" 
                                             Background="#E0E0E0" Margin="0,0,0,8">
-                                        <TextBlock Text="LH" FontSize="28" FontWeight="Bold" 
+                                        <TextBlock Text="LB" FontSize="28" FontWeight="Bold" 
                                                    Foreground="#888888" 
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
-                                    <TextBlock Text="Luke Hackman" FontWeight="Bold" 
-                                               HorizontalAlignment="Center" FontSize="13"/>
+                                    <TextBlock Text="Lawson Brandenburg" FontWeight="Bold" 
+                                               HorizontalAlignment="Center" FontSize="13" TextWrapping="Wrap" TextAlignment="Center"/>
                                     <TextBlock Text="Developer" Foreground="#666666" 
                                                FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
+
 
                             <!-- Mouftaou Orou Dramani -->
                             <Border Margin="10" Padding="10" Background="White" 
@@ -489,75 +475,7 @@
                                                FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
-
-                            <!-- Ethan Thompson -->
-                            <Border Margin="10" Padding="10" Background="White" 
-                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
-                                <StackPanel HorizontalAlignment="Center">
-                                    <Border Width="100" Height="100" CornerRadius="50" 
-                                            BorderBrush="#CCCCCC" BorderThickness="2" 
-                                            Background="#E0E0E0" Margin="0,0,0,8">
-                                        <TextBlock Text="ET" FontSize="28" FontWeight="Bold" 
-                                                   Foreground="#888888" 
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Text="Ethan Thompson" FontWeight="Bold" 
-                                               HorizontalAlignment="Center" FontSize="13"/>
-                                    <TextBlock Text="Developer" Foreground="#666666" 
-                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
-                                </StackPanel>
-                            </Border>
-                        </WrapPanel>
-                    </StackPanel>
-                </Border>
-
-                <!-- ==================== GROUP 5 ==================== -->
-                <Border Background="#FBE9E7" BorderBrush="#E64A19" BorderThickness="2" 
-                        CornerRadius="8" Padding="15" Margin="0,0,0,20">
-                    <StackPanel>
-                        <TextBlock Text="Scrum Group 5" FontSize="16" FontWeight="Bold" 
-                                   Foreground="#BF360C" HorizontalAlignment="Center" Margin="0,0,0,15"/>
-                        <WrapPanel HorizontalAlignment="Center">
-                            <!-- Robert Biggart - Scrum Leader -->
-                            <Border Margin="10" Padding="10" Background="White" 
-                                    BorderBrush="#E64A19" BorderThickness="2" CornerRadius="8" Width="160">
-                                <StackPanel HorizontalAlignment="Center">
-                                    <Border Width="100" Height="100" CornerRadius="50" 
-                                            BorderBrush="#E64A19" BorderThickness="2" 
-                                            Background="#E0E0E0" Margin="0,0,0,8">
-                                        <TextBlock Text="RB" FontSize="28" FontWeight="Bold" 
-                                                   Foreground="#BF360C" 
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Text="Robert Biggart" FontWeight="Bold" 
-                                               HorizontalAlignment="Center" FontSize="13"/>
-                                    <Border Background="#E64A19" CornerRadius="3" Padding="6,2" Margin="0,4,0,0">
-                                        <TextBlock Text="Scrum Leader" Foreground="White" 
-                                                   FontSize="10" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Text="Developer" Foreground="#666666" 
-                                        FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
-                                </StackPanel>
-                            </Border>
-
-                            <!-- Lawson Brandenburg -->
-                            <Border Margin="10" Padding="10" Background="White" 
-                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
-                                <StackPanel HorizontalAlignment="Center">
-                                    <Border Width="100" Height="100" CornerRadius="50" 
-                                            BorderBrush="#CCCCCC" BorderThickness="2" 
-                                            Background="#E0E0E0" Margin="0,0,0,8">
-                                        <TextBlock Text="LB" FontSize="28" FontWeight="Bold" 
-                                                   Foreground="#888888" 
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <TextBlock Text="Lawson Brandenburg" FontWeight="Bold" 
-                                               HorizontalAlignment="Center" FontSize="13" TextWrapping="Wrap" TextAlignment="Center"/>
-                                    <TextBlock Text="Developer" Foreground="#666666" 
-                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
-                                </StackPanel>
-                            </Border>
-
+							
                             <!-- Yahya Halim -->
                             <Border Margin="10" Padding="10" Background="White" 
                                     BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">

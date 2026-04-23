@@ -702,5 +702,42 @@ namespace DataAccessFakes
 
             return rows;
         }
+		
+		/// <summary>
+		/// Creator: Edward McKeown
+		/// Created: 04/05/2026
+		/// Summary: Fakes inserting a new PickupDeliveryDetail record and
+		///          returns the next available fake PickupDeliveryDetailID.
+		/// Last Updated By: Edward McKeown
+		/// Last Updated: 04/05/2026
+		/// What Was Changed: Initial Creation
+		/// </summary>
+		public int InsertPickupDeliveryDetail(string userID, string streetAddress,
+			string city, string state, string zipCode, string specialInstruction)
+		{
+			if (string.IsNullOrWhiteSpace(userID))
+			{
+				throw new ApplicationException("UserID cannot be empty.");
+			}
+
+			// _deliveries is seeded at IDs 10000–10002; start the fake counter above that.
+			int newID = _deliveries.Count > 0
+				? _deliveries[_deliveries.Count - 1].PickupDeliveryDetailID + 1
+				: 10003;
+
+			_deliveries.Add(new PickupDeliveryDetail
+			{
+				PickupDeliveryDetailID = newID,
+				UserID = userID,
+				Status = "Pending",
+				StreetAddress = streetAddress,
+				City = city,
+				State = state,
+				ZipCode = zipCode,
+				SpecialInstruction = specialInstruction ?? string.Empty
+			});
+
+			return newID;
+		}
     }
 }

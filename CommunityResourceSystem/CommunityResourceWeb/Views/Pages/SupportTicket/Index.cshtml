@@ -1,0 +1,90 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/29/2026
+    Summary:        Admin view for CRS-SYS-111 — View All Support Tickets.
+                    Displays tickets in a filterable table by status.
+                    Path: Views/Pages/SupportTicket/Index.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   03/29/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.SupportTicketIndexViewModel
+
+@{
+    ViewData["Title"] = "Support Tickets";
+    ViewData["ActivePage"] = "SupportTickets";
+}
+
+<div class="crs-page-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+        <h1 class="crs-page-title">Support Tickets</h1>
+        <p class="crs-page-subtitle">Review and manage user-submitted support requests.</p>
+    </div>
+    <a asp-controller="SupportTicket" asp-action="CreateOnBehalf"
+       class="btn btn-crs-primary">
+        <i class="bi bi-person-plus me-1"></i> Create Ticket on Behalf of User
+    </a>
+</div>
+
+
+<!-- Status Filter Tabs -->
+<ul class="nav nav-tabs mb-3">
+    @foreach (var tab in new[] { "Open", "In Progress", "Resolved", "Closed", "All" })
+    {
+        <li class="nav-item">
+            <a class="nav-link @(Model.StatusFilter == tab ? "active" : "")"
+               asp-action="Index" asp-route-status="@tab">
+                @tab
+            </a>
+        </li>
+    }
+</ul>
+
+@if (!Model.Tickets.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>
+        No @Model.StatusFilter.ToLower() tickets found.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Reviewer</th>
+                    <th>Submitted</th>
+                    <th>Updated</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model.Tickets)
+                {
+                    <tr>
+                        <td class="text-muted small">@ticket.TicketID</td>
+                        <td class="fw-semibold">@ticket.TicketSubject</td>
+                        <td><span class="@ticket.StatusBadgeClass">@ticket.TicketStatus</span></td>
+                        <td class="text-muted small">
+                            @(string.IsNullOrWhiteSpace(ticket.ReviewerAssigned)
+                                                ? "Unassigned" : ticket.ReviewerAssigned)
+                </td>
+                <td class="small">@ticket.CreatedDisplay</td>
+                <td class="small">@ticket.UpdatedDisplay</td>
+                <td>
+                    <a asp-action="Detail" asp-route-id="@ticket.TicketID"
+                       class="btn btn-sm btn-outline-primary">
+                        View
+                    </a>
+                </td>
+            </tr>
+                        }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-muted small">Showing @Model.Tickets.Count ticket(s).</p>
+}

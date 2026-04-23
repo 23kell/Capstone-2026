@@ -1,0 +1,180 @@
+﻿<!--
+    <summary>
+    Creator:        Edward McKeown
+    Created:        03/29/2026
+    Summary:        Admin-only WPF page for CRS-SYS-111 detail view,
+                    CRS-SYS-112 update status, and CRS-SYS-113 close ticket.
+    Last Updated By: Edward McKeown
+    Last Updated:   03/29/2026
+    What Was Changed: Initial Creation.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.SupportTicketDetailPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="Support Ticket Detail"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition />
+            <RowDefinition Height="65"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <Grid>
+                <TextBlock Text="Support Ticket Detail"
+                           FontSize="20" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="&lt;-- Back to Ticket List"
+                           HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                           Foreground="White" FontSize="12"
+                           TextDecorations="Underline" Cursor="Hand"
+                           MouseLeftButtonDown="txtBackLink_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC"
+                BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="220"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Ticket details -->
+                    <StackPanel Grid.Column="0">
+
+                        <!-- Status banner -->
+                        <Border x:Name="bdrStatusBanner"
+                                Background="#D1ECF1" BorderBrush="#BEE5EB"
+                                BorderThickness="1" Padding="12,8"
+                                Margin="0,0,0,15" CornerRadius="4">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Status: " FontWeight="Bold"
+                                           Foreground="#0C5460" FontSize="13"/>
+                                <TextBlock x:Name="txtStatusBadge"
+                                           FontWeight="Bold" Foreground="#0C5460"
+                                           FontSize="13"/>
+                                <TextBlock x:Name="txtTicketMeta"
+                                           Foreground="#0C5460" FontSize="11"
+                                           Margin="20,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Fields -->
+                        <TextBlock Text="Subject" FontWeight="Bold"
+                                   Foreground="#4A90A4" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="txtSubject" FontSize="16"
+                                   FontWeight="Bold" Margin="0,0,0,12"
+                                   TextWrapping="Wrap"/>
+
+                        <TextBlock Text="Submitted By (UserID)" FontWeight="Bold"
+                                   Foreground="#4A90A4" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="txtUserID" FontSize="13"
+                                   Foreground="#555555" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Reviewer Assigned" FontWeight="Bold"
+                                   Foreground="#4A90A4" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="txtReviewer" FontSize="13"
+                                   Foreground="#555555" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Description" FontWeight="Bold"
+                                   Foreground="#4A90A4" Margin="0,0,0,4"/>
+                        <Border BorderBrush="#DDDDDD" BorderThickness="1"
+                                Padding="10" CornerRadius="3" Margin="0,0,0,12">
+                            <TextBlock x:Name="txtDescription"
+                                       FontSize="13" Foreground="#333333"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+
+                        <TextBlock x:Name="txtTimestamps"
+                                   FontSize="11" Foreground="#999999"
+                                   FontStyle="Italic"/>
+                    </StackPanel>
+
+                    <!-- Right: Action panel -->
+                    <StackPanel x:Name="pnlActions" Grid.Column="2">
+
+                        <Border Background="#F5F5F5" BorderBrush="#CCCCCC"
+                                BorderThickness="1" Padding="12" CornerRadius="4">
+                            <StackPanel>
+                                <TextBlock Text="Admin Actions"
+                                           FontWeight="Bold" FontSize="13"
+                                           Margin="0,0,0,12"/>
+
+                                <!-- CRS-SYS-112 — Update Status -->
+                                <TextBlock Text="Update Status:" FontWeight="Bold"
+                                           Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="cmbNewStatus" Height="28"
+                                          FontSize="12" Margin="0,0,0,8">
+                                    <ComboBoxItem Content="Open"/>
+                                    <ComboBoxItem Content="In Progress"/>
+                                    <ComboBoxItem Content="Resolved"/>
+                                </ComboBox>
+                                <Button x:Name="btnUpdateStatus"
+                                        Content="Update Status"
+                                        Height="30" Margin="0,0,0,15"
+                                        Background="#4682B4" Foreground="White"
+                                        FontWeight="Bold"
+                                        Click="btnUpdateStatus_Click"/>
+
+                                <Separator Margin="0,0,0,12"/>
+
+                                <!-- CRS-SYS-113 — Close Ticket -->
+                                <Button x:Name="btnClose"
+                                        Content="Close Ticket"
+                                        Height="30"
+                                        Background="#6C757D" Foreground="White"
+                                        FontWeight="Bold"
+                                        Click="btnClose_Click"/>
+
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Already closed message -->
+                        <Border x:Name="bdrClosedNotice"
+                                Background="#EEEEEE" BorderBrush="#CCCCCC"
+                                BorderThickness="1" Padding="12" CornerRadius="4"
+                                Visibility="Collapsed">
+                            <TextBlock Text="This ticket is Closed and cannot be updated."
+                                       TextWrapping="Wrap" FontSize="12"
+                                       Foreground="#666666"/>
+                        </Border>
+
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Status bar / Back button -->
+        <Border Grid.Row="2" Background="#F5F5F5"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Padding="15,10">
+            <Grid>
+                <StatusBar HorizontalAlignment="Left" VerticalAlignment="Center"
+                           Background="Transparent">
+                    <StatusBarItem>
+                        <TextBlock x:Name="txtStatusMessage"
+                                   FontSize="11" Foreground="#555555"/>
+                    </StatusBarItem>
+                </StatusBar>
+                <Button x:Name="btnBack" Content="Back to List"
+                        Width="110" Height="35"
+                        HorizontalAlignment="Right"
+                        Background="White" Foreground="#4682B4"
+                        BorderBrush="#4682B4" BorderThickness="1"
+                        Click="btnBack_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

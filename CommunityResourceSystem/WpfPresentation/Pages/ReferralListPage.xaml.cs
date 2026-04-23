@@ -177,13 +177,14 @@ namespace WpfPresentation.Pages
             Status = r.Status;
             Priority = r.Priority;
 
-            StatusColor = r.Status switch
+            StatusColor = NormalizeStatus(r.Status) switch
             {
                 "Submitted" => "#4A90A4",
                 "Assigned" => "#2C7BE5",
-                "In Progress" => "#E8941A",
+                "InProgress" => "#E8941A",
                 "Resolved" => "#28A745",
-                _ => "#6C757D"
+                "Closed" => "#6C757D",
+                _ => "#ADB5BD"
             };
 
             PriorityColor = r.Priority switch
@@ -191,6 +192,43 @@ namespace WpfPresentation.Pages
                 "Urgent" => "#C0392B",
                 "Low" => "#6C757D",
                 _ => "#2C3E50"
+            };
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Normalizes a referral status string for whitespace-tolerant,
+        ///          case-insensitive comparison. Duplicate of the helper on
+        ///          ReferralDetailPage — the two pages need the same
+        ///          normalization rule so a row's pill color on the list page
+        ///          matches its progress-bar highlight on the detail page.
+        ///          Canonical output: "Submitted" | "Assigned" | "InProgress"
+        ///          | "Resolved" | "Closed"; unknown values returned trimmed
+        ///          as-is.
+        ///
+        ///          "Closed" is a distinct terminal state from "Resolved" —
+        ///          referrals that never reached resolution (withdrawn,
+        ///          duplicate, abandoned) end up Closed instead.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Added "Closed" to the canonical set so the
+        ///                   list-page pill renders a distinct gray rather
+        ///                   than hitting the generic fallback.
+        /// </summary>
+        private static string NormalizeStatus(string status)
+        {
+            if (string.IsNullOrWhiteSpace(status)) return string.Empty;
+            string collapsed = new string(
+                status.Where(c => !char.IsWhiteSpace(c)).ToArray()).ToLowerInvariant();
+            return collapsed switch
+            {
+                "submitted" => "Submitted",
+                "assigned" => "Assigned",
+                "inprogress" => "InProgress",
+                "resolved" => "Resolved",
+                "closed" => "Closed",
+                _ => status.Trim()
             };
         }
     }

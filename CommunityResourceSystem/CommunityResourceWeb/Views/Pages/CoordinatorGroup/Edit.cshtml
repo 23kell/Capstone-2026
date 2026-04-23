@@ -1,0 +1,69 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/05/2026
+    Summary:        Razor view for CRS-VT-75 (Edit Coordinator Group).
+                    Pre-populated with the current group name. The original
+                    name is stored in a hidden field for optimistic concurrency.
+                    Displays success or concurrency-conflict messages from TempData.
+    Last Updated By: Edward McKeown
+    Last Updated:   04/08/2026
+    What Was Changed: Fixed button spacing — moved My Groups back-link to its
+                      own row below the subtitle so it no longer overlaps
+                      the heading text.
+*@
+@model CommunityResourceWeb.Models.CoordinatorGroupEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Coordinator Group";
+    ViewData["ActivePage"] = "CoordinatorGroup";
+}
+
+<div class="page-header mb-4">
+    <h2 class="page-title mb-1">Edit Coordinator Group</h2>
+    <p class="text-muted mb-3">Update the name of this coordinator group.</p>
+    <a asp-controller="CoordinatorGroup" asp-action="Index"
+       class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> My Groups
+    </a>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger" role="alert">
+        <asp-validation-summary asp-validation-summary="All" class="mb-0" />
+    </div>
+}
+
+<div class="card mb-4" style="max-width: 560px;">
+    <div class="card-header fw-semibold">Group Details</div>
+    <div class="card-body">
+
+        <form asp-controller="CoordinatorGroup" asp-action="Edit"
+              asp-route-id="@Model.GroupID" method="post">
+            @Html.AntiForgeryToken()
+
+            @* Hidden fields required for binding and optimistic concurrency *@
+            <input asp-for="GroupID" type="hidden" />
+            <input asp-for="OriginalGroupName" type="hidden" />
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Group ID</label>
+                <input type="text" class="form-control" value="@Model.GroupID"
+                       readonly style="background:#f8f9fa; color:#6c757d;" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="GroupName" class="form-label fw-semibold"></label>
+                <input asp-for="GroupName" class="form-control" maxlength="50" />
+                <span asp-validation-for="GroupName" class="text-danger small"></span>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-controller="CoordinatorGroup" asp-action="Index"
+                   class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+
+    </div>
+</div>

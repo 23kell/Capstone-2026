@@ -12,9 +12,11 @@ namespace LogicLayerInterfaces
     /// Created: 02/26/2026
     /// Summary: Interface for all business logic methods related to donation
     ///          requests and their line items.
-    /// Last Updated By: Ethan Thompson
-    /// Last Updated: 02/26/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Edward McKeown
+    ///   Last Updated:    04/05/2026
+    ///   What Was Changed: Added InsertPickupDeliveryDetail for UC-GRP-39 fix.
+    /// </summary>
+
     
     /// </summary>
     public interface IDonationRequestManager
@@ -164,5 +166,20 @@ namespace LogicLayerInterfaces
         /// <param name="userID">The UserID (GUID string) of the user</param>
         /// <returns>A list of DonationRequest objects for the user</returns>
         List<DonationRequest> GetUserDonationRequests(string userID);
+		
+		/// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/05/2026
+        /// Summary: Validates inputs and inserts a new PickupDeliveryDetail
+        ///          record. Returns the auto-generated PickupDeliveryDetailID.
+        ///          Throws ApplicationException if userID, streetAddress,
+        ///          city, state, or zipCode are empty.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        int InsertPickupDeliveryDetail(string userID, string streetAddress, string city,
+            string state, string zipCode, string specialInstruction = "");
+
     }
 }

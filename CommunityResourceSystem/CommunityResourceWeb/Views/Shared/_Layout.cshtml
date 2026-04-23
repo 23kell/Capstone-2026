@@ -6,9 +6,29 @@
                     footer, and shared CSS/JS references. All styles live in
                     wwwroot/css/site.css. All tag helpers use asp-controller /
                     asp-action (MVC routing) — no asp-page references.
-    Last Updated By: Cameron Bredberg
-    Last Updated:    04/13/2026
-    What Was Changed: Added active link to the list of accepted donation items
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Merge — reconciled our cleaned layout (utility-class
+                      replacements for inline styles, Sign Up + Log In pair,
+                      Request Donations link, CoordinatorGroup link,
+                      Become a Provider link, Provider Applications /
+                      Support Tickets / Warning History Admin links,
+                      Account Recovery footer link, asp-antiforgery="true"
+                      logout form) with new repo additions that landed
+                      since 04/17: the bell-icon Notifications dropdown
+                      with fetchNotifications()/loadNotificationBadge()
+                      script, the user-menu Manage Shipping Addresses
+                      item, live Donations / Drop-off Appointments /
+                      Donation Offers / Where to Donate / Section Users
+                      links in Community, Check In Donation in Staff,
+                      Perishable Batches in Dev Access, and a new
+                      Management section (Admin | Manager | Receiving
+                      Clerk) with Donation Approval / Review Offers /
+                      Manage WasteLogs. Also fixed the repo's mismatched
+                      Razor braces around the Management section (it had
+                      an extra '}' and a </nav> inside an @if, which
+                      would break compilation). Kept utility classes
+                      over inline styles throughout.
 *@
 <!DOCTYPE html>
 <html lang="en">
@@ -191,9 +211,12 @@
             }
             else
             {
+                <a asp-controller="Account" asp-action="Register"
+                   class="btn btn-sm btn-outline-secondary ms-2 px-3">
+                    <i class="bi bi-person-plus me-1"></i>Sign Up
+                </a>
                 <a asp-controller="Account" asp-action="Login"
-                   class="btn btn-sm btn-crs-primary ms-2 px-3"
-                   style="font-size:13px;">
+                   class="btn btn-sm btn-crs-primary ms-2 px-3">
                     <i class="bi bi-box-arrow-in-right me-1"></i>Log In
                 </a>
             }
@@ -296,11 +319,6 @@
                 <i class="bi bi-mortarboard"></i> Courses &amp; Classes
             </a>
 
-            <span class="sidebar-link sidebar-link-soon">
-                <i class="bi bi-people"></i> Group Meetings
-                <span class="soon-badge">Coming Soon</span>
-            </span>
-
             <!-- ── Community ───────────────────────────────────────────────── -->
             <span class="nav-section-label">Community</span>
 
@@ -324,10 +342,39 @@
                 <i class="bi bi-geo-alt"></i> Where to Donate
             </a>
 
+            @* ── Group Meetings (any authenticated user). Browsing is open;
+               Admin/Manager-only edit is gated inside the controller.     *@
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Meeting" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "GroupMeetings" ? "active" : "")">
+                    <i class="bi bi-people"></i> Group Meetings
+                </a>
+            }
+
+            @* UC-GRP-39 — Create a Donation Request (authenticated users only) *@
+            @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Banned"))
+            {
+                <a asp-controller="DonationRequest" asp-action="Create"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "DonationRequest" ? "active" : "")">
+                    <i class="bi bi-box-seam"></i> Request Donations
+                </a>
+            }
+
             <span class="sidebar-link sidebar-link-soon">
                 <i class="bi bi-hand-thumbs-up"></i> Volunteering
                 <span class="soon-badge">Coming Soon</span>
             </span>
+
+            @* CRS-VT-74 / CRS-VT-75 — Coordinator Group (VolunteerCoordinator or Admin only) *@
+            @if (User.IsInRole("VolunteerCoordinator") || User.IsInRole("Admin"))
+            {
+                <a asp-controller="CoordinatorGroup" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "CoordinatorGroup" ? "active" : "")">
+                    <i class="bi bi-people-fill"></i> My Groups
+                </a>
+            }
+
             <a asp-controller="Sponsor" asp-action="Index"
             class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Sponsors" ? "active" : "")">
                 <i class="bi bi-currency-dollar"></i> Sponsors
@@ -354,9 +401,41 @@
                     <i class="bi bi-list-ul"></i> My Referrals
                 </a>
 
+                @* ── Case Management (CRS-SYS-55..61). Gated to the four staff
+                   roles the controller authorizes. Hidden for plain users so
+                   they don't click through and hit a 403 redirect.            *@
+                @if (User.IsInRole("Admin") || User.IsInRole("Manager")
+                        || User.IsInRole("Coordinator") || User.IsInRole("Staff"))
+                {
+                    <a asp-controller="ServiceReferralCase" asp-action="Index"
+                       class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "CaseManagement" ? "active" : "")">
+                        <i class="bi bi-briefcase"></i> My Caseload
+                    </a>
+
+                    <a asp-controller="ServiceReferralCase" asp-action="Create"
+                       class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "CaseManagementCreate" ? "active" : "")">
+                        <i class="bi bi-plus-square"></i> Open New Case
+                    </a>
+
+                    @* Case Reports — supervisor-only (matches the WPF mnuCaseReports gate) *@
+                    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                    {
+                        <a asp-controller="ServiceReferralCase" asp-action="Report"
+                           class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "CaseManagementReport" ? "active" : "")">
+                            <i class="bi bi-bar-chart"></i> Case Reports
+                        </a>
+                    }
+                }
+
                 <a asp-controller="ResourceUpdate" asp-action="Index"
                 class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ResourceUpdates" ? "active" : "")">
                     <i class="bi bi-newspaper"></i> Resource Updates
+                </a>
+
+                @* CRS-SP-81 — Apply to become a Service Provider *@
+                <a asp-controller="ProviderApplication" asp-action="Apply"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Apply" ? "active" : "")">
+                    <i class="bi bi-person-plus"></i> Become a Provider
                 </a>
 
                 <a asp-controller="Item" asp-action="Index"
@@ -394,6 +473,27 @@
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "PerishableBatch" ? "active" : "")">
                 <i class="bi bi-tools"></i> Perishable Batches
             </a>
+
+            <!-- ── Management (Admin | Manager | Receiving Clerk) ──────────── -->
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Receiving Clerk"))
+            {
+                <span class="nav-section-label">Management</span>
+
+                <a asp-controller="Donation" asp-action="Approval"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "DonationApproval" ? "active" : "")">
+                    <i class="bi bi-shield-check"></i> Donation Approval
+                </a>
+
+                <a asp-controller="DonationOffers" asp-action="Review"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "DonationOffersReview" ? "active" : "")">
+                    <i class="bi bi-clipboard-check"></i> Review Offers
+                </a>
+
+                <a asp-controller="WasteLog" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WasteLogs" ? "active" : "")">
+                    <i class="bi bi-trash3"></i> Manage Waste Logs
+                </a>
+            }
 
             <!-- ── Temp Dev Access To Provider Restrictions ─────────────────────────────────────────── -->
             <a asp-controller="ProviderRestriction" asp-action="Index"
@@ -442,26 +542,23 @@
                     <i class="bi bi-slash-circle"></i> Bans &amp; Restrictions
                 </a>
 
+                <a asp-controller="ProviderApplication" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ProviderApplications" ? "active" : "")">
+                    <i class="bi bi-person-check"></i> Provider Applications
+                </a>
+
+                <a asp-controller="SupportTicket" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "SupportTickets" ? "active" : "")">
+                    <i class="bi bi-ticket-perforated"></i> Support Tickets
+                </a>
+
+                <a asp-controller="SupportTicket" asp-action="UserLookup"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WarningHistory" ? "active" : "")">
+                    <i class="bi bi-shield-exclamation"></i> Warning History
+                </a>
+
             }
 
-            @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Receiving Clerk"))
-            {
-                <span class="nav-section-label">Management</span>
-                <a asp-controller="Donation" asp-action="Approval"
-                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "DonationApproval" ? "active" : "")">
-                    <i class="bi bi-shield-check"></i> Donation Approval
-                </a>
-                <a asp-controller="DonationOffers" asp-action="Review"
-                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "DonationOffersReview" ? "active" : "")">
-                    <i class="bi bi-clipboard-check"></i> Review Offers </a>
-                    <a asp-controller="WasteLog" asp-action="Index" 
-                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WasteLogs" ? "active" : "")">
-                        <i class="bi bi-trash3"></i> Manage WasteLogs
-                    </a>
-                    }
-                    }
-                    </nav>
-            }
 
         </nav>
     }
@@ -516,6 +613,7 @@
                 <a asp-controller="Home" asp-action="About">About</a> &bull;
                 <a asp-controller="Home" asp-action="Privacy">Privacy</a> &bull;
                 <a asp-controller="Home" asp-action="Contact">Contact</a>
+                <a asp-controller="Account" asp-action="ForgotPassword">Account Recovery</a>
             </span>
         </footer>
     </div>
@@ -523,8 +621,6 @@
 
     <!-- ─── Scripts ───────────────────────────────────────────────────────── -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
-    <script src="~/lib/jquery-validation-unobtrusive/jquery-validation-unobtrusive.js"></script>
-
 
     <script>
         // Sidebar toggle (mobile)
@@ -554,60 +650,76 @@
             }, 5000);
         });
 
-        // Notifications logic
+        // ── Notifications (04/13 addition) ──────────────────────────────────
         function loadNotificationBadge() {
+            var badge = document.getElementById('unreadBadge');
+            if (!badge) return; // Not present when banned / anonymous
+
             fetch('/Notification/GetRecent')
                 .then(r => r.json())
                 .then(data => {
-                    if(data.unreadCount > 0) {
-                        document.getElementById('unreadBadge').style.display = 'block';
+                    if (data.unreadCount > 0) {
+                        badge.classList.remove('unread-badge-hidden');
+                        badge.classList.add('unread-badge-visible');
                     } else {
-                        document.getElementById('unreadBadge').style.display = 'none';
+                        badge.classList.remove('unread-badge-visible');
+                        badge.classList.add('unread-badge-hidden');
                     }
-                }).catch(e => console.error("Could not load notifications count", e));
+                })
+                .catch(e => console.error("Could not load notifications count", e));
         }
-        
-        // Initial load
-        loadNotificationBadge();
 
         function fetchNotifications() {
-            const list = document.getElementById('notificationList');
+            var list = document.getElementById('notificationList');
+            if (!list) return;
+
             list.innerHTML = '<li><span class="dropdown-item text-muted small text-center">Loading notifications...</span></li>';
-            
+
             fetch('/Notification/GetRecent')
                 .then(r => r.json())
                 .then(data => {
                     list.innerHTML = '';
-                    
-                    if(data.unreadCount > 0) {
-                        document.getElementById('unreadBadge').style.display = 'block';
-                    } else {
-                        document.getElementById('unreadBadge').style.display = 'none';
+
+                    var badge = document.getElementById('unreadBadge');
+                    if (badge) {
+                        if (data.unreadCount > 0) {
+                            badge.classList.remove('unread-badge-hidden');
+                            badge.classList.add('unread-badge-visible');
+                        } else {
+                            badge.classList.remove('unread-badge-visible');
+                            badge.classList.add('unread-badge-hidden');
+                        }
                     }
-                    
-                    if(data.notifications && data.notifications.length > 0) {
-                        data.notifications.forEach(n => {
-                            let item = `<li class="border-bottom">
-                                <a class="dropdown-item ${n.isRead ? '' : 'fw-bold bg-light'}" href="/Notification">
-                                    <div class="d-flex justify-content-between">
-                                        <small class="text-primary">${n.title}</small>
-                                        <small class="text-muted" style="font-size: 0.7em;">${n.time}</small>
-                                    </div>
-                                    <div class="text-wrap small" style="width: 260px;">
-                                        ${n.message}
-                                    </div>
-                                </a>
-                            </li>`;
+
+                    if (data.notifications && data.notifications.length > 0) {
+                        data.notifications.forEach(function (n) {
+                            var item =
+                                '<li class="border-bottom">' +
+                                    '<a class="dropdown-item ' + (n.isRead ? '' : 'fw-bold bg-light') + '" href="/Notification">' +
+                                        '<div class="d-flex justify-content-between">' +
+                                            '<small class="text-primary">' + n.title + '</small>' +
+                                            '<small class="text-muted notification-time">' + n.time + '</small>' +
+                                        '</div>' +
+                                        '<div class="text-wrap small notification-message">' +
+                                            n.message +
+                                        '</div>' +
+                                    '</a>' +
+                                '</li>';
                             list.insertAdjacentHTML('beforeend', item);
                         });
-                        list.insertAdjacentHTML('beforeend', `<li><a class="dropdown-item text-center text-primary small" href="/Notification">View all notifications</a></li>`);
+                        list.insertAdjacentHTML('beforeend',
+                            '<li><a class="dropdown-item text-center text-primary small" href="/Notification">View all notifications</a></li>');
                     } else {
                         list.innerHTML = '<li><span class="dropdown-item text-muted small text-center">No recent notifications</span></li>';
                     }
-                }).catch(e => {
+                })
+                .catch(function (e) {
                     list.innerHTML = '<li><span class="dropdown-item text-danger small text-center">Could not load notifications</span></li>';
                 });
         }
+
+        // Initial badge load
+        loadNotificationBadge();
     </script>
 
     @* Allow child views to inject page-specific scripts at the bottom *@

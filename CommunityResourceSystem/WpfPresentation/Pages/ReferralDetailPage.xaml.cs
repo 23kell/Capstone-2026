@@ -2,6 +2,7 @@
 using LogicLayer;
 using LogicLayerInterfaces;
 using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -149,6 +150,25 @@ namespace WpfPresentation.Pages
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/20/2026
+        /// Summary: Highlights the progress bar step matching the supplied
+        ///          referral status. Uses a NormalizeStatus() helper so the
+        ///          comparison is tolerant of different conventions in the
+        ///          data layer — e.g. "In Progress" (with space, used by
+        ///          Celeste's Referral feature) and "InProgress" (no space,
+        ///          used by the newer ServiceReferralCase feature and some
+        ///          seed data) both match the third step.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Added NormalizeStatus() call so that both the
+        ///                   spaced and unspaced forms of the "In Progress"
+        ///                   status highlight the correct step. Previously
+        ///                   only an exact "In Progress" match with space
+        ///                   highlighted; "InProgress" from seed data slipped
+        ///                   through and all four steps rendered inactive.
+        /// </summary>
         private void HighlightProgressStep(string status)
         {
             var active = new SolidColorBrush(Color.FromRgb(0x4A, 0x90, 0xA4));
@@ -156,15 +176,17 @@ namespace WpfPresentation.Pages
             var white = Brushes.White;
             var dark = new SolidColorBrush(Color.FromRgb(0x44, 0x44, 0x44));
 
+            string normalized = NormalizeStatus(status);
+
             foreach (var (bdr, step) in new[]
             {
                 (bdrStep1, "Submitted"),
                 (bdrStep2, "Assigned"),
-                (bdrStep3, "In Progress"),
+                (bdrStep3, "InProgress"),
                 (bdrStep4, "Resolved")
             })
             {
-                bool isActive = status == step;
+                bool isActive = normalized == step;
                 bdr.Background = isActive ? active : inactive;
                 var tb = (TextBlock)bdr.Child;
                 tb.Foreground = isActive ? white : dark;
@@ -173,18 +195,78 @@ namespace WpfPresentation.Pages
 
         /// <summary>
         /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Normalizes a referral status string for case-insensitive,
+        ///          whitespace-tolerant comparison. Returns the same canonical
+        ///          form regardless of whether the caller passes "In Progress",
+        ///          "InProgress", "in progress", or "IN PROGRESS". Null / empty
+        ///          input returns an empty string.
+        ///
+        ///          Canonical forms returned:
+        ///            "Submitted" | "Assigned" | "InProgress" | "Resolved" | "Closed"
+        ///
+        ///          "Closed" is a distinct terminal state from "Resolved" —
+        ///          Resolved means the referral reached a successful outcome,
+        ///          Closed means it left the normal lifecycle (withdrawn,
+        ///          duplicate, abandoned, etc.). The detail-page progress bar
+        ///          therefore highlights no step when status is "Closed";
+        ///          both detail and list pages render a distinct gray badge.
+        ///
+        ///          Unknown values are returned with surrounding whitespace
+        ///          removed but otherwise unchanged, so they still display
+        ///          in the status badge even if they don't match a known step.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Added "Closed" to the canonical set so the
+        ///                   terminal state renders a dedicated gray badge
+        ///                   rather than slipping through as unrecognized.
+        /// </summary>
+        private static string NormalizeStatus(string status)
+        {
+            if (string.IsNullOrWhiteSpace(status)) return string.Empty;
+
+            // Collapse any whitespace, then lowercase, then map to canonical.
+            string collapsed = new string(
+                status.Where(c => !char.IsWhiteSpace(c)).ToArray()).ToLowerInvariant();
+
+            return collapsed switch
+            {
+                "submitted" => "Submitted",
+                "assigned" => "Assigned",
+                "inprogress" => "InProgress",
+                "resolved" => "Resolved",
+                "closed" => "Closed",
+                _ => status.Trim()
+            };
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
         /// Created: 03/20/2026
         /// Summary: Returns a SolidColorBrush corresponding to the given referral
-        ///          status string for use on the status badge.
+        ///          status string for use on the status badge. Uses the same
+        ///          NormalizeStatus() helper as HighlightProgressStep so the
+        ///          badge color stays in sync with the progress-bar highlight
+        ///          regardless of whether the status string arrives as
+        ///          "In Progress" or "InProgress". "Closed" gets a distinct
+        ///          terminal gray (#6C757D) and leaves the progress bar
+        ///          entirely unhighlighted, reflecting that Closed referrals
+        ///          did not complete the Submitted -> Assigned -> InProgress
+        ///          -> Resolved lifecycle.
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/20/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Added explicit "Closed" case rendering a distinct
+        ///                   gray so terminal state is visually obvious.
+        ///                   Previous update: switched to NormalizeStatus-aware
+        ///                   comparison so both spaced and unspaced forms
+        ///                   of "In Progress" color the badge correctly.
         /// </summary>
-        private SolidColorBrush StatusColor(string status) => status switch
+        private SolidColorBrush StatusColor(string status) => NormalizeStatus(status) switch
         {
             "Assigned" => new SolidColorBrush(Color.FromRgb(0x2C, 0x7B, 0xE5)),
-            "In Progress" => new SolidColorBrush(Color.FromRgb(0xE8, 0x94, 0x1A)),
+            "InProgress" => new SolidColorBrush(Color.FromRgb(0xE8, 0x94, 0x1A)),
             "Resolved" => new SolidColorBrush(Color.FromRgb(0x28, 0xA7, 0x45)),
+            "Closed" => new SolidColorBrush(Color.FromRgb(0x6C, 0x75, 0x7D)),
             _ => new SolidColorBrush(Color.FromRgb(0x4A, 0x90, 0xA4))
         };
 

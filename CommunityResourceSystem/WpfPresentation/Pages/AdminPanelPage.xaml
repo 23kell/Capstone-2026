@@ -7,8 +7,9 @@
               Displays card-style buttons organized by category that navigate to
               existing admin-accessible pages within the application.
      Last Updated By: Edward McKeown
-     Last Updated: 02/18/2026
-     What was Changed: Initial Creation.
+     Last Updated: 04/08/2026
+     What was Changed: Added Volunteering section with Manage Coordinator Groups
+                       card for CRS-VT-76 (Deactivate a Coordinator Group).
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.AdminPanelPage"
@@ -107,7 +108,7 @@
                     <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Margin="0,0,0,15" />
 
                     <!-- ============================== -->
-                    <!-- SERVICE PROVIDER SECTION        -->
+                    <!-- SERVICE PROVIDER SECTION       -->
                     <!-- ============================== -->
                     <TextBlock Text="Service Providers" 
                                FontSize="16" FontWeight="Bold" 
@@ -157,7 +158,7 @@
                     <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Margin="0,0,0,15" />
 
                     <!-- ============================== -->
-                    <!-- DONATIONS & SUPPORT SECTION     -->
+                    <!-- DONATIONS & SUPPORT SECTION    -->
                     <!-- ============================== -->
                     <TextBlock Text="Donations &amp; Support" 
                                FontSize="16" FontWeight="Bold" 
@@ -195,7 +196,7 @@
                     <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Margin="0,0,0,15" />
 
                     <!-- ============================== -->
-                    <!-- PROGRAMS & SCHEDULING SECTION   -->
+                    <!-- PROGRAMS & SCHEDULING SECTION  -->
                     <!-- ============================== -->
                     <TextBlock Text="Programs &amp; Scheduling" 
                                FontSize="16" FontWeight="Bold" 
@@ -215,7 +216,7 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- Card: Meetings -->
+                        <!-- Card: Create Meeting -->
                         <Border Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
                                 BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="120"
                                 Cursor="Hand" MouseLeftButtonUp="btnCreateMeeting_Click">
@@ -245,7 +246,33 @@
                     <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Margin="0,0,0,15" />
 
                     <!-- ============================== -->
-                    <!-- INVENTORY & FACILITIES SECTION  -->
+                    <!-- VOLUNTEERING SECTION           -->
+                    <!-- ============================== -->
+                    <TextBlock Text="Volunteering" 
+                               FontSize="16" FontWeight="Bold" 
+                               Foreground="#2C5F6F"
+                               Margin="0,0,0,10"/>
+                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,20">
+
+                        <!-- Card: Manage Coordinator Groups -->
+                        <Border Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
+                                BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="120"
+                                Cursor="Hand" MouseLeftButtonUp="btnManageCoordinatorGroups_Click">
+                            <StackPanel>
+                                <TextBlock Text="🤝 Manage Groups" FontSize="14" FontWeight="Bold"
+                                           Foreground="#4A90A4" Margin="0,0,0,8"/>
+                                <TextBlock Text="View all coordinator groups and deactivate or reactivate them."
+                                           FontSize="12" TextWrapping="Wrap" Foreground="#555555"/>
+                            </StackPanel>
+                        </Border>
+
+                    </WrapPanel>
+
+                    <!-- Divider -->
+                    <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Margin="0,0,0,15" />
+
+                    <!-- ============================== -->
+                    <!-- INVENTORY & FACILITIES SECTION -->
                     <!-- ============================== -->
                     <TextBlock Text="Inventory &amp; Facilities" 
                                FontSize="16" FontWeight="Bold" 
@@ -295,7 +322,7 @@
                     <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Margin="0,0,0,15" />
 
                     <!-- ============================== -->
-                    <!-- COMMUNICATIONS SECTION          -->
+                    <!-- COMMUNICATIONS SECTION         -->
                     <!-- ============================== -->
                     <TextBlock Text="Communications" 
                                FontSize="16" FontWeight="Bold" 

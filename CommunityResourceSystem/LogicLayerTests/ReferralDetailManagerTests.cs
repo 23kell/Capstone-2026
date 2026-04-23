@@ -13,11 +13,17 @@ namespace LogicLayerTests
     /// Created: 03/20/2026
     /// Summary: Unit tests for ReferralManager.GetReferralById and
     ///          GetReferralsByUser backing:
-    ///          CRS-SYS-49: View Referral Status and Details
-    ///          CRS-SYS-56: View All Assigned Referrals
+    ///          CRS-SYS-49: View Referral Status and Details (Recipient)
+    ///          CRS-SYS-54: Access History of All Referrals Made (Recipient)
     /// Last Updated By: Edward McKeown
-    /// Last Updated: 03/20/2026
-    /// What Was Changed: Initial Creation.
+    /// Last Updated: 04/18/2026
+    /// What Was Changed: Re-attributed the GetReferralsByUser test group from
+    ///                   CRS-SYS-56 (Employee: View All Assigned Referrals)
+    ///                   to CRS-SYS-54 (Recipient: Access History of All
+    ///                   Referrals Made). The method under test filters by
+    ///                   submitting UserID, so the test semantics are
+    ///                   Recipient-actor history. Test assertions, arrange/
+    ///                   act logic, and method signatures unchanged.
     /// </summary>
     [TestClass]
     public sealed class ReferralDetailManagerTests
@@ -33,7 +39,7 @@ namespace LogicLayerTests
         }
 
         // ========================================
-        // CRS-SYS-49: VIEW REFERRAL STATUS & DETAIL
+        // CRS-SYS-49: VIEW REFERRAL STATUS & DETAIL (Recipient)
         // ========================================
 
         /// <summary>
@@ -117,17 +123,20 @@ namespace LogicLayerTests
         }
 
         // ========================================
-        // CRS-SYS-56: VIEW ALL ASSIGNED REFERRALS
+        // CRS-SYS-54: ACCESS HISTORY OF ALL REFERRALS MADE (Recipient)
         // ========================================
 
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/20/2026
         /// Summary: GetReferralsByUser returns referrals for a valid UserID.
-        ///          Maps to CRS-SYS-56 Normal Flow step 3.
+        ///          Maps to CRS-SYS-54 Normal Flow: a civilian sees a
+        ///          chronological history of every referral they submitted.
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/20/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 04/18/2026
+        /// What Was Changed: Re-attributed test header from CRS-SYS-56
+        ///                   (Employee) to CRS-SYS-54 (Recipient). Test
+        ///                   arrange/act/assert unchanged.
         /// </summary>
         [TestMethod]
         public void TestGetReferralsByUser_ReturnsReferralsForValidUser()
@@ -150,8 +159,8 @@ namespace LogicLayerTests
         /// Summary: GetReferralsByUser only returns referrals belonging to
         ///          the requested user — not other users' referrals.
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/20/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 04/18/2026
+        /// What Was Changed: Re-attributed from CRS-SYS-56 to CRS-SYS-54.
         /// </summary>
         [TestMethod]
         public void TestGetReferralsByUser_ReturnsOnlyRequestedUsersReferrals()
@@ -173,8 +182,8 @@ namespace LogicLayerTests
         /// Summary: GetReferralsByUser returns referrals in descending order
         ///          (newest first) to match the SP's ORDER BY ReferralID DESC.
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/20/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 04/18/2026
+        /// What Was Changed: Re-attributed from CRS-SYS-56 to CRS-SYS-54.
         /// </summary>
         [TestMethod]
         public void TestGetReferralsByUser_ReturnsNewestFirst()
@@ -195,10 +204,10 @@ namespace LogicLayerTests
         /// Creator: Edward McKeown
         /// Created: 03/20/2026
         /// Summary: GetReferralsByUser returns empty list for a user with no referrals.
-        ///          Maps to CRS-SYS-56 Alternative Flow: no cases assigned.
+        ///          Maps to CRS-SYS-54 Alternative Flow: no history yet.
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/20/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 04/18/2026
+        /// What Was Changed: Re-attributed from CRS-SYS-56 to CRS-SYS-54.
         /// </summary>
         [TestMethod]
         public void TestGetReferralsByUser_ReturnsEmptyListForUserWithNoReferrals()
@@ -219,8 +228,8 @@ namespace LogicLayerTests
         /// Created: 03/20/2026
         /// Summary: GetReferralsByUser throws ArgumentException for null UserID.
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/20/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 04/18/2026
+        /// What Was Changed: Re-attributed from CRS-SYS-56 to CRS-SYS-54.
         /// </summary>
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]

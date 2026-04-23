@@ -213,6 +213,42 @@ namespace LogicLayerTests
             // Fake implementation always returns true for testing
             return true;
         }
+		
+		 // ── CRS-SYS-110 ──────────────────────────────────────────────────────
+
+
+		 /// <summary>
+		 /// Creator:            Edward McKeown
+		 /// Created:            03/29/2026
+		 /// Summary:            Records the call so tests can inspect CapturedApprovals.
+		 ///                     CRS-SYS-110 — Notify Applicant of Application Decision.
+		 /// Last Updated By:    Edward McKeown
+		 /// Last Updated:       03/29/2026
+		 /// What Was Changed:   Initial Creation.
+		 /// </summary>
+		 public bool NotifyApplicationApproved(string applicantUserID,
+											   string organizationName)
+		 {
+			 CapturedApprovals.Add((applicantUserID, organizationName));
+			 return true;
+		 }
+
+		 /// <summary>
+		 /// Creator:            Edward McKeown
+		 /// Created:            03/29/2026
+		 /// Summary:            Records the call so tests can inspect CapturedDenials.
+		 ///                     CRS-SYS-110 — Notify Applicant of Application Decision.
+		 /// Last Updated By:    Edward McKeown
+		 /// Last Updated:       03/29/2026
+		 /// What Was Changed:   Initial Creation.
+		 /// </summary>
+		 public bool NotifyApplicationDenied(string applicantUserID,
+											 string organizationName,
+											 string reviewNotes = null)
+		 {
+			 CapturedDenials.Add((applicantUserID, organizationName, reviewNotes));
+			 return true;
+		 }
 
         
 

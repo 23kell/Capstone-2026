@@ -67,5 +67,21 @@ namespace LogicLayerInterfaces
         /// <returns>List of referrals (empty list if none)</returns>
         /// <exception cref="System.ArgumentException">userID is null or empty</exception>
         public List<Referral> GetReferralsByUser(string userID);
+
+        /// <summary>
+        /// Creator:    Edward McKeown
+        /// Created:    04/19/2026
+        /// Summary:    Retrieves every referral in the database, newest first.
+        ///             Used by CRS-SYS-55 to populate the "Source Referral"
+        ///             linking dropdown on the Create Case form.
+        ///             Status-based filtering (All / Active / Submitted-only)
+        ///             is applied client-side in WPF and web so this single
+        ///             call handles all three filter views.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>List of all referrals (empty list if none)</returns>
+        public List<Referral> GetAllReferrals();
     }
 }

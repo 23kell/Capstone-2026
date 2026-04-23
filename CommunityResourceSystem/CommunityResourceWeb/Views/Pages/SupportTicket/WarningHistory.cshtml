@@ -1,0 +1,147 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/29/2026
+    Summary:        Admin view for CRS-SYS-116 — View User Warning History.
+                    Displays the full restriction and disciplinary history for a
+                    specific user, ordered most-recent-first. Linked from the
+                    admin user detail page.
+                    Path: Views/Pages/SupportTicket/WarningHistory.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   03/29/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.UserWarningHistoryViewModel
+
+@{
+    ViewData["Title"] = $"Warning History — {Model.TargetUserName ?? Model.TargetUserID}";
+    ViewData["ActivePage"] = "AdminUsers";
+}
+
+<div class="mb-3">
+    <a asp-controller="Admin" asp-action="Users" class="text-decoration-none">
+        <i class="bi bi-arrow-left me-1"></i> Back to User Management
+    </a>
+
+    <a asp-controller="SupportTicket" asp-action="UserLookup" class="text-decoration-none">
+        <i class="bi bi-arrow-left me-1"></i> Back to Warning List
+    </a>
+</div>
+
+<div class="crs-page-header">
+    <h1 class="crs-page-title">Warning &amp; Restriction History</h1>
+    <p class="crs-page-subtitle">
+        @(string.IsNullOrWhiteSpace(Model.TargetUserName)
+                ? Model.TargetUserID
+                : $"{Model.TargetUserName} ({Model.TargetUserID})")
+    </p>
+</div>
+
+<!-- Summary cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-3">
+        <div class="card text-center">
+            <div class="card-body py-3">
+                <div class="fs-2 fw-bold text-secondary">@Model.TotalCount</div>
+                <div class="small text-muted">Total Records</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-3">
+        <div class="card text-center">
+            <div class="card-body py-3">
+                <div class="fs-2 fw-bold text-danger">@Model.ActiveCount</div>
+                <div class="small text-muted">Currently Active</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-3">
+        <div class="card text-center">
+            <div class="card-body py-3">
+                <div class="fs-2 fw-bold text-warning">@Model.WarningCount</div>
+                <div class="small text-muted">Warnings</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-3">
+        <div class="card text-center">
+            <div class="card-body py-3">
+                <div class="fs-2 fw-bold text-danger">@Model.BanCount</div>
+                <div class="small text-muted">Bans</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!Model.History.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-shield-check me-2"></i>
+        This user has no warning or restriction history.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Type</th>
+                    <th>Reason</th>
+                    <th>Scope</th>
+                    <th>Issued</th>
+                    <th>Expires</th>
+                    <th>Status</th>
+                    <th>Issued By</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.History)
+                {
+                    <tr class="@(r.Active ? "" : "table-secondary text-muted")">
+                        <td>
+                            @{
+                                var typeBadge = r.RestrictionType switch
+                                {
+                                    "Ban" => "badge bg-danger",
+                                    "Warning" => "badge bg-warning text-dark",
+                                    "Suspension" => "badge bg-orange text-dark",
+                                    _ => "badge bg-secondary"
+                                };
+                            }
+                        <span class="@typeBadge">@r.RestrictionType</span>
+                    </td>
+                    <td>
+                        @(string.IsNullOrWhiteSpace(r.RestrictionReason)
+                                            ? "—" : r.RestrictionReason)
+                                                                    </td>
+                                                                    <td class="small text-muted">
+                        @(string.IsNullOrWhiteSpace(r.RestrictionScope)
+                                            ? "Full System" : r.RestrictionScope)
+                                                                             </td>
+                                                                             <td class="small">@r.RestrictedAt.ToString("MMM d, yyyy")</td>
+                                                                             <td class="small">
+                        @(r.ExpirationDate.HasValue
+                                            ? r.ExpirationDate.Value.ToString("MMM d, yyyy")
+                                            : "Permanent")
+                </td>
+                <td>
+                    @{
+                                var statusBadge = r.Status switch
+                                {
+                                    "Active" => "badge bg-danger",
+                                    "Expired" => "badge bg-secondary",
+                                    "Lifted" => "badge bg-success",
+                                    "Permanent" => "badge bg-danger",
+                                    _ => "badge bg-light text-dark"
+                                };
+                            }
+                            <span class="@statusBadge">@r.Status</span>
+                        </td>
+                        <td class="small text-muted">@r.RestrictedByUserID</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-muted small">@Model.TotalCount record(s) — most recent first.</p>
+}

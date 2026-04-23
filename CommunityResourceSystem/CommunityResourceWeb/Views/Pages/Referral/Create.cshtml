@@ -17,85 +17,6 @@
     ViewData["ActivePage"] = "Referral";
 }
 
-<style>
-    .ref-header {
-        background: #4A90A4;
-        color: #fff;
-        padding: 1rem 1.25rem 0.85rem;
-        border-radius: 6px;
-        margin-bottom: 1.25rem;
-    }
-
-        .ref-header h2 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin: 0 0 2px;
-        }
-
-        .ref-header small {
-            font-size: 0.8rem;
-            opacity: 0.85;
-        }
-
-    .section-card {
-        border: 1px solid #ddd;
-        border-radius: 6px;
-        padding: 1rem 1.1rem;
-        margin-bottom: 1rem;
-        background: #fff;
-    }
-
-        .section-card h5 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #4A90A4;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 0.5rem;
-            margin-bottom: 0.85rem;
-        }
-
-    .form-label {
-        font-weight: 600;
-        font-size: 0.85rem;
-        color: #2C3E50;
-    }
-
-    .required-star {
-        color: #C0392B;
-        margin-left: 2px;
-    }
-
-    .field-hint {
-        font-size: 0.75rem;
-        color: #888;
-        margin-top: 2px;
-    }
-
-    .considerations-card {
-        background: #f0fbf3;
-        border-color: #c3e6cb;
-    }
-
-        .considerations-card h5 {
-            color: #155724;
-        }
-
-    .checkbox-group {
-        display: flex;
-        gap: 2rem;
-        flex-wrap: wrap;
-        padding: 0.5rem 0;
-    }
-
-        .checkbox-group .form-check {
-            min-width: 160px;
-        }
-
-        .checkbox-group .form-check-label {
-            font-size: 0.875rem;
-        }
-</style>
-
 @* ── Page Header ──────────────────────────────────────────────────────────── *@
 <div class="ref-header">
     <h2><i class="bi bi-person-lines-fill me-2"></i>Create Referral Entry</h2>
@@ -134,8 +55,7 @@
                     @foreach (var p in Model.Providers)
                     {
                         <option value="@p.ProviderID"
-                                selected="@(p.ProviderID == Model.ProviderID
-                                                                    ? "selected" : null)">
+                                selected="@(p.ProviderID == Model.ProviderID? "selected" : null)">
                         @p.OrganizationName
                         (@p.City, @p.State)
                     </option>

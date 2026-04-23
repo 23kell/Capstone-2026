@@ -1,0 +1,92 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/19/2026
+    Summary:        User-facing "Submit Support Ticket" form (CRS-SYS-40 self-service).
+                    Subject + description fields. Validation messages render inline
+                    via asp-validation-for. Cancel returns to the My Tickets list.
+                    Path: Views/Pages/MyTickets/Create.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   04/19/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.SupportTicketCreateViewModel
+
+@{
+    ViewData["Title"] = "Submit a Support Ticket";
+    ViewData["ActivePage"] = "MyTickets";
+}
+
+<div class="crs-page-header">
+    <h1 class="crs-page-title">
+        <i class="bi bi-plus-circle me-2" style="color: var(--crs-primary);"></i>
+        Submit a Support Ticket
+    </h1>
+    <p class="crs-page-subtitle">
+        Tell us what's going on and our team will follow up.
+    </p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"
+             role="alert" style="display: none;"></div>
+
+        <div class="content-card">
+            <form asp-controller="MyTickets" asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="TicketSubject" class="form-label fw-semibold">
+                        Subject <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="TicketSubject"
+                           class="form-control"
+                           maxlength="255"
+                           placeholder="Short summary of the issue"
+                           autofocus />
+                    <span asp-validation-for="TicketSubject"
+                          class="text-danger small"></span>
+                    <div class="form-text">
+                        Up to 255 characters. Be specific so our team can help quickly.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TicketDescription" class="form-label fw-semibold">
+                        Description <span class="text-danger">*</span>
+                    </label>
+                    <textarea asp-for="TicketDescription"
+                              class="form-control"
+                              rows="8"
+                              placeholder="Describe what happened, what you expected, and any error messages you saw."></textarea>
+                    <span asp-validation-for="TicketDescription"
+                          class="text-danger small"></span>
+                    <div class="form-text">
+                        Include steps to reproduce the issue if you can.
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <a asp-controller="MyTickets" asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-crs-primary">
+                        <i class="bi bi-send me-1"></i> Submit Ticket
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <p class="text-muted small mt-3 text-center mb-0">
+            <i class="bi bi-shield-check me-1"></i>
+            Your ticket will be visible to our admin team and tracked under your account.
+        </p>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

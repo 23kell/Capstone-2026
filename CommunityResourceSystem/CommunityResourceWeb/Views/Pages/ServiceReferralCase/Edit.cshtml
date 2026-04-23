@@ -1,0 +1,274 @@
+﻿@*
+    Destination:     Views/Pages/ServiceReferralCase/Edit.cshtml
+    Creator:         Edward McKeown
+    Created:         04/18/2026
+    Summary:         Edit / Assign form. Polymorphic on the model type —
+                     accepts either ServiceReferralCaseEditViewModel (field
+                     edits, CRS-SYS-57) or ServiceReferralCaseAssignViewModel
+                     (reassignment, CRS-SYS-59). The controller's Edit and
+                     Assign actions both return this single view so that the
+                     URL stays clean and the two variants share the same
+                     surrounding chrome.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Added cascading Role→Employee dropdown to the Assign
+                      variant. Existing assignment on page load triggers a
+                      role lookup so the current employee selection survives
+                      a round-trip when ModelState is valid.
+*@
+
+@model object
+@{
+    ViewData["ActivePage"] = "CaseManagement";
+
+    var editVM =
+        Model as CommunityResourceWeb.Models.ServiceReferralCaseEditViewModel;
+    var assignVM =
+        Model as CommunityResourceWeb.Models.ServiceReferralCaseAssignViewModel;
+
+    string title = editVM != null ? "Edit Case" : "Assign Case";
+    int caseID = editVM?.CaseID ?? assignVM?.CaseID ?? 0;
+    string caseTitle = editVM?.CaseTitle ?? assignVM?.CaseTitle ?? "";
+
+    ViewData["Title"] = title;
+}
+
+<div class="ref-header">
+    <h2><i class="bi bi-pencil-square me-2"></i>@title</h2>
+    <small>Case #@caseID — @caseTitle</small>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        <strong>Please correct the errors below.</strong>
+        <ul class="mb-0 mt-1">
+            @foreach (var error in ViewData.ModelState.Values
+                    .SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+@if (editVM != null)
+{
+    <form asp-action="Edit" asp-controller="ServiceReferralCase"
+          asp-route-id="@editVM.CaseID" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="@editVM.CaseID" />
+
+        <div class="section-card">
+            <h5><i class="bi bi-file-text me-2"></i>Case Fields</h5>
+            <div class="mb-3">
+                <label for="CaseTitle" class="form-label">
+                    Case Title<span class="required-star">*</span>
+                </label>
+                <input name="CaseTitle" id="CaseTitle" class="form-control"
+                       value="@editVM.CaseTitle" />
+            </div>
+
+            <div class="mb-3">
+                <label for="CaseDescription" class="form-label">Description</label>
+                <textarea name="CaseDescription" id="CaseDescription"
+                      class="form-control" rows="4">@editVM.CaseDescription</textarea>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label for="ReferralType" class="form-label">
+                        Referral Type
+                    </label>
+                    <select name="ReferralType" id="ReferralType" class="form-select">
+                        @foreach (var t in
+                                            CommunityResourceWeb.Models.ServiceReferralCaseEditViewModel.ReferralTypeChoices)
+                        {
+                            <option value="@t"
+                                    selected="@(t == editVM.ReferralType ? "selected" : null)">
+                                @t
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="Priority" class="form-label">Priority</label>
+                    <select name="Priority" id="Priority" class="form-select">
+                        @foreach (var p in
+                                            CommunityResourceWeb.Models.ServiceReferralCaseEditViewModel.PriorityChoices)
+                        {
+                            <option value="@p"
+                                    selected="@(p == editVM.Priority ? "selected" : null)">
+                                @p
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="Status" class="form-label">Status</label>
+                    <select name="Status" id="Status" class="form-select">
+                        @foreach (var s in
+                                            CommunityResourceWeb.Models.ServiceReferralCaseEditViewModel.StatusChoices)
+                        {
+                            <option value="@s"
+                                    selected="@(s == editVM.Status ? "selected" : null)">
+                                @s
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 mt-3 mb-3">
+            <button type="submit" class="btn btn-crs-primary px-5">
+                <i class="bi bi-check-lg me-2"></i>Save Changes
+            </button>
+            <a asp-action="Details" asp-controller="ServiceReferralCase"
+               asp-route-id="@editVM.CaseID"
+               class="btn btn-outline-secondary px-5">
+                <i class="bi bi-arrow-left me-2"></i>Cancel
+            </a>
+        </div>
+    </form>
+}
+else if (assignVM != null)
+{
+    <form asp-action="Assign" asp-controller="ServiceReferralCase"
+          asp-route-id="@assignVM.CaseID" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="@assignVM.CaseID" />
+
+        <div class="section-card">
+            <h5><i class="bi bi-person-check me-2"></i>Assignment</h5>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="RoleFilter" class="form-label">
+                        Role Filter
+                    </label>
+                    <select id="RoleFilter" name="RoleFilter" class="form-select">
+                        <option value="">-- Select Role --</option>
+                        @foreach (var r in assignVM.RoleOptions)
+                        {
+                            <option value="@r.RoleID">@r.DisplayText</option>
+                        }
+                    </select>
+                    <div class="field-hint">
+                        Pick a role to populate the employee list.
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label for="AssignedEmployeeID" class="form-label">
+                        Assigned Employee
+                    </label>
+                    <select name="AssignedEmployeeID" id="AssignedEmployeeID"
+                            class="form-select"
+                            data-initial-value="@assignVM.AssignedEmployeeID"
+                            disabled>
+                        <option value="">-- Pick a role first --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <label for="AssignedServiceProviderID" class="form-label">
+                    Assigned Service Provider
+                </label>
+                <select name="AssignedServiceProviderID" id="AssignedServiceProviderID"
+                        class="form-select">
+                    <option value="">-- None --</option>
+                    @foreach (var p in assignVM.ProviderOptions)
+                    {
+                        <option value="@p.ProviderID"
+                                selected="@(p.ProviderID == assignVM.AssignedServiceProviderID ? "selected" : null)">
+                            @p.OrganizationName (@p.City, @p.State)
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="mt-3">
+                <label for="AssignedServiceListID" class="form-label">
+                    Assigned Service List ID
+                </label>
+                <input name="AssignedServiceListID" id="AssignedServiceListID"
+                       class="form-control" type="number"
+                       value="@assignVM.AssignedServiceListID" />
+                <div class="field-hint">Optional — numeric ID of a service list.</div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 mt-3 mb-3">
+            <button type="submit" class="btn btn-crs-primary px-5">
+                <i class="bi bi-check-lg me-2"></i>Save Assignment
+            </button>
+            <a asp-action="Details" asp-controller="ServiceReferralCase"
+               asp-route-id="@assignVM.CaseID"
+               class="btn btn-outline-secondary px-5">
+                <i class="bi bi-arrow-left me-2"></i>Cancel
+            </a>
+        </div>
+    </form>
+
+    @section Scripts {
+        <script>
+            // Cascading Role → Employee on the Assign form.
+            // Unlike Create, Assign may already have an employee selected
+            // on page load. We don't know which role that employee holds,
+            // so we leave the dropdown blank until the user picks a role.
+            // If they pick a role and the previously-assigned employee is
+            // in that role's member list, the <select> is re-selected so
+            // the round-trip preserves their choice.
+            (function () {
+                const roleFilter = document.getElementById('RoleFilter');
+                const employeeSel = document.getElementById('AssignedEmployeeID');
+                if (!roleFilter || !employeeSel) return;
+
+                const initialEmployee = employeeSel.dataset.initialValue || '';
+
+                roleFilter.addEventListener('change', function () {
+                    const roleID = roleFilter.value;
+                    employeeSel.innerHTML =
+                        '<option value="">-- Loading... --</option>';
+                    employeeSel.disabled = true;
+
+                    if (!roleID) {
+                        employeeSel.innerHTML =
+                            '<option value="">-- Pick a role first --</option>';
+                        return;
+                    }
+
+                    fetch('/ServiceReferralCase/GetUsersByRole?roleID=' +
+                            encodeURIComponent(roleID))
+                        .then(function (res) { return res.json(); })
+                        .then(function (users) {
+                            if (!users || users.length === 0) {
+                                employeeSel.innerHTML =
+                                    '<option value="">-- No users in this role --</option>';
+                                employeeSel.disabled = true;
+                                return;
+                            }
+                            let html = '<option value="">-- Unassigned --</option>';
+                            users.forEach(function (u) {
+                                const sel = (u.userID === initialEmployee)
+                                    ? ' selected' : '';
+                                html += '<option value="' + u.userID + '"' + sel + '>' +
+                                        (u.displayText || u.userID) +
+                                        '</option>';
+                            });
+                            employeeSel.innerHTML = html;
+                            employeeSel.disabled = false;
+                        })
+                        .catch(function (err) {
+                            console.error('Error loading users by role:', err);
+                            employeeSel.innerHTML =
+                                '<option value="">-- Error loading --</option>';
+                            employeeSel.disabled = true;
+                        });
+                });
+            })();
+        </script>
+    }
+}

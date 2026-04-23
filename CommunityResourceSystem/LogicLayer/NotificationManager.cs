@@ -575,5 +575,92 @@ namespace LogicLayer
         }
 
         #endregion
+		
+		/// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/29/2026
+        /// Summary:            Creates an approval notification in the notification
+        ///                     center for the applicant whose provider application
+        ///                     was approved.
+        ///                     CRS-SYS-110   Notify Applicant of Application Decision.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/29/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        public bool NotifyApplicationApproved(string applicantUserID,
+                                              string organizationName)
+        {
+            if (string.IsNullOrWhiteSpace(applicantUserID))
+            {
+                throw new ArgumentException(
+                    "Applicant UserID is required.", nameof(applicantUserID));
+            }
+
+            try
+            {
+                string title = "Service Provider Application Approved";
+                string message = $"Congratulations! Your application for " +
+                                 $"'{organizationName}' has been approved. " +
+                                 $"Your organization is now listed as an active " +
+                                 $"service provider in the CRS system.";
+
+                int rows = _accessor.InsertApplicationDecisionNotification(
+                    applicantUserID, title, message, "ApplicationApproved");
+
+                return rows > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(
+                    "Could not create application approval notification.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/29/2026
+        /// Summary:            Creates a denial notification in the notification
+        ///                     center for the applicant whose provider application
+        ///                     was denied.
+        ///                     CRS-SYS-110   Notify Applicant of Application Decision.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/29/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        public bool NotifyApplicationDenied(string applicantUserID,
+                                            string organizationName,
+                                            string reviewNotes = null)
+        {
+            if (string.IsNullOrWhiteSpace(applicantUserID))
+            {
+                throw new ArgumentException(
+                    "Applicant UserID is required.", nameof(applicantUserID));
+            }
+
+            try
+            {
+                string title = "Service Provider Application Not Approved";
+                string message = $"Your application for '{organizationName}' " +
+                                 $"was not approved at this time.";
+
+                if (!string.IsNullOrWhiteSpace(reviewNotes))
+                {
+                    message += $" Administrator notes: {reviewNotes}";
+                }
+
+                message += " If you have questions, please contact CRS support.";
+
+                int rows = _accessor.InsertApplicationDecisionNotification(
+                    applicantUserID, title, message, "ApplicationDenied");
+
+                return rows > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(
+                    "Could not create application denial notification.", ex);
+            }
+        }
+
     }
 }

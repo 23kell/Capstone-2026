@@ -5,10 +5,20 @@
      Summary: XAML detail page for CRS-SYS-49 (View Referral Status and Details).
               Shows a status progress bar (Submitted → Assigned → In Progress →
               Resolved), Basic Info, Assignment Info, referred person contact,
-              and special considerations. Mirrors the wireframe design.
+              and special considerations.
      Last Updated By: Edward McKeown
-     Last Updated: 03/20/2026
-     What Was Changed: Initial Creation.
+     Last Updated: 04/15/2026
+     What Was Changed: Fixed header row from Height=70 to Height=50 per standard;
+                       removed subtitle TextBlock and status badge Border from header
+                       (header contains only the title TextBlock per standard) — status
+                       badge is preserved as a named element inside the content area
+                       instead; changed header Padding from "15,10" with VerticalAlignment
+                       Grid wrapper to plain Padding="15,10"; standardized content Border
+                       spec (Margin=10,8,10,0 BorderBrush=#CCCCCC BorderThickness=1
+                       Padding=15) replacing bare Margin=10,5,10,5; standardized footer
+                       Background to #F8F8F8 and moved btnBack to right-aligned StackPanel;
+                       set footer button to Height=32; removed BorderThickness=0 from
+                       footer button.
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.ReferralDetailPage"
@@ -24,34 +34,39 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="70"/>
-            <RowDefinition />
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
             <Grid>
-                <StackPanel VerticalAlignment="Center">
-                    <TextBlock x:Name="txtReferralTitle"
-                               Text="Referral Details"
-                               FontSize="17" FontWeight="Bold" Foreground="White"/>
-                    <TextBlock x:Name="txtReferralID"
-                               Foreground="#D1ECF1" FontSize="11" Margin="0,2,0,0"/>
-                </StackPanel>
+                <TextBlock x:Name="txtReferralTitle"
+                           Text="Referral Details"
+                           FontSize="20" FontWeight="Bold"
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
                 <Border x:Name="bdrStatusBadge"
                         HorizontalAlignment="Right" VerticalAlignment="Center"
                         CornerRadius="12" Padding="12,5">
                     <TextBlock x:Name="txtStatusBadge"
-                               FontWeight="Bold" FontSize="11" Foreground="White"/>
+                               FontWeight="Bold" FontSize="11"/>
                 </Border>
             </Grid>
         </Border>
 
         <!-- Content -->
-        <Border Grid.Row="1" Margin="10,5,10,5">
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="5">
+                <StackPanel>
+
+                    <!-- Referral ID sub-label -->
+                    <TextBlock x:Name="txtReferralID"
+                               FontSize="11" Foreground="#555555"
+                               Margin="0,0,0,10"/>
 
                     <!-- Status Progress Bar -->
                     <Border BorderBrush="#DDDDDD" BorderThickness="1"
@@ -70,26 +85,22 @@
                                 <Border x:Name="bdrStep1" Grid.Column="0"
                                         CornerRadius="3" Padding="5,4" Margin="2">
                                     <TextBlock Text="Submitted" FontSize="11"
-                                               FontWeight="Bold"
-                                               HorizontalAlignment="Center"/>
+                                               FontWeight="Bold" HorizontalAlignment="Center"/>
                                 </Border>
                                 <Border x:Name="bdrStep2" Grid.Column="1"
                                         CornerRadius="3" Padding="5,4" Margin="2">
                                     <TextBlock Text="Assigned" FontSize="11"
-                                               FontWeight="Bold"
-                                               HorizontalAlignment="Center"/>
+                                               FontWeight="Bold" HorizontalAlignment="Center"/>
                                 </Border>
                                 <Border x:Name="bdrStep3" Grid.Column="2"
                                         CornerRadius="3" Padding="5,4" Margin="2">
                                     <TextBlock Text="In Progress" FontSize="11"
-                                               FontWeight="Bold"
-                                               HorizontalAlignment="Center"/>
+                                               FontWeight="Bold" HorizontalAlignment="Center"/>
                                 </Border>
                                 <Border x:Name="bdrStep4" Grid.Column="3"
                                         CornerRadius="3" Padding="5,4" Margin="2">
                                     <TextBlock Text="Resolved" FontSize="11"
-                                               FontWeight="Bold"
-                                               HorizontalAlignment="Center"/>
+                                               FontWeight="Bold" HorizontalAlignment="Center"/>
                                 </Border>
                             </Grid>
                         </StackPanel>
@@ -109,24 +120,16 @@
                                     <ColumnDefinition/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="TITLE" FontSize="10"
-                                               FontWeight="Bold" Foreground="Gray"/>
-                                    <TextBlock x:Name="txtTitle" FontSize="12"
-                                               TextWrapping="Wrap" Margin="0,2,0,8"/>
-                                    <TextBlock Text="PRIORITY" FontSize="10"
-                                               FontWeight="Bold" Foreground="Gray"/>
-                                    <TextBlock x:Name="txtPriority" FontSize="12"
-                                               Margin="0,2,0,8" FontWeight="Bold"/>
+                                    <TextBlock Text="TITLE" FontSize="10" FontWeight="Bold" Foreground="Gray"/>
+                                    <TextBlock x:Name="txtTitle" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,8"/>
+                                    <TextBlock Text="PRIORITY" FontSize="10" FontWeight="Bold" Foreground="Gray"/>
+                                    <TextBlock x:Name="txtPriority" FontSize="12" Margin="0,2,0,8" FontWeight="Bold"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="PROVIDER" FontSize="10"
-                                               FontWeight="Bold" Foreground="Gray"/>
-                                    <TextBlock x:Name="txtProvider" FontSize="12"
-                                               TextWrapping="Wrap" Margin="0,2,0,8"/>
-                                    <TextBlock Text="DESCRIPTION" FontSize="10"
-                                               FontWeight="Bold" Foreground="Gray"/>
-                                    <TextBlock x:Name="txtDescription" FontSize="12"
-                                               TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    <TextBlock Text="PROVIDER" FontSize="10" FontWeight="Bold" Foreground="Gray"/>
+                                    <TextBlock x:Name="txtProvider" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,8"/>
+                                    <TextBlock Text="DESCRIPTION" FontSize="10" FontWeight="Bold" Foreground="Gray"/>
+                                    <TextBlock x:Name="txtDescription" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Grid>
                         </StackPanel>
@@ -147,24 +150,16 @@
                                     <ColumnDefinition/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="NAME" FontSize="10"
-                                               FontWeight="Bold" Foreground="Gray"/>
-                                    <TextBlock x:Name="txtReferredName" FontSize="12"
-                                               FontWeight="Bold" Margin="0,2,0,8"/>
-                                    <TextBlock Text="EMAIL" FontSize="10"
-                                               FontWeight="Bold" Foreground="Gray"/>
-                                    <TextBlock x:Name="txtEmail" FontSize="12"
-                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="NAME" FontSize="10" FontWeight="Bold" Foreground="Gray"/>
+                                    <TextBlock x:Name="txtReferredName" FontSize="12" FontWeight="Bold" Margin="0,2,0,8"/>
+                                    <TextBlock Text="EMAIL" FontSize="10" FontWeight="Bold" Foreground="Gray"/>
+                                    <TextBlock x:Name="txtEmail" FontSize="12" Margin="0,2,0,0"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="PHONE" FontSize="10"
-                                               FontWeight="Bold" Foreground="Gray"/>
-                                    <TextBlock x:Name="txtPhone" FontSize="12"
-                                               Margin="0,2,0,8"/>
-                                    <TextBlock Text="PREFERRED CONTACT" FontSize="10"
-                                               FontWeight="Bold" Foreground="Gray"/>
-                                    <TextBlock x:Name="txtContactMethod" FontSize="12"
-                                               Margin="0,2,0,0"/>
+                                    <TextBlock Text="PHONE" FontSize="10" FontWeight="Bold" Foreground="Gray"/>
+                                    <TextBlock x:Name="txtPhone" FontSize="12" Margin="0,2,0,8"/>
+                                    <TextBlock Text="PREFERRED CONTACT" FontSize="10" FontWeight="Bold" Foreground="Gray"/>
+                                    <TextBlock x:Name="txtContactMethod" FontSize="12" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Grid>
                         </StackPanel>
@@ -172,21 +167,18 @@
 
                     <!-- Special Considerations -->
                     <Border BorderBrush="#C3E6CB" BorderThickness="1"
-                            CornerRadius="4" Padding="15"
-                            Margin="0,0,0,12" Background="#F0FBF3">
+                            CornerRadius="4" Padding="15" Margin="0,0,0,12"
+                            Background="#F0FBF3">
                         <StackPanel>
                             <TextBlock Text="Special Considerations"
                                        FontSize="13" FontWeight="Bold"
                                        Foreground="#155724" Margin="0,0,0,10"/>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                <TextBlock x:Name="txtVeteran" FontSize="12"
-                                           Margin="0,0,20,0"/>
-                                <TextBlock x:Name="txtSenior" FontSize="12"
-                                           Margin="0,0,20,0"/>
+                                <TextBlock x:Name="txtVeteran" FontSize="12" Margin="0,0,20,0"/>
+                                <TextBlock x:Name="txtSenior" FontSize="12" Margin="0,0,20,0"/>
                                 <TextBlock x:Name="txtDisability" FontSize="12"/>
                             </StackPanel>
-                            <TextBlock Text="ADDITIONAL NOTES" FontSize="10"
-                                       FontWeight="Bold" Foreground="Gray"/>
+                            <TextBlock Text="ADDITIONAL NOTES" FontSize="10" FontWeight="Bold" Foreground="Gray"/>
                             <TextBlock x:Name="txtConsiderations" FontSize="12"
                                        TextWrapping="Wrap" Margin="0,2,0,0"
                                        FontStyle="Italic" Foreground="#333333"/>
@@ -198,14 +190,18 @@
         </Border>
 
         <!-- Footer -->
-        <Border Grid.Row="2" Background="#F5F5F5"
+        <Border Grid.Row="2"
                 BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
-                Padding="15,8">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button x:Name="btnBack" Content="← Back to My Referrals"
-                        Width="170" Height="32"
-                        Background="#2C3E50" Foreground="White"
-                        FontWeight="Bold" BorderThickness="0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnBack"
+                        Content="← Back to My Referrals"
+                        MinWidth="160" Height="32"
+                        Style="{StaticResource BtnNeutral}"
+                        FontWeight="Bold"
                         Click="btnBack_Click"/>
             </StackPanel>
         </Border>

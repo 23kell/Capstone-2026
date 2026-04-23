@@ -136,5 +136,29 @@ namespace LogicLayer
                     "Error retrieving referrals for user.", ex);
             }
         }
+
+        /// <summary>
+        /// Creator:    Edward McKeown
+        /// Created:    04/19/2026
+        /// Summary:    Retrieves every referral in the database, newest first.
+        ///             Returns an empty list if no referrals exist. Used by
+        ///             CRS-SYS-55 to populate the "Source Referral" linking
+        ///             dropdown on the Create Case form.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public List<Referral> GetAllReferrals()
+        {
+            try
+            {
+                return _referralAccessor.SelectAllReferrals();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException(
+                    "Error retrieving referrals.", ex);
+            }
+        }
     }
 }

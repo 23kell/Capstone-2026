@@ -1,0 +1,115 @@
+﻿<!--
+<Summary>
+Creator:            Edward McKeown
+Created:            04/08/2026
+Summary:            WPF admin page for CRS-VT-76 (Deactivate a Coordinator Group).
+                    Loads ALL coordinator groups across all users into a DataGrid
+                    (active and inactive). The admin selects a row and uses the
+                    Deactivate or Reactivate button to change the group's status.
+                    Active groups are displayed first. Only accessible to admins —
+                    the AdminPanelPage verifies the Admin role before navigating here.
+Last Updated By:    Edward McKeown
+Last Updated:       04/08/2026
+What Was Changed:   Initial Creation
+<Summary>
+-->
+<Page x:Class="WpfPresentation.Pages.ManageCoordinatorGroupPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d"
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Manage Coordinator Groups"
+      Background="White">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <!-- ═══ Header ═══════════════════════════════════════════════════════ -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="MANAGE COORDINATOR GROUPS"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
+        </Border>
+
+        <!-- ═══ Main Content ═════════════════════════════════════════════════ -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC"
+                BorderThickness="1" Margin="10" Padding="15">
+            <StackPanel>
+
+                <TextBlock Text="Select a group, then use the buttons below to deactivate or reactivate it."
+                           FontSize="13" Foreground="#555555" Margin="0,0,0,12"/>
+
+                <!-- All Groups DataGrid -->
+                <DataGrid x:Name="dgAllGroups"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          CanUserResizeRows="False"
+                          SelectionMode="Single"
+                          SelectionChanged="DgAllGroups_SelectionChanged"
+                          BorderBrush="#CCCCCC"
+                          BorderThickness="1"
+                          RowHeaderWidth="0"
+                          MaxHeight="300"
+                          Margin="0,0,0,12">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Group ID"
+                                           Binding="{Binding GroupID}"
+                                           Width="90"/>
+                        <DataGridTextColumn Header="Group Name"
+                                           Binding="{Binding GroupName}"
+                                           Width="*"/>
+                        <DataGridTextColumn Header="Owner (User ID)"
+                                           Binding="{Binding UserID}"
+                                           Width="230"/>
+                        <DataGridTextColumn Header="Status"
+                                           Binding="{Binding StatusDisplay}"
+                                           Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- No selection warning -->
+                <TextBlock x:Name="lblNoSelectionWarning"
+                           Text="Please select a group from the list above."
+                           Foreground="Red" FontSize="11"
+                           Margin="0,0,0,6"
+                           Visibility="Collapsed"/>
+
+                <!-- Action Buttons -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+
+                    <Button x:Name="btnDeactivate"
+                            Content="Deactivate Group"
+                            Height="34"
+                            MinWidth="140"
+                            Margin="0,0,10,0"
+                            Background="#C0392B"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            BorderThickness="0"
+                            IsEnabled="False"
+                            Click="BtnDeactivate_Click"/>
+
+                    <Button x:Name="btnReactivate"
+                            Content="Reactivate Group"
+                            Height="34"
+                            MinWidth="140"
+                            Background="#27AE60"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            BorderThickness="0"
+                            IsEnabled="False"
+                            Click="BtnReactivate_Click"/>
+
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

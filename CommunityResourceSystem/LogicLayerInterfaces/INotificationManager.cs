@@ -240,5 +240,38 @@ namespace LogicLayerInterfaces
         bool CreateCustomNotification(string userID, string title, string message, string category);
 
         #endregion
+		
+		/// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/29/2026
+        /// Summary:            Sends an approval notification to the applicant
+        ///                     whose provider application was approved.
+        ///                     CRS-SYS-110   Notify Applicant of Application Decision.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/29/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        /// <param name="applicantUserID">UserID of the approved applicant</param>
+        /// <param name="organizationName">Name of the approved organization</param>
+        /// <returns>True if notification was created successfully</returns>
+        bool NotifyApplicationApproved(string applicantUserID, string organizationName);
+
+        /// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            03/29/2026
+        /// Summary:            Sends a denial notification to the applicant
+        ///                     whose provider application was denied.
+        ///                     CRS-SYS-110   Notify Applicant of Application Decision.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       03/29/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        /// <param name="applicantUserID">UserID of the denied applicant</param>
+        /// <param name="organizationName">Name of the organization on the application</param>
+        /// <param name="reviewNotes">Optional denial reason to include in the message</param>
+        /// <returns>True if notification was created successfully</returns>
+        bool NotifyApplicationDenied(string applicantUserID, string organizationName,
+                                     string reviewNotes = null);
+
     }
 }

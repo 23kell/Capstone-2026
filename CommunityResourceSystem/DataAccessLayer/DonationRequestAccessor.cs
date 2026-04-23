@@ -20,7 +20,14 @@ namespace DataAccessLayer
     /// Last Updated By: Cooper Wilson
     /// Last Updated: 03/04/2026
     /// What Was Changed: Added methods for deactivating and viewing donation requests
+    /// Last Updated By: Edward McKeown
+    ///   Last Updated:    04/05/2026
+    ///   What Was Changed: Added InsertPickupDeliveryDetail for UC-GRP-39 fix.
+    ///                     The WPF form now calls this first to create a
+    ///                     PickupDeliveryDetail record, then passes the returned
+    ///                     ID to InsertDonationRequest.
     /// </summary>
+
     public class DonationRequestAccessor : IDonationRequestAccessor
     {
         /// <summary>
@@ -795,6 +802,62 @@ namespace DataAccessLayer
 
             return rows;
         }
+		
+		/// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/05/2026
+        /// Summary: Calls sp_insert_pickup_delivery_detail to insert a new
+        ///          PickupDeliveryDetail record and returns the
+        ///          auto-generated PickupDeliveryDetailID.
+        ///          Must be called before InsertDonationRequest so the
+        ///          caller has a valid FK value to pass in.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int InsertPickupDeliveryDetail(string userID, string streetAddress,
+            string city, string state, string zipCode, string specialInstruction)
+        {
+            int newDetailID = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_insert_pickup_delivery_detail", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@UserID", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@StatusID", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@StreetAddress", SqlDbType.NVarChar, 150);
+            cmd.Parameters.Add("@City", SqlDbType.NVarChar, 100);
+            cmd.Parameters.Add("@State", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@ZipCode", SqlDbType.NVarChar, 10);
+            cmd.Parameters.Add("@SpecialInstruction", SqlDbType.NVarChar, 500);
+
+            cmd.Parameters["@UserID"].Value = userID;
+            cmd.Parameters["@StatusID"].Value = "Pending";
+            cmd.Parameters["@StreetAddress"].Value = streetAddress;
+            cmd.Parameters["@City"].Value = city;
+            cmd.Parameters["@State"].Value = state;
+            cmd.Parameters["@ZipCode"].Value = zipCode;
+            cmd.Parameters["@SpecialInstruction"].Value =
+                string.IsNullOrWhiteSpace(specialInstruction) ? "" : specialInstruction;
+
+            try
+            {
+                conn.Open();
+                newDetailID = Convert.ToInt32(cmd.ExecuteScalar());
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return newDetailID;
+        }
+
     }
 }
 

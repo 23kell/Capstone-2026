@@ -119,6 +119,46 @@ namespace WpfPresentation.Pages
 
             NavigationService.Navigate(new SelectUserAdminPage(user));
         }
+
+        ///<Summary>
+        ///Creator:           Edward McKeown
+        ///Created:           03/29/2026
+        ///Summary:           Handles the Warning History hyperlink click in the
+        ///                   DataGrid. Reads the User from the hyperlink's DataContext
+        ///                   and navigates to UserWarningHistoryPage for that user.
+        ///                   CRS-SYS-116 — View User Warning History.
+        ///Last Updated By:   Edward McKeown
+        ///Last Updated:      03/29/2026
+        ///What Was Changed:  Initial Creation.
+        ///<Summary>
+        private void ViewWarningHistory_Click(object sender, RoutedEventArgs e)
+        {
+            User user = null;
+
+            if (sender is Hyperlink hyperlink)
+            {
+                user = hyperlink.DataContext as User;
+            }
+
+            if (user == null)
+            {
+                MessageBox.Show("Could not determine the selected user.",
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MainWindow parent = Window.GetWindow(this) as MainWindow;
+            UserVM accessToken = parent?._accessToken;
+
+            string displayName = $"{user.GivenName} {user.FamilyName}".Trim();
+            if (string.IsNullOrWhiteSpace(displayName))
+            {
+                displayName = user.Email ?? user.UserID;
+            }
+
+            NavigationService?.Navigate(
+                new UserWarningHistoryPage(accessToken, user.UserID, displayName));
+        }
     }
 }
 

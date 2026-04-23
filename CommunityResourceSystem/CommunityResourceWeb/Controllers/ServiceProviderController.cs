@@ -11,13 +11,18 @@
 //                   Create, Edit, Deactivate, and Activate are Admin/Manager only.
 //                   This mirrors the WPF mnuViewAllProviders / mnuCreateProvider
 //                   authentication checks in MainWindow.xaml.cs.
+// Last Updated By: Edward McKeown
+// Last Updated:    04/17/2026
+// What Was Changed: Injected IUserManager to support assigned user dropdown on Create/Edit.
 
 using CommunityResourceWeb.Models;
 using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 
 namespace CommunityResourceWeb.Controllers
@@ -33,18 +38,34 @@ namespace CommunityResourceWeb.Controllers
     /// What Was Changed: Added controller-level [Authorize]. Read actions (Index, Detail)
     ///                   are open to any authenticated user. Write actions retain their
     ///                   individual [Authorize(Roles = "Admin,Manager")] constraints.
+    /// Last Updated By: Edward McKeown
+    /// Last Updated:    04/17/2026
+    /// What Was Changed: Injected IUserManager to support assigned user dropdown on Create/Edit.
     /// </summary>
     [Authorize]
     public class ServiceProviderController : Controller
     {
         private readonly IServiceProviderManager _serviceProviderManager;
+        private readonly IUserManager _userManager;
         private readonly ILogger<ServiceProviderController> _logger;
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/07/2026
+        /// Summary: Constructor with constructor injection per n-tier rules.
+        ///          Accepts IServiceProviderManager, IUserManager, and ILogger.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Added IUserManager parameter to support assigned user
+        ///                   dropdown population on Create and Edit actions.
+        /// </summary>
         public ServiceProviderController(
             IServiceProviderManager serviceProviderManager,
+            IUserManager userManager,
             ILogger<ServiceProviderController> logger)
         {
             _serviceProviderManager = serviceProviderManager;
+            _userManager = userManager;
             _logger = logger;
         }
 
@@ -173,30 +194,45 @@ namespace CommunityResourceWeb.Controllers
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/07/2026
-        /// Summary: GET — Returns a blank create form. Admin/Manager only.
+        /// Summary: GET — Returns a blank create form with a populated user dropdown
+        ///          so the admin can assign a user account to the new provider.
+        ///          Admin/Manager only.
         ///          Route: /ServiceProvider/Create
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/07/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Added AvailableUsers population via IUserManager so the
+        ///                   admin can select the assigned user account from a dropdown
+        ///                   rather than entering a raw UserID.
         /// </summary>
         [HttpGet]
-        [Authorize(Roles = "Admin,Manager")]
+        [Authorize(Roles = "Admin, Manager")]
         public IActionResult Create()
         {
-            return View("~/Views/Pages/ServiceProvider/CreateEdit.cshtml",
-                        new ServiceProviderFormViewModel());
+            var vm = new ServiceProviderFormViewModel();
+            vm.AvailableUsers = _userManager.GetUsers()
+                .Select(u => new SelectListItem
+                {
+                    Value = u.UserID,
+                    Text = $"{u.GivenName} {u.FamilyName} ({u.Email})"
+                })
+                .ToList();
+            return View("~/Views/Pages/ServiceProvider/CreateEdit.cshtml", vm);
         }
 
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/07/2026
-        /// Summary: POST — Validates the form ViewModel, maps to a domain object,
-        ///          calls CreateServiceProvider, and redirects to Detail on success.
-        ///          Returns the form with validation errors on failure.
+        /// Summary: POST — Validates the form ViewModel, maps AssignedUserID to the
+        ///          domain UserID, calls CreateServiceProvider, and redirects to Detail
+        ///          on success. Repopulates AvailableUsers dropdown on validation failure.
+        ///          Admin/Manager only.
         ///          Route: POST /ServiceProvider/Create
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/07/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Replaced admin claims-based UserID assignment with
+        ///                   AssignedUserID from the admin's dropdown selection.
+        ///                   Added AvailableUsers repopulation on both validation
+        ///                   failure and exception paths.
         /// </summary>
         [HttpPost]
         [Authorize(Roles = "Admin,Manager")]
@@ -204,13 +240,22 @@ namespace CommunityResourceWeb.Controllers
         public IActionResult Create(ServiceProviderFormViewModel vm)
         {
             if (!ModelState.IsValid)
+            {
+                vm.AvailableUsers = _userManager.GetUsers()
+                    .Select(u => new SelectListItem
+                    {
+                        Value = u.UserID,
+                        Text = $"{u.GivenName} {u.FamilyName} ({u.Email})"
+                    })
+                    .ToList();
                 return View("~/Views/Pages/ServiceProvider/CreateEdit.cshtml", vm);
+            }
 
             try
             {
                 var domain = vm.ToDomain();
-                domain.UserID = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
-                                ?? "SYSTEM";
+                // UserID comes from the admin's selection, not the admin's own claims
+                domain.UserID = vm.AssignedUserID;
 
                 var created = _serviceProviderManager.CreateServiceProvider(domain);
                 TempData["SuccessMessage"] = $"Service provider '{created.OrganizationName}' created successfully!";
@@ -226,6 +271,13 @@ namespace CommunityResourceWeb.Controllers
                 ModelState.AddModelError(string.Empty, $"Unexpected error: {ex.Message}");
             }
 
+            vm.AvailableUsers = _userManager.GetUsers()
+                .Select(u => new SelectListItem
+                {
+                    Value = u.UserID,
+                    Text = $"{u.GivenName} {u.FamilyName} ({u.Email})"
+                })
+                .ToList();
             return View("~/Views/Pages/ServiceProvider/CreateEdit.cshtml", vm);
         }
 
@@ -237,11 +289,14 @@ namespace CommunityResourceWeb.Controllers
         /// Creator: Edward McKeown
         /// Created: 03/07/2026
         /// Summary: GET — Loads the existing provider into the form ViewModel for editing.
-        ///          Admin/Manager only.
+        ///          Populates AvailableUsers dropdown and pre-selects the current owner
+        ///          via AssignedUserID. Admin/Manager only.
         ///          Route: /ServiceProvider/Edit/{id}
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/07/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Added AvailableUsers population and AssignedUserID
+        ///                   pre-selection so the admin can view and change the
+        ///                   assigned user account on edit.
         /// </summary>
         [HttpGet]
         [Authorize(Roles = "Admin,Manager")]
@@ -255,8 +310,15 @@ namespace CommunityResourceWeb.Controllers
                     TempData["ErrorMessage"] = "Provider not found.";
                     return RedirectToAction(nameof(Index));
                 }
-                return View("~/Views/Pages/ServiceProvider/CreateEdit.cshtml",
-                            ServiceProviderFormViewModel.FromDomain(provider));
+                var vm = ServiceProviderFormViewModel.FromDomain(provider);
+                vm.AvailableUsers = _userManager.GetUsers()
+                    .Select(u => new SelectListItem
+                    {
+                        Value = u.UserID,
+                        Text = $"{u.GivenName} {u.FamilyName} ({u.Email})"
+                    })
+                    .ToList();
+                return View("~/Views/Pages/ServiceProvider/CreateEdit.cshtml", vm);
             }
             catch (Exception ex)
             {
@@ -269,12 +331,16 @@ namespace CommunityResourceWeb.Controllers
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/07/2026
-        /// Summary: POST — Validates the form, loads the original for optimistic concurrency,
+        /// Summary: POST — Validates the form, maps AssignedUserID to the domain UserID,
         ///          calls UpdateServiceProvider, and redirects to Detail on success.
+        ///          Repopulates AvailableUsers dropdown on validation failure or exception.
+        ///          Admin/Manager only.
         ///          Route: POST /ServiceProvider/Edit
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/07/2026
-        /// What Was Changed: Initial Creation.
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Added AssignedUserID-to-UserID mapping on update.
+        ///                   Added AvailableUsers repopulation on validation failure
+        ///                   and exception paths to prevent empty dropdown on re-render.
         /// </summary>
         [HttpPost]
         [Authorize(Roles = "Admin,Manager")]
@@ -282,12 +348,22 @@ namespace CommunityResourceWeb.Controllers
         public IActionResult Edit(ServiceProviderFormViewModel vm)
         {
             if (!ModelState.IsValid)
+            {
+                vm.AvailableUsers = _userManager.GetUsers()
+                    .Select(u => new SelectListItem
+                    {
+                        Value = u.UserID,
+                        Text = $"{u.GivenName} {u.FamilyName} ({u.Email})"
+                    })
+                    .ToList();
                 return View("~/Views/Pages/ServiceProvider/CreateEdit.cshtml", vm);
+            }
 
             try
             {
                 var original = _serviceProviderManager.GetServiceProviderById(vm.ProviderID);
                 var updated = vm.ToDomain();
+                updated.UserID = vm.AssignedUserID;
 
                 _serviceProviderManager.UpdateServiceProvider(original, updated);
                 TempData["SuccessMessage"] = $"'{vm.OrganizationName}' has been updated.";
@@ -297,16 +373,19 @@ namespace CommunityResourceWeb.Controllers
             {
                 ModelState.AddModelError(string.Empty, vex.Message);
             }
-            catch (InvalidOperationException ioex)
-            {
-                ModelState.AddModelError(string.Empty, ioex.Message);
-            }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error updating provider {Id}", vm.ProviderID);
                 ModelState.AddModelError(string.Empty, $"Unexpected error: {ex.Message}");
             }
 
+            vm.AvailableUsers = _userManager.GetUsers()
+                .Select(u => new SelectListItem
+                {
+                    Value = u.UserID,
+                    Text = $"{u.GivenName} {u.FamilyName} ({u.Email})"
+                })
+                .ToList();
             return View("~/Views/Pages/ServiceProvider/CreateEdit.cshtml", vm);
         }
 

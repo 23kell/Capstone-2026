@@ -1,0 +1,226 @@
+﻿@*
+    Destination:     Views/Pages/ServiceReferralCase/Details.cshtml
+    Creator:         Edward McKeown
+    Created:         04/18/2026
+    Summary:         Employee-facing case detail page. Implements CRS-SYS-56
+                     (detail view), CRS-SYS-57 (progress notes display +
+                     add-note form), and surfaces Edit/Assign/Close action
+                     buttons. Edit/Assign/Close are hidden for closed
+                     cases or users without permission (CanEdit flag set
+                     server-side).
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Full visual polish pass matching the Index and Create
+                      rewrites — self-contained inline <style> block so the
+                      view no longer depends on site.css having the
+                      .ref-detail-header / .section-card / .field-label /
+                      .field-value / .btn-crs-primary rules. Teal gradient
+                      header, proper section cards with shadowed borders,
+                      definition-style two-column info layout, neatly
+                      framed progress-note cards, and a visible action
+                      bar. Also cleaned up indentation in the closure
+                      block (the nesting balanced but was hard to read).
+*@
+
+@model CommunityResourceWeb.Models.ServiceReferralCaseDetailViewModel
+@{
+    ViewData["Title"] = $"Case #{Model.Case.CaseID}";
+    ViewData["ActivePage"] = "CaseManagement";
+}
+
+@* ===== Header ===== *@
+@{
+    string statusCls = (Model.Case.Status ?? "").Replace(" ", "").ToLower() switch
+    {
+        "open" => "crs-badge-open",
+        "inprogress" => "crs-badge-inprogress",
+        "closed" => "crs-badge-closed",
+        _ => "crs-badge-open"
+    };
+    string prioCls = (Model.Case.Priority ?? "").ToLower() switch
+    {
+        "high" => "crs-badge-priohigh",
+        "low" => "crs-badge-priolow",
+        _ => "crs-badge-prionormal"
+    };
+}
+
+<div class="crs-case-header">
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <h2><i class="bi bi-briefcase-fill me-2"></i>@Model.Case.CaseTitle</h2>
+            <small>
+                Case #@Model.Case.CaseID
+                &nbsp;·&nbsp;
+                Opened @Model.Case.OpenedDate.ToString("MMM d, yyyy")
+            </small>
+        </div>
+        <div>
+            <span class="crs-badge @statusCls">@Model.Case.Status</span>
+            <span class="crs-badge @prioCls">@Model.Case.Priority</span>
+        </div>
+    </div>
+</div>
+
+@* ===== Case Information ===== *@
+<div class="crs-section">
+    <div class="crs-section-title">
+        <i class="bi bi-info-circle"></i>Case Information
+    </div>
+    <div class="crs-two-col">
+        <div>
+            <div class="crs-field-label">Client</div>
+            <div class="crs-field-value is-bold">@Model.ClientDisplayName</div>
+
+            <div class="crs-field-label">Referral Type</div>
+            <div class="crs-field-value">@Model.Case.ReferralType</div>
+
+            <div class="crs-field-label">Created By</div>
+            <div class="crs-field-value">@Model.CreatedByEmployeeDisplayName</div>
+        </div>
+        <div>
+            <div class="crs-field-label">Assigned Employee</div>
+            <div class="crs-field-value">
+                @(string.IsNullOrWhiteSpace(Model.AssignedEmployeeDisplayName)
+                                ? "(unassigned)"
+                                : Model.AssignedEmployeeDisplayName)
+            </div>
+
+            <div class="crs-field-label">Assigned Provider</div>
+            <div class="crs-field-value">
+                @(string.IsNullOrWhiteSpace(Model.AssignedProviderName)
+                                ? "(none)"
+                                : Model.AssignedProviderName)
+            </div>
+
+            <div class="crs-field-label">Opened</div>
+            <div class="crs-field-value">
+                @Model.Case.OpenedDate.ToString("MMM d, yyyy h:mm tt")
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ===== Description ===== *@
+<div class="crs-section">
+    <div class="crs-section-title">
+        <i class="bi bi-file-text"></i>Description
+    </div>
+    @if (string.IsNullOrWhiteSpace(Model.Case.CaseDescription))
+    {
+        <div class="crs-field-value is-muted">No description provided.</div>
+    }
+    else
+    {
+        <div class="crs-field-value" style="white-space: pre-wrap;">@Model.Case.CaseDescription</div>
+    }
+</div>
+
+@* ===== Closure info (only if Closed) ===== *@
+@if (Model.Case.Status == "Closed" && Model.Case.ClosedDate.HasValue)
+{
+    <div class="crs-section">
+        <div class="crs-section-title">
+            <i class="bi bi-check-circle-fill"></i>Closure
+        </div>
+        <div class="crs-two-col">
+            <div>
+                <div class="crs-field-label">Closed Date</div>
+                <div class="crs-field-value">
+                    @Model.Case.ClosedDate.Value.ToString("MMM d, yyyy h:mm tt")
+                </div>
+            </div>
+            <div>
+                <div class="crs-field-label">Closed By</div>
+                <div class="crs-field-value">@Model.ClosedByEmployeeDisplayName</div>
+            </div>
+        </div>
+        <div class="crs-field-label">Reason</div>
+        <div class="crs-field-value">
+            @(string.IsNullOrWhiteSpace(Model.Case.ClosureReason)
+                    ? "(no reason recorded)"
+                    : Model.Case.ClosureReason)
+    </div>
+</div>
+}
+
+@* ===== Progress Notes ===== *@
+<div class="crs-section">
+    <div class="d-flex justify-content-between align-items-center" style="margin-bottom: 12px;">
+        <div class="crs-section-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+            <i class="bi bi-journal-text"></i>Progress Notes
+        </div>
+        <span class="crs-notes-count">
+            @(Model.Notes.Count) note@(Model.Notes.Count == 1 ? "" : "s")
+        </span>
+    </div>
+
+    @if (Model.CanEdit && Model.Case.Status != "Closed")
+    {
+        <form asp-action="AddNote" asp-controller="ServiceReferralCase"
+              asp-route-id="@Model.Case.CaseID" method="post" class="crs-note-form"
+              style="margin-bottom: 14px;">
+            <textarea name="noteText" id="noteText"
+                  rows="2"
+                  placeholder="Enter a progress note..."></textarea>
+            <button type="submit" class="crs-btn-addnote">
+                <i class="bi bi-plus-circle me-1"></i>Add Note
+            </button>
+        </form>
+    }
+
+    @if (Model.Notes.Count == 0)
+    {
+        <div class="crs-note-empty">No progress notes yet.</div>
+    }
+    else
+    {
+        foreach (var note in Model.Notes)
+        {
+            string author = Model.UserLookup.TryGetValue(
+            note.AuthorEmployeeID, out var n) && !string.IsNullOrWhiteSpace(n)
+            ? n : note.AuthorEmployeeID;
+
+            <div class="crs-note-card">
+                <div class="d-flex justify-content-between">
+                    <span class="crs-note-author">@author</span>
+                    <span class="crs-note-date">
+                        @note.CreatedDate.ToString("MMM d, yyyy h:mm tt")
+                    </span>
+                </div>
+                <div class="crs-note-body">@note.NoteText</div>
+            </div>
+        }
+    }
+</div>
+
+@* ===== Action buttons ===== *@
+<div class="crs-action-bar">
+    <a asp-action="Index" asp-controller="ServiceReferralCase"
+       class="crs-btn crs-btn-back">
+        <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+    @if (Model.CanEdit && Model.Case.Status != "Closed")
+    {
+        <a asp-action="Edit" asp-controller="ServiceReferralCase"
+           asp-route-id="@Model.Case.CaseID"
+           class="crs-btn crs-btn-edit">
+            <i class="bi bi-pencil me-1"></i>Edit
+        </a>
+        <a asp-action="Assign" asp-controller="ServiceReferralCase"
+           asp-route-id="@Model.Case.CaseID"
+           class="crs-btn crs-btn-assign">
+            <i class="bi bi-person-check me-1"></i>Assign
+        </a>
+        <a asp-action="Close" asp-controller="ServiceReferralCase"
+           asp-route-id="@Model.Case.CaseID"
+           class="crs-btn crs-btn-close-case">
+            <i class="bi bi-x-circle me-1"></i>Close Case
+        </a>
+    }
+    <a asp-action="ClientHistory" asp-controller="ServiceReferralCase"
+       asp-route-clientUserID="@Model.Case.ClientUserID"
+       class="crs-btn crs-btn-history">
+        <i class="bi bi-clock-history me-1"></i>Client History
+    </a>
+</div>

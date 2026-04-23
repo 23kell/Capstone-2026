@@ -1,0 +1,238 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/05/2026
+    Summary:        Razor view for UC-GRP-39 (Create a Donation Request).
+                    Presents an address form plus a dynamic line-items table
+                    driven by JavaScript. Line items are serialised into a
+                    hidden field (LineItemsRaw) on submit — the controller
+                    parses them server-side. No page reload is needed to add
+                    or remove items.
+    Last Updated By: Edward McKeown
+    Last Updated:   04/05/2026
+    What Was Changed: Initial Creation
+*@
+@model CommunityResourceWeb.Models.DonationRequestCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Donation Request";
+}
+
+<div class="page-header mb-4">
+    <h2 class="page-title">Create a Donation Request</h2>
+    <p class="text-muted">Fill in your pickup address and add the items you need.</p>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger" role="alert">
+        <asp-validation-summary asp-validation-summary="All" class="mb-0" />
+    </div>
+}
+
+<form asp-controller="DonationRequest" asp-action="Create" method="post" id="donationRequestForm">
+    @Html.AntiForgeryToken()
+
+    <!-- ── Address / PickupDeliveryDetail ─────────────────────────────────── -->
+    <div class="card mb-4">
+        <div class="card-header fw-semibold">Pickup / Delivery Address</div>
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label asp-for="StreetAddress" class="form-label fw-semibold"></label>
+                <input asp-for="StreetAddress" class="form-control" maxlength="150" />
+                <span asp-validation-for="StreetAddress" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-5">
+                    <label asp-for="City" class="form-label fw-semibold"></label>
+                    <input asp-for="City" class="form-control" maxlength="100" />
+                    <span asp-validation-for="City" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="State" class="form-label fw-semibold"></label>
+                    <input asp-for="State" class="form-control" maxlength="50" />
+                    <span asp-validation-for="State" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ZipCode" class="form-label fw-semibold"></label>
+                    <input asp-for="ZipCode" class="form-control" maxlength="10" />
+                    <span asp-validation-for="ZipCode" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SpecialInstruction" class="form-label fw-semibold"></label>
+                <input asp-for="SpecialInstruction" class="form-control" maxlength="500"
+                       placeholder="e.g. Ring doorbell, leave at back door…" />
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── Line Items ─────────────────────────────────────────────────────── -->
+    <div class="card mb-4">
+        <div class="card-header fw-semibold">Items Being Requested</div>
+        <div class="card-body">
+
+            <!-- Add-item row -->
+            <div class="row g-2 align-items-end mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="newItemID">Item Name</label>
+                    <input type="text" id="newItemID" class="form-control"
+                           maxlength="150" placeholder="Enter item name…" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold" for="newQuantity">Quantity</label>
+                    <input type="number" id="newQuantity" class="form-control"
+                           min="1" value="1" />
+                </div>
+                <div class="col-md-2 d-flex align-items-end pb-1">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="newPerishable" />
+                        <label class="form-check-label fw-semibold" for="newPerishable">
+                            Perishable
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-secondary w-100"
+                            onclick="addLineItem()">
+                        Add Item
+                    </button>
+                </div>
+            </div>
+
+            <span id="lineItemsError" class="text-danger small d-none">
+                At least one item is required.
+            </span>
+            <span asp-validation-for="LineItemsRaw" class="text-danger small"></span>
+
+            <!-- Line items table -->
+            <table class="table table-sm table-bordered" id="lineItemsTable">
+                <thead class="table-light">
+                    <tr>
+                        <th>Item</th>
+                        <th style="width:90px;">Quantity</th>
+                        <th style="width:100px;">Perishable</th>
+                        <th style="width:80px;"></th>
+                    </tr>
+                </thead>
+                <tbody id="lineItemsBody">
+                    @* Repopulate on validation failure *@
+                    @foreach (var line in Model.LineItems)
+                    {
+                        <tr>
+                            <td>@line.ItemID</td>
+                            <td>@line.Quantity</td>
+                            <td>@(line.Perishable ? "Yes" : "No")</td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                        onclick="removeRow(this)">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- Hidden field that carries serialised line items to the controller -->
+            <input type="hidden" asp-for="LineItemsRaw" id="LineItemsRaw" />
+
+        </div>
+    </div>
+
+    <!-- ── Submit ─────────────────────────────────────────────────────────── -->
+    <div class="d-flex justify-content-end gap-2">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+            Cancel
+        </a>
+        <button type="submit" class="btn btn-primary"
+                onclick="return serializeAndValidate()">
+            Submit Request
+        </button>
+    </div>
+
+</form>
+
+@section Scripts {
+    <script>
+        // ── Line item helpers ────────────────────────────────────────────────────
+
+        function addLineItem() {
+            var itemID     = document.getElementById('newItemID').value.trim();
+            var quantity   = parseInt(document.getElementById('newQuantity').value) || 0;
+            var perishable = document.getElementById('newPerishable').checked;
+
+            if (!itemID) {
+                alert('Please enter an item name.');
+                return;
+            }
+            if (quantity < 1) {
+                alert('Quantity must be at least 1.');
+                return;
+            }
+
+            var body = document.getElementById('lineItemsBody');
+            var row  = body.insertRow();
+
+            row.insertCell(0).textContent = itemID;
+            row.insertCell(1).textContent = quantity;
+            row.insertCell(2).textContent = perishable ? 'Yes' : 'No';
+
+            var removeCell = row.insertCell(3);
+            var btn = document.createElement('button');
+            btn.type      = 'button';
+            btn.className = 'btn btn-sm btn-outline-danger';
+            btn.textContent = 'Remove';
+            btn.onclick   = function () { removeRow(btn); };
+            removeCell.appendChild(btn);
+
+            // Store raw data as a data attribute for serialisation
+            row.dataset.itemid     = itemID;
+            row.dataset.quantity   = quantity;
+            row.dataset.perishable = perishable;
+
+            // Reset inputs
+            document.getElementById('newItemID').value   = '';
+            document.getElementById('newQuantity').value = '1';
+            document.getElementById('newPerishable').checked = false;
+
+            document.getElementById('lineItemsError').classList.add('d-none');
+        }
+
+        function removeRow(btn) {
+            btn.closest('tr').remove();
+        }
+
+        function serializeAndValidate() {
+            var rows = document.querySelectorAll('#lineItemsBody tr');
+
+            if (rows.length === 0) {
+                document.getElementById('lineItemsError').classList.remove('d-none');
+                return false;
+            }
+
+            var parts = [];
+            rows.forEach(function (row) {
+                var cells = row.cells;
+                // cells[0]=Item, cells[1]=Qty, cells[2]=Perishable text
+                var itemID     = (row.dataset.itemid     || cells[0].textContent).trim();
+                var quantity   = (row.dataset.quantity   || cells[1].textContent).trim();
+                var perishable = (row.dataset.perishable === 'true' ||
+                                  cells[2].textContent.trim() === 'Yes')
+                    ? 'true' : 'false';
+                parts.push(itemID + '|' + quantity + '|' + perishable);
+            });
+
+            document.getElementById('LineItemsRaw').value = parts.join(',');
+            return true;
+        }
+
+        // Re-attach remove handlers for items repopulated on validation failure
+        document.querySelectorAll('#lineItemsBody button').forEach(function (btn) {
+            btn.onclick = function () { removeRow(btn); };
+        });
+    </script>
+}

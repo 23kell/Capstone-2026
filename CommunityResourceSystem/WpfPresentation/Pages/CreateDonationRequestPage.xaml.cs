@@ -17,12 +17,18 @@ namespace WpfPresentation.Features.DonationRequest
     /// Created: 02/26/2026
     /// Summary: Code-behind for CreateDonationRequestPage. Allows the logged-in
     ///          user to build a donation request by selecting a pickup/delivery
-    ///          option and adding one or more line items (item, quantity,
-    ///          perishable flag). On submit, inserts the request header then
-    ///          inserts each line item. Displays all past requests in a grid.
-    /// Last Updated By: Ethan Thompson
-    /// Last Updated: 02/26/2026
-    /// What Was Changed: Initial Creation
+    ///          option, optionally entering a special instruction, and adding one
+    ///          or more line items (item, quantity, perishable flag). On submit,
+    ///          inserts a new PickupDeliveryDetail using the address fields, then
+    ///          inserts the request header referencing that ID, then inserts each
+    ///          line item. Displays all past requests in a grid.
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 04/22/2026
+    /// What Was Changed: Merged repo ComboBox validation (cmbPickupDelivery null
+    ///                   check in ValidateInputs, cmbPickupDelivery.SelectedItem = null
+    ///                   in ResetForm, lblPickupDeliveryWarning in both) back alongside
+    ///                   the InsertPickupDeliveryDetail submission flow and
+    ///                   txtSpecialInstruction handling from the 04/05 branch.
     /// </summary>
     public partial class CreateDonationRequestPage : Page
     {
@@ -76,20 +82,20 @@ namespace WpfPresentation.Features.DonationRequest
         /// <summary>
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
-        /// Summary: Populates the pickup/delivery ComboBox. Currently uses
-        ///          hardcoded options — update to load from database when a
-        ///          PickupDeliveryDetail manager is available.
-        /// Last Updated By: Ethan Thompson
-        /// Last Updated: 02/26/2026
-        /// What Was Changed: Initial Creation
+        /// Summary: Originally loaded hardcoded pickup/delivery options into a
+        ///          ComboBox. The ComboBox has been removed from the form because
+        ///          the address fields are now used to create a new
+        ///          PickupDeliveryDetail record on submission instead of
+        ///          referencing a pre-existing one.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/05/2026
+        /// What Was Changed: Method body cleared — ComboBox removed from form.
+        ///                   Kept to avoid breaking the two constructors that call it.
         /// </summary>
         private void LoadPickupDeliveryOptions()
         {
-            // TODO: Replace with a manager call when PickupDeliveryDetail
-            // data access is available. Using placeholder data for now.
-            cmbPickupDelivery.Items.Clear();
-            cmbPickupDelivery.Items.Add(new ComboBoxItem() { Content = "Pickup - 116 3rd Ave SE", Tag = 1 });
-            cmbPickupDelivery.Items.Add(new ComboBoxItem() { Content = "Delivery - My Address", Tag = 2 });
+            // No-op: the PickupDelivery ComboBox was removed from the form.
+            // PickupDeliveryDetail is now created on submission using the address fields.
         }
 
         /// <summary>
@@ -246,17 +252,19 @@ namespace WpfPresentation.Features.DonationRequest
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
         /// Summary: Validates the request header fields before submitting.
-        ///          Shows inline warnings for a missing pickup/delivery selection
-        ///          or an empty line items list. Returns true only if all valid.
-        /// Last Updated By: Mohmed Ahmed 
-        /// Last Updated: 03/04/2026
-        /// What Was Changed: Update validation for the added fields.
+        ///          Shows inline warnings for missing address fields, a missing
+        ///          pickup/delivery selection, or an empty line items list.
+        ///          Returns true only if all valid.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Merged address field validation and InsertPickupDeliveryDetail
+        ///                   flow from 04/05 branch with cmbPickupDelivery null check and
+        ///                   lblPickupDeliveryWarning from repo version.
         /// </summary>
-        /// <returns>True if header fields and at least one line item are present</returns>
         private bool ValidateInputs()
         {
             bool isValid = true;
-            // Validate address fields
+
             if (string.IsNullOrWhiteSpace(txtStreetAddress.Text))
             {
                 lblStreetAddressWarning.Visibility = Visibility.Visible;
@@ -297,7 +305,6 @@ namespace WpfPresentation.Features.DonationRequest
                 lblZipCodeWarning.Visibility = Visibility.Collapsed;
             }
 
-            // Validate pickup/delivery selection
             if (cmbPickupDelivery.SelectedItem == null)
             {
                 lblPickupDeliveryWarning.Visibility = Visibility.Visible;
@@ -308,7 +315,6 @@ namespace WpfPresentation.Features.DonationRequest
                 lblPickupDeliveryWarning.Visibility = Visibility.Collapsed;
             }
 
-            // Validate at least one line item
             if (_pendingLines.Count == 0)
             {
                 lblLineItemsWarning.Visibility = Visibility.Visible;
@@ -330,13 +336,17 @@ namespace WpfPresentation.Features.DonationRequest
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
         /// Summary: Handles the Submit Request button click. Validates inputs,
-        ///          then inserts the DonationRequest header to get a new ID,
-        ///          then loops through pending line items and inserts each one.
-        ///          On full success, refreshes the history grid, resets the form,
+        ///          then (1) inserts a new PickupDeliveryDetail using the form's
+        ///          address fields to obtain a valid FK ID, (2) inserts the
+        ///          DonationRequest header referencing that ID, and (3) loops
+        ///          through pending line items and inserts each one.
+        ///          On full success refreshes the history grid, resets the form,
         ///          and navigates back to the previous page.
-        /// Last Updated By: Mohmed Ahmed 
-        /// Last Updated: 03/04/2026
-        /// What Was Changed: Supports manual entry of the four address fields.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Merged InsertPickupDeliveryDetail Step 1 and
+        ///                   txtSpecialInstruction handling from 04/05 branch with
+        ///                   cmbPickupDelivery tag read from repo version.
         /// </summary>
         private void BtnSubmitDonationRequest_Click(object sender, RoutedEventArgs e)
         {
@@ -345,12 +355,23 @@ namespace WpfPresentation.Features.DonationRequest
                 return;
             }
 
-            int pickupDeliveryDetailsID =
-                (int)((ComboBoxItem)cmbPickupDelivery.SelectedItem).Tag;
+            string specialInstruction = txtSpecialInstruction != null
+                ? txtSpecialInstruction.Text.Trim()
+                : string.Empty;
 
             try
             {
-                // Insert the request header first to get the new ID
+                // Step 1: create the PickupDeliveryDetail row first so we have a valid FK.
+                int pickupDeliveryDetailID = _donationRequestManager.InsertPickupDeliveryDetail(
+                    _accessToken.UserID,
+                    txtStreetAddress.Text.Trim(),
+                    txtCity.Text.Trim(),
+                    txtState.Text.Trim(),
+                    txtZipCode.Text.Trim(),
+                    specialInstruction
+                );
+
+                // Step 2: insert the DonationRequest header, referencing the new detail ID.
                 int newDonationRequestID = _donationRequestManager.InsertDonationRequest(
                     _accessToken.UserID,
                     txtStreetAddress.Text.Trim(),
@@ -358,10 +379,10 @@ namespace WpfPresentation.Features.DonationRequest
                     txtState.Text.Trim(),
                     txtZipCode.Text.Trim(),
                     "Pending",
-                    pickupDeliveryDetailsID
+                    pickupDeliveryDetailID
                 );
 
-                // Insert each pending line item under the new request
+                // Step 3: insert each pending line item under the new request.
                 foreach (DonationRequestLine line in _pendingLines)
                 {
                     _donationRequestManager.InsertDonationRequestLine(
@@ -374,7 +395,7 @@ namespace WpfPresentation.Features.DonationRequest
                 }
 
                 MessageBox.Show(
-                    "Donation request submitted successfully with ID: " + newDonationRequestID,
+                    "Donation request submitted successfully. Request ID: " + newDonationRequestID,
                     "Success", MessageBoxButton.OK, MessageBoxImage.Information);
 
                 LoadDonationRequests();
@@ -398,32 +419,34 @@ namespace WpfPresentation.Features.DonationRequest
         /// Created: 02/26/2026
         /// Summary: Resets all form fields and clears the pending line items
         ///          list after a successful donation request submission.
-        /// Last Updated By: Mohmed Ahmed
-        /// Last Updated: 03/04/2026
-        /// What Was Changed: Extend the reset to the new fields.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Merged txtSpecialInstruction reset from 04/05 branch
+        ///                   with cmbPickupDelivery.SelectedItem = null and
+        ///                   lblPickupDeliveryWarning reset from repo version.
         /// </summary>
         private void ResetForm()
         {
-            // Clear address fields
             txtStreetAddress.Text = string.Empty;
             txtCity.Text = string.Empty;
             txtState.Text = string.Empty;
             txtZipCode.Text = string.Empty;
 
-            // Clear pickup/delivery selection
             cmbPickupDelivery.SelectedItem = null;
 
-            // Clear line items
+            if (txtSpecialInstruction != null)
+            {
+                txtSpecialInstruction.Text = string.Empty;
+            }
+
             _pendingLines.Clear();
             dgLineItems.ItemsSource = null;
 
-            // Reset line item entry row
             txtItemID.Text = _itemIDPlaceholder;
             txtItemID.Foreground = System.Windows.Media.Brushes.Gray;
             txtQuantity.Text = "1";
             chkPerishable.IsChecked = false;
 
-            // Hide all warnings
             lblStreetAddressWarning.Visibility = Visibility.Collapsed;
             lblCityWarning.Visibility = Visibility.Collapsed;
             lblStateWarning.Visibility = Visibility.Collapsed;

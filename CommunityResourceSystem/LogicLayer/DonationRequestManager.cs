@@ -15,9 +15,14 @@ namespace LogicLayer
     /// Created: 02/26/2026
     /// Summary: Manages all donation request business logic, communicating
     ///          between the presentation layer and the data access layer.
-    /// Last Updated By: Ethan Thompson
-    /// Last Updated: 02/26/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Edward McKeown
+    /// Last Updated:    04/05/2026
+    /// What Was Changed: Added InsertPickupDeliveryDetail for UC-GRP-39 fix.
+    ///                   The submission flow now creates a PickupDeliveryDetail
+    ///                   record first, then uses its returned ID when calling
+    ///                   InsertDonationRequest.
+    /// </summary>
+
     
     /// </summary>
     public class DonationRequestManager : IDonationRequestManager
@@ -460,5 +465,53 @@ namespace LogicLayer
 
             return result;
         }
+		
+		/// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/05/2026
+        /// Summary: Validates inputs and delegates to the accessor to insert
+        ///          a new PickupDeliveryDetail record. Returns the
+        ///          auto-generated PickupDeliveryDetailID on success.
+        ///          Throws ApplicationException if userID, streetAddress,
+        ///          city, state, or zipCode are empty.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int InsertPickupDeliveryDetail(string userID, string streetAddress,
+            string city, string state, string zipCode, string specialInstruction = "")
+        {
+            if (string.IsNullOrWhiteSpace(userID))
+            {
+                throw new ApplicationException("UserID is required.");
+            }
+            if (string.IsNullOrWhiteSpace(streetAddress))
+            {
+                throw new ApplicationException("Street address is required.");
+            }
+            if (string.IsNullOrWhiteSpace(city))
+            {
+                throw new ApplicationException("City is required.");
+            }
+            if (string.IsNullOrWhiteSpace(state))
+            {
+                throw new ApplicationException("State is required.");
+            }
+            if (string.IsNullOrWhiteSpace(zipCode))
+            {
+                throw new ApplicationException("Zip code is required.");
+            }
+
+            try
+            {
+                return _donationRequestAccessor.InsertPickupDeliveryDetail(
+                    userID, streetAddress, city, state, zipCode, specialInstruction ?? "");
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to create pickup/delivery detail.", ex);
+            }
+        }
+
     }
 }
