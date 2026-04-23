@@ -3,38 +3,49 @@
 Creator: Mouftaou Orou Dramani
 Created: 02/19/2026
 Summary: Recipient Requests feature - Request table + stored procedures
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Updated printed messages to coding standards, 
+	added summaries to tables and stored procedures
 </Summary>
 */
 
-PRINT '*** Using communityDb ***'
+print '' PRINT '*** Begin Mouftaou file CRS-SR-04_And_CRS-SR-03_Recipient_Request  ***'
+GO
+print '' PRINT '*** Using communityDb ***'
 GO
 USE [communityDb]
 GO
 
 /* ---------------- Table ---------------- */
 
-PRINT '*** Creating Request table (if missing) ***'
-GO
+/*
+<Summary>
+Creator: Mouftaou Orou Dramani
+Created: 02/19/2026
+Summary: Creates Request table
+</Summary>
+*/
 IF OBJECT_ID('dbo.[Request]', 'U') IS NULL
 BEGIN
     CREATE TABLE [dbo].[Request]
     (
-        [RequestID]             INT IDENTITY(100000,1)     NOT NULL,
-        [UserID]                NVARCHAR(50)               NOT NULL,
-        [VolunteerID]           INT                        NOT NULL DEFAULT 1000000,
-        [RequestTypeID]         NVARCHAR(50)               NOT NULL,
-        [RequestDescription]    NVARCHAR(250)              NOT NULL,
-        [StartDateTime]         DATETIME                   NOT NULL,
-        [StartAddress]          NVARCHAR(250)              NOT NULL,
-        [EndDateTime]           DATETIME                   NOT NULL,
-        [EndAddress]            NVARCHAR(250)              NOT NULL,
-        [Active]                BIT                        NOT NULL DEFAULT 1,
-        [DateCreated]           DATETIME                   NOT NULL DEFAULT GETDATE(),
-        [DateModified]          DATETIME                   NULL,
-        [DateCancelled]         DATETIME                   NULL,
-        [CreatedBy]             INT                        NOT NULL,
-        [ModifiedBy]            INT                        NULL,
-        [CancellationReason]    NVARCHAR(1000)             NULL,
+        [RequestID]             [INT] IDENTITY(100000,1)     NOT NULL,
+        [UserID]                [NVARCHAR](50)               NOT NULL,
+        [VolunteerID]           [INT]                        NOT NULL DEFAULT 1000000,
+        [RequestTypeID]         [NVARCHAR](50)               NOT NULL,
+        [RequestDescription]    [NVARCHAR](250)              NOT NULL,
+        [StartDateTime]         [DATETIME]                   NOT NULL,
+        [StartAddress]          [NVARCHAR](250)              NOT NULL,
+        [EndDateTime]           [DATETIME]                   NOT NULL,
+        [EndAddress]            [NVARCHAR](250)              NOT NULL,
+        [Active]                [BIT]                        NOT NULL DEFAULT 1,
+        [DateCreated]           [DATETIME]                   NOT NULL DEFAULT GETDATE(),
+        [DateModified]          [DATETIME]                   NULL,
+        [DateCancelled]         [DATETIME]                   NULL,
+        [CreatedBy]             [INT]                        NOT NULL,
+        [ModifiedBy]            [INT ]                       NULL,
+        [CancellationReason]    [NVARCHAR](1000)             NULL,
 
         CONSTRAINT [pk_requestid] PRIMARY KEY ([RequestID] ASC),
         CONSTRAINT [fk_request_userid]
@@ -45,6 +56,14 @@ GO
 
 /* ---------------- Stored Procedures ---------------- */
 
+/*
+<Summary>
+Creator: Mouftaou Orou Dramani
+Created: 02/19/2026
+Summary: Creates procedure sp_update_request_cancel
+</Summary>
+*/
+print '' PRINT '*** Creating Request table (if missing) ***'
 PRINT '*** Creating sp_update_request_cancel ***'
 GO
 
@@ -73,7 +92,14 @@ BEGIN
 END
 GO
 
-PRINT '*** Creating sp_select_requests_by_user ***'
+/*
+<Summary>
+Creator: Mouftaou Orou Dramani
+Created: 02/19/2026
+Summary: Creates procedure to return all requests for a single user
+</Summary>
+*/
+print '' PRINT '*** Creating sp_select_requests_by_user ***'
 GO
 
 GO
@@ -108,10 +134,16 @@ BEGIN
 END
 GO
 
-PRINT '*** Creating sp_select_requests_by_user_and_status ***'
+
+/*
+<Summary>
+Creator: Mouftaou Orou Dramani
+Created: 02/19/2026
+Summary: Creates procedure to select requests by user and status
+</Summary>
+*/
+print '' PRINT '*** Creating sp_select_requests_by_user_and_status ***'
 GO
-
-
 CREATE PROCEDURE dbo.sp_select_requests_by_user_and_status
 (
     @UserID NVARCHAR(50),
@@ -145,7 +177,15 @@ BEGIN
 END
 GO
 
-PRINT '*** Creating sp_select_request_by_id ***'
+
+/*
+<Summary>
+Creator: Mouftaou Orou Dramani
+Created: 02/19/2026
+Summary: Creates procedure to return a single request by its ID
+</Summary>
+*/
+print '' PRINT '*** Creating sp_select_request_by_id ***'
 GO
 
 CREATE PROCEDURE dbo.sp_select_request_by_id
@@ -178,7 +218,15 @@ BEGIN
 END
 GO
 
-PRINT '*** Creating sp_select_all_active_requests ***'
+
+/*
+<Summary>
+Creator: Mouftaou Orou Dramani
+Created: 02/19/2026
+Summary: Creates procedure that returns all active requests
+</Summary>
+*/
+print '' PRINT '*** Creating sp_select_all_active_requests ***'
 GO
 
 CREATE PROCEDURE dbo.sp_select_all_active_requests
@@ -210,7 +258,14 @@ END
 GO
 
 
-PRINT '*** Seeding Request rows (only if empty) ***'
+/*
+<Summary>
+Creator: Mouftaou Orou Dramani
+Created: 02/19/2026
+Summary: Inserts dample data into the Request tables
+</Summary>
+*/
+print '' PRINT '*** Seeding Request rows (only if empty) ***'
 GO
 IF NOT EXISTS (SELECT 1 FROM dbo.[Request])
 BEGIN
@@ -249,7 +304,15 @@ GO
 /* =========================================================
    CREATE REQUEST
    ========================================================= */
-PRINT '*** Creating sp_insert_request ***'
+   
+/*
+<Summary>
+Creator: Mouftaou Orou Dramani
+Created: 02/19/2026
+Summary: Creates procedure to insert a new request
+</Summary>
+*/
+print '' PRINT '*** Creating sp_insert_request ***'
 GO
 
 CREATE PROCEDURE dbo.sp_insert_request
@@ -287,7 +350,15 @@ BEGIN
 END
 GO
 
-PRINT '*** Creating sp_update_request ***'
+
+/*
+<Summary>
+Creator: Mouftaou Orou Dramani
+Created: 02/19/2026
+Summary: Creates procedure to update an existing request
+</Summary>
+*/
+print '' PRINT '*** Creating sp_update_request ***'
 GO
 
 CREATE PROCEDURE dbo.sp_update_request
@@ -323,3 +394,5 @@ BEGIN
 END
 GO
 
+print '' PRINT '*** End Mouftaou file CRS-SR-04_And_CRS-SR-03_Recipient_Request  ***'
+GO
