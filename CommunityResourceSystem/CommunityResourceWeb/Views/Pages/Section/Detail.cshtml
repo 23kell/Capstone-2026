@@ -1,0 +1,169 @@
+﻿@*
+    Creator:        Celeste Brammer
+    Created:       04/22/2026
+    Summary:       Page for section details, based off of the Create/Edit pages by Abe
+    Last Updated By: Celeste Brammer
+    Last Updated:    04/22/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model CommunityResourceWeb.Models.SectionFormViewModel
+
+@{
+    ViewData["Title"] = "Section Details";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-0">Section Details</h2>
+                <a asp-controller="Section"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Return
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+
+
+                        <div class="mb-3">
+                            <label class="form-label">Course:</label>
+                            <label class="form-control">
+                            @foreach(var course in Model.Courses)
+                            {
+                                if(course.CourseID == Model.CourseId)
+                                {
+                                    @course.CourseName
+                                    break;
+                                }
+                            }
+                        </label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Section Summary</label>
+                            <p class="form-control">@(String.IsNullOrWhiteSpace(Model.SectionSummary) ? "No summary provided" : Model.SectionSummary) </p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Section Details</label>
+                        <p class="form-control">@(String.IsNullOrWhiteSpace(Model.SectionDetails) ? "No details provided" : Model.SectionDetails)</p>
+                        </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Capacity</label>
+                            <p class="form-control">@Model.UserCapacity</p>
+                        </div>
+
+                            <div class="col-md-6 mb-3 d-flex align-items-end">
+                                <div class="form-check">
+                                    <p class="form-check-label">Online-Only?<br /> @(Model.IsOnlineOnly ? "Yes" : "No")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Start Date</label>
+                                <p class="form-control">@Model.SectionStartDate</p>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">End Date</label>
+                                <p class="form-control">@Model.SectionEndDate</p>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Last Day to Drop</label>
+                                <p class="form-control">@Model.LastDayToDrop</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label d-block">Meeting Days</label>
+
+                            <div class="row">
+                            @if (Model.Monday)
+                            {
+                                <div class="col-md-2 col-4 mb-2">
+                                    <div class="form-check">
+                                        <label asp-for="Monday" class="form-check-label"></label>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.Tuesday)
+                            {
+                                <div class="col-md-2 col-4 mb-2">
+                                    <div class="form-check">
+                                        <label asp-for="Tuesday" class="form-check-label"></label>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.Wednesday)
+                            {
+                                <div class="col-md-2 col-4 mb-2">
+                                    <div class="form-check">
+                                        <label asp-for="Wednesday" class="form-check-label"></label>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.Thursday)
+                            {
+                                <div class="col-md-2 col-4 mb-2">
+                                    <div class="form-check">
+                                        <label asp-for="Thursday" class="form-check-label"></label>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.Friday)
+                            {
+                                <div class="col-md-2 col-4 mb-2">
+                                    <div class="form-check">
+                                        <label asp-for="Friday" class="form-check-label"></label>
+                                    </div>
+                                </div>
+                            }
+                            </div>
+                        </div>
+                        
+                        <div class="btn-group">
+                         @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                         {
+                            <div>
+                                <a asp-controller="Section"
+                                   asp-action="Edit"
+                                   asp-route-id="@Model.SectionId"
+                                   class="btn btn-primary">
+                                    Edit Section
+                                </a>
+                            </div>
+                            <div>
+                                <form asp-controller="Section" asp-action="Deactivate" asp-route-id="@Model.SectionId"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to deactivate this section?')">
+                                      <button type="submit" 
+                                      class="btn btn-danger">Deactivate</button>
+                                </form>
+                            </div>
+                         }
+                            <div>
+                                <a asp-controller="Section"
+                                   asp-action="Index"
+                                   class="btn btn-outline-secondary">
+                                    Back to List
+                                </a>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
