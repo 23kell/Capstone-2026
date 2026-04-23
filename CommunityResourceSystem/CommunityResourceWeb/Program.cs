@@ -101,6 +101,7 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IPasswordResetTokenManager>(sp =>
                 new PasswordResetTokenManager(sp.GetRequiredService<IConfiguration>()));
             builder.Services.AddScoped<ICoordinatorGroupManager, CoordinatorGroupManager>();
+            builder.Services.AddScoped<IAnnouncementManager, AnnouncementManager>();
 
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();

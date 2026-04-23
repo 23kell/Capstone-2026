@@ -2,13 +2,24 @@
      <summary>
      Creator: Edward McKeown
      Created: 03/20/2026
-     Summary: WPF page for CRS-SR-42 (Subscribe for Announcements).
-              Shows the user's current subscriptions and all available groups.
-              User can subscribe to new groups or unsubscribe from existing ones.
-              Login required — actor is Referral Recipient.
+     Summary: WPF page for CRS-SR-42 (Subscribe for Announcements). Shows the user's
+              current subscriptions and all available groups. User can subscribe to new
+              groups or unsubscribe from existing ones. Login required — actor is
+              Referral Recipient.
      Last Updated By: Edward McKeown
-     Last Updated: 03/20/2026
-     What Was Changed: Initial Creation.
+     Last Updated: 04/15/2026
+     What Was Changed: Fixed header row from Height=60 to Height=50 per standard; removed
+                       subtitle TextBlock from header (header contains only the title
+                       TextBlock per standard); removed VerticalAlignment="Center" Grid
+                       wrapper inside header Border (unnecessary); standardized Padding
+                       on header Border from Padding="15,0" to Padding="15,10"; moved
+                       status message TextBlock and btnBack from the content area footer
+                       into the standard footer Border; set footer button to Height=32;
+                       changed footer HorizontalAlignment from Center to Right per
+                       standard; removed BorderThickness="0" from Subscribe/Unsubscribe
+                       buttons (not needed with style); set button Height from 35 to 32;
+                       removed CornerRadius from left/right panel Borders (non-standard);
+                       updated summary block format.
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.SubscribeAnnouncementsPage"
@@ -24,35 +35,33 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="60"/>
-            <RowDefinition />
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" Background="#4A90A4" Padding="15,0">
-            <Grid VerticalAlignment="Center">
-                <StackPanel>
-                    <TextBlock Text="Subscribe for Announcements"
-                               FontSize="18" FontWeight="Bold" Foreground="White"/>
-                    <TextBlock Text="Select the groups you want to receive announcements from"
-                               FontSize="11" Foreground="#D1ECF1" Margin="0,2,0,0"/>
-                </StackPanel>
-            </Grid>
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Subscribe for Announcements"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
         <!-- Content -->
-        <Border Grid.Row="1" Margin="10,8,10,5">
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition />
+                    <ColumnDefinition/>
                     <ColumnDefinition Width="15"/>
-                    <ColumnDefinition />
+                    <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
 
                 <!-- Left: Available Groups -->
-                <Border Grid.Column="0" BorderBrush="#DDDDDD"
-                        BorderThickness="1" CornerRadius="5" Padding="12">
+                <Border Grid.Column="0"
+                        BorderBrush="#DDDDDD" BorderThickness="1"
+                        Padding="12">
                     <StackPanel>
                         <TextBlock Text="Available Groups"
                                    FontSize="13" FontWeight="Bold"
@@ -61,21 +70,21 @@
                                    FontSize="11" Foreground="#888888"
                                    Margin="0,0,0,10"/>
                         <ListBox x:Name="lstAvailableGroups"
-                                 Height="190"
+                                 Height="170"
                                  SelectionMode="Single"
                                  BorderBrush="#CCCCCC" BorderThickness="1"/>
                         <Button x:Name="btnSubscribe"
                                 Content="Subscribe →"
                                 Margin="0,10,0,0" Height="32"
-                                Background="#4A90A4" Foreground="White"
-                                FontWeight="Bold" BorderThickness="0"
+                                Style="{StaticResource BtnPrimary}"
+                                FontWeight="Bold"
                                 Click="btnSubscribe_Click"/>
                     </StackPanel>
                 </Border>
 
                 <!-- Right: My Subscriptions -->
-                <Border Grid.Column="2" BorderBrush="#C3E6CB"
-                        BorderThickness="1" CornerRadius="5"
+                <Border Grid.Column="2"
+                        BorderBrush="#C3E6CB" BorderThickness="1"
                         Padding="12" Background="#F0FBF3">
                     <StackPanel>
                         <TextBlock Text="My Subscriptions"
@@ -85,15 +94,15 @@
                                    FontSize="11" Foreground="#888888"
                                    Margin="0,0,0,10"/>
                         <ListBox x:Name="lstMySubscriptions"
-                                 Height="190"
+                                 Height="170"
                                  SelectionMode="Single"
                                  BorderBrush="#CCCCCC" BorderThickness="1"
                                  Background="White"/>
                         <Button x:Name="btnUnsubscribe"
                                 Content="← Unsubscribe"
                                 Margin="0,10,0,0" Height="32"
-                                Background="#C0392B" Foreground="White"
-                                FontWeight="Bold" BorderThickness="0"
+                                Style="{StaticResource BtnDanger}"
+                                FontWeight="Bold"
                                 Click="btnUnsubscribe_Click"/>
                     </StackPanel>
                 </Border>
@@ -101,20 +110,25 @@
         </Border>
 
         <!-- Footer -->
-        <Border Grid.Row="2" Background="#F5F5F5"
+        <Border Grid.Row="2"
                 BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
-                Padding="15,8">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                Background="#F8F8F8">
+            <Grid Margin="15,0">
                 <TextBlock x:Name="txtStatusMessage"
                            VerticalAlignment="Center"
-                           FontSize="12" Foreground="#4A90A4"
-                           Margin="0,0,20,0"/>
-                <Button x:Name="btnBack" Content="← Back"
-                        Width="100" Height="30"
-                        Background="#2C3E50" Foreground="White"
-                        FontWeight="Bold" BorderThickness="0"
-                        Click="btnBack_Click"/>
-            </StackPanel>
+                           HorizontalAlignment="Left"
+                           FontSize="12" Foreground="#4A90A4"/>
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <Button x:Name="btnBack"
+                            Content="← Back"
+                            Width="100" Height="32"
+                            Style="{StaticResource BtnNeutral}"
+                            FontWeight="Bold"
+                            Click="btnBack_Click"/>
+                </StackPanel>
+            </Grid>
         </Border>
     </Grid>
 </Page>

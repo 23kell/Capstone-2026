@@ -1,0 +1,77 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/19/2026
+    Summary:        Read-only announcement detail page (CRS-SP-63).
+                    Shown when a user clicks through from the list or from
+                    a home-page recent-announcement card.
+                    Path: Views/Pages/Announcements/Details.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   04/19/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.AnnouncementDetailViewModel
+
+@{
+    ViewData["Title"] = "Announcement";
+    ViewData["ActivePage"] = "Announcements";
+
+    var a = Model.Announcement;
+}
+
+<div class="crs-page-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+        <h1 class="crs-page-title">
+            <i class="bi bi-megaphone me-2" style="color: var(--crs-primary);"></i>
+            @a.AnnouncementTitle
+        </h1>
+        <p class="crs-page-subtitle">
+            <span class="@Model.ImportanceBadgeClass me-2">@a.Importance</span>
+            @a.AnnouncementType
+        </p>
+    </div>
+
+    <a asp-controller="Announcement" asp-action="Index"
+       class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to list
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+
+        <div class="content-card mb-3">
+            <h2 class="h6 text-muted mb-2">Details</h2>
+            <div style="white-space: pre-line;">@a.AnnouncementDetails</div>
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="content-card">
+            <h2 class="h6 text-muted mb-3">Information</h2>
+
+            <dl class="mb-0 small">
+                <dt class="text-muted">Location</dt>
+                <dd>
+                    @(string.IsNullOrWhiteSpace(a.Location) ? "—" : a.Location)
+                </dd>
+
+                <dt class="text-muted">Begins displaying</dt>
+                <dd>@Model.BeginDisplay</dd>
+
+                <dt class="text-muted">Stops displaying</dt>
+                <dd>@Model.EndDisplay</dd>
+
+                <dt class="text-muted">Important date</dt>
+                <dd>@Model.ImportantDateDisplay</dd>
+
+                <dt class="text-muted">Group</dt>
+                <dd>
+                    @(string.IsNullOrWhiteSpace(a.GroupName) ? "—" : a.GroupName)
+                </dd>
+            </dl>
+        </div>
+
+    </div>
+</div>

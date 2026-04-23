@@ -23,7 +23,7 @@ namespace DataAccessInterfaces
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        int InsertSubscription(string userID, string Addressees);
+        int InsertSubscription(string userID, string GroupName);
 
         /// <summary>
         /// Creator: Edward McKeown
@@ -34,7 +34,7 @@ namespace DataAccessInterfaces
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        int DeactivateSubscription(string userID, string Addressees);
+        int DeactivateSubscription(string userID, string GroupName);
 
         /// <summary>
         /// Creator: Edward McKeown

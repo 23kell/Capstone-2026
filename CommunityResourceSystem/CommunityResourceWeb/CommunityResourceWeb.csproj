@@ -13,8 +13,11 @@
     <Content Remove="wwwroot\images\events\park.png" />
     <Content Remove="wwwroot\images\events\school.png" />
     <Content Remove="wwwroot\images\events\tutoring.png" />
+    <Content Remove="wwwroot\images\headshots\CameronBredberg_headshot.jpg" />
     <Content Remove="wwwroot\images\headshots\edward_mckeown.jpg" />
+    <Content Remove="wwwroot\images\headshots\MohmedAhmed.jpg" />
     <Content Remove="wwwroot\images\headshots\wilson_cooper.jpg" />
+    <Content Remove="wwwroot\images\headshots\yahya_halim_headshot.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -45,12 +48,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="wwwroot\images\headshots\CameronBredberg_headshot.jpg" />
     <Resource Include="wwwroot\images\headshots\edward_mckeown.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="wwwroot\images\headshots\MohmedAhmed.jpg" />
     <Resource Include="wwwroot\images\headshots\wilson_cooper.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="wwwroot\images\headshots\yahya_halim_headshot.png" />
   </ItemGroup>
 
   <ItemGroup>

@@ -34,7 +34,7 @@ namespace DataDomain
 
         public DateTime? ImportantDateTime { get; set; }
 
-        public string Addressees { get; set; } // Remove
+        public string GroupName { get; set; }
 
     }
 }

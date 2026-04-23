@@ -173,12 +173,15 @@
 
             <!-- My Account: visible when logged in (any role). -->
             <MenuItem x:Name="mnuMyAccount" Header="My Account" Visibility="Collapsed">
+                <MenuItem x:Name="mnuViewMyAccount"            Header="_View My Account"                Click="mnuViewMyAccount_Click"/>
                 <MenuItem x:Name="mnuEditAccount"              Header="Edit Account"                    Click="mnuEditAccount_Click"/>
                 <MenuItem x:Name="mnuChangePassword"           Header="Change Password"                 Click="mnuChangePassword_Click"/>
                 <MenuItem                                       Header="My Settings"                     Click="mnuSettings_Click"/>
                 <MenuItem x:Name="mnuPreferences"              Header="Preferences"                     Click="mnuPreferences_Click"/>
                 <MenuItem x:Name="mnuProfileImagePage"         Header="Profile Image"                   Click="mnuProfileImage_Click"/>
                 <MenuItem x:Name="mnuAnnouncementSubscription" Header="Announcement Subscriptions"      Click="mnuAnnouncementSubscription_Click"/>
+                <MenuItem x:Name="mnuViewAnnouncements" Header="View All Announcements" Click="mnuViewAnnouncements_Click"/>
+                <MenuItem x:Name="mnuPostAnnouncement" Header="Post New Announcement" Click="mnuPostAnnouncement_Click"/>
                 <!-- Any logged-in member can manage their signed-up sections / notice preferences -->
                 <MenuItem x:Name="mnuMySignedUpSections"       Header="My Signed Up Sections"           Click="mnuMySignedUpSections_Click"/>
                 <MenuItem x:Name="mnuNoticeSettings"           Header="Notice Preferences"              Click="mnuNoticeSettings_Click"/>
@@ -498,29 +501,76 @@
                     </Border>
 
                     <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
-                            BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblAnnouncements" IsExpanded="False"
-                                  FontWeight="Bold" Margin="5">
+                        BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblAnnouncements" IsExpanded="True"
+                            FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="📢" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
+                                    <TextBlock Text="📢"
+                                       Style="{StaticResource EmojiTextStyle}"
+                                       FontSize="16" Margin="0,0,8,0"/>
                                     <TextBlock Text="Announcements"
-                                               Foreground="{DynamicResource SidebarForegroundBrush}"/>
+                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
+
                             <StackPanel Margin="10,5,5,5">
-                                <TextBlock Text="No announcements"
-                                           FontWeight="Normal" FontStyle="Italic"
-                                           Foreground="Gray" Margin="5,0"/>
-                                <Button x:Name="btnAnnouncementNavigation"
-                                        Content="Post New Announcement"
-                                        MouseDoubleClick="btnAnnouncementNavigation_MouseDoubleClick"
-                                        Margin="5" Padding="8,4" Background="#E8F4F8"
-                                        BorderBrush="#4A90A4" BorderThickness="1" Cursor="Hand"/>
+
+                                <!-- Three title buttons — populated at runtime by
+                                 LoadSidebarAnnouncements(). Each button's DataContext
+                                 is the full Announcement so the click handler knows
+                                 which one to open. -->
+                                <Button x:Name="btnAnnouncement1"
+                                    Visibility="Collapsed"
+                                    HorizontalContentAlignment="Left"
+                                    Margin="2,2,2,2" Padding="8,4"
+                                    Style="{StaticResource BtnTeal}"
+                                    Cursor="Hand"
+                                    Click="btnSidebarAnnouncement_Click"/>
+                                <Button x:Name="btnAnnouncement2"
+                                    Visibility="Collapsed"
+                                    HorizontalContentAlignment="Left"
+                                    Margin="2,2,2,2" Padding="8,4"
+                                     Style="{StaticResource BtnTeal}"
+                                    Cursor="Hand"
+                                    Click="btnSidebarAnnouncement_Click"/>
+                                <Button x:Name="btnAnnouncement3"
+                                    Visibility="Collapsed"
+                                    HorizontalContentAlignment="Left"
+                                    Margin="2,2,2,2" Padding="8,4"
+                                     Style="{StaticResource BtnTeal}"
+                                    Cursor="Hand"
+                                    Click="btnSidebarAnnouncement_Click"/>
+
+                                <!-- Shown when there are no active announcements. -->
+                                <TextBlock x:Name="txtNoAnnouncements"
+                                   Text="No announcements"
+                                   FontWeight="Normal" FontStyle="Italic"
+                                   Foreground="Gray" Margin="5,4"
+                                   Visibility="Collapsed"/>
+
+                                <!-- Separator before the two action buttons. -->
+                                <Separator Margin="4,6,4,4"/>
+
+                                <!-- View All — visible to all users. -->
+                                <Button x:Name="btnViewAllAnnouncements"
+                                    Content="View All Announcements"
+                                    Margin="2,2,2,2" Padding="8,4"
+                                    Style="{StaticResource BtnPrimary}"
+                                    Cursor="Hand"
+                                    Click="btnViewAllAnnouncements_Click"/>
+
+                                <!-- Post New — role-gated in code-behind. Default hidden. -->
+                                <Button x:Name="btnSidebarPostAnnouncement"
+                                Content="Post New Announcement"
+                                Visibility="Collapsed"
+                                Margin="2,2,2,2" Padding="8,4"
+                                Style="{StaticResource BtnPrimary}"
+                                Cursor="Hand"
+                                Click="btnSidebarPostAnnouncement_Click"/>
                             </StackPanel>
                         </Expander>
                     </Border>
-
                     <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
                             BorderThickness="0,0,0,1" Margin="5">
                         <Expander x:Name="lblEvents" IsExpanded="False"

@@ -1,0 +1,305 @@
+﻿@*
+    Destination:     Views/Home/Terms.cshtml
+    Creator:         Edward McKeown
+    Created:         04/19/2026
+    Summary:         Terms of Use for the Community Resource Support System
+                     capstone project. Honest, academic-scope document that
+                     describes acceptable use, disclaims warranties, and
+                     defers intellectual-property questions to Kirkwood's
+                     academic policies. Clearly labeled as a student
+                     project; does not purport to bind Kirkwood Community
+                     College or any individual contributor to any
+                     commercial-grade commitments.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Initial creation. Matches existing CRS page-header /
+                      content-card pattern from Contact.cshtml and
+                      About.cshtml.
+*@
+@{
+    ViewData["Title"] = "Terms of Use";
+    ViewData["ActivePage"] = "Terms";
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item active">Terms of Use</li>
+            </ol>
+        </nav>
+        <h2 class="page-title">
+            <i class="bi bi-journal-text me-2" style="color:var(--crs-primary)"></i>Terms of Use
+        </h2>
+        <p class="page-subtitle">
+            The expectations and limitations that apply to using the
+            Community Resource Support System.
+        </p>
+    </div>
+</div>
+
+<!-- Academic project notice banner -->
+<div class="alert alert-info d-flex align-items-start gap-3 mb-4" role="alert">
+    <i class="bi bi-mortarboard-fill mt-1" style="font-size:20px; color:var(--crs-primary); flex-shrink:0;"></i>
+    <div>
+        <strong>Academic Capstone Project Notice</strong>
+        <p class="mb-0 mt-1 small">
+            The Community Resource Support System ("CRS") is a student capstone project
+            developed at Kirkwood Community College (CIS-802-CRF01, Spring 2026). These
+            terms describe the expectations the project team has for people who use the
+            demo; they are not a commercial contract and do not create binding legal
+            obligations on Kirkwood Community College, the course instructor, or any
+            individual student contributor.
+        </p>
+    </div>
+</div>
+
+<p class="text-muted small mb-4">
+    <strong>Last updated:</strong> April 19, 2026
+</p>
+
+<!-- Table of Contents -->
+<div class="content-card mb-4">
+    <h3 class="h5 mb-3">
+        <i class="bi bi-list-ul me-2" style="color:var(--crs-primary)"></i>Contents
+    </h3>
+    <ol class="mb-0">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#what-crs-is">What CRS Is (and What It Isn't)</a></li>
+        <li><a href="#acceptable-use">Acceptable Use</a></li>
+        <li><a href="#prohibited">Prohibited Conduct</a></li>
+        <li><a href="#accounts">Accounts and Authentication</a></li>
+        <li><a href="#user-content">Content You Submit</a></li>
+        <li><a href="#ip">Intellectual Property</a></li>
+        <li><a href="#no-warranty">No Warranty</a></li>
+        <li><a href="#no-liability">Limitation of Liability</a></li>
+        <li><a href="#availability">Availability and Changes</a></li>
+        <li><a href="#termination">Ending Your Use</a></li>
+        <li><a href="#contact">Questions</a></li>
+    </ol>
+</div>
+
+<!-- Section 1 -->
+<section id="overview" class="content-card mb-4">
+    <h3 class="h5">1. Overview</h3>
+    <p class="mb-0">
+        By accessing the Community Resource Support System, you acknowledge that you
+        are interacting with a student-built demonstration application. These terms set
+        out the reasonable expectations the project team has for how the system will be
+        used during its evaluation and demonstration period. If any of the expectations
+        below are a problem for you, please simply decline to use the system.
+    </p>
+</section>
+
+<!-- Section 2 -->
+<section id="what-crs-is" class="content-card mb-4">
+    <h3 class="h5">2. What CRS Is (and What It Isn't)</h3>
+    <p>
+        CRS is a dual-platform application (web and desktop) that demonstrates how a
+        community-services coordination system could connect clients, service
+        providers, volunteers, and administrators. It includes demonstration features
+        for service provider listings, walk-in periods, appointment scheduling,
+        referrals, donations, announcements, and other community-resource workflows.
+    </p>
+    <p class="mb-0">
+        CRS <strong>is not</strong> a production service, a regulated system of record,
+        a healthcare or financial application, or a substitute for any real-world
+        community resource referral or intake process. Do not rely on CRS for any
+        decision that has real-world consequences for yourself or for anyone else.
+    </p>
+</section>
+
+<!-- Section 3 -->
+<section id="acceptable-use" class="content-card mb-4">
+    <h3 class="h5">3. Acceptable Use</h3>
+    <p>
+        You are welcome to use CRS to:
+    </p>
+    <ul>
+        <li>Explore its features as a reviewer, evaluator, or curious visitor.</li>
+        <li>
+            Create a demo account, populate it with fictional or clearly non-sensitive
+            information, and try out the workflows available to your assigned role.
+        </li>
+        <li>
+            Provide feedback to the project team about what works well and what could
+            be improved.
+        </li>
+        <li>
+            Share non-sensitive screenshots or descriptions of the interface when
+            discussing the project in educational or professional contexts.
+        </li>
+    </ul>
+    <p class="mb-0">
+        Use of CRS should be consistent with its nature as a coursework demonstration.
+        Reasonable, curious, good-faith use is welcome.
+    </p>
+</section>
+
+<!-- Section 4 -->
+<section id="prohibited" class="content-card mb-4">
+    <h3 class="h5">4. Prohibited Conduct</h3>
+    <p>
+        Please do not:
+    </p>
+    <ul>
+        <li>
+            Submit real sensitive personal information about yourself or about anyone
+            else (see the Privacy Policy for details on what this means).
+        </li>
+        <li>
+            Attempt to bypass authentication, role-based access controls, or other
+            security mechanisms.
+        </li>
+        <li>
+            Use automated tools to scrape, stress-test, or flood the system with
+            requests.
+        </li>
+        <li>
+            Upload content that is harassing, hateful, defamatory, or unlawful, or that
+            targets any identifiable real person in a harmful way.
+        </li>
+        <li>
+            Use CRS to commit, plan, or facilitate any illegal act.
+        </li>
+        <li>
+            Impersonate another real person when creating accounts or submitting
+            content.
+        </li>
+        <li>
+            Submit content that infringes another party's copyright, trademark, or
+            other intellectual-property rights.
+        </li>
+        <li>
+            Attempt to remove, alter, or obscure attribution or authorship information
+            within the codebase or the running system.
+        </li>
+    </ul>
+    <p class="mb-0">
+        Accounts that engage in prohibited conduct may be disabled by administrators
+        without notice. Administrators may also record warnings against such accounts
+        for moderation purposes.
+    </p>
+</section>
+
+<!-- Section 5 -->
+<section id="accounts" class="content-card mb-4">
+    <h3 class="h5">5. Accounts and Authentication</h3>
+    <p>
+        If you create an account within CRS, you are responsible for keeping your
+        password confidential and for the activity that takes place under your
+        account. Because CRS is a demo system, you should not use a password that you
+        use on any other service you care about.
+    </p>
+    <p class="mb-0">
+        Administrators may deactivate accounts that violate these terms or that appear
+        to have been created for abusive purposes. All accounts may be removed when
+        the database is rebuilt for development or demonstration purposes, as
+        described in the Privacy Policy.
+    </p>
+</section>
+
+<!-- Section 6 -->
+<section id="user-content" class="content-card mb-4">
+    <h3 class="h5">6. Content You Submit</h3>
+    <p>
+        You retain whatever rights you would otherwise have in content you submit to
+        CRS (for example, the text of a service request you create, or a referral
+        note you write). By submitting content, you grant the project team permission
+        to store and display that content as part of the system's ordinary operation
+        during the project's lifetime.
+    </p>
+    <p class="mb-0">
+        Because CRS is a demo, content may be deleted as part of routine database
+        rebuilds without notice. You should not rely on CRS to retain anything you
+        submit.
+    </p>
+</section>
+
+<!-- Section 7 -->
+<section id="ip" class="content-card mb-4">
+    <h3 class="h5">7. Intellectual Property</h3>
+    <p>
+        CRS was developed by students enrolled in CIS-802-CRF01 at Kirkwood
+        Community College. Questions about the ownership and licensing of the
+        coursework itself are governed by Kirkwood's academic and student-work policies
+        rather than by these terms. If you are interested in reusing, studying, or
+        adapting the CRS codebase, please direct inquiries to the course instructor
+        or to Kirkwood's program office.
+    </p>
+    <p class="mb-0">
+        Third-party libraries, icons, and fonts incorporated into CRS remain the
+        property of their respective authors and are used under their respective
+        licenses.
+    </p>
+</section>
+
+<!-- Section 8 -->
+<section id="no-warranty" class="content-card mb-4">
+    <h3 class="h5">8. No Warranty</h3>
+    <p class="mb-0">
+        CRS is provided on an "as-is" and "as-available" basis for demonstration
+        purposes. The project team makes no warranty that the system will be free of
+        defects, that it will be available at any particular time, that its output is
+        accurate, or that it is fit for any particular purpose. Features that are
+        incomplete, inconsistent, or in flux are to be expected in a coursework
+        project.
+    </p>
+</section>
+
+<!-- Section 9 -->
+<section id="no-liability" class="content-card mb-4">
+    <h3 class="h5">9. Limitation of Liability</h3>
+    <p class="mb-0">
+        To the extent permitted by applicable law, the CRS project team, the course
+        instructor, and Kirkwood Community College are not liable for any damages
+        arising from use of CRS, including but not limited to lost data, lost time,
+        reliance on information displayed in the system, or consequences resulting
+        from decisions made on the basis of the system's output. If you are
+        uncomfortable with this limitation, please do not use the system.
+    </p>
+</section>
+
+<!-- Section 10 -->
+<section id="availability" class="content-card mb-4">
+    <h3 class="h5">10. Availability and Changes</h3>
+    <p class="mb-0">
+        CRS may be taken offline, rebuilt from scripts, or modified without notice
+        during its development and demonstration period. Features may change, be
+        removed, or behave differently from one session to the next. The project team
+        is under no obligation to maintain backwards compatibility with any previous
+        state of the system.
+    </p>
+</section>
+
+<!-- Section 11 -->
+<section id="termination" class="content-card mb-4">
+    <h3 class="h5">11. Ending Your Use</h3>
+    <p class="mb-0">
+        You can stop using CRS at any time. You can log out via the account menu, and
+        you can contact the project team through the
+        <a asp-controller="Home" asp-action="Contact">Contact Us</a> page if you would
+        like a demo account deactivated. Administrators may also disable accounts that
+        violate these terms.
+    </p>
+</section>
+
+<!-- Section 12 -->
+<section id="contact" class="content-card mb-4">
+    <h3 class="h5">12. Questions</h3>
+    <p class="mb-0">
+        Questions about these terms can be directed through the
+        <a asp-controller="Home" asp-action="Contact">Contact Us</a> page, or through
+        the Kirkwood Community College program office for CIS-802-CRF01.
+    </p>
+</section>
+
+<div class="text-muted small text-center mt-4 pt-3"
+     style="border-top: 1px solid var(--crs-border);">
+    Community Resource Support System &mdash; Kirkwood Community College
+    &bull; CIS-802-CRF01 &bull; Spring 2026
+</div>

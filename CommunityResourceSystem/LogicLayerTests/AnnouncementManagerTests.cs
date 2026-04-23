@@ -30,31 +30,31 @@ namespace LogicLayerTests
         {
             // Arrange
             string announcementTitle = "Valid Test Announcement";
-			string announcementDetails = "Test Details";
-			string announcementType = "General";
-			string importance = "High";
-			string location = "Online";
+            string announcementDetails = "Test Details";
+            string announcementType = "General";
+            string importance = "High";
+            string location = "Online";
 
             DateTime beginDisplayAt = DateTime.Now;
             DateTime importantDateTime = DateTime.Now.AddDays(1);
             DateTime endDisplayAt = DateTime.Now.AddDays(2);
 
-            string addressees = "dddddddd-dddd-dddd-dddd-dddddddddddd"; // Fake Addressees
+            string groupName = "dddddddd-dddd-dddd-dddd-dddddddddddd"; // Fake groupName
 
 
             // Act
             int result = _announcementManager.AddAnnouncement
                 (
-					announcementTitle,
-					announcementDetails,
-					announcementType,
-					importance,
-					location,
-					beginDisplayAt,
-					endDisplayAt,
-					importantDateTime,
-					addressees
-				);
+                    announcementTitle,
+                    announcementDetails,
+                    announcementType,
+                    importance,
+                    location,
+                    beginDisplayAt,
+                    endDisplayAt,
+                    importantDateTime,
+                    groupName
+                );
 
             // Assert
             Assert.AreEqual(1, result);
@@ -68,28 +68,28 @@ namespace LogicLayerTests
         {
             // Arrange
             string announcementTitle = "";
-			string announcementDetails = "Test Details";
-			string announcementType = "General";
+            string announcementDetails = "Test Details";
+            string announcementType = "General";
             string importance = "High";
             string location = "Online";
             DateTime beginDisplayAt = new DateTime(2026, 2, 1);
             DateTime endDisplayAt = new DateTime(2026, 3, 1);
             DateTime importantDateTime = new DateTime(2026, 1, 1); // Invalid Date (Before BeginDisplayAt)
-            string addressees = "Online Attendees"; 
+            string groupName = "Online Attendees";
 
 
-			// Act
-			_announcementManager.AddAnnouncement
+            // Act
+            _announcementManager.AddAnnouncement
                 (
                     announcementTitle,
-				    announcementDetails,
-					announcementType,
+                    announcementDetails,
+                    announcementType,
                     importance,
                     location,
                     beginDisplayAt,
                     endDisplayAt,
                     importantDateTime,
-                    addressees
+                    groupName
                 );
         }
 
@@ -107,7 +107,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2026, 1, 1);
             DateTime importantDateTime = new DateTime(2026, 2, 1);
             DateTime endDisplayAt = new DateTime(2026, 1, 1);
-            string addressees = "Cedar Rapids Classes"; 
+            string groupName = "Cedar Rapids Classes";
 
 
             // Act
@@ -121,7 +121,7 @@ namespace LogicLayerTests
                     beginDisplayAt,
                     endDisplayAt,
                     importantDateTime,
-                    addressees
+                    groupName
                 );
         }
 
@@ -132,17 +132,17 @@ namespace LogicLayerTests
         {
             // Arrange
             string announcementTitle = "Test Title";
-			string announcementDetails = "Test Details";
-			string announcementType = "General";
+            string announcementDetails = "Test Details";
+            string announcementType = "General";
             string importance = "Low";
             string location = "Room 1";
             DateTime beginDisplayAt = new DateTime(2026, 2, 2);
             DateTime endDisplayAt = new DateTime(2026, 1, 1); // Invalid Date (Before BeginDisplayAt)
-			DateTime importantDateTime = new DateTime(2026, 1, 1); // Invalid Date (Before BeginDisplayAt)
-            string addressees = "Group 1"; // Fake Addressees
+            DateTime importantDateTime = new DateTime(2026, 1, 1); // Invalid Date (Before BeginDisplayAt)
+            string groupName = "Group 1"; // Fake groupName
 
-			// Act
-			_announcementManager.AddAnnouncement(announcementTitle, announcementDetails, announcementType, importance, location, beginDisplayAt, endDisplayAt, importantDateTime, addressees);
+            // Act
+            _announcementManager.AddAnnouncement(announcementTitle, announcementDetails, announcementType, importance, location, beginDisplayAt, endDisplayAt, importantDateTime, groupName);
 
             // Assert
             // Nothing to do
@@ -154,7 +154,7 @@ namespace LogicLayerTests
         public void TestAddAnnouncementThrowsArgumentExceptionForExceedingAnnouncementTitleCharacterLimit()
         {
             // Arrange
-            string announcementTitle = new string('E', 51); // 51 Es -> Should Throw Exception
+            string announcementTitle = new string('E', 101); // 101 Es -> Should Throw Exception
             string announcementDetails = "Test Details";
             string announcementType = "General";
             string importance = "High";
@@ -162,7 +162,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = DateTime.Now;
             DateTime endDisplayAt = DateTime.Now.AddDays(1);
             DateTime importantDateTime = DateTime.Now;
-            string addressees = "Group 2";
+            string groupName = "Group 2";
 
             // Act
             _announcementManager.AddAnnouncement(
@@ -174,7 +174,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees
+                groupName
             );
         }
 
@@ -192,7 +192,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = DateTime.Now;
             DateTime endDisplayAt = DateTime.Now.AddDays(1);
             DateTime importantDateTime = DateTime.Now;
-            string addressees = "Group 1";
+            string groupName = "Group 1";
 
             // Act
             _announcementManager.AddAnnouncement(
@@ -204,7 +204,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees
+                groupName
             );
         }
 
@@ -222,7 +222,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = DateTime.Now;
             DateTime endDisplayAt = DateTime.Now.AddDays(1);
             DateTime importantDateTime = DateTime.Now;
-            string addressees = "Room 5";
+            string groupName = "Room 5";
 
             // Act
             _announcementManager.AddAnnouncement(
@@ -234,7 +234,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees
+                groupName
             );
         }
 
@@ -252,7 +252,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = DateTime.Now;
             DateTime endDisplayAt = DateTime.Now.AddDays(1);
             DateTime importantDateTime = DateTime.Now;
-            string addressees = "Group 1";
+            string groupName = "Group 1";
 
             // Act
             _announcementManager.AddAnnouncement(
@@ -264,14 +264,14 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees
+                groupName
             );
         }
 
-        // Test case for exceeding Addressees limit
+        // Test case for exceeding groupName limit
         [TestMethod]
         [ExpectedException(typeof(ApplicationException))]
-        public void TestAddAnnouncementThrowsArgumentExceptionForExceedingAddresseesCharacterLimit()
+        public void TestAddAnnouncementThrowsArgumentExceptionForExceedingGroupNameCharacterLimit()
         {
             // Arrange
             string announcementTitle = "Valid Test Title";
@@ -283,7 +283,7 @@ namespace LogicLayerTests
             DateTime endDisplayAt = DateTime.Now.AddDays(1);
             DateTime importantDateTime = DateTime.Now;
 
-            string addressees = new string('E', 51); // 51 Es -> Should Throw Exception
+            string groupName = new string('E', 51); // 51 Es -> Should Throw Exception
 
             // Act
             _announcementManager.AddAnnouncement(
@@ -295,7 +295,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees
+                groupName
             );
         }
 
@@ -314,7 +314,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0);
             DateTime endDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0);
             DateTime importantDateTime = new DateTime(2025, 1, 2, 11, 0, 0);
-            string addressees = "Iowa City Group 1";
+            string groupName = "Iowa City Group 1";
 
             string newAnnouncementTitle = "New Test Title";
             string newAnnouncementDetails = "Updated Details";
@@ -324,7 +324,7 @@ namespace LogicLayerTests
             DateTime newBeginDisplayAt = DateTime.Now;
             DateTime newImportantDateTime = DateTime.Now.AddDays(1);
             DateTime newEndDisplayAt = DateTime.Now.AddDays(2);
-            string newAddressees = "Iowa City Groups";
+            string newGroupName = "Iowa City Groups";
 
             // Act
             int result = _announcementManager.EditAnnouncement(
@@ -338,7 +338,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees,
+                groupName,
 
                 newAnnouncementTitle,
                 newAnnouncementDetails,
@@ -348,7 +348,7 @@ namespace LogicLayerTests
                 newBeginDisplayAt,
                 newEndDisplayAt,
                 newImportantDateTime,
-                newAddressees
+                newGroupName
 
             );
 
@@ -371,7 +371,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0);
             DateTime endDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0);
             DateTime importantDateTime = new DateTime(2025, 1, 2, 11, 0, 0);
-            string addressees = "All Students";
+            string groupName = "All Students";
 
 
 
@@ -384,7 +384,7 @@ namespace LogicLayerTests
             DateTime newBeginDisplayAt = DateTime.Now;
             DateTime newImportantDateTime = DateTime.Now.AddDays(1);
             DateTime newEndDisplayAt = DateTime.Now.AddDays(2);
-            string newAddressees = "Iowa City Groups";
+            string newGroupName = "Iowa City Groups";
 
             // Act
             _announcementManager.EditAnnouncement(
@@ -398,7 +398,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees,
+                groupName,
 
                 newAnnouncementTitle,
                 newAnnouncementDetails,
@@ -408,7 +408,7 @@ namespace LogicLayerTests
                 newBeginDisplayAt,
                 newEndDisplayAt,
                 newImportantDateTime,
-                newAddressees
+                newGroupName
 
             );
         }
@@ -427,7 +427,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0);
             DateTime endDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0);
             DateTime importantDateTime = new DateTime(2025, 1, 2, 11, 0, 0);
-            string addressees = "Class 3";
+            string groupName = "Class 3";
 
             string newAnnouncementTitle = "New Test Title";
             string newAnnouncementDetails = "Updated Details";
@@ -437,7 +437,7 @@ namespace LogicLayerTests
             DateTime newBeginDisplayAt = DateTime.Now;
             DateTime newImportantDateTime = DateTime.Now.AddDays(1);
             DateTime newEndDisplayAt = DateTime.Now.AddDays(2);
-            string newAddressees = "Iowa City Groups";
+            string newGroupName = "Iowa City Groups";
 
             // Act
             _announcementManager.EditAnnouncement(
@@ -451,7 +451,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees,
+                groupName,
 
                 newAnnouncementTitle,
                 newAnnouncementDetails,
@@ -461,7 +461,7 @@ namespace LogicLayerTests
                 newBeginDisplayAt,
                 newEndDisplayAt,
                 newImportantDateTime,
-                newAddressees
+                newGroupName
 
             );
         }
@@ -480,7 +480,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0);
             DateTime endDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0);
             DateTime importantDateTime = new DateTime(2025, 1, 2, 11, 0, 0);
-            string addressees = "dddddddd-dddd-dddd-dddd-dddddddddddd";
+            string groupName = "dddddddd-dddd-dddd-dddd-dddddddddddd";
 
 
 
@@ -492,7 +492,7 @@ namespace LogicLayerTests
             DateTime newbeginDisplayAt = DateTime.Now.AddDays(1);
             DateTime newendDisplayAt = DateTime.Now; // Invalid Date (Before BeginDisplayAt)
             DateTime newimportantDateTime = DateTime.Now.AddDays(1); // Invalid Date (Before BeginDisplayAt)
-            string newAddressees = "Iowa City Groups";
+            string newGroupName = "Iowa City Groups";
 
             // Act
             _announcementManager.EditAnnouncement(
@@ -506,7 +506,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees,
+                groupName,
 
                 newAnnouncementTitle,
                 newAnnouncementDetails,
@@ -516,7 +516,7 @@ namespace LogicLayerTests
                 newbeginDisplayAt,
                 newendDisplayAt,
                 newimportantDateTime,
-                newAddressees
+                newGroupName
 
             );
         }
@@ -538,7 +538,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0);
             DateTime endDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0);
             DateTime importantDateTime = new DateTime(2025, 1, 2, 11, 0, 0);
-            string addressees = "Iowa City Group 1";
+            string groupName = "Iowa City Group 1";
 
             string newAnnouncementTitle = "";
             string newAnnouncementDetails = "Updated Details";
@@ -548,7 +548,7 @@ namespace LogicLayerTests
             DateTime newBeginDisplayAt = DateTime.Now;
             DateTime newEndDisplayAt = DateTime.Now.AddDays(1);
             DateTime newImportantDateTime = DateTime.Now;
-            string newAddressees = "Iowa City Groups";
+            string newGroupName = "Iowa City Groups";
 
 
             // Act
@@ -563,7 +563,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees,
+                groupName,
 
                 newAnnouncementTitle,
                 newAnnouncementDetails,
@@ -573,7 +573,7 @@ namespace LogicLayerTests
                 newBeginDisplayAt,
                 newEndDisplayAt,
                 newImportantDateTime,
-                newAddressees
+                newGroupName
 
             );
         }
@@ -597,9 +597,9 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0);
             DateTime endDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0);
             DateTime importantDateTime = new DateTime(2025, 1, 2, 11, 0, 0);
-            string addressees = "Iowa City Group 1";
+            string groupName = "Iowa City Group 1";
 
-            string newAnnouncementTitle = new string('E', 51); // 51 Es -> Should Throw Exception
+            string newAnnouncementTitle = new string('E', 101); // 101 Es -> Should Throw Exception
             string newAnnouncementDetails = "Updated Details";
             string newAnnouncementType = "Low";
             string newImportance = "High";
@@ -607,7 +607,7 @@ namespace LogicLayerTests
             DateTime newBeginDisplayAt = DateTime.Now;
             DateTime newEndDisplayAt = DateTime.Now.AddDays(1);
             DateTime newImportantDateTime = DateTime.Now;
-            string newAddressees = "Iowa City Groups";
+            string newGroupName = "Iowa City Groups";
 
 
             // Act
@@ -622,7 +622,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees,
+                groupName,
 
                 newAnnouncementTitle,
                 newAnnouncementDetails,
@@ -632,7 +632,7 @@ namespace LogicLayerTests
                 newBeginDisplayAt,
                 newEndDisplayAt,
                 newImportantDateTime,
-                newAddressees
+                newGroupName
 
             );
         }
@@ -653,7 +653,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0);
             DateTime endDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0);
             DateTime importantDateTime = new DateTime(2025, 1, 2, 11, 0, 0);
-            string addressees = "Iowa City Group 1";
+            string groupName = "Iowa City Group 1";
 
 
             string newAnnouncementTitle = "Valid Test Title";
@@ -664,7 +664,7 @@ namespace LogicLayerTests
             DateTime newBeginDisplayAt = DateTime.Now;
             DateTime newEndDisplayAt = DateTime.Now.AddDays(1);
             DateTime newImportantDateTime = DateTime.Now;
-            string newAddressees = "Iowa City Groups";
+            string newGroupName = "Iowa City Groups";
 
 
             // Act
@@ -679,7 +679,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees,
+                groupName,
 
                 newAnnouncementTitle,
                 newAnnouncementDetails,
@@ -689,7 +689,7 @@ namespace LogicLayerTests
                 newBeginDisplayAt,
                 newEndDisplayAt,
                 newImportantDateTime,
-                newAddressees
+                newGroupName
 
             );
         }
@@ -711,7 +711,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0);
             DateTime endDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0);
             DateTime importantDateTime = new DateTime(2025, 1, 2, 11, 0, 0);
-            string addressees = "Iowa City Group 1";
+            string groupName = "Iowa City Group 1";
 
             string newAnnouncementTitle = "Valid Test Title";
             string newAnnouncementDetails = "Updated Details";
@@ -721,7 +721,7 @@ namespace LogicLayerTests
             DateTime newBeginDisplayAt = DateTime.Now;
             DateTime newEndDisplayAt = DateTime.Now.AddDays(1);
             DateTime newImportantDateTime = DateTime.Now;
-            string newAddressees = "Iowa City Groups";
+            string newGroupName = "Iowa City Groups";
 
 
             // Act
@@ -736,7 +736,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees,
+                groupName,
 
                 newAnnouncementTitle,
                 newAnnouncementDetails,
@@ -746,7 +746,7 @@ namespace LogicLayerTests
                 newBeginDisplayAt,
                 newEndDisplayAt,
                 newImportantDateTime,
-                newAddressees
+                newGroupName
 
             );
         }
@@ -767,7 +767,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0);
             DateTime endDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0);
             DateTime importantDateTime = new DateTime(2025, 1, 2, 11, 0, 0);
-            string addressees = "Iowa City Group 1";
+            string groupName = "Iowa City Group 1";
 
             string newAnnouncementTitle = "Valid Test Title";
             string newAnnouncementDetails = "Updated Details";
@@ -777,7 +777,7 @@ namespace LogicLayerTests
             DateTime newBeginDisplayAt = DateTime.Now;
             DateTime newEndDisplayAt = DateTime.Now.AddDays(1);
             DateTime newImportantDateTime = DateTime.Now;
-            string newAddressees = "Iowa City Groups";
+            string newGroupName = "Iowa City Groups";
 
 
             // Act
@@ -792,7 +792,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees,
+                groupName,
 
                 newAnnouncementTitle,
                 newAnnouncementDetails,
@@ -802,7 +802,7 @@ namespace LogicLayerTests
                 newBeginDisplayAt,
                 newEndDisplayAt,
                 newImportantDateTime,
-                newAddressees
+                newGroupName
 
             );
         }
@@ -810,7 +810,7 @@ namespace LogicLayerTests
         // Test case for exceeding Importance limit
         [TestMethod]
         [ExpectedException(typeof(ApplicationException))]
-        public void TestEditAnnouncementThrowsArgumentExceptionForExceedingAddresseesCharacterLimit()
+        public void TestEditAnnouncementThrowsArgumentExceptionForExceedingGroupNameCharacterLimit()
         {
             // Arrange
             string announcementId = "dddddddd-dddd-dddd-dddd-dddddddddddd";
@@ -823,7 +823,7 @@ namespace LogicLayerTests
             DateTime beginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0);
             DateTime endDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0);
             DateTime importantDateTime = new DateTime(2025, 1, 2, 11, 0, 0);
-            string addressees = "Iowa City Group 1";
+            string groupName = "Iowa City Group 1";
 
             string newAnnouncementTitle = "Valid Test Title";
             string newAnnouncementDetails = "Updated Details";
@@ -833,7 +833,7 @@ namespace LogicLayerTests
             DateTime newBeginDisplayAt = DateTime.Now;
             DateTime newEndDisplayAt = DateTime.Now.AddDays(1);
             DateTime newImportantDateTime = DateTime.Now;
-            string newAddressees = new string('E', 51); // 51 Es -> Should Throw Exception
+            string newGroupName = new string('E', 51); // 51 Es -> Should Throw Exception
 
 
             // Act
@@ -848,7 +848,7 @@ namespace LogicLayerTests
                 beginDisplayAt,
                 endDisplayAt,
                 importantDateTime,
-                addressees,
+                groupName,
 
                 newAnnouncementTitle,
                 newAnnouncementDetails,
@@ -858,7 +858,7 @@ namespace LogicLayerTests
                 newBeginDisplayAt,
                 newEndDisplayAt,
                 newImportantDateTime,
-                newAddressees
+                newGroupName
 
             );
         }
@@ -888,7 +888,7 @@ namespace LogicLayerTests
             Assert.AreEqual(new DateTime(2025, 1, 1, 10, 0, 0), selectedAnnnouncement.BeginDisplayAt);
             Assert.AreEqual(new DateTime(2025, 1, 8, 22, 0, 0), selectedAnnnouncement.EndDisplayAt);
             Assert.AreEqual(new DateTime(2025, 1, 2, 11, 0, 0), selectedAnnnouncement.ImportantDateTime);
-            Assert.AreEqual("Class 2", selectedAnnnouncement.Addressees);
+            Assert.AreEqual("Class 2", selectedAnnnouncement.GroupName);
         }
 
         /// <summary>

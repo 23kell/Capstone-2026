@@ -1,190 +1,242 @@
-﻿<Page x:Class="WpfPresentation.Features.MODULE.AnnouncementAddEditViewPage"
+﻿<!--
+     <summary>
+     Creator: Blake Blong
+     Created: 02/01/2026
+     Summary: XAML page for adding, editing, and viewing Announcements (CRS-SR-42).
+              Supports CREATE and EDIT modes via a unified form. Fields include title,
+              details, location, importance level, announcement type, group name, and
+              date/time pickers for start display, stop display, and important date.
+     Last Updated By: Edward McKeown
+     Last Updated: 04/14/2026
+     What Was Changed: Added full XML summary block; restructured outer Grid to standard
+                       3-row layout (Header 50 / Content * / Footer 50); applied standard
+                       content Border spec (BorderBrush=#CCCCCC BorderThickness=1
+                       Margin=10,8,10,0 Padding=15); applied standard footer Border spec
+                       (BorderBrush=#CCCCCC BorderThickness=0,1,0,0 Background=#F8F8F8);
+                       moved btnAction and btnCancel from Row=8 inside ScrollViewer inner
+                       Grid to footer Border; removed large top-margin hack
+                       (Margin="0,50,50,0") from button StackPanel; inner Grid reduced
+                       from 9 rows (0-8) to 8 rows (0-7, button row removed); converted
+                       all 9 Label elements to TextBlock FontWeight=SemiBold FontSize=12
+                       with default Foreground; applied Height=28 VerticalContentAlignment=Center
+                       Padding=6,0 to single-line TextBox controls; txtAnnouncementDetails
+                       given VerticalContentAlignment=Top Padding=6 AcceptsReturn=True;
+                       txtLocation given Height=28 VerticalContentAlignment=Center Padding=6,0;
+                       footer buttons set Height=32; fixed Title typo "Announcemnet";
+                       removed dead "Populate with info from DB" developer comments;
+                       preserved all x:Name attributes, handler names, ComboBoxItem
+                       content, and xctk:DateTimePicker format strings.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Features.MODULE.AnnouncementAddEditViewPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
-      mc:Ignorable="d" 
+      mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
       MaxHeight="485" MaxWidth="850"
-      Title="Add Announcemnet"
-      Background="White" Loaded="Page_Loaded">
+      Title="Add Announcement"
+      Background="#FFFFFF"
+      Loaded="Page_Loaded">
+
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition />
-            <!-- Content Area -->
+            <RowDefinition/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
-        <Border  Grid.Row="0" Background="#4A90A4" Padding="15,10">
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
             <TextBlock x:Name="txtBxPageTitle"
-                    Text="Announcements" 
-                    FontSize="20" FontWeight="Bold" 
-                    Foreground="White"/>
+                       Text="Announcements"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area - Announcement Add Edit View-Details Page -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-             BorderThickness="1" Margin="10" Padding="15">
+        <!-- Content -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel>
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <!-- Title -->
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto" />
-                            <!-- Details -->
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="100"/>
-                            <!-- Location -->
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <!-- Type, Importance, Subscribers -->
-                            <RowDefinition Height="Auto"/>
-                            <!-- Button Panel -->
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <!-- Row 0: Title label -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Row 1: Title input -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Row 2: Details label -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Row 3: Details input -->
+                        <RowDefinition Height="100"/>
+                        <!-- Row 4: Location label -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Row 5: Location input -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Row 6: Importance / Type / Group row -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Row 7: Date pickers -->
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                        <!-- Announcement Title -->
-                        <Label Content="Announcement Title:"
-                            Grid.Row="0"
-                            Grid.Column="0"
-                            HorizontalAlignment="Left"/>
-                        <TextBox x:Name="txtAnnouncementTitle"
-                            Grid.Row="1"
-                            Grid.Column="0"
-                            Grid.ColumnSpan="6"/>
+                    <!-- Announcement Title label -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="6"
+                               Text="Announcement Title:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
 
-                        <!-- Announcement Details -->
-                        <Label Content="Details:"
-                            Grid.Row="2"
-                            Grid.Column="0"
-                            HorizontalAlignment="Left"/>
-                        <TextBox x:Name="txtAnnouncementDetails"
-                                Grid.Row="3"
-                                Grid.Column="0"
-                                Grid.ColumnSpan="6"/>
+                    <!-- Announcement Title input -->
+                    <TextBox x:Name="txtAnnouncementTitle"
+                             Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="6"
+                             Height="28" VerticalContentAlignment="Center" Padding="6,0"
+                             Margin="0,0,0,10"/>
 
-                        <!-- Location -->
-                        <Label Content="Location:"
-                            Grid.Row="4"
-                            Grid.Column="0"
-                            HorizontalAlignment="Left"/>
-                        <TextBox x:Name="txtLocation"
-                                Grid.Row="5"
-                                Grid.Column="0"
-                              Grid.ColumnSpan="6"/>
+                    <!-- Details label -->
+                    <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="6"
+                               Text="Details:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
 
+                    <!-- Details input -->
+                    <TextBox x:Name="txtAnnouncementDetails"
+                             Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="6"
+                             VerticalContentAlignment="Top" Padding="6"
+                             TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             Margin="0,0,0,10"/>
 
-                        <!-- Importance Level -->
-                        <Label Content="Importance Level:"
-                            Grid.Row="6"
-                            Grid.Column="0"
-                            HorizontalAlignment="Right"/>
-                        <ComboBox x:Name="cmbImportance" SelectedValuePath="Content"
-                                Grid.Row="6"
-                                Grid.Column="1"
-                                SelectedIndex="1"> <!-- Default to Medium -->
-                            <ComboBoxItem Content="High"/>
-                            <ComboBoxItem Content="Medium"/>
-                            <ComboBoxItem Content="Low"/>
-                        </ComboBox>
+                    <!-- Location label -->
+                    <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="6"
+                               Text="Location:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
 
-                        <!-- Announcement Type -->
-                        <Label Content="Announcement Type:"
-                            Grid.Row="6"
-                            Grid.Column="2"
-                            HorizontalAlignment="Right"/>
-                        <ComboBox x:Name="cmbAnnouncementType" SelectedValuePath="Content"
-                             Grid.Row="6"
-                             Grid.Column="3"
-                             SelectedIndex="3"> <!-- Default to General -->
-                            <ComboBoxItem Content="Cancellation" />
-                            <ComboBoxItem Content="Reschedule"/>
-                            <ComboBoxItem Content="Location Change"/>
-                            <ComboBoxItem Content="General"/>
-                            <!-- Populate with info from DB -->
-                        </ComboBox>
+                    <!-- Location input -->
+                    <TextBox x:Name="txtLocation"
+                             Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="6"
+                             Height="28" VerticalContentAlignment="Center" Padding="6,0"
+                             Margin="0,0,0,10"/>
 
+                    <!-- Importance Level label + ComboBox -->
+                    <TextBlock Grid.Row="6" Grid.Column="0"
+                               Text="Importance Level:"
+                               FontWeight="SemiBold" FontSize="12"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0"/>
+                    <ComboBox x:Name="cmbImportance"
+                              Grid.Row="6" Grid.Column="1"
+                              SelectedValuePath="Content"
+                              Height="28"
+                              Margin="0,6,10,6"
+                              SelectedIndex="1">
+                        <ComboBoxItem Content="High"/>
+                        <ComboBoxItem Content="Medium"/>
+                        <ComboBoxItem Content="Low"/>
+                    </ComboBox>
 
-                        <!-- Subsrcriber Party -->
-                        <Label Content="Addressees:"
-                             Grid.Row="6"
-                             Grid.Column="4"
-                             HorizontalAlignment="Right"/>
-                        <TextBox x:Name="txtAddressees"
-                                Grid.Row="6"
-                                Grid.Column="5">
-                            <!-- Populate with info from DB -->
-                        </TextBox>
+                    <!-- Announcement Type label + ComboBox -->
+                    <TextBlock Grid.Row="6" Grid.Column="2"
+                               Text="Announcement Type:"
+                               FontWeight="SemiBold" FontSize="12"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Right"
+                               Margin="0,0,8,0"/>
+                    <ComboBox x:Name="cmbAnnouncementType"
+                              Grid.Row="6" Grid.Column="3"
+                              SelectedValuePath="Content"
+                              Height="28"
+                              Margin="0,6,10,6"
+                              SelectedIndex="3">
+                        <ComboBoxItem Content="Cancellation"/>
+                        <ComboBoxItem Content="Reschedule"/>
+                        <ComboBoxItem Content="Location Change"/>
+                        <ComboBoxItem Content="General"/>
+                    </ComboBox>
 
-                        <!-- Date Pickers -->
-                        <StackPanel Grid.Row="7"
-                                 Grid.Column="0"
-                                 Grid.ColumnSpan="6"
-                                 Orientation="Horizontal"
-                                 HorizontalAlignment="Center">
+                    <!-- Group Name label + TextBox -->
+                    <TextBlock Grid.Row="6" Grid.Column="4"
+                               Text="Group Name:"
+                               FontWeight="SemiBold" FontSize="12"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Right"
+                               Margin="0,0,8,0"/>
+                    <TextBox x:Name="txtGroupName"
+                             Grid.Row="6" Grid.Column="5"
+                             Height="28" VerticalContentAlignment="Center" Padding="6,0"
+                             Margin="0,6,0,6"/>
 
-                            <Label Content="Start Displaying On:"/>
-                            <xctk:DateTimePicker x:Name="datePkrBeginsOn"
-                                                Width="150"
-                                                HorizontalAlignment="Left"
-                                                FontSize="11"
-                                                Format="Custom" 
-                                                FormatString="MMM dd, yyyy HH:mm" />
-                            <Label Content="Stop Displaying On:"/>
-                            <xctk:DateTimePicker x:Name="datePkrEndsOn"
-                                                Width="150"
-                                                HorizontalAlignment="Left"
-                                                FontSize="11"
-                                                Format="Custom" 
-                                                FormatString="MMM dd, yyyy HH:mm" />
-                            <Label Content="Important Date"/>
-                            <xctk:DateTimePicker x:Name="datePkrImportantDateTime"
-                                                Width="150"
-                                                HorizontalAlignment="Left"
-                                                FontSize="11"
-                                                Format="Custom" 
-                                                FormatString="MMM dd, yyyy HH:mm" />
-
-                        </StackPanel>
-
-                        <!-- Button Panel -->
-                        <StackPanel Grid.Row="8"
-                                 Grid.Column="0"
-                                 Grid.ColumnSpan="6"
-                                 Orientation="Horizontal"
-                                 HorizontalAlignment="Center" >
-
-                            <Button x:Name="btnAction" 
-                                 Width="120"
-                                 Height="40"
-                                 Margin="0,0,50,0"
-                                 Content="Save" 
-                                 Click="btnAction_Click"/>
-                            <Button x:Name="btnCancel" 
-                                 Width="120"
-                                 Height="40" 
-                                 Content="Cancel" 
-                                 Click="btnCancel_Click" />
-                        </StackPanel>
-                    </Grid>
-
-                </StackPanel>
+                    <!-- Date Pickers -->
+                    <StackPanel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="6"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Margin="0,8,0,4">
+                        <TextBlock Text="Start Displaying On:"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,6,0"/>
+                        <xctk:DateTimePicker x:Name="datePkrBeginsOn"
+                                             Width="150"
+                                             HorizontalAlignment="Left"
+                                             FontSize="11"
+                                             Format="Custom"
+                                             FormatString="MMM dd, yyyy HH:mm"
+                                             Margin="0,0,16,0"/>
+                        <TextBlock Text="Stop Displaying On:"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,6,0"/>
+                        <xctk:DateTimePicker x:Name="datePkrEndsOn"
+                                             Width="150"
+                                             HorizontalAlignment="Left"
+                                             FontSize="11"
+                                             Format="Custom"
+                                             FormatString="MMM dd, yyyy HH:mm"
+                                             Margin="0,0,16,0"/>
+                        <TextBlock Text="Important Date:"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,6,0"/>
+                        <xctk:DateTimePicker x:Name="datePkrImportantDateTime"
+                                             Width="150"
+                                             HorizontalAlignment="Left"
+                                             FontSize="11"
+                                             Format="Custom"
+                                             FormatString="MMM dd, yyyy HH:mm"/>
+                    </StackPanel>
+                </Grid>
             </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnAction"
+                        Content="Save"
+                        Width="120" Height="32" Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        Click="btnAction_Click"/>
+                <Button x:Name="btnCancel"
+                        Content="Cancel"
+                        Width="120" Height="32"
+                        Style="{StaticResource BtnMuted}"
+                        Click="btnCancel_Click"/>
+            </StackPanel>
         </Border>
 
     </Grid>

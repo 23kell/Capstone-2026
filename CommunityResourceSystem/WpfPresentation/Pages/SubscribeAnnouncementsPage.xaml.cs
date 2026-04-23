@@ -91,7 +91,7 @@ namespace WpfPresentation.Pages
         private void RefreshLists()
         {
             var subscribedGroups = _subscriptions
-                .Select(s => s.Addressees)
+                .Select(s => s.GroupName)
                 .ToHashSet();
 
             // Available = all groups the user is NOT already subscribed to
@@ -100,7 +100,7 @@ namespace WpfPresentation.Pages
                 .ToList();
 
             lstMySubscriptions.ItemsSource = _subscriptions
-                .Select(s => s.Addressees)
+                .Select(s => s.GroupName)
                 .ToList();
 
             txtSubCount.Text = _subscriptions.Count switch

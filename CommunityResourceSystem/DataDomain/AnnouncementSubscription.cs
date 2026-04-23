@@ -21,9 +21,9 @@ namespace DataDomain
         [MaxLength(128, ErrorMessage = "UserID cannot exceed 128 characters.")]
         public string UserID { get; set; }
 
-        [Required(ErrorMessage = "Addressees group name is required.")]
-        [MaxLength(50, ErrorMessage = "Addressees cannot exceed 50 characters.")]
-        public string Addressees { get; set; }
+        [Required(ErrorMessage = "GroupName group name is required.")]
+        [MaxLength(50, ErrorMessage = "GroupName cannot exceed 50 characters.")]
+        public string GroupName { get; set; }
 
         public DateTime SubscribedAt { get; set; }
 

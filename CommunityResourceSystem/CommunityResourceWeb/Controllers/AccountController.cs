@@ -870,5 +870,86 @@ namespace CommunityResourceWeb.Controllers
                 }
             }
         }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: GET — Renders the read-only "My Account" page (CRS-SYS-121) for the
+        ///          signed-in user. Looks up the full user record via IUserManager so
+        ///          fields that are NOT stored on the auth cookie claims (street
+        ///          address, zip, phone) are displayed alongside the claim-based
+        ///          identity data.
+        ///          Route: GET /Account/Profile
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [Authorize]
+        [HttpGet]
+        public IActionResult Profile()
+        {
+            ViewData["ActivePage"] = "Profile";
+
+            var email = User.FindFirstValue(ClaimTypes.Email)
+                        ?? User.Identity?.Name
+                        ?? string.Empty;
+
+            var userID = User.FindFirstValue(ClaimTypes.NameIdentifier)
+                         ?? string.Empty;
+
+            var vm = new MyAccountViewModel
+            {
+                UserID = userID,
+                Email = email,
+                GivenName = User.FindFirstValue(ClaimTypes.GivenName) ?? string.Empty,
+                FamilyName = User.FindFirstValue(ClaimTypes.Surname) ?? string.Empty,
+                IsActive = true
+            };
+
+            try
+            {
+                // Load the full user record for fields not carried on claims.
+                var user = _userManager.GetUserByEmail(email);
+                if (user != null)
+                {
+                    vm.GivenName = user.GivenName ?? vm.GivenName;
+                    vm.FamilyName = user.FamilyName ?? vm.FamilyName;
+                    vm.PhoneNumber = user.PhoneNumber ?? string.Empty;
+                    vm.ZipCode = user.ZipCode ?? string.Empty;
+                    vm.StreetAddress = user.StreetAddress ?? string.Empty;
+                    vm.IsActive = user.IsActive;
+                }
+
+                // Roles: prefer the auth cookie claim list; fall back to the DB lookup.
+                var claimRoles = User.FindAll(ClaimTypes.Role)
+                                     .Select(c => c.Value)
+                                     .Where(r => !string.IsNullOrWhiteSpace(r))
+                                     .Distinct()
+                                     .ToList();
+                if (claimRoles.Count > 0)
+                {
+                    vm.Roles = claimRoles;
+                }
+                else
+                {
+                    try
+                    {
+                        vm.Roles = _userManager.GetUserRoles(email) ?? new List<string>();
+                    }
+                    catch
+                    {
+                        vm.Roles = new List<string>();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading profile for {Email}", email);
+                TempData["ErrorMessage"] =
+                    "We couldn't load your full profile. Please try again.";
+            }
+
+            return View("~/Views/Account/Profile.cshtml", vm);
+        }
     }
 }
