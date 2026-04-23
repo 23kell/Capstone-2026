@@ -29,6 +29,24 @@
                       duplication with the status badge). Progress bar
                       uses the same NormalizeStatus-driven active-step
                       logic as the WPF ReferralDetailPage.
+=======
+﻿@* ============================================================================
+   Creator:        Edward McKeown
+   Created:        03/20/2026
+   Summary:        Seeker-facing referral detail page. Implements CRS-SYS-49
+                   (View Referral Status and Details). Displays a four-step
+                   status progress bar (Submitted → Assigned → In Progress →
+                   Resolved), full referral metadata, referred person contact
+                   info, and special considerations. Access is restricted to
+                   the submitting user, Admin, and Manager roles — enforced
+                   in ReferralController.Detail before this view is reached.
+   Last Updated By: Edward McKeown
+   Last Updated:    03/27/2026
+   What Was Changed: Added summary block.
+   Last Updated By: Celeste Brammer
+   Last Updated:    04/17/2026
+   What Was Changed: Added navigation to the edit page
+>>>>>>> origin/main
    ============================================================================ *@
 
 @model CommunityResourceWeb.Models.ReferralDetailViewModel
@@ -36,7 +54,6 @@
     ViewData["Title"] = $"Referral #{Model.Referral.ReferralID}";
     ViewData["ActivePage"] = "MyReferrals";
     var steps = new[] { "Submitted", "Assigned", "In Progress", "Resolved" };
-	
     int? referralId = ViewBag.ReferralID == null ? null : (int)ViewBag.ReferralID;
 
     // Status badge class — mirrors the WPF ReferralDetailPage StatusColor switch.
@@ -191,16 +208,15 @@
 
 @* ===== Action bar ===== *@
 <div class="crs-action-bar">
+    <div class="d-flex justify-content-center gap-3 mt-3 mb-2">
     <a asp-action="MyReferrals" asp-controller="Referral"
-       class="crs-btn crs-btn-back">
-        <i class="bi bi-arrow-left me-1"></i>Back to My Referrals
-    </a>
-	<a asp-action="Edit" asp-controller="Referral" asp-route-id="@(referralId == null ? "" : referralId)"
+       class="btn btn-dark px-4">← Back to My Referrals</a>
+    <a asp-action="Edit" asp-controller="Referral" asp-route-id="@(referralId == null ? "" : referralId)"
        class="btn btn-crs-primary px-4">
         <i class="bi bi-pencil me-1"></i>Edit Referral
     </a>
     <a asp-action="Create" asp-controller="Referral"
-       class="crs-btn crs-btn-newref">
+       class="btn btn-crs-primary px-4">
         <i class="bi bi-plus-circle me-1"></i>New Referral
     </a>
 </div>

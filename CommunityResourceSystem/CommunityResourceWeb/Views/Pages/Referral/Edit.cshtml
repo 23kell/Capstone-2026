@@ -108,7 +108,7 @@
         <strong>Please correct the errors below before submitting.</strong>
         <ul class="mb-0 mt-1">
             @foreach (var error in ViewData.ModelState.Values
-           .SelectMany(v => v.Errors))
+                    .SelectMany(v => v.Errors))
             {
                 <li>@error.ErrorMessage</li>
             }
@@ -134,10 +134,10 @@
                         <option value="@p.ProviderID"
                                 selected="@(p.ProviderID == Model.ProviderID
                                                                                                                                     ? "selected" : null)">
-                            @p.OrganizationName
-                            (@p.City, @p.State)
-                        </option>
-                    }
+                        @p.OrganizationName
+                        (@p.City, @p.State)
+                    </option>
+                                        }
                 </select>
                 <span asp-validation-for="ProviderID"
                       class="text-danger small"></span>

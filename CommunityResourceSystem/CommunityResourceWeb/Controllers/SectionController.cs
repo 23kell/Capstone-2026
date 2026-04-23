@@ -14,6 +14,9 @@ namespace CommunityResourceWeb.Controllers
     /// Last Updated By: Abraham Kidane
     /// Last Updated: 04/07/2026
     /// What Was Changed: Removed dependency injection for section and course managers, updated create/edit view paths, and replaced logger usage with local error logging.
+    /// Last Updated By: Celeste Brammer
+    /// Last Updated:    04/22/2026
+    /// What Was Changed: Added methods to view section details and deactivate a section
     /// </summary>
     [Authorize]
     public class SectionController : Controller
@@ -453,6 +456,83 @@ namespace CommunityResourceWeb.Controllers
             }
 
             return View(viewName: "~/Views/Pages/Section/BrowseSignUp.cshtml", model: vm);
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/22/2026
+        /// Summary: Shows the details of the selected section
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Initial creation.
+        /// </summary>
+        /// <param name="id">The id of the section to view</param>
+        [HttpGet]
+        [Authorize]
+        public IActionResult Detail(string id)
+        {
+            try
+            {
+                var item = _sectionManager
+                    .SelectSections()
+                    .FirstOrDefault(s => s.SectionId == id);
+
+                if (item == null)
+                {
+                    TempData["ErrorMessage"] = "Section not found.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                var vm = SectionFormViewModel.FromDomain(item);
+                vm.Courses = _courseManager.GetAllActiveCourses().ToList();
+
+                return View("~/Views/Pages/Section/Detail.cshtml", vm);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Exception = ex;
+                ViewBag.Controller = "Section";
+                ViewBag.Action = "Index";
+                ViewBag.LinkText = "Return to Section List";
+                return RedirectToAction("Error");
+            }
+        }
+
+        /// <summary>
+        /// Creator: Celeste Brammer
+        /// Created: 04/22/2026
+        /// Summary: Deactivates the given section
+        /// Last Updated By: Celeste Brammer
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Initial creation.
+        /// </summary>
+        /// <param name="id">The id of the section to deactivate</param>
+        /// <returns></returns>
+        [HttpPost]
+        [Authorize(Roles = "Admin,Manager")]
+        public IActionResult Deactivate(string id)
+        {
+            try
+            {
+                bool result = _sectionManager.DeactivateSection(id);
+                if (result)
+                {
+                    TempData["SuccessMessage"] = "Deactivated section";
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = "Failed to deactivcate section";
+                }
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Exception = ex;
+                ViewBag.Controller = "Section";
+                ViewBag.Action = "Index";
+                ViewBag.LinkText = "Return to Section List";
+                return RedirectToAction("Error");
+            }
         }
 
     }

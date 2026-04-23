@@ -266,6 +266,9 @@ namespace CommunityResourceWeb.Controllers
         /// What Was Changed: Comment clarified — this is Recipient-scoped
         ///                   ownership enforcement. No logic change.
 		/// Last Updated By: Celeste Brammer
+        /// Last Updated: 03/20/2026
+        /// What Was Changed: Initial Creation.
+        /// Last Updated By: Celeste Brammer
         /// Last Updated: 04/17/2026
         /// What Was Changed: Now sends referral id in ViewBag.ReferralID
         /// </summary>
@@ -274,7 +277,7 @@ namespace CommunityResourceWeb.Controllers
         {
             try
             {
-				ViewBag.ReferralID = id;
+                ViewBag.ReferralID = id;
                 var referral = _referralManager.GetReferralById(id);
 
                 // Access control — civilians may only see their own referrals.
@@ -309,7 +312,7 @@ namespace CommunityResourceWeb.Controllers
             }
         }
 		
-		/// <summary>
+        /// <summary>
         /// Creator: Celeste Brammer
         /// Created: 04/17/2026
         /// Summary: Shows the initial edit form populated

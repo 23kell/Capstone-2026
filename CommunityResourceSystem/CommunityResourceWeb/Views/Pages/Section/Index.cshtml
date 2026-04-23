@@ -1,4 +1,15 @@
-﻿@model CommunityResourceWeb.Models.SectionIndexViewModel
+﻿@*
+    /// <summary>
+    /// Creator: Abraham Kidane
+    /// Created: 04/06/2026
+    /// Summary: Web page for viewing a list of sections
+    /// Last Updated By: Celeste Brammer
+    /// Last Updated:    04/22/2026
+    /// What Was Changed: Added summary comment, added deactivate button to list items
+    /// </summary>
+*@
+
+@model CommunityResourceWeb.Models.SectionIndexViewModel
 
 @{
     ViewData["Title"] = "Sections";
@@ -106,6 +117,12 @@
                                 <td>@(item.IsOnlineOnly ? "Yes" : "No")</td>
                                 <td>@(item.Active ? "Yes" : "No")</td>
                                 <td>
+                                    <a asp-controller="Section"
+                                       asp-action="Detail"
+                                       asp-route-id="@item.SectionId"
+                                       class="btn btn-sm btn-primary me-1">
+                                        Details
+                                    </a>
                                     @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
                                     {
                                         <a asp-controller="Section"
@@ -114,6 +131,15 @@
                                            class="btn btn-sm btn-primary me-1">
                                             Edit
                                         </a>
+                                        @if (item.Active)
+                                        {
+                                            <form asp-controller="Section" asp-action="Deactivate" asp-route-id="@item.SectionId"
+                                                  method="post"
+                                                  onsubmit="return confirm('Are you sure you want to deactivate this section?')">
+                                                  <button type="submit" 
+                                                  class="btn btn-sm btn-danger me-1">Deactivate</button>
+                                            </form>
+                                        }
                                     }
                                     @if (User.IsInRole("Education Seeker") || User.IsInRole("Student"))
                                     {
