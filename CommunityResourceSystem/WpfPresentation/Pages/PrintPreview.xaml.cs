@@ -43,9 +43,9 @@ namespace WpfPresentation.Pages
         /// Creator: Mohmed Ahmed
         /// Created: 03/29/2026
         /// Summary: Loads installed printers into the dropdown.
-        /// Last Updated By: Mohmed Ahmed
-        /// Last Updated: 03/29/2026
-        /// Changes: Initial creation.
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/21/2026
+        /// Changes: Added brackets to if statement to meet coding standards
         /// </summary>
         private void LoadPrinters()
         {
@@ -60,7 +60,9 @@ namespace WpfPresentation.Pages
                 }
 
                 if (cboPrinters.Items.Count > 0)
+                {
                     cboPrinters.SelectedIndex = 0;
+                }
             }
             catch (Exception ex)
             {

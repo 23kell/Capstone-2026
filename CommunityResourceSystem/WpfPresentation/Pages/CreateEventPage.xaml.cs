@@ -17,9 +17,9 @@ namespace WpfPresentation
     /// Created: 02/10/2026
     /// Summary: This class allows users to create new events, including selecting
     ///          groups, entering event details, and uploading an event image.
-    /// Last Updated By:
-    /// Last Updated:
-    /// Changes: CreateEventPage Initial creation.
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 04/21/2026
+    /// Changes: Added brackets to if statement to meet coding standards
     /// </summary>
     public partial class CreateEventPage : Page
     {
@@ -215,6 +215,8 @@ namespace WpfPresentation
                 );
             }
         }
+
+
         /// <summary>
         /// Creator: Mohmed Ahmed
         /// Created: 02/10/2026
@@ -348,16 +350,18 @@ namespace WpfPresentation
         /// Creator: Mohmed Ahmed
         /// Created: 02/10/2026
         /// Summary: This method retrieves the current user's ID from the access token.
-        /// Last Updated By:
-        /// Last Updated:
-        /// Changes: GetCurrentUserId Initial creation.
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated:04/21/2026
+        /// Changes: Added brackets to the if statement to meet coding standards
         /// </summary>
         private string GetCurrentUserId()
         {
             try
             {
                 if (_accessToken == null)
+                {
                     throw new InvalidOperationException("Access token is missing. User must be logged in.");
+                }
 
                 return _accessToken.UserID;
             }
@@ -365,7 +369,7 @@ namespace WpfPresentation
             {
                 MessageBox.Show("Error getting current user ID: " + ex.Message,
                                 "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                throw; 
+                throw;
             }
         }
         /// <summary>

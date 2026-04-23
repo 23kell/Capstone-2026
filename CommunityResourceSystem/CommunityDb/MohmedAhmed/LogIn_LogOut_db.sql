@@ -4,8 +4,8 @@ Creator: 			Mohmed Ahmed
 Created:			01/26/2026
 Summary:			System Log In and Log Out 
 Last Updated By:	Cameron Bredberg
-Last Updated:		04/17/2026
-What Was Changed:	Added *** to beginning of comments
+Last Updated:		04/23/2026
+What Was Changed:	Added summaries to all tables and stored procedures
 <Summary>
 */
 
@@ -17,8 +17,16 @@ GO
 print '' print '*** Beginning Mohmed Ahmed Log In and Log Out '
 GO
 
-/* ############################ CREATING TABLES ############################# */
 
+
+/* ############################ CREATING TABLES ############################# */
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			01/26/2026
+Summary:			Creating user table
+<Summary>
+*/
 print '' print '*** creating User Table ***'
 GO
 CREATE TABLE [dbo].[User](
@@ -40,6 +48,13 @@ CREATE TABLE [dbo].[User](
 )
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			01/26/2026
+Summary:			Creating role table
+<Summary>
+*/
 print '' print '*** creating Role Table ***'
 GO
 CREATE TABLE [dbo].[Role](
@@ -51,6 +66,13 @@ CREATE TABLE [dbo].[Role](
 )
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			01/26/2026
+Summary:			Creating UserRole join table
+<Summary>
+*/
 print '' print '*** creating UserRole Table ***'
 GO
 CREATE TABLE [dbo].[UserRole](
@@ -67,6 +89,13 @@ GO
 
 /* ############################# INSERTING DATA ############################# */
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			01/26/2026
+Summary:			insert sample  records to the user table
+<Summary>
+*/
 print '' print '*** inserting sample User records ***'
 GO
 INSERT INTO [dbo].[User]
@@ -87,6 +116,13 @@ VALUES
 	'Laura', 'Anderson', '5155551006', '50010', '606 University Blvd');
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			01/26/2026
+Summary:			insert sample  records to the role table
+<Summary>
+*/
 print '' print '*** inserting sample Role records ***'
 GO
 INSERT INTO [dbo].[Role]
@@ -103,6 +139,13 @@ VALUES
 ('Basic', 'Normal User', 0);
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			01/26/2026
+Summary:			insert sample  records to the UserRole table
+<Summary>
+*/
 print '' print '*** inserting sample UserRole records ***'
 GO
 INSERT INTO [dbo].[UserRole] ([UserID], [RoleID])
@@ -117,6 +160,13 @@ GO
 
 /* ####################### CREATING STORED PROCEDURES ####################### */
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			01/26/2026
+Summary:			creates procedure to validate a user's email login with their password
+<Summary>
+*/
 print '' print '*** create procedure sp_validate_user_login ***'
 GO
 CREATE PROCEDURE [dbo].[sp_validate_user_login]
@@ -134,6 +184,13 @@ AS
 	END
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			01/26/2026
+Summary:			creates procedure to return a user's information using their email
+<Summary>
+*/
 print '' print '*** create procedure sp_select_user_by_email ***'
 GO
 CREATE PROCEDURE [dbo].[sp_select_user_by_email]
@@ -159,6 +216,13 @@ AS
 	END
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			01/26/2026
+Summary:			creates procedure to get all of a user's roles using their email
+<Summary>
+*/
 print '' print '*** create procedure sp_select_roles_by_email ***'
 GO
 CREATE PROCEDURE [dbo].[sp_select_roles_by_email]

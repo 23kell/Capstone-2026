@@ -3,11 +3,15 @@
 Creator: 			Emilia Keller
 Created: 			01/28/2026     
 Summary: 			Creation for EPK_SP's
-Last Updated By: 	Emilia Keller
-Last Updated: 		02/04/2026
-What Was Changed: 	Added set activation and get service lists by activation
+Last Updated By: 	Cameron Bredberg
+Last Updated: 		04/19/2026
+What Was Changed: 	Updated printed messages
 </summary>
 */
+
+print'' print '*** Begin Emilia Kwllwe EPK_SP.sql'
+GO
+
 USE [communityDb]
 GO 
 print'' print '*** Creating Procedure sp_insert_servicelist'
@@ -286,5 +290,5 @@ BEGIN
 END
 GO
 
-print '' print ' Ending Emilia Keller '
+print '' print '*** End Emilia Keller EPK_SP.sql'
 GO
