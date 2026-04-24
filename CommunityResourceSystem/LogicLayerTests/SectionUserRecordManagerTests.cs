@@ -27,7 +27,7 @@ namespace LogicLayerTests
         public void TestSetup()
         {
             // Re-initialize for every test to ensure a clean slate
-            _manager = new SectionUserRecordManager(new SectionUserRecordAccesorFakes());
+            _manager = new SectionUserRecordManager(new SectionUserRecordAccessorFakes());
         }
 
         [TestMethod]

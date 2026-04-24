@@ -84,6 +84,9 @@ namespace CommunityResourceWeb.Controllers
         /// Last Updated By: Edward McKeown
         /// Last Updated: 03/09/2026
         /// What Was Changed: Authentication now enforced via controller-level [Authorize].
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/23/2026
+        /// What Was Changed: Changes internal error message to friendly message for user
         /// </summary>
         [HttpGet]
         public IActionResult Index(string searchText, string serviceType,
@@ -145,7 +148,7 @@ namespace CommunityResourceWeb.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading service providers");
-                TempData["ErrorMessage"] = $"Failed to load service providers: {ex.Message}";
+                TempData["ErrorMessage"] = "Failed to load service providers.";
             }
 
             return View("~/Views/Pages/ServiceProvider/Index.cshtml", vm);
@@ -165,6 +168,9 @@ namespace CommunityResourceWeb.Controllers
         /// Last Updated By: Edward McKeown
         /// Last Updated: 03/09/2026
         /// What Was Changed: Authentication now enforced via controller-level [Authorize].
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/23/2026
+        /// What Was Changed: Changes internal error message to friendly message for user
         /// </summary>
         [HttpGet]
         public IActionResult Detail(string id)
@@ -182,7 +188,7 @@ namespace CommunityResourceWeb.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error loading provider {Id}", id);
-                TempData["ErrorMessage"] = $"Failed to load provider: {ex.Message}";
+                TempData["ErrorMessage"] = "Failed to load provider.";
                 return RedirectToAction(nameof(Index));
             }
         }

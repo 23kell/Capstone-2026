@@ -12,14 +12,14 @@ namespace DataAccessFakes
     /// Creator: Cooper Wilson
     /// Created: 04/17/2026
     /// Summary: Data fakes for section user records
-    /// Last Updated By: Cooper Wilson
-    /// Last Updated: 04/17/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 04/22/2026
+    /// What Was Changed: Renames Class to correct typo
     /// </summary>
-    public class SectionUserRecordAccesorFakes : ISectionUserRecordAccessor
+    public class SectionUserRecordAccessorFakes : ISectionUserRecordAccessor
     {
         List<SectionUserRecord> _records = new List<SectionUserRecord>();
-        public SectionUserRecordAccesorFakes()
+        public SectionUserRecordAccessorFakes()
         {
             _records.Add(new SectionUserRecord()
             {

@@ -161,7 +161,7 @@ namespace CommunityResourceWeb.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Login error for {Email}", model.Email);
-                TempData["ErrorMessage"] = "A login error occured. Please try again later.";
+                TempData["ErrorMessage"] = "A login error occurred. Please try again later.";
                 return RedirectToAction("Error", "Home");
             }
         }
@@ -795,7 +795,7 @@ namespace CommunityResourceWeb.Controllers
 
         /// <summary>
         /// Creator: Celeste Brammer
-        /// Created: 2/11/2026
+        /// Created: 03/27/2026
         /// Summary: Stylizes the phone number output so it's not just a wall of numbers
         /// Last Updated By: Celeste Brammer
         /// Last Updated: 3/31/2026
@@ -804,7 +804,7 @@ namespace CommunityResourceWeb.Controllers
         private string StylizePhoneNumber(string? phoneNumber)
         {
             string output = "";
-            if (phoneNumber != null)
+            if (phoneNumber != null && phoneNumber.Length == 10)
             {
                 string firstPart = "(" + phoneNumber.Substring(0, 3) + ") ";
                 string secondPart = phoneNumber.Substring(3, 3) + "-" + phoneNumber.Substring(6, 4);
@@ -813,6 +813,15 @@ namespace CommunityResourceWeb.Controllers
             return output;
         }
 
+        /// <summary>
+        /// Creator:Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Controller to load the change password page
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/23/2026
+        /// What Was Changed: Added summary
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
         [Authorize]
         public IActionResult ChangePassword()
@@ -820,6 +829,16 @@ namespace CommunityResourceWeb.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Creator:Edward McKeown
+        /// Created: 03/28/2026
+        /// Summary: Controller to change the user's password
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/23/2026
+        /// What Was Changed: Changed internal message to friendly message for the user
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
         [HttpPost]
         [Authorize]
         [ValidateAntiForgeryToken]
@@ -865,7 +884,7 @@ namespace CommunityResourceWeb.Controllers
                 catch (Exception ex)
                 {
                     _logger.LogError(ex, "Error saving settings for user {UserID}", userID);
-                    ModelState.AddModelError(string.Empty, ex.Message);
+                    ModelState.AddModelError(string.Empty, "Error saving settings for user");
                     return View("~/Views/Account/ChangePassword.cshtml", model);
                 }
             }

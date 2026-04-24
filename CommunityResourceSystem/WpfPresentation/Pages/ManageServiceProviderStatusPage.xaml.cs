@@ -131,6 +131,7 @@ namespace WpfPresentation.Pages
             txtCreated.Text = _currentProvider.CreatedAt.ToString("MMMM dd, yyyy");
 
             // Update service type badge with dynamic content
+
             txtServiceTypeBadge.Text = _currentProvider.ServiceType.ToUpper();
             bdrServiceTypeBadge.Background = ServiceProviderUIHelper.GetServiceTypeBadgeColor(_currentProvider.ServiceType);
 
@@ -224,9 +225,9 @@ namespace WpfPresentation.Pages
         ///          or reactivation logic based on the provider's current active status. Validates
         ///          required fields for deactivation, shows confirmation dialogs, calls the
         ///          appropriate logic layer method, and navigates back to the provider list on success.
-        /// Last updated by: Edward McKeown
-        /// Last updated: 01/31/2026
-        /// Changes: Initial Creation.
+        /// Last updated by: Cameron Bredberg
+        /// Last updated: 04/23/2026
+        /// Changes: Added null checks for the  string that will become the reason given in the combo box
         /// </summary>
         private void btnDeactivate_Click(object sender, RoutedEventArgs e)
         {
@@ -273,7 +274,9 @@ namespace WpfPresentation.Pages
 
                 try
                 {
-                    string reason = ((ComboBoxItem)cmbDeactivationReason.SelectedItem).Content.ToString();
+                    // check for nulls along the way
+                    string reason = ((ComboBoxItem)cmbDeactivationReason.SelectedItem)?
+                                    .Content?.ToString() ?? "No reason given";
                     string notes = txtAdditionalNotes.Text.Trim();
 
                     _serviceProviderManager.DeactivateServiceProvider(_providerID, reason, notes);
@@ -347,14 +350,14 @@ namespace WpfPresentation.Pages
         /// Summary: Handles the cancel button click event by prompting the user for confirmation
         ///          and navigating back to the previous page if confirmed. Provides a simple
         ///          way to exit the status management page without making changes.
-        /// Last updated by: Edward McKeown
-        /// Last updated: 01/31/2026
-        /// Changes: Initial Creation.
+        /// Last updated by: Cameron Bredberg
+        /// Last updated: 04/23/2026
+        /// Changes: Generalized method so it works for both deactivation and reactivation
         /// </summary>
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             var result = MessageBox.Show(
-                "Are you sure you want to cancel deactivation?",
+                "Are you sure you want to cancel?",
                 "Confirm Cancel",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);

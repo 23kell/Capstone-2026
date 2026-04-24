@@ -26,8 +26,8 @@ namespace LogicLayerTests
         [TestInitialize]
         public void TestSetup()
         {
-            _sectionManager = new SectionManager(new FakeSectionAccessor());
-            _courses = new CourseManager(new CourseAccessFake()).GetAllCourses();
+            _sectionManager = new SectionManager(new SectionAccessorFake());
+            _courses = new CourseManager(new CourseAccessorFake()).GetAllCourses();
         }
 
 
@@ -44,7 +44,7 @@ namespace LogicLayerTests
         [TestMethod]
         public void Validate_RequestIsNull_ReturnsError()
         {
-            FakeSectionAccessor accessor = new FakeSectionAccessor();
+            SectionAccessorFake accessor = new SectionAccessorFake();
             SectionManager manager = new SectionManager(accessor);
 
             string[] errors = manager.Validate(null);
@@ -67,7 +67,7 @@ namespace LogicLayerTests
         [TestMethod]
         public void Validate_MissingSectionSummary_ReturnsError()
         {
-            FakeSectionAccessor accessor = new FakeSectionAccessor();
+            SectionAccessorFake accessor = new SectionAccessorFake();
             SectionManager manager = new SectionManager(accessor);
 
             SectionRequest request = new SectionRequest
@@ -95,7 +95,7 @@ namespace LogicLayerTests
         [TestMethod]
         public void Validate_InvalidUserCapacity_ReturnsError()
         {
-            FakeSectionAccessor accessor = new FakeSectionAccessor();
+            SectionAccessorFake accessor = new SectionAccessorFake();
             SectionManager manager = new SectionManager(accessor);
 
             SectionRequest request = new SectionRequest
@@ -123,7 +123,7 @@ namespace LogicLayerTests
         [TestMethod]
         public void Validate_AllFieldsPresent_ReturnsNoErrors()
         {
-            FakeSectionAccessor accessor = new FakeSectionAccessor();
+            SectionAccessorFake accessor = new SectionAccessorFake();
             SectionManager manager = new SectionManager(accessor);
 
             SectionRequest request = new SectionRequest
@@ -151,7 +151,7 @@ namespace LogicLayerTests
         [TestMethod]
         public void Validate_ValidUserCapacity_ReturnsNoErrors()
         {
-            FakeSectionAccessor accessor = new FakeSectionAccessor();
+            SectionAccessorFake accessor = new SectionAccessorFake();
             SectionManager manager = new SectionManager(accessor);
 
             SectionRequest request = new SectionRequest
@@ -179,7 +179,7 @@ namespace LogicLayerTests
         [TestMethod]
         public void CreateSection_InvalidRequest_ReturnsErrors()
         {
-            FakeSectionAccessor accessor = new FakeSectionAccessor();
+            SectionAccessorFake accessor = new SectionAccessorFake();
             SectionManager manager = new SectionManager(accessor);
 
             SectionRequest request = new SectionRequest
@@ -207,7 +207,7 @@ namespace LogicLayerTests
         [TestMethod]
         public void CreateSection_ValidRequest_ReturnsNoErrors()
         {
-            FakeSectionAccessor accessor = new FakeSectionAccessor();
+            SectionAccessorFake accessor = new SectionAccessorFake();
             SectionManager manager = new SectionManager(accessor);
 
             SectionRequest request = new SectionRequest

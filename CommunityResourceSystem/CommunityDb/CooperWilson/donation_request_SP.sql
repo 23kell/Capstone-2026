@@ -1,3 +1,14 @@
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates stored procedures to handle donation requests
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added head summary
+</summary>
+*/
+
 print '' print '*** using communityDb'
 GO
 USE [communityDb]
@@ -15,7 +26,7 @@ GO
 <summary>
 Creator: Cooper Wilson
 Created: 03/05/2026
-Summary: Selects all of a users donation requests
+Summary: Selects all of a users donation requests that are active
 Last Updated By: Cooper Wilson
 Last Updated: 03/05/2026
 What Was Changed: Initial Creation

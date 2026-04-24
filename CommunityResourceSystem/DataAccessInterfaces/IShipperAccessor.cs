@@ -11,9 +11,9 @@ namespace DataAccessInterfaces
     /// Creator: Mohmed Ahmed
     /// Created: 03/04/2026
     /// Summary: This interface contains methods for accessing shipper-related data.
-    /// Last updated by: Mohmed Ahmed
-    /// Last updated: 03/04/2026
-    /// Changes: IShipperAccessor Initial Creation.
+    /// Last updated by: Cameron Bredberg
+    /// Last Updated: 04/23/2026
+    /// Changes: Removed unsused methods
     /// </summary>
     public interface IShipperAccessor
     {
@@ -27,54 +27,5 @@ namespace DataAccessInterfaces
         /// </summary>
         List<Shipper> SelectAllShippers();
 
-        ///<summary>
-        /// Creator: Mohmed Ahmed
-        /// Created: 03/04/2026
-        /// Summary: This method defines retrieving only active shipper objects.
-        /// Last updated by: Mohmed Ahmed
-        /// Last updated: 03/04/2026
-        /// Changes: SelectActiveShippers Initial Creation.
-        /// </summary>
-        List<Shipper> SelectActiveShippers(bool isActive = true);
-
-        ///<summary>
-        /// Creator: Mohmed Ahmed
-        /// Created: 03/04/2026
-        /// Summary: This method defines the creation of a new shipper object.
-        /// Last updated by: Mohmed Ahmed
-        /// Last updated: 03/04/2026
-        /// Changes: InsertShipper Initial Creation.
-        /// </summary>
-        int InsertShipper(Shipper shipper);
-
-        ///<summary>
-        /// Creator: Mohmed Ahmed
-        /// Created: 03/04/2026
-        /// Summary: This method defines the updating of an existing shipper object.
-        /// Last updated by: Mohmed Ahmed
-        /// Last updated: 03/04/2026
-        /// Changes: UpdateShipper Initial Creation.
-        /// </summary>
-        int UpdateShipper(Shipper newShipper, Shipper oldShipper);
-
-        ///<summary>
-        /// Creator: Mohmed Ahmed
-        /// Created: 03/04/2026
-        /// Summary: This method defines deactivating an active shipper object.
-        /// Last updated by: Mohmed Ahmed
-        /// Last updated: 03/04/2026
-        /// Changes: DeactivateShipper Initial Creation.
-        /// </summary>
-        int DeactivateShipper(int shipperId);
-
-        ///<summary>
-        /// Creator: Mohmed Ahmed
-        /// Created: 03/04/2026
-        /// Summary: This method defines reactivating a deactivated shipper object.
-        /// Last updated by: Mohmed Ahmed
-        /// Last updated: 03/04/2026
-        /// Changes: ActivateShipper Initial Creation.
-        /// </summary>
-        int ActivateShipper(int shipperId);
     }
 }

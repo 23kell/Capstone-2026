@@ -26,6 +26,9 @@ namespace DataAccessLayer
     ///                     The WPF form now calls this first to create a
     ///                     PickupDeliveryDetail record, then passes the returned
     ///                     ID to InsertDonationRequest.
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 04/23/2026
+    /// What Was Changed: Added conn.close, removed throw ex to preserve stack trace
     /// </summary>
 
     public class DonationRequestAccessor : IDonationRequestAccessor
@@ -74,9 +77,9 @@ namespace DataAccessLayer
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -129,9 +132,9 @@ namespace DataAccessLayer
 
                 newDonationRequestID = Convert.ToInt32(cmd.ExecuteScalar());
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -185,10 +188,10 @@ namespace DataAccessLayer
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
-                throw ex;
+                throw;
             }
             finally
             {
@@ -247,10 +250,10 @@ namespace DataAccessLayer
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
-                throw ex;
+                throw;
             }
             finally
             {
@@ -308,10 +311,10 @@ namespace DataAccessLayer
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
-                throw ex;
+                throw;
             }
             finally
             {
@@ -325,9 +328,9 @@ namespace DataAccessLayer
         /// Creator: Cooper Wilson
         /// Created: 03/05/2026
         /// Summary: Deactivates a donation request
-        /// Last Updated By: Cooper Wilson
-        /// Last Updated: 03/05/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/23/20206
+        /// What Was Changed: Added conn.close at the end
         /// </summary>
         public int DeactivateDonationRequestByID(int donationRequestID)
 		{
@@ -348,8 +351,12 @@ namespace DataAccessLayer
             catch (Exception ex)
             {
                 throw new ApplicationException("Error deactivating donation request.", ex);
-			}
-			
+            }
+            finally
+            {
+                conn.Close();
+            }
+
             return rows;
         }
 
@@ -389,9 +396,9 @@ namespace DataAccessLayer
                 conn.Open();
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -444,9 +451,9 @@ namespace DataAccessLayer
                     });
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -493,9 +500,9 @@ namespace DataAccessLayer
                     });
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -548,9 +555,9 @@ namespace DataAccessLayer
                 }
                 reader.Close();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -603,9 +610,9 @@ namespace DataAccessLayer
                 // Execute the command and capture the results
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -644,9 +651,9 @@ namespace DataAccessLayer
                 // Execute the command and capture the results
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -695,9 +702,9 @@ namespace DataAccessLayer
                 // Execute the command and capture the results
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -756,9 +763,9 @@ namespace DataAccessLayer
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -791,9 +798,9 @@ namespace DataAccessLayer
                 conn.Open();
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -846,9 +853,9 @@ namespace DataAccessLayer
                 conn.Open();
                 newDetailID = Convert.ToInt32(cmd.ExecuteScalar());
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {

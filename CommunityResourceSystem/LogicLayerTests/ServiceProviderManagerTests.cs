@@ -932,7 +932,7 @@ namespace LogicLayerTests
 		/// <summary>
 		/// Creator: Edward McKeown
 		/// Created: 02/03/2026
-		/// Summary: Update Service Provider, throws argument null exception for null new provider test test
+		/// Summary: Update Service Provider, throws argument null exception for null new provider test
 		/// Last updated by: Edward McKeown
 		/// Last updated: 02/03/2026
 		/// Changes: Initial Creation.
@@ -1024,7 +1024,7 @@ namespace LogicLayerTests
 		/// <summary>
 		/// Creator: Edward McKeown
 		/// Created: 02/03/2026
-		/// Summary: Update Service Provider, Throws Invalid Operaataion Exception: Concurrency conflict test
+		/// Summary: Update Service Provider, Throws Invalid Operataion Exception: Concurrency conflict test
 		/// Last updated by: Edward McKeown
 		/// Last updated: 02/03/2026
 		/// Changes: Initial Creation.
@@ -1285,7 +1285,7 @@ namespace LogicLayerTests
 		/// <summary>
 		/// Creator: Edward McKeown
 		/// Created: 02/03/2026
-		/// Summary: 
+		/// Summary: tests that activate service provider throws an exception given a nonexistent provider
 		/// Last updated by: Edward McKeown
 		/// Last updated: 02/03/2026
 		/// Changes: Initial Creation.
@@ -1306,7 +1306,7 @@ namespace LogicLayerTests
 		/// <summary>
 		/// Creator: Edward McKeown
 		/// Created: 02/03/2026
-		/// Summary: Actiave service provider, throws already active test
+		/// Summary: Activate service provider, throws already active test
 		/// Last updated by: Edward McKeown
 		/// Last updated: 02/03/2026
 		/// Changes: Initial Creation.

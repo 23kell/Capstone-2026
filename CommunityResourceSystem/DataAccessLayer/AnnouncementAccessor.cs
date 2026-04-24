@@ -78,9 +78,9 @@ namespace DataAccessLayer
                 // execute the command and capture the results
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -197,9 +197,9 @@ namespace DataAccessLayer
                 // execute the command and capture the results
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -272,9 +272,9 @@ namespace DataAccessLayer
                     };
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {

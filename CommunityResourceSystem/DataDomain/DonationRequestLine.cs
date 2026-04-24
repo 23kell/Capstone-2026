@@ -32,6 +32,7 @@ namespace DataDomain
         [Required]
         public bool Perishable { get; set; }
 
+
         public string StatusID { get; set; }
     }
 }

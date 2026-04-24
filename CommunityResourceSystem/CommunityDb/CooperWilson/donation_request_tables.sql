@@ -1,3 +1,14 @@
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates stored procedures to handle donation requests
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summaries
+</summary>
+*/
+
 print '' print '*** using communityDb'
 GO
 USE [communityDb]
@@ -8,6 +19,16 @@ GO
 print '' print '*** Creating Status table ***'
 GO
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates table for statuses
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 IF OBJECT_ID('[dbo].[Status]', 'U') IS NULL
 BEGIN
     CREATE TABLE [dbo].[Status] (
@@ -18,6 +39,16 @@ BEGIN
 END
 GO
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates table for Pickup/delivery details
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Creating PickupDeliveryDetail table ***'
 GO
 
@@ -40,6 +71,16 @@ CREATE TABLE [dbo].[PickupDeliveryDetail] (
 );
 GO
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates table for requests for donations
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Creating DonationRequest table ***'
 GO
 
@@ -64,6 +105,16 @@ CREATE TABLE [dbo].[DonationRequest] (
 );
 GO
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates table for line items in the donation request table
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Creating DonationRequestLine table ***';
 GO
 
@@ -84,6 +135,16 @@ GO
 
 
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Inserts test data for the status table
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Inserting Status values ***'
 GO
 IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Pending')
@@ -104,6 +165,16 @@ IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Expired')
     INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Expired', 'Request has expired');
 
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Inserts test data in the user tabls for requesters
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Inserting additional User records (Requesters)***'
 GO
 INSERT INTO [dbo].[User] ([UserID], [Email], [GivenName], [FamilyName], 
@@ -125,6 +196,16 @@ VALUES
      'Brian','Scott','3195551013','52240','450 Oak Ave');
 GO
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Inserts test data for the pickup/delivery details table
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Inserting PickupDeliveryDetail records ***'
 GO
 INSERT INTO [dbo].[PickupDeliveryDetail] ([UserID], [StatusID], [StreetAddress],
@@ -147,6 +228,16 @@ VALUES
 GO
 	
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Inserts sample data in the donation request table
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** inserting sample DonationRequest data ***'
 GO
 INSERT INTO [dbo].[DonationRequest]
@@ -169,6 +260,16 @@ VALUES
 	 'IA', '52240', 'Approved', 10006, '2026-03-07', 1);
 
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Inserts sample data in teh donation request line items table
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** inserting sample DonationRequestLine records ***'
 GO
 INSERT INTO [dbo].[DonationRequestLine]
@@ -189,7 +290,7 @@ VALUES
 (10006, 'Mug', 2, 0, 'Pending'),
 (10000, 'Plastic Cup', 8, 0, 'Pending')
 
-print '' print '*** Ending Cooper Wilson'
+print '' print '*** End Cooper Wilson'
 GO
 
 

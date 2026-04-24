@@ -11,9 +11,9 @@ namespace DataAccessFakes
     /// Created: 03/04/2026
     /// Summary: This class creates fake shipper data used for testing
     ///          functionality without connecting to the database.
-    /// Last Updated By: Mohmed Ahmed
-    /// Last Updated: 03/04/2026
-    /// Changes: ShipperAccessorFake Initial Creation.
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 04/23/2026
+    /// Changes: Commented out unused methods
     /// </summary>
     public class ShipperAccessorFake : IShipperAccessor
     {
@@ -80,19 +80,20 @@ namespace DataAccessFakes
             return _shippers;
         }
 
-        /// <summary>
-        /// Creator: Mohmed Ahmed
-        /// Created: 03/04/2026
-        /// Summary: Retrieves only active or inactive shippers based on parameter.
-        /// Last Updated By: Mohmed Ahmed
-        /// Last Updated: 03/04/2026
-        /// Changes: SelectActiveShippers Initial Creation.
-        /// </summary>
-        public List<Shipper> SelectActiveShippers(bool isActive = true)
-        {
-            return _shippers.Where(s => s.IsActive == isActive).ToList();
-        }
+        ///// <summary>
+        ///// Creator: Mohmed Ahmed
+        ///// Created: 03/04/2026
+        ///// Summary: Retrieves only active or inactive shippers based on parameter.
+        ///// Last Updated By: Mohmed Ahmed
+        ///// Last Updated: 03/04/2026
+        ///// Changes: SelectActiveShippers Initial Creation.
+        ///// </summary>
+        //public List<Shipper> SelectActiveShippers(bool isActive = true)
+        //{
+        //    return _shippers.Where(s => s.IsActive == isActive).ToList();
+        //}
 
+        /*
         /// <summary>
         /// Creator: Mohmed Ahmed
         /// Created: 03/04/2026
@@ -205,5 +206,6 @@ namespace DataAccessFakes
 
             return rows;
         }
+        */
     }
 }
