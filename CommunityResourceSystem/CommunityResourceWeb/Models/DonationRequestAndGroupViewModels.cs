@@ -42,7 +42,7 @@ namespace CommunityResourceWeb.Models
 
         [StringLength(500)]
         [Display(Name = "Special Instruction (optional)")]
-        public string SpecialInstruction { get; set; } = string.Empty;
+        public string? SpecialInstruction { get; set; } = string.Empty;
 
         // ── Line items ────────────────────────────────────────────────────────
 
