@@ -1088,4 +1088,56 @@ AS
 	END
 GO
 
+/*
+<Summary>
+Creator:			Ryan VandenBerg
+Created:			2026-04-24
+Summary:			Deactivates a PerishableBatch 
+Last Updated By:	Ryan VandenBerg
+Last Updated:		2026-04-24
+What Was Changed:	Inital Creation
+</Summary>
+*/
+print '' print '*** creating sp_deactivate_perishable_batch ***'
+GO
+CREATE PROCEDURE [dbo].[sp_deactivate_perishable_batch]
+(
+	@PerishableBatchID		int
+)
+AS
+	BEGIN
+		UPDATE [dbo].[PerishableBatch]
+		SET	[Active] = 0
+		WHERE [PerishableBatchID] = @PerishableBatchID
+		
+		RETURN @@ROWCOUNT
+	END
+GO
+
+/*
+<Summary>
+Creator:			Ryan VandenBerg
+Created:			2026-04-24
+Summary:			Deactivates a PerishableBatch 
+Last Updated By:	Ryan VandenBerg
+Last Updated:		2026-04-24
+What Was Changed:	Inital Creation
+</Summary>
+*/
+print '' print '*** creating sp_reactivate_perishable_batch ***'
+GO
+CREATE PROCEDURE [dbo].[sp_reactivate_perishable_batch]
+(
+	@PerishableBatchID		int
+)
+AS
+	BEGIN
+		UPDATE [dbo].[PerishableBatch]
+		SET	[Active] = 1
+		WHERE [PerishableBatchID] = @PerishableBatchID
+		
+		RETURN @@ROWCOUNT
+	END
+GO
+
 print '' print 'End Hunter Jordan'
