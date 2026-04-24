@@ -121,7 +121,6 @@ namespace CommunityResourceWeb.Controllers
         /// Last Updated: 03/26/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        [Authorize]
         public IActionResult About()
         {
             ViewData["Title"] = "About CRS System";
@@ -152,7 +151,6 @@ namespace CommunityResourceWeb.Controllers
         ///                   attempting any manager calls when q is blank.
         /// </summary>
         [HttpGet]
-        [Authorize]
         public IActionResult Search(string q)
         {
             ViewData["SearchQuery"] = q;
@@ -264,7 +262,6 @@ namespace CommunityResourceWeb.Controllers
         /// Last Updated: 03/28/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        [Authorize]
         public IActionResult Contact()
         {
             ViewData["Title"] = "Contact Us";
@@ -284,7 +281,6 @@ namespace CommunityResourceWeb.Controllers
         /// Last Updated: 04/19/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        [Authorize]
         public IActionResult Terms()
         {
             ViewData["Title"] = "Terms of Use";

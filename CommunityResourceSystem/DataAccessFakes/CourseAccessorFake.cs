@@ -14,10 +14,10 @@ namespace DataAccessFakes
     /// Summary: Fake implementation of all access methods using 
     ///     hard coded data to test the logic layer methods
     /// Last Updated By: Cameron Bredberg
-    /// Last Updated: 2026-02-12
-    /// What Was Changed: Added Comments
+    /// Last Updated: 04/23/3036
+    /// What Was Changed: Renames class to match coding standards
     /// </summary>
-    public class CourseAccessFake : ICourseAccessor
+    public class CourseAccessorFake : ICourseAccessor
     {
         private List<Course> _courses;
         private List<CourseVM> _coursesVM;
@@ -31,7 +31,7 @@ namespace DataAccessFakes
         /// Last Updated: 2026-02-12
         /// What Was Changed: Added Comments
         /// </summary>
-        public CourseAccessFake()
+        public CourseAccessorFake()
         {
 
             _coursesVM = new List<CourseVM>();

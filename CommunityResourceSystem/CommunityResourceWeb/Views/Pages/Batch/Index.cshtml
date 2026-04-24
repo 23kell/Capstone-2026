@@ -172,7 +172,18 @@
 						<td>
 							@Html.ActionLink("Edit", "Edit", new { id = item.PerishableBatchID }) |
 							@Html.ActionLink("Details", "Details", new { id = item.PerishableBatchID }) |
-							@Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+							<form asp-controller="Batch"
+								  asp-action="@(item.Active ? "Deactivate" : "Activate")"
+								  asp-route-id="@item.PerishableBatchID"
+								  method="post"
+								  onsubmit="return confirm('@(item.Active ? "Deactivate this batch?" : "Activate this batch?")');">
+								@Html.AntiForgeryToken()
+								<button type="submit"
+										class="btn btn-link"
+										style="padding: 0; border: none; background: none;">
+									@(item.Active ? "Deactivate" : "Activate")
+								</button>
+							</form>
 						</td>
 					}
 				</tr>

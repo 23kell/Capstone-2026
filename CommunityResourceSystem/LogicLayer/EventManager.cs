@@ -14,9 +14,9 @@ namespace LogicLayer
     /// Creator: Mohmed Ahmed
     /// Created: 02/05/2026
     /// Summary: This class provides business logic for event creation,
-    ///          and evet update..
-    /// Last updated by:
-    /// Last updated: 
+    ///          and event update..
+    /// Last updated by: Mohmed Ahmed
+    /// Last updated: 02/05/2026
     /// Changes: EventManager Initial Creation.
     /// </summary>
     public class EventManager : IEventManager
@@ -36,7 +36,7 @@ namespace LogicLayer
         /// Created: 02/06/2026
         /// Summary: This method creates a new event object.
         /// Last updated by: Mohmed Ahmed 
-        /// Last updated: 20/06/2026
+        /// Last updated: 02/06/2026
         /// Changes: Make Discription required.
         /// </summary>
         public int AddEvent(Event newEvent)

@@ -697,6 +697,19 @@ namespace WpfPresentation
             }
         }
 
-        
+        private void btnRemoveItem_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedItemOrBatch = GetSelectedItemOrBatch();
+            if (selectedItemOrBatch is Item item)
+            {
+                _itemManager.DeactivateReactivateItemByID(item.ItemID, false);
+                MessageBox.Show($"Item {item.ItemID} has been deactivated.");
+            }
+            if (selectedItemOrBatch is PerishableBatch batch)
+            {
+                _batchManager.DeactivatePerishableBatch(batch.PerishableBatchID);
+                MessageBox.Show($"Perishable batch {batch.PerishableBatchID} has been deactivated.");
+            }
+        }
     }
 }

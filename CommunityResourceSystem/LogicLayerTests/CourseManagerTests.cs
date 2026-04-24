@@ -36,7 +36,7 @@ namespace LogicLayerTests
         [TestInitialize]
         public void TestSetup()
         {
-            _courseManager = new CourseManager(new CourseAccessFake());
+            _courseManager = new CourseManager(new CourseAccessorFake());
         }
 
         [TestMethod()]
@@ -79,7 +79,7 @@ namespace LogicLayerTests
         [TestMethod()]
         [ExpectedException(typeof(ArgumentException))]
         
-        public void AddNewCourseThrowsExeptionForNegitiveCredits()
+        public void AddNewCourseThrowsExceptionForNegativeCredits()
         {
             // arrange: set up conditions and say what expect to happen
             const bool expectedResult = false;

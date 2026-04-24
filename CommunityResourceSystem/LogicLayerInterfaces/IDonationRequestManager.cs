@@ -16,9 +16,8 @@ namespace LogicLayerInterfaces
     ///   Last Updated:    04/05/2026
     ///   What Was Changed: Added InsertPickupDeliveryDetail for UC-GRP-39 fix.
     /// </summary>
+    /// 
 
-    
-    /// </summary>
     public interface IDonationRequestManager
     {
         /// <summary>
@@ -61,16 +60,18 @@ namespace LogicLayerInterfaces
         /// </summary>
         public bool UpdatePickupDeliveryDetail(PickupDeliveryDetail updatedDetail, PickupDeliveryDetail oldDetail);
 
-
-        /// Creator: Ethan Thompson
-        /// Created: 02/26/2026
-        /// Summary: Validates inputs and creates a new donation request header,
-        ///          returning the auto-generated DonationRequestID on success.
+        /// <summary>
+        /// Creator:    Ethan Thompson
+        /// Created:    02/26/2026
+        /// Summary:    Validates inputs and creates a new donation request header,
+        ///             returning the auto-generated DonationRequestID on success.
         /// Last Updated By: Mohmed Ahmed
-        /// Last Updated: 03/04/2026
+        /// Last Updated:   03/04/2026
         /// What Was Changed: Added StreetAddress, City, State, ZipCode, IsActive
-        
-    /// </summary>
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated:   04/23/2026
+        /// What Was Changed: corrected summary format
+        /// </summary>
         /// <param name="userID">The UserID (GUID string) of the requesting user</param>
         /// <param name="statusID">The initial status of the request (e.g. "Pending")</param>
         /// <param name="pickupDeliveryDetailsID">The ID of the pickup/delivery detail record</param>
@@ -78,6 +79,7 @@ namespace LogicLayerInterfaces
         int InsertDonationRequest(string userID, string streetAddress, string city,
             string state, string zipCode, string statusID, int pickupDeliveryDetailsID,
             bool isActive = true);
+
         /// <summary>
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
@@ -86,8 +88,7 @@ namespace LogicLayerInterfaces
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        
-    /// </summary>
+        /// </summary>
         /// <param name="donationRequestID">The ID of the parent donation request</param>
         /// <param name="itemID">The ItemID of the item being requested</param>
         /// <param name="quantity">The quantity of the item being requested</param>
@@ -104,8 +105,7 @@ namespace LogicLayerInterfaces
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        
-    /// </summary>
+        /// </summary>
         /// <param name="userID">The UserID (GUID string) of the user</param>
         /// <returns>A list of DonationRequest objects for the user</returns>
         List<DonationRequest> GetDonationRequestsByUser(string userID);
@@ -117,11 +117,12 @@ namespace LogicLayerInterfaces
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        
-    /// </summary>
+        /// </summary>
         /// <param name="donationRequestID">The ID of the donation request</param>
         /// <returns>A list of DonationRequestLine objects for the request</returns>
         List<DonationRequestLine> GetDonationRequestLinesByRequestID(int donationRequestID);
+
+
         /// <summary>
         /// Creator: Mohmed Ahmed
         /// Created: 03/04/2026

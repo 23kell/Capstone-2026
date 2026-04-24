@@ -14,32 +14,13 @@ namespace DataAccessLayer
     /// Created: 03/02/2026
     /// Summary: This class implements the IShipperAccessor interface f
     ///          or database operations.
-    /// Last Updated By: Mohmed Ahmed
-    /// Last Updated: 03/02/2026
-    /// Changes: ShipperAccessor Initial creation.
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 04/23/2026
+    /// Changes: Removed unsused methods
     /// </summary>
     public class ShipperAccessor : IShipperAccessor
     {
-        public int ActivateShipper(int shipperId)
-        {
-            throw new NotImplementedException();
-        }
-
-        public int DeactivateShipper(int shipperId)
-        {
-            throw new NotImplementedException();
-        }
-
-        public int InsertShipper(Shipper shipper)
-        {
-            throw new NotImplementedException();
-        }
-
-        public List<Shipper> SelectActiveShippers(bool isActive = true)
-        {
-            throw new NotImplementedException();
-        }
-
+       
         /// <summary>
         /// Creator: Mohmed Ahmed
         /// Created: 03/02/2026
@@ -89,9 +70,5 @@ namespace DataAccessLayer
             return shippers;
         }
 
-        public int UpdateShipper(Shipper newShipper, Shipper oldShipper)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

@@ -60,6 +60,20 @@ namespace CommunityResourceWeb.Controllers
             return View();
         }
 
+        /// <summary>
+        /// Creator: Blake Blong
+        /// Created: 04/24/2026
+        /// Summary: Get request for the post creation form, returns the empty form to the user.
+        ///          
+        /// Last Updated By: N/A
+        /// Last Updated: 
+        /// Changes: 
+        /// </summary>
+        public ActionResult Create()
+        {
+            return View();
+        }
+
 
         /// <summary>
         /// Creator: Blake Blong

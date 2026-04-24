@@ -92,7 +92,7 @@ namespace WpfPresentation.Pages
         private void btnAddStorage_Click(object sender, RoutedEventArgs e)
         {
             MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
-            mainWindow.FeatureFrame.Navigate(new CreatePerishableLocation());
+            mainWindow.FeatureFrame.Navigate(new CreatePerishableLocation(_accessToken));
         }
 
         /// <summary>
@@ -189,5 +189,65 @@ namespace WpfPresentation.Pages
                 MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
             }
         }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 04/23/2026
+        /// Summary: Opens the details page for a perishable location when double clicking the datagrid
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 04/23/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void datStorageLocations_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            _currentLocation = datStorageLocations.SelectedItem as PerishableLocationVM;
+
+            if (_currentLocation == null)
+            {
+                return;
+            }
+
+            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+            mainWindow.FeatureFrame.Navigate(new PerishableLocationDetails(_currentLocation.PerishableLocationID, _locationManager));
+        }
+
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 2026-04-23
+        /// Summary: Opens the Log Temperature dialog for the selected location.
+        ///          Passes the returned temperature to the manager to save.
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnAddTempLog_Click(object sender, RoutedEventArgs e)
+        {
+
+
+            _currentLocation = datStorageLocations.SelectedItem as PerishableLocationVM;
+
+            if (_currentLocation == null)
+            {
+                MessageBox.Show("Please select a storage location first.");
+                return;
+            }
+
+            var dialog = new LogTemperatureDialog();
+            dialog.Owner = Window.GetWindow(this);
+
+            if (dialog.ShowDialog() == true)
+            {
+                try
+                {
+                    _locationManager.AddTemperatureLog(_currentLocation.PerishableLocationID, _accessToken.UserID, dialog.Temperature); MessageBox.Show("Temperature logged successfully.");
+                    LoadDataGrid();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
+                }
+            }
+        }
     }
-}
+    }
+

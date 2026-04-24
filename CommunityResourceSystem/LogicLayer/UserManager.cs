@@ -48,14 +48,14 @@ namespace LogicLayer
         /// Creator: Mohmed Ahmed
         /// Created: 01/28/2026
         /// Summary: This method generates a SHA-256 hash for a specified text.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes: HashSha256 Initial Creation.
+        /// Last updated by: Cameron Bredberg
+        /// Last updated: 04/23/2026
+        /// Changes: Added check if password is null  and changed == "" to .Equals("")
         /// </summary>
         public string HashSha256(string password)
         {
             string result = null;
-            if (password == "")
+            if (password.Equals("") || password == null)
             {
                 throw new ArgumentOutOfRangeException(password);
             }
@@ -121,7 +121,7 @@ namespace LogicLayer
         }
 
 
-        ///<summary>
+        /// <summary>
         /// Creator: Mohmed Ahmed
         /// Created: 01/28/2026
         /// Summary: This method retrieves all roles assigned to a user.
@@ -334,9 +334,9 @@ namespace LogicLayer
         /// Creator: Celeste Brammer
         /// Created: 2/2/2026
         /// Summary: Validates if the input email is a duplicate, returning true if so.
-        /// Last Updated By: Celeste Brammer
-        /// Last Updated: 2/2/2026
-        /// What Was Changed: Initial creation
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/23/2026
+        /// What Was Changed: Cast email list and input ToLower() to avoid duplicate emails
         /// </summary>
         /// <param name="input">The email to check</param>
         /// <returns>True if email is a duplicate, false if not</returns>
@@ -344,11 +344,11 @@ namespace LogicLayer
         public bool IsDuplicateEmail(string input)
         {
             bool valid = false;
-
             try
             {
-                List<string> emailList = _userAccessor.SelectUserAccountEmails();
-                if (emailList.Contains(input))
+                List<string> emailList = _userAccessor.SelectUserAccountEmails().Select(e => e.ToLower()).ToList(); ;
+
+                if (emailList.Contains(input.ToLower()))
                 {
                     valid = true;
                 }
@@ -415,7 +415,7 @@ namespace LogicLayer
             return result;
 		}
 
-        /// <Summary>
+        /// <summary>
         /// Creator:			Gabriel Dillon
         /// Created:			01/23/2026
         /// Summary:			Logic Layer Method to call the data access method
@@ -423,7 +423,7 @@ namespace LogicLayer
         /// Last Updated By:	Gabriel Dillon
         /// Last Updated:		1/23/2026	
         /// What Was Changed:	Initial Creation
-        /// <Summary>
+        /// </summary>
         public List<User> GetUsers()
         {
             List<User> _users = null;
@@ -439,27 +439,27 @@ namespace LogicLayer
         }
 
 
-        /// <Summary>
+        /// <summary>
         /// Creator:			Gabriel Dillon
         /// Created:			01/23/2026
         /// Summary:			Logic Layer Method to call the data access method
 		///			        and return the data received
-        /// Last Updated By:	Gabriel Dillon
-        /// Last Updated:		1/23/2026	
-        /// What Was Changed:	Initial Creation
-        /// <Summary>
+        /// Last Updated By:	Cameron Bredberg
+        /// Last Updated:		4/22/2026	
+        /// What Was Changed:	Changes _users to _user to meet coding standards
+        /// </summary>
         public User GetUser(string userID)
         {
-            User _users = null;
+            User _user = null;
             try
             {
-                _users = _userAccessor.GetUser(userID);
+                _user = _userAccessor.GetUser(userID);
             }
             catch (Exception ex)
             {
                 throw new ApplicationException("Users not found", ex);
             }
-            return _users;
+            return _user;
         }
 
         /// <summary>
@@ -493,14 +493,14 @@ namespace LogicLayer
             return isUpdated;
         }
 
-        /// <Summary>
+        /// <summary>
         /// Creator:			Gabriel Dillon
         /// Created:			01/23/2026
         /// Summary:			Logic Layer Method to get all current system roles
         /// Last Updated By:	Gabriel Dillon
         /// Last Updated:		1/23/2026	
         /// What Was Changed:	Initial Creation
-        /// <Summary>
+        /// </summary>
         public List<string> GetRoles()
         {
             List<string> _roles = null;

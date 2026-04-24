@@ -13,9 +13,9 @@ namespace DataAccessLayer
     /// Creator: Mohmed Ahmed
     /// Created: 02/05/2026
     /// Summary: This class provides database access functionality for event creation,
-    ///          and evet update using SQL stored procedures.
-    /// Last updated by:
-    /// Last updated: 
+    ///          and event update using SQL stored procedures.
+    /// Last updated by: Mohmed Ahmed
+    /// Last updated: 02/05/2026
     /// Changes: EventAccessor Initial Creation.
     /// </summary>
     public class EventAccessor : IEventAccessor

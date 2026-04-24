@@ -12,20 +12,22 @@ namespace CommunityResourceWeb.Controllers
     /// Creator: Celeste Brammer
     /// Created: 03/24/2026
     /// Summary: Controller for handling Request objects
-    /// Last Updated By: Celeste Brammer
-    /// Last Updated: 03/24/2026
-    /// What Was Changed: Initial creation
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 04/23/2026
+    /// What Was Changed: Added logger for inner exception messages instead of showing them to the user
     /// </summary>
     [Authorize]
     public class RequestController : Controller
     {
         IRequestManager _requestManager;
         IVolunteerManager _volunteerManager;
+        ILogger<RequestController> _logger;
 
-        public RequestController(IRequestManager requestManager, IVolunteerManager volunteerManager)
+        public RequestController(IRequestManager requestManager, IVolunteerManager volunteerManager, ILogger<RequestController> logger)
         {
             _requestManager = requestManager;
             _volunteerManager = volunteerManager;
+            _logger = logger;
         }
 
         /// <summary>
@@ -49,7 +51,8 @@ namespace CommunityResourceWeb.Controllers
             catch (Exception ex)
             {
 
-                ViewBag.Exception = ex;
+                // ViewBag.Exception = ex;
+                _logger.LogError(ex, "Error loading volunteer requests");
                 ViewBag.Controller = "Request";
                 ViewBag.Action = "ViewAllRequests";
                 ViewBag.LinkText = "Return to Index";

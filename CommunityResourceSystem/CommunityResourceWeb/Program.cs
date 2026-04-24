@@ -91,6 +91,8 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<IShipToManager, ShipToManager>();
             builder.Services.AddScoped<IWasteLogManager, WasteLogManager>();
             builder.Services.AddScoped<ISectionUserManager, SectionUserManager>();
+            builder.Services.AddScoped<ISectionManager, SectionManager>();
+            builder.Services.AddScoped<ICourseManager, CourseManager>();
             builder.Services.AddScoped<IDonationRequestManager, DonationRequestManager>();
             builder.Services.AddScoped<ISectionUserRecordManager, SectionUserRecordManager>();
             builder.Services.AddScoped<IProviderRestrictionManager, ProviderRestrictionManager>();

@@ -14,8 +14,8 @@ namespace DataDomain
     /// Summary: Maps to ServiceProvider table in database
     /// 		Uses DataAnnotations for validation
     /// Last updated by: Cameron Bredberg
-	/// Last updated: 04/11/2026
-	/// Changes: Added summaries
+	/// Last updated: 04/23/2026
+	/// Changes: Changed class to singular ServiceProvider to meet coding standards
 	/// </summary>
     public class ServiceProvider
     {

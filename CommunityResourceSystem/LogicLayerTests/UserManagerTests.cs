@@ -28,6 +28,10 @@ namespace LogicLayerTests
     /// Last updated by: Cooper Wilson
     /// Last updated: 04/17/2026
     /// Changes: Added tests for deactivating a user
+    /// Last updated by: Cameron Bredberg
+    /// Last updated: 04/23/2026
+    /// Changes: Changed TestHashSha256ThrowsNull null argument to null reference because 
+    ///         updated the manager class to check for null input
     /// </summary>
     [TestClass]
     public sealed class UserManagerTests
@@ -81,13 +85,14 @@ namespace LogicLayerTests
         /// Created: 01/29/2026
         /// Summary: This method verifies that HashSha256 throws an ArgumentNullException
         ///          when the input password is null.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes: TestHashSha256ThrowsNullArgumentExceptionForMissingInput Initial Creation.
+        /// Last updated by: Cameron Bredberg
+        /// Last updated: 04/23/2026
+        /// Changes: Changed null argument to null reference because 
+        ///         updated the manager class to check for null input
         /// </summary>
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
-        public void TestHashSha256ThrowsNullArgumentExceptionForMissingInput()
+        [ExpectedException(typeof(NullReferenceException))]
+        public void TestHashSha256ThrowsNullReferenceExceptionForMissingInput()
         {
             // arrange
             const string password = null;

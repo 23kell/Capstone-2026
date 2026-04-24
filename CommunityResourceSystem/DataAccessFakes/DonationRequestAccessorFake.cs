@@ -16,15 +16,16 @@ namespace DataAccessFakes
     ///          in the constructor to simulate the database.
     /// Last Updated By: Cooper Wilson
     /// Last Updated: 03/05/2026
-    /// What Was Changed: Added more fake data as well as methods related to updating everything involved in a donation request
+    /// What Was Changed: Added more fake data as well as methods related to 
+    ///         updating everything involved in a donation request
     /// </summary>
     public class DonationRequestAccessorFake : IDonationRequestAccessor
     {
         private List<DonationRequest> _donationRequests = new List<DonationRequest>();
         private List<DonationRequestLine> _donationRequestLines = new List<DonationRequestLine>();
         private int _nextDonationRequestID = 10002;
-        private List<DonationRequest> _requests = null;
-        private List<PickupDeliveryDetail> _deliveries = null;
+        private List<DonationRequest> _requests;
+        private List<PickupDeliveryDetail> _deliveries;
 		
 
         /// <summary>
@@ -107,8 +108,22 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10000,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10000, ItemID = "Dell Laptop", Quantity = 1, Perishable = false, StatusID = "Pending" },
-                        new DonationRequestLine { DonationRequestID = 10001, ItemID = "Plastic Cup", Quantity = 8, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10000, 
+                            ItemID = "Dell Laptop", 
+                            Quantity = 1, 
+                            Perishable = false, 
+                            StatusID = "Pending" 
+                        },
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10001, 
+                            ItemID = "Plastic Cup", 
+                            Quantity = 8, 
+                            Perishable = false, 
+                            StatusID = "Pending" 
+                        }
                     }
                 },
 
@@ -127,7 +142,14 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10001,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10002, ItemID = "HP Laptop", Quantity = 1, Perishable = false, StatusID = "Completed" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10002, 
+                            ItemID = "HP Laptop", 
+                            Quantity = 1, 
+                            Perishable = false, 
+                            StatusID = "Completed" 
+                        }
                     }
                 },
 
@@ -146,7 +168,14 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10002,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10004, ItemID = "Mug", Quantity = 4, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10004, 
+                            ItemID = "Mug", 
+                            Quantity = 4, 
+                            Perishable = false, 
+                            StatusID = "Pending" 
+                        }
                     }
                 },
 
@@ -165,7 +194,14 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10003,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10005, ItemID = "Plastic Cup", Quantity = 15, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10005, 
+                            ItemID = "Plastic Cup", 
+                            Quantity = 15, 
+                            Perishable = false, 
+                            StatusID = "Pending" 
+                        }
                     }
                 },
 
@@ -184,7 +220,14 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10004,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10006, ItemID = "Mug", Quantity = 3, Perishable = false, StatusID = "Completed" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10006, 
+                            ItemID = "Mug", 
+                            Quantity = 3,
+                            Perishable = false, 
+                            StatusID = "Completed" 
+                        }
                     }
                 },
 
@@ -203,8 +246,21 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10005,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10007, ItemID = "Mug", Quantity = 3, Perishable = false, StatusID = "Completed" },
-                        new DonationRequestLine { DonationRequestID = 10008, ItemID = "Plastic Cup", Quantity = 15, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10007, 
+                            ItemID = "Mug", Quantity = 3, 
+                            Perishable = false, 
+                            StatusID = "Completed" 
+                        },
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10008, 
+                            ItemID = "Plastic Cup", 
+                            Quantity = 15, 
+                            Perishable = false, 
+                            StatusID = "Pending" 
+                        }
                     }
                 }
             };

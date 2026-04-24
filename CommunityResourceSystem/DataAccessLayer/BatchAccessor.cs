@@ -346,5 +346,72 @@ namespace DataAccessLayer
 
             return results;
         }
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Deactivates the PerishableBatch at the id.
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int DeactivatePerishableBatch(int perishableBatchID)
+        {
+            int rows = 0;
+            var conn = DBConnection.GetConnection();
+            string cmdText = "sp_deactivate_perishable_batch";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@PerishableBatchID", perishableBatchID);
+
+            try
+            {
+                conn.Open();
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
+        }
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Reactivates the PerishableBatch at the id.
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int ReactivatePerishableBatch(int perishableBatchID)
+        {
+            int rows = 0;
+            var conn = DBConnection.GetConnection();
+            string cmdText = "sp_reactivate_perishable_batch";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@PerishableBatchID", perishableBatchID);
+
+            try
+            {
+                conn.Open();
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return rows;
+        }
     }
 }

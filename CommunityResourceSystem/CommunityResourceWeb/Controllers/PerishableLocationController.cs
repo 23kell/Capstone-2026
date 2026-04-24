@@ -109,10 +109,38 @@ namespace CommunityResourceWeb.Controllers
             return View("~/Views/Pages/PerishableLocation/Index.cshtml", locations);
         }
 
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 04/24/2026
+        /// Summary: GET method for the create page. This is a create view for
+        ///          a perishable location
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Inital Creation
+        /// </summary>
+
         [HttpGet]
         public ActionResult Details(int id)
         {
-            return View("~/Views/Pages/PerishableLocation/Details.cshtml");
+            try
+            {
+                var perishableVM = _locationManager.GetPerishableLocationVMbyID(id);
+
+                if (perishableVM == null)
+                {
+                    _logger.LogWarning("Perishable location with ID {Id} not found.", id);
+                    TempData["ErrorMessage"] = "The requested location could not be found.";
+                    return RedirectToAction("Index");
+                }
+
+                return View("~/Views/Pages/PerishableLocation/Details.cshtml", perishableVM);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading perishable storage location for ID {Id}", id);
+                TempData["ErrorMessage"] = "An unexpected error occurred. Please try again later.";
+                return RedirectToAction("Error", "Home");
+            }
         }
 
         /// <summary>
@@ -217,8 +245,8 @@ namespace CommunityResourceWeb.Controllers
         /// Summary: POST method for the edit page. Validates the user input
         ///          Then tries to update the perishable location in the database
         /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-04-01
-        /// What Was Changed: Inital Creation
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Removed TempLogs from the modelstate so it can pass validation
         /// </summary>
         [HttpPost]
         [Authorize(Roles = "Admin,Manager,ServiceProvider")]
@@ -226,7 +254,7 @@ namespace CommunityResourceWeb.Controllers
         public ActionResult Edit(int id, PerishableLocationVM perishableLocation)
         {
             perishableLocation.PerishableLocationID = id;
-            Console.WriteLine(perishableLocation.ExpirationDate);
+            ModelState.Remove("TempLog");
 
             try
             {
@@ -311,6 +339,43 @@ namespace CommunityResourceWeb.Controllers
                 _logger.LogError(ex, "Error reactivating an perishable location");
                 TempData["ErrorMessage"] = $"Unable to reactivate an perishable storage location: {ex.Message}";
                 return RedirectToAction(nameof(Index));
+            }
+        }
+
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 2026-04-24
+        /// Summary: POST method for logging a temperature reading
+        ///          to an existing PerishableLocation from the details page
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [HttpPost]
+        [Authorize(Roles = "Admin,Manager,ServiceProvider")]
+        [ValidateAntiForgeryToken]
+        public ActionResult LogTemperature(int id, double temperature)
+        {
+            try
+            {
+                string userID = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+                if (string.IsNullOrWhiteSpace(userID))
+                {
+                    TempData["ErrorMessage"] = "Could not identify the logged in user.";
+                    return RedirectToAction(nameof(Details), new { id = id });
+                }
+
+                _locationManager.AddTemperatureLog(id, userID, temperature);
+
+                TempData["SuccessMessage"] = "Temperature logged successfully.";
+                return RedirectToAction(nameof(Details), new { id = id });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error logging temperature for perishable location ID {Id}", id);
+                TempData["ErrorMessage"] = $"Unable to log temperature: {ex.Message}";
+                return RedirectToAction(nameof(Details), new { id = id });
             }
         }
     }

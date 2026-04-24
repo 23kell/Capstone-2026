@@ -23,6 +23,9 @@ namespace LogicLayer
     /// What Was Changed:   Added INotificationManager dependency and notification
     ///                     calls in ApproveApplication and DenyApplication.
     ///                     Added default no-arg constructor following n-tier pattern.
+    /// Last Updated By:    Cameron Bredberg
+    /// Last Updated:       04/24/2026
+    /// What Was Changed:   Updated catch blocks to throw useful messages
     /// </summary>
     public class ServiceProviderApplicationManager : IServiceProviderApplicationManager
     {
@@ -157,7 +160,7 @@ namespace LogicLayer
             }
             catch (Exception ex)
             {
-                throw ex;
+                throw new ApplicationException("An error occured submitting the application.", ex);
             }
 
             return newID;
@@ -168,9 +171,9 @@ namespace LogicLayer
         /// Created:            03/29/2026
         /// Summary:            Returns all applications awaiting admin review.
         ///                     CRS-SYS-104 — View Pending Service Provider Applications.
-        /// Last Updated By:    Edward McKeown
-        /// Last Updated:       03/29/2026
-        /// What Was Changed:   Initial Creation.
+        /// Last Updated By:    Cameron Bredberg
+        /// Last Updated:       04/24/2026
+        /// What Was Changed:   Updated catch block to throw useful message
         /// </summary>
         public List<ServiceProviderApplication> GetPendingApplications()
         {
@@ -182,7 +185,7 @@ namespace LogicLayer
             }
             catch (Exception ex)
             {
-                throw ex;
+                throw new ApplicationException("An error occured retrieving pending applications.", ex);
             }
 
             return applications;
@@ -193,9 +196,9 @@ namespace LogicLayer
         /// Created:            03/29/2026
         /// Summary:            Returns applications filtered by status. Null returns all.
         ///                     CRS-SYS-104 / CRS-SYS-107 — View and Filter Applications.
-        /// Last Updated By:    Edward McKeown
-        /// Last Updated:       03/29/2026
-        /// What Was Changed:   Initial Creation.
+        /// Last Updated By:    Cameron Bredberg
+        /// Last Updated:       04/24/2026
+        /// What Was Changed:   Updated catch block to throw useful message
         /// </summary>
         public List<ServiceProviderApplication> GetApplicationsByStatus(string status = null)
         {
@@ -207,7 +210,7 @@ namespace LogicLayer
             }
             catch (Exception ex)
             {
-                throw ex;
+                throw new ApplicationException("An error occured retreiving applications by status.", ex);
             }
 
             return applications;
@@ -218,9 +221,9 @@ namespace LogicLayer
         /// Created:            03/29/2026
         /// Summary:            Retrieves a single application by ApplicationID.
         ///                     CRS-SYS-105 — View Service Provider Application Details.
-        /// Last Updated By:    Edward McKeown
-        /// Last Updated:       03/29/2026
-        /// What Was Changed:   Initial Creation.
+        /// Last Updated By:    Cameron Bredberg
+        /// Last Updated:       04/24/2026
+        /// What Was Changed:   Updated catch block to throw useful message
         /// </summary>
         public ServiceProviderApplication GetApplicationByID(int applicationID)
         {
@@ -232,7 +235,7 @@ namespace LogicLayer
             }
             catch (Exception ex)
             {
-                throw ex;
+                throw new ApplicationException("An error occured retreiving the application.", ex);
             }
 
             return application;

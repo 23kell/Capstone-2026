@@ -3,11 +3,11 @@
     Created: 04/17/2026
     Summary: Index view for displaying a list of section users.
     Last updated by: Ryan VandenBerg
-    Last updated: 04/17/2026
-    Changes: Index View Initial Creation.
+    Last updated: April 24, 2026
+    Changes: Updated model to SectionUserViewModel and display User Name instead of UserID.
 *@
 
-@model IEnumerable<DataDomain.SectionUser>
+@model IEnumerable<CommunityResourceWeb.Models.SectionUserViewModel>
 
 @{
     ViewData["Title"] = "Index";
@@ -25,7 +25,7 @@
                 @Html.DisplayNameFor(model => model.SectionID)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.UserID)
+                User Name
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.LetterGrade)
@@ -49,7 +49,7 @@
                 @Html.DisplayFor(modelItem => item.SectionID)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.UserID)
+                @item.GivenName @item.FamilyName
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.LetterGrade)

@@ -25,6 +25,7 @@ namespace LogicLayerTests
     public class DonationRequestManagerTests
     {
         private DonationRequestManager _donationRequestManager;
+
         private readonly string _testUserID = "11111111-1111-1111-1111-111111111111";
         private readonly string _validStreet = "123 Main St";
         private readonly string _validCity = "Anytown";
@@ -63,8 +64,8 @@ namespace LogicLayerTests
         [TestMethod]
         public void InsertDonationRequest_ValidInputs_ReturnsNewDonationRequestID()
         {
-            int result = _donationRequestManager.InsertDonationRequest(_testUserID, _validStreet, _validCity, _validState, _validZip,
-           "Pending", 1);
+            int result = _donationRequestManager.InsertDonationRequest(
+                _testUserID, _validStreet, _validCity, _validState, _validZip, "Pending", 1);
             Assert.IsTrue(result > 0);
         }
 

@@ -21,10 +21,12 @@ namespace LogicLayer
     ///                   The submission flow now creates a PickupDeliveryDetail
     ///                   record first, then uses its returned ID when calling
     ///                   InsertDonationRequest.
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 04/23/2026
+    /// What Was Changed: Removed unhelpful catch (ApplicationException) { throw; } from multiple methods
     /// </summary>
 
-    
-    /// </summary>
+
     public class DonationRequestManager : IDonationRequestManager
     {
         private IDonationRequestAccessor _donationRequestAccessor;
@@ -37,8 +39,7 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        
-    /// </summary>
+        /// </summary>
         public DonationRequestManager()
         {
             _donationRequestAccessor = new DonationRequestAccessor();
@@ -52,8 +53,7 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        
-    /// </summary>
+        /// </summary>
         /// <param name="donationRequestAccessor">The accessor to use for data access</param>
         public DonationRequestManager(IDonationRequestAccessor donationRequestAccessor)
         {
@@ -61,7 +61,6 @@ namespace LogicLayer
         }
 
         /// <summary>
-
         /// Creator: Cooper Wilson
         /// Created: 03/05/2026
         /// Summary: Deactivates a donation request
@@ -218,10 +217,6 @@ namespace LogicLayer
                     userID, streetAddress, city, state, zipCode,
                     statusID, pickupDeliveryDetailsID, isActive);
             }
-            catch (ApplicationException)
-            {
-                throw;
-            }
             catch (Exception ex)
             {
                 throw new ApplicationException("Failed to insert donation request.", ex);
@@ -239,8 +234,7 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        
-    /// </summary>
+        /// </summary>
         public int InsertDonationRequestLine(int donationRequestID, string itemID, int quantity,
             bool perishable, string statusID)
         {
@@ -271,10 +265,6 @@ namespace LogicLayer
                 rows = _donationRequestAccessor.InsertDonationRequestLine(
                     donationRequestID, itemID, quantity, perishable, statusID);
             }
-            catch (ApplicationException)
-            {
-                throw;
-            }
             catch (Exception ex)
             {
                 throw new ApplicationException("Failed to insert donation request line.", ex);
@@ -291,8 +281,7 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        
-    /// </summary>
+        /// </summary>
         public List<DonationRequest> GetDonationRequestsByUser(string userID)
         {
             var donationRequests = new List<DonationRequest>();
@@ -305,10 +294,6 @@ namespace LogicLayer
             try
             {
                 donationRequests = _donationRequestAccessor.GetDonationRequestsByUser(userID);
-            }
-            catch (ApplicationException)
-            {
-                throw;
             }
             catch (Exception ex)
             {
@@ -326,8 +311,7 @@ namespace LogicLayer
         /// Last Updated By: Ethan Thompson
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
-        
-    /// </summary>
+        /// </summary>
         public List<DonationRequestLine> GetDonationRequestLinesByRequestID(int donationRequestID)
         {
             var lines = new List<DonationRequestLine>();
@@ -340,10 +324,6 @@ namespace LogicLayer
             try
             {
                 lines = _donationRequestAccessor.GetDonationRequestLinesByRequestID(donationRequestID);
-            }
-            catch (ApplicationException)
-            {
-                throw;
             }
             catch (Exception ex)
             {
@@ -368,10 +348,6 @@ namespace LogicLayer
             try
             {
                 requests = _donationRequestAccessor.SelectAllDonationRequests();
-            }
-            catch (ApplicationException)
-            {
-                throw;
             }
             catch (Exception ex)
             {

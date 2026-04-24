@@ -1,1 +1,54 @@
-﻿<h1>Details Page Needs Implementation</h1>
+﻿@model DataDomain.ItemLocation
+
+@{
+    ViewData["Title"] = "Details";
+    ViewData["ActivePage"] = "Item Storage Location";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Item Location</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Item Location ID
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ItemLocationID)
+        </dd>
+        <dt class = "col-sm-2">
+            Item Location Type ID
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ItemLocationTypeID)
+        </dd>
+        <dt class = "col-sm-2">
+            Is Full
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.IsFull)
+        </dd>
+        <dt class = "col-sm-2">
+            Max Weight
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.MaxWeight)
+        </dd>
+        <dt class = "col-sm-2">
+            Storage Size
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.StorageSize)
+        </dd>
+        <dt class = "col-sm-2">
+            Active
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Active)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

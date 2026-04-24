@@ -182,5 +182,60 @@ namespace LogicLayer
 
             return results;
         }
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Deactivates a perishable batch by its ID
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool DeactivatePerishableBatch(int perishableBatchID)
+        {
+            bool deactivated = false;
+            try
+            {
+                int rowsAffected = _batchAccessor.DeactivatePerishableBatch(perishableBatchID);
+                if (rowsAffected == 0)
+                {
+                    throw new ArgumentException("Perishable batch not found or already deactivated.");
+                }
+                deactivated = (rowsAffected == 1);
+            }
+            catch (Exception ex)
+            {
+
+                throw new ApplicationException($"Failed to deactivate perishable batch with id {perishableBatchID}", ex);
+            }
+            return deactivated;
+        }
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Reactivates a perishable batch by its ID
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool ReactivatePerishableBatch(int perishableBatchID)
+        {
+            bool reactivated = false;
+            try
+            {
+                int rowsAffected = _batchAccessor.ReactivatePerishableBatch(perishableBatchID);
+                if (rowsAffected == 0)
+                {
+                    throw new ArgumentException("Perishable batch not found or already active.");
+                }
+                reactivated = (rowsAffected == 1);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException($"Failed to reactivate perishable batch with id {perishableBatchID}", ex);
+            }
+            return reactivated;
+        }
     }
 }

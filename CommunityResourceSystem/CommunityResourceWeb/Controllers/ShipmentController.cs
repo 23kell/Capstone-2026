@@ -35,8 +35,8 @@ namespace CommunityResourceWeb.Controllers
         /// Last Updated: 04/02/2026
         /// Changes: Constructor Initial creation.
         /// </summary>
-        public ShipmentController(IShipmentManager shipmentManager, 
-            IDonationRequestManager donationRequestManager, 
+        public ShipmentController(IShipmentManager shipmentManager,
+            IDonationRequestManager donationRequestManager,
             IShipperManager shipperManager)
         {
             _shipmentManager = shipmentManager;
@@ -645,9 +645,9 @@ namespace CommunityResourceWeb.Controllers
         /// Created: 04/02/2026
         /// Summary: This helper method loads donation requests and returns them
         ///          as a SelectList for dropdown binding.
-        /// Last Updated By: Mohmed Ahmed
-        /// Last Updated: 04/02/2026
-        /// Changes: LoadDonationRequestsSelectList Initial creation.
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/21/2026
+        /// Changes: Removed inner exception message so the user cannot seethe inner workings of the program
         /// </summary>
         private List<SelectListItem> LoadDonationRequestsSelectList()
         {
@@ -675,7 +675,7 @@ namespace CommunityResourceWeb.Controllers
             {
                 return new List<SelectListItem>
                 {
-                    new SelectListItem { Value = "", Text = $"Error loading requests: {ex.Message}" }
+                    new SelectListItem { Value = "", Text = "Error loading requests." }
                 };
             }
         }
@@ -767,7 +767,7 @@ namespace CommunityResourceWeb.Controllers
             {
                 return "A system error occurred while processing your request. Please try again.";
             }
-            else if (normalized.Contains("date") && (normalized.Contains("past") || normalized.Contains("future") || normalized.Contains("invalid date")) || 
+            else if (normalized.Contains("date") && (normalized.Contains("past") || normalized.Contains("future") || normalized.Contains("invalid date")) ||
                      normalized.Contains("time") && (normalized.Contains("past") || normalized.Contains("future") || normalized.Contains("invalid time")))
             {
                 return "Please check the shipment dates and times. SendOutTime cannot be in the past and ReceivedTime cannot be in the future.";

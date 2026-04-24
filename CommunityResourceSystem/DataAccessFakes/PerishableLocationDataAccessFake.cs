@@ -335,5 +335,29 @@ namespace DataAccessFakes
 
             return count;
         }
+
+
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 04/24/2026
+        /// Summary: Fake implementation of InsertTemperatureLog
+        ///          for unit testing purposes
+        /// Last Updated By: Camren Munn
+        /// Last Updated 04/24/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int InsertTemperatureLog(int perishableLocationID, string userID, double temperature)
+        {
+            int count = 0;
+
+            // Simulate a failed insert if any required value is missing
+            if (perishableLocationID == 0 || string.IsNullOrWhiteSpace(userID))
+            {
+                return count;
+            }
+
+            count = 1;
+            return count;
+        }
     }
 }

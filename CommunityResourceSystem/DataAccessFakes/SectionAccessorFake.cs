@@ -11,15 +11,12 @@ namespace DataAccessFakes
     /// <summary>
     /// Creator: Abraham Kidane
     /// Created: 02/04/2026
-    /// Summary: Fake data-access implementation for section operations used for unit testing. Stores SectionRequest objects in memory and simulates insert, select, and update behavior without a database.
-    /// Last Updated By: Abraham Kidane
-    /// Last Updated: 03/25/2026
     /// What Was Changed: Added starter data, proper update logic, and SelectFirstValidCourseId method.
-    /// Last Updated By: Celeste Brammer
-    /// Last Updated: 04/08/2026
-    /// What Was Changed: Added SelectSectionByID and DeactivateSectionByID
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 04/22/2026
+    /// What Was Changed: Renames class to meet coding standards
     /// </summary>
-    public class FakeSectionAccessor : ISectionAccessor
+    public class SectionAccessorFake : ISectionAccessor
     {
         private readonly List<SectionRequest> sections = new List<SectionRequest>();
 
@@ -37,7 +34,7 @@ namespace DataAccessFakes
         /// What Was Changed: Added initial test data similar to NoticeAccessorFake.
         /// </Summary>
         /// </summary>
-        public FakeSectionAccessor()
+        public SectionAccessorFake()
         {
             sections.Add(new SectionRequest
             {
