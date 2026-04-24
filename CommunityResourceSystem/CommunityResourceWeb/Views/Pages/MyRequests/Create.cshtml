@@ -1,0 +1,137 @@
+@*
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/22/2026
+    Summary:        Create-request form view. Collects request type, description,
+                    start/end date-time, and addresses from the user.
+*@
+
+@model DataDomain.Request
+
+@{
+    ViewData["Title"] = "New Request";
+    ViewData["ActivePage"] = "MyRequests";
+
+    var requestTypes = new[] { "Transportation", "Groceries", "Medical", "Errands",
+                                "Yard Work", "Home Repair", "Pet Care", "Other" };
+}
+
+@section Styles {
+    <style>
+        .form-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .form-section-header {
+            background: var(--crs-accent);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--crs-primary-dark);
+            border-bottom: 1px solid #C8E6EE;
+        }
+        .form-section-body { padding: 18px; }
+    </style>
+}
+
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="MyRequests" asp-action="Index">My Requests</a></li>
+                <li class="breadcrumb-item active">New Request</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Submit a New Request</h1>
+        <p class="page-subtitle">Describe what help you need and when. A volunteer will be assigned.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <form asp-controller="MyRequests" asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="form-section">
+                <div class="form-section-header"><i class="bi bi-card-text me-1"></i>Request Info</div>
+                <div class="form-section-body">
+                    <div class="mb-3">
+                        <label asp-for="RequestTypeID" class="form-label fw-semibold" style="font-size:13px;">
+                            Request Type <span class="text-danger">*</span>
+                        </label>
+                        <select asp-for="RequestTypeID" class="form-select form-select-sm" required>
+                            <option value="">— Select a type —</option>
+                            @foreach (var t in requestTypes)
+                            {
+                                <option value="@t">@t</option>
+                            }
+                        </select>
+                        <span asp-validation-for="RequestTypeID" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="RequestDescription" class="form-label fw-semibold" style="font-size:13px;">
+                            Description <span class="text-danger">*</span>
+                        </label>
+                        <textarea asp-for="RequestDescription" class="form-control form-control-sm"
+                                  rows="4" required maxlength="2000"
+                                  placeholder="Please describe what you need help with…"></textarea>
+                        <span asp-validation-for="RequestDescription" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-header"><i class="bi bi-calendar-range me-1"></i>Schedule</div>
+                <div class="form-section-body">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label asp-for="StartDateTime" class="form-label fw-semibold" style="font-size:13px;">
+                                Start Date &amp; Time <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="StartDateTime" type="datetime-local" class="form-control form-control-sm" required />
+                            <span asp-validation-for="StartDateTime" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="EndDateTime" class="form-label fw-semibold" style="font-size:13px;">
+                                End Date &amp; Time <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="EndDateTime" type="datetime-local" class="form-control form-control-sm" required />
+                            <span asp-validation-for="EndDateTime" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="StartAddress" class="form-label fw-semibold" style="font-size:13px;">
+                                Start Address <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="StartAddress" class="form-control form-control-sm" required
+                                   placeholder="123 Main St, City, State" />
+                            <span asp-validation-for="StartAddress" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="EndAddress" class="form-label fw-semibold" style="font-size:13px;">
+                                End / Destination Address
+                            </label>
+                            <input asp-for="EndAddress" class="form-control form-control-sm"
+                                   placeholder="456 Oak Ave, City, State" />
+                            <span asp-validation-for="EndAddress" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end">
+                <a asp-controller="MyRequests" asp-action="Index" class="btn btn-outline-secondary btn-sm">Cancel</a>
+                <button type="submit" class="btn btn-crs-primary btn-sm">
+                    <i class="bi bi-send me-1"></i>Submit Request
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

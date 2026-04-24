@@ -27,14 +27,15 @@ namespace WpfPresentation.Pages
     ///          organization information, contact details, location, operating hours, description,
     ///          and metadata. Provides navigation to edit, deactivate/activate, and contact
     ///          the provider, as well as a back link to the provider list.
-    /// Last Updated By: Edward McKeown
-    /// Last Updated: 01/31/2026
-    /// What was Changed: Initial Creation.
+    /// Last Updated By: Mouftaou Orou Dramani
+    /// Last Updated: 03/10/2026
+    /// What was Changed: Added logged-in user support for appointment scheduling navigation.
     /// </summary>
     public partial class ServiceProviderDetailPage : Page
     {
         private IServiceProviderManager _serviceProviderManager;
         private string _providerID;
+        private readonly UserVM? _currentUser;
         private ServiceProvider _currentProvider;
 
         /// <summary>
@@ -47,11 +48,12 @@ namespace WpfPresentation.Pages
         /// Last updated: 01/31/2026
         /// Changes: Initial Creation.
         /// </summary>
-        public ServiceProviderDetailPage(string providerID)
+        public ServiceProviderDetailPage(string providerID, UserVM? currentUser = null)
         {
             InitializeComponent();
 
             _providerID = providerID;
+            _currentUser = currentUser;
             _serviceProviderManager = new ServiceProviderManager();
             LoadProviderDetails();
         }
@@ -158,6 +160,12 @@ namespace WpfPresentation.Pages
                 btnDeactivate.Content = "Activate";
                 btnDeactivate.Background = new SolidColorBrush(Color.FromRgb(40, 167, 69)); // Green
             }
+
+            // Only show Schedule Appointment button for appointment-based providers
+            btnScheduleAppointment.Visibility =
+                _currentProvider.ServiceType.Equals("Appointment", StringComparison.OrdinalIgnoreCase)
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
         }
 
         /// <summary>
@@ -176,7 +184,7 @@ namespace WpfPresentation.Pages
             // Navigate directly to ViewAllServiceProvidersPage
             // This prevents returning to ManageServiceProviderPage after creating/updating
             // by using the this.NavigationService.GoBack(); function
-            var listPage = new ViewAllServiceProvidersPage();
+            var listPage = new ViewAllServiceProvidersPage(_currentUser);
             this.NavigationService.Navigate(listPage);
         }
 
@@ -230,6 +238,52 @@ namespace WpfPresentation.Pages
         {
             var deactivatePage = new ManageServiceProviderStatusPage(_providerID);
             this.NavigationService.Navigate(deactivatePage);
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 03/10/2026
+        /// Summary: Verifies the user is logged in and navigates to the CreateAppointmentPage
+        ///          for appointment-based providers. Shows appropriate messages if the user
+        ///          is not logged in, the provider is null, or the provider does not offer
+        ///          appointment-based services.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 03/10/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void btnScheduleAppointment_Click(object sender, RoutedEventArgs e)
+        {
+            if (_currentUser == null)
+            {
+                MessageBox.Show(
+                    "Please log in to schedule an appointment.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            if (_currentProvider == null)
+            {
+                MessageBox.Show(
+                    "The selected provider could not be found.",
+                    "Provider Not Found",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            if (!_currentProvider.ServiceType.Equals("Appointment", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show(
+                    "This provider does not offer appointment-based services.",
+                    "Appointments Not Available",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            NavigationService?.Navigate(new CreateAppointmentPage(_currentUser, _currentProvider));
         }
     }
 }

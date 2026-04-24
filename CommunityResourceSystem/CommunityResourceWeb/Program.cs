@@ -103,6 +103,20 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<ICoordinatorGroupManager, CoordinatorGroupManager>();
             builder.Services.AddScoped<IAnnouncementManager, AnnouncementManager>();
 
+            // ── Mouftaou Orou Dramani — 04/22/2026 ────────────────────────────
+            // My Requests (CRS-SR-04), Volunteer Sign-Up, Volunteer Request
+            // Decisions, Schedule Appointment, and Volunteer Task features.
+            builder.Services.AddScoped<IRequestSignUpManager, RequestSignUpManager>();
+            builder.Services.AddScoped<IRequestDecisionManager, RequestDecisionManager>();
+            // View Upcoming Tasks (CRS-VT-81), Filter By Type (CRS-VT-23),
+            // and View Task Requirements (CRS-VT-24)
+            builder.Services.AddScoped<IVolunteerTaskManager, VolunteerTaskManager>();
+            // ── Mouftaou Orou Dramani — 04/23/2026 ────────────────────────────
+            // My Appointments: Cancel (SR-UC-22) + View Upcoming (SR-UC-23)
+            builder.Services.AddScoped<IAppointmentManager, AppointmentManager>();
+            // Set Preferred Types of Tasks (CRS-VT-86)
+            builder.Services.AddScoped<IUserTaskPreferenceManager, UserTaskPreferenceManager>();
+
             // ─────────────────────────────────────────────────────────────────
             var app = builder.Build();
 

@@ -1,0 +1,139 @@
+@*
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/22/2026
+    Summary:        My Requests list view. Shows all requests submitted by the current
+                    user with Active/All filter tabs and a Create button.
+*@
+
+@model IEnumerable<DataDomain.Request>
+
+@{
+    ViewData["Title"] = "My Requests";
+    ViewData["ActivePage"] = "MyRequests";
+    bool? activeFilter = ViewBag.ActiveFilter as bool?;
+}
+
+@section Styles {
+    <style>
+        .req-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            transition: box-shadow 0.15s, border-color 0.15s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .req-card:hover {
+            box-shadow: 0 4px 12px rgba(74,144,164,0.15);
+            border-color: var(--crs-primary-light);
+        }
+        .meta-row {
+            font-size: 12.5px;
+            color: var(--crs-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .meta-row i { color: var(--crs-primary); }
+        .card-footer-row {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--crs-muted);
+        }
+        .no-results i { font-size: 40px; color: #CBD5E0; display: block; margin-bottom: 10px; }
+    </style>
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">My Requests</h1>
+        <p class="page-subtitle">View and manage requests you have submitted for volunteer assistance.</p>
+    </div>
+    <a asp-controller="MyRequests" asp-action="Create" class="btn btn-crs-primary btn-sm">
+        <i class="bi bi-plus-circle me-1"></i>New Request
+    </a>
+</div>
+
+<!-- Status filter bar -->
+<div class="filter-bar d-flex gap-2 flex-wrap align-items-center">
+    <span style="font-size:13px; font-weight:600;">Filter:</span>
+    <a asp-controller="MyRequests" asp-action="Index"
+       class="btn btn-sm @(activeFilter == null ? "btn-crs-primary" : "btn-outline-secondary")">All</a>
+    <a asp-controller="MyRequests" asp-action="Index" asp-route-active="true"
+       class="btn btn-sm @(activeFilter == true ? "btn-crs-primary" : "btn-outline-secondary")">Active</a>
+    <a asp-controller="MyRequests" asp-action="Index" asp-route-active="false"
+       class="btn btn-sm @(activeFilter == false ? "btn-crs-primary" : "btn-outline-secondary")">Cancelled</a>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        @foreach (var r in Model)
+        {
+            <div class="col">
+                <div class="req-card">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <span class="fw-semibold" style="font-size:14px;">@(r.RequestTypeID ?? "General")</span>
+                        <span class="px-2 py-1 rounded-pill fw-bold"
+                              style="font-size:10px; white-space:nowrap;
+                                     background:@(r.Active ? "#D1FAE5" : "#FEE2E2");
+                                     color:@(r.Active ? "#065F46" : "#991B1B");">
+                            @(r.Active ? "Active" : "Cancelled")
+                        </span>
+                    </div>
+
+                    <div class="meta-row">@(r.RequestDescription ?? "No description")</div>
+                    <div class="meta-row">
+                        <i class="bi bi-calendar-event"></i>
+                        @r.StartDateTime.ToString("ddd, MMM d yyyy h:mm tt")
+                    </div>
+                    <div class="meta-row">
+                        <i class="bi bi-geo-alt"></i> @(r.StartAddress ?? "—")
+                    </div>
+
+                    <div class="card-footer-row">
+                        <span style="font-size:11px; color:#9EAAB5;">ID: @r.RequestID</span>
+                        <a asp-controller="MyRequests" asp-action="Details" asp-route-id="@r.RequestID"
+                           class="btn btn-crs-outline btn-sm">
+                            <i class="bi bi-eye me-1"></i>Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="no-results">
+        <i class="bi bi-inbox"></i>
+        <p class="fw-semibold mb-1">No requests found.</p>
+        <p style="font-size:13px;">
+            @if (activeFilter.HasValue)
+            {
+                <text>Try switching to the "All" filter, or </text>
+            }
+            <a asp-controller="MyRequests" asp-action="Create">submit a new request</a>.
+        </p>
+    </div>
+}

@@ -1,0 +1,151 @@
+@*
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/22/2026
+    Summary:        Booking confirmation view for a single appointment slot. Displays
+                    the appointment details and asks the user to confirm before booking.
+*@
+
+@model DataDomain.AppointmentService
+
+@{
+    ViewData["Title"] = $"Book — {Model.ServiceName}";
+    ViewData["ActivePage"] = "ScheduleAppointment";
+
+    int spotsLeft = (int)(Model.Capacity - Model.BookedCount);
+}
+
+@section Styles {
+    <style>
+        .confirm-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .confirm-card-header {
+            background: var(--crs-accent);
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--crs-primary-dark);
+            border-bottom: 1px solid #C8E6EE;
+        }
+        .confirm-card-body { padding: 20px; }
+        .field-label {
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--crs-muted); margin-bottom: 2px;
+        }
+        .field-value { font-size: 14px; color: var(--crs-dark); margin-bottom: 14px; }
+    </style>
+}
+
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="ScheduleAppointment" asp-action="Index">Book Appointment</a>
+                </li>
+                <li class="breadcrumb-item active">Confirm Booking</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Confirm Your Booking</h1>
+        <p class="page-subtitle">Review the appointment details below before confirming.</p>
+    </div>
+    <a asp-controller="ScheduleAppointment" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back to Available Slots
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="confirm-card mb-3">
+            <div class="confirm-card-header">
+                <i class="bi bi-calendar2-check me-2"></i>@Model.ServiceName
+            </div>
+            <div class="confirm-card-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="field-label">Service Type</p>
+                        <p class="field-value">@Model.ServiceType</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Spots Remaining</p>
+                        <p class="field-value">
+                            <span style="font-weight:600; color:@(spotsLeft <= 3 ? "#DC2626" : "#065F46");">
+                                @spotsLeft of @Model.Capacity
+                            </span>
+                        </p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Date</p>
+                        <p class="field-value">@Model.SlotDate.ToString("dddd, MMMM d, yyyy")</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Time</p>
+                        <p class="field-value">
+                            @Model.SlotTime.ToString("h:mm tt")
+                            <span style="color:var(--crs-muted); font-size:12px;">
+                                (@Model.DurationMinutes min)
+                            </span>
+                        </p>
+                    </div>
+                    <div class="col-12">
+                        <p class="field-label">Location</p>
+                        <p class="field-value">
+                            @Model.StreetAddress, @Model.City, @Model.State @Model.ZipCode
+                        </p>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.ServiceDescription))
+                    {
+                        <div class="col-12">
+                            <p class="field-label">Description</p>
+                            <p class="field-value">@Model.ServiceDescription</p>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Requirements))
+                    {
+                        <div class="col-12">
+                            <p class="field-label">Requirements</p>
+                            <p class="field-value">@Model.Requirements</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @if (spotsLeft <= 0)
+        {
+            <div class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                This appointment slot is now fully booked. Please choose another slot.
+            </div>
+            <a asp-controller="ScheduleAppointment" asp-action="Index"
+               class="btn btn-crs-primary">
+                <i class="bi bi-arrow-left me-1"></i>Back to Available Slots
+            </a>
+        }
+        else
+        {
+            <form asp-controller="ScheduleAppointment" asp-action="Book"
+                  asp-route-appointmentSlotID="@Model.AppointmentSlotID" method="post">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:13px;">
+                        Notes (optional)
+                    </label>
+                    <textarea name="notes" class="form-control form-control-sm" rows="2"
+                              placeholder="Any notes for the service provider…"></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-controller="ScheduleAppointment" asp-action="Index"
+                       class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-crs-primary">
+                        <i class="bi bi-calendar-check me-1"></i>Confirm Booking
+                    </button>
+                </div>
+            </form>
+        }
+    </div>
+</div>

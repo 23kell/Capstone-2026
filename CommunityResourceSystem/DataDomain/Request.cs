@@ -41,6 +41,9 @@ namespace DataDomain
 
         [DisplayName("Cancellation Reason")]
         public string? CancellationReason { get; set; }
+
+        [DisplayName("Request Status")]
+        public string RequestStatus { get; set; }
     }
 
     /// <summary>

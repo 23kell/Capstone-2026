@@ -1,0 +1,121 @@
+@*
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/23/2026
+    Summary:        Preference selection page for CRS-VT-86 (Set Preferred Types of Tasks).
+                    Renders all active task types as checkboxes; pre-checks the user's saved
+                    preferences. Submits to TaskPreference/Save (POST) using the replace strategy.
+    Last Updated By: Mouftaou Orou Dramani
+    Last Updated:   04/23/2026
+    What Was Changed: Initial Creation
+*@
+
+@{
+    ViewData["Title"]      = "My Task Preferences";
+    ViewData["ActivePage"] = "TaskPreferences";
+
+    var allTypes  = ViewData["AllTypes"]   as List<string>             ?? new List<string>();
+    var savedSet  = ViewData["SavedTypes"] as HashSet<string>          ?? new HashSet<string>();
+}
+
+@section Styles {
+    <style>
+        .pref-card {
+            border: 1px solid var(--crs-border);
+            border-radius: 10px;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .pref-check-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .pref-check-item:last-child { border-bottom: none; }
+        .pref-check-item input[type=checkbox] {
+            width: 18px; height: 18px;
+            accent-color: var(--crs-primary);
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        .pref-check-item label {
+            font-size: 14px;
+            cursor: pointer;
+            margin: 0;
+        }
+    </style>
+}
+
+<div class="container py-4">
+
+    <div class="d-flex align-items-center mb-4">
+        <a asp-controller="VolunteerTasks" asp-action="Index" class="btn btn-sm btn-outline-secondary me-3">
+            <i class="bi bi-arrow-left me-1"></i>Back to Tasks
+        </a>
+        <h4 class="fw-bold mb-0" style="color: var(--crs-primary);">
+            <i class="bi bi-sliders me-2"></i>My Task Preferences
+        </h4>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm pref-card">
+        <div class="card-body p-4">
+
+            <p class="text-muted mb-4">
+                Select the task types you are interested in. Tasks matching your preferences
+                will be highlighted when you browse volunteer opportunities.
+            </p>
+
+            @if (allTypes.Count == 0)
+            {
+                <p class="text-center text-muted fst-italic py-4">
+                    No task types are currently available.
+                </p>
+            }
+            else
+            {
+                <form method="post" asp-controller="TaskPreference" asp-action="Save">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-4">
+                        @foreach (var type in allTypes)
+                        {
+                            bool isChecked = savedSet.Contains(type);
+                            <div class="pref-check-item">
+                                <input type="checkbox"
+                                       name="selectedTypes"
+                                       value="@type"
+                                       id="type_@type.Replace(" ", "_")"
+                                       @(isChecked ? "checked" : "") />
+                                <label for="type_@type.Replace(" ", "_")">@type</label>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a asp-controller="VolunteerTasks" asp-action="Index"
+                           class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-1"></i>Save Preferences
+                        </button>
+                    </div>
+                </form>
+            }
+
+        </div>
+    </div>
+</div>

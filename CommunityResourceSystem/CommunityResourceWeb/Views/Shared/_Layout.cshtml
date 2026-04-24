@@ -287,6 +287,24 @@
                 <i class="bi bi-calendar2-check"></i> Appointments
             </a>
 
+            @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Banned"))
+            {
+                <a asp-controller="ScheduleAppointment" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ScheduleAppointment" ? "active" : "")">
+                    <i class="bi bi-calendar-plus"></i> Schedule Appointment
+                </a>
+
+                <a asp-controller="MyAppointments" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "MyAppointments" ? "active" : "")">
+                    <i class="bi bi-calendar-check"></i> My Appointments
+                </a>
+
+                <a asp-controller="MyRequests" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "MyRequests" ? "active" : "")">
+                    <i class="bi bi-clipboard2-check"></i> My Requests
+                </a>
+            }
+
             <a asp-controller="WalkIn" asp-action="Index"
             class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WalkIn" ? "active" : "")">
                 <i class="bi bi-person-walking"></i> Walk-In Services
@@ -361,10 +379,23 @@
                 </a>
             }
 
-            <span class="sidebar-link sidebar-link-soon">
-                <i class="bi bi-hand-thumbs-up"></i> Volunteering
-                <span class="soon-badge">Coming Soon</span>
-            </span>
+            @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Banned"))
+            {
+                <a asp-controller="VolunteerTasks" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "VolunteerTasks" ? "active" : "")">
+                    <i class="bi bi-hand-thumbs-up"></i> Volunteer Tasks
+                </a>
+
+                <a asp-controller="VolunteerSignUp" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "VolunteerSignUp" ? "active" : "")">
+                    <i class="bi bi-person-check"></i> Volunteer Sign-Up
+                </a>
+
+                <a asp-controller="TaskPreference" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "TaskPreference" ? "active" : "")">
+                    <i class="bi bi-sliders"></i> Task Preferences
+                </a>
+            }
 
             @* CRS-VT-74 / CRS-VT-75 — Coordinator Group (VolunteerCoordinator or Admin only) *@
             @if (User.IsInRole("VolunteerCoordinator") || User.IsInRole("Admin"))
@@ -431,6 +462,14 @@
                 class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ResourceUpdates" ? "active" : "")">
                     <i class="bi bi-newspaper"></i> Resource Updates
                 </a>
+
+                @if (User.IsInRole("VolunteerCoordinator") || User.IsInRole("Admin") || User.IsInRole("Manager"))
+                {
+                    <a asp-controller="VolunteerRequestDecision" asp-action="Index"
+                       class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "VolunteerRequestDecision" ? "active" : "")">
+                        <i class="bi bi-clipboard2-pulse"></i> Volunteer Request Decisions
+                    </a>
+                }
 
                 @* CRS-SP-81 — Apply to become a Service Provider *@
                 <a asp-controller="ProviderApplication" asp-action="Apply"
@@ -555,6 +594,11 @@
                 <a asp-controller="SupportTicket" asp-action="UserLookup"
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WarningHistory" ? "active" : "")">
                     <i class="bi bi-shield-exclamation"></i> Warning History
+                </a>
+
+                <a asp-controller="Admin" asp-action="ResetPassword"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ResetPassword" ? "active" : "")">
+                    <i class="bi bi-key"></i> Reset User Password
                 </a>
 
             }

@@ -43,9 +43,9 @@ namespace DataDomain
     /// </summary>
     public class ProviderRestrictionVM : ProviderRestriction
     {
-            public string? ProviderID { get; set; }
+        public new string? ProviderID { get; set; }
         [DisplayName("Restriction Type")]
-        public string? RestrictionType { get; set; }
+        public new string? RestrictionType { get; set; }
         [DisplayName("Full Name")]
         public string? FullName { get; set; }
         [DisplayName("Organization Name")]

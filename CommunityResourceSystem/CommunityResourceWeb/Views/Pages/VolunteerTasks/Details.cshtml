@@ -1,0 +1,138 @@
+@*
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/23/2026
+    Summary:        Shows full details for a single volunteer task including difficulty
+                    level, physical requirements, and all three expectation fields.
+                    Implements CRS-VT-24 (View Task Requirements).
+    Last Updated By: Mouftaou Orou Dramani
+    Last Updated:   04/23/2026
+    What Was Changed: Initial Creation
+*@
+
+@model DataDomain.VolunteerOpportunity
+
+@{
+    ViewData["Title"]      = "Task Details";
+    ViewData["ActivePage"] = "VolunteerTasks";
+
+    string diffClass = Model.Difficulty switch
+    {
+        "Light" => "success",
+        "Heavy" => "danger",
+        _       => "warning"
+    };
+}
+
+@section Styles {
+    <style>
+        .detail-label  { font-weight: 600; color: #444; font-size: 13px; }
+        .detail-value  { color: #222; font-size: 14px; }
+        .section-head  { background: var(--crs-primary); color: white; padding: 8px 16px;
+                         border-radius: 6px 6px 0 0; font-weight: 600; font-size: 14px; }
+        .expect-block  { background: #f9fbfc; border: 1px solid var(--crs-border);
+                         border-radius: 6px; padding: 14px 16px; }
+    </style>
+}
+
+<div class="container py-4" style="max-width: 800px;">
+
+    <div class="d-flex align-items-center mb-4">
+        <a asp-controller="VolunteerTasks" asp-action="Index" class="btn btn-sm btn-outline-secondary me-3">
+            <i class="bi bi-arrow-left me-1"></i>Back to Tasks
+        </a>
+        <h4 class="fw-bold mb-0" style="color: var(--crs-primary);">Task Requirements</h4>
+    </div>
+
+    <!-- Main info card -->
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">@Model.TaskDescription</h5>
+            <div class="row g-3">
+
+                <div class="col-sm-6">
+                    <p class="detail-label mb-0">Task Type</p>
+                    <p class="detail-value">@Model.TaskType</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="detail-label mb-0">Status</p>
+                    <p class="detail-value">
+                        <span class="badge bg-success">@Model.TaskStatus</span>
+                    </p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="detail-label mb-0">Task Date</p>
+                    <p class="detail-value">
+                        @(Model.TaskDate.HasValue ? Model.TaskDate.Value.ToString("dddd, MMMM d, yyyy") : "To be determined")
+                    </p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="detail-label mb-0">Location</p>
+                    <p class="detail-value">@Model.Address</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="detail-label mb-0">Phone</p>
+                    <p class="detail-value">@(string.IsNullOrWhiteSpace(Model.Phone) ? "N/A" : Model.Phone)</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="detail-label mb-0">Email</p>
+                    <p class="detail-value">@(string.IsNullOrWhiteSpace(Model.Email) ? "N/A" : Model.Email)</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Requirements card -->
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="section-head">
+            <i class="bi bi-clipboard-check me-2"></i>Requirements
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-sm-4">
+                    <p class="detail-label mb-1">Difficulty Level</p>
+                    <span class="badge bg-@diffClass fs-6 px-3 py-2">@Model.Difficulty</span>
+                </div>
+                <div class="col-sm-8">
+                    <p class="detail-label mb-1">Physical Requirements</p>
+                    <p class="detail-value">
+                        @if (string.IsNullOrWhiteSpace(Model.PhysicalRequirements))
+                        {
+                            <span class="text-muted fst-italic">No specific physical requirements listed.</span>
+                        }
+                        else
+                        {
+                            @Model.PhysicalRequirements
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expectations card -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="section-head">
+            <i class="bi bi-info-circle me-2"></i>What to Expect
+        </div>
+        <div class="card-body">
+            <div class="expect-block mb-3">
+                <p class="detail-label mb-1"><i class="bi bi-clock me-1"></i>Before the Task</p>
+                <p class="detail-value mb-0">@(string.IsNullOrWhiteSpace(Model.ExpectationBefore) ? "No information provided." : Model.ExpectationBefore)</p>
+            </div>
+            <div class="expect-block mb-3">
+                <p class="detail-label mb-1"><i class="bi bi-play-circle me-1"></i>During the Task</p>
+                <p class="detail-value mb-0">@(string.IsNullOrWhiteSpace(Model.ExpectationDuring) ? "No information provided." : Model.ExpectationDuring)</p>
+            </div>
+            <div class="expect-block">
+                <p class="detail-label mb-1"><i class="bi bi-check-circle me-1"></i>After the Task</p>
+                <p class="detail-value mb-0">@(string.IsNullOrWhiteSpace(Model.ExpectationAfter) ? "No information provided." : Model.ExpectationAfter)</p>
+            </div>
+        </div>
+    </div>
+
+    <a asp-controller="VolunteerTasks" asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Task List
+    </a>
+
+</div>

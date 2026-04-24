@@ -1,0 +1,89 @@
+<!--
+     <summary>
+     Creator: Mouftaou Orou Dramani
+     Created: 03/09/2026
+     Summary: XAML page that displays available volunteer opportunities in a grid layout
+              with task details including description, address, scheduled date, and status.
+              Provides refresh functionality and allows a logged-in volunteer to select
+              a task, view details, and sign up through the system.
+     Last Updated By: Mouftaou Orou Dramani
+     Last Updated: 04/23/2026
+     What Was Changed: Added TaskType and Difficulty columns to the DataGrid (CRS-VT-23, CRS-VT-24).
+                       Added Home button to the button row so the volunteer can return to the
+                       home page without using the application menu.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.VolunteerSignUpPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="700" d:DesignWidth="1100"
+      Title="VolunteerSignUpPage">
+
+    <Grid Background="#F5F5F5" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Volunteer Opportunities"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Margin="0,0,0,10"/>
+
+        <DataGrid x:Name="dgTasks"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  Height="350">
+            <!-- Mouftaou Orou Dramani — Added TaskType and Difficulty columns (CRS-VT-23, CRS-VT-24) (04/23/2026) -->
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Task ID"     Binding="{Binding TaskID}"          Width="80"/>
+                <DataGridTextColumn Header="Type"        Binding="{Binding TaskType}"         Width="130"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding TaskDescription}"  Width="*"/>
+                <DataGridTextColumn Header="Difficulty"  Binding="{Binding Difficulty}"       Width="100"/>
+                <DataGridTextColumn Header="Address"     Binding="{Binding Address}"          Width="200"/>
+                <DataGridTextColumn Header="Task Date"   Binding="{Binding TaskDate, StringFormat=\{0:MM/dd/yyyy\}}" Width="100"/>
+                <DataGridTextColumn Header="Status"      Binding="{Binding TaskStatus}"       Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Mouftaou Orou Dramani — Added Home button (04/23/2026) -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnHome"
+                    Content="Home"
+                    Width="120"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="btnHome_Click"/>
+
+            <Button x:Name="btnRefresh"
+                    Content="Refresh"
+                    Width="120"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="btnRefresh_Click"/>
+
+            <Button x:Name="btnViewDetails"
+                    Content="View Details"
+                    Width="120"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="btnViewDetails_Click"/>
+
+            <Button x:Name="btnSignUp"
+                    Content="Sign Up"
+                    Width="120"
+                    Height="35"
+                    Click="btnSignUp_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -17,7 +17,7 @@ namespace DataDomain
 	/// </summary>
     public class AppointmentSlot
     {
-        public string BookingID { get; set; }
+        public int BookingID { get; set; }
         public int AppointmentSlotID { get; set; }
         public string UserID { get; set; }
         [Required(ErrorMessage = "Booking Status is required.")]
@@ -28,13 +28,17 @@ namespace DataDomain
         [Display(Name = "Cancelled At")]
         public DateTime? CancelledAt { get; set; }
         public string? Notes { get; set; }
+        [Display(Name = "Contact Name")]
+        public string ContactName { get; set; }
+        [Display(Name = "Phone Number")]
+        public string PhoneNumber { get; set; }
+        [Display(Name = "Email")]
+        public string Email { get; set; }
         [Display(Name = "Cancel Reason")]
         [StringLength(500, ErrorMessage = "Cancel reason cannot exceed 500 characters.")]
         public string? CancelReason { get; set; }
         [Display(Name = "Created At")]
         public DateTime CreatedAt { get; set; }
-        [Display(Name = "Updated At")]
-        public DateTime? UpdatedAt { get; set; }
 
     }
 }

@@ -28,9 +28,10 @@ namespace WpfPresentation.Pages
     ///          admin-accessible features into categorized card-style navigation buttons
     ///          covering User Management, Service Providers, Donations, Programs,
     ///          Volunteering, Inventory, and Communications.
-    /// Last Updated By: Edward McKeown
-    /// Last Updated: 04/08/2026
-    /// What was Changed: Added Volunteering section with btnManageCoordinatorGroups_Click
+    /// Last Updated By: Mouftaou Orou Dramani
+    /// Last Updated: 04/23/2026
+    /// What was Changed: Added btnResetPassword_Click handler to navigate to
+    ///                   AdminResetPasswordPage from the User Management section.
     ///                   handler for CRS-VT-76 (Deactivate a Coordinator Group).
     ///                   Added ICoordinatorGroupManager field and instantiation.
     ///                   Removed using WpfPresentation.Features.CoordinatorGroup —
@@ -102,6 +103,17 @@ namespace WpfPresentation.Pages
         private void btnManageUsers_Click(object sender, MouseButtonEventArgs e)
         {
             _parent.FeatureFrame.Navigate(new SelectUsersAdminPage());
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/23/2026
+        /// Summary: Navigates to AdminResetPasswordPage so the admin can search for
+        ///          a user and set a new password on their behalf.
+        /// </summary>
+        private void btnResetPassword_Click(object sender, MouseButtonEventArgs e)
+        {
+            _parent.FeatureFrame.Navigate(new AdminResetPasswordPage(_parent, _accessToken));
         }
 
         /// <summary>

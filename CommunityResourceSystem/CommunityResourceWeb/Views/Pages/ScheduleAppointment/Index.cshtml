@@ -1,0 +1,203 @@
+@*
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/22/2026
+    Summary:        Schedule Appointment list view. Shows all available appointment
+                    slots with optional provider/service-type filters and pagination.
+                    Entry point for users who want to book a service provider appointment.
+*@
+
+@model DataDomain.PaginatedResult<DataDomain.AppointmentServiceVM>
+
+@{
+    ViewData["Title"] = "Book an Appointment";
+    ViewData["ActivePage"] = "ScheduleAppointment";
+
+    string? filterProvider = ViewBag.FilterProviderID as string;
+    string filterType = ViewBag.FilterServiceType as string ?? "All";
+    int currentPage = ViewBag.CurrentPage is int p ? p : 1;
+}
+
+@section Styles {
+    <style>
+        .slot-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            transition: box-shadow 0.15s, border-color 0.15s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .slot-card:hover {
+            box-shadow: 0 4px 12px rgba(232,148,26,0.15);
+            border-color: #F0A84D;
+        }
+        .meta-row {
+            font-size: 12.5px;
+            color: var(--crs-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .meta-row i { color: #E8941A; }
+        .card-footer-row {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--crs-muted);
+        }
+        .no-results i { font-size: 40px; color: #CBD5E0; display: block; margin-bottom: 10px; }
+    </style>
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Book an Appointment</h1>
+        <p class="page-subtitle">
+            Browse available appointment slots offered by service providers and book one.
+        </p>
+    </div>
+</div>
+
+<!-- Filter bar -->
+<div class="filter-bar">
+    <form asp-controller="ScheduleAppointment" asp-action="Index" method="get">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" style="font-size:12px;">Provider ID (optional)</label>
+                <input type="text" name="providerID" value="@filterProvider"
+                       class="form-control form-control-sm"
+                       placeholder="Filter by provider ID…" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" style="font-size:12px;">Service Type</label>
+                <input type="text" name="serviceType" value="@(filterType == "All" ? "" : filterType)"
+                       class="form-control form-control-sm"
+                       placeholder="All types…" />
+            </div>
+            <div class="col-md-2 d-flex gap-2 align-items-end">
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100">Filter</button>
+                <a asp-controller="ScheduleAppointment" asp-action="Index"
+                   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+@if (Model.Item.Any())
+{
+    <p class="text-muted mb-3" style="font-size:13px;">
+        Showing @Model.Item.Count of @Model.TotalCount available slot(s) — Page @Model.PageNumber of @Model.TotalPages
+    </p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        @foreach (var slot in Model.Item)
+        {
+            <div class="col">
+                <div class="slot-card">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <span class="fw-semibold" style="font-size:14px;">@slot.ServiceName</span>
+                        <span class="px-2 py-1 rounded-pill fw-bold"
+                              style="font-size:10px; white-space:nowrap; background:#D1FAE5; color:#065F46;">
+                            @(slot.Capacity - slot.BookedCount) spot(s) left
+                        </span>
+                    </div>
+
+                    <div class="meta-row">@slot.ProviderName</div>
+                    <div class="meta-row">
+                        <i class="bi bi-calendar-event"></i>
+                        @slot.SlotDate.ToString("ddd, MMM d yyyy") &nbsp;@slot.SlotTime.ToString("h:mm tt")
+                    </div>
+                    <div class="meta-row">
+                        <i class="bi bi-geo-alt"></i> @slot.City, @slot.State
+                    </div>
+                    <div class="meta-row">
+                        <i class="bi bi-tag"></i> @slot.ServiceType
+                    </div>
+
+                    <div class="card-footer-row">
+                        <a asp-controller="Appointment" asp-action="Details"
+                           asp-route-appointmentID="@slot.AppointmentSlotID"
+                           class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-eye me-1"></i>View
+                        </a>
+                        <a asp-controller="ScheduleAppointment" asp-action="Book"
+                           asp-route-appointmentSlotID="@slot.AppointmentSlotID"
+                           class="btn btn-crs-primary btn-sm">
+                            <i class="bi bi-calendar-plus me-1"></i>Book
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Pagination -->
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-4">
+            <ul class="pagination pagination-sm justify-content-center">
+                @if (currentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-controller="ScheduleAppointment" asp-action="Index"
+                           asp-route-providerID="@filterProvider"
+                           asp-route-serviceType="@filterType"
+                           asp-route-page="@(currentPage - 1)">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                }
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link"
+                           asp-controller="ScheduleAppointment" asp-action="Index"
+                           asp-route-providerID="@filterProvider"
+                           asp-route-serviceType="@filterType"
+                           asp-route-page="@i">@i</a>
+                    </li>
+                }
+                @if (currentPage < Model.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-controller="ScheduleAppointment" asp-action="Index"
+                           asp-route-providerID="@filterProvider"
+                           asp-route-serviceType="@filterType"
+                           asp-route-page="@(currentPage + 1)">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+}
+else
+{
+    <div class="no-results">
+        <i class="bi bi-calendar-x"></i>
+        <p class="fw-semibold mb-1">No available appointment slots found.</p>
+        <p style="font-size:13px;">Try clearing the filters or check back later.</p>
+    </div>
+}

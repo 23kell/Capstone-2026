@@ -98,7 +98,8 @@ namespace DataAccessFakes
             EndAddress = "116 3rd Ave SE, Cedar Rapids, IA 52401",
             Active = true,
             DateCreated = DateTime.Now.AddDays(-5),
-            CreatedBy = 1000000
+            CreatedBy = 1000000,
+            RequestStatus = "Open"
         },
         new Request
         {
@@ -113,7 +114,8 @@ namespace DataAccessFakes
             EndAddress = "200 Mercy Dr, Cedar Rapids, IA 52402",
             Active = true,
             DateCreated = DateTime.Now.AddDays(-3),
-            CreatedBy = 1000000
+            CreatedBy = 1000000,
+            RequestStatus = "Open"
         },
         new Request
         {
@@ -130,7 +132,8 @@ namespace DataAccessFakes
             DateCreated = DateTime.Now.AddDays(-10),
             DateCancelled = DateTime.Now.AddDays(-2),
             CancellationReason = "Plans changed",
-            CreatedBy = 1000000
+            CreatedBy = 1000000,
+            RequestStatus = "Open"
         }
     };
         }
@@ -312,6 +315,24 @@ namespace DataAccessFakes
         public List<RequestVM> SelectListOfActiveRequests()
         {
             return _requestVMs.Where(r => r.Active).ToList();
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns active Open requests the volunteer has not responded to.
+        ///          The fake filters by Active and RequestStatus only; the real DAL
+        ///          also excludes declined requests via NOT EXISTS on VolunteerRequestResponse.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Request> SelectOpenRequestsForVolunteer(int volunteerID)
+        {
+            return _requests
+                .Where(r => r.Active && r.RequestStatus == "Open")
+                .OrderByDescending(r => r.DateCreated)
+                .ToList();
         }
     }
 

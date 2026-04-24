@@ -107,6 +107,17 @@ namespace DataAccessInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         List<RequestVM> SelectListOfActiveRequests();
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns all active Open requests that the given volunteer has
+        ///          not already responded to (accepted or declined).
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        List<Request> SelectOpenRequestsForVolunteer(int volunteerID);
     }
 
 }

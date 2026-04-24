@@ -148,6 +148,18 @@ namespace LogicLayerInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         List<RequestVM> GetListOfActiveRequests();
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns all active Open requests the given volunteer has not yet
+        ///          responded to. Accepted requests are excluded by status; declined
+        ///          requests are excluded per-volunteer so others still see them.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        List<Request> GetOpenRequestsForVolunteer(int volunteerID);
     }
 
 }

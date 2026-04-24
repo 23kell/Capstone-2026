@@ -1,0 +1,79 @@
+<!--
+     <summary>
+     Creator: Mouftaou Orou Dramani
+     Created: 03/09/2026
+     Summary: XAML page that displays all open requests in a grid layout for volunteers
+              to review and select. Allows viewing details for a selected request.
+     Last Updated By: Mouftaou Orou Dramani
+     Last Updated: 04/23/2026
+     What Was Changed: Migrated to new repository. Adapted Status column to show Active
+                       field since the new Request model uses a bool Active instead of
+                       a RequestStatus string.
+                       Added Home button to the button row so the volunteer can return to
+                       the home page without using the application menu.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.ViewOpenRequestsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="700" d:DesignWidth="1100"
+      Title="ViewOpenRequestsPage">
+
+    <Grid Background="#F5F5F5" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Open Requests"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Margin="0,0,0,10"/>
+
+        <DataGrid x:Name="dgRequests"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  Height="400">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Request ID" Binding="{Binding RequestID}" Width="100"/>
+                <DataGridTextColumn Header="Type" Binding="{Binding RequestTypeID}" Width="140"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding RequestDescription}" Width="280"/>
+                <DataGridTextColumn Header="Start" Binding="{Binding StartDateTime}" Width="170"/>
+                <DataGridTextColumn Header="Active" Binding="{Binding Active}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Mouftaou Orou Dramani — Added Home button (04/23/2026) -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnHome"
+                    Content="Home"
+                    Width="120"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="btnHome_Click"/>
+
+            <Button x:Name="btnRefresh"
+                    Content="Refresh"
+                    Width="120"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="btnRefresh_Click"/>
+
+            <Button x:Name="btnViewDetails"
+                    Content="View Details"
+                    Width="120"
+                    Height="35"
+                    Click="btnViewDetails_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>
