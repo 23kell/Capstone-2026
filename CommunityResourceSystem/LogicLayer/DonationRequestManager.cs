@@ -15,10 +15,18 @@ namespace LogicLayer
     /// Created: 02/26/2026
     /// Summary: Manages all donation request business logic, communicating
     ///          between the presentation layer and the data access layer.
-    /// Last Updated By: Ethan Thompson
-    /// Last Updated: 03/06/2026
-    /// What Was Changed: Added methods to deactivate and retrieve donation requests for viewing
+    /// Last Updated By: Edward McKeown
+    /// Last Updated:    04/05/2026
+    /// What Was Changed: Added InsertPickupDeliveryDetail for UC-GRP-39 fix.
+    ///                   The submission flow now creates a PickupDeliveryDetail
+    ///                   record first, then uses its returned ID when calling
+    ///                   InsertDonationRequest.
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 04/23/2026
+    /// What Was Changed: Removed unhelpful catch (ApplicationException) { throw; } from multiple methods
     /// </summary>
+
+
     public class DonationRequestManager : IDonationRequestManager
     {
         private IDonationRequestAccessor _donationRequestAccessor;
@@ -151,6 +159,7 @@ namespace LogicLayer
             return detail;
         }
 
+
         /// Creator: Ethan Thompson
         /// Created: 02/26/2026
         /// Summary: Validates inputs and inserts a new donation request header.
@@ -159,7 +168,8 @@ namespace LogicLayer
         /// Last Updated By: Mohmed Ahmed
         /// Last Updated: 03/04/2026
         /// What Was Changed: Added corresponding header and validations for fields to match IDonationRequestManager changes.
-        /// </summary>
+        
+    /// </summary>
         public int InsertDonationRequest(string userID, string streetAddress, string city,
             string state, string zipCode, string statusID, int pickupDeliveryDetailsID,
             bool isActive = true)
@@ -206,10 +216,6 @@ namespace LogicLayer
                 newDonationRequestID = _donationRequestAccessor.InsertDonationRequest(
                     userID, streetAddress, city, state, zipCode,
                     statusID, pickupDeliveryDetailsID, isActive);
-            }
-            catch (ApplicationException)
-            {
-                throw;
             }
             catch (Exception ex)
             {
@@ -259,10 +265,6 @@ namespace LogicLayer
                 rows = _donationRequestAccessor.InsertDonationRequestLine(
                     donationRequestID, itemID, quantity, perishable, statusID);
             }
-            catch (ApplicationException)
-            {
-                throw;
-            }
             catch (Exception ex)
             {
                 throw new ApplicationException("Failed to insert donation request line.", ex);
@@ -292,10 +294,6 @@ namespace LogicLayer
             try
             {
                 donationRequests = _donationRequestAccessor.GetDonationRequestsByUser(userID);
-            }
-            catch (ApplicationException)
-            {
-                throw;
             }
             catch (Exception ex)
             {
@@ -327,10 +325,6 @@ namespace LogicLayer
             {
                 lines = _donationRequestAccessor.GetDonationRequestLinesByRequestID(donationRequestID);
             }
-            catch (ApplicationException)
-            {
-                throw;
-            }
             catch (Exception ex)
             {
                 throw new ApplicationException("Failed to retrieve donation request lines.", ex);
@@ -345,7 +339,8 @@ namespace LogicLayer
         /// Last Updated By: Mohmed Ahmed
         /// Last Updated: 03/04/2026
         /// Changes: GetAllDonationRequests Initial creation.
-        /// </summary>
+        
+    /// </summary>
         public List<DonationRequest> GetAllDonationRequests()
         {
             List<DonationRequest> requests = new List<DonationRequest>();
@@ -353,10 +348,6 @@ namespace LogicLayer
             try
             {
                 requests = _donationRequestAccessor.SelectAllDonationRequests();
-            }
-            catch (ApplicationException)
-            {
-                throw;
             }
             catch (Exception ex)
             {
@@ -367,6 +358,7 @@ namespace LogicLayer
         }
 
         /// <summary>
+
         /// Creator: Cooper Wilson
         /// Created: 03/26/2026
         /// Summary: Updates a donation request, checking to make sure the data hasn't been 
@@ -449,5 +441,53 @@ namespace LogicLayer
 
             return result;
         }
+		
+		/// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/05/2026
+        /// Summary: Validates inputs and delegates to the accessor to insert
+        ///          a new PickupDeliveryDetail record. Returns the
+        ///          auto-generated PickupDeliveryDetailID on success.
+        ///          Throws ApplicationException if userID, streetAddress,
+        ///          city, state, or zipCode are empty.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int InsertPickupDeliveryDetail(string userID, string streetAddress,
+            string city, string state, string zipCode, string specialInstruction = "")
+        {
+            if (string.IsNullOrWhiteSpace(userID))
+            {
+                throw new ApplicationException("UserID is required.");
+            }
+            if (string.IsNullOrWhiteSpace(streetAddress))
+            {
+                throw new ApplicationException("Street address is required.");
+            }
+            if (string.IsNullOrWhiteSpace(city))
+            {
+                throw new ApplicationException("City is required.");
+            }
+            if (string.IsNullOrWhiteSpace(state))
+            {
+                throw new ApplicationException("State is required.");
+            }
+            if (string.IsNullOrWhiteSpace(zipCode))
+            {
+                throw new ApplicationException("Zip code is required.");
+            }
+
+            try
+            {
+                return _donationRequestAccessor.InsertPickupDeliveryDetail(
+                    userID, streetAddress, city, state, zipCode, specialInstruction ?? "");
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to create pickup/delivery detail.", ex);
+            }
+        }
+
     }
 }

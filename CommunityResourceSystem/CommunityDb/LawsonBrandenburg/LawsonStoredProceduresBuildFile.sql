@@ -434,5 +434,72 @@ BEGIN
 END
 GO
 
+/*
+Summary:
+	The stored procedure for selecting all active requests
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+4/15/2026
+
+<Summary>
+ */
+PRINT '*** Creating sp_select_active_requests ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_active_requests]
+AS
+BEGIN
+    SELECT
+        [RequestID],
+		[GivenName],
+		[FamilyName],
+        [Request].[UserID],
+        [RequestTypeID],
+        [RequestDescription],
+        [StartDateTime],
+        [StartAddress],
+        [EndDateTime],
+        [EndAddress],
+        [Active]
+    FROM [Request] JOIN [User] ON [User].[UserID] = [Request].[UserID]
+    WHERE [Active] = 1
+END
+GO
+
+/*
+<Summary>
+Creator: Lawson Brandenburg
+
+Created:
+4/17/2026
+
+Summary:
+	The stored procedure for reactivating a given provider restriction.
+
+Last Updated By: Lawson Brandenburg
+
+Last Updated:
+4/17/2026
+
+<Summary>
+ */
+print '' print '*** making sp_reactivate_provider_restriction'
+GO
+CREATE PROCEDURE [dbo].[sp_reactivate_provider_restriction](
+	@RestrictionID	[int]
+)
+AS
+BEGIN
+	UPDATE [dbo].[Restriction]
+	SET [Active] = 1,
+	[UpdatedAt] = GETDATE()
+	WHERE
+	[RestrictionID] = @RestrictionID
+	
+	RETURN @@ROWCOUNT
+END
+GO
+
 print '' print '*** Ending Lawson Brandenburg '
 GO

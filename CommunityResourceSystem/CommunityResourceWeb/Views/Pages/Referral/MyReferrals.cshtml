@@ -1,116 +1,99 @@
-﻿@* ============================================================================
-   Creator:        Edward McKeown
-   Created:        03/20/2026
-   Summary:        Authenticated user's referral list page. Implements
-                   CRS-SYS-56 (View All Assigned Referrals). Displays all
-                   referrals submitted by the logged-in user as clickable
-                   cards showing title, referred person name, provider,
-                   status badge, and priority badge. Empty state provides
-                   a prompt to create the first referral. Login required —
-                   enforced by ReferralController before this view is reached.
-   Last Updated By: Edward McKeown
-   Last Updated:    03/27/2026
-   What Was Changed: Added summary block.
-   ============================================================================ *@
+﻿@*
+    Destination:     Views/Pages/Referral/MyReferrals.cshtml
+    Creator:         Edward McKeown
+    Created:         03/20/2026
+    Summary:         Authenticated civilian's referral history page. Implements
+                     CRS-SYS-54 (Recipient: Access History of All Referrals
+                     Made). Displays all referrals submitted by the logged-in
+                     user as clickable cards showing title, referred person
+                     name, provider, status badge, and priority badge.
+                     Empty state provides a prompt to create the first
+                     referral. Login required — enforced by
+                     ReferralController before this view is reached.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Full visual polish pass matching the Case Management
+                      views — self-contained inline <style> block so the
+                      view no longer depends on site.css having the
+                      .ref-list-header / .ref-card / .no-results rules.
+                      Teal gradient header, visible New Referral button,
+                      card shadows with hover lift, normalized status +
+                      priority badges via NormalizeStatus() logic in the
+                      list ViewModel. This matches the ServiceReferralCase
+                      Index / Details / ClientHistory aesthetic so the
+                      Referral and Case Management features read as one
+                      cohesive application on the May 1 demo.
+*@
 
 @model CommunityResourceWeb.Models.ReferralListViewModel
 @{
     ViewData["Title"] = "My Referrals";
     ViewData["ActivePage"] = "MyReferrals";
 }
-<style>
-    .ref-list-header { background:#4A90A4; color:#fff; padding:1rem 1.25rem .85rem;
-        border-radius:6px; margin-bottom:1.25rem; }
-    .ref-list-header h2 { font-size:1.25rem; font-weight:600; margin:0 0 2px; }
-    .ref-card { border:1.5px solid #ddd; border-radius:8px; padding:.85rem 1rem;
-        background:#fff; margin-bottom:.6rem; transition:border-color .15s; }
-    .ref-card:hover { border-color:#4A90A4; box-shadow:0 2px 8px rgba(74,144,164,.12); }
-    .ref-card a { text-decoration:none; color:inherit; }
-    .ref-card .ref-title { font-size:.95rem; font-weight:600; color:#2C3E50; }
-    .ref-card .ref-meta  { font-size:.8rem; color:#666; margin-top:3px; }
-    .badge-status-submitted  { background:#4A90A4 !important; }
-    .badge-status-assigned   { background:#2C7BE5 !important; }
-    .badge-status-inprogress { background:#E8941A !important; }
-    .badge-status-resolved   { background:#28A745 !important; }
-    .badge-priority-urgent   { background:#C0392B !important; }
-    .badge-priority-normal   { background:#2C3E50 !important; }
-    .badge-priority-low      { background:#6C757D !important; }
-</style>
 
-<div class="ref-list-header">
+@* ===== Header ===== *@
+<div class="crs-ref-header">
     <div class="d-flex justify-content-between align-items-center">
         <div>
-            <h2><i class="bi bi-person-lines-fill me-2"></i>My Assigned Referrals</h2>
+            <h2>
+                <i class="bi bi-person-lines-fill me-2"></i>My Referrals
+            </h2>
             <small>Referrals you have submitted</small>
         </div>
         <a asp-action="Create" asp-controller="Referral"
-           class="btn btn-sm" style="background:#28A745;color:#fff;font-weight:600;">
+           class="crs-btn-newref">
             <i class="bi bi-plus-circle me-1"></i>New Referral
         </a>
     </div>
 </div>
 
-@if (TempData["ErrorMessage"] != null)
+@* ===== Count summary ===== *@
+@if (Model.ReferralCards.Count > 0)
 {
-    <div class="alert alert-danger alert-dismissible fade show">
-        @TempData["ErrorMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
+    <p class="crs-count">
+        Showing <strong>@Model.ReferralCards.Count</strong>
+        referral@(Model.ReferralCards.Count == 1 ? "" : "s")
+    </p>
 }
 
-<div class="mb-3 text-muted" style="font-size:.85rem;">
-    @if (Model.ReferralCards.Count == 0)
-    {
-        <text>No referrals found.</text>
-    }
-    else
-    {
-
-        <text>
-            Showing <strong>@Model.ReferralCards.Count</strong>
-            referral@(Model.ReferralCards.Count == 1 ? "" : "s")
-        </text>
-    }
-</div>
-
+@* ===== Results ===== *@
 @if (Model.ReferralCards.Count == 0)
 {
-    <div style="background:#fff3cd;border:1.5px solid #ffeeba;border-radius:8px;
-                    padding:2rem;text-align:center;">
-        <i class="bi bi-inbox" style="font-size:2rem;color:#856404;"></i>
-        <h5 class="mt-3" style="color:#856404;">No Referrals Yet</h5>
-        <p style="color:#856404;font-size:.9rem;">
-            You have not submitted any referrals.
-        </p>
+    <div class="crs-empty-state">
+        <div class="icon"><i class="bi bi-inbox"></i></div>
+        <div class="title">No Referrals Yet</div>
+        <div class="msg">You have not submitted any referrals.</div>
         <a asp-action="Create" asp-controller="Referral"
-           class="btn btn-warning btn-sm">Create Your First Referral</a>
+           class="crs-btn-newref">
+            <i class="bi bi-plus-circle me-1"></i>Create Your First Referral
+        </a>
     </div>
 }
 else
 {
     foreach (var card in Model.ReferralCards)
     {
-        <div class="ref-card">
+        <div class="crs-ref-card">
             <a asp-action="Detail" asp-controller="Referral"
                asp-route-id="@card.ReferralID">
                 <div class="d-flex justify-content-between align-items-start">
                     <div class="flex-grow-1">
-                        <div class="ref-title">@card.Title</div>
-                        <div class="ref-meta">
-                            <i class="bi bi-person me-1"></i>@card.ReferredFullName
+                        <div class="crs-ref-title">@card.Title</div>
+                        <div class="crs-ref-meta">
+                            <i class="bi bi-person"></i>@card.ReferredFullName
                             &nbsp;·&nbsp;
-                            <i class="bi bi-building me-1"></i>@card.ProviderName
+                            <i class="bi bi-building"></i>@card.ProviderName
                             &nbsp;·&nbsp;
-                            <span style="font-family:monospace;font-size:.75rem;">
-                                #@card.ReferralID
-                            </span>
+                            <span class="crs-ref-id">#@card.ReferralID</span>
                         </div>
                     </div>
-                    <div class="d-flex gap-2 ms-3 flex-shrink-0">
-                        <span class="badge @card.StatusCssClass text-white"
-                              style="font-size:.75rem;">@card.Status</span>
-                        <span class="badge @card.PriorityCssClass text-white"
-                              style="font-size:.75rem;">@card.Priority</span>
+                    <div class="ms-3 flex-shrink-0">
+                        <span class="crs-badge @card.StatusCssClass">
+                            @card.Status
+                        </span>
+                        <span class="crs-badge @card.PriorityCssClass">
+                            @card.Priority
+                        </span>
                     </div>
                 </div>
             </a>

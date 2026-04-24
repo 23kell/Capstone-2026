@@ -13,8 +13,11 @@
     <Content Remove="wwwroot\images\events\park.png" />
     <Content Remove="wwwroot\images\events\school.png" />
     <Content Remove="wwwroot\images\events\tutoring.png" />
+    <Content Remove="wwwroot\images\headshots\CameronBredberg_headshot.jpg" />
     <Content Remove="wwwroot\images\headshots\edward_mckeown.jpg" />
+    <Content Remove="wwwroot\images\headshots\MohmedAhmed.jpg" />
     <Content Remove="wwwroot\images\headshots\wilson_cooper.jpg" />
+    <Content Remove="wwwroot\images\headshots\yahya_halim_headshot.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -23,6 +26,8 @@
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.23" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.23" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.23" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
     <PackageReference Include="Microsoft.jQuery.Unobtrusive.Validation" Version="4.0.0" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.23" />
   </ItemGroup>
@@ -43,11 +48,18 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="wwwroot\images\headshots\CameronBredberg_headshot.jpg" />
     <Resource Include="wwwroot\images\headshots\edward_mckeown.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="wwwroot\images\headshots\MohmedAhmed.jpg" />
     <Resource Include="wwwroot\images\headshots\wilson_cooper.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="wwwroot\images\headshots\yahya_halim_headshot.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Views\DonationRequest\" />
   </ItemGroup>
 </Project>

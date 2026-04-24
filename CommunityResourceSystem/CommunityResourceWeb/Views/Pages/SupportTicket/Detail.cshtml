@@ -1,0 +1,131 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/29/2026
+    Summary:        Admin view for CRS-SYS-111 detail, CRS-SYS-112 update status,
+                    and CRS-SYS-113 close ticket.
+                    Path: Views/Pages/SupportTicket/Detail.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   03/29/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.SupportTicketDetailViewModel
+
+@{
+    var t = Model.Ticket;
+    ViewData["Title"] = $"Ticket #{t.TicketID}";
+    ViewData["ActivePage"] = "SupportTickets";
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="text-decoration-none">
+        <i class="bi bi-arrow-left me-1"></i> Back to Ticket List
+    </a>
+</div>
+
+<div class="crs-page-header">
+    <h1 class="crs-page-title">@t.TicketSubject</h1>
+    <div class="d-flex align-items-center gap-3 mt-1">
+        <span class="@Model.StatusBadgeClass">@t.TicketStatus</span>
+        <span class="text-muted small">
+            Ticket #@t.TicketID &mdash; Submitted @t.CreatedAt.ToString("MMM d, yyyy h:mm tt")
+        </span>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+
+    <!-- Ticket details -->
+    <div class="col-md-8">
+        <div class="card h-100">
+            <div class="card-header fw-bold">Ticket Details</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Submitted By</dt>
+                    <dd class="col-sm-9">@t.UserID</dd>
+
+                    <dt class="col-sm-3">Reviewer</dt>
+                    <dd class="col-sm-9">
+                        @(string.IsNullOrWhiteSpace(t.ReviewerAssigned)
+                                                ? "Unassigned" : t.ReviewerAssigned)
+                    </dd>
+
+                    <dt class="col-sm-3">Last Updated</dt>
+                    <dd class="col-sm-9">@Model.UpdatedDisplay</dd>
+                </dl>
+
+                <hr />
+
+                <p class="fw-semibold mb-1">Description</p>
+                <p class="text-muted mb-0" style="white-space: pre-wrap;">@t.TicketDescription</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action panel -->
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header fw-bold">Admin Actions</div>
+            <div class="card-body">
+
+                @if (Model.CanAct)
+                {
+                    <!-- CRS-SYS-112 — Update Status -->
+                    <form asp-action="UpdateStatus" asp-route-id="@t.TicketID"
+                          method="post" class="mb-3">
+                        @Html.AntiForgeryToken()
+                        <label class="form-label fw-semibold">Update Status</label>
+                        <select name="newStatus" class="form-select mb-2">
+                            @if (t.TicketStatus == "Open")
+                            {
+                                <option value="Open" selected>Open</option>
+                            }
+                            else
+                            {
+                                <option value="Open">Open</option>
+                            }
+                            @if (t.TicketStatus == "In Progress")
+                            {
+                                <option value="In Progress" selected>In Progress</option>
+                            }
+                            else
+                            {
+                                <option value="In Progress">In Progress</option>
+                            }
+                            @if (t.TicketStatus == "Resolved")
+                            {
+                                <option value="Resolved" selected>Resolved</option>
+                            }
+                            else
+                            {
+                                <option value="Resolved">Resolved</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-arrow-repeat me-1"></i> Update Status
+                        </button>
+                    </form>
+
+                    <hr />
+
+                    <!-- CRS-SYS-113 — Close Ticket -->
+                    <form asp-action="Close" asp-route-id="@t.TicketID" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-secondary w-100"
+                                onclick="return confirm('Close ticket #@t.TicketID? This cannot be undone.')">
+                            <i class="bi bi-x-circle me-1"></i> Close Ticket
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-secondary mb-0">
+                        <i class="bi bi-lock me-1"></i>
+                        This ticket is <strong>Closed</strong> and cannot be updated.
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+
+</div>

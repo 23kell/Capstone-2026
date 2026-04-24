@@ -33,9 +33,14 @@ CREATE TABLE [dbo].[Notification] (
     [UserID]				[nvarchar](50)		NOT NULL,
     [Title]					[nvarchar](200)		NOT NULL,
     [Message]				[text]				NOT NULL,
-    [Type]					[nvarchar](50)		NOT NULL, -- 'Completion', 'Cancellation', 'DonationRequest', 'DonationApproval', 'DonationDecline'
+    [Type]					[nvarchar](50)				NOT NULL DEFAULT 0, -- 0=TransactionUpdate, 1=BusinessAnnouncement, 2=DonationStatus, 3=ReceiptGenerated, 4=DeliveryReminder, 5=SystemAlert
+    [Priority]				[int]				NOT NULL DEFAULT 1, -- 0=Low, 1=Medium, 2=High, 3=Critical
     [DonationID]			[nvarchar](50)		NULL,
+    [BusinessID]			[nvarchar](50)		NULL,
     [IsRead]				[bit]				NOT NULL DEFAULT 0,
+    [RealTimeAlertSent]		[bit]				NOT NULL DEFAULT 0,
+    [RealTimeAlertSentAt]	[datetime]			NULL,
+    [ActionURL]				[nvarchar](500)		NULL,
     [CreatedAt]				[datetime]			NOT NULL DEFAULT GETDATE(),
     [UpdatedAt]				[datetime]			NULL DEFAULT GETDATE(),
     [Notes]					[text]				NULL,
@@ -47,6 +52,29 @@ CREATE TABLE [dbo].[Notification] (
 );
 GO
 
+-- Create NotificationPreferences table
+print '' print '*** Creating the NotificationPreferences table'
+GO
+CREATE TABLE [dbo].[NotificationPreferences] (
+    [UserID]					[nvarchar](50)		NOT NULL,
+    [EnableRealTimeAlerts]		[bit]				NOT NULL DEFAULT 1,
+    [EnableTransactionNotifications] [bit]			NOT NULL DEFAULT 1,
+    [EnableBusinessAnnouncements] [bit]			NOT NULL DEFAULT 1,
+    [EnableSystemAlerts]		[bit]				NOT NULL DEFAULT 1,
+    [EnableEmailNotifications]	[bit]				NOT NULL DEFAULT 0,
+    [EnableSMSNotifications]	[bit]				NOT NULL DEFAULT 0,
+    [MinimumAlertPriority]		[int]				NOT NULL DEFAULT 1, -- 0=Low, 1=Medium, 2=High, 3=Critical
+    [CreatedAt]					[datetime]			NOT NULL DEFAULT GETDATE(),
+    [UpdatedAt]					[datetime]			NOT NULL DEFAULT GETDATE(),
+    [UpdatedBy]					[nvarchar](50)		NULL,
+    CONSTRAINT [pk_notificationpreferences_userid] PRIMARY KEY ([UserID] ASC),
+    CONSTRAINT [fk_notificationpreferences_userid] FOREIGN KEY ([UserID])
+        REFERENCES [dbo].[User]([UserID])
+);
+GO
+
+
+
 print '' print '*** Inserting sample notification records'
 GO
 INSERT INTO [dbo].[Notification] 
@@ -56,6 +84,7 @@ INSERT INTO [dbo].[Notification]
     [Title],
     [Message],
     [Type],
+    [Priority],
     [DonationID],
     [IsRead],
     [Notes]
@@ -66,7 +95,8 @@ VALUES
     '11111111-1111-1111-1111-111111111111',
     'Donation Completed',
     'Your donation of "General Donation for Annual Fund" has been completed.',
-    'Completion',
+    0, -- TransactionUpdate
+    2, -- High
     '1001',
     1,
     'Completion notification for annual fund donation'
@@ -76,7 +106,8 @@ VALUES
     '11111111-1111-1111-1111-111111111111',
     'Donation Completed',
     'Your monthly recurring donation has been processed successfully.',
-    'Completion',
+    0, -- TransactionUpdate
+    2, -- High
     '1002',
     1,
     'Monthly donation completion'
@@ -86,7 +117,8 @@ VALUES
     '55555555-5555-5555-5555-555555555555', -- Assuming this is a manager's UserID
     'New Donation Request Pending',
     'Emily Johnson has requested to donate: Scholarship Fund Donation',
-    'DonationRequest',
+    2, -- DonationStatus
+    1, -- Medium
     '1003',
     0,
     'Pending request notification for manager'
@@ -96,72 +128,47 @@ VALUES
     '22222222-2222-2222-2222-222222222222',
     'Your Donation Was Approved',
     'Your donation "Scholarship Fund Donation" has been approved.',
-    'DonationApproval',
+    2, -- DonationStatus
+    2, -- High
     '1003',
     0,
     'Approval notification sent to donor'
 ),
-(	-- Sample Notification 05 - Donation Approval for Donor
-    'NOT-APPR-1001-001',
+(	-- Sample Notification 05 - Business Announcement
+    'NOT-BIZ-ANN-001',
     '11111111-1111-1111-1111-111111111111',
-    'Your Donation Was Approved',
-    'Your donation "General Donation for Annual Fund" has been approved.',
-    'DonationApproval',
-    '1001',
-    1,
-    'Approval notification for annual fund'
-),
-(	-- Sample Notification 06 - Donation Decline
-    'NOT-DECL-1004-001',
-    '33333333-3333-3333-3333-333333333333',
-    'Donation Declined',
-    'Your donation "Building Fund Contribution" has been declined due to capacity constraints.',
-    'DonationDecline',
-    '1004',
+    'Special Holiday Collection Event',
+    'Join us for our special holiday collection event this weekend. All donations welcome!',
+    1, -- BusinessAnnouncement
+    2, -- High
+    NULL,
     0,
-    'Decline notification for building fund'
-),
-(	-- Sample Notification 07 - Cancellation
-    'NOT-CANC-1004-002',
-    '33333333-3333-3333-3333-333333333333',
-    'Donation Cancelled',
-    'Your donation "Building Fund Contribution" has been cancelled.',
-    'Cancellation',
-    '1004',
-    1,
-    'Cancellation notification'
-),
-(	-- Sample Notification 08 - Unread Completion
-    'NOT-COMP-1005-001',
-    '44444444-4444-4444-4444-444444444444',
-    'Donation Completed',
-    'Your emergency relief donation has been completed and distributed.',
-    'Completion',
-    '1005',
-    0,
-    'New completion notification - unread'
-),
-(	-- Sample Notification 09 - Another unread for testing
-    'NOT-APPR-1005-001',
-    '44444444-4444-4444-4444-444444444444',
-    'Donation Approved',
-    'Your emergency relief donation has been approved for distribution.',
-    'DonationApproval',
-    '1005',
-    0,
-    'Approval notification - unread'
-),
-(	-- Sample Notification 10 - Request for another manager
-    'NOT-REQ-1005-001',
-    '55555555-5555-5555-5555-555555555555',
-    'Emergency Relief Request',
-    'Sarah Williams has requested to donate emergency relief supplies.',
-    'DonationRequest',
-    '1005',
-    0,
-    'Emergency donation request'
+    'Holiday collection announcement'
 );
 GO
+
+-- Insert sample notification preferences
+print '' print '*** Inserting sample notification preferences'
+GO
+INSERT INTO [dbo].[NotificationPreferences] 
+(
+    [UserID],
+    [EnableRealTimeAlerts],
+    [EnableTransactionNotifications],
+    [EnableBusinessAnnouncements],
+    [EnableSystemAlerts],
+    [EnableEmailNotifications],
+    [EnableSMSNotifications],
+    [MinimumAlertPriority],
+    [UpdatedBy]
+)
+VALUES
+('11111111-1111-1111-1111-111111111111', 1, 1, 1, 1, 0, 0, 1, 'System'),
+('22222222-2222-2222-2222-222222222222', 1, 1, 0, 1, 1, 0, 2, 'System'),
+('33333333-3333-3333-3333-333333333333', 0, 1, 1, 0, 0, 0, 1, 'System');
+GO
+
+
 
 /*
 <Summary>
@@ -971,5 +978,376 @@ AS
 	END
 GO
 
+/*
+<Summary>
+Creator: Yahya Halim
+
+Created:
+03/17/2026
+
+Summary:
+	Enhanced notification procedures for CRS-VT-48 - Real-time alerts and business announcements.
+
+Last Updated By: Yahya Halim
+
+Last Updated:
+03/17/2026
+
+What Was Changed:
+	Added new stored procedures for notification preferences, business announcements, and real-time alerts.
+<Summary>
+*/
+
+-- Enhanced insert procedure for notifications with new fields
+print '' print '*** create procedure sp_insert_notification_enhanced'
+GO
+CREATE PROCEDURE [dbo].[sp_insert_notification_enhanced]
+	(
+		@NotificationID		[nvarchar](50),
+		@UserID				[nvarchar](50),
+		@Title				[nvarchar](200),
+		@Message			[text],
+		@Type				[int],
+		@Priority			[int] = 1,
+		@DonationID			[nvarchar](50) = NULL,
+		@BusinessID			[nvarchar](50) = NULL,
+		@ActionURL			[nvarchar](500) = NULL,
+		@Notes				[text] = NULL
+	)
+AS
+	BEGIN
+		INSERT INTO [dbo].[Notification] 
+		(
+			[NotificationID],
+			[UserID],
+			[Title],
+			[Message],
+			[Type],
+			[Priority],
+			[DonationID],
+			[BusinessID],
+			[IsRead],
+			[RealTimeAlertSent],
+			[ActionURL],
+			[CreatedAt],
+			[UpdatedAt],
+			[Notes]
+		)
+		VALUES 
+		(
+			@NotificationID,
+			@UserID,
+			@Title,
+			@Message,
+			@Type,
+			@Priority,
+			@DonationID,
+			@BusinessID,
+			0, -- IsRead
+			0, -- RealTimeAlertSent
+			@ActionURL,
+			GETDATE(), -- CreatedAt
+			GETDATE(), -- UpdatedAt
+			@Notes
+		)
+		
+		SELECT @NotificationID AS NotificationID
+	END
+GO
+
+-- Procedure to get user notification preferences
+print '' print '*** create procedure sp_get_user_notification_preferences'
+GO
+CREATE PROCEDURE [dbo].[sp_get_user_notification_preferences]
+	(
+		@UserID [nvarchar](50)
+	)
+AS
+	BEGIN
+		SELECT [UserID],
+			   [EnableRealTimeAlerts],
+			   [EnableTransactionNotifications],
+			   [EnableBusinessAnnouncements],
+			   [EnableSystemAlerts],
+			   [EnableEmailNotifications],
+			   [EnableSMSNotifications],
+			   [MinimumAlertPriority],
+			   [CreatedAt],
+			   [UpdatedAt],
+			   [UpdatedBy]
+		FROM [dbo].[NotificationPreferences]
+		WHERE [UserID] = @UserID
+	END
+GO
+
+-- Procedure to insert user notification preferences
+print '' print '*** create procedure sp_insert_user_notification_preferences'
+GO
+CREATE PROCEDURE [dbo].[sp_insert_user_notification_preferences]
+	(
+		@UserID						[nvarchar](50),
+		@EnableRealTimeAlerts		[bit] = 1,
+		@EnableTransactionNotifications [bit] = 1,
+		@EnableBusinessAnnouncements [bit] = 1,
+		@EnableSystemAlerts			[bit] = 1,
+		@EnableEmailNotifications	[bit] = 0,
+		@EnableSMSNotifications		[bit] = 0,
+		@MinimumAlertPriority		[int] = 1,
+		@UpdatedBy					[nvarchar](50) = NULL
+	)
+AS
+	BEGIN
+		INSERT INTO [dbo].[NotificationPreferences] 
+		(
+			[UserID],
+			[EnableRealTimeAlerts],
+			[EnableTransactionNotifications],
+			[EnableBusinessAnnouncements],
+			[EnableSystemAlerts],
+			[EnableEmailNotifications],
+			[EnableSMSNotifications],
+			[MinimumAlertPriority],
+			[CreatedAt],
+			[UpdatedAt],
+			[UpdatedBy]
+		)
+		VALUES 
+		(
+			@UserID,
+			@EnableRealTimeAlerts,
+			@EnableTransactionNotifications,
+			@EnableBusinessAnnouncements,
+			@EnableSystemAlerts,
+			@EnableEmailNotifications,
+			@EnableSMSNotifications,
+			@MinimumAlertPriority,
+			GETDATE(), -- CreatedAt
+			GETDATE(), -- UpdatedAt
+			@UpdatedBy
+		)
+		
+		RETURN @@ROWCOUNT
+	END
+GO
+
+-- Procedure to update user notification preferences
+print '' print '*** create procedure sp_update_user_notification_preferences'
+GO
+CREATE PROCEDURE [dbo].[sp_update_user_notification_preferences]
+	(
+		@UserID						[nvarchar](50),
+		@EnableRealTimeAlerts		[bit],
+		@EnableTransactionNotifications [bit],
+		@EnableBusinessAnnouncements [bit],
+		@EnableSystemAlerts			[bit],
+		@EnableEmailNotifications	[bit],
+		@EnableSMSNotifications		[bit],
+		@MinimumAlertPriority		[int],
+		@UpdatedBy					[nvarchar](50)
+	)
+AS
+	BEGIN
+		UPDATE [dbo].[NotificationPreferences]
+		SET [EnableRealTimeAlerts] = @EnableRealTimeAlerts,
+			[EnableTransactionNotifications] = @EnableTransactionNotifications,
+			[EnableBusinessAnnouncements] = @EnableBusinessAnnouncements,
+			[EnableSystemAlerts] = @EnableSystemAlerts,
+			[EnableEmailNotifications] = @EnableEmailNotifications,
+			[EnableSMSNotifications] = @EnableSMSNotifications,
+			[MinimumAlertPriority] = @MinimumAlertPriority,
+			[UpdatedAt] = GETDATE(),
+			[UpdatedBy] = @UpdatedBy
+		WHERE [UserID] = @UserID
+		
+		RETURN @@ROWCOUNT
+	END
+GO
+
+-- Procedure to update real-time alert status
+print '' print '*** create procedure sp_update_real_time_alert_status'
+GO
+CREATE PROCEDURE [dbo].[sp_update_real_time_alert_status]
+	(
+		@NotificationID				[nvarchar](50),
+		@RealTimeAlertSent			[bit],
+		@RealTimeAlertSentAt		[datetime]
+	)
+AS
+	BEGIN
+		UPDATE [dbo].[Notification]
+		SET [RealTimeAlertSent] = @RealTimeAlertSent,
+			[RealTimeAlertSentAt] = @RealTimeAlertSentAt,
+			[UpdatedAt] = GETDATE()
+		WHERE [NotificationID] = @NotificationID
+		
+		RETURN @@ROWCOUNT
+	END
+GO
+
+-- Procedure to get notification statistics by user
+print '' print '*** create procedure sp_get_notification_statistics_by_user'
+GO
+CREATE PROCEDURE [dbo].[sp_get_notification_statistics_by_user]
+	(
+		@UserID [nvarchar](50)
+	)
+AS
+	BEGIN
+		SELECT 
+			[Type],
+			COUNT(*) AS Count
+		FROM [dbo].[Notification]
+		WHERE [UserID] = @UserID
+		GROUP BY [Type]
+		ORDER BY [Type]
+	END
+GO
+
+
+
+
+
+-- Procedure to create donation fulfillment notification
+print '' print '*** create procedure sp_create_donation_fulfillment_notification'
+GO
+CREATE PROCEDURE [dbo].[sp_create_donation_fulfillment_notification]
+	(
+		@DonationID [nvarchar](50)
+	)
+AS
+	BEGIN
+		DECLARE @NotificationID NVARCHAR(50)
+		DECLARE @UserID NVARCHAR(50)
+		DECLARE @DonationDescription NVARCHAR(500)
+		
+		-- Get user and donation information
+		SELECT 
+			@UserID = [UserID],
+			@DonationDescription = [DonationDescription]
+		FROM [dbo].[Donation]
+		WHERE [DonationID] = @DonationID
+		
+		IF @UserID IS NOT NULL
+		BEGIN
+			-- Generate notification ID
+			SET @NotificationID = 'NOT-FULF-' + CAST(NEWID() AS NVARCHAR(36))
+			
+			-- Insert fulfillment notification
+			INSERT INTO [dbo].[Notification] (
+				[NotificationID],
+				[UserID],
+				[Title],
+				[Message],
+				[Type],
+				[Priority],
+				[DonationID],
+				[IsRead],
+				[RealTimeAlertSent],
+				[CreatedAt],
+				[UpdatedAt]
+			)
+			VALUES (
+				@NotificationID,
+				@UserID,
+				'Donation Fulfilled',
+				'Your donation ' + ISNULL('"' + @DonationDescription + '"', 'items') + ' has been successfully fulfilled. Thank you for your contribution!',
+				0, -- TransactionUpdate
+				2, -- High
+				@DonationID,
+				0, -- IsRead
+				0, -- RealTimeAlertSent
+				GETDATE(),
+				GETDATE()
+			)
+			
+			SELECT @NotificationID AS NotificationID
+		END
+		ELSE
+		BEGIN
+			SELECT NULL AS NotificationID
+		END
+	END
+GO
+
 print '' print '*** Ending Yahya Halim Notification Center scripts'
+GO
+
+/*
+<Summary>
+Creator: 
+Created:
+03/31/2026
+
+Summary:
+	Creates a donation confirmation notification for the donor
+
+Last Updated By: 
+Last Updated: 
+What Was Changed: Initial Creation
+<Summary>
+*/
+print '' print '*** create procedure sp_insert_donation_confirmation_notification'
+GO
+CREATE PROCEDURE [dbo].[sp_insert_donation_confirmation_notification]
+	(
+		@DonationID NVARCHAR(50)
+	)
+AS
+	BEGIN
+		DECLARE @NotificationID NVARCHAR(50)
+		DECLARE @UserID NVARCHAR(50)
+		DECLARE @DonationDescription NVARCHAR(500)
+		DECLARE @OrganizationName NVARCHAR(200)
+		DECLARE @ProviderID NVARCHAR(50)
+		
+		-- Get user, donation and provider information
+		SELECT 
+			@UserID = [dbo].[Donation].[UserID],
+			@DonationDescription = [dbo].[Donation].[DonationDescription],
+			@ProviderID = [dbo].[Donation].[ProviderID]
+		FROM [dbo].[Donation]
+		WHERE [dbo].[Donation].[DonationID] = @DonationID
+		
+		-- Get organization name from provider
+		IF @ProviderID IS NOT NULL
+		BEGIN
+			SELECT @OrganizationName = [OrganizationName]
+			FROM [dbo].[ServiceProvider]
+			WHERE [ProviderID] = @ProviderID
+		END
+		
+		SET @OrganizationName = ISNULL(@OrganizationName, 'the organization')
+		
+		IF @UserID IS NOT NULL
+		BEGIN
+			SET @NotificationID = 'NOT-CONF-' + CAST(NEWID() AS NVARCHAR(36))
+			
+			INSERT INTO [dbo].[Notification] (
+				[NotificationID],
+				[UserID],
+				[Title],
+				[Message],
+				[Type],
+				[DonationID],
+				[CreatedAt],
+				[UpdatedAt]
+			)
+			VALUES (
+				@NotificationID,
+				@UserID,
+				'Donation Successfully Made',
+				'You have successfully made a donation to ' + @OrganizationName + '. Thank you for your generosity!',
+				'DonationConfirmation',
+				@DonationID,
+				GETDATE(),
+				GETDATE()
+			)
+			
+			SELECT @NotificationID AS NotificationID
+		END
+		ELSE
+		BEGIN
+			SELECT NULL AS NotificationID
+		END
+	END
 GO

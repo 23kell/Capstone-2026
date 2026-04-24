@@ -2,13 +2,22 @@
      <summary>
      Creator: Edward McKeown
      Created: 03/20/2026
-     Summary: XAML page for CRS-SYS-56 (View All Assigned Referrals).
-              Displays the logged-in user's referrals in a card list with
-              status badges, priority indicators, and a View Details link.
-              Teal #4A90A4 header, card-based layout matching the WPF suite.
+     Summary: XAML page for CRS-SYS-56 (View All Assigned Referrals). Displays the
+              logged-in user's referrals in a card list with status badges, priority
+              indicators, and a View Details link.
      Last Updated By: Edward McKeown
-     Last Updated: 03/20/2026
-     What Was Changed: Initial Creation.
+     Last Updated: 04/15/2026
+     What Was Changed: Fixed header row from Height=50 with Padding="15,0" to standard
+                       Height=50 Padding="15,10"; removed subtitle TextBlock from header;
+                       moved btnCreateNew out of the header into the footer alongside
+                       btnBack; collapsed 4-row layout (header / summary bar / content /
+                       footer) into standard 3-row layout (Header 50 / Content * /
+                       Footer 50) with txtResultCount moved inside the content Border
+                       above the card list; standardized content Border (BorderBrush=
+                       #CCCCCC BorderThickness=1 Margin=10,8,10,0 Padding=15) replacing
+                       bare Margin=8,5,8,0; standardized footer Background to #F8F8F8
+                       and aligned buttons to right per standard; set all footer buttons
+                       to Height=32; removed BorderThickness=0 from footer buttons.
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.ReferralListPage"
@@ -25,142 +34,138 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
-            <RowDefinition Height="30"/>
-            <RowDefinition />
-            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" Background="#4A90A4" Padding="15,0">
-            <Grid VerticalAlignment="Center">
-                <StackPanel>
-                    <TextBlock Text="My Assigned Referrals"
-                               FontSize="18" FontWeight="Bold" Foreground="White"/>
-                    <TextBlock Text="CRS-SYS-56 — referrals you have submitted"
-                               FontSize="11" Foreground="#D1ECF1" Margin="0,1,0,0"/>
-                </StackPanel>
-                <Button x:Name="btnCreateNew"
-                        Content="+ New Referral"
-                        HorizontalAlignment="Right"
-                        Width="120" Height="30"
-                        Background="#28A745" Foreground="White"
-                        FontWeight="Bold" BorderThickness="0"
-                        Click="btnCreateNew_Click"/>
-            </Grid>
-        </Border>
-
-        <!-- Summary bar -->
-        <Border Grid.Row="1" Background="#F8F9FA"
-                BorderBrush="#CCCCCC" BorderThickness="0,0,0,1"
-                Padding="15,5">
-            <TextBlock x:Name="txtResultCount"
-                       FontSize="12" Foreground="#555555"/>
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="My Assigned Referrals"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
         <!-- Content -->
-        <Border Grid.Row="2" Margin="8,5,8,0">
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
             <Grid>
-                <ScrollViewer x:Name="scrollResults"
-                              VerticalScrollBarVisibility="Auto">
-                    <ItemsControl x:Name="icReferrals" Margin="5">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <StackPanel Orientation="Vertical"/>
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border BorderBrush="#DDDDDD" BorderThickness="1.5"
-                                        CornerRadius="5" Margin="0,0,0,8"
-                                        Padding="13" Background="White"
-                                        MouseLeftButtonDown="ReferralCard_Click"
-                                        Cursor="Hand">
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Style.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Background" Value="#F0F8FF"/>
-                                                    <Setter Property="BorderBrush" Value="#4A90A4"/>
-                                                </Trigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition />
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0">
-                                            <TextBlock Text="{Binding Title, Mode=OneWay}"
-                                                       FontSize="14" FontWeight="Bold"
-                                                       Foreground="#2C3E50"
-                                                       Margin="0,0,0,3"/>
-                                            <TextBlock FontSize="12" Foreground="#555555"
-                                                       Margin="0,0,0,3">
-                                                <Run Text="Referred: "/>
-                                                <Run Text="{Binding ReferredFullName, Mode=OneWay}"
-                                                     FontWeight="Bold"/>
-                                            </TextBlock>
-                                            <TextBlock FontSize="11" Foreground="#888888">
-                                                <Run Text="Provider: "/>
-                                                <Run Text="{Binding ProviderID, Mode=OneWay}"/>
-                                                <Run Text="  •  ID: "/>
-                                                <Run Text="{Binding ReferralID, Mode=OneWay}"/>
-                                            </TextBlock>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1"
-                                                    HorizontalAlignment="Right"
-                                                    VerticalAlignment="Center">
-                                            <Border Background="{Binding StatusColor, Mode=OneWay}"
-                                                    CornerRadius="10" Padding="10,4"
-                                                    Margin="0,0,0,6">
-                                                <TextBlock Text="{Binding Status, Mode=OneWay}"
-                                                           Foreground="White"
-                                                           FontWeight="Bold" FontSize="10"/>
-                                            </Border>
-                                            <Border Background="{Binding PriorityColor, Mode=OneWay}"
-                                                    CornerRadius="3" Padding="8,3">
-                                                <TextBlock Text="{Binding Priority, Mode=OneWay}"
-                                                           Foreground="White"
-                                                           FontSize="10"/>
-                                            </Border>
-                                        </StackPanel>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-                <!-- No results state -->
-                <Border x:Name="bdrNoResults"
-                        Background="#FFF3CD" BorderBrush="#FFEEBA"
-                        BorderThickness="1.5" CornerRadius="5"
-                        Padding="25" Margin="40"
-                        Visibility="Collapsed" VerticalAlignment="Center">
-                    <StackPanel HorizontalAlignment="Center">
-                        <TextBlock Text="No Referrals Found"
-                                   FontSize="16" FontWeight="Bold"
-                                   Foreground="#856404"
-                                   HorizontalAlignment="Center"
-                                   Margin="0,0,0,8"/>
-                        <TextBlock Text="You have not submitted any referrals yet."
-                                   FontSize="12" Foreground="#856404"
-                                   HorizontalAlignment="Center"/>
-                    </StackPanel>
-                </Border>
+                <TextBlock x:Name="txtResultCount" Grid.Row="0"
+                           FontSize="12" Foreground="#555555"
+                           Margin="0,0,0,8"/>
+
+                <Grid Grid.Row="1">
+                    <ScrollViewer x:Name="scrollResults" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="icReferrals">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Vertical"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#DDDDDD" BorderThickness="1.5"
+                                            CornerRadius="5" Margin="0,0,0,8"
+                                            Padding="13" Background="#FFFFFF"
+                                            MouseLeftButtonDown="ReferralCard_Click"
+                                            Cursor="Hand">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#F0F8FF"/>
+                                                        <Setter Property="BorderBrush" Value="#4A90A4"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{Binding Title, Mode=OneWay}"
+                                                           FontSize="14" FontWeight="Bold"
+                                                           Foreground="#2C3E50" Margin="0,0,0,3"/>
+                                                <TextBlock FontSize="12" Foreground="#555555" Margin="0,0,0,3">
+                                                    <Run Text="Referred: "/>
+                                                    <Run Text="{Binding ReferredFullName, Mode=OneWay}" FontWeight="Bold"/>
+                                                </TextBlock>
+                                                <TextBlock FontSize="11" Foreground="#888888">
+                                                    <Run Text="Provider: "/>
+                                                    <Run Text="{Binding ProviderID, Mode=OneWay}"/>
+                                                    <Run Text="  •  ID: "/>
+                                                    <Run Text="{Binding ReferralID, Mode=OneWay}"/>
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1"
+                                                        HorizontalAlignment="Right"
+                                                        VerticalAlignment="Center">
+                                                <Border Background="{Binding StatusColor, Mode=OneWay}"
+                                                        CornerRadius="10" Padding="10,4" Margin="0,0,0,6">
+                                                    <TextBlock Text="{Binding Status, Mode=OneWay}"
+                                                               Foreground="White"
+                                                               FontWeight="Bold" FontSize="10"/>
+                                                </Border>
+                                                <Border Background="{Binding PriorityColor, Mode=OneWay}"
+                                                        CornerRadius="3" Padding="8,3">
+                                                    <TextBlock Text="{Binding Priority, Mode=OneWay}"
+                                                               Foreground="White" FontSize="10"/>
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- No results state -->
+                    <Border x:Name="bdrNoResults"
+                            Background="#FFF3CD" BorderBrush="#FFEEBA"
+                            BorderThickness="1.5" CornerRadius="5"
+                            Padding="25" Margin="40"
+                            Visibility="Collapsed" VerticalAlignment="Center">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="No Referrals Found"
+                                       FontSize="16" FontWeight="Bold"
+                                       Foreground="#856404"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,8"/>
+                            <TextBlock Text="You have not submitted any referrals yet."
+                                       FontSize="12" Foreground="#856404"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </Grid>
         </Border>
 
         <!-- Footer -->
-        <Border Grid.Row="3" Background="#F5F5F5"
+        <Border Grid.Row="2"
                 BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
-                Padding="15,6">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button x:Name="btnBack" Content="← Back"
-                        Width="100" Height="28"
-                        Background="#2C3E50" Foreground="White"
-                        FontWeight="Bold" BorderThickness="0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnCreateNew"
+                        Content="+ New Referral"
+                        MinWidth="120" Height="32" Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        FontWeight="Bold"
+                        Click="btnCreateNew_Click"/>
+                <Button x:Name="btnBack"
+                        Content="← Back"
+                        Width="90" Height="32"
+                        Style="{StaticResource BtnNeutral}"
+                        FontWeight="Bold"
                         Click="btnBack_Click"/>
             </StackPanel>
         </Border>

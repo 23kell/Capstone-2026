@@ -1,0 +1,241 @@
+﻿<!--
+    <summary>
+    Creator: Blake Blong
+    Created: 04/15/2026
+    Summary: This page allows users to view the details and comments on a post and add a comment
+    Last Updated By: Blake Blong
+    Last Updated: 04/15/2026
+    Changes: Initial Creation
+    </summary>
+-->
+    <Page x:Class="WpfPresentation.Pages.PostDetailsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" Loaded="PostDetailsPage_Loaded"
+      d:DesignHeight="650" d:DesignWidth="850"
+      Title="Post Details"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Post Details" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="10">
+
+                    <!-- Back Button -->
+                    <Button Content="← Back to Posts" 
+                            Width="140" Height="35" HorizontalAlignment="Left"
+                            Background="#6C757D" Foreground="White" 
+                            FontWeight="Bold" BorderThickness="0"
+                            Margin="0,0,0,15"
+                            Click="BackToList_Click"/>
+
+                    <!-- Post Card -->
+                    <Border BorderBrush="#4A90E2" BorderThickness="1" 
+                            CornerRadius="4" Margin="0,0,0,20" Padding="0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Post Body -->
+                            <StackPanel Grid.Row="0" Margin="20,15,20,15">
+                                <TextBlock x:Name="txtPostTitle" 
+                                           FontSize="22" FontWeight="Bold" 
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,0,6"/>
+                                <TextBlock x:Name="txtPostMeta" 
+                                           FontSize="12" Foreground="Gray" 
+                                           Margin="0,0,0,4"/>
+                                <TextBlock x:Name="txtPostUpdated" 
+                                           FontSize="11" Foreground="Gray" 
+                                           Margin="0,0,0,12"
+                                           Visibility="Collapsed"/>
+                                <TextBlock x:Name="txtPostContent" 
+                                           FontSize="14" TextWrapping="Wrap"
+                                           LineHeight="22"/>
+                            </StackPanel>
+
+                            <!-- Post Footer -->
+                            <Border Grid.Row="1" Background="#F8F8F8" 
+                                    Padding="20,10" 
+                                    BorderBrush="#EEEEEE" BorderThickness="0,1,0,0"
+                                    CornerRadius="0,0,4,4">
+                                <StackPanel Orientation="Horizontal" 
+                                            HorizontalAlignment="Right">
+                                    <Button x:Name="btnEditPost" Content="Edit" 
+                                            Width="70" Height="30" Margin="3,0"
+                                            Background="#6C757D" Foreground="White" 
+                                            FontWeight="Bold" FontSize="12"
+                                            BorderThickness="0"
+                                            Visibility="Collapsed"
+                                            Click="EditPost_Click"/>
+                                    <Button x:Name="btnDeletePost" Content="Delete" 
+                                            Width="70" Height="30" Margin="3,0"
+                                            Background="#DC3545" Foreground="White" 
+                                            FontWeight="Bold" FontSize="12"
+                                            BorderThickness="0"
+                                            Visibility="Collapsed"
+                                            Click="DeletePost_Click"/>
+                                    <Button x:Name="btnReportPost" Content="Report" 
+                                            Width="70" Height="30" Margin="3,0"
+                                            Background="#DC3545" Foreground="White" 
+                                            FontWeight="Bold" FontSize="12"
+                                            BorderThickness="0"
+                                            Visibility="Collapsed"
+                                            />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Comments Header -->
+                    <Grid Margin="0,0,0,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="txtCommentsHeader" Grid.Column="0"
+                                   FontSize="18" FontWeight="SemiBold" 
+                                   VerticalAlignment="Center"/>
+                        <Button x:Name="btnToggleComment" Grid.Column="1"
+                                Content="+ Add Comment"
+                                Width="130" Height="30"
+                                Background="#4A90A4" Foreground="White" 
+                                FontWeight="Bold" FontSize="12"
+                                BorderThickness="0"
+                                Click="ToggleCommentForm_Click"/>
+                    </Grid>
+                    <Separator Margin="0,0,0,15"/>
+
+                    <!-- Add Comment Form (hidden by default) -->
+                    <Border x:Name="pnlAddComment" 
+                            BorderBrush="#4A90E2" BorderThickness="1" 
+                            CornerRadius="4" Margin="0,0,0,15" Padding="15"
+                            Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="Write a Comment" 
+                                       FontSize="14" FontWeight="SemiBold" 
+                                       Margin="0,0,0,10"/>
+                            <TextBox x:Name="txtCommentContent" Height="100" 
+                                     Padding="5,3" FontSize="14"
+                                     TextWrapping="Wrap" AcceptsReturn="True"
+                                     VerticalScrollBarVisibility="Auto"/>
+                            <TextBlock x:Name="txtCommentError" Foreground="Red" 
+                                       FontSize="12" Margin="0,2,0,8"
+                                       Visibility="Collapsed"/>
+                            <StackPanel Orientation="Horizontal" 
+                                        HorizontalAlignment="Right" Margin="0,5,0,0">
+                                <Button Content="Cancel" Width="80" Height="30" 
+                                        Margin="0,0,8,0"
+                                        Background="#6C757D" Foreground="White" 
+                                        FontWeight="Bold" FontSize="12"
+                                        BorderThickness="0"
+                                        Click="ToggleCommentForm_Click"/>
+                                <Button Content="Submit Comment" Width="130" Height="30"
+                                        Background="#4A90A4" Foreground="White" 
+                                        FontWeight="Bold" FontSize="12"
+                                        BorderThickness="0"
+                                        Click="SubmitComment_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Comments List -->
+                    <ItemsControl x:Name="CommentList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#CCCCCC" BorderThickness="1" 
+                                        CornerRadius="4" Margin="0,0,0,10" Padding="0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Comment Body -->
+                                        <StackPanel Grid.Row="0" Margin="15,12,15,10">
+                                            <Grid Margin="0,0,0,6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" 
+                                                           Text="{Binding UserFullName}" 
+                                                           FontSize="13" FontWeight="SemiBold" 
+                                                           Foreground="Gray"/>
+                                                <TextBlock Grid.Column="1" 
+                                                           Text="{Binding CreatedAtDisplay}" 
+                                                           FontSize="11" Foreground="Gray"/>
+                                            </Grid>
+                                            <TextBlock Text="{Binding UpdatedAtDisplay}" 
+                                                       FontSize="11" Foreground="Gray" 
+                                                       Margin="0,0,0,6"
+                                                       Visibility="{Binding UpdatedAtVisibility}"/>
+                                            <TextBlock Text="{Binding Content}" 
+                                                       FontSize="13" TextWrapping="Wrap"
+                                                       LineHeight="20"/>
+                                        </StackPanel>
+
+                                        <!-- Comment Footer -->
+                                        <Border Grid.Row="1" Background="#F8F8F8" 
+                                                Padding="15,6" 
+                                                BorderBrush="#EEEEEE" 
+                                                BorderThickness="0,1,0,0"
+                                                CornerRadius="0,0,4,4">
+                                            <StackPanel Orientation="Horizontal" 
+                                                        HorizontalAlignment="Right">
+                                                <Button Content="Delete" 
+                                                        Width="60" Height="26" Margin="3,0"
+                                                        Background="#DC3545" Foreground="White" 
+                                                        FontWeight="Bold" FontSize="11"
+                                                        BorderThickness="0"
+                                                        Visibility="{Binding IsOwnerVisibility}"
+                                                        Click="DeleteComment_Click"/>
+                                                <Button Content="Report" 
+                                                        Width="60" Height="26" Margin="3,0"
+                                                        Background="#DC3545" Foreground="White" 
+                                                        FontWeight="Bold" FontSize="11"
+                                                        BorderThickness="0"
+                                                        Visibility="{Binding IsNotOwnerVisibility}"
+                                                        />
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- No Comments Message -->
+                    <TextBlock x:Name="txtNoComments" 
+                               Text="No comments yet. Be the first to comment!"
+                               FontSize="14" Foreground="Gray"
+                               HorizontalAlignment="Center" 
+                               Margin="0,20,0,20"
+                               Visibility="Collapsed"/>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

@@ -138,7 +138,7 @@ namespace WpfPresentation.Pages
                     cboContactMethod.SelectedIndex = 1;
                 }
 
-                    txtReferralTitle.Text = _referralToEdit.Title;
+                txtReferralTitle.Text = _referralToEdit.Title;
                 txtReferralDescription.Text = _referralToEdit.Description;
                 txtGivenName.Text = _referralToEdit.ReferredGivenName;
                 txtFamilyName.Text = _referralToEdit.ReferredFamilyName;
@@ -324,7 +324,8 @@ namespace WpfPresentation.Pages
 
             foreach (ServiceProvider provider in _providers)
             {
-                if (selected.Equals(provider.OrganizationName)){
+                if (selected.Equals(provider.OrganizationName))
+                {
                     id = provider.ProviderID;
                 }
             }
@@ -429,18 +430,18 @@ namespace WpfPresentation.Pages
                 txtReferralTitleError.Text = "Title cannot exceed 200 characters";
             }
 
-            if(txtReferralDescription.Text.Length > maxDescriptionLength)
+            if (txtReferralDescription.Text.Length > maxDescriptionLength)
             {
                 valid = false;
                 txtReferralDescriptionError.Text = "Description cannot exceed 1,000 characters";
             }
 
-            if(txtGivenName.Text.Trim().Length <= 0)
+            if (txtGivenName.Text.Trim().Length <= 0)
             {
                 valid = false;
                 txtGivenNameError.Text = "Given Name cannot be blank";
             }
-            else if(txtGivenName.Text.Length > maxNameLength)
+            else if (txtGivenName.Text.Length > maxNameLength)
             {
                 valid = false;
                 txtGivenNameError.Text = "Given Name cannot exceed 200 characters";

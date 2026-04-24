@@ -22,6 +22,7 @@ namespace WpfPresentation.Pages
     /// Last Updated By: Edward McKeown
     /// Last Updated: 02/09/2026
     /// What was Changed: AboutWindow Initial Creation.
+    
     /// </summary>
     public partial class AboutWindow : Window
     {

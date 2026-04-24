@@ -1,0 +1,81 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/08/2026
+    Summary:        Razor view for the CoordinatorGroup Index page (My Groups).
+                    Displays all coordinator groups owned by the logged-in user
+                    in a selection table with an Edit button on each row,
+                    mirroring the WPF EditCoordinatorGroupPage group picker.
+                    Also provides a Create New Group button linking to VT-74.
+    Last Updated By: Edward McKeown
+    Last Updated:   04/08/2026
+    What Was Changed: Fixed button spacing — moved Create New Group button
+                      to its own row below the title so it no longer overlaps
+                      the heading text.
+*@
+@model CommunityResourceWeb.Models.CoordinatorGroupIndexViewModel
+
+@{
+    ViewData["Title"] = "My Coordinator Groups";
+    ViewData["ActivePage"] = "CoordinatorGroup";
+}
+
+<div class="page-header mb-4">
+    <h2 class="page-title mb-1">My Coordinator Groups</h2>
+    <p class="text-muted mb-3">Select a group to edit, or create a new one.</p>
+    <a asp-controller="CoordinatorGroup" asp-action="Create"
+       class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Create New Group
+    </a>
+</div>
+
+@if (Model.Groups.Count == 0)
+{
+    <div class="alert alert-info d-flex align-items-center gap-2" role="alert">
+        <i class="bi bi-info-circle-fill"></i>
+        <span>
+            You have not created any coordinator groups yet.
+            <a asp-controller="CoordinatorGroup" asp-action="Create"
+               class="alert-link ms-1">Create your first group.</a>
+        </span>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-header fw-semibold">
+            <i class="bi bi-people-fill me-2"></i>
+            Your Groups (@Model.Groups.Count)
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width:110px;">Group ID</th>
+                        <th>Group Name</th>
+                        <th style="width:110px;" class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var group in Model.Groups)
+                    {
+                        <tr>
+                            <td class="text-muted" style="font-size:0.875rem;">
+                                @group.GroupID
+                            </td>
+                            <td class="fw-semibold">@group.GroupName</td>
+                            <td class="text-end">
+                                <a asp-controller="CoordinatorGroup"
+                                   asp-action="Edit"
+                                   asp-route-id="@group.GroupID"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil me-1"></i>Edit
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

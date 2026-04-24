@@ -304,7 +304,7 @@ namespace DataAccessFakes
                 Active = storageLocation.Active,
                 CurrentWeight = (decimal)(batch.Weight * batch.ItemCount),
                 PerishableItemTypeID = batch.PerishableItemTypeID,
-                ItemCount = batch.ItemCount,
+                ItemCount = (int)batch.ItemCount,
                 ExpirationDate = batch.ExpirationDate,
             };
 

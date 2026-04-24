@@ -3,124 +3,144 @@
 sqlcmd -S localhost -C -E -i communityDb.sql
 
 REM MohmedA DB Additions: Latest 2026-03-03
-sqlcmd -S localhost -E -i MohmedAhmed\LogIn_LogOut_db.sql
-sqlcmd -S localhost -E -i MohmedAhmed\Events_db.sql
-sqlcmd -S localhost -E -i MohmedAhmed\Shipment_db.sql
+sqlcmd -S localhost -C -E -i MohmedAhmed\LogIn_LogOut_db.sql
+sqlcmd -S localhost -C -E -i MohmedAhmed\Events_db.sql
+sqlcmd -S localhost -C -E -i MohmedAhmed\Shipment_db.sql
 
 REM Mouftaou Orou Dramani DB Additions: Latest 2026-02-18
-sqlcmd -S localhost -E -i MouftaouO_Database\CRS-SR-04_And_CRS-SR-03_Recipient_Request.sql
+sqlcmd -S localhost -C -E -i MouftaouO_Database\CRS-SR-04_And_CRS-SR-03_Recipient_Request.sql
 
 REM Edward M DB Additions: Latest 2026-02-6
-sqlcmd -S localhost -E -i EdwardMcKeown\service_provider_db.sql
+sqlcmd -S localhost -C -E -i EdwardMcKeown\service_provider_db.sql
 REM Edward M DB Additions: Latest 2026-02-16
-sqlcmd -S localhost -E -i EdwardMcKeown\walk_in_period_db.sql
+sqlcmd -S localhost -C -E -i EdwardMcKeown\walk_in_period_db.sql
 REM Edward M DB Additions: Latest 2026-03-20
-sqlcmd -S localhost -E -i EdwardMcKeown\referral_select_SPs.sql
-sqlcmd -S localhost -E -i EdwardMcKeown\role_select_all_SP.sql
-sqlcmd -S localhost -E -i EdwardMcKeown\announcement_subscription_db.sql
-sqlcmd -S localhost -E -i EdwardMcKeown\announcement_subscription_sample_data.sql
+sqlcmd -S localhost -C -E -i EdwardMcKeown\referral_select_SPs.sql
+sqlcmd -S localhost -C -E -i EdwardMcKeown\role_select_all_SP.sql
+sqlcmd -S localhost -C -E -i EdwardMcKeown\announcement_subscription_db.sql
+sqlcmd -S localhost -C -E -i EdwardMcKeown\announcement_subscription_sample_data.sql
 REM Edward M DB Additions: CRS-SYS-103 User Settings - Latest 2026-03-28
-sqlcmd -S localhost -E -i EdwardMcKeown\user_settings_db.sql
+sqlcmd -S localhost -C -E -i EdwardMcKeown\user_settings_db.sql
+REM Edward M DB Additions: CRS-SP-81 / CRS-SYS-104-106 Service Provider Application - Latest 2026-03-29
+sqlcmd -S localhost -C -E -i EdwardMcKeown\provider_application_db.sql
+REM Edward M DB Additions: CRS-SYS-110/111/112/113/116 - Latest 2026-03-29
+sqlcmd -S localhost -C -E -i EdwardMcKeown\must_have_db.sql
+REM Edward M DB Additions: UC-GRP-39, CRS-VT-74, and CRS-VT-75 - Latest 2026-04-05
+sqlcmd -S localhost -C -E -i EdwardMcKeown\donation_request_group_patch.sql
+REM Edward M DB Additions: UNION ALL across all four tables - Latest 2026-04-06
+sqlcmd -S localhost -C -E -i EdwardMcKeown\sp_select_all_active_featured_items.sql
 
 REM Hunter Jordan DB Additions: Latest 2026-01-23
-sqlcmd -S localhost -E -i HunterJordan/create_tables.sql
-sqlcmd -S localhost -E -i HunterJordan/add_values.sql
-sqlcmd -S localhost -E -i HunterJordan/create_procedures.sql
+sqlcmd -S localhost -C -E -i HunterJordan/create_tables.sql
+sqlcmd -S localhost -C -E -i HunterJordan/add_values.sql
+sqlcmd -S localhost -C -E -i HunterJordan/create_procedures.sql
 
 REM Gabe Dillon DB Additions: Latest 2026-02-6
-sqlcmd -S localhost -E -i GabrielDillon\GD_StoredProcedures.sql
+sqlcmd -S localhost -C -E -i GabrielDillon\GD_StoredProcedures.sql
 
 REM Emilia Keller DB Additions: Latest 2026-02-6
-sqlcmd -S localhost -E -i EmiliaKeller\EPK_Tables.sql
-sqlcmd -S localhost -E -i EmiliaKeller\EPK_Sample_Data.sql
-sqlcmd -S localhost -E -i EmiliaKeller\EPK_SP.sql
+sqlcmd -S localhost -C -E -i EmiliaKeller\EPK_Tables.sql
+sqlcmd -S localhost -C -E -i EmiliaKeller\EPK_Sample_Data.sql
+sqlcmd -S localhost -C -E -i EmiliaKeller\EPK_SP.sql
 
 REM Edward M DB Additions: Latest 2026-03-21: needed after Emilia's Tables
-sqlcmd -S localhost -E -i EdwardMcKeown\resource_update_db.sql
+sqlcmd -S localhost -C -E -i EdwardMcKeown\resource_update_db.sql
 
 REM Yahya Halim DB Additions: Latest 2026-02-6
-sqlcmd -S localhost -E -i YahyaHalim\Donation.sql
-sqlcmd -S localhost -E -i YahyaHalim\RestrictedUser.sql
-sqlcmd -S localhost -E -i YahyaHalim\NotificationCenter.sql
-sqlcmd -S localhost -E -i YahyaHalim\UpdateDonationHandoffType.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\Donation.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\RestrictedUser.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\NotificationCenter.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\UpdateDonationHandoffType.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\PauseRescheduleDonation.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\DonationReceipt.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\ViewRequestStatus.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\DonationDrive.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\DonationRequirements.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\AdminDonationDeactivation.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\DonationLineItemIDUpdate.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\CheckInDonation.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\DonationDropOffTime.sql
 
 REM Lawson DB Additions: Latest 2026-02-08
-sqlcmd -S localhost -E -i LawsonBrandenburg\LawsonTableBuildFiles.sql
-sqlcmd -S localhost -E -i LawsonBrandenburg\LawsonStoredProceduresBuildFile.sql
+sqlcmd -S localhost -C -E -i LawsonBrandenburg\LawsonTableBuildFiles.sql
+sqlcmd -S localhost -C -E -i LawsonBrandenburg\LawsonStoredProceduresBuildFile.sql
 
 REM Cameron Bredberg DB Additions: Latest 2026-02-26
-sqlcmd -S localhost -E -i CameronBredberg\course.sql
+sqlcmd -S localhost -C -E -i CameronBredberg\course.sql
 
 REM Robert DB Additions: Latest 2026-02-13
-sqlcmd -S localhost -E -i RobertBiggart\RBAnnouncementsCommunityDB.sql
+sqlcmd -S localhost -C -E -i RobertBiggart\RBAnnouncementsCommunityDB.sql
 
 REM Celeste B DB Additions: Latest 2026-02-06
-sqlcmd -S localhost -E -i CelesteBrammer\create_account_db.sql
+sqlcmd -S localhost -C -E -i CelesteBrammer\create_account_db.sql
 
 REM Blake Blong DB Additions: Latest 2026-02-05
 sqlcmd -S localhost -C -E -i BlakeBlong\vehicles.sql
+sqlcmd -S localhost -C -E -i BlakeBlong\posts.sql
+sqlcmd -S localhost -C -E -i BlakeBlong\post-category.sql
 
 REM Celeste B DB Additions: Latest 2026-02-11
-sqlcmd -S localhost -E -i CelesteBrammer\edit_account_db.sql
+sqlcmd -S localhost -C -E -i CelesteBrammer\edit_account_db.sql
 
 REM Nicole Shireman DB Additions: Latest 2026-02-20
-sqlcmd -S localhost -E -i NicoleShireman\acceptableDonationItems.sql
+sqlcmd -S localhost -C -E -i NicoleShireman\acceptableDonationItems.sql
 
 REM Ryan VandenBerg DB Additions: Latest 2026-02-11
-sqlcmd -S localhost -E -i RyanVandenBerg\sponsor.sql
-sqlcmd -S localhost -E -i RyanVandenBerg\appointmentslot.sql
+sqlcmd -S localhost -C -E -i RyanVandenBerg\sponsor.sql
+sqlcmd -S localhost -C -E -i RyanVandenBerg\appointmentslot.sql
 
 REM Cooper Wilson DB Additions: Latest 2026-02-13
-sqlcmd -S localhost -E -i CooperWilson\user_SP.sql
-sqlcmd -S localhost -E -i CooperWilson\meeting_SP.sql
-sqlcmd -S localhost -E -i CooperWilson\donation_request_SP.sql
-
-
+sqlcmd -S localhost -C -E -i CooperWilson\user_SP.sql
+sqlcmd -S localhost -C -E -i CooperWilson\meetingSP.sql
+REM Cooper Wilson DB Additions: Latest 2026-04-16 (UC-EPK-02)
+sqlcmd -S localhost -C -E -i CooperWilson\donation_request_SP.sql
 
 REM Luke Hackman DB Additions: Latest 2026-02-18
-sqlcmd -S localhost -E -i LukeH_Database\password_reset_token.sql
-
+sqlcmd -S localhost -C -E -i LukeH_Database\password_reset_token.sql
 
 REM Camren Munn DB Additions: Latest 2026-02-20
-sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql
-sqlcmd -S localhost -E -i CamrenMunn\Add-Edit-Delete-ShipToInfo.sql
-
-
+sqlcmd -S localhost -C -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql
+sqlcmd -S localhost -C -E -i CamrenMunn\Add-Edit-Delete-ShipToInfo.sql
 
 REM Asle Hagen DB Additions: Latest 2026-02-20
-sqlcmd -S localhost -E -i AsleHagen\ViewInventory.sql
+sqlcmd -S localhost -C -E -i AsleHagen\ViewInventory.sql
 
 REM Caspian Wilson DB Additions: Latest 2026-02-12
-sqlcmd -S localhost -E -i CaspianWilson\Perishable_Batch_DB.sql
-sqlcmd -S localhost -E -i CaspianWilson\Receiving_Record_DB.sql
+sqlcmd -S localhost -C -E -i CaspianWilson\Perishable_Batch_DB.sql
+sqlcmd -S localhost -C -E -i CaspianWilson\Receiving_Record_DB.sql
+
 
 REM Abe Kidane DB Additions: Latest 2026-02-16
-sqlcmd -S localhost -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql
-sqlcmd -S localhost -E -i AbeKidane\Notices.sql
-sqlcmd -S localhost -E -i AbeKidane\Image_Uploading.sql
+sqlcmd -S localhost -C -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql
+sqlcmd -S localhost -C -E -i AbeKidane\Notices.sql
+sqlcmd -S localhost -C -E -i AbeKidane\Image_Uploading.sql
 
 REM Ryan VandenBerg DB Additions: Latest 2026-04-13
-sqlcmd -S localhost -E -i RyanVandenBerg\sectionuser.sql
+sqlcmd -S localhost -C -E -i RyanVandenBerg\sectionuser.sql
+
+REM Cooper Wilson DB Additions: Latest 2026-04-16
+sqlcmd -S localhost -C -E -i CooperWilson\section_user_record.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-02-16
-sqlcmd -S localhost -E -i CelesteBrammer\view_accepted_donations.sql
+sqlcmd -S localhost -C -E -i CelesteBrammer\view_accepted_donations.sql
 
 REM Ethan Thompson DB Additions: Latest 2026-02-26
-sqlcmd -S localhost -E -i EthanThompson\UC-GRP-39.sql
+sqlcmd -S localhost -C -E -i EthanThompson\UC-GRP-39.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-02-16
-sqlcmd -S localhost -E -i CelesteBrammer\create_update_referral_record.sql
-
+sqlcmd -S localhost -C -E -i CelesteBrammer\create_update_referral_record.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-02-13
-sqlcmd -S localhost -E -i CelesteBrammer\view_and_retract_from_accepted_requests.sql
-
+sqlcmd -S localhost -C -E -i CelesteBrammer\view_and_retract_from_accepted_requests.sql
 
 REM Cameron Bredberg DB Additions: Latest 2026-03-22
-sqlcmd -S localhost -E -i CameronBredberg\insert_section_records.sql
+sqlcmd -S localhost -C -E -i CameronBredberg\insert_section_records.sql
 
 REM Celeste Brammer DB Additions: Latest 2026-04-08
-sqlcmd -S localhost -E -i CelesteBrammer\view_and_deactivate_section.sql
+sqlcmd -S localhost -C -E -i CelesteBrammer\view_and_deactivate_section.sql
+
+REM Edward M DB Additions: CRS-SYS-103 User Settings - Latest 2026-04-19
+sqlcmd -S localhost -C -E -i EdwardMcKeown\service_referral_case_db.sql
 
 echo .
 echo if no error messages appear, the db was created 

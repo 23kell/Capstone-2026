@@ -1,0 +1,105 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/29/2026
+    Summary:        Razor view for CRS-SYS-104 — View Pending Service Provider Applications
+                    and CRS-SYS-107 — Filter Service Provider Applications by status.
+                    Admin-only page. Shows all applications in a table with status filter tabs.
+                    Path: Views/Pages/ProviderApplication/Index.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   03/29/2026
+    What Was Changed: Added CRS-SYS-107 coverage note — status tab filtering was
+                      already implemented; formally documenting it as such.
+*@
+@model CommunityResourceWeb.Models.ProviderApplicationIndexViewModel
+
+@{
+    ViewData["Title"] = "Provider Applications";
+    ViewData["ActivePage"] = "ProviderApplications";
+}
+
+<div class="crs-page-header">
+    <h1 class="crs-page-title">Service Provider Applications</h1>
+    <p class="crs-page-subtitle">Review incoming applications from prospective service providers.</p>
+</div>
+
+<!-- Status Filter Tabs -->
+<ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+        <a class="nav-link @(Model.StatusFilter == "Pending" ? "active" : "")"
+           asp-action="Index" asp-route-status="Pending">
+            Pending
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.StatusFilter == "Approved" ? "active" : "")"
+           asp-action="Index" asp-route-status="Approved">
+            Approved
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.StatusFilter == "Denied" ? "active" : "")"
+           asp-action="Index" asp-route-status="Denied">
+            Denied
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.StatusFilter == "All" ? "active" : "")"
+           asp-action="Index" asp-route-status="All">
+            All
+        </a>
+    </li>
+</ul>
+
+@if (!Model.Applications.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>
+        No @Model.StatusFilter.ToLower() applications found.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Organization</th>
+                    <th>Contact</th>
+                    <th>Service Type</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var app in Model.Applications)
+                {
+                    <tr>
+                        <td class="text-muted small">@app.ApplicationID</td>
+                        <td class="fw-semibold">@app.OrganizationName</td>
+                        <td>
+                            <div>@app.ContactName</div>
+                            <div class="text-muted small">@app.Email</div>
+                        </td>
+                        <td>@app.ServiceType</td>
+                        <td>@app.City, @app.State</td>
+                        <td>
+                            <span class="@app.StatusBadgeClass">@app.Status</span>
+                        </td>
+                        <td class="small">@app.SubmittedDisplay</td>
+                        <td>
+                            <a asp-action="Detail" asp-route-id="@app.ApplicationID"
+                               class="btn btn-sm btn-outline-primary">
+                                Review
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <p class="text-muted small">Showing @Model.Applications.Count application(s).</p>
+}

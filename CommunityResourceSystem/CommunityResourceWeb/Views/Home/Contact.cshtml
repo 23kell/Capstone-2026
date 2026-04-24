@@ -14,6 +14,65 @@
 }
 
 <div class="page-header">
+    @* CRS-SYS-40 — quick path to Submit Support Ticket for signed-in users *@
+    @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Banned"))
+    {
+        <div class="content-card mb-4 border-start border-4"
+             style="border-color: var(--crs-primary) !important;">
+            <div class="d-flex align-items-start gap-3 flex-wrap">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-ticket-perforated"
+                       style="font-size:2.5rem; color: var(--crs-primary);"></i>
+                </div>
+                <div class="flex-grow-1" style="min-width: 240px;">
+                    <h2 class="h5 mb-1">Need technical support?</h2>
+                    <p class="text-muted mb-0">
+                        Submit a support ticket and our team will follow up with you.
+                        You can track the status of every ticket you've submitted on
+                        your <strong>My Tickets</strong> page.
+                    </p>
+                </div>
+                <div class="flex-shrink-0 d-flex flex-column gap-2"
+                     style="min-width: 200px;">
+                    <a asp-controller="MyTickets" asp-action="Create"
+                       class="btn btn-crs-primary">
+                        <i class="bi bi-plus-circle me-1"></i> Submit a Ticket
+                    </a>
+                    <a asp-controller="MyTickets" asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        <i class="bi bi-list-ul me-1"></i> View My Tickets
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+    else if (User.Identity?.IsAuthenticated != true)
+    {
+        <div class="content-card mb-4 border-start border-4"
+             style="border-color: var(--crs-primary) !important;">
+            <div class="d-flex align-items-start gap-3 flex-wrap">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-ticket-perforated"
+                       style="font-size:2.5rem; color: var(--crs-primary);"></i>
+                </div>
+                <div class="flex-grow-1" style="min-width: 240px;">
+                    <h2 class="h5 mb-1">Need technical support?</h2>
+                    <p class="text-muted mb-0">
+                        Sign in to submit a support ticket. Our team will follow up
+                        with you and you can track every ticket on your
+                        <strong>My Tickets</strong> page.
+                    </p>
+                </div>
+                <div class="flex-shrink-0">
+                    <a asp-controller="Account" asp-action="Login"
+                       class="btn btn-crs-primary">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Submit
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
     <div>
         <h1 class="page-title">
             <i class="bi bi-envelope-fill me-2"></i>Contact Us

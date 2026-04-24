@@ -127,6 +127,7 @@ GO
 CREATE TABLE [dbo].[DonationLine] (
     [DonationLineID]	[int] IDENTITY(100000,1) NOT NULL,
     [DonationID]		[nvarchar](50)			NOT NULL,
+    [ItemID]			[nvarchar](100)			NULL,
     [ItemQuantity]		[int]					NOT NULL DEFAULT 1,
     [LineDescription]	[nvarchar](500)			NULL,
     [Perishable]		[bit]					NOT NULL DEFAULT 0,
@@ -408,7 +409,54 @@ AS
 			   [dbo].[Donation].[Active],              -- Boolean at index 7 as expected by C# code
 			   [dbo].[Donation].[ProviderID],          -- String at index 8 as expected by C# code
 			   [dbo].[Donation].[Status],              -- String at index 9 as expected by C# code
-			   [dbo].[Donation].[HandoffType]          -- String at index 10 as expected by C# code
+			   [dbo].[Donation].[HandoffType],          -- String at index 10 as expected by C# code
+		   [dbo].[Donation].[Notes]                 -- Notes column at index 11 as expected by C# code
+		FROM [dbo].[Donation]
+		LEFT JOIN [dbo].[User] ON [dbo].[Donation].[UserID] = [dbo].[User].[UserID]
+		WHERE [dbo].[Donation].[DonationID] = @DonationID
+	END
+GO
+
+/*
+<Summary>
+Creator: Yahya Halim
+
+Created:
+03/08/2026
+
+Summary:
+	The select procedure for getting one Donation table record by its ID.
+	Fixes naming inconsistency between stored procedure and C# code.
+
+Last Updated By: Yahya Halim
+
+Last Updated:
+03/08/2026
+
+What Was Changed:
+	Initial Creation - Added missing stored procedure that C# accessor calls.
+<Summary>
+*/
+print '' print '*** create procedure sp_select_donation_by_donation_id'
+GO
+CREATE PROCEDURE [dbo].[sp_select_donation_by_donation_id]
+	(
+		@DonationID [nvarchar](50)
+	)
+AS
+	BEGIN
+		SELECT [dbo].[Donation].[DonationID],
+			   [dbo].[Donation].[UserID],
+			   ISNULL([dbo].[Donation].[Email], [dbo].[User].[Email]) AS Email,
+			   [dbo].[User].[GivenName],
+			   [dbo].[User].[FamilyName],
+			   [dbo].[Donation].[DonationDescription],
+			   [dbo].[Donation].[DonationDate],
+			   [dbo].[Donation].[Active],              -- Boolean at index 7 as expected by C# code
+			   [dbo].[Donation].[ProviderID],          -- String at index 8 as expected by C# code
+			   [dbo].[Donation].[Status],              -- String at index 9 as expected by C# code
+			   [dbo].[Donation].[HandoffType],          -- String at index 10 as expected by C# code
+			   [dbo].[Donation].[Notes]                 -- Notes column at index 11 as expected by C# code
 		FROM [dbo].[Donation]
 		LEFT JOIN [dbo].[User] ON [dbo].[Donation].[UserID] = [dbo].[User].[UserID]
 		WHERE [dbo].[Donation].[DonationID] = @DonationID
@@ -449,7 +497,8 @@ AS
 			   [dbo].[Donation].[Active],              -- Boolean at index 7 as expected by C# code
 			   [dbo].[Donation].[ProviderID],          -- String at index 8 as expected by C# code
 			   [dbo].[Donation].[Status],              -- String at index 9 as expected by C# code
-			   [dbo].[Donation].[HandoffType]          -- String at index 10 as expected by C# code
+			   [dbo].[Donation].[HandoffType],          -- String at index 10 as expected by C# code
+		   [dbo].[Donation].[Notes]                 -- Notes column at index 11 as expected by C# code
 		FROM [dbo].[Donation]
 		LEFT JOIN [dbo].[User] ON [dbo].[Donation].[UserID] = [dbo].[User].[UserID]
 		ORDER BY [dbo].[Donation].[DonationDate] DESC
@@ -475,9 +524,9 @@ What Was Changed:
 	Initial Creation
 <Summary>
 */
-print '' print '*** create procedure sp_select_donations_by_user'
+print '' print '*** create procedure sp_select_donations_by_user_id'
 GO
-CREATE PROCEDURE [dbo].[sp_select_donations_by_user]
+CREATE PROCEDURE [dbo].[sp_select_donations_by_user_id]
 	(
 		@UserID [nvarchar](50)
 	)
@@ -493,10 +542,60 @@ AS
 			   [dbo].[Donation].[Active],              -- Boolean at index 7 as expected by C# code
 			   [dbo].[Donation].[ProviderID],          -- String at index 8 as expected by C# code
 			   [dbo].[Donation].[Status],              -- String at index 9 as expected by C# code
-			   [dbo].[Donation].[HandoffType]          -- String at index 10 as expected by C# code
+			   [dbo].[Donation].[HandoffType],          -- String at index 10 as expected by C# code
+			   [dbo].[Donation].[Notes]                 -- Notes column at index 11 as expected by C# code
 		FROM [dbo].[Donation]
 		LEFT JOIN [dbo].[User] ON [dbo].[Donation].[UserID] = [dbo].[User].[UserID]
 		WHERE [dbo].[Donation].[UserID] = @UserID
+		ORDER BY [dbo].[Donation].[DonationDate] DESC
+	END
+GO
+
+/*
+<Summary>
+Creator: Yahya Halim
+
+Created:
+03/08/2026
+
+Summary:
+	The select procedure for getting Donation table records by User ID and Email.
+	Fixes naming inconsistency between stored procedure and C# code.
+
+Last Updated By: Yahya Halim
+
+Last Updated:
+03/08/2026
+
+What Was Changed:
+	Initial Creation - Added missing stored procedure that C# accessor calls.
+<Summary>
+*/
+print '' print '*** create procedure sp_select_donations_by_user_id_email'
+GO
+CREATE PROCEDURE [dbo].[sp_select_donations_by_user_id_email]
+	(
+		@UserID [nvarchar](50),
+		@Email [nvarchar](50)
+	)
+AS
+	BEGIN
+		SELECT [dbo].[Donation].[DonationID],
+			   [dbo].[Donation].[UserID],
+			   ISNULL([dbo].[Donation].[Email], [dbo].[User].[Email]) AS Email,
+			   [dbo].[User].[GivenName],
+			   [dbo].[User].[FamilyName],
+			   [dbo].[Donation].[DonationDescription],
+			   [dbo].[Donation].[DonationDate],
+			   [dbo].[Donation].[Active],              -- Boolean at index 7 as expected by C# code
+			   [dbo].[Donation].[ProviderID],          -- String at index 8 as expected by C# code
+			   [dbo].[Donation].[Status],              -- String at index 9 as expected by C# code
+			   [dbo].[Donation].[HandoffType],          -- String at index 10 as expected by C# code
+			   [dbo].[Donation].[Notes]                 -- Notes column at index 11 as expected by C# code
+		FROM [dbo].[Donation]
+		LEFT JOIN [dbo].[User] ON [dbo].[Donation].[UserID] = [dbo].[User].[UserID]
+		WHERE [dbo].[Donation].[UserID] = @UserID
+		  AND (([dbo].[Donation].[Email] = @Email) OR ([dbo].[User].[Email] = @Email))
 		ORDER BY [dbo].[Donation].[DonationDate] DESC
 	END
 GO
@@ -538,7 +637,8 @@ AS
 			   [dbo].[Donation].[Active],              -- Boolean at index 7 as expected by C# code
 			   [dbo].[Donation].[ProviderID],          -- String at index 8 as expected by C# code
 			   [dbo].[Donation].[Status],              -- String at index 9 as expected by C# code
-			   [dbo].[Donation].[HandoffType]          -- String at index 10 as expected by C# code
+			   [dbo].[Donation].[HandoffType],          -- String at index 10 as expected by C# code
+		   [dbo].[Donation].[Notes]                 -- Notes column at index 11 as expected by C# code
 		FROM [dbo].[Donation]
 		LEFT JOIN [dbo].[User] ON [dbo].[Donation].[UserID] = [dbo].[User].[UserID]
 		WHERE [dbo].[Donation].[Status] = @Status
@@ -583,7 +683,8 @@ AS
 			   [dbo].[Donation].[Active],              -- Boolean at index 7 as expected by C# code
 			   [dbo].[Donation].[ProviderID],          -- String at index 8 as expected by C# code
 			   [dbo].[Donation].[Status],              -- String at index 9 as expected by C# code
-			   [dbo].[Donation].[HandoffType]          -- String at index 10 as expected by C# code
+			   [dbo].[Donation].[HandoffType],          -- String at index 10 as expected by C# code
+		   [dbo].[Donation].[Notes]                 -- Notes column at index 11 as expected by C# code
 		FROM [dbo].[Donation]
 		LEFT JOIN [dbo].[User] ON [dbo].[Donation].[UserID] = [dbo].[User].[UserID]
 		WHERE [dbo].[Donation].[HandoffType] = @HandoffType
@@ -832,6 +933,50 @@ GO
 Creator: Yahya Halim
 
 Created:
+03/08/2026
+
+Summary:
+	The select procedure for getting DonationLine records by Donation ID.
+	Fixes naming inconsistency between stored procedure and C# code.
+
+Last Updated By: Yahya Halim
+
+Last Updated:
+03/08/2026
+
+What Was Changed:
+	Initial Creation - Added missing stored procedure that C# accessor calls.
+<Summary>
+*/
+print '' print '*** create procedure sp_select_donation_lines_by_donation_id'
+GO
+CREATE PROCEDURE [dbo].[sp_select_donation_lines_by_donation_id]
+	(
+		@DonationID [nvarchar](50)
+	)
+AS
+	BEGIN
+		SELECT [DonationLineID],
+			   [DonationID],
+			   [ItemQuantity],
+			   [LineDescription],
+			   [Perishable],
+			   [Active],
+			   [CreatedAt],
+			   [UpdatedAt],
+			   [Notes]
+		FROM [dbo].[DonationLine]
+		WHERE [DonationID] = @DonationID
+		  AND [Active] = 1
+		ORDER BY [CreatedAt] DESC
+	END
+GO
+
+/*
+<Summary>
+Creator: Yahya Halim
+
+Created:
 02/21/2026
 
 Summary:
@@ -1019,7 +1164,8 @@ AS
 			   [dbo].[Donation].[Active],              -- Boolean at index 7 as expected by C# code
 			   [dbo].[Donation].[ProviderID],          -- String at index 8 as expected by C# code
 			   [dbo].[Donation].[Status],              -- String at index 9 as expected by C# code
-			   [dbo].[Donation].[HandoffType]          -- String at index 10 as expected by C# code
+			   [dbo].[Donation].[HandoffType],          -- String at index 10 as expected by C# code
+		   [dbo].[Donation].[Notes]                 -- Notes column at index 11 as expected by C# code
 		FROM [dbo].[Donation]
 		LEFT JOIN [dbo].[User] ON [dbo].[Donation].[UserID] = [dbo].[User].[UserID]
 		WHERE [dbo].[Donation].[UserID] = @UserID

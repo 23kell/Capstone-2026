@@ -25,6 +25,13 @@ namespace LogicLayerTests
     /// Last updated by: Celeste Brammer
     /// Last updated: 04/13/2026
     /// Changes: Removed IsValidStreetAddress tests due to the method's removal
+    /// Last updated by: Cooper Wilson
+    /// Last updated: 04/17/2026
+    /// Changes: Added tests for deactivating a user
+    /// Last updated by: Cameron Bredberg
+    /// Last updated: 04/23/2026
+    /// Changes: Changed TestHashSha256ThrowsNull null argument to null reference because 
+    ///         updated the manager class to check for null input
     /// </summary>
     [TestClass]
     public sealed class UserManagerTests
@@ -78,13 +85,14 @@ namespace LogicLayerTests
         /// Created: 01/29/2026
         /// Summary: This method verifies that HashSha256 throws an ArgumentNullException
         ///          when the input password is null.
-        /// Last updated by:
-        /// Last updated: 
-        /// Changes: TestHashSha256ThrowsNullArgumentExceptionForMissingInput Initial Creation.
+        /// Last updated by: Cameron Bredberg
+        /// Last updated: 04/23/2026
+        /// Changes: Changed null argument to null reference because 
+        ///         updated the manager class to check for null input
         /// </summary>
         [TestMethod]
-        [ExpectedException(typeof(ArgumentNullException))]
-        public void TestHashSha256ThrowsNullArgumentExceptionForMissingInput()
+        [ExpectedException(typeof(NullReferenceException))]
+        public void TestHashSha256ThrowsNullReferenceExceptionForMissingInput()
         {
             // arrange
             const string password = null;
@@ -828,6 +836,36 @@ namespace LogicLayerTests
             // Act
             _manager.ResetPassword(userId, oldPassword, newPassword);
             // Assert
+        }
+
+        [TestMethod]
+        public void TestDeactivateUserSucceedsWithValidInput()
+        {
+            // Arrange
+            string userEmail = "testuser1@CommunityResource.com";
+            bool expectedResult = true;
+            bool actualResult = false;
+
+            // Act
+            actualResult = _manager.DeactivateUserByEmail(userEmail);
+
+            // Assert
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+
+        [TestMethod]
+        public void TestDeactivateUserFailsWithInvalidInput()
+        {
+            // Arrange
+            string userEmail = "nonExistent@CommunityResource.com";
+            bool expectedResult = false;
+            bool actualResult = true;
+
+            // Act
+            actualResult = _manager.DeactivateUserByEmail(userEmail);
+
+            // Assert
+            Assert.AreEqual(expectedResult, actualResult);
         }
     }
 }

@@ -7,7 +7,7 @@ using DataDomain;
 using DataAccessInterfaces;
 using Microsoft.IdentityModel.Tokens;
 
-namespace DataAccessFakes 
+namespace DataAccessFakes
 {
     /// <summary>
     /// Creator: Blake Blong
@@ -21,7 +21,7 @@ namespace DataAccessFakes
     /// </summary>
     public class VehicleAccessorFake : IVehicleAccessor
     {
-        List<Vehicle> _vehicles  = new List<Vehicle>();
+        List<Vehicle> _vehicles = new List<Vehicle>();
 
         public VehicleAccessorFake()
         {
@@ -191,7 +191,7 @@ namespace DataAccessFakes
                 if (vehicle.UserID == userId
                     && vehicle.Active)
                 {
-                vehicles.Add(vehicle); 
+                    vehicles.Add(vehicle);
                 }
             }
             if (vehicles.IsNullOrEmpty())
@@ -231,5 +231,34 @@ namespace DataAccessFakes
             return vehicles;
         }
 
+        /// <summary>
+        /// Creator: Blake Blong
+        /// Created: 01/29/2026
+        /// Summary: Loops through the list of fake Vehicles and
+        ///          checks for a matching VehicleID. 
+        ///          If found, returns the vehicle.
+        ///          
+        /// Last Updated By: N/A
+        /// Last Updated: 
+        /// Changes: 
+        /// </summary>
+        public Vehicle SelectVehicleByID(int id)
+        {
+            Vehicle foundVehicle = null;
+
+            foreach (Vehicle v in _vehicles)
+            {
+                if (v.VehicleID == id)
+                {
+                    foundVehicle = v;
+                }
+            }
+            if (foundVehicle == null)
+            {
+                throw new ArgumentException("Vehicle not found!");
+            }
+            return foundVehicle;
+        }
     }
 }
+

@@ -10,6 +10,7 @@ namespace DataAccessInterfaces
     /// Last Updated By: 
     /// Last Updated: 
     /// What Was Changed: Initial Creation
+    
     /// </summary>
     public interface IRestrictedUserAccessor
     {
@@ -20,7 +21,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="restrictedUser">The restricted user object to insert</param>
         /// <returns>The ID of the newly inserted restriction record</returns>
         int InsertRestrictedUser(RestrictedUser restrictedUser);
@@ -32,7 +34,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="restrictedUserID">The ID of the restriction to retrieve</param>
         /// <returns>The restricted user object with details, or null if not found</returns>
         RestrictedUser? SelectRestrictedUserByID(int restrictedUserID);
@@ -44,7 +47,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to retrieve restrictions for</param>
         /// <returns>A list of all restrictions for the specified user</returns>
         List<RestrictedUser> SelectRestrictedUsersByUserID(string userID);
@@ -56,7 +60,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="oldRestrictedUser">The original restricted user object before changes</param>
         /// <param name="newRestrictedUser">The updated restricted user object with new information</param>
         /// <returns>The number of rows affected by the update operation</returns>
@@ -69,7 +74,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="restrictedUserID">The ID of the restriction to delete/deactivate</param>
         /// <returns>The number of rows affected by the delete operation</returns>
         int DeleteRestrictedUser(int restrictedUserID);
@@ -81,7 +87,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to retrieve active restrictions for</param>
         /// <returns>A list of active restrictions for the specified user</returns>
         List<RestrictedUser> SelectActiveRestrictions(string userID);
@@ -93,7 +100,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The ID of the user to check</param>
         /// <returns>The count of active restrictions for the user (0 if none)</returns>
         int CheckUserRestricted(string userID);
@@ -105,7 +113,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <returns>A list of all restrictions in the database</returns>
         List<RestrictedUser> SelectAllRestrictions();
 
@@ -116,7 +125,8 @@ namespace DataAccessInterfaces
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <returns>A list of all active restrictions in the database</returns>
         List<RestrictedUser> SelectActiveRestrictions();
 
@@ -124,7 +134,8 @@ namespace DataAccessInterfaces
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Selects all active users for ban management dropdown.
-        /// </summary>
+        
+    /// </summary>
         /// <returns>List of active users</returns>
         List<User> SelectUsersForBan();
     }

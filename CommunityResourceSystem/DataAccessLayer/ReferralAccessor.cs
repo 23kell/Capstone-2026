@@ -184,6 +184,45 @@ namespace DataAccessLayer
             return referrals;
         }
 
+        /// <summary>
+        /// Creator:    Edward McKeown
+        /// Created:    04/19/2026
+        /// Summary:    Retrieves every referral in the database, newest first.
+        ///             Calls sp_select_all_referrals. Used by the "Source
+        ///             Referral" linking dropdown on the Create Case form
+        ///             (CRS-SYS-55). Status-based filtering is applied
+        ///             client-side in the presentation layer so one call
+        ///             covers the All / Active / Submitted filter views.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public List<Referral> SelectAllReferrals()
+        {
+            var referrals = new List<Referral>();
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_all_referrals";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                    while (reader.Read())
+                        referrals.Add(MapReferralFromReader(reader));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return referrals;
+        }
+
         // ── Private helper ────────────────────────────────────────────────────
 
         /// <summary>

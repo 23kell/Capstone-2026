@@ -1,0 +1,297 @@
+﻿@* ============================================================================
+   Creator:        Celeste Brammer
+   Created:        04/17/2026
+   Summary:        Page for editing a referral, based on the pre-existing
+                   Create page by Edward
+   Last Updated By: Celeste Brammer
+   Last Updated:    04/17/2026
+   What Was Changed: Initial Creation.
+   ============================================================================ *@
+
+@model CommunityResourceWeb.Models.ReferralCreateViewModel
+@{
+    ViewData["Title"] = "Create Referral";
+    ViewData["ActivePage"] = "Referral";
+    int referralId = (int)ViewBag.ReferralID;
+}
+
+<style>
+    .ref-header {
+        background: #4A90A4;
+        color: #fff;
+        padding: 1rem 1.25rem 0.85rem;
+        border-radius: 6px;
+        margin-bottom: 1.25rem;
+    }
+
+        .ref-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 2px;
+        }
+
+        .ref-header small {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+    .section-card {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 1rem 1.1rem;
+        margin-bottom: 1rem;
+        background: #fff;
+    }
+
+        .section-card h5 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #4A90A4;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+    .form-label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #2C3E50;
+    }
+
+    .required-star {
+        color: #C0392B;
+        margin-left: 2px;
+    }
+
+    .field-hint {
+        font-size: 0.75rem;
+        color: #888;
+        margin-top: 2px;
+    }
+
+    .considerations-card {
+        background: #f0fbf3;
+        border-color: #c3e6cb;
+    }
+
+        .considerations-card h5 {
+            color: #155724;
+        }
+
+    .checkbox-group {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+        padding: 0.5rem 0;
+    }
+
+        .checkbox-group .form-check {
+            min-width: 160px;
+        }
+
+        .checkbox-group .form-check-label {
+            font-size: 0.875rem;
+        }
+</style>
+
+@* ── Page Header ──────────────────────────────────────────────────────────── *@
+<div class="ref-header">
+    <h2><i class="bi bi-person-lines-fill me-2"></i>Update Referral</h2>
+    <small>Complete all required fields to update a client referral</small>
+</div>
+
+@* ── Validation Summary ───────────────────────────────────────────────────── *@
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        <strong>Please correct the errors below before submitting.</strong>
+        <ul class="mb-0 mt-1">
+            @foreach (var error in ViewData.ModelState.Values
+                    .SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<form asp-action="Edit" asp-controller="Referral" method="post" asp-route-id="@referralId">
+    @Html.AntiForgeryToken()
+
+    @* ── Section 1: Basic Information ──────────────────────────────────────── *@
+    <div class="section-card">
+        <h5><i class="bi bi-info-circle me-2"></i>Basic Information</h5>
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label asp-for="ProviderID" class="form-label">
+                    Service Provider<span class="required-star">*</span>
+                </label>
+                <select asp-for="ProviderID" class="form-select">
+                    <option value="">-- Please Select a Provider --</option>
+                    @foreach (var p in Model.Providers)
+                    {
+                        <option value="@p.ProviderID"
+                                selected="@(p.ProviderID == Model.ProviderID
+                                                                                                                                    ? "selected" : null)">
+                        @p.OrganizationName
+                        (@p.City, @p.State)
+                    </option>
+                                        }
+                </select>
+                <span asp-validation-for="ProviderID"
+                      class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Priority" class="form-label">
+                    Priority Level<span class="required-star">*</span>
+                </label>
+                <select asp-for="Priority" class="form-select">
+                    <option value="Low">Low</option>
+                    <option value="Normal" selected>Normal</option>
+                    <option value="Urgent">Urgent</option>
+                </select>
+                <span asp-validation-for="Priority"
+                      class="text-danger small"></span>
+            </div>
+        </div>
+    </div>
+
+    @* ── Section 2: Referral Details ───────────────────────────────────────── *@
+    <div class="section-card">
+        <h5><i class="bi bi-file-text me-2"></i>Referral Details</h5>
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">
+                Request Title<span class="required-star">*</span>
+            </label>
+            <input asp-for="Title" class="form-control"
+                   placeholder="Brief summary of the referral request" />
+            <span asp-validation-for="Title" class="text-danger small"></span>
+        </div>
+        <div class="mb-1">
+            <label asp-for="Description" class="form-label">
+                Request Description
+            </label>
+            <textarea asp-for="Description" class="form-control" rows="4"
+                      placeholder="Additional details about the client's needs…"></textarea>
+            <span asp-validation-for="Description"
+                  class="text-danger small"></span>
+            <div class="field-hint">Optional — maximum 1,000 characters</div>
+        </div>
+    </div>
+
+    @* ── Section 3: Contact Information ────────────────────────────────────── *@
+    <div class="section-card">
+        <h5><i class="bi bi-person me-2"></i>Contact Information</h5>
+        <p class="text-muted mb-3" style="font-size:.85rem;">
+            The following information is about the person being referred.
+        </p>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="ReferredGivenName" class="form-label">
+                    Given Name<span class="required-star">*</span>
+                </label>
+                <input asp-for="ReferredGivenName" class="form-control"
+                       placeholder="First name" />
+                <span asp-validation-for="ReferredGivenName"
+                      class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ReferredFamilyName" class="form-label">
+                    Family Name<span class="required-star">*</span>
+                </label>
+                <input asp-for="ReferredFamilyName" class="form-control"
+                       placeholder="Last name" />
+                <span asp-validation-for="ReferredFamilyName"
+                      class="text-danger small"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PreferredContactMethod" class="form-label">
+                Preferred Contact Method
+            </label>
+            <select asp-for="PreferredContactMethod" class="form-select">
+                <option value="">No Preference</option>
+                <option value="email">Email</option>
+                <option value="phone">Phone</option>
+            </select>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-5">
+                <label asp-for="ReferredEmail" class="form-label">
+                    Email Address
+                </label>
+                <input asp-for="ReferredEmail" class="form-control"
+                       type="email" placeholder="email@example.com" />
+                <span asp-validation-for="ReferredEmail"
+                      class="text-danger small"></span>
+            </div>
+            <div class="col-md-2 d-flex align-items-center justify-content-center">
+                <span class="text-muted" style="font-size:.85rem;">and / or</span>
+            </div>
+            <div class="col-md-5">
+                <label asp-for="ReferredPhone" class="form-label">
+                    Phone Number
+                </label>
+                <input asp-for="ReferredPhone" class="form-control"
+                       type="tel" placeholder="(555) 555-5555" />
+                <span asp-validation-for="ReferredPhone"
+                      class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="field-hint mt-2">
+            At least one contact method (email or phone) is required.
+        </div>
+    </div>
+
+    @* ── Section 4: Special Considerations ─────────────────────────────────── *@
+    <div class="section-card considerations-card">
+        <h5><i class="bi bi-check-circle me-2"></i>Special Considerations</h5>
+
+        <div class="checkbox-group mb-3">
+            <div class="form-check">
+                <input asp-for="IsVeteran" class="form-check-input" type="checkbox" />
+                <label asp-for="IsVeteran" class="form-check-label">
+                    <i class="bi bi-shield-fill me-1 text-muted"></i> Veteran
+                </label>
+            </div>
+            <div class="form-check">
+                <input asp-for="IsSenior" class="form-check-input" type="checkbox" />
+                <label asp-for="IsSenior" class="form-check-label">
+                    <i class="bi bi-person-fill me-1 text-muted"></i> Senior Citizen (65+)
+                </label>
+            </div>
+            <div class="form-check">
+                <input asp-for="HasDisability" class="form-check-input" type="checkbox" />
+                <label asp-for="HasDisability" class="form-check-label">
+                    <i class="bi bi-heart-fill me-1 text-muted"></i> Person with Disability
+                </label>
+            </div>
+        </div>
+
+        <div>
+            <label asp-for="Considerations" class="form-label">
+                Additional Notes
+            </label>
+            <textarea asp-for="Considerations" class="form-control" rows="3"
+                      placeholder="Any other relevant information…"></textarea>
+            <span asp-validation-for="Considerations"
+                  class="text-danger small"></span>
+            <div class="field-hint">Optional — maximum 1,000 characters</div>
+        </div>
+    </div>
+
+    @* ── Action Buttons ───────────────────────────────────────────────────── *@
+    <div class="d-flex justify-content-center gap-3 mt-3 mb-3">
+        <button type="submit" class="btn btn-crs-primary px-5">
+            <i class="bi bi-send me-2"></i>Save Changes
+        </button>
+        <a asp-controller="Referral" asp-action="Detail" asp-route-id="@referralId"
+           class="btn btn-danger px-5">
+            <i class="bi bi-x-circle me-2"></i>Cancel
+        </a>
+    </div>
+</form>

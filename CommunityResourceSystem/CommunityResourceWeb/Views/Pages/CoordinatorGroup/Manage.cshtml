@@ -1,0 +1,124 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/08/2026
+    Summary:        Razor view for CRS-VT-76 (Deactivate Coordinator Group).
+                    Admin-only page showing ALL coordinator groups across all
+                    users (active and inactive). Active groups show a Deactivate
+                    button; inactive groups show a Reactivate button.
+                    Active groups are listed first.
+    Last Updated By: Edward McKeown
+    Last Updated:   04/08/2026
+    What Was Changed: Initial Creation
+*@
+@model CommunityResourceWeb.Models.CoordinatorGroupManageViewModel
+
+@{
+    ViewData["Title"] = "Manage Coordinator Groups";
+    ViewData["ActivePage"] = "Admin";
+}
+
+<div class="page-header mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="page-title mb-1">Manage Coordinator Groups</h2>
+            <p class="text-muted mb-0">
+                Deactivate or reactivate coordinator groups across all users.
+                Active groups appear first.
+            </p>
+        </div>
+        <a asp-controller="Admin" asp-action="Index"
+           class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Admin Panel
+        </a>
+    </div>
+</div>
+
+@if (Model.Groups.Count == 0)
+{
+    <div class="alert alert-info" role="alert">
+        <i class="bi bi-info-circle-fill me-2"></i>
+        No coordinator groups exist in the system yet.
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-header fw-semibold">
+            <i class="bi bi-people-fill me-2"></i>
+            All Groups (@Model.Groups.Count total —
+            @Model.Groups.Count(g => g.IsActive) active,
+            @Model.Groups.Count(g => !g.IsActive) inactive)
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width:110px;">Group ID</th>
+                        <th>Group Name</th>
+                        <th style="width:140px;">Owner (User ID)</th>
+                        <th style="width:100px;" class="text-center">Status</th>
+                        <th style="width:140px;" class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var group in Model.Groups)
+                    {
+                        <tr class="@(!group.IsActive ? "table-secondary" : "")">
+                            <td class="text-muted" style="font-size:0.875rem;">
+                                @group.GroupID
+                            </td>
+                            <td class="fw-semibold @(!group.IsActive ? "text-muted" : "")">
+                                @group.GroupName
+                            </td>
+                            <td class="text-muted" style="font-size:0.8rem; font-family:monospace;">
+                                @group.UserID
+                            </td>
+                            <td class="text-center">
+                                @if (group.IsActive)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactive</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                @if (group.IsActive)
+                                {
+                                    <form asp-controller="CoordinatorGroup"
+                                          asp-action="Deactivate"
+                                          asp-route-id="@group.GroupID"
+                                          method="post"
+                                          style="display:inline;"
+                                          onsubmit="return confirm('Deactivate group \'@group.GroupName\'? Volunteers in this group will no longer see it.');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-slash-circle me-1"></i>Deactivate
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-controller="CoordinatorGroup"
+                                          asp-action="Reactivate"
+                                          asp-route-id="@group.GroupID"
+                                          method="post"
+                                          style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-success">
+                                            <i class="bi bi-arrow-counterclockwise me-1"></i>Reactivate
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

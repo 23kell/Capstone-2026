@@ -1,0 +1,125 @@
+﻿@*
+    Destination:     Views/Pages/ServiceReferralCase/Report.cshtml
+    Creator:         Edward McKeown
+    Created:         04/18/2026
+    Summary:         Case report for CRS-SYS-61. Shows grouped case counts
+                     by ReferralType / Status / Priority with an optional
+                     date-range filter. Admin/Manager only — enforced in
+                     controller.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Full visual polish pass matching the Index / Create /
+                      Details / ClientHistory rewrites — self-contained
+                      inline <style> block so the view no longer depends
+                      on site.css. Teal gradient header, visible Back-to-
+                      Caseload button, filter bar as its own card, report
+                      table with teal column headers, subtle row stripes
+                      and hover, and a highlighted total row.
+*@
+
+@model CommunityResourceWeb.Models.ServiceReferralCaseReportViewModel
+@{
+    ViewData["Title"] = "Case Reports";
+    ViewData["ActivePage"] = "CaseManagementReport";
+}
+
+@* ===== Header ===== *@
+<div class="crs-case-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h2>
+                <i class="bi bi-bar-chart-line me-2"></i>Case Reports
+            </h2>
+            <small>Grouped case counts by type, status, and priority</small>
+        </div>
+        <a asp-action="Index" asp-controller="ServiceReferralCase"
+           class="crs-btn-back-header">
+            <i class="bi bi-arrow-left me-1"></i>Back to Caseload
+        </a>
+    </div>
+</div>
+
+@* ===== Filter bar ===== *@
+<form method="get" asp-action="Report" asp-controller="ServiceReferralCase">
+    <div class="crs-section">
+        <div class="crs-section-title">
+            <i class="bi bi-funnel"></i>Filter by Date Range
+        </div>
+        <div class="crs-filter-grid">
+            <div>
+                <label for="StartDate" class="crs-label">Start Date</label>
+                <input asp-for="StartDate" id="StartDate"
+                       class="crs-form-control" type="date"
+                       value="@(Model.StartDate?.ToString("yyyy-MM-dd"))" />
+            </div>
+            <div>
+                <label for="EndDate" class="crs-label">End Date</label>
+                <input asp-for="EndDate" id="EndDate"
+                       class="crs-form-control" type="date"
+                       value="@(Model.EndDate?.ToString("yyyy-MM-dd"))" />
+            </div>
+            <div class="crs-filter-actions">
+                <button type="submit" class="crs-btn crs-btn-apply">
+                    <i class="bi bi-search me-1"></i>Apply
+                </button>
+                <a asp-action="Report" asp-controller="ServiceReferralCase"
+                   class="crs-btn crs-btn-clear">
+                    <i class="bi bi-x-circle me-1"></i>Clear
+                </a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@* ===== Count summary ===== *@
+@if (Model.Rows.Count > 0)
+{
+    <p class="crs-count">
+        Showing <strong>@Model.Rows.Count</strong>
+        grouped row@(Model.Rows.Count == 1 ? "" : "s")
+        &nbsp;·&nbsp;
+        <strong>@Model.TotalCount</strong> total case@(Model.TotalCount == 1 ? "" : "s")
+    </p>
+}
+
+@* ===== Report table or empty state ===== *@
+@if (Model.Rows.Count == 0)
+{
+    <div class="crs-empty-state">
+        <div class="icon"><i class="bi bi-bar-chart"></i></div>
+        <div class="title">No Data</div>
+        <div class="msg">No cases match the selected date range.</div>
+    </div>
+}
+else
+{
+    <div class="crs-section is-padless">
+        <table class="crs-report-table">
+            <thead>
+                <tr>
+                    <th>Referral Type</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th class="num">Case Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        <td>@row.ReferralType</td>
+                        <td>@row.Status</td>
+                        <td>@row.Priority</td>
+                        <td class="num">@row.CaseCount</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="label">Total Cases</td>
+                    <td class="num">@Model.TotalCount</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}

@@ -33,6 +33,7 @@ namespace DataAccessFakes
     public class RequestAccessorFake : IRequestAccessor
     {
         private readonly List<Request> _requests;
+        private readonly List<RequestVM> _requestVMs;
 
         /// <summary>
         /// Creator: Mouftaou Orou Dramani
@@ -45,6 +46,43 @@ namespace DataAccessFakes
         /// </summary>
         public RequestAccessorFake()
         {
+            _requestVMs = new List<RequestVM>
+            {
+                new RequestVM
+                {
+                    RequestID = 100000,
+                    FullName = "John Doe",
+            UserID = "user001",
+            VolunteerID = 1000020,
+            RequestTypeID = "Food",
+            RequestDescription = "Need food assistance",
+            StartDateTime = DateTime.Now.AddDays(2).Date.AddHours(10),
+            EndDateTime = DateTime.Now.AddDays(2).Date.AddHours(11),
+            StartAddress = "116 3rd Ave SE, Cedar Rapids, IA 52401",
+            EndAddress = "116 3rd Ave SE, Cedar Rapids, IA 52401",
+            Active = true,
+            DateCreated = DateTime.Now.AddDays(-5),
+            CreatedBy = 1000000
+                },
+                new RequestVM
+                {
+                    RequestID = 100010,
+                    FullName = "Jane Doe",
+            UserID = "user001",
+            VolunteerID = 1000000,
+            RequestTypeID = "Food",
+            RequestDescription = "Need food assistance",
+            StartDateTime = DateTime.Now.AddDays(2).Date.AddHours(10),
+            EndDateTime = DateTime.Now.AddDays(2).Date.AddHours(11),
+            StartAddress = "116 3rd Ave SE, Cedar Rapids, IA 52401",
+            EndAddress = "116 3rd Ave SE, Cedar Rapids, IA 52401",
+            Active = false,
+            DateCreated = DateTime.Now.AddDays(-5),
+            CreatedBy = 1000000
+                }
+
+            };
+
             _requests = new List<Request>
             {
                 new Request
@@ -261,6 +299,19 @@ namespace DataAccessFakes
             }
 
             return rows;
+        }
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/12/2026
+        /// Summary: The data access fake for getting all active requests.
+        /// Last Updated By: Lawson Brandenburg
+        /// Last Updated: 04/12/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        public List<RequestVM> SelectListOfActiveRequests()
+        {
+            return _requestVMs.Where(r => r.Active).ToList();
         }
     }
 

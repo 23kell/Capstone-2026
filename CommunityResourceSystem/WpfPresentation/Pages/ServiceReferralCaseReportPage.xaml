@@ -1,0 +1,155 @@
+﻿<!--
+    <summary>
+    Creator:          Edward McKeown
+    Created:          04/18/2026
+    Summary:          WPF page for CRS-SYS-61 (Generate Reports on Referrals).
+                      Displays a DataGrid of case counts grouped by
+                      ReferralType / Status / Priority, filterable by an
+                      optional OpenedDate range. Intended for supervisor
+                      roles (Admin, Manager).
+    Last Updated By:  Edward McKeown
+    Last Updated:     04/18/2026
+    What Was Changed: Initial creation.
+    </summary>
+-->
+<Page x:Class="WpfPresentation.Pages.ServiceReferralCaseReportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="Case Reports"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Case Reports"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Content -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Filter bar -->
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Opened between"
+                               FontSize="12" Foreground="#555555"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0"/>
+                    <DatePicker x:Name="dpStartDate" Grid.Column="1"
+                                Width="140"
+                                VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2"
+                               Text="and"
+                               FontSize="12" Foreground="#555555"
+                               VerticalAlignment="Center"
+                               Margin="8,0"/>
+                    <DatePicker x:Name="dpEndDate" Grid.Column="3"
+                                Width="140"
+                                VerticalAlignment="Center"/>
+                    <Button x:Name="btnApplyFilter" Grid.Column="4"
+                            Content="Apply"
+                            Width="70" Height="28"
+                            Margin="12,0,0,0"
+                            Style="{StaticResource BtnPrimary}"
+                            FontSize="11"
+                            Click="btnApplyFilter_Click"/>
+                    <Button x:Name="btnClearFilter" Grid.Column="5"
+                            Content="Clear"
+                            Width="70" Height="28"
+                            Margin="6,0,0,0"
+                            Style="{StaticResource BtnNeutral}"
+                            FontSize="11"
+                            Click="btnClearFilter_Click"/>
+                </Grid>
+
+                <!-- Summary text -->
+                <TextBlock x:Name="txtSummary" Grid.Row="1"
+                           FontSize="12" Foreground="#555555"
+                           Margin="0,0,0,6"/>
+
+                <!-- Grid -->
+                <DataGrid x:Name="dgReport" Grid.Row="2"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          RowBackground="White"
+                          AlternatingRowBackground="#F7FBFD"
+                          BorderBrush="#CCCCCC" BorderThickness="1"
+                          CanUserAddRows="False" CanUserDeleteRows="False"
+                          CanUserReorderColumns="False" CanUserResizeRows="False"
+                          SelectionMode="Single">
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#4A90A4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Padding" Value="8,6"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Referral Type"
+                                            Binding="{Binding ReferralType}"
+                                            Width="*"/>
+                        <DataGridTextColumn Header="Status"
+                                            Binding="{Binding Status}"
+                                            Width="140"/>
+                        <DataGridTextColumn Header="Priority"
+                                            Binding="{Binding Priority}"
+                                            Width="120"/>
+                        <DataGridTextColumn Header="Count"
+                                            Binding="{Binding CaseCount}"
+                                            Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnBack"
+                        Content="← Back"
+                        Width="90" Height="32"
+                        Style="{StaticResource BtnNeutral}"
+                        FontWeight="Bold"
+                        Click="btnBack_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

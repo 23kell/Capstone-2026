@@ -1,26 +1,69 @@
-﻿@using Microsoft.AspNetCore.Identity
-@inject SignInManager<IdentityUser> SignInManager
-@inject UserManager<IdentityUser> UserManager
+﻿@*
+    Destination:     Views/Shared/_LoginPartial.cshtml
+    Creator:         ASP.NET Core Scaffold
+    Created:         03/06/2026
+    Summary:         Top-bar auth partial. Renders a greeting + Logout
+                     button for signed-in users, or Register/Login links
+                     for anonymous users. Intended to be rendered from
+                     any layout that wants a minimal inline auth UI
+                     (the CRS _Layout.cshtml has its own richer user
+                     dropdown and generally does not need this partial,
+                     but it is kept here for reuse and scaffolded areas).
+    Last Updated By: Edward McKeown
+    Last Updated:    04/15/2026
+    What Was Changed: Removed @@inject SignInManager<IdentityUser> and
+                      @@inject UserManager<IdentityUser> — the CRS
+                      project uses cookie authentication, not ASP.NET
+                      Core Identity. Replaced SignInManager.IsSignedIn(User)
+                      with User.Identity?.IsAuthenticated == true.
+                      Removed all asp-area="Identity" /
+                      asp-page="/Account/..." references — replaced with
+                      asp-controller="Account" asp-action tag helpers
+                      (Login, Register, Logout, Settings) to match the
+                      AccountController endpoints used everywhere else.
+                      Changed Logout from a GET link into a proper POST
+                      form with an anti-forgery token. Changed "Manage"
+                      link target from the Identity manage page to
+                      Account/Settings. Replaced text-dark link colour
+                      with Bootstrap-default dropdown styling so the
+                      partial inherits the layout's colour scheme
+                      instead of forcing black.
+*@
 
 <ul class="navbar-nav">
-@if (SignInManager.IsSignedIn(User))
-{
-    <li class="nav-item">
-        <a  class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @User.Identity?.Name!</a>
-    </li>
-    <li class="nav-item">
-        <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link text-dark">Logout</button>
-        </form>
-    </li>
-}
-else
-{
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
-    </li>
-}
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <li class="nav-item">
+            <a class="nav-link"
+               asp-controller="Account" asp-action="Settings"
+               title="Manage your account">
+                Hello @User.Identity.Name!
+            </a>
+        </li>
+        <li class="nav-item">
+            <form class="form-inline"
+                  asp-controller="Account" asp-action="Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Home")"
+                  method="post" asp-antiforgery="true">
+                <button type="submit" class="nav-link btn btn-link">
+                    Logout
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link"
+               asp-controller="Account" asp-action="Register">
+                Register
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link"
+               asp-controller="Account" asp-action="Login">
+                Login
+            </a>
+        </li>
+    }
 </ul>

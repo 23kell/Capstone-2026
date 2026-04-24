@@ -1,6 +1,379 @@
-﻿@{
+﻿@*
+    Destination:     Views/Home/Privacy.cshtml
+    Creator:         Edward McKeown
+    Created:         04/19/2026
+    Summary:         Privacy Policy for the Community Resource Support System
+                     capstone project. Honest, academic-scope document that
+                     describes what data CRS actually collects and who can
+                     see it. Clearly labeled as a student project; does not
+                     purport to bind Kirkwood Community College or any
+                     individual contributor to any commercial-grade
+                     commitments.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Initial creation to replace scaffolded placeholder.
+                      Matches the existing CRS page-header / content-card
+                      pattern used by Contact.cshtml and About.cshtml.
+*@
+@{
     ViewData["Title"] = "Privacy Policy";
+    ViewData["ActivePage"] = "Privacy";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item active">Privacy Policy</li>
+            </ol>
+        </nav>
+        <h2 class="page-title">
+            <i class="bi bi-shield-check me-2" style="color:var(--crs-primary)"></i>Privacy Policy
+        </h2>
+        <p class="page-subtitle">
+            How the Community Resource Support System handles the information it collects.
+        </p>
+    </div>
+</div>
+
+<!-- Academic project notice banner -->
+<div class="alert alert-info d-flex align-items-start gap-3 mb-4" role="alert">
+    <i class="bi bi-mortarboard-fill mt-1" style="font-size:20px; color:var(--crs-primary); flex-shrink:0;"></i>
+    <div>
+        <strong>Academic Capstone Project Notice</strong>
+        <p class="mb-0 mt-1 small">
+            The Community Resource Support System ("CRS") is a student capstone project
+            developed at Kirkwood Community College (CIS-802-CRF01, Spring 2026). It is
+            presented for educational and demonstration purposes. This document describes
+            how the demo handles information; it is not a commercial privacy policy and
+            does not create binding legal obligations on Kirkwood Community College, the
+            course instructor, or any individual student contributor.
+        </p>
+    </div>
+</div>
+
+<p class="text-muted small mb-4">
+    <strong>Last updated:</strong> April 19, 2026
+</p>
+
+<!-- Table of Contents -->
+<div class="content-card mb-4">
+    <h3 class="h5 mb-3">
+        <i class="bi bi-list-ul me-2" style="color:var(--crs-primary)"></i>Contents
+    </h3>
+    <ol class="mb-0">
+        <li><a href="#about-this-notice">About This Notice</a></li>
+        <li><a href="#information-we-collect">Information the System Collects</a></li>
+        <li><a href="#how-we-use">How Your Information Is Used</a></li>
+        <li><a href="#who-can-see">Who Can See Your Information</a></li>
+        <li><a href="#cookies">Cookies and Browser Storage</a></li>
+        <li><a href="#retention">Data Retention During the Demo</a></li>
+        <li><a href="#security">Security Measures</a></li>
+        <li><a href="#your-choices">Your Choices Within the System</a></li>
+        <li><a href="#do-not-submit">Do Not Submit Real Sensitive Information</a></li>
+        <li><a href="#changes">Changes to This Notice</a></li>
+        <li><a href="#contact">How to Contact the Project Team</a></li>
+    </ol>
+</div>
+
+<!-- Section 1 -->
+<section id="about-this-notice" class="content-card mb-4">
+    <h3 class="h5">1. About This Notice</h3>
+    <p>
+        The Community Resource Support System is a multi-user web and desktop application
+        built by students in the CIS-802 Capstone course. It is designed to demonstrate
+        coordination between community service providers, clients, volunteers, and
+        administrators. Because CRS is a student project and not a commercial service,
+        this notice describes the system's actual data handling in plain language rather
+        than asserting legal warranties.
+    </p>
+    <p class="mb-0">
+        CRS is presented for coursework evaluation and industry review. The project team
+        does not operate CRS as an ongoing service, does not market it to end users, and
+        does not accept payment for its use.
+    </p>
+</section>
+
+<!-- Section 2 -->
+<section id="information-we-collect" class="content-card mb-4">
+    <h3 class="h5">2. Information the System Collects</h3>
+    <p>
+        When you create an account or use features within CRS, the system stores
+        information in a Microsoft SQL Server database that the project team controls.
+        The system may store the following categories of information:
+    </p>
+    <ul>
+        <li>
+            <strong>Account information:</strong> name, email address, password (stored
+            as a hash), phone number, and profile image if you upload one.
+        </li>
+        <li>
+            <strong>Role assignments:</strong> the roles granted to your account
+            (for example, Client, ServiceProvider, Manager, Admin) and any dependency
+            groups you are associated with.
+        </li>
+        <li>
+            <strong>Activity records:</strong> service requests you create, referrals
+            you send or receive, donations you offer or receive, support tickets you
+            file, announcements you subscribe to, and community posts you make.
+        </li>
+        <li>
+            <strong>Service provider data:</strong> if you apply to become a service
+            provider, the application details you submit (organization name, contact
+            information, service categories, and any provider-application narrative).
+        </li>
+        <li>
+            <strong>Moderation records:</strong> if an administrator issues a warning
+            against your account or a ban, the system retains a record of the action,
+            its reason, and when it occurred.
+        </li>
+        <li>
+            <strong>Preferences:</strong> user interface choices such as theme (light
+            or dark) and font size, stored so the system remembers them between visits.
+        </li>
+    </ul>
+    <p class="mb-0">
+        CRS does <em>not</em> integrate with external services for advertising,
+        analytics, or behavioral tracking. It does not collect location data, contact
+        lists, biometric data, or device identifiers beyond what a standard web browser
+        sends with every request.
+    </p>
+</section>
+
+<!-- Section 3 -->
+<section id="how-we-use" class="content-card mb-4">
+    <h3 class="h5">3. How Your Information Is Used</h3>
+    <p>
+        The system uses the information you enter to provide the features you interact
+        with. Concretely:
+    </p>
+    <ul>
+        <li>Account information lets you sign in and attribute your actions to you.</li>
+        <li>
+            Role assignments control which menus, pages, and actions are visible to you
+            throughout the system.
+        </li>
+        <li>
+            Activity records link your actions to the records they affect
+            (for example, attaching your user ID to a service request so staff know
+            who to follow up with).
+        </li>
+        <li>
+            Moderation records are used by administrators to apply the project's
+            acceptable-use policies.
+        </li>
+        <li>
+            Preferences are used to render the interface in the way you selected on
+            your prior visit.
+        </li>
+    </ul>
+    <p class="mb-0">
+        The system does not use your information for marketing, does not sell it to
+        any third party, and does not share it with any organization outside the CRS
+        project team's direct coursework and review activities.
+    </p>
+</section>
+
+<!-- Section 4 -->
+<section id="who-can-see" class="content-card mb-4">
+    <h3 class="h5">4. Who Can See Your Information</h3>
+    <p>
+        CRS uses role-based access control. Different roles see different information:
+    </p>
+    <ul>
+        <li>
+            <strong>You see your own account</strong> — your profile, your requests,
+            your referrals, your support tickets, your subscriptions.
+        </li>
+        <li>
+            <strong>Administrators can see all accounts and activity records.</strong>
+            Admins have access to user management, moderation tools, support ticket
+            review, warning history, provider application review, and the full
+            announcement and referral lists.
+        </li>
+        <li>
+            <strong>Managers can see operational data within their scope</strong> —
+            donation offers, waste logs, shipment records, walk-in period management,
+            and similar staff-facing information.
+        </li>
+        <li>
+            <strong>
+                Service providers can see the records associated with their
+                provider profile
+            </strong> — their appointment services, walk-in periods,
+            resource updates, and provider restrictions.
+        </li>
+        <li>
+            <strong>The CRS project team and the course instructor</strong> will have
+            database-level access during the development and evaluation period, which
+            is inherent to any student project handed in for review.
+        </li>
+    </ul>
+    <p class="mb-0">
+        This is a meaningful difference from privacy-first applications that keep all
+        data on your own device. On CRS, the data is on a shared server, and people
+        with administrative authority on that server can see it.
+    </p>
+</section>
+
+<!-- Section 5 -->
+<section id="cookies" class="content-card mb-4">
+    <h3 class="h5">5. Cookies and Browser Storage</h3>
+    <p>
+        CRS uses cookies for two purposes:
+    </p>
+    <ul>
+        <li>
+            <strong>Authentication cookies</strong> keep you signed in between page
+            requests. These are set when you log in and cleared when you log out.
+        </li>
+        <li>
+            <strong>Preference cookies</strong> remember your theme choice
+            (light or dark) and your preferred font size so the interface matches your
+            last visit.
+        </li>
+    </ul>
+    <p class="mb-0">
+        CRS does not use third-party cookies, advertising trackers, or analytics
+        cookies. You can clear CRS cookies through your browser's settings at any time;
+        doing so will sign you out and reset your interface preferences to their
+        defaults.
+    </p>
+</section>
+
+<!-- Section 6 -->
+<section id="retention" class="content-card mb-4">
+    <h3 class="h5">6. Data Retention During the Demo</h3>
+    <p>
+        Because CRS is an active development project, the database is rebuilt from
+        scripts on a regular basis as features are added and tested. When this happens,
+        all account information, activity records, and moderation records are deleted
+        and replaced with seed data. The project team does not retain personal
+        backups of database contents between rebuilds.
+    </p>
+    <p class="mb-0">
+        After the industry presentation on May 1, 2026, the project team may continue
+        to run or archive CRS for portfolio and reference purposes, but it will not
+        actively recruit users or promote the system as a service.
+    </p>
+</section>
+
+<!-- Section 7 -->
+<section id="security" class="content-card mb-4">
+    <h3 class="h5">7. Security Measures</h3>
+    <p>
+        CRS applies standard security practices appropriate to a student project:
+    </p>
+    <ul>
+        <li>Passwords are stored as hashed values, never as plain text.</li>
+        <li>
+            The web application uses HTTPS when deployed to a hosted environment that
+            supports it.
+        </li>
+        <li>
+            Role-based access control enforces which actions and pages each user is
+            permitted to reach.
+        </li>
+        <li>Administrative pages are gated behind the Admin role.</li>
+    </ul>
+    <p class="mb-0">
+        CRS has not been subjected to formal security auditing or penetration testing.
+        It should not be treated as a hardened, production-grade application. You
+        should not use the same password on CRS that you use for other services
+        you care about.
+    </p>
+</section>
+
+<!-- Section 8 -->
+<section id="your-choices" class="content-card mb-4">
+    <h3 class="h5">8. Your Choices Within the System</h3>
+    <p>
+        While using CRS, you can:
+    </p>
+    <ul>
+        <li>Edit your profile information from the <em>My Account</em> menu.</li>
+        <li>Change your password at any time.</li>
+        <li>Adjust your theme and font-size preferences from the Settings page.</li>
+        <li>
+            Unsubscribe from announcement groups through the
+            <em>Announcement Subscriptions</em> page.
+        </li>
+        <li>
+            Contact the project team using the options listed in the
+            <em>Contact Us</em> page if you want information about your account
+            removed during the demo period.
+        </li>
+    </ul>
+    <p class="mb-0">
+        Because CRS is a demo system, there is no self-service account-deletion
+        feature at this time. If you want your demo account removed, please use the
+        contact information at the bottom of this page.
+    </p>
+</section>
+
+<!-- Section 9 — the important one -->
+<section id="do-not-submit" class="content-card mb-4"
+         style="border-left: 4px solid var(--crs-primary);">
+    <h3 class="h5">
+        <i class="bi bi-exclamation-triangle-fill me-2" style="color:#d97706"></i>
+        9. Do Not Submit Real Sensitive Information
+    </h3>
+    <p class="mb-2">
+        CRS is a student project and should be used with fictional or non-sensitive
+        demonstration data only. <strong>
+            Please do not enter into CRS any information
+            you would not be comfortable sharing with the project team and course
+            reviewers
+        </strong>, including but not limited to:
+    </p>
+    <ul>
+        <li>Social Security numbers, driver's license numbers, or other government identifiers</li>
+        <li>Credit card numbers, bank account numbers, or other financial credentials</li>
+        <li>Protected health information</li>
+        <li>Real details of vulnerable individuals (minors, clients in crisis, etc.)</li>
+        <li>Passwords you use on other services</li>
+    </ul>
+    <p class="mb-0">
+        The features in CRS that describe service providers, referrals, donations, and
+        similar community-resource topics are present to demonstrate the system's
+        capabilities, not to serve as a production intake tool for sensitive community
+        data.
+    </p>
+</section>
+
+<!-- Section 10 -->
+<section id="changes" class="content-card mb-4">
+    <h3 class="h5">10. Changes to This Notice</h3>
+    <p class="mb-0">
+        This notice may be updated as the project evolves. The <em>Last updated</em>
+        date at the top of the page will reflect the most recent revision.
+        Because CRS is a coursework project with a finite timeline, significant
+        changes are unlikely after the May 1, 2026 industry presentation date.
+    </p>
+</section>
+
+<!-- Section 11 -->
+<section id="contact" class="content-card mb-4">
+    <h3 class="h5">11. How to Contact the Project Team</h3>
+    <p>
+        For questions about CRS or this notice, please use the
+        <a asp-controller="Home" asp-action="Contact">Contact Us</a> page
+        or reach out through Kirkwood Community College's program office for
+        CIS-802-CRF01.
+    </p>
+    <p class="mb-0">
+        For general questions about the course or academic program, Kirkwood Community
+        College can be reached through the contact information published at
+        <code>kirkwood.edu</code>.
+    </p>
+</section>
+
+<div class="text-muted small text-center mt-4 pt-3"
+     style="border-top: 1px solid var(--crs-border);">
+    Community Resource Support System &mdash; Kirkwood Community College
+    &bull; CIS-802-CRF01 &bull; Spring 2026
+</div>

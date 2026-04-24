@@ -1,11 +1,23 @@
-﻿<!--
+<!--
      <summary>
      Creator: Edward McKeown
      Created: 01/16/2026
-     Summary: This is the MainWindow.xaml, where all desktop applications begin
-     Last Updated By: Cameron Bredberg
-     Last Updated: 04/16/2026
-     What was Changed: Hid the stack panel saying "account, settings, etc" because it was an inactive button
+     Summary: This is the MainWindow.xaml, where all desktop applications begin.
+     Last Updated By: Edward McKeown
+     Last Updated: 04/22/2026
+     What was Changed: Merged repo items into correct role-gated menus:
+                       - Added btnSignUp to header (mirrors paste 3 layout).
+                       - mnuClient: added mnuDonationOffers (Browse Donation Offers),
+                         mnuScheduleDropOff, mnuViewDropOffAppointments.
+                       - mnuProvider: added mnuApplyAsProvider (Apply as Service Provider).
+                       - mnuManager: added mnuReviewDonationOffers, mnuProcessExpiredRequests.
+                       - mnuCaseManagement: added mnuMyCaseload, mnuOpenNewCase,
+                         mnuCaseReports (Admin/Manager only, Collapsed by default).
+                       - mnuAdminMenu: added mnuViewSectionUsers, mnuDeleteUser,
+                         mnuSupportTickets, mnuUserWarningHistory, mnuProviderApplyList.
+                       - mnuHelp: added mnuSubmitTicket (Submit Support Ticket).
+                       - mnuVolunteer: added mnuCreateCoordinatorGroup,
+                         mnuEditCoordinatorGroup (VolunteerCoordinator / Manager / Admin).
     </summary>
 -->
 <Window x:Name="Community_Support_System" x:Class="WpfPresentation.MainWindow"
@@ -17,36 +29,42 @@
         xmlns:controls="clr-namespace:WpfPresentation.Controls"
         xmlns:emoji="clr-namespace:Emoji.Wpf;assembly=Emoji.Wpf"
         mc:Ignorable="d"
-        Title="Community Support System" Height="700" Width="1100" WindowStartupLocation="CenterScreen" 
+        Title="Community Support System" Height="700" Width="1100" WindowStartupLocation="CenterScreen"
         MinWidth="1024" Loaded="Window_Loaded" Closing="Window_Closing">
 
     <!-- Window Resources for Button Styles -->
     <Window.Resources>
-        <!-- Modern Button Style with Emoji Support -->
+        <!-- Modern Button Style with Emoji Support.
+             NOTE: This style intentionally omits Width/Height/Margin.
+             When used inside UniformGrid, each button fills its cell;
+             BuildNavBar() applies MaxWidth=180 per button so the cells
+             never bloat in the 3-button guest view. -->
         <Style x:Key="ModernNavButton" TargetType="Button">
-            <Setter Property="Width" Value="110"/>
-            <Setter Property="Height" Value="45"/>
-            <Setter Property="Margin" Value="5"/>
+            <Setter Property="MinHeight" Value="50"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="Margin" Value="4,6"/>
             <Setter Property="Background" Value="#E8F4F8"/>
             <Setter Property="BorderBrush" Value="#4A90A4"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="border" 
+                        <Border x:Name="border"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="6"
                                 SnapsToDevicePixels="True">
                             <ContentPresenter x:Name="contentPresenter"
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                             RecognizesAccessKey="True"
                                             SnapsToDevicePixels="True"
-                                            Margin="8,4"/>
+                                            Margin="{TemplateBinding Padding}"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -74,16 +92,20 @@
         </Style>
 
         <!-- Search Button Style -->
-        <Style x:Key="SearchButtonStyle" TargetType="Button" BasedOn="{StaticResource ModernNavButton}">
+        <Style x:Key="SearchButtonStyle" TargetType="Button">
             <Setter Property="Width" Value="60"/>
             <Setter Property="Height" Value="28"/>
             <Setter Property="Background" Value="#5AA3B8"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderBrush" Value="#4A90A4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="border" 
+                        <Border x:Name="border"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="#4A90A4"
                                 BorderThickness="1"
@@ -126,407 +148,457 @@
     <Grid TextElement.FontSize="{DynamicResource CrsBaseFontSize}">
         <!-- Main Window Grid -->
         <Grid.RowDefinitions>
-            <RowDefinition x:Name="menuRow" Height="25" />
+            <RowDefinition x:Name="menuRow"   Height="25" />
             <RowDefinition x:Name="headerRow" Height="70" />
-            <RowDefinition x:Name="navRow" Height="65" />
-            <RowDefinition Height="*"  />
-            <!-- tabset -->
+            <RowDefinition x:Name="navRow"    Height="70" />
+            <RowDefinition Height="*" />
+            <!-- tabset / breadcrumb row -->
             <RowDefinition x:Name="tabsetRow" Height="45" />
             <RowDefinition x:Name="statusRow" Height="20" />
         </Grid.RowDefinitions>
 
-        <!-- Menu Bar -->
-        <Menu x:Name="mainMenu" Grid.Row="0" Padding="20 3"
-            Background="{DynamicResource MenuBarBackgroundBrush}"
+        <!-- ═══════════════════════════════════════════════════════════════
+             ROW 0 — Menu Bar (role-gated categories)
+             ═══════════════════════════════════════════════════════════════ -->
+        <Menu x:Name="mainMenu" Grid.Row="0" Padding="20,3"
+              Background="{DynamicResource MenuBarBackgroundBrush}"
               Foreground="{DynamicResource MenuBarForegroundBrush}">
+
             <MenuItem x:Name="mnuFile" Header="File">
-                <MenuItem x:Name="mnuServiceAreaList" Header="Service Areas" Click="mnuServiceAreaList_Click" />
-                <MenuItem x:Name="mnuCreateServiceArea" Header="Create a Service Area" Click="mnuCreateServiceArea_Click" />
-                <MenuItem x:Name="mnuCreateMeeting" Header="Create a Meeting" Click="mnuCreateMeeting_Click"/>
-                <MenuItem x:Name="mnuViewMeetingDetail" Header="View Details On a Meeting" Click="mnuViewMeetingDetail_Click" />
-                <MenuItem x:Name="mnuViewAllEducation" Header="View Education List" Click="mnuViewAllEducation_Click" />
-                <MenuItem x:Name="mnuViewAllCourses" Header="View All Courses" Click="mnuViewAllCourses_Click" />
-                <MenuItem x:Name="mnuAddACourse" Header="Add A Course" Click="mnuAddACourse_Click" />
-                <MenuItem x:Name="mnuItemLocation" Header="Item Storage Locations" Click="mnuItemLocation_Checked" Checked="mnuItemLocation_Checked" />
-                <MenuItem x:Name="mnuPreishableLocation" Header="Perishable Storage Locations" Click="mnuPreishableLocation_Click" Checked="mnuPreishableLocation_Click" />
-                <MenuItem x:Name="mnuReceivingRecords" Header="Access Receiving Records" Click="mnuViewReceivingRecordList_Click"/>
-                <MenuItem x:Name="mnuVehicles" Header="Vehicles" Click="mnuVehicles_Click" />
-                <MenuItem x:Name="mnuAddAccount" Header="Create Account" Click="mnuAddAccount_Click" />
-                <MenuItem x:Name="mnuEditAccount" Header="Edit Account" Click="mnuEditAccount_Click"/>
-                <MenuItem x:Name="mnuViewSponsors" Header="View Sponsors" Click="mnuViewSponsors_Click" />
-                <MenuItem x:Name="mnuAddSponsors" Header="Add a Sponsor" Click="mnuAddSponsors_Click" />
-                <MenuItem x:Name="mnuViewMeetings" Header="View Meetings" Click="mnuViewMeetings_Click"/>
-                <MenuItem x:Name="mnuViewUsersDetails" Header="View User Details (Admin)" Click="mnuViewUsersDetails_Click"/>
-                <MenuItem x:Name="mnuModifySystemRoles" Header="Modify System Roles (Admin)" Click="mnuModifySystemRoles_Click"/>
-                <MenuItem x:Name="mnuModifyDependencyGroups" Header="Modify Dependency Groups (Admin)" Click="mnuModifyDependencyGroups_Click"/>
-                <MenuItem x:Name="mnuSelectUsersAdminPage" Header="Select Users Admin Page" Click="mnuSelectUsersAdminPage_Click" />
-                <MenuItem x:Name="mnuViewMyRequests" Header="My Requests" Click="mnuViewMyRequests_Click" />
-                <MenuItem x:Name="mnuManageWasteLogs" Header="Manage Waste Logs" Click="mnuManageWasteLogs_Click" ></MenuItem>
-                <MenuItem x:Name="mnuClassProvidersHub" Header="Class Providers Hub" Click="mnuClassProvidersHub_Click" />
-                <MenuItem x:Name="mnuEvents" Header="Events" Click="mnuEvents_Click" />
-                <MenuItem x:Name="mnuViewInventory" Header="View Inventory" Click="mnuViewInventory_Click"/>
-                <MenuItem x:Name="mnuWalkInPeriodListPage" Header="Walk-in period list page" Click="mnuWalkInPeriodListPage_Click" />
-                <MenuItem x:Name="mnuManageWalkInPeriodPage" Header="Manage Walk-in periods" Click="mnuManageWalkInPeriodPage_Click" />
-                <MenuItem x:Name="mnuViewDonationRequests" Header="View Donation Requests" Click="mnuViewDonationRequests_Click"/>
-                <MenuItem x:Name="mnuAcceptedDonationList" Header="View All Accepted Donations" Click="mnuAcceptedDonationList_Click" />
-                <MenuItem x:Name="mnuCreateDonationRequest" Header="Create A Donation Request" Click="mnuCreateDonationRequest_Click" />
-                <MenuItem x:Name="mnuAppointmentServices" Header="View Appointment Services" Click="mnuAppointmentServices_Click" />
-                <MenuItem x:Name="mnuCreateAppointmentService" Header="Create Appointment Service" Click="mnuCreateAppointmentService_Click" />
-                <MenuItem x:Name="mnuCreateReferral" Header="Create Referral" Click="mnuCreateReferral_Click"/>
-                <MenuItem x:Name="mnuShipment" Header="Shipments" Click="mnuShipment_Click" />
-                <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="View All Service Provider Restrictions" Click="mnuViewAllProviderRestrictions_Click" />
-                <MenuItem x:Name="mnuAdminPanelPage" Header="Manage Admin Panel" Click="mnuAdminPanelPage_Click" />
-                <MenuItem x:Name="mnuAllAppointmentServices" Header="View all appointment services" Click="mnuAllAppointmentServices_Click" />
-                <MenuItem x:Name="mnuWalkInSearch" Header="Find Walk-In Services" Click="mnuWalkInSearch_Click" />
-                <MenuItem x:Name="mnuFeaturedServices" Header="Featured Services" Click="mnuFeaturedServices_Click" />
-                <MenuItem x:Name="mnuMyReferrals" Header="My Referrals" Click="mnuMyReferrals_Click"/>
-                <MenuItem x:Name="mnuSystemRoles" Header="System Roles (Admin)" Click="mnuSystemRoles_Click"/>
-                <MenuItem x:Name="mnuAnnouncementSubscription" Header="Subscribe to Announcements" Click="mnuAnnouncementSubscription_Click"/>
-                <MenuItem x:Name="mnuResourceUpdates" Header="Resource Updates" Click="mnuResourceUpdates_Click"/>
-                <MenuItem x:Name="mnuAcceptedRequestList" Header="Accepted Requests List" Click="mnuAcceptedRequestList_Click"/>
-                <MenuItem x:Name="mnuProfileImagePage" Header="Profile Image" Click="mnuProfileImage_Click"/>
-                <MenuItem x:Name="mnuCreateNoticePage" Header="Create Notice Page" Click="mnuNoticePage_Click"/>
-                <MenuItem x:Name="mnuViewNoticesPage" Header="View Notices Page" Click="mnuViewNoticesPage_Click"/>
-                <MenuItem x:Name="mnuManageShipTo" Header="Manage Shipping Addresses" Click="mnuManageShipTo_Click" />
-                <MenuItem x:Name="mnuViewSectionUsers" Header="View Section Users" Click="mnuViewSectionUsers_Click" />
-                <Separator />
-                <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click" />
+                <MenuItem Header="Home" Click="mnuHome_Click"/>
+                <MenuItem Header="Search..." Click="mnuSearch_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuExit" Header="Exit" Click="mnuExit_Click"/>
             </MenuItem>
-            <MenuItem x:Name="mnuEdit" Header="Edit">
-                <MenuItem x:Name="mnuChangePassword" Header="Change Password" Click="mnuChangePassword_Click" />
-                <MenuItem x:Name="mnuPreferences" Header="Preferences" Click="mnuPreferences_Click" />
-                <MenuItem Header="My Settings" Click="mnuSettings_Click"/>
+
+            <!-- My Account: visible when logged in (any role). -->
+            <MenuItem x:Name="mnuMyAccount" Header="My Account" Visibility="Collapsed">
+                <MenuItem x:Name="mnuViewMyAccount"            Header="_View My Account"                Click="mnuViewMyAccount_Click"/>
+                <MenuItem x:Name="mnuEditAccount"              Header="Edit Account"                    Click="mnuEditAccount_Click"/>
+                <MenuItem x:Name="mnuChangePassword"           Header="Change Password"                 Click="mnuChangePassword_Click"/>
+                <MenuItem                                       Header="My Settings"                     Click="mnuSettings_Click"/>
+                <MenuItem x:Name="mnuPreferences"              Header="Preferences"                     Click="mnuPreferences_Click"/>
+                <MenuItem x:Name="mnuProfileImagePage"         Header="Profile Image"                   Click="mnuProfileImage_Click"/>
+                <MenuItem x:Name="mnuAnnouncementSubscription" Header="Announcement Subscriptions"      Click="mnuAnnouncementSubscription_Click"/>
+                <MenuItem x:Name="mnuViewAnnouncements" Header="View All Announcements" Click="mnuViewAnnouncements_Click"/>
+                <MenuItem x:Name="mnuPostAnnouncement" Header="Post New Announcement" Click="mnuPostAnnouncement_Click"/>
+                <!-- Any logged-in member can manage their signed-up sections / notice preferences -->
+                <MenuItem x:Name="mnuMySignedUpSections"       Header="My Signed Up Sections"           Click="mnuMySignedUpSections_Click"/>
+                <MenuItem x:Name="mnuNoticeSettings"           Header="Notice Preferences"              Click="mnuNoticeSettings_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuAccountRecovery"          Header="Account Recovery"                Click="mnuAccountRecovery_Click"/>
             </MenuItem>
-            <MenuItem x:Name="mnuLegal" Header="Legal">
-                <MenuItem x:Name="mnuPrivacyPolicy" Header="Privacy Policy" Click="mnuPrivacyPolicy_Click" />
-                <MenuItem x:Name="mnuTermsAndConditions" Header="Terms and Conditions" Click="mnuTermsAndConditions_Click" />
+
+            <MenuItem Header="Services">
+                <MenuItem x:Name="mnuFeaturedServices"   Header="Featured Services"        Click="mnuFeaturedServices_Click"/>
+                <MenuItem x:Name="mnuWalkInSearch"       Header="Walk-In Services"         Click="mnuWalkInSearch_Click"/>
+                <Separator/>
+                <MenuItem Header="Where to Donate"                                         Click="mnuWhereToDonate_Click"/>
+                <MenuItem x:Name="mnuEvents"             Header="Volunteer / Events"       Click="mnuEvents_Click"/>
+                <MenuItem x:Name="mnuAddAccount"         Header="Create Account"           Click="mnuAddAccount_Click"/>
             </MenuItem>
+
+            <!-- Client: Client / Manager / Admin -->
+            <MenuItem x:Name="mnuClient" Header="Client" Visibility="Collapsed">
+                <MenuItem x:Name="mnuViewMyRequests"          Header="My Requests"              Click="mnuViewMyRequests_Click"/>
+                <MenuItem x:Name="mnuMyReferrals"             Header="My Referrals"             Click="mnuMyReferrals_Click"/>
+                <MenuItem x:Name="mnuViewDonationRequests"    Header="Donation Requests"        Click="mnuViewDonationRequests_Click"/>
+                <MenuItem x:Name="mnuCreateDonationRequest"   Header="Create Donation Request"  Click="mnuCreateDonationRequest_Click"/>
+                <MenuItem x:Name="mnuCreateReferral"          Header="Create Referral"          Click="mnuCreateReferral_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuDonationOffers"          Header="Browse Donation Offers"   Click="mnuDonationOffers_Click"/>
+                <MenuItem x:Name="mnuScheduleDropOff"         Header="Schedule Drop-off"        Click="mnuScheduleDropOff_Click"/>
+                <MenuItem x:Name="mnuViewDropOffAppointments" Header="My Drop-off Appointments" Click="mnuViewDropOffAppointments_Click"/>
+            </MenuItem>
+
+            <!-- Volunteer: Volunteer / Manager / Admin -->
+            <MenuItem x:Name="mnuVolunteer" Header="Volunteer" Visibility="Collapsed">
+                <MenuItem x:Name="mnuAcceptedRequestList" Header="My Accepted Requests"       Click="mnuAcceptedRequestList_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuShipment"            Header="Shipments"                  Click="mnuShipment_Click"/>
+                <MenuItem x:Name="mnuReceivingRecords"    Header="Receiving Records"          Click="mnuViewReceivingRecordList_Click"/>
+                <MenuItem x:Name="mnuCheckInDonation"     Header="Check In Donation"          Click="mnuCheckInDonation_Click"/>
+                <MenuItem x:Name="mnuManageWasteLogs"     Header="Waste Logs"                 Click="mnuManageWasteLogs_Click"/>
+                <MenuItem x:Name="mnuVehicles"            Header="Vehicles"                   Click="mnuVehicles_Click"/>
+                <MenuItem x:Name="mnuViewSponsors"        Header="Sponsors"                   Click="mnuViewSponsors_Click"/>
+                <MenuItem x:Name="mnuViewInventory"       Header="Inventory"                  Click="mnuViewInventory_Click"/>
+                <!-- Any logged-in member can view community posts -->
+                <MenuItem x:Name="mnuPosts"               Header="Community Posts"            Click="mnuPosts_Click"/>
+                <Separator/>
+                <!-- VolunteerCoordinator / Manager / Admin -->
+                <MenuItem x:Name="mnuCreateCoordinatorGroup" Header="Create Coordinator Group" Click="mnuCreateCoordinatorGroup_Click"/>
+                <MenuItem x:Name="mnuEditCoordinatorGroup"   Header="Edit Coordinator Group"   Click="mnuEditCoordinatorGroup_Click"/>
+            </MenuItem>
+
+            <!-- Provider: ServiceProvider / Manager / Admin -->
+            <MenuItem x:Name="mnuProvider" Header="Provider" Visibility="Collapsed">
+                <MenuItem Header="My Provider Profile(s)"                                         Click="mnuViewAllProviders_Click"/>
+                <MenuItem x:Name="mnuWalkInPeriodListPage"        Header="Walk-In Periods"        Click="mnuWalkInPeriodListPage_Click"/>
+                <MenuItem x:Name="mnuManageWalkInPeriodPage"      Header="Manage Walk-In Period"  Click="mnuManageWalkInPeriodPage_Click"/>
+                <MenuItem x:Name="mnuAppointmentServices"         Header="Appointment Services"   Click="mnuAppointmentServices_Click"/>
+                <MenuItem x:Name="mnuCreateAppointmentService"    Header="Create Appointment Service" Click="mnuCreateAppointmentService_Click"/>
+                <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="Provider Restrictions"  Click="mnuViewAllProviderRestrictions_Click"/>
+                <MenuItem x:Name="mnuResourceUpdates"             Header="Resource Updates"       Click="mnuResourceUpdates_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuApplyAsProvider"             Header="Apply as Service Provider" Click="mnuApplyAsProvider_Click"/>
+            </MenuItem>
+
+            <!-- Manager: Manager / Admin -->
+            <MenuItem x:Name="mnuManager" Header="Manager" Visibility="Collapsed">
+                <MenuItem Header="All Service Providers"                                    Click="mnuViewAllProviders_Click"/>
+                <MenuItem x:Name="mnuCreateProvider" Header="Create Provider Account"      Click="mnuCreateProvider_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuDonationApproval"         Header="Donation Approval Queue"    Click="mnuDonationApproval_Click"/>
+                <MenuItem x:Name="mnuReviewDonationOffers"     Header="Review Donation Offers"     Click="mnuReviewDonationOffers_Click"/>
+                <MenuItem x:Name="mnuProcessExpiredRequests"   Header="Process Expired Requests"   Click="mnuProcessExpiredRequests_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuItemLocation"       Header="Item Locations"             Click="mnuItemLocation_Checked"/>
+                <MenuItem x:Name="mnuPreishableLocation" Header="Perishable Locations"       Click="mnuPreishableLocation_Click"/>
+                <MenuItem x:Name="mnuManageShipTo"       Header="Manage Shipping Addresses"  Click="mnuManageShipTo_Click"/>
+            </MenuItem>
+
+            <!-- Case Management: Admin / Manager / Coordinator / Staff -->
+            <MenuItem x:Name="mnuCaseManagement" Header="Case Management" Visibility="Collapsed">
+                <MenuItem x:Name="mnuMyCaseload"  Header="My Caseload"   Click="mnuMyCaseload_Click"/>
+                <MenuItem x:Name="mnuOpenNewCase" Header="Open New Case" Click="mnuOpenNewCase_Click"/>
+                <Separator/>
+                <!-- Case Reports: Admin / Manager only — toggled in UpdateMenuVisibility() -->
+                <MenuItem x:Name="mnuCaseReports" Header="Case Reports"  Click="mnuCaseReports_Click" Visibility="Collapsed"/>
+                <!-- Coordinator / Manager / Admin can view all volunteer requests -->
+                <MenuItem x:Name="mnuViewAllRequestsCoordinator" Header="View All Requests" Click="mnuViewAllRequestsCoordinator_Click"/>
+            </MenuItem>
+
+            <!-- Admin: Admin only -->
+            <MenuItem x:Name="mnuAdminMenu" Header="Admin" Visibility="Collapsed">
+                <MenuItem x:Name="mnuAdminPanelPage"         Header="Admin Panel"              Click="mnuAdminPanelPage_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuSelectUsersAdminPage"   Header="Manage Users"             Click="mnuSelectUsersAdminPage_Click"/>
+                <MenuItem x:Name="mnuViewUsersDetails"       Header="View User Details"        Click="mnuViewUsersDetails_Click"/>
+                <MenuItem x:Name="mnuViewSectionUsers"       Header="View Section Users"       Click="mnuViewSectionUsers_Click"/>
+                <MenuItem x:Name="mnuDeleteUser"             Header="Delete User"              Click="mnuDeleteUser_Click"/>
+                <MenuItem x:Name="mnuBan"                    Header="Manage Bans"              Click="mnuBan_Click"/>
+                <MenuItem x:Name="mnuSystemRoles"            Header="System Roles"             Click="mnuSystemRoles_Click"/>
+                <MenuItem x:Name="mnuModifySystemRoles"      Header="Modify System Roles"      Click="mnuModifySystemRoles_Click"/>
+                <MenuItem x:Name="mnuModifyDependencyGroups" Header="Dependency Groups"        Click="mnuModifyDependencyGroups_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuCreateMeeting"          Header="Create Meeting"           Click="mnuCreateMeeting_Click"/>
+                <MenuItem x:Name="mnuViewMeetings"           Header="View Meetings"            Click="mnuViewMeetings_Click"/>
+                <MenuItem x:Name="mnuViewMeetingDetail"      Header="Meeting Details"          Click="mnuViewMeetingDetail_Click"/>
+                <MenuItem x:Name="mnuViewAllEducation"       Header="Education / Courses"      Click="mnuViewAllEducation_Click"/>
+                <MenuItem x:Name="mnuViewAllCourses"         Header="View All Courses"         Click="mnuViewAllCourses_Click"/>
+                <MenuItem x:Name="mnuAddACourse"             Header="Add A Course"             Click="mnuAddACourse_Click"/>
+                <MenuItem x:Name="mnuCreateNoticePage"       Header="Create Notice"            Click="mnuNoticePage_Click"/>
+                <MenuItem x:Name="mnuViewNoticesPage"        Header="View Notices"             Click="mnuViewNoticesPage_Click"/>
+                <MenuItem x:Name="mnuServiceAreaList"        Header="Service Areas"            Click="mnuServiceAreaList_Click"/>
+                <MenuItem x:Name="mnuCreateServiceArea"      Header="Create Service Area"      Click="mnuCreateServiceArea_Click"/>
+                <MenuItem x:Name="mnuClassProvidersHub"      Header="Class Providers Hub"      Click="mnuClassProvidersHub_Click"/>
+                <MenuItem x:Name="mnuAddSponsors"            Header="Add Sponsor"              Click="mnuAddSponsors_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuDonation"               Header="Manage Donations"         Click="mnuDonation_Click"/>
+                <MenuItem x:Name="mnuAcceptedDonationList"   Header="Accepted Donations"       Click="mnuAcceptedDonationList_Click"/>
+                <MenuItem x:Name="mnuAllAppointmentServices" Header="All Appointment Services" Click="mnuAllAppointmentServices_Click"/>
+                <Separator/>
+                <MenuItem x:Name="mnuProviderApplyList"      Header="Provider Applications"    Click="mnuProviderApplications_Click"/>
+                <MenuItem x:Name="mnuSupportTickets"         Header="Support Tickets"          Click="mnuSupportTickets_Click"/>
+                <MenuItem x:Name="mnuUserWarningHistory"     Header="User Warning History"     Click="mnuUserWarningHistory_Click"/>
+            </MenuItem>
+
             <MenuItem x:Name="mnuHelp" Header="Help">
-                <MenuItem x:Name="mnuAbout" Header="About" Click="mnuAbout_Click" />
-                <MenuItem x:Name="mnuContactUs" Header="Contact Us" Click="mnuContactUs_Click" />
-                <MenuItem x:Name="mnuAccountRecovery"
-                            Header="Account Recovery" 
-                            Click="mnuAccountRecovery_Click" />
-                
+                <MenuItem x:Name="mnuAbout"       Header="About CRS"           Click="mnuAbout_Click"/>
+                <MenuItem x:Name="mnuContactUs"   Header="Contact Us"          Click="mnuContactUs_Click"/>
+                <MenuItem x:Name="mnuSubmitTicket" Header="Submit Support Ticket" Click="mnuSubmitTicket_Click"/>
+                <MenuItem Header="Account Recovery"                             Click="mnuAccountRecovery_Click"/>
             </MenuItem>
-            <MenuItem x:Name="mnuSupport" Header="Support">
-                <MenuItem x:Name="mnuDonation" Header="My Donation" Click="mnuDonation_Click" />
-                <MenuItem x:Name="mnuBan" Header="User Banned" Click="mnuBan_Click" />
-                <MenuItem x:Name="mnuDonationApproval" Header="Donation Approval" Click="mnuDonationApproval_Click" />
+
+            <MenuItem x:Name="mnuLegal" Header="Legal">
+                <MenuItem x:Name="mnuPrivacyPolicy"      Header="Privacy Policy"       Click="mnuPrivacyPolicy_Click"/>
+                <MenuItem x:Name="mnuTermsAndConditions" Header="Terms and Conditions" Click="mnuTermsAndConditions_Click"/>
             </MenuItem>
 
         </Menu>
 
-        <!-- Header Area with Title and Account Info -->
+        <!-- ═══════════════════════════════════════════════════════════════
+             ROW 1 — Header
+             ═══════════════════════════════════════════════════════════════ -->
         <Grid x:Name="headerGrid" Grid.Row="1"
-            Background="{DynamicResource HeaderBackgroundBrush}"
-            Margin="-10,0,10,0">
-            <Grid.RowDefinitions>
-                <RowDefinition />
-            </Grid.RowDefinitions>
+              Background="{DynamicResource HeaderBackgroundBrush}"
+              Margin="-10,0,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
                 <ColumnDefinition Width="300" />
             </Grid.ColumnDefinitions>
 
-            <!-- Banner/Title Area -->
             <Border Grid.Column="0"
-                BorderBrush="{DynamicResource HeaderBorderBrush}"
-                BorderThickness="0,0,1,0" Padding="5" HorizontalAlignment="Left" Width="800">
+                    BorderBrush="{DynamicResource HeaderBorderBrush}"
+                    BorderThickness="0,0,1,0" Padding="5" HorizontalAlignment="Left" Width="800">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <TextBlock Text="🤝" Style="{StaticResource EmojiTextStyle}" FontSize="32" Margin="0,0,10,0"/>
                     <Label x:Name="lblGreeting" Content="Community Support System"
-                       FontSize="28" FontWeight="Bold"
-                       Foreground="{DynamicResource HeaderForegroundBrush}" HorizontalAlignment="Left"/>
+                           FontSize="28" FontWeight="Bold"
+                           Foreground="{DynamicResource HeaderForegroundBrush}" HorizontalAlignment="Left"/>
                 </StackPanel>
             </Border>
 
-            <!-- Account Settings Area -->
             <Border Background="{DynamicResource AccountPanelBrush}"
-                Padding="10 5 10 5" Margin="0,0,-10,-7" Grid.Column="1" 
+                    Padding="10,5,10,5" Margin="0,0,-10,-7" Grid.Column="1"
                     HorizontalAlignment="Right" Width="310">
                 <Grid HorizontalAlignment="Right" Width="270">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
+                        <ColumnDefinition Width="95"/>
                     </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="24"/>
                         <RowDefinition />
                     </Grid.RowDefinitions>
 
-                    <StackPanel Grid.Row="0" 
-                                Orientation="Horizontal" 
-                                HorizontalAlignment="Left" 
-                                Margin="61,0,0,0" 
-                                Width="182">
+                    <!-- Row 0: Gear icon + label | Sign Up button -->
+                    <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal"
+                                HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Center">
                         <TextBlock Text="⚙️" Style="{StaticResource EmojiTextStyle}" FontSize="14" Margin="0,2,5,0"/>
                         <Label x:Name="lblAccountSettings" FontSize="12"
                                Content="Accounts, Settings, &amp; Info"
                                Foreground="{DynamicResource AccountLabelForeground}"
-                               FontWeight="Bold"/>
+                               FontWeight="Bold" Padding="0" VerticalAlignment="Center"/>
                     </StackPanel>
 
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" 
-                                HorizontalAlignment="Left" VerticalAlignment="Center" Height="38" Width="315">
+                    <Button x:Name="btnSignUp" Grid.Row="0" Grid.Column="1"
+                            Click="btnSignUp_Click"
+                            Style="{StaticResource LoginButtonStyle}"
+                            Width="85"
+                            VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📝" Style="{StaticResource EmojiTextStyle}" FontSize="13" Margin="0,0,4,0"/>
+                            <TextBlock Text="Sign Up" FontSize="13"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Row 1: Search box + Search button | Login button -->
+                    <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal"
+                                HorizontalAlignment="Left" VerticalAlignment="Center" Height="38">
                         <TextBox x:Name="txtSearch" Width="108" Height="28"
-                             VerticalContentAlignment="Center"
-                             BorderBrush="{DynamicResource SearchInputBorderBrush}"
-                             BorderThickness="1"
-                             KeyDown="txtSearch_KeyDown"/>
-                        <Button x:Name="btnSearch" Content="Search" Click="btnSearch_Click" 
+                                 VerticalContentAlignment="Center"
+                                 BorderBrush="{DynamicResource SearchInputBorderBrush}"
+                                 BorderThickness="1"
+                                 KeyDown="txtSearch_KeyDown"/>
+                        <Button x:Name="btnSearch" Content="Search" Click="btnSearch_Click"
                                 Style="{StaticResource SearchButtonStyle}"/>
-                        <Button x:Name="btnLogin" Click="btnLogin_Click"
-                                Style="{StaticResource LoginButtonStyle}" Width="85">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="🔑" Style="{StaticResource EmojiTextStyle}" FontSize="14" Margin="0,0,5,0"/>
-                                <TextBlock Text="Login" Width="37"/>
-                            </StackPanel>
-                        </Button>
                     </StackPanel>
+
+                    <Button x:Name="btnLogin" Grid.Row="1" Grid.Column="1"
+                            Click="btnLogin_Click"
+                            Style="{StaticResource LoginButtonStyle}"
+                            Width="85"
+                            VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔑" Style="{StaticResource EmojiTextStyle}" FontSize="14" Margin="0,0,5,0"/>
+                            <TextBlock Text="Login" Width="37"/>
+                        </StackPanel>
+                    </Button>
                 </Grid>
             </Border>
         </Grid>
 
-        <!-- Navigation Buttons -->
+        <!-- ═══════════════════════════════════════════════════════════════
+             ROW 2 — Nav Bar: UniformGrid (left) + NotificationCenter (right)
+             ═══════════════════════════════════════════════════════════════ -->
         <Border x:Name="navBar" Grid.Row="2"
-            BorderBrush="{DynamicResource NavBarBorderBrush}"
-            BorderThickness="0,1,0,1"
-            Background="{DynamicResource NavBarBackgroundBrush}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition />
-                    <ColumnDefinition />
-                    <ColumnDefinition />
-                    <ColumnDefinition />
-                    <ColumnDefinition />
-                    <ColumnDefinition Width="180" />
-                    <!-- Increased width to accommodate notification center -->
-                </Grid.ColumnDefinitions>
+                BorderBrush="{DynamicResource NavBarBorderBrush}"
+                BorderThickness="0,1,0,1"
+                Background="{DynamicResource NavBarBackgroundBrush}">
+            <DockPanel LastChildFill="True">
 
-                <Button x:Name="btnClient" Grid.Column="0" Click="btnForClients_Click" 
-                        Style="{StaticResource ModernNavButton}">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <TextBlock Text="👥" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
-                        <TextBlock Text="For&#x0a;Clients" TextAlignment="Center" LineHeight="18"/>
-                    </StackPanel>
-                </Button>
+                <!-- Notification bell docks right. Declared first so it claims its
+                     slot before the UniformGrid expands to fill remaining space. -->
+                <controls:NotificationCenter x:Name="notificationCenter"
+                                             DockPanel.Dock="Right"
+                                             VerticalAlignment="Center"
+                                             HorizontalAlignment="Right"
+                                             Margin="0,0,10,0"/>
 
-                <Button x:Name="btnServices" Grid.Column="1" Click="btnServices_Click" 
-                        Style="{StaticResource ModernNavButton}">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <TextBlock Text="📍" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
-                        <TextBlock Text="Nearby&#x0a;Services" TextAlignment="Center" LineHeight="18"/>
-                    </StackPanel>
-                </Button>
-
-                <Button x:Name="btnDonate" Grid.Column="2" Click="btnDonate_Click" 
-                        Style="{StaticResource ModernNavButton}">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <TextBlock Text="🎁" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
-                        <TextBlock Text="Where to&#x0a;Donate" TextAlignment="Center" LineHeight="18"/>
-                    </StackPanel>
-                </Button>
-
-                <Button x:Name="btnHelp" Grid.Column="3" Click="btnHelp_Click" 
-                        Style="{StaticResource ModernNavButton}">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <TextBlock Text="🆘" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
-                        <TextBlock Text="How to&#x0a;Help" TextAlignment="Center" LineHeight="18"/>
-                    </StackPanel>
-                </Button>
-
-                <Button x:Name="btnProviders" Grid.Column="4" Click="btnProviders_Click" 
-                        Style="{StaticResource ModernNavButton}">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <TextBlock Text="🏢" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
-                        <TextBlock Text="For&#x0a;Providers" TextAlignment="Center" LineHeight="18"/>
-                    </StackPanel>
-
-                    <!-- Add Context Menu -->
-                    <Button.ContextMenu>
-                        <ContextMenu x:Name="providersContextMenu">
-                            <MenuItem Header="Create Provider Account" Click="mnuCreateProvider_Click">
-                                <MenuItem.Icon>
-                                    <TextBlock Text="➕" Style="{StaticResource EmojiTextStyle}" FontSize="16"/>
-                                </MenuItem.Icon>
-                            </MenuItem>
-                            <MenuItem Header="View/Search All Providers" Click="mnuViewAllProviders_Click">
-                                <MenuItem.Icon>
-                                    <TextBlock Text="📋" Style="{StaticResource EmojiTextStyle}" FontSize="16"/>
-                                </MenuItem.Icon>
-                            </MenuItem>
-                            <Separator/>
-                            <MenuItem Header="Update Provider" Click="mnuUpdateProvider_Click">
-                                <MenuItem.Icon>
-                                    <TextBlock Text="✏️" Style="{StaticResource EmojiTextStyle}" FontSize="16"/>
-                                </MenuItem.Icon>
-                            </MenuItem>
-                            <MenuItem Header="Deactivate Provider" Click="mnuDeactivateProvider_Click">
-                                <MenuItem.Icon>
-                                    <TextBlock Text="❌" Style="{StaticResource EmojiTextStyle}" FontSize="16"/>
-                                </MenuItem.Icon>
-                            </MenuItem>
-                        </ContextMenu>
-                    </Button.ContextMenu>
-                </Button>
-
-                <!-- Container for About button and Notification Center -->
-                <Grid Grid.Column="5" Margin="5,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <Button x:Name="btnAbout" Grid.Column="0" Click="btnAbout_Click" 
-                            Style="{StaticResource ModernNavButton}" Width="100" Margin="0,0,10,0">
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <TextBlock Text="ℹ️" Style="{StaticResource EmojiTextStyle}" FontSize="18" Margin="0,0,8,0"/>
-                            <TextBlock Text="About&#x0a;Us" TextAlignment="Center" LineHeight="18"/>
-                        </StackPanel>
-                    </Button>
-
-                    <!-- Notification Center - Properly positioned -->
-                    <controls:NotificationCenter x:Name="notificationCenter" 
-                        Grid.Column="1"
-                        VerticalAlignment="Center" 
-                        HorizontalAlignment="Center"/>
-                </Grid>
-            </Grid>
+                <!-- Dynamically rebuilt by BuildNavBar() — populated with buttons,
+                     Columns set to the button count each rebuild.
+                     MaxWidth caps per-button growth via BuildNavBar setting
+                     MaxWidth=180 on each button; the grid itself can still stretch
+                     so the layout looks natural with 3 or 9 items alike. -->
+                <UniformGrid x:Name="navButtonGrid"
+                             Rows="1"
+                             HorizontalAlignment="Left"
+                             VerticalAlignment="Stretch"
+                             Margin="5,0"/>
+            </DockPanel>
         </Border>
 
-        <!-- Main Content Area -->
+        <!-- ═══════════════════════════════════════════════════════════════
+             ROW 3 — Sidebar + Content Frame
+             ═══════════════════════════════════════════════════════════════ -->
         <Grid Grid.Row="3" Background="{DynamicResource SidebarBackgroundBrush}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition x:Name="sidebarColumn" Width="250" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- Left Sidebar with Sections -->
-            <Border x:Name="sidebarBorder" Grid.Column="0" 
-                Background="{DynamicResource SidebarBackgroundBrush}"
-                BorderBrush="{DynamicResource SidebarBorderBrush}"
-                BorderThickness="0,0,1,0">
+            <Border x:Name="sidebarBorder" Grid.Column="0"
+                    Background="{DynamicResource SidebarBackgroundBrush}"
+                    BorderBrush="{DynamicResource SidebarBorderBrush}"
+                    BorderThickness="0,0,1,0">
                 <StackPanel Margin="0,10,0,0">
-                    <!-- My Appointments Section -->
                     <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
-                        BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblMyAppointments" IsExpanded="True" 
+                            BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblMyAppointments" IsExpanded="True"
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="📅" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
                                     <TextBlock Text="My Appointments"
-                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
+                                               Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
-                                <TextBlock Text="No appointments scheduled" 
-                                           FontWeight="Normal" FontStyle="Italic" 
+                                <TextBlock Text="No appointments scheduled"
+                                           FontWeight="Normal" FontStyle="Italic"
                                            Foreground="Gray" Margin="5,0"/>
-                                <!-- Appointment items will go here -->
                             </StackPanel>
                         </Expander>
                     </Border>
 
-                    <!-- My Messages Section -->
                     <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
-                        BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblMyMessages" IsExpanded="False" 
+                            BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblMyMessages" IsExpanded="False"
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="💬" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
                                     <TextBlock Text="My Messages"
-                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
+                                               Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
-                                <TextBlock Text="No new messages" 
-                                           FontWeight="Normal" FontStyle="Italic" 
+                                <TextBlock Text="No new messages"
+                                           FontWeight="Normal" FontStyle="Italic"
                                            Foreground="Gray" Margin="5,0"/>
-                                <!-- Message items will go here -->
                             </StackPanel>
                         </Expander>
                     </Border>
 
-                    <!-- My Favorites Section -->
                     <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
-                        BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblMyFavorites" IsExpanded="False" 
+                            BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblMyFavorites" IsExpanded="False"
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="❤️" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
                                     <TextBlock Text="My Favorites"
-                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
+                                               Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
-                                <TextBlock Text="No favorites saved" 
-                                           FontWeight="Normal" FontStyle="Italic" 
+                                <TextBlock Text="No favorites saved"
+                                           FontWeight="Normal" FontStyle="Italic"
                                            Foreground="Gray" Margin="5,0"/>
-                                <!-- Favorite items will go here -->
                             </StackPanel>
                         </Expander>
                     </Border>
 
-                    <!-- Announcements Section -->
                     <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
                         BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblAnnouncements" IsExpanded="False" 
-                                  FontWeight="Bold" Margin="5">
+                        <Expander x:Name="lblAnnouncements" IsExpanded="True"
+                            FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="📢" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
+                                    <TextBlock Text="📢"
+                                       Style="{StaticResource EmojiTextStyle}"
+                                       FontSize="16" Margin="0,0,8,0"/>
                                     <TextBlock Text="Announcements"
                                         Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
+
                             <StackPanel Margin="10,5,5,5">
-                                <TextBlock Text="No announcements" 
-                                           FontWeight="Normal" FontStyle="Italic" 
-                                           Foreground="Gray" Margin="5,0"/>
-                                <Button x:Name="btnAnnouncementNavigation"
-                                          Content="Post New Announcement"
-                                          MouseDoubleClick="btnAnnouncementNavigation_MouseDoubleClick"
-                                          Margin="5" Padding="8,4" Background="#E8F4F8"
-                                          BorderBrush="#4A90A4" BorderThickness="1" Cursor="Hand"/>
-                                <!-- Announcement items will go here -->
+
+                                <!-- Three title buttons — populated at runtime by
+                                 LoadSidebarAnnouncements(). Each button's DataContext
+                                 is the full Announcement so the click handler knows
+                                 which one to open. -->
+                                <Button x:Name="btnAnnouncement1"
+                                    Visibility="Collapsed"
+                                    HorizontalContentAlignment="Left"
+                                    Margin="2,2,2,2" Padding="8,4"
+                                    Style="{StaticResource BtnTeal}"
+                                    Cursor="Hand"
+                                    Click="btnSidebarAnnouncement_Click"/>
+                                <Button x:Name="btnAnnouncement2"
+                                    Visibility="Collapsed"
+                                    HorizontalContentAlignment="Left"
+                                    Margin="2,2,2,2" Padding="8,4"
+                                     Style="{StaticResource BtnTeal}"
+                                    Cursor="Hand"
+                                    Click="btnSidebarAnnouncement_Click"/>
+                                <Button x:Name="btnAnnouncement3"
+                                    Visibility="Collapsed"
+                                    HorizontalContentAlignment="Left"
+                                    Margin="2,2,2,2" Padding="8,4"
+                                     Style="{StaticResource BtnTeal}"
+                                    Cursor="Hand"
+                                    Click="btnSidebarAnnouncement_Click"/>
+
+                                <!-- Shown when there are no active announcements. -->
+                                <TextBlock x:Name="txtNoAnnouncements"
+                                   Text="No announcements"
+                                   FontWeight="Normal" FontStyle="Italic"
+                                   Foreground="Gray" Margin="5,4"
+                                   Visibility="Collapsed"/>
+
+                                <!-- Separator before the two action buttons. -->
+                                <Separator Margin="4,6,4,4"/>
+
+                                <!-- View All — visible to all users. -->
+                                <Button x:Name="btnViewAllAnnouncements"
+                                    Content="View All Announcements"
+                                    Margin="2,2,2,2" Padding="8,4"
+                                    Style="{StaticResource BtnPrimary}"
+                                    Cursor="Hand"
+                                    Click="btnViewAllAnnouncements_Click"/>
+
+                                <!-- Post New — role-gated in code-behind. Default hidden. -->
+                                <Button x:Name="btnSidebarPostAnnouncement"
+                                Content="Post New Announcement"
+                                Visibility="Collapsed"
+                                Margin="2,2,2,2" Padding="8,4"
+                                Style="{StaticResource BtnPrimary}"
+                                Cursor="Hand"
+                                Click="btnSidebarPostAnnouncement_Click"/>
                             </StackPanel>
                         </Expander>
                     </Border>
-
-                    <!-- Events Section -->
                     <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
-                        BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblEvents" IsExpanded="False" 
+                            BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblEvents" IsExpanded="False"
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="🎉" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
                                     <TextBlock Text="Events"
-                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
+                                               Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
-                                <TextBlock Text="No Events Listed" 
-                                           FontWeight="Normal" FontStyle="Italic" 
+                                <TextBlock Text="No Events Listed"
+                                           FontWeight="Normal" FontStyle="Italic"
                                            Foreground="Gray" Margin="5,0"/>
-                                <!-- Event items will go here -->
                             </StackPanel>
                         </Expander>
                     </Border>
 
-                    <!-- Calendar Section -->
                     <Border BorderBrush="{DynamicResource SidebarBorderBrush}"
-                        BorderThickness="0,0,0,1" Margin="5">
-                        <Expander x:Name="lblCalendar" IsExpanded="False" 
+                            BorderThickness="0,0,0,1" Margin="5">
+                        <Expander x:Name="lblCalendar" IsExpanded="False"
                                   FontWeight="Bold" Margin="5">
                             <Expander.Header>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="🗓️" Style="{StaticResource EmojiTextStyle}" FontSize="16" Margin="0,0,8,0"/>
                                     <TextBlock Text="Calendar"
-                                        Foreground="{DynamicResource SidebarForegroundBrush}"/>
+                                               Foreground="{DynamicResource SidebarForegroundBrush}"/>
                                 </StackPanel>
                             </Expander.Header>
                             <StackPanel Margin="10,5,5,5">
@@ -537,34 +609,47 @@
                 </StackPanel>
             </Border>
 
-            <!-- Main Content Area (Right Side) -->
             <Border Grid.Column="1" Background="White" Padding="0">
-                <!-- Frame to host Pages -->
-                <Frame x:Name="FeatureFrame" NavigationUIVisibility="Hidden" Navigated="FeatureFrame_Navigated" />
+                <Frame x:Name="FeatureFrame" NavigationUIVisibility="Hidden" Navigated="FeatureFrame_Navigated"/>
             </Border>
         </Grid>
 
-        <!-- Status Bar -->
+        <!-- ═══════════════════════════════════════════════════════════════
+             ROW 4 — Breadcrumb bar
+             ═══════════════════════════════════════════════════════════════ -->
+        <Border Grid.Row="4"
+                Background="{DynamicResource NavBarBackgroundBrush}"
+                BorderBrush="{DynamicResource NavBarBorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="15,0">
+            <StackPanel x:Name="breadcrumbPanel"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             ROW 5 — Status Bar
+             ═══════════════════════════════════════════════════════════════ -->
         <StatusBar Grid.Row="5"
-           Background="{DynamicResource StatusBarBackgroundBrush}"
-           BorderBrush="{DynamicResource StatusBarBorderBrush}"
-           BorderThickness="0,1,0,0">
-            <StatusBarItem x:Name="statMessage" Padding="20 0">
+                   Background="{DynamicResource StatusBarBackgroundBrush}"
+                   BorderBrush="{DynamicResource StatusBarBorderBrush}"
+                   BorderThickness="0,1,0,0">
+            <StatusBarItem x:Name="statMessage" Padding="20,0">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="👋"
-                       Style="{StaticResource EmojiTextStyle}"
-                       FontSize="14" Margin="0,0,8,0"
-                       Foreground="{DynamicResource StatusBarForegroundBrush}"/>
+                               Style="{StaticResource EmojiTextStyle}"
+                               FontSize="14" Margin="0,0,8,0"
+                               Foreground="{DynamicResource StatusBarForegroundBrush}"/>
                     <TextBlock x:Name="txtStatusMessage"
-                       Text="Welcome. Please log in to continue."
-                       Foreground="{DynamicResource StatusBarForegroundBrush}"/>
+                               Text="Welcome. Please log in to continue."
+                               Foreground="{DynamicResource StatusBarForegroundBrush}"/>
                 </StackPanel>
             </StatusBarItem>
         </StatusBar>
-        <!-- Account Recovery Overlay -->
+
         <ContentControl x:Name="ModalHost"
-                Grid.RowSpan="6"
-                Visibility="Collapsed"
-                Panel.ZIndex="999"/>
+                        Grid.RowSpan="6"
+                        Visibility="Collapsed"
+                        Panel.ZIndex="999"/>
     </Grid>
 </Window>

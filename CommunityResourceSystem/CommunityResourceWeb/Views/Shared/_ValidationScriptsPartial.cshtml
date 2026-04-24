@@ -1,2 +1,15 @@
-﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/06/2026
+    Summary:        Partial view that loads jQuery and the jQuery Unobtrusive Validation
+                    scripts required for client-side DataAnnotations validation on MVC forms.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/17/2026
+    What Was Changed: Added jQuery script reference ahead of validation libraries.
+                      Bootstrap 5 does not bundle jQuery, so jquery.validate.min.js
+                      was crashing with "jQuery is not defined" on load.
+*@
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>

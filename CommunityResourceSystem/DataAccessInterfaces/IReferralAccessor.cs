@@ -71,5 +71,22 @@ namespace DataAccessInterfaces
         /// <returns>List of referrals for the user (empty list if none)</returns>
         /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
         public List<Referral> SelectReferralsByUser(string userID);
+
+        /// <summary>
+        /// Creator:    Edward McKeown
+        /// Created:    04/19/2026
+        /// Summary:    Retrieves every referral in the database, newest first.
+        ///             Calls sp_select_all_referrals. Used by the "Source
+        ///             Referral" linking dropdown on the Create Case form
+        ///             (CRS-SYS-55). Status-based filtering is applied
+        ///             client-side in the presentation layer so one call
+        ///             covers the All / Active / Submitted filter views.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        /// <returns>List of all referrals (empty list if none)</returns>
+        /// <exception cref="Microsoft.Data.SqlClient.SqlException">Database error</exception>
+        public List<Referral> SelectAllReferrals();
     }
 }

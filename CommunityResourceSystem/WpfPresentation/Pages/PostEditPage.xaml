@@ -1,0 +1,96 @@
+﻿<!--
+    <summary>
+    Creator: Blake Blong
+    Created: 04/15/2026
+    Summary: This page allows users to edit a post.
+    Last Updated By: Blake Blong
+    Last Updated: 04/15/2026
+    Changes: Initial Creation
+    </summary>
+-->
+    <Page x:Class="WpfPresentation.Pages.PostEditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" Loaded="PostEditPage_Loaded"
+      d:DesignHeight="500" d:DesignWidth="850"
+      Title="Edit Post"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Edit Post" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="10" MaxWidth="500" HorizontalAlignment="Left">
+
+                    <TextBlock Text="Post" FontSize="18" FontWeight="SemiBold" 
+                               Margin="0,0,0,5"/>
+                    <Separator Margin="0,0,0,15"/>
+
+                    <!-- Validation Summary -->
+                    <TextBlock x:Name="txtValidationError" 
+                               Foreground="Red" FontSize="13"
+                               TextWrapping="Wrap" Margin="0,0,0,10"
+                               Visibility="Collapsed"/>
+
+                    <!-- Title -->
+                    <TextBlock Text="Title" FontWeight="SemiBold" 
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtTitle" Height="30" 
+                             Padding="5,3" FontSize="14"/>
+                    <TextBlock x:Name="txtTitleError" Foreground="Red" 
+                               FontSize="12" Margin="0,2,0,10"
+                               Visibility="Collapsed"/>
+
+                    <!-- Content -->
+                    <TextBlock Text="Content" FontWeight="SemiBold" 
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtContent" Height="200" 
+                             Padding="5,3" FontSize="14"
+                             TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+                    <TextBlock x:Name="txtContentError" Foreground="Red" 
+                               FontSize="12" Margin="0,2,0,15"
+                               Visibility="Collapsed"/>
+
+                    <!-- Buttons -->
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,15">
+                        <Button Content="Update" Width="120" Height="40"
+                                Background="#4A90A4" Foreground="White" 
+                                FontWeight="Bold" BorderThickness="0"
+                                Click="UpdatePost_Click"/>
+                        <Button Content="Cancel" Width="100" Height="40" 
+                                Margin="10,0,0,0"
+                                Background="#6C757D" Foreground="White" 
+                                FontWeight="Bold" BorderThickness="0"
+                                Click="BackToList_Click"/>
+                    </StackPanel>
+
+                    <!-- Back to List -->
+                    <TextBlock>
+                        <Hyperlink Click="BackToList_Click">
+                            Back to List
+                        </Hyperlink>
+                    </TextBlock>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

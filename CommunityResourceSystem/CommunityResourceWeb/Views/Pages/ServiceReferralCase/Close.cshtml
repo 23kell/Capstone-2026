@@ -1,0 +1,73 @@
+﻿@*
+    Destination:     Views/Pages/ServiceReferralCase/Close.cshtml
+    Creator:         Edward McKeown
+    Created:         04/18/2026
+    Summary:         Close-case form for CRS-SYS-58. Captures a required
+                     closure reason before calling ServiceReferralCaseManager
+                     .CloseCase. Login required and gated by controller.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/18/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model CommunityResourceWeb.Models.ServiceReferralCaseCloseViewModel
+@{
+    ViewData["Title"] = "Close Case";
+    ViewData["ActivePage"] = "CaseManagement";
+}
+
+<div class="ref-header">
+    <h2><i class="bi bi-x-circle me-2"></i>Close Case</h2>
+    <small>Case #@Model.CaseID — @Model.CaseTitle</small>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        <strong>Please correct the errors below.</strong>
+        <ul class="mb-0 mt-1">
+            @foreach (var error in ViewData.ModelState.Values
+                    .SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<div class="alert alert-warning">
+    <i class="bi bi-info-circle me-2"></i>
+    Closing a case is permanent. The case record is preserved in client
+    history and cannot be re-opened through the UI.
+</div>
+
+<form asp-action="Close" asp-controller="ServiceReferralCase"
+      asp-route-id="@Model.CaseID" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="CaseID" />
+
+    <div class="section-card">
+        <h5><i class="bi bi-card-text me-2"></i>Closure Details</h5>
+        <div class="mb-3">
+            <label asp-for="ClosureReason" class="form-label">
+                Closure Reason<span class="required-star">*</span>
+            </label>
+            <textarea asp-for="ClosureReason" class="form-control" rows="4"
+                      placeholder="Why is this case being closed?"></textarea>
+            <span asp-validation-for="ClosureReason" class="text-danger small"></span>
+            <div class="field-hint">Up to 500 characters.</div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 mt-3 mb-3">
+        <button type="submit" class="btn btn-danger px-5">
+            <i class="bi bi-x-circle me-2"></i>Close Case
+        </button>
+        <a asp-action="Details" asp-controller="ServiceReferralCase"
+           asp-route-id="@Model.CaseID"
+           class="btn btn-outline-secondary px-5">
+            <i class="bi bi-arrow-left me-2"></i>Cancel
+        </a>
+    </div>
+</form>

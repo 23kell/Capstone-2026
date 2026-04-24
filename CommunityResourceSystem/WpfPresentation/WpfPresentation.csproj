@@ -9,13 +9,19 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Images\BlankImage%28NoImageSelected%29\noimage.png" />
+    <None Remove="Images\headshots\CameronBredberg_headshot.jpg" />
     <None Remove="Images\headshots\edward_mckeown.jpg" />
+    <None Remove="Images\headshots\MohmedAhmed.jpg" />
     <None Remove="Images\headshots\wilson_cooper.jpg" />
+    <None Remove="Images\headshots\yahya_halim_headshot.png" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Emoji.Wpf" Version="0.3.4" />
     <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
     <PackageReference Include="Microsoft.jQuery.Unobtrusive.Validation" Version="4.0.0" />
   </ItemGroup>
 
@@ -31,12 +37,16 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Images\BlankImage(NoImageSelected)\noimage.png" />
+    <Resource Include="Images\headshots\CameronBredberg_headshot.jpg" />
     <Resource Include="Images\headshots\edward_mckeown.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Images\headshots\MohmedAhmed.jpg" />
     <Resource Include="Images\headshots\wilson_cooper.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Images\headshots\yahya_halim_headshot.png" />
   </ItemGroup>
 
   <ItemGroup>

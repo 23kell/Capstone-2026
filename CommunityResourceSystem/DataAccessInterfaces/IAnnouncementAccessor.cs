@@ -11,9 +11,11 @@ namespace DataAccessInterfaces
     /// Creator: Robert Biggart
     /// Created: 01/26/2026
     /// Summary: The course Annnouncement Interface
-    /// Last Updated By: Robert Biggart
-    /// Last Updated: 01/26/2026
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 04/19/2026
+    /// What Was Changed: Added SelectAnnouncements to back the list page and
+    ///                   the sidebar "recent announcements" feature.
+    ///                   CRS-SP-63 / CRS-SP-64.
     /// </summary>
     public interface IAnnouncementAccessor
     {
@@ -34,7 +36,7 @@ namespace DataAccessInterfaces
             DateTime? beginDisplayAt,
             DateTime? endDisplayAt,
             DateTime? importantDateTime,
-            string addressees
+            string groupName
             );
 
         /// <summary>
@@ -58,7 +60,7 @@ namespace DataAccessInterfaces
             DateTime? beginDisplayAt,
             DateTime? endDisplayAt,
             DateTime? importantDateTime,
-            string addressees,
+            string groupName,
 
             // New Values
             string newAnnouncementTitle,
@@ -69,7 +71,7 @@ namespace DataAccessInterfaces
             DateTime? newBeginDisplayAt,
             DateTime? newEndDisplayAt,
             DateTime? newImportantDateTime,
-            string newAddressees
+            string newGroupName
             );
 
         /// <summary>
@@ -81,5 +83,21 @@ namespace DataAccessInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         public Announcement SelectAnnouncementByID(string announcementID);
+
+        /// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            04/19/2026
+        /// Summary:            Selects announcements ordered most recent first
+        ///                     (BeginDisplayAt DESC). When activeOnly is true,
+        ///                     only rows currently within their display window
+        ///                     are returned.
+        ///                     Calls: sp_select_announcements.
+        ///                     CRS-SP-63 — View announcement list
+        ///                     CRS-SP-64 — Sidebar recent announcements.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       04/19/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        List<Announcement> SelectAnnouncements(bool activeOnly);
     }
 }

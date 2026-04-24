@@ -1,0 +1,165 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/19/2026
+    Summary:        Admin-only "Post New Announcement" form (CRS-SP-63).
+                    Role gate on the controller action — this view trusts
+                    that the user reached it legitimately.
+                    Path: Views/Pages/Announcements/Create.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   04/19/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.AnnouncementCreateViewModel
+
+@{
+    ViewData["Title"] = "Post New Announcement";
+    ViewData["ActivePage"] = "Announcements";
+}
+
+<div class="crs-page-header">
+    <h1 class="crs-page-title">
+        <i class="bi bi-plus-circle me-2" style="color: var(--crs-primary);"></i>
+        Post New Announcement
+    </h1>
+    <p class="crs-page-subtitle">
+        Create an announcement visible to the CRS community.
+    </p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"
+             role="alert"></div>
+
+        <div class="content-card">
+            <form asp-controller="Announcement" asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="AnnouncementTitle" class="form-label fw-semibold">
+                        Title <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="AnnouncementTitle"
+                           class="form-control"
+                           maxlength="50"
+                           autofocus />
+                    <span asp-validation-for="AnnouncementTitle"
+                          class="text-danger small"></span>
+                    <div class="form-text">Up to 50 characters.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="AnnouncementDetails" class="form-label fw-semibold">
+                        Details <span class="text-danger">*</span>
+                    </label>
+                    <textarea asp-for="AnnouncementDetails"
+                              class="form-control"
+                              rows="6"
+                              placeholder="The full message for the announcement."></textarea>
+                    <span asp-validation-for="AnnouncementDetails"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="AnnouncementType" class="form-label fw-semibold">
+                            Type <span class="text-danger">*</span>
+                        </label>
+                        <select asp-for="AnnouncementType" class="form-select">
+                            @foreach (var opt in
+                                                        CommunityResourceWeb.Models.AnnouncementCreateViewModel.TypeChoices)
+                            {
+                                <option value="@opt">@opt</option>
+                            }
+                        </select>
+                        <span asp-validation-for="AnnouncementType"
+                              class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Importance" class="form-label fw-semibold">
+                            Importance <span class="text-danger">*</span>
+                        </label>
+                        <select asp-for="Importance" class="form-select">
+                            @foreach (var opt in
+                                                        CommunityResourceWeb.Models.AnnouncementCreateViewModel.ImportanceChoices)
+                            {
+                                <option value="@opt">@opt</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Importance"
+                              class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Location" class="form-label fw-semibold">
+                        Location
+                    </label>
+                    <input asp-for="Location" class="form-control"
+                           placeholder="City, venue, or site name (optional)" />
+                    <span asp-validation-for="Location"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="BeginDisplayAt" class="form-label fw-semibold">
+                            Begin displaying on <span class="text-danger">*</span>
+                        </label>
+                        <input asp-for="BeginDisplayAt" type="datetime-local"
+                               class="form-control" />
+                        <span asp-validation-for="BeginDisplayAt"
+                              class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="EndDisplayAt" class="form-label fw-semibold">
+                            Stop displaying on <span class="text-danger">*</span>
+                        </label>
+                        <input asp-for="EndDisplayAt" type="datetime-local"
+                               class="form-control" />
+                        <span asp-validation-for="EndDisplayAt"
+                              class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="ImportantDateTime" class="form-label fw-semibold">
+                            Important date/time
+                        </label>
+                        <input asp-for="ImportantDateTime" type="datetime-local"
+                               class="form-control" />
+                        <div class="form-text">
+                            Optional — the date being announced (e.g. start of an event).
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="GroupName" class="form-label fw-semibold">
+                            Group Name
+                        </label>
+                        <input asp-for="GroupName" class="form-control"
+                               placeholder="Who this is for (optional)" />
+                        <span asp-validation-for="GroupName"
+                              class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a asp-controller="Announcement" asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-crs-primary">
+                        <i class="bi bi-send me-1"></i> Post Announcement
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

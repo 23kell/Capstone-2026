@@ -1,4 +1,4 @@
-﻿using DataDomain;
+using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
 using Microsoft.IdentityModel.Tokens;
@@ -23,24 +23,30 @@ namespace WpfPresentation.Pages
     /// Creator: Celeste Brammer
     /// Created: 02/20/2026
     /// Summary: Code for the AcceptedDonationList.xaml page
-    /// Last Updated By: Celeste Brammer
-    /// Last Updated: 02/20/2026
-    /// What Was Changed: Initial creation
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 04/15/2026
+    /// What Was Changed: Added donation check-in integration to show which items
+    ///                   came from donation check-ins, their quantities, and donation source.
     /// </summary>
     public partial class AcceptedDonationList : Page
     {
         UserVM _accessToken;
         IItemManager _itemManager;
+        IDonationCheckInManager _checkInManager;
         List<Item> _allItems;
         List<Item> _filteredItems;
+        List<DonationCheckIn> _completedCheckIns;
+        Dictionary<string, int> _incomingQuantities = new Dictionary<string, int>();
         bool _loading;
         public AcceptedDonationList(UserVM accessToken)
         {
             _loading = true;
             _accessToken = accessToken;
             _itemManager = new ItemManager();
+            _checkInManager = new DonationCheckInManager();
             InitializeComponent();
             LoadItemList();
+            LoadCheckInData();
             PopulateFilterBox();
             _loading = false;
         }
@@ -70,6 +76,79 @@ namespace WpfPresentation.Pages
                 {
                     MessageBox.Show(ex.Message);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/15/2026
+        /// Summary: Loads all completed donation check-in records to cross-reference
+        ///          with inventory items for source tracking.
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added logic to also load incoming quantities from Approved donations.
+        /// </summary>
+        void LoadCheckInData()
+        {
+            try
+            {
+                // 1. Process Checked-in Items (already in storage)
+                var allCheckIns = _checkInManager.GetAllDonationCheckIns();
+                _completedCheckIns = allCheckIns?
+                    .Where(c => c.StorageStatus == "In Storage" && c.Active)
+                    .ToList() ?? new List<DonationCheckIn>();
+
+                // 2. Process Incoming/Approved Donations
+                LogicLayer.DonationManager donationManager = new LogicLayer.DonationManager();
+                _incomingQuantities.Clear();
+                var approvedDonations = donationManager.GetDonationsByStatus("Approved");
+                
+                int totalIncomingQty = 0;
+                foreach (var donation in approvedDonations)
+                {
+                    var lines = donationManager.GetDonationLines(donation.DonationID);
+                    foreach (var line in lines)
+                    {
+                        string targetItemID = !string.IsNullOrEmpty(line.ItemID) ? line.ItemID : line.LineDescription;
+                        if (!string.IsNullOrEmpty(targetItemID))
+                        {
+                            if (!_incomingQuantities.ContainsKey(targetItemID))
+                                _incomingQuantities[targetItemID] = 0;
+                            _incomingQuantities[targetItemID] += line.ItemQuantity;
+                            totalIncomingQty += line.ItemQuantity;
+                        }
+                    }
+                }
+
+                // Update the info text to summarize both checked-in and incoming
+                if (_completedCheckIns.Count > 0 || totalIncomingQty > 0)
+                {
+                    int totalQtyFromDonations = _completedCheckIns.Sum(c => c.ItemQuantity);
+                    int uniqueItemsFromDonations = _completedCheckIns.Select(c => c.ItemID).Distinct().Count();
+                    
+                    string summary = "";
+                    if (_completedCheckIns.Count > 0)
+                    {
+                        summary += $"📦 {totalQtyFromDonations} items received from {_completedCheckIns.Count} check-in(s). ";
+                    }
+                    if (totalIncomingQty > 0)
+                    {
+                        summary += $"🚚 {totalIncomingQty} items currently Incoming (Approved).";
+                    }
+
+                    txtCheckInSummary.Text = summary;
+                    txtCheckInSummary.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    txtCheckInSummary.Visibility = Visibility.Collapsed;
+                }
+            }
+            catch
+            {
+                _completedCheckIns = new List<DonationCheckIn>();
+                _incomingQuantities.Clear();
+                txtCheckInSummary.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -125,9 +204,9 @@ namespace WpfPresentation.Pages
         /// Created: 02/20/2026
         /// Summary: Displays Items using elements in _filteredItems
         ///          If list is empty, displays a notice for no results
-        /// Last Updated By: Celeste Brammer
-        /// Last Updated: 02/20/2026
-        /// What Was Changed: Initial creation
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added donation check-in source column highlighting
         /// </summary>
         void UpdateItemGrid()
         {
@@ -135,18 +214,103 @@ namespace WpfPresentation.Pages
             {
                 gridItems.Visibility = Visibility.Visible;
                 bdrNoResults.Visibility = Visibility.Collapsed;
-                gridItems.ItemsSource = _filteredItems;
-                // Removes ItemLocationID
-                gridItems.Columns.RemoveAt(1);
-                // Removes ItemImage
-                gridItems.Columns.RemoveAt(7);
 
-                gridItems.Columns[0].Header = "Name";
-                gridItems.Columns[2].Header = "Fragile";
-                gridItems.Columns[3].Header = "Item Type";
-                gridItems.Columns[4].Header = "Average Value";
-                gridItems.Columns[5].Header = "Quantity";
-                gridItems.Columns[6].Header = "Quantity Reserved";
+                // Build display models with check-in info
+                var displayList = _filteredItems.Select(item =>
+                {
+                    var itemCheckIns = _completedCheckIns?
+                        .Where(c => c.ItemID == item.ItemID)
+                        .ToList() ?? new List<DonationCheckIn>();
+
+                    int qtyFromDonations = itemCheckIns.Sum(c => c.ItemQuantity);
+                    string donationIDs = itemCheckIns.Any()
+                        ? string.Join(", ", itemCheckIns.Select(c => c.DonationID).Distinct())
+                        : "";
+                    
+                    int incomingQty = _incomingQuantities.ContainsKey(item.ItemID) ? _incomingQuantities[item.ItemID] : 0;
+
+                    return new AcceptedItemDisplayVM
+                    {
+                        ItemID = item.ItemID,
+                        ItemTypeID = item.ItemTypeID,
+                        IsFragile = item.IsFragile,
+                        Weight = item.Weight,
+                        AvgValue = item.AvgValue,
+                        QtyOnHand = item.QtyOnHand,
+                        QtyReserved = item.QtyReserved,
+                        QtyFromDonations = qtyFromDonations,
+                        IncomingQty = incomingQty,
+                        DonationSources = donationIDs,
+                        IsActive = item.IsActive
+                    };
+                }).ToList();
+
+                gridItems.ItemsSource = displayList;
+
+                // Configure columns after auto-generation
+                gridItems.AutoGenerateColumns = false;
+                gridItems.Columns.Clear();
+
+                gridItems.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "Name",
+                    Binding = new Binding("ItemID"),
+                    Width = new DataGridLength(1, DataGridLengthUnitType.Star)
+                });
+                gridItems.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "Item Type",
+                    Binding = new Binding("ItemTypeID"),
+                    Width = new DataGridLength(100)
+                });
+                gridItems.Columns.Add(new DataGridCheckBoxColumn
+                {
+                    Header = "Fragile",
+                    Binding = new Binding("IsFragile"),
+                    Width = new DataGridLength(60)
+                });
+                gridItems.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "Weight",
+                    Binding = new Binding("Weight") { StringFormat = "F2" },
+                    Width = new DataGridLength(70)
+                });
+                gridItems.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "Avg Value",
+                    Binding = new Binding("AvgValue") { StringFormat = "C2" },
+                    Width = new DataGridLength(80)
+                });
+                gridItems.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "Qty On Hand",
+                    Binding = new Binding("QtyOnHand"),
+                    Width = new DataGridLength(90)
+                });
+                gridItems.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "Qty Reserved",
+                    Binding = new Binding("QtyReserved"),
+                    Width = new DataGridLength(90)
+                });
+                gridItems.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "Incoming (Approved)",
+                    Binding = new Binding("IncomingQty"),
+                    Width = new DataGridLength(130)
+                });
+                gridItems.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "From Donations",
+                    Binding = new Binding("QtyFromDonations"),
+                    Width = new DataGridLength(110)
+                });
+                gridItems.Columns.Add(new DataGridTextColumn
+                {
+                    Header = "Donation Source(s)",
+                    Binding = new Binding("DonationSources"),
+                    Width = new DataGridLength(140)
+                });
             }
             else
             {
@@ -172,9 +336,9 @@ namespace WpfPresentation.Pages
         /// Creator: Celeste Brammer
         /// Created: 02/20/2026
         /// Summary: Applies the search, filter, and sort all at once
-        /// Last Updated By: Celeste Brammer
-        /// Last Updated: 02/20/2026
-        /// What Was Changed: Initial creation
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added "Donation Check-In" filter option
         /// </summary>
         private void ApplyFilters()
         {
@@ -192,7 +356,23 @@ namespace WpfPresentation.Pages
                 // If selecting a filter
                 if (cmbItemTypeFilter.SelectedIndex != 0)
                 {
-                    _filteredItems = _itemManager.FilterAcceptedDonationsByItemType(cmbItemTypeFilter.SelectedItem.ToString(), _filteredItems);
+                    string selectedFilter = cmbItemTypeFilter.SelectedItem.ToString();
+                    
+                    // Special filter: items that came from donation check-ins
+                    if (selectedFilter == "From Donation Check-In")
+                    {
+                        var donationItemIDs = _completedCheckIns?
+                            .Select(c => c.ItemID)
+                            .Distinct()
+                            .ToList() ?? new List<string>();
+                        _filteredItems = _filteredItems
+                            .Where(i => donationItemIDs.Contains(i.ItemID))
+                            .ToList();
+                    }
+                    else
+                    {
+                        _filteredItems = _itemManager.FilterAcceptedDonationsByItemType(selectedFilter, _filteredItems);
+                    }
                 }
 
                 // If sorting in descending order
@@ -330,8 +510,9 @@ namespace WpfPresentation.Pages
         /// Creator: Nicole Shireman
         /// Created: 03/04/2026
         /// Summary: btnViewEditDeactivateItemDetail_Click to view the detail, edit and deactivate an item on the acceptable donation list
-        /// Last Updated: 03/04/2026
-        /// What Was Changed: Initial creation
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Updated to handle AcceptedItemDisplayVM selection
         /// </summary>
         private void btnViewEditDeactivateItemDetail_Click(object sender, RoutedEventArgs e)
         {
@@ -339,8 +520,23 @@ namespace WpfPresentation.Pages
             {
                 try
                 {
-                    Item selectedItem = (Item)gridItems.SelectedItem;
-                    Item itemToViewEdit = _itemManager.GetItemByID(selectedItem.ItemID);
+                    string selectedItemID;
+                    if (gridItems.SelectedItem is AcceptedItemDisplayVM displayVM)
+                    {
+                        selectedItemID = displayVM.ItemID;
+                    }
+                    else if (gridItems.SelectedItem is Item selectedDirectItem)
+                    {
+                        selectedItemID = selectedDirectItem.ItemID;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Could not determine which item was selected.", "Error",
+                            MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    Item itemToViewEdit = _itemManager.GetItemByID(selectedItemID);
 
                     EditDeactivateAcceptableDonationItem editDeactivateAcceptableDonationItem = new EditDeactivateAcceptableDonationItem(_accessToken, _itemManager, itemToViewEdit);
                     this.NavigationService.Navigate(editDeactivateAcceptableDonationItem);
@@ -367,6 +563,46 @@ namespace WpfPresentation.Pages
 
         }
 
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/15/2026
+        /// Summary: Refreshes both the item list and check-in data
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Initial creation
+        /// </summary>
+        private void btnRefresh_Click(object sender, RoutedEventArgs e)
+        {
+            _loading = true;
+            LoadItemList();
+            LoadCheckInData();
+            PopulateFilterBox();
+            _loading = false;
+            ApplyFilters();
+        }
+    }
 
+    /// <summary>
+    /// Creator: Yahya Halim
+    /// Created: 04/15/2026
+    /// Summary: Display view model for the Accepted Items grid that includes
+    ///          donation check-in source information alongside item data.
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 04/15/2026
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    public class AcceptedItemDisplayVM
+    {
+        public string ItemID { get; set; }
+        public string ItemTypeID { get; set; }
+        public bool IsFragile { get; set; }
+        public decimal Weight { get; set; }
+        public decimal? AvgValue { get; set; }
+        public int QtyOnHand { get; set; }
+        public int? QtyReserved { get; set; }
+        public int QtyFromDonations { get; set; }
+        public int IncomingQty { get; set; }
+        public string DonationSources { get; set; }
+        public bool IsActive { get; set; }
     }
 }

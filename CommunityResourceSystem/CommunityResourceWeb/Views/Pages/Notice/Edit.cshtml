@@ -1,0 +1,116 @@
+﻿@*
+       Creator:        Abe Kidane
+    Created:       04/07/2026
+    Summary:       WebPage for editing a notice.
+    Last Updated By: Abe Kidane
+    Last Updated:    04/07/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.NoticeFormViewModel
+
+@{
+    ViewData["Title"] = "Edit Notice";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-0">Edit Notice</h2>
+
+                <a asp-controller="Notice"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Return
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <strong>Update Notice Information</strong>
+                </div>
+
+                <div class="card-body">
+                    <form asp-controller="Notice"
+                          asp-action="Edit"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="NoticeID" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Body" class="form-label">Subheading / Content</label>
+                            <textarea asp-for="Body"
+                                      class="form-control"
+                                      rows="8"
+                                      style="white-space: pre-wrap;"></textarea>
+                            <span asp-validation-for="Body" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TargetType" class="form-label"></label>
+                                <select asp-for="TargetType" class="form-select">
+                                    <option value="System">System</option>
+                                    <option value="Course">Course</option>
+                                    <option value="Section">Section</option>
+                                </select>
+                                <span asp-validation-for="TargetType" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TargetID" class="form-label"></label>
+                                <input asp-for="TargetID" class="form-control" />
+                                <span asp-validation-for="TargetID" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        @*  <div class="mb-3">
+                            <label asp-for="StartsAt" class="form-label"></label>
+                            <input asp-for="StartsAt" class="form-control" type="datetime-local" />
+                            <span asp-validation-for="StartsAt" class="text-danger"></span>
+                        </div>*@
+
+                        @* <div class="mb-4">
+                            <label asp-for="EndsAt" class="form-label"></label>
+                            <input asp-for="EndsAt" class="form-control" type="datetime-local" />
+                            <span asp-validation-for="EndsAt" class="text-danger"></span>
+                        </div>*@
+
+                        <div class="mb-4">
+                            <label class="form-label d-block">Active</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" checked disabled />
+                                <label class="form-check-label">Always Active</label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                Update Notice
+                            </button>
+
+                            <a asp-controller="Notice"
+                               asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

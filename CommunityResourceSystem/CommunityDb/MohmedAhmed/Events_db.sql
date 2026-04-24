@@ -3,10 +3,13 @@
 Creator: 			Mohmed Ahmed
 Created:			02/04/2026
 Summary:			Create Update Activate Deactivate Calendar Events
-Last Updated By:
-Last Updated:
-What Was Changed:	Initial Creation
-<Summary>
+Last Updated By:    Edward McKeown
+Last Updated:       04/08/2026
+What Was Changed:   Added [IsActive] BIT NOT NULL DEFAULT 1 column to the
+                    [Group] table to support CRS-VT-76 (Deactivate a Coordinator
+                    Group). All sample data and SPs updated to include [IsActive].
+</summary>
+================================================================================
 */
 
 print '' print '*** Using database communityDb ***'
@@ -22,14 +25,16 @@ GO
 print '' print '*** creating Group Table ***'
 GO
 CREATE TABLE [dbo].[Group](
-	[GroupID]				[int]				IDENTITY(100000,1)	NOT NULL,
-	[UserID]				[nvarchar]	(50)	NOT NULL,
-	[GroupName]				[nvarchar]	(50)	NOT NULL,
-	CONSTRAINT [pk_groupid] PRIMARY KEY ([GroupID] ASC),
-	CONSTRAINT [fk_group_userid] FOREIGN KEY ([UserID]) 
-		REFERENCES [dbo].[User]([UserID])
+    [GroupID]   [int]           IDENTITY(100000,1)  NOT NULL,
+    [UserID]    [nvarchar](50)                      NOT NULL,
+    [GroupName] [nvarchar](50)                      NOT NULL,
+    [IsActive]  [bit]                               NOT NULL    DEFAULT 1,
+    CONSTRAINT [pk_groupid] PRIMARY KEY ([GroupID] ASC),
+    CONSTRAINT [fk_group_userid] FOREIGN KEY ([UserID])
+        REFERENCES [dbo].[User]([UserID])
 )
 GO
+
 
 print '' print '*** creating Event Table ***'
 GO
@@ -58,15 +63,16 @@ GO
 
 print '' print '*** inserting sample Group records ***'
 GO
-INSERT INTO [dbo].[Group] ([UserID], [GroupName])
+INSERT INTO [dbo].[Group] ([UserID], [GroupName], [IsActive])
 VALUES
-    ('11111111-1111-1111-1111-111111111111', 'Downtown Volunteers'),
-    ('22222222-2222-2222-2222-222222222222', 'Riverside Cleanup Crew'),
-    ('33333333-3333-3333-3333-333333333333', 'School Supply Helpers'),
-    ('44444444-4444-4444-4444-444444444444', 'Senior Care Team'),
-    ('55555555-5555-5555-5555-555555555555', 'Library Tutors'),
-    ('66666666-6666-6666-6666-666666666666', 'Health Fair Assistants');
+    ('11111111-1111-1111-1111-111111111111', 'Downtown Volunteers',   1),
+    ('22222222-2222-2222-2222-222222222222', 'Riverside Cleanup Crew', 1),
+    ('33333333-3333-3333-3333-333333333333', 'School Supply Helpers',  1),
+    ('44444444-4444-4444-4444-444444444444', 'Senior Care Team',       1),
+    ('55555555-5555-5555-5555-555555555555', 'Library Tutors',         1),
+    ('66666666-6666-6666-6666-666666666666', 'Health Fair Assistants', 1)
 GO
+
 
 print '' print '*** inserting sample Event records ***'
 GO

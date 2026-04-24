@@ -1,0 +1,78 @@
+@model DataDomain.DonationDrive
+@{
+    ViewData["Title"] = "Update Drive Total";
+}
+
+<div class="page-header">
+    <div class="breadcrumb">
+        <a asp-action="Index">Donation Drives</a> / Update Total
+    </div>
+    <h1 class="page-title">Update Drive Total</h1>
+    <p class="page-subtitle">@Model.DriveName</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="crs-card shadow-sm border-0 bg-white">
+            <div class="crs-card-header border-0 pb-0">
+                <i class="bi bi-pencil-square me-2 text-primary"></i> Update Current Total
+            </div>
+            <div class="crs-card-body pt-3">
+                <p class="small text-muted mb-4 fst-italic">Update the current total donation amount for this drive. Note: this will overwrite the existing total.</p>
+                <form asp-action="EditTotal" method="post" id="updateTotalForm">
+                    <input type="hidden" name="id" value="@Model.DriveID" />
+                    <input type="hidden" name="oldTotal" value="@Model.TotalDonationAmount" />
+                    
+                    <div class="row align-items-center mb-4">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <label class="form-label fw-bold">Current Total</label>
+                            <div class="h3 fw-bold mb-0 text-muted fst-italic">$@Model.TotalDonationAmount</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">New Total Amount</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" name="newTotal" class="form-control form-control-lg h3 mb-0 fw-bold" 
+                                       step="0.01" min="0" value="@Model.TotalDonationAmount" required />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-crs-primary w-100 py-2">Confirm Update</button>
+                        <a asp-action="Index" class="btn btn-crs-outline px-4 py-2">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="crs-card h-100 shadow-sm border-0 bg-light-subtle">
+            <div class="crs-card-header border-0 pb-0 d-flex align-items-center">
+                <i class="bi bi-shield-lock-fill me-2 text-primary"></i> <span class="fw-bold tracking-tight">Audit History</span>
+                <span class="ms-auto badge bg-white border text-muted small fw-normal">Logged Action</span>
+            </div>
+            <div class="crs-card-body pt-3 position-relative">
+                <div class="small text-muted mb-3 fst-italic">Updates to donation drive totals are logged for financial auditing purposes.</div>
+                <div class="timeline ps-3 border-start overflow-hidden position-relative">
+                    <div class="timeline-item mb-4 position-relative">
+                        <div class="timeline-dot position-absolute top-0 start-0 translate-middle rounded-circle bg-primary" style="width: 12px; height: 12px; margin-left: -1px;"></div>
+                        <div class="timeline-header d-flex justify-content-between mb-1">
+                            <span class="fw-bold small">Last Update</span>
+                            <span class="text-muted small">Just now</span>
+                        </div>
+                        <div class="timeline-content p-2 bg-white rounded border small text-muted lh-sm">
+                            System initialized with starting baseline of $@Model.TotalDonationAmount.00
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .timeline { border-color: #dee2e6 !important; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .progress-bar-animated { animation: progress-bar-stripes 1s linear infinite; }
+</style>

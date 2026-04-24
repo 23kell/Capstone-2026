@@ -1,0 +1,160 @@
+﻿@*
+       Creator:        Abe Kidane
+    Created:       04/06/2026
+    Summary:       WepPage for creating a section.
+    Last Updated By: Abe Kidane
+    Last Updated:    04/06/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.SectionFormViewModel
+
+@{
+    ViewData["Title"] = "Create Section";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-0">Create Section</h2>
+                <a asp-controller="Section"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Return
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <strong>Section Information</strong>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="Section"
+                          asp-action="Create"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="CourseId" class="form-label"></label>
+                            <select asp-for="CourseId" class="form-select">
+                                <option value="">-- Select a Course --</option>
+                                @foreach (var course in Model.Courses)
+                                {
+                                    <option value="@course.CourseID">@course.CourseName</option>
+                                }
+                            </select>
+                            <span asp-validation-for="CourseId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SectionSummary" class="form-label"></label>
+                            <input asp-for="SectionSummary" class="form-control" />
+                            <span asp-validation-for="SectionSummary" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SectionDetails" class="form-label"></label>
+                            <textarea asp-for="SectionDetails" class="form-control" rows="6"></textarea>
+                            <span asp-validation-for="SectionDetails" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="UserCapacity" class="form-label"></label>
+                                <input asp-for="UserCapacity" class="form-control" type="number" min="1" />
+                                <span asp-validation-for="UserCapacity" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3 d-flex align-items-end">
+                                <div class="form-check">
+                                    <input asp-for="IsOnlineOnly" class="form-check-input" />
+                                    <label asp-for="IsOnlineOnly" class="form-check-label"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="SectionStartDate" class="form-label"></label>
+                                <input asp-for="SectionStartDate" class="form-control" type="date" />
+                                <span asp-validation-for="SectionStartDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="SectionEndDate" class="form-label"></label>
+                                <input asp-for="SectionEndDate" class="form-control" type="date" />
+                                <span asp-validation-for="SectionEndDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="LastDayToDrop" class="form-label"></label>
+                                <input asp-for="LastDayToDrop" class="form-control" type="date" />
+                                <span asp-validation-for="LastDayToDrop" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label d-block">Schedule (Days)</label>
+
+                            <div class="row">
+                                <div class="col-md-2 col-4 mb-2">
+                                    <div class="form-check">
+                                        <input asp-for="Monday" class="form-check-input" />
+                                        <label asp-for="Monday" class="form-check-label"></label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2 col-4 mb-2">
+                                    <div class="form-check">
+                                        <input asp-for="Tuesday" class="form-check-input" />
+                                        <label asp-for="Tuesday" class="form-check-label"></label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2 col-4 mb-2">
+                                    <div class="form-check">
+                                        <input asp-for="Wednesday" class="form-check-input" />
+                                        <label asp-for="Wednesday" class="form-check-label"></label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2 col-4 mb-2">
+                                    <div class="form-check">
+                                        <input asp-for="Thursday" class="form-check-input" />
+                                        <label asp-for="Thursday" class="form-check-label"></label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2 col-4 mb-2">
+                                    <div class="form-check">
+                                        <input asp-for="Friday" class="form-check-input" />
+                                        <label asp-for="Friday" class="form-check-label"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                Create Section
+                            </button>
+
+                            <a asp-controller="Section"
+                               asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

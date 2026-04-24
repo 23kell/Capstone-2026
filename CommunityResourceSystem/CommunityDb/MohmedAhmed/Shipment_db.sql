@@ -3,11 +3,9 @@
 Creator: 			Mohmed Ahmed
 Created:			02/18/2026
 Summary:			Create Update Activate Deactivate Shipments
-Last Updated By: Mohmed Ahmed
-Last Updated: 02/24/2026
-What Was Changed: Add Status, RequestLine, PickupDeliveryDetail, 
-				  Shipper, and ShipmentLineItem tables. 
-				  Modify Shipment table.
+Last Updated By: 	Cameron Bredberg
+Last Updated: 		04/22/2026
+What Was Changed: 	Added summaries to each table and stored procedure.
 <Summary>
 */
 
@@ -21,6 +19,13 @@ GO
 
 /* ############################ CREATING TABLES ############################# */
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Create status table
+<Summary>
+*/
 print '' print '*** Creating Status table ***'
 GO
 
@@ -31,6 +36,13 @@ CREATE TABLE [dbo].[Status] (
 );
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Create PickUpDelivery table
+<Summary>
+*/
 print '' print '*** Creating PickupDeliveryDetail table ***'
 GO
 
@@ -52,6 +64,13 @@ CREATE TABLE [dbo].[PickupDeliveryDetail] (
 );
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Create shipper table to track who is shipping the item
+<Summary>
+*/
 print '' print '*** Creating Shipper Table ***'
 GO
 CREATE TABLE [dbo].[Shipper] (
@@ -63,6 +82,13 @@ CREATE TABLE [dbo].[Shipper] (
 );
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Create shipment table that tracks the actual shipment
+<Summary>
+*/
 print '' print '*** Creating Shipment Table ***'
 GO
 CREATE TABLE [dbo].[Shipment] (
@@ -83,6 +109,13 @@ CREATE TABLE [dbo].[Shipment] (
 );
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Create ShipmentLineItem table
+<Summary>
+*/
 print '' print '*** Creating ShipmentLineItem Table ***'
 GO
 CREATE TABLE [dbo].[ShipmentLineItem] (
@@ -98,6 +131,13 @@ GO
 
 /* ############################# INSERTING DATA ############################# */
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Inserts status test data
+<Summary>
+*/
 print '' print '*** Inserting Status values ***'
 GO
 INSERT INTO [dbo].[Status] ([StatusID], [Description])
@@ -108,9 +148,17 @@ VALUES
     ('Completed', 'Request has been completed'),
     ('Cancelled', 'Request was cancelled'),
     ('Delivered', 'Shipment delivered'),
-    ('InTransit', 'Shipment in transit');
+    ('InTransit', 'Shipment in transit'),
+    ('Expired', 'Request has expired');
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Inserts additional user recored to mock people requesting items
+<Summary>
+*/
 print '' print '*** Inserting additional User records (Requesters)***'
 GO
 INSERT INTO [dbo].[User] ([UserID], [Email], [GivenName], [FamilyName], 
@@ -132,6 +180,13 @@ VALUES
      'Brian','Scott','3195551013','52240','450 Oak Ave');
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Inserts pickupdelivery test data
+<Summary>
+*/
 print '' print '*** Inserting PickupDeliveryDetail records ***'
 GO
 INSERT INTO [dbo].[PickupDeliveryDetail] ([UserID], [StatusID], [StreetAddress],
@@ -153,6 +208,13 @@ VALUES
      'Iowa City','IA','52240','Leave at front desk');
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Inserts shipper test data
+<Summary>
+*/
 print '' print '*** Inserting Shipper records ***'
 GO
 INSERT INTO [dbo].[Shipper] ([ShipperName], [Description], [IsActive])
@@ -164,6 +226,13 @@ VALUES
     ('Quick Transport', 'Regional courier', 1);
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Inserts shipment test data
+<Summary>
+*/
 print '' print '*** Inserting Shipment records ***'
 GO
 INSERT INTO [dbo].[Shipment] ([UserID], [DonationRequestID], [ShipperID], 
@@ -192,6 +261,13 @@ VALUES
 	NULL, NULL);
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Inserts shipmentlineitem test data
+<Summary>
+*/
 print '' print '*** Inserting ShipmentLineItem records ***'
 GO
 INSERT INTO [dbo].[ShipmentLineItem] ([ShipmentID], [Quantity], [Description])
@@ -210,6 +286,13 @@ GO
 
 /* ####################### CREATING STORED PROCEDURES ####################### */
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Creates stored procedure to insert a new shipment
+<Summary>
+*/
 print '' print '*** creating procedure sp_insert_shipment ***'
 GO
 CREATE PROCEDURE [dbo].[sp_insert_shipment]
@@ -252,6 +335,13 @@ BEGIN
 END
 GO
 
+/*
+<Summary>
+Creator: 			Mohmed Ahmed
+Created:			02/18/2026
+Summary:			Creates stored procedure to update an existing shipment
+<Summary>
+*/
 print '' print '*** creating procedure sp_update_shipment ***'
 GO
 CREATE PROCEDURE [dbo].[sp_update_shipment]
@@ -307,6 +397,14 @@ BEGIN
 END
 GO
 
+/*
+<Summary>
+Creator: 	Mohmed Ahmed
+Created:	02/18/2026
+Summary:	Creates stored procedure to return all shipments 
+			Joins on Shipper table, requester table, and  User table
+<Summary>
+*/
 print '' print '*** creating procedure sp_select_all_shipment ***'
 GO
 CREATE PROCEDURE [dbo].[sp_select_all_shipment]
@@ -339,6 +437,14 @@ BEGIN
 END
 GO
 
+/*
+<Summary>
+Creator: 	Mohmed Ahmed
+Created:	02/18/2026
+Summary:	Creates stored procedure to return all active shipments 
+			Joins on Shipper table, requester table, and  User table
+<Summary>
+*/
 print '' print '*** creating procedure sp_select_active_shipment ***'
 GO
 CREATE PROCEDURE [dbo].[sp_select_active_shipment]
@@ -375,6 +481,13 @@ BEGIN
 END
 GO
 
+/*
+<Summary>
+Creator: 	Mohmed Ahmed
+Created:	02/18/2026
+Summary:	Creates stored procedure to deactivate a shipment
+<Summary>
+*/
 print '' print '*** creating procedure sp_deactivate_shipment ***'
 GO
 CREATE PROCEDURE [dbo].[sp_deactivate_shipment]
@@ -391,6 +504,13 @@ BEGIN
 END
 GO
 
+/*
+<Summary>
+Creator: 	Mohmed Ahmed
+Created:	02/18/2026
+Summary:	Creates stored procedure to activate a shipment
+<Summary>
+*/
 print '' print '*** creating procedure sp_activate_shipment ***'
 GO
 CREATE PROCEDURE [dbo].[sp_activate_shipment]
@@ -406,6 +526,16 @@ BEGIN
 	RETURN @@ROWCOUNT
 END
 GO
+
+
+/*
+<Summary>
+Creator: 	Mohmed Ahmed
+Created:	02/18/2026
+Summary:	Creates stored procedure to return all shippers 
+			(those deliveirng the items to requester)
+<Summary>
+*/
 print '' print '*** creating procedure sp_select_all_shippers ***'
 GO
 CREATE PROCEDURE [dbo].[sp_select_all_shippers]
@@ -421,6 +551,13 @@ BEGIN
 END
 GO
 
+/*
+<Summary>
+Creator: 	Mohmed Ahmed
+Created:	02/18/2026
+Summary:	Creates stored procedure to return all donation requests
+<Summary>
+*/
 print '' print '*** creating procedure sp_select_all_DonationRequests ***'
 GO
 CREATE PROCEDURE [dbo].[sp_select_all_DonationRequests]

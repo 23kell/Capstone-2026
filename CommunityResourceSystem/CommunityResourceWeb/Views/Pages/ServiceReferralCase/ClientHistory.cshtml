@@ -1,0 +1,103 @@
+﻿@*
+    Destination:     Views/Pages/ServiceReferralCase/ClientHistory.cshtml
+    Creator:         Edward McKeown
+    Created:         04/18/2026
+    Summary:         Full case history for a single client for CRS-SYS-60.
+                     Shows every case (including closed) opened on behalf
+                     of the specified client, newest first.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Full visual polish pass matching the Index / Create /
+                      Details rewrites — self-contained inline <style>
+                      block so the view no longer depends on site.css
+                      having the .ref-list-header / .ref-card / .no-results
+                      rules. Teal gradient header, proper card shadows,
+                      status + priority badges, visible "Back to Caseload"
+                      button (was nearly invisible as btn-outline-light
+                      over a white page).
+*@
+
+@model CommunityResourceWeb.Models.ServiceReferralCaseClientHistoryViewModel
+@{
+    ViewData["Title"] = "Client History";
+    ViewData["ActivePage"] = "CaseManagement";
+}
+
+@* ===== Header ===== *@
+<div class="crs-case-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h2>
+                <i class="bi bi-clock-history me-2"></i>Client History
+            </h2>
+            <small>
+                Complete case history for
+                <strong>@Model.ClientDisplayName</strong>
+            </small>
+        </div>
+        <a asp-action="Index" asp-controller="ServiceReferralCase"
+           class="crs-btn-back-header">
+            <i class="bi bi-arrow-left me-1"></i>Back to Caseload
+        </a>
+    </div>
+</div>
+
+@* ===== Count summary ===== *@
+@if (Model.CaseCards.Count > 0)
+{
+    <p class="crs-count">
+        <strong>@Model.CaseCards.Count</strong>
+        total case@(Model.CaseCards.Count == 1 ? "" : "s") on record
+    </p>
+}
+
+@* ===== Results ===== *@
+@if (Model.CaseCards.Count == 0)
+{
+    <div class="crs-empty-state">
+        <div class="icon"><i class="bi bi-inbox"></i></div>
+        <div class="title">No History</div>
+        <div class="msg">This client has no case history yet.</div>
+    </div>
+}
+else
+{
+    foreach (var card in Model.CaseCards)
+    {
+        string statusCls = (card.Status ?? "").Replace(" ", "").ToLower() switch
+        {
+            "open" => "crs-badge-open",
+            "inprogress" => "crs-badge-inprogress",
+            "closed" => "crs-badge-closed",
+            _ => "crs-badge-open"
+        };
+        string prioCls = (card.Priority ?? "").ToLower() switch
+        {
+            "high" => "crs-badge-priohigh",
+            "low" => "crs-badge-priolow",
+            _ => "crs-badge-prionormal"
+        };
+
+        <div class="crs-case-card">
+            <a asp-action="Details" asp-controller="ServiceReferralCase"
+               asp-route-id="@card.CaseID">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                        <div class="crs-case-title">@card.CaseTitle</div>
+                        <div class="crs-case-meta">
+                            <i class="bi bi-tag"></i>@card.ReferralType
+                            &nbsp;·&nbsp;
+                            <i class="bi bi-calendar"></i>@card.OpenedDateDisplay
+                            &nbsp;·&nbsp;
+                            <span class="crs-case-id">Case #@card.CaseID</span>
+                        </div>
+                    </div>
+                    <div class="ms-3 flex-shrink-0">
+                        <span class="crs-badge @statusCls">@card.Status</span>
+                        <span class="crs-badge @prioCls">@card.Priority</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+}

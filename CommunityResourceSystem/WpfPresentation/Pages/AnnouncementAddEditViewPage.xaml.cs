@@ -131,7 +131,7 @@ namespace WpfPresentation.Features.MODULE
             datePkrBeginsOn.IsEnabled = !readOnly;
             datePkrEndsOn.IsEnabled = !readOnly;
             datePkrImportantDateTime.IsEnabled = !readOnly;
-            txtAddressees.IsEnabled = !readOnly;
+            txtGroupName.IsEnabled = !readOnly;
         }
 
         /// <summary>
@@ -149,7 +149,7 @@ namespace WpfPresentation.Features.MODULE
             txtLocation.Text = _announcement.Location;
             cmbImportance.SelectedItem = _announcement.Importance;
             cmbAnnouncementType.SelectedItem = _announcement.AnnouncementType;
-            txtAddressees.Text = _announcement.Addressees;
+            txtGroupName.Text = _announcement.GroupName;
             datePkrBeginsOn.Value = _announcement.BeginDisplayAt;
             datePkrEndsOn.Value = _announcement.EndDisplayAt;
             datePkrImportantDateTime.Value = _announcement.ImportantDateTime;
@@ -193,7 +193,7 @@ namespace WpfPresentation.Features.MODULE
                     BeginDisplayAt = datePkrBeginsOn?.Value ?? DateTime.Now,
                     EndDisplayAt = datePkrEndsOn?.Value ?? DateTime.Now.AddDays(7),
                     ImportantDateTime = datePkrImportantDateTime?.Value,
-                    Addressees = txtAddressees.Text.ToString().Trim(),
+                    GroupName = txtGroupName.Text.ToString().Trim(),
 
 
                 };
@@ -209,7 +209,7 @@ namespace WpfPresentation.Features.MODULE
                     _announcement.BeginDisplayAt,
                     _announcement.EndDisplayAt,
                     _announcement.ImportantDateTime,
-                    _announcement.Addressees,
+                    _announcement.GroupName,
 
                     updatedAnnouncement.AnnouncementTitle,
                     updatedAnnouncement.AnnouncementDetails,
@@ -219,7 +219,7 @@ namespace WpfPresentation.Features.MODULE
                     updatedAnnouncement.BeginDisplayAt,
                     updatedAnnouncement.EndDisplayAt,
                     updatedAnnouncement.ImportantDateTime,
-                    updatedAnnouncement.Addressees
+                    updatedAnnouncement.GroupName
                     );
                 // Success Message
                 System.Windows.MessageBox.Show("Announcement updated successfully!");
@@ -265,7 +265,7 @@ namespace WpfPresentation.Features.MODULE
                 BeginDisplayAt = datePkrBeginsOn?.Value ?? DateTime.Now,
                 EndDisplayAt = datePkrEndsOn?.Value ?? DateTime.Now.AddDays(7),
                 ImportantDateTime = datePkrImportantDateTime?.Value,
-                Addressees = txtAddressees.Text.ToString().Trim(),
+                GroupName = txtGroupName.Text.ToString().Trim(),
             };
 
             try
@@ -281,7 +281,7 @@ namespace WpfPresentation.Features.MODULE
                         newAnnouncement.BeginDisplayAt,
                         newAnnouncement.EndDisplayAt,
                         newAnnouncement.ImportantDateTime,
-                        newAnnouncement.Addressees
+                        newAnnouncement.GroupName
                     );
 
                 System.Windows.MessageBox.Show("Announcement created successfully!");
@@ -313,7 +313,7 @@ namespace WpfPresentation.Features.MODULE
                 txtAnnouncementTitle.Focus();
                 return false;
             }
-            else if (txtAnnouncementTitle.Text.Trim().Length > 50)
+            else if (txtAnnouncementTitle.Text.Trim().Length > 100)
             {
                 System.Windows.MessageBox.Show(
                     "Title is too long",

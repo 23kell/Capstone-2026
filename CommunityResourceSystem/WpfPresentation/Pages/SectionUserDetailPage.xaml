@@ -3,9 +3,9 @@
     Creator: Ryan VandenBerg
     Created: 04/15/2026
     Summary: A page to display detailed information for a specific section user, including user details.
-    Last Updated By: Ryan VandenBerg
-    Last Updated: 04/15/2026
-    What Was Changed: Initial Creation.
+    Last Updated By: Cooper Wilson
+    Last Updated: 04/17/2026
+    What Was Changed: Added a button to submit a final grade for the section user
     </Summary>
 -->
     <Page x:Class="WpfPresentation.Pages.SectionUserDetailPage"
@@ -130,7 +130,11 @@
                 <Button x:Name="btnBack" Grid.Column="0" Content="← Back" Width="100" Height="35" HorizontalAlignment="Left" VerticalAlignment="Center"
                         Background="White" Foreground="#4682B4" BorderBrush="#4682B4" BorderThickness="1"
                         FontWeight="Bold" Click="btnBack_Click"/>
-                
+
+                <Button x:Name="btnSubmitGrade" Grid.Column="1" Content="Enter Final Grade" Width="120" Height="35" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Background="#4682B4" Foreground="White" BorderThickness="0" Margin="0 0 135px 0"
+                        FontWeight="Bold" Click="btnSubmitGrade_Click"/>
+
                 <Button x:Name="btnEdit" Grid.Column="1" Content="Edit Details" Width="120" Height="35" HorizontalAlignment="Right" VerticalAlignment="Center"
                         Background="#4682B4" Foreground="White" BorderThickness="0"
                         FontWeight="Bold" Click="btnEdit_Click"/>

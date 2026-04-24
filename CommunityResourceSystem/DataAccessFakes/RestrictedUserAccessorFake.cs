@@ -11,6 +11,7 @@ namespace DataAccessFakes
     /// Last Updated By: Yahya Halim
     /// Last Updated: 02/23/2026
     /// What Was Changed: 
+    
     /// </summary>
     public class RestrictedUserAccessorFake : IRestrictedUserAccessor
     {
@@ -83,7 +84,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public void AddFakeRestrictedUser(RestrictedUser restrictedUser)
         {
             var existing = _restrictedUsers.FirstOrDefault(r => r.RestrictedUserID == restrictedUser.RestrictedUserID);
@@ -101,7 +103,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public void ClearFakeData()
         {
             _restrictedUsers.Clear();
@@ -114,7 +117,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int GetRestrictionCount()
         {
             return _restrictedUsers.Count;
@@ -127,7 +131,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public int GetRestrictionCountForUser(string userID)
         {
             return _restrictedUsers.Count(r => r.UserID == userID);
@@ -142,7 +147,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int CheckUserRestricted(string userID)
         {
             return _restrictedUsers.Count(r =>
@@ -158,7 +164,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int DeleteRestrictedUser(int restrictedUserID)
         {
             var restriction = _restrictedUsers.FirstOrDefault(r => r.RestrictedUserID == restrictedUserID && r.Active);
@@ -177,7 +184,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int InsertRestrictedUser(RestrictedUser restrictedUser)
         {
             if (restrictedUser == null)
@@ -215,7 +223,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public List<RestrictedUser> SelectActiveRestrictions(string userID)
         {
             return _restrictedUsers.Where(r =>
@@ -232,7 +241,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public List<RestrictedUser> SelectActiveRestrictions()
         {
             return _restrictedUsers.Where(r =>
@@ -248,7 +258,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public RestrictedUser? SelectRestrictedUserByID(int restrictedUserID)
         {
             return _restrictedUsers.FirstOrDefault(r => r.RestrictedUserID == restrictedUserID);
@@ -261,7 +272,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public List<RestrictedUser> SelectRestrictedUsersByUserID(string userID)
         {
             return _restrictedUsers.Where(r => r.UserID == userID).ToList();
@@ -274,7 +286,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public List<RestrictedUser> SelectAllRestrictions()
         {
             return _restrictedUsers.ToList();
@@ -287,7 +300,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public int UpdateRestrictedUser(RestrictedUser oldRestrictedUser, RestrictedUser newRestrictedUser)
         {
             if (oldRestrictedUser == null)
@@ -329,7 +343,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: 
-        /// </summary>
+        
+    /// </summary>
         public List<User> SelectUsersForBan()
         {
             // Return mock users for testing
@@ -373,7 +388,8 @@ namespace DataAccessFakes
         /// Last Updated By: Yahya Halim
         /// Last Updated: 02/23/2026
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         private int GenerateTestRestrictedUserId()
         {
             const string chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

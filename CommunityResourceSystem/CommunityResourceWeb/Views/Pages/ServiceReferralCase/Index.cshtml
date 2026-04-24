@@ -1,0 +1,157 @@
+﻿@*
+    Destination:     Views/Pages/ServiceReferralCase/Index.cshtml
+    Creator:         Edward McKeown
+    Created:         04/18/2026
+    Summary:         Employee caseload list page. Implements CRS-SYS-56
+                     (View All Assigned Referrals and Details). Displays
+                     all cases assigned to the logged-in employee as
+                     clickable cards. Admin/Manager users see a toggle
+                     to switch to system-wide view. Login required and
+                     gated to Admin/Manager/Coordinator/Staff roles by
+                     ServiceReferralCaseController.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Full visual polish pass — self-contained inline
+                      styles no longer depend on site.css having the
+                      CRS .ref-list-header / .ref-card classes defined.
+                      Matches the teal #4A90A4 header aesthetic used on
+                      the WPF side, with proper card shadows, status
+                      badges, and a visible Reports button (was nearly
+                      invisible as btn-outline-light on a light bg).
+*@
+
+@model CommunityResourceWeb.Models.ServiceReferralCaseListViewModel
+@{
+    ViewData["Title"] = Model.AllCasesView ? "All Cases" : "My Caseload";
+    ViewData["ActivePage"] = "CaseManagement";
+}
+
+
+@* Header bar with title + actions *@
+<div class="crs-case-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h2>
+                <i class="bi bi-briefcase-fill me-2"></i>@(Model.AllCasesView ? "All Cases" : "My Caseload")
+            </h2>
+            <small>
+                @(Model.AllCasesView
+                    ? "System-wide case view (supervisor mode)"
+                    : "Cases currently assigned to you")
+            </small>
+        </div>
+        <div class="d-flex gap-2">
+            @if (Model.SupervisorMode)
+            {
+                <a asp-action="Report" asp-controller="ServiceReferralCase"
+                   class="crs-btn-reports">
+                    <i class="bi bi-bar-chart-line me-1"></i>Reports
+                </a>
+            }
+            <a asp-action="Create" asp-controller="ServiceReferralCase"
+               class="crs-btn-newcase">
+                <i class="bi bi-plus-circle me-1"></i>Open New Case
+            </a>
+        </div>
+    </div>
+</div>
+
+@* Filter bar *@
+<form method="get" asp-action="Index" asp-controller="ServiceReferralCase">
+    <div class="crs-filter-bar">
+        @if (Model.SupervisorMode)
+        {
+            <div class="form-check form-check-inline">
+                <input type="checkbox" class="form-check-input"
+                       name="allCases" value="true"
+                       id="chkAllCases"
+                       checked="@(Model.AllCasesView ? "checked" : null)"
+                       onchange="this.form.submit();" />
+                <label class="form-check-label" for="chkAllCases">
+                    <i class="bi bi-people me-1"></i>All cases (supervisor)
+                </label>
+            </div>
+        }
+        <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input"
+                   name="includeClosed" value="true"
+                   id="chkIncludeClosed"
+                   checked="@(Model.IncludeClosed ? "checked" : null)"
+                   onchange="this.form.submit();" />
+            <label class="form-check-label" for="chkIncludeClosed">
+                <i class="bi bi-archive me-1"></i>Include closed cases
+            </label>
+        </div>
+    </div>
+</form>
+
+@* Count summary *@
+@if (Model.CaseCards.Count > 0)
+{
+    <p class="crs-count">
+        Showing <strong>@Model.CaseCards.Count</strong>
+        case@(Model.CaseCards.Count == 1 ? "" : "s")
+    </p>
+}
+
+@* Results *@
+@if (Model.CaseCards.Count == 0)
+{
+    <div class="crs-empty-state">
+        <div class="icon"><i class="bi bi-inbox"></i></div>
+        <div class="title">No Cases</div>
+        <div class="msg">
+            @(Model.AllCasesView
+                ? "No cases match the current filter."
+                : "You have no assigned cases matching the current filter.")
+        </div>
+        <div><br/></div>
+        <a asp-action="Create" asp-controller="ServiceReferralCase"
+           class="crs-btn-newcase">
+            <i class="bi bi-plus-circle me-1"></i>Open First Case
+        </a>
+    </div>
+}
+else
+{
+    foreach (var card in Model.CaseCards)
+    {
+        string statusCls = (card.Status ?? "").Replace(" ", "").ToLower() switch
+        {
+            "open" => "crs-badge-open",
+            "inprogress" => "crs-badge-inprogress",
+            "closed" => "crs-badge-closed",
+            _ => "crs-badge-open"
+        };
+        string prioCls = (card.Priority ?? "").ToLower() switch
+        {
+            "high" => "crs-badge-priohigh",
+            "low" => "crs-badge-priorm",
+            _ => "crs-badge-prionormal"
+        };
+
+        <div class="crs-case-card">
+            <a asp-action="Details" asp-controller="ServiceReferralCase"
+               asp-route-id="@card.CaseID">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                        <div class="crs-case-title">@card.CaseTitle</div>
+                        <div class="crs-case-meta">
+                            <i class="bi bi-person"></i>@card.ClientDisplayName
+                            &nbsp;·&nbsp;
+                            <i class="bi bi-tag"></i>@card.ReferralType
+                            &nbsp;·&nbsp;
+                            <i class="bi bi-calendar"></i>@card.OpenedDateDisplay
+                            &nbsp;·&nbsp;
+                            <span class="crs-case-id">Case #@card.CaseID</span>
+                        </div>
+                    </div>
+                    <div class="ms-3 flex-shrink-0">
+                        <span class="crs-badge @statusCls">@card.Status</span>
+                        <span class="crs-badge @prioCls">@card.Priority</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+}

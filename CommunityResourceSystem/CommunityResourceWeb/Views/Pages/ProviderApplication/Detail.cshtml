@@ -1,0 +1,147 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        03/29/2026
+    Summary:        Razor view for CRS-SYS-105 — View Application Details and
+                    CRS-SYS-106 — Approve or Deny a Service Provider Application.
+                    Admin-only. Shows all submitted fields and provides Approve/Deny
+                    forms with an optional notes field. Forms are hidden for already
+                    reviewed applications.
+    Last Updated By: Edward McKeown
+    Last Updated:   03/29/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.ProviderApplicationDetailViewModel
+
+@{
+    var app = Model.Application;
+    ViewData["Title"] = $"Review Application — {app.OrganizationName}";
+    ViewData["ActivePage"] = "ProviderApplications";
+}
+
+<!-- Back link -->
+<div class="mb-3">
+    <a asp-action="Index" class="text-decoration-none">
+        <i class="bi bi-arrow-left me-1"></i> Back to Application List
+    </a>
+</div>
+
+<div class="crs-page-header">
+    <h1 class="crs-page-title">@app.OrganizationName</h1>
+    <div class="d-flex align-items-center gap-3 mt-1">
+        <span class="@Model.StatusBadgeClass">@app.Status</span>
+        <span class="text-muted small">Application #@app.ApplicationID &mdash; Submitted @app.SubmittedAt.ToString("MMM d, yyyy h:mm tt")</span>
+    </div>
+</div>
+
+<!-- Review note if already decided -->
+@if (!Model.IsPending && !string.IsNullOrWhiteSpace(app.ReviewNotes))
+{
+    <div class="alert alert-secondary mb-3">
+        <strong>Admin Notes:</strong> @app.ReviewNotes
+        <span class="ms-3 text-muted small">Reviewed @Model.ReviewedDisplay</span>
+    </div>
+}
+
+<div class="row g-3 mb-4">
+
+    <!-- Left column — org info -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">Organization Information</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Contact Name</dt>
+                    <dd class="col-sm-7">@app.ContactName</dd>
+
+                    <dt class="col-sm-5">Email</dt>
+                    <dd class="col-sm-7">@app.Email</dd>
+
+                    <dt class="col-sm-5">Phone</dt>
+                    <dd class="col-sm-7">@app.PhoneNumber</dd>
+
+                    <dt class="col-sm-5">Service Type</dt>
+                    <dd class="col-sm-7">@app.ServiceType</dd>
+
+                    <dt class="col-sm-5">Website</dt>
+                    <dd class="col-sm-7">
+                        @if (!string.IsNullOrWhiteSpace(app.Website))
+                        {
+                            <a href="@app.Website" target="_blank" rel="noopener">@app.Website</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Not provided</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-5">Operating Hours</dt>
+                    <dd class="col-sm-7">@(string.IsNullOrWhiteSpace(app.OperatingHours) ? "Not provided" : app.OperatingHours)</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right column — location + description -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-bold">Location &amp; Description</div>
+            <div class="card-body">
+                <p class="mb-1 fw-semibold">Address</p>
+                <p class="text-muted mb-3">
+                    @app.Address<br />
+                    @app.City, @app.State @app.ZipCode
+                </p>
+
+                <p class="mb-1 fw-semibold">Description of Services</p>
+                <p class="text-muted mb-0">
+                    @(string.IsNullOrWhiteSpace(app.Description) ? "Not provided" : app.Description)
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Approve / Deny forms — only shown for Pending applications -->
+@if (Model.IsPending)
+{
+    <div class="card border-0 bg-light mb-4">
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">Admin Decision</h5>
+
+            <div class="mb-3">
+                <label for="reviewNotes" class="form-label fw-semibold">
+                    Admin Notes <span class="text-muted fw-normal">(optional)</span>
+                </label>
+                <textarea id="reviewNotes" name="reviewNotes" class="form-control" rows="3"
+                      placeholder="Enter notes for the applicant or for internal records..."></textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <!-- Approve -->
+                <form asp-action="Approve" asp-route-id="@app.ApplicationID"
+                      method="post" id="frmApprove">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="reviewNotes" id="hidApproveNotes" />
+                    <button type="submit" class="btn btn-success px-4"
+                            onclick="document.getElementById('hidApproveNotes').value = document.getElementById('reviewNotes').value;">
+                        <i class="bi bi-check-circle me-1"></i> Approve
+                    </button>
+                </form>
+
+                <!-- Deny -->
+                <form asp-action="Deny" asp-route-id="@app.ApplicationID"
+                      method="post" id="frmDeny">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="reviewNotes" id="hidDenyNotes" />
+                    <button type="submit" class="btn btn-danger px-4"
+                            onclick="document.getElementById('hidDenyNotes').value = document.getElementById('reviewNotes').value;">
+                        <i class="bi bi-x-circle me-1"></i> Deny
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+}

@@ -96,7 +96,7 @@ namespace LogicLayerTests
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/20/2026
-        /// Summary: Subscribe throws ArgumentException for null Addressees.
+        /// Summary: Subscribe throws ArgumentException for null GroupName.
         /// Last Updated By: Edward McKeown
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.

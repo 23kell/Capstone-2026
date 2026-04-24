@@ -78,5 +78,26 @@ namespace DataAccessInterfaces
         /// </Summary>
         /// </summary>
         List<Notice> SelectActiveNotices(string targetType, string targetId);
+
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Retrieves the notification (messages) status for a specific user from the data source.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        bool SelectNotificationStatusByUserId(string userId);
+
+        /// <summary>
+        /// Creator: Abraham Kidane
+        /// Created: 04/15/2026
+        /// Summary: Updates the notification (messages) status for a specific user in the data source.
+        /// Last Updated By: Abraham Kidane
+        /// Last Updated: 04/15/2026
+        /// What Was Changed: Added missing method documentation.
+        /// </summary>
+        int UpdateNotificationStatusByUserId(string userId, bool enabled);
     }
 }

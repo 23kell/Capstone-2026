@@ -1,0 +1,195 @@
+@model DataDomain.DonationRequirement
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["ActivePage"] = "DonationRequirements";
+}
+
+<div class="page-header mb-4">
+    <div class="breadcrumb mb-2 small text-muted">
+        <a asp-action="Index" asp-controller="Home" class="text-decoration-none text-muted">Home</a> / 
+        <a asp-action="Index" class="text-decoration-none text-muted">Requirements for Donations</a> / 
+        <span class="fw-bold">@Model.Title</span>
+    </div>
+    <h1 class="h3 fw-bold mb-1" style="color: var(--crs-dark); font-family: var(--font-heading);">
+        📋 @Model.Title
+    </h1>
+    <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-info fs-6">@Model.Category</span>
+        <span class="text-muted small">Last updated: @Model.UpdatedAt.ToString("MMMM dd, yyyy")</span>
+    </div>
+</div>
+
+<!-- Main Content Card -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card-header border-0 py-3 px-4" style="background: linear-gradient(90deg, #4A90A4 0%, #5AA3B8 100%);">
+        <h5 class="card-title mb-0 text-white fw-bold">
+            <i class="bi bi-info-circle me-2"></i> Requirement Details
+        </h5>
+    </div>
+    <div class="card-body p-4">
+        <!-- Description Section -->
+        <div class="mb-4">
+            <h6 class="fw-bold mb-3 text-primary">
+                <i class="bi bi-file-text me-2"></i> Description
+            </h6>
+            <p class="text-muted">@Model.Description</p>
+        </div>
+
+        <!-- Guidelines Section -->
+        @if (!string.IsNullOrEmpty(Model.Guidelines))
+        {
+            <div class="mb-4">
+                <h6 class="fw-bold mb-3 text-info">
+                    <i class="bi bi-clipboard-check me-2"></i> Guidelines
+                </h6>
+                <div class="alert alert-info border-0 bg-info bg-opacity-10">
+                    <p class="mb-0 text-muted">@Model.Guidelines</p>
+                </div>
+            </div>
+        }
+
+        <!-- Requirements Section -->
+        @if (!string.IsNullOrEmpty(Model.Requirements))
+        {
+            <div class="mb-4">
+                <h6 class="fw-bold mb-3 text-success">
+                    <i class="bi bi-check-circle me-2"></i> Requirements
+                </h6>
+                <div class="alert alert-success border-0 bg-success bg-opacity-10">
+                    <p class="mb-0 text-muted">@Html.Raw(Model.Requirements.Replace("\n", "<br />"))</p>
+                </div>
+            </div>
+        }
+
+        <!-- Prohibited Items Section -->
+        @if (!string.IsNullOrEmpty(Model.ProhibitedItems))
+        {
+            <div class="mb-4">
+                <h6 class="fw-bold mb-3 text-danger">
+                    <i class="bi bi-x-circle me-2"></i> Prohibited Items
+                </h6>
+                <div class="alert alert-danger border-0 bg-danger bg-opacity-10">
+                    <p class="mb-0 text-muted">@Html.Raw(Model.ProhibitedItems.Replace("\n", "<br />"))</p>
+                </div>
+            </div>
+        }
+
+        <!-- Storage Requirements Section -->
+        @if (!string.IsNullOrEmpty(Model.StorageRequirements))
+        {
+            <div class="mb-4">
+                <h6 class="fw-bold mb-3 text-primary">
+                    <i class="bi bi-snow me-2"></i> Storage Requirements
+                </h6>
+                <div class="alert alert-primary border-0 bg-primary bg-opacity-10">
+                    <p class="mb-0 text-muted">@Model.StorageRequirements</p>
+                </div>
+            </div>
+        }
+
+        <!-- Expiration Information Section -->
+        @if (!string.IsNullOrEmpty(Model.ExpirationInfo))
+        {
+            <div class="mb-4">
+                <h6 class="fw-bold mb-3 text-warning">
+                    <i class="bi bi-clock me-2"></i> Expiration Information
+                </h6>
+                <div class="alert alert-warning border-0 bg-warning bg-opacity-10">
+                    <p class="mb-0 text-muted">@Model.ExpirationInfo</p>
+                </div>
+            </div>
+        }
+
+        <!-- Contact Information Section -->
+        @if (!string.IsNullOrEmpty(Model.ContactInfo))
+        {
+            <div class="mb-4">
+                <h6 class="fw-bold mb-3 text-secondary">
+                    <i class="bi bi-telephone me-2"></i> Contact Information
+                </h6>
+                <div class="alert alert-secondary border-0 bg-secondary bg-opacity-10">
+                    <p class="mb-0 text-muted">@Html.Raw(Model.ContactInfo.Replace("\n", "<br />"))</p>
+                </div>
+            </div>
+        }
+
+        <!-- Download Section -->
+        @if (!string.IsNullOrEmpty(Model.DownloadURL))
+        {
+            <div class="mb-4">
+                <div class="alert alert-success border-0">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-download fs-4 me-3"></i>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1 fw-bold">Download Complete Guide</h6>
+                            <p class="mb-0 text-muted small">Get a printable PDF version of these requirements for offline reference.</p>
+                        </div>
+                        <a asp-action="Download" asp-route-id="@Model.RequirementID" 
+                           class="btn btn-success rounded-3 fw-semibold">
+                            <i class="bi bi-download me-2"></i> Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Metadata Section -->
+        <div class="border-top pt-4 mt-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <small class="text-muted">
+                        <i class="bi bi-calendar-plus me-1"></i> Created: @Model.CreatedAt.ToString("MMMM dd, yyyy 'at' h:mm tt")
+                    </small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-muted">
+                        <i class="bi bi-pencil me-1"></i> Last Updated: @Model.UpdatedAt.ToString("MMMM dd, yyyy 'at' h:mm tt")
+                        @if (!string.IsNullOrEmpty(Model.UpdatedBy))
+                        {
+                            <span>by @Model.UpdatedBy</span>
+                        }
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="d-flex justify-content-between mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary rounded-3 fw-semibold">
+        <i class="bi bi-arrow-left me-2"></i> Back to Requirements
+    </a>
+    
+    <div class="d-flex gap-2">
+        <button onclick="window.print()" class="btn btn-outline-primary rounded-3 fw-semibold">
+            <i class="bi bi-printer me-2"></i> Print
+        </button>
+        
+        @if (!string.IsNullOrEmpty(Model.DownloadURL))
+        {
+            <a asp-action="Download" asp-route-id="@Model.RequirementID" 
+               class="btn btn-success rounded-3 fw-semibold">
+                <i class="bi bi-download me-2"></i> Download
+            </a>
+        }
+    </div>
+</div>
+
+<!-- Print Styles -->
+<style>
+    media print {
+        .page-header, .d-flex.justify-content-between.mt-4 {
+            display: none !important;
+        }
+        
+        .card {
+            border: 1px solid #000 !important;
+            box-shadow: none !important;
+        }
+        
+        .alert {
+            border: 1px solid #000 !important;
+        }
+    }
+</style>

@@ -38,7 +38,7 @@ namespace LogicLayer
         /// <summary>
         /// Creator: Cameron Bredberg
         /// Created: 2026-01-26
-        /// Summary: COnstructor with dependency injection
+        /// Summary: Constructor with dependency injection
         /// Last Updated By: Cameron Bredberg
         /// Last Updated: 2026-02-12
         /// What Was Changed: Added Comments
@@ -61,46 +61,40 @@ namespace LogicLayer
         {
             bool result = false;
 
-            try
+
+        
+            // get service provider id
+            // get course id?
+            // 
+
+            // validate inputs
+            if (course.CourseName == null || course.CourseName == "")
             {
-                // get service provider id
-                // get course id?
-                // 
-
-                // validate inputs
-                if (course.CourseName == null || course.CourseName == "")
-                {
-                    throw new ArgumentException("The course must have a name.");
-                }
-                if (course.CourseCategory == null || course.CourseCategory == "")
-                {
-                    throw new ArgumentException("The course must have a category.");
-                }
-                if (course.CourseDescription == null || course.CourseDescription == "")
-                {
-                    throw new ArgumentException("The course must have a description.");
-                }
-                if (course.CourseSyllabus == null || course.CourseSyllabus == "")
-                {
-                    throw new ArgumentException("The course must have a syllabus.");
-                }
-                if (course.CourseCredits < 0)
-                {
-                    throw new ArgumentException("The course must have 0 or more credits.");
-                }
-                // course credits can = 0
-                // created at, updated at, active
-
-                // try adding new course via _courseAccessor
-                if (1 == _courseAccessor.InsertCourse(course))
-                {
-                    result = true;
-                }
+                throw new ArgumentException("The course must have a name.");
             }
-            catch (Exception)
+            if (course.CourseCategory == null || course.CourseCategory == "")
             {
+                throw new ArgumentException("The course must have a category.");
+            }
+            if (course.CourseDescription == null || course.CourseDescription == "")
+            {
+                throw new ArgumentException("The course must have a description.");
+            }
+            if (course.CourseSyllabus == null || course.CourseSyllabus == "")
+            {
+                throw new ArgumentException("The course must have a syllabus.");
+            }
+            if (course.CourseCredits < 0)
+            {
+                throw new ArgumentException("The course must have 0 or more credits.");
+            }
+            // course credits can = 0
+            // created at, updated at, active
 
-                throw;
+            // try adding new course via _courseAccessor
+            if (1 == _courseAccessor.InsertCourse(course))
+            {
+                result = true;
             }
 
 
@@ -176,6 +170,10 @@ namespace LogicLayer
             try
             {
                 course = _courseAccessor.GetCourseByID(courseID);
+                if(course == null)
+                {
+                    throw new ApplicationException("Data not available");
+                }
             }
             catch (Exception ex)
             {

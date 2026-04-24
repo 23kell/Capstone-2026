@@ -139,7 +139,7 @@ BEGIN
 END
 GO
 
-print '' print '*** creating procedure sp_select_vehicles_for_user'
+print '' print '*** creating procedure sp_select_active_vehicles_for_user'
 GO
 
 GO
@@ -157,7 +157,7 @@ AS
 	END
 GO
 
-
+print '' print '*** creating procedure sp_select_inactive_vehicles_for_user'
 GO
 CREATE PROCEDURE [dbo].[sp_select_inactive_vehicles_for_user]
 	(
@@ -173,6 +173,17 @@ AS
 	END
 GO
 
-
-print '' print '*** Ending Blake Blong ***'
+print '' print '*** creating procedure sp_select_vehicle_by_id'
+GO
+CREATE PROCEDURE [dbo].[sp_select_vehicle_by_id]
+	(
+		@VehicleID 	[int]
+	)
+AS
+	BEGIN
+		SELECT 	[UserID], [VehicleID], [Make], [Model], [ModelYear], 
+		[MaxCapacity], [Accessible], [Active]
+		FROM 	[Vehicle]
+		WHERE	[VehicleID] = @VehicleID
+	END
 GO

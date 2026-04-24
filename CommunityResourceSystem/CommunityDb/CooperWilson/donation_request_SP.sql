@@ -1,7 +1,24 @@
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates stored procedures to handle donation requests
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added head summary
+</summary>
+*/
+
 print '' print '*** using communityDb'
 GO
 USE [communityDb]
 GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+
 print '' print '*** Beginning Cooper Wilson '
 GO
 
@@ -9,7 +26,7 @@ GO
 <summary>
 Creator: Cooper Wilson
 Created: 03/05/2026
-Summary: Selects all of a users donation requests
+Summary: Selects all of a users donation requests that are active
 Last Updated By: Cooper Wilson
 Last Updated: 03/05/2026
 What Was Changed: Initial Creation
@@ -284,5 +301,79 @@ AS
 			AND [State] = @OldState
 			AND [ZipCode] = @OldZipCode
 		RETURN @@ROWCOUNT
+	END
+GO
+
+
+/*
+<summary>
+Creator: Yahya Halim
+Created: 04/16/2026
+Summary: Gets all active donation requests that have expired based on days parameter
+Last Updated By: Yahya Halim
+Last Updated: 04/16/2026
+What Was Changed: Initial Creation - UC-EPK-02
+</summary>
+*/
+print '' print '*** create procedure sp_select_expired_donation_requests ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_expired_donation_requests]
+	(
+		@DaysThreshold			[INT] = 30
+	)
+AS
+	BEGIN
+		SELECT 
+			[DonationRequest].[DonationRequestID],
+			[DonationRequest].[UserID],
+			[User].[Email],
+			[User].[GivenName],
+			[User].[FamilyName],
+			[DonationRequest].[StreetAddress],
+			[DonationRequest].[City],
+			[DonationRequest].[State],
+			[DonationRequest].[ZipCode],
+			[DonationRequest].[StatusID],
+			[DonationRequest].[PickupDeliveryDetailsID],
+			[DonationRequest].[RequestDate],
+			[DonationRequest].[IsActive],
+			STUFF((
+				SELECT ', ' + [DonationRequestLine].[ItemID] + ' (Qty: ' + CAST([DonationRequestLine].[Quantity] AS NVARCHAR(10)) + ')'
+				FROM [DonationRequestLine]
+				WHERE [DonationRequestLine].[DonationRequestID] = [DonationRequest].[DonationRequestID]
+				FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, '') AS ItemsSummary
+		FROM [DonationRequest]
+		INNER JOIN [User] ON [DonationRequest].[UserID] = [User].[UserID]
+		WHERE [DonationRequest].[IsActive] = 1
+			AND [DonationRequest].[StatusID] = 'Pending'
+			AND DATEDIFF(DAY, [DonationRequest].[RequestDate], GETDATE()) > @DaysThreshold
+		ORDER BY [DonationRequest].[RequestDate] ASC
+	END
+GO
+
+/*
+<summary>
+Creator: Yahya Halim
+Created: 04/16/2026
+Summary: Updates a donation request status to Expired
+Last Updated By: Yahya Halim
+Last Updated: 04/16/2026
+What Was Changed: Initial Creation - UC-EPK-02
+</summary>
+*/
+print '' print '*** create procedure sp_update_donation_request_to_expired ***'
+GO
+CREATE PROCEDURE [dbo].[sp_update_donation_request_to_expired]
+	(
+		@DonationRequestID			[INT]
+	)
+AS
+	BEGIN
+		UPDATE [DonationRequest]
+		SET [StatusID] = 'Expired'
+		WHERE [DonationRequestID] = @DonationRequestID
+			AND [IsActive] = 1
+			AND [StatusID] = 'Pending'
+		RETURN @@ROWCOUNT;
 	END
 GO

@@ -1,0 +1,35 @@
+﻿@*
+       Creator:        Abe Kidane
+    Created:       04/14/2026
+    Summary:       WebPage for notice settings.
+    Last Updated By: Abe Kidane
+    Last Updated:    04/14/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model CommunityResourceWeb.Models.NoticeSettingsViewModel
+
+@{
+    ViewData["Title"] = "Notice Preferences";
+}
+
+<div class="container mt-4">
+    <h2>Notice Preferences</h2>
+
+    <p>
+        Current Setting:
+        <strong>@(Model.MessagesStatus ? "Receiving Notices" : "Not Receiving Notices")</strong>
+    </p>
+
+    <form asp-controller="NoticeSettings" asp-action="SetNoticePreference" method="post">
+        @Html.AntiForgeryToken()
+
+        <button name="enabled" value="true" class="btn btn-success">
+            Turn ON Notices
+        </button>
+
+        <button name="enabled" value="false" class="btn btn-danger">
+            Turn OFF Notices
+        </button>
+    </form>
+</div>

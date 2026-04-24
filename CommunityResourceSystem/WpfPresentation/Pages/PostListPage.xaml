@@ -1,0 +1,167 @@
+﻿<!--
+    <summary>
+    Creator: Blake Blong
+    Created: 04/15/2026
+    Summary: This page allows users to view the list of active community posts.
+    Last Updated By: Blake Blong
+    Last Updated: 04/15/2026
+    Changes: Initial Creation
+    </summary>
+-->
+    <Page x:Class="WpfPresentation.Pages.PostListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" Loaded="PostListPage_Loaded"
+      d:DesignHeight="600" d:DesignWidth="900"
+      Title="Community Posts"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Content Area -->
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Community Posts" 
+                       FontSize="20" FontWeight="Bold" 
+                       Foreground="White"/>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
+                BorderThickness="1" Margin="10" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+
+                    <!-- Top Bar: Create Button + Category Filter -->
+                    <Grid Margin="10,0,10,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Content="Create New Post"
+                                Width="160" Height="40" HorizontalAlignment="Left"
+                                Background="#4A90A4" Foreground="White" FontWeight="Bold"
+                                BorderThickness="0" Click="CreatePost_Click"/>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" 
+                                    VerticalAlignment="Center">
+                            <TextBlock Text="Filter by:" VerticalAlignment="Center" 
+                                       Margin="0,0,8,0" FontWeight="SemiBold"/>
+                            <ComboBox x:Name="cmbCategoryFilter"
+                                      Width="180" Height="30"
+                                      DisplayMemberPath="CategoryName"
+                                      SelectedValuePath="CategoryID"
+                                      SelectionChanged="cmbCategoryFilter_SelectionChanged"/>
+                            <Button Content="Clear" Width="70" Height="30" Margin="8,0,0,0"
+                                    Background="#DC3545" Foreground="White" FontWeight="Bold"
+                                    BorderThickness="0" Click="ClearFilter_Click"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Post List -->
+                    <ItemsControl x:Name="PostList" Margin="10">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#4A90E2" BorderThickness="1" 
+                                        CornerRadius="4" Margin="5" Padding="0"
+                                        Width="270" VerticalAlignment="Top">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Card Body -->
+                                        <StackPanel Grid.Row="0" Margin="15,12,15,10">
+                                            <TextBlock Text="{Binding Title}" 
+                                                       FontSize="16" FontWeight="Bold" 
+                                                       TextWrapping="Wrap"
+                                                       Margin="0,0,0,4"/>
+                                            <TextBlock FontSize="12" Foreground="Gray" 
+                                                       Margin="0,0,0,8">
+                                                <Run Text="Posted by "/>
+                                                <Run Text="{Binding UserFullName, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding Content}" 
+                                                       TextWrapping="Wrap" FontSize="13"
+                                                       MaxHeight="80" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+
+                                        <!-- Card Footer -->
+                                        <Border Grid.Row="1" Background="#F8F8F8" 
+                                                Padding="12,8" 
+                                                BorderBrush="#EEEEEE" BorderThickness="0,1,0,0"
+                                                CornerRadius="0,0,4,4">
+                                            <StackPanel>
+                                                <!-- Comment count and date -->
+                                                <Grid Margin="0,0,0,6">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0" FontSize="11" 
+                                                               Foreground="Gray"
+                                                               Text="{Binding CommentCountDisplay}"/>
+                                                    <TextBlock Grid.Column="1" FontSize="11" 
+                                                               Foreground="Gray"
+                                                               Text="{Binding DateDisplay}"/>
+                                                </Grid>
+
+                                                <!-- Action Buttons -->
+                                                <StackPanel Orientation="Horizontal" 
+                                                            HorizontalAlignment="Right">
+                                                    <Button Content="View Details" 
+                                                            Width="90" Height="28" Margin="3,0"
+                                                            Background="#4A90A4" Foreground="White" 
+                                                            FontWeight="Bold" FontSize="11"
+                                                            BorderThickness="0"
+                                                            Click="ViewDetails_Click"/>
+                                                    <Button Content="Edit" 
+                                                            Width="55" Height="28" Margin="3,0"
+                                                            Background="#6C757D" Foreground="White" 
+                                                            FontWeight="Bold" FontSize="11"
+                                                            BorderThickness="0"
+                                                            Visibility="{Binding IsOwnerVisibility}"
+                                                            Click="EditPost_Click"/>
+                                                    <Button Content="Delete" 
+                                                            Width="60" Height="28" Margin="3,0"
+                                                            Background="#DC3545" Foreground="White" 
+                                                            FontWeight="Bold" FontSize="11"
+                                                            BorderThickness="0"
+                                                            Visibility="{Binding IsOwnerVisibility}"
+                                                            Click="DeletePost_Click"/>
+                                                    <Button Content="Report" 
+                                                            Width="60" Height="28" Margin="3,0"
+                                                            Background="#DC3545" Foreground="White" 
+                                                            FontWeight="Bold" FontSize="11"
+                                                            BorderThickness="0"
+                                                            Visibility="{Binding IsNotOwnerVisibility}"
+                                                            />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

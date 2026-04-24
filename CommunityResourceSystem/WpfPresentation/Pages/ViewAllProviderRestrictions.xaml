@@ -141,8 +141,18 @@
                                             <Button Content="Edit"
                                 Width="90"
                                 Margin="0,0,0,5" Click="Edit_Click"/>
-                                            <Button Content="Deactivate"
-                                Width="90" Click="Deactivate_Click"/>
+                                            <Button Width="90" Click="Deactivate_Click">
+                                                <Button.Style>
+                                                    <Style TargetType="Button">
+                                                        <Setter Property="Content" Value="Reactivate"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Active}" Value="True">
+                                                                <Setter Property="Content" Value="Deactivate"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
                                         </StackPanel>
                                     </Grid>
                                 </Border>

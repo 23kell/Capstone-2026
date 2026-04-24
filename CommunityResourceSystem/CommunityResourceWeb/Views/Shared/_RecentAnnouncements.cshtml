@@ -1,0 +1,89 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/19/2026
+    Summary:        Partial view rendering up to three recent announcements
+                    as clickable cards. Designed for the authenticated home
+                    page but reusable anywhere a ViewData["RecentAnnouncements"]
+                    list is available. Gracefully handles no-data.
+                    Path: Views/Shared/_RecentAnnouncements.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   04/19/2026
+    What Was Changed: Initial Creation.
+*@
+@model List<CommunityResourceWeb.Models.RecentAnnouncementCardViewModel>
+
+@{
+    // Empty-model safe: if nothing is passed, render nothing.
+    var cards = Model ?? new List<CommunityResourceWeb.Models.RecentAnnouncementCardViewModel>();
+}
+
+@if (cards.Count == 0)
+{
+    @* No announcements currently active — deliberately silent instead of
+       showing an "empty" banner on the home page. *@
+    return;
+}
+
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="section-heading mb-0">
+            <i class="bi bi-megaphone me-2" style="color: var(--crs-primary);"></i>
+            Recent Announcements
+        </h2>
+        <a asp-controller="Announcement" asp-action="Index"
+           class="small text-decoration-none">
+            View all <i class="bi bi-chevron-right" style="font-size:10px;"></i>
+        </a>
+    </div>
+
+    <div class="row g-3">
+        @foreach (var card in cards)
+        {
+            <div class="col-12 col-md-4">
+                <a asp-controller="Announcement" asp-action="Details"
+                   asp-route-id="@card.AnnouncementID"
+                   class="text-decoration-none">
+                    <div class="crs-card h-100 p-3 qa-card"
+                         style="border-left: 3px solid var(--crs-primary);">
+
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="fw-semibold"
+                                  style="color:var(--crs-primary); font-size:14px;">
+                                @card.AnnouncementTitle
+                            </span>
+                            @if (!string.IsNullOrWhiteSpace(card.Importance))
+                            {
+                                <span class="@card.ImportanceBadgeClass"
+                                      style="font-size:10px;">
+                                    @card.Importance
+                                </span>
+                            }
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(card.DetailsPreview))
+                        {
+                            <p class="crs-card-text mb-2">@card.DetailsPreview</p>
+                        }
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            @if (!string.IsNullOrWhiteSpace(card.Location))
+                            {
+                                <span class="small text-muted">
+                                    <i class="bi bi-geo-alt"></i> @card.Location
+                                </span>
+                            }
+                            else
+                            {
+                                <span></span>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(card.PostedDisplay))
+                            {
+                                <span class="small text-muted">@card.PostedDisplay</span>
+                            }
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</div>

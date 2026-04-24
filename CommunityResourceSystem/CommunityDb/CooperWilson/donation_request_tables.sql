@@ -1,3 +1,14 @@
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates stored procedures to handle donation requests
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summaries
+</summary>
+*/
+
 print '' print '*** using communityDb'
 GO
 USE [communityDb]
@@ -8,13 +19,36 @@ GO
 print '' print '*** Creating Status table ***'
 GO
 
-CREATE TABLE [dbo].[Status] (
-    [StatusID]    NVARCHAR(50)   NOT NULL,
-    [Description] NVARCHAR(255)  NULL,
-    CONSTRAINT [pk_status] PRIMARY KEY ([StatusID] ASC)
-);
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates table for statuses
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
+IF OBJECT_ID('[dbo].[Status]', 'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[Status] (
+        [StatusID]    NVARCHAR(50)   NOT NULL,
+        [Description] NVARCHAR(255)  NULL,
+        CONSTRAINT [pk_status] PRIMARY KEY ([StatusID] ASC)
+    );
+END
 GO
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates table for Pickup/delivery details
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Creating PickupDeliveryDetail table ***'
 GO
 
@@ -37,6 +71,16 @@ CREATE TABLE [dbo].[PickupDeliveryDetail] (
 );
 GO
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates table for requests for donations
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Creating DonationRequest table ***'
 GO
 
@@ -48,7 +92,7 @@ CREATE TABLE [dbo].[DonationRequest] (
     [State]                   NVARCHAR(50)             NOT NULL,
     [ZipCode]                 NVARCHAR(10)             NOT NULL,
     [StatusID]                NVARCHAR(50)             NOT NULL DEFAULT 'Pending',
-    [PickupDeliveryDetailID]  INT                      NOT NULL,
+    [PickupDeliveryDetailsID]  INT                      NOT NULL,
     [RequestDate]             DATE                	   NOT NULL DEFAULT GETDATE(),
     [IsActive]                BIT                      NOT NULL DEFAULT 1,
     CONSTRAINT [pk_donationrequest] PRIMARY KEY ([DonationRequestID] ASC),
@@ -56,11 +100,21 @@ CREATE TABLE [dbo].[DonationRequest] (
         REFERENCES [dbo].[User] ([UserID]),
     CONSTRAINT [fk_donationrequest_status] FOREIGN KEY ([StatusID]) 
         REFERENCES [dbo].[Status] ([StatusID]),
-	CONSTRAINT [fk_donationrequest_pickupdelivery] FOREIGN KEY ([PickupDeliveryDetailID])
+	CONSTRAINT [fk_donationrequest_pickupdelivery] FOREIGN KEY ([PickupDeliveryDetailsID])
 		REFERENCES [dbo].[PickupDeliveryDetail]([PickupDeliveryDetailID])
 );
 GO
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Creates table for line items in the donation request table
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Creating DonationRequestLine table ***';
 GO
 
@@ -81,19 +135,46 @@ GO
 
 
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Inserts test data for the status table
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Inserting Status values ***'
 GO
-INSERT INTO [dbo].[Status] ([StatusID], [Description])
-VALUES
-    ('Pending', 'Request is pending review'),
-    ('Approved', 'Request has been approved'),
-    ('InProgress', 'Request is in progress'),
-    ('Completed', 'Request has been completed'),
-    ('Cancelled', 'Request was cancelled'),
-    ('Delivered', 'Shipment delivered'),
-    ('InTransit', 'Shipment in transit');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Pending')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Pending', 'Request is pending review');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Approved')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Approved', 'Request has been approved');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'InProgress')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('InProgress', 'Request is in progress');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Completed')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Completed', 'Request has been completed');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Cancelled')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Cancelled', 'Request was cancelled');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Delivered')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Delivered', 'Shipment delivered');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'InTransit')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('InTransit', 'Shipment in transit');
+IF NOT EXISTS (SELECT 1 FROM [dbo].[Status] WHERE [StatusID] = 'Expired')
+    INSERT INTO [dbo].[Status] ([StatusID], [Description]) VALUES ('Expired', 'Request has expired');
 
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Inserts test data in the user tabls for requesters
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Inserting additional User records (Requesters)***'
 GO
 INSERT INTO [dbo].[User] ([UserID], [Email], [GivenName], [FamilyName], 
@@ -115,6 +196,16 @@ VALUES
      'Brian','Scott','3195551013','52240','450 Oak Ave');
 GO
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Inserts test data for the pickup/delivery details table
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** Inserting PickupDeliveryDetail records ***'
 GO
 INSERT INTO [dbo].[PickupDeliveryDetail] ([UserID], [StatusID], [StreetAddress],
@@ -137,11 +228,21 @@ VALUES
 GO
 	
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Inserts sample data in the donation request table
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** inserting sample DonationRequest data ***'
 GO
 INSERT INTO [dbo].[DonationRequest]
 	([UserID], [StreetAddress], [City], [State], [ZipCode], [StatusID], 
-	[PickupDeliveryDetailID], [RequestDate], [IsActive])
+	[PickupDeliveryDetailsID], [RequestDate], [IsActive])
 VALUES
 	 ('77777777-7777-7777-7777-777777777777', '707 Grand Ave', 'Des Moines',
 	 'IA', '50311', 'Pending', 10000, '2026-03-01', 1),
@@ -159,6 +260,16 @@ VALUES
 	 'IA', '52240', 'Approved', 10006, '2026-03-07', 1);
 
 
+/*
+<summary>
+Creator: Cooper Wilson
+Created: 03/05/2026
+Summary: Inserts sample data in teh donation request line items table
+Last Updated By: Cameron Bredberg
+Last Updated: 04/23/2026
+What Was Changed: Added summary
+</summary>
+*/
 print '' print '*** inserting sample DonationRequestLine records ***'
 GO
 INSERT INTO [dbo].[DonationRequestLine]
@@ -179,7 +290,7 @@ VALUES
 (10006, 'Mug', 2, 0, 'Pending'),
 (10000, 'Plastic Cup', 8, 0, 'Pending')
 
-print '' print '*** Ending Cooper Wilson'
+print '' print '*** End Cooper Wilson'
 GO
 
 

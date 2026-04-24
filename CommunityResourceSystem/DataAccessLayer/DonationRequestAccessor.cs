@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -20,7 +20,17 @@ namespace DataAccessLayer
     /// Last Updated By: Cooper Wilson
     /// Last Updated: 03/04/2026
     /// What Was Changed: Added methods for deactivating and viewing donation requests
+    /// Last Updated By: Edward McKeown
+    ///   Last Updated:    04/05/2026
+    ///   What Was Changed: Added InsertPickupDeliveryDetail for UC-GRP-39 fix.
+    ///                     The WPF form now calls this first to create a
+    ///                     PickupDeliveryDetail record, then passes the returned
+    ///                     ID to InsertDonationRequest.
+    /// Last Updated By: Cameron Bredberg
+    /// Last Updated: 04/23/2026
+    /// What Was Changed: Added conn.close, removed throw ex to preserve stack trace
     /// </summary>
+
     public class DonationRequestAccessor : IDonationRequestAccessor
     {
         /// <summary>
@@ -67,9 +77,9 @@ namespace DataAccessLayer
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -122,9 +132,9 @@ namespace DataAccessLayer
 
                 newDonationRequestID = Convert.ToInt32(cmd.ExecuteScalar());
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -178,10 +188,10 @@ namespace DataAccessLayer
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
-                throw ex;
+                throw;
             }
             finally
             {
@@ -240,10 +250,10 @@ namespace DataAccessLayer
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
-                throw ex;
+                throw;
             }
             finally
             {
@@ -259,8 +269,9 @@ namespace DataAccessLayer
         /// Summary: Selects a donation request by its id including
         ///          the donation request lines and pickup delivery details
         /// Last Updated By: Cooper Wilson
-        /// Last Updated: 03/05/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Overwrote Yahya change to the method as it broke
+        ///                   the principla Open to addition closed to modification
         /// </summary>
         public DonationRequest SelectDonationRequestByID(int donationRequestID)
         {
@@ -300,10 +311,10 @@ namespace DataAccessLayer
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
-                throw ex;
+                throw;
             }
             finally
             {
@@ -317,9 +328,9 @@ namespace DataAccessLayer
         /// Creator: Cooper Wilson
         /// Created: 03/05/2026
         /// Summary: Deactivates a donation request
-        /// Last Updated By: Cooper Wilson
-        /// Last Updated: 03/05/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Cameron Bredberg
+        /// Last Updated: 04/23/20206
+        /// What Was Changed: Added conn.close at the end
         /// </summary>
         public int DeactivateDonationRequestByID(int donationRequestID)
 		{
@@ -340,8 +351,12 @@ namespace DataAccessLayer
             catch (Exception ex)
             {
                 throw new ApplicationException("Error deactivating donation request.", ex);
-			}
-			
+            }
+            finally
+            {
+                conn.Close();
+            }
+
             return rows;
         }
 
@@ -381,9 +396,9 @@ namespace DataAccessLayer
                 conn.Open();
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -436,9 +451,9 @@ namespace DataAccessLayer
                     });
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -485,9 +500,9 @@ namespace DataAccessLayer
                     });
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -540,9 +555,9 @@ namespace DataAccessLayer
                 }
                 reader.Close();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -595,9 +610,9 @@ namespace DataAccessLayer
                 // Execute the command and capture the results
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -636,9 +651,9 @@ namespace DataAccessLayer
                 // Execute the command and capture the results
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -687,9 +702,9 @@ namespace DataAccessLayer
                 // Execute the command and capture the results
                 rows = cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             finally
             {
@@ -698,6 +713,158 @@ namespace DataAccessLayer
 
             return rows;
         }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Retrieves all active donation requests that have expired based on days threshold
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        public List<ExpiredDonationRequestVM> SelectExpiredDonationRequests(int daysThreshold = 30)
+        {
+            List<ExpiredDonationRequestVM> expiredRequests = new List<ExpiredDonationRequestVM>();
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_expired_donation_requests";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DaysThreshold", daysThreshold);
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        expiredRequests.Add(new ExpiredDonationRequestVM
+                        {
+                            DonationRequestID = reader.GetInt32(reader.GetOrdinal("DonationRequestID")),
+                            UserID = reader.GetString(reader.GetOrdinal("UserID")),
+                            Email = reader.GetString(reader.GetOrdinal("Email")),
+                            GivenName = reader.GetString(reader.GetOrdinal("GivenName")),
+                            FamilyName = reader.GetString(reader.GetOrdinal("FamilyName")),
+                            StreetAddress = reader.GetString(reader.GetOrdinal("StreetAddress")),
+                            City = reader.GetString(reader.GetOrdinal("City")),
+                            State = reader.GetString(reader.GetOrdinal("State")),
+                            ZipCode = reader.GetString(reader.GetOrdinal("ZipCode")),
+                            StatusID = reader.GetString(reader.GetOrdinal("StatusID")),
+                            PickupDeliveryDetailsID = reader.GetInt32(reader.GetOrdinal("PickupDeliveryDetailsID")),
+                            RequestDate = reader.GetDateTime(reader.GetOrdinal("RequestDate")),
+                            IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive")),
+                            ItemsSummary = reader.IsDBNull(reader.GetOrdinal("ItemsSummary")) 
+                                ? "" 
+                                : reader.GetString(reader.GetOrdinal("ItemsSummary"))
+                        });
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return expiredRequests;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Updates a donation request status to Expired
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        public int UpdateDonationRequestToExpired(int donationRequestID)
+        {
+            int rows = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_update_donation_request_to_expired";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@DonationRequestID", donationRequestID);
+
+            try
+            {
+                conn.Open();
+                rows = cmd.ExecuteNonQuery();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return rows;
+        }
+		
+		/// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/05/2026
+        /// Summary: Calls sp_insert_pickup_delivery_detail to insert a new
+        ///          PickupDeliveryDetail record and returns the
+        ///          auto-generated PickupDeliveryDetailID.
+        ///          Must be called before InsertDonationRequest so the
+        ///          caller has a valid FK value to pass in.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int InsertPickupDeliveryDetail(string userID, string streetAddress,
+            string city, string state, string zipCode, string specialInstruction)
+        {
+            int newDetailID = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_insert_pickup_delivery_detail", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@UserID", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@StatusID", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@StreetAddress", SqlDbType.NVarChar, 150);
+            cmd.Parameters.Add("@City", SqlDbType.NVarChar, 100);
+            cmd.Parameters.Add("@State", SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@ZipCode", SqlDbType.NVarChar, 10);
+            cmd.Parameters.Add("@SpecialInstruction", SqlDbType.NVarChar, 500);
+
+            cmd.Parameters["@UserID"].Value = userID;
+            cmd.Parameters["@StatusID"].Value = "Pending";
+            cmd.Parameters["@StreetAddress"].Value = streetAddress;
+            cmd.Parameters["@City"].Value = city;
+            cmd.Parameters["@State"].Value = state;
+            cmd.Parameters["@ZipCode"].Value = zipCode;
+            cmd.Parameters["@SpecialInstruction"].Value =
+                string.IsNullOrWhiteSpace(specialInstruction) ? "" : specialInstruction;
+
+            try
+            {
+                conn.Open();
+                newDetailID = Convert.ToInt32(cmd.ExecuteScalar());
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return newDetailID;
+        }
+
     }
 }
 

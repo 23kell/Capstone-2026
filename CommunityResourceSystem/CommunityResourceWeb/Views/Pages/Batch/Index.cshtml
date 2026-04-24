@@ -1,0 +1,191 @@
+﻿@*
+    Creator: Hunter Jordan
+    Created: 2026-04-17
+    Summary: MVC Razor view for the Perishable Batch list page.
+			 Displays all perishable batch from the database in a row format
+    Last Updated By: Hunter Jordan
+    Last Updated: 2026-04-17
+    What Was Changed: Initial Creation
+*@
+
+@model IEnumerable<DataDomain.PerishableBatch>
+
+@{
+	ViewData["Title"] = "Batches";
+	ViewData["ActivePage"] = "PerishableBatch";
+
+	string itemType = ViewBag.ItemType;
+	string expirationDate = ViewBag.ExpirationDate;
+	string obtainedDate = ViewBag.ObtainedDate;
+}
+
+@section Styles {
+	<style>
+		.filter-bar {
+			background: white;
+			border: 1px solid var(--crs-border);
+			border-radius: 8px;
+			padding: 14px 18px;
+			margin-bottom: 20px;
+		}
+	</style>
+}
+
+<h1>View Perishable Batches</h1>
+
+
+@if (User.IsInRole("Admin") || User.IsInRole("Staff"))
+{
+	<p>
+		<a asp-action="Create">Create New</a>
+	</p>
+}
+
+
+@* Filter Bar *@
+<div class="filter-bar">
+	<form asp-controller="Batch" asp-action="Index" method="get">
+		<div class="row g-2 align-items-end">
+
+			@* Storage Type Drop Down *@
+			<div class="col-md-3">
+				<label class="form-label fw-smibold" style="font-size:12px;">Storage Types</label>
+				<select name="itemType" class="form-select form-select-sm">
+					<option value="">All Storage Types</option>
+					@if (ViewBag.ItemTypes != null)
+					{
+						@foreach (string type in ViewBag.ItemTypes)
+						{
+							<option value="@type" selected="@(itemType == type ? "Selected" : null)">@type</option>
+						}
+					}
+				</select>
+			</div>
+
+			@* Expiration Date Drop Down *@
+			<div class="col-md-2">
+				<label class="form-label fw-smibold" style="font-size:12px;">Expiration Date</label>
+				<select name="expirationDate" class="form-select form-select-sm">
+					<option value="descending" selected="@(expirationDate == "descending" ? "selected" : null)">Descending</option>
+					<option value="ascending" selected="@(expirationDate == "ascending" ? "selected" : null)">Ascending</option>
+				</select>
+			</div>
+
+			@* Date Obtained Drop Down *@
+			<div class="col-md-2">
+				<label class="form-label fw-smibold" style="font-size:12px;">Date Obtained</label>
+				<select name="obtainedDate" class="form-select form-select-sm">
+					<option value="descending" selected="@(obtainedDate == "descending" ? "selected" : null)">Descending</option>
+					<option value="ascending" selected="@(obtainedDate == "ascending" ? "selected" : null)">Ascending</option>
+				</select>
+			</div>
+
+			@* Filter and Clear Buttons *@
+			<div class="col-md-2 ms-auto d-flex gap-2">
+				<button type="submit" class="btn btn-sm w-100 fw-bold"
+						style="background:#E8941A; color:white; border:none;">
+					Filter
+				</button>
+				<a asp-controller="Batch" asp-action="Index"
+				   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+			</div>
+		</div>
+	</form>
+</div>
+
+
+
+@if (Model.Any())
+{
+	<table class="table">
+		<thead>
+			<tr>
+				<th>
+					@Html.DisplayNameFor(model => model.PerishableBatchID)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.PerishableItemTypeID)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.PerishableLocationID)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.ItemCount)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Description)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.ExpirationDate)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.DateObtained)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Weight)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Fragile)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Active)
+				</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr>
+					<td>
+						@Html.DisplayFor(modelItem => item.PerishableBatchID)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.PerishableItemTypeID)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.PerishableLocationID)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.ItemCount)
+					</td>
+					<td style="text-wrap:wrap;">
+						@Html.DisplayFor(modelItem => item.Description)
+					</td>
+					<td>
+						@item.ExpirationDate?.ToString("MM-dd-yyyy")
+					</td>
+					<td>
+						@item.DateObtained.ToString("MM-dd-yyyy")
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Weight)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Fragile)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Active)
+					</td>
+					@if (User.IsInRole("Admin") || User.IsInRole("Staff"))
+					{
+						<td>
+							@Html.ActionLink("Edit", "Edit", new { id = item.PerishableBatchID }) |
+							@Html.ActionLink("Details", "Details", new { id = item.PerishableBatchID }) |
+							@Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+						</td>
+					}
+				</tr>
+			}
+		</tbody>
+	</table>
+}
+else
+{
+	@* No Results *@
+	<div style="text-align:center; padding:60px 20px; color:var(--crs-muted);">
+		<i class="bi bi-book" style="font-size:40px; color:#CBD5E0; display:block; margin-bottom:10px;"></i>
+		<p class="fw-semibold mb-1">No perishable batches found.</p>
+		<p style="font-size:13px;">Try adjusting your filters or search terms.</p>
+	</div>
+}

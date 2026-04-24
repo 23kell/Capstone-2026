@@ -1,0 +1,374 @@
+﻿@*
+    Destination:     Views/Pages/ServiceReferralCase/Create.cshtml
+    Creator:         Edward McKeown
+    Created:         04/18/2026
+    Summary:         Create new case form for CRS-SYS-55. Fields: Client
+                     (required dropdown), Case Title (required), Description,
+                     Referral Type, Priority, and optional cascading
+                     Role → Assigned Employee + Service Provider.
+                     Login required and gated to Admin/Manager/Coordinator/Staff
+                     by controller.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Full visual polish pass — self-contained inline
+                      styles matching the CRS teal aesthetic. Removed
+                      the @Html.AntiForgeryToken() call since [ValidateAntiForgeryToken]
+                      combined with the form tag helper already emits the
+                      token automatically. Removed dependency on
+                      jquery-validation-unobtrusive.js (404 error) — we
+                      rely on server-side ModelState validation which
+                      renders errors inline after POST.
+*@
+
+@model CommunityResourceWeb.Models.ServiceReferralCaseCreateViewModel
+@{
+    ViewData["Title"] = "Open New Case";
+    ViewData["ActivePage"] = "CaseManagement";
+}
+
+<div class="crs-form-header">
+    <h2><i class="bi bi-briefcase-fill me-2"></i>Open New Case</h2>
+    <small>Create a new client referral case for CRS-SYS-55</small>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="crs-alert-errors">
+        <strong><i class="bi bi-exclamation-triangle me-1"></i>Please correct the errors below.</strong>
+        <ul>
+            @foreach (var error in ViewData.ModelState.Values
+                    .SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+<form asp-action="Create" asp-controller="ServiceReferralCase" method="post">
+
+    @* Section 1: Client *@
+    <div class="crs-section">
+        <div class="crs-section-title">
+            <i class="bi bi-person"></i>Client
+        </div>
+
+        <div class="mb-3">
+            <div class="crs-label">
+                Client<span class="crs-required">*</span>
+            </div>
+            <select asp-for="ClientUserID" class="crs-form-select">
+                <option value="">-- Select Client --</option>
+                @foreach (var opt in Model.ClientOptions)
+                {
+                    <option value="@opt.UserID">@opt.DisplayText</option>
+                }
+            </select>
+            <span asp-validation-for="ClientUserID" class="crs-field-error"></span>
+        </div>
+
+        <div>
+            <div class="crs-label">
+                Link to civilian referral (optional)
+            </div>
+
+            @* Filter radios — client-side only, no form submit value *@
+            <div class="crs-ref-filter">
+                <span class="crs-ref-filter-label">Show:</span>
+                <label class="crs-ref-filter-opt">
+                    <input type="radio" name="crsRefFilter" value="all"
+                           @(Model.ReferralFilter == "all" ? "checked" : "") />
+                    All
+                </label>
+                <label class="crs-ref-filter-opt">
+                    <input type="radio" name="crsRefFilter" value="active"
+                           @(Model.ReferralFilter == "active"
+                                                      || string.IsNullOrEmpty(Model.ReferralFilter) ? "checked" : "") />
+                    Active
+                </label>
+                <label class="crs-ref-filter-opt">
+                    <input type="radio" name="crsRefFilter" value="submitted"
+                           @(Model.ReferralFilter == "submitted" ? "checked" : "") />
+                    Submitted only
+                </label>
+            </div>
+
+            @* Visible search input with native autocomplete via <datalist>.
+               The user types to filter; the datalist shows matching entries.
+               On change we resolve the typed text back to a ReferralID and
+               write it into the hidden input that actually posts.           *@
+            <input id="crsRefSearch" class="crs-form-control"
+                   type="text" autocomplete="off"
+                   list="crsRefList"
+                   placeholder="Type to search (leave blank for none)" />
+
+            @* Hidden field — the only one that actually posts SourceRecipientReferralID *@
+            <input asp-for="SourceRecipientReferralID" type="hidden" id="crsRefIdHidden" />
+
+            @* Data source for the datalist — populated server-side; JS
+               filters client-side by toggling option presence. Each option
+               carries its referral's Status as a data-* attribute so the
+               radio filter can include/exclude without re-fetching.         *@
+            <datalist id="crsRefList"></datalist>
+
+            @* All referrals, rendered as a hidden JSON island the JS reads.
+               Using a type="application/json" <script> block keeps them out
+               of the DOM as elements (avoids CSS selector matches) but
+               trivially available to JS.                                      *@
+            <script type="application/json" id="crsRefData">
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AvailableReferrals))
+            </script>
+
+            <div class="crs-hint">
+                Start typing the person's name or referral ID. Leave blank if
+                this case was not promoted from a civilian referral.
+            </div>
+            <span asp-validation-for="SourceRecipientReferralID" class="crs-field-error"></span>
+        </div>
+    </div>
+
+    @* Section 2: Case Information *@
+    <div class="crs-section">
+        <div class="crs-section-title">
+            <i class="bi bi-file-text"></i>Case Information
+        </div>
+
+        <div class="mb-3">
+            <div class="crs-label">
+                Case Title<span class="crs-required">*</span>
+            </div>
+            <input asp-for="CaseTitle" class="crs-form-control"
+                   placeholder="Short summary of this case" />
+            <span asp-validation-for="CaseTitle" class="crs-field-error"></span>
+        </div>
+
+        <div class="mb-3">
+            <div class="crs-label">Description</div>
+            <textarea asp-for="CaseDescription" class="crs-form-control"
+                      rows="4"
+                      placeholder="Additional background..."></textarea>
+            <span asp-validation-for="CaseDescription" class="crs-field-error"></span>
+            <div class="crs-hint">Optional — up to 1,000 characters</div>
+        </div>
+
+        <div class="crs-two-col">
+            <div>
+                <div class="crs-label">Referral Type</div>
+                <select asp-for="ReferralType" class="crs-form-select">
+                    @foreach (var t in
+                                        CommunityResourceWeb.Models.ServiceReferralCaseCreateViewModel.ReferralTypeChoices)
+                    {
+                        <option value="@t"
+                                selected="@(t == Model.ReferralType ? "selected" : null)">
+                            @t
+                        </option>
+                    }
+                </select>
+            </div>
+            <div>
+                <div class="crs-label">Priority</div>
+                <select asp-for="Priority" class="crs-form-select">
+                    @foreach (var p in
+                                        CommunityResourceWeb.Models.ServiceReferralCaseCreateViewModel.PriorityChoices)
+                    {
+                        <option value="@p"
+                                selected="@(p == Model.Priority ? "selected" : null)">
+                            @p
+                        </option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    @* Section 3: Assignment *@
+    <div class="crs-section">
+        <div class="crs-section-title">
+            <i class="bi bi-person-check"></i>Assignment (optional)
+        </div>
+
+        <div class="crs-two-col">
+            <div>
+                <div class="crs-label">Role Filter</div>
+                <select id="RoleFilter" name="RoleFilter" class="crs-form-select">
+                    <option value="">-- Select Role --</option>
+                    @foreach (var r in Model.RoleOptions)
+                    {
+                        <option value="@r.RoleID">@r.DisplayText</option>
+                    }
+                </select>
+                <div class="crs-hint">
+                    Pick a role to populate the employee list.
+                </div>
+            </div>
+            <div>
+                <div class="crs-label">Assigned Employee</div>
+                <select asp-for="AssignedEmployeeID" id="AssignedEmployeeID"
+                        class="crs-form-select" disabled>
+                    <option value="">-- Pick a role first --</option>
+                </select>
+                <div class="crs-hint">
+                    Assigning on creation sets the case to In Progress.
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <div class="crs-label">Assigned Service Provider</div>
+            <select asp-for="AssignedServiceProviderID" class="crs-form-select">
+                <option value="">-- None --</option>
+                @foreach (var p in Model.ProviderOptions)
+                {
+                    <option value="@p.ProviderID">
+                        @p.OrganizationName (@p.City, @p.State)
+                    </option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="crs-action-bar">
+        <button type="submit" class="crs-btn crs-btn-primary">
+            <i class="bi bi-check-lg me-2"></i>Create Case
+        </button>
+        <a asp-action="Index" asp-controller="ServiceReferralCase"
+           class="crs-btn crs-btn-cancel">
+            <i class="bi bi-x-circle me-2"></i>Cancel
+        </a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        // Cascading Role → Employee dropdown.
+        // Uses fetch() rather than jQuery — no jQuery dependency.
+        (function () {
+            const roleFilter = document.getElementById('RoleFilter');
+            const employeeSel = document.getElementById('AssignedEmployeeID');
+            if (!roleFilter || !employeeSel) return;
+
+            roleFilter.addEventListener('change', function () {
+                const roleID = roleFilter.value;
+                employeeSel.innerHTML =
+                    '<option value="">-- Loading... --</option>';
+                employeeSel.disabled = true;
+
+                if (!roleID) {
+                    employeeSel.innerHTML =
+                        '<option value="">-- Pick a role first --</option>';
+                    return;
+                }
+
+                fetch('/ServiceReferralCase/GetUsersByRole?roleID=' +
+                        encodeURIComponent(roleID))
+                    .then(function (res) { return res.json(); })
+                    .then(function (users) {
+                        if (!users || users.length === 0) {
+                            employeeSel.innerHTML =
+                                '<option value="">-- No users in this role --</option>';
+                            employeeSel.disabled = true;
+                            return;
+                        }
+                        let html = '<option value="">-- Unassigned --</option>';
+                        users.forEach(function (u) {
+                            html += '<option value="' + u.userID + '">' +
+                                    (u.displayText || u.userID) +
+                                    '</option>';
+                        });
+                        employeeSel.innerHTML = html;
+                        employeeSel.disabled = false;
+                    })
+                    .catch(function (err) {
+                        console.error('Error loading users by role:', err);
+                        employeeSel.innerHTML =
+                            '<option value="">-- Error loading --</option>';
+                        employeeSel.disabled = true;
+                    });
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            // Parse server-rendered referral list (see <script type="application/json"> above)
+            var dataEl = document.getElementById('crsRefData');
+            var refs = [];
+            try {
+                refs = JSON.parse(dataEl.textContent) || [];
+            } catch (e) {
+                refs = [];
+            }
+
+            var datalist = document.getElementById('crsRefList');
+            var search = document.getElementById('crsRefSearch');
+            var hidden = document.getElementById('crsRefIdHidden');
+            var radios = document.querySelectorAll('input[name="crsRefFilter"]');
+
+            // Normalize status the same way the WPF page does — whitespace-agnostic, lowercased.
+            function normStatus(s) {
+                if (!s) return '';
+                return String(s).replace(/\s+/g, '').toLowerCase();
+            }
+
+            // Filter definitions mirrored from WPF PopulateSourceReferralList
+            function passesFilter(status, filter) {
+                var n = normStatus(status);
+                if (filter === 'all')       return true;
+                if (filter === 'submitted') return n === 'submitted';
+                // default / "active"
+                return n === 'submitted' || n === 'assigned' || n === 'inprogress';
+            }
+
+            function currentFilter() {
+                for (var i = 0; i < radios.length; i++) {
+                    if (radios[i].checked) return radios[i].value;
+                }
+                return 'active';
+            }
+
+            // Rebuild the datalist options based on current filter.
+            function rebuildOptions() {
+                var filter = currentFilter();
+                datalist.innerHTML = '';
+                for (var i = 0; i < refs.length; i++) {
+                    if (!passesFilter(refs[i].Status, filter)) continue;
+                    var opt = document.createElement('option');
+                    opt.value = refs[i].DisplayText;
+                    opt.setAttribute('data-ref-id', refs[i].ReferralID);
+                    datalist.appendChild(opt);
+                }
+
+                // If the currently-typed text no longer matches a visible option,
+                // clear both the visible input and the hidden ID so a stale value
+                // doesn't sneak into the POST.
+                var match = findMatchFor(search.value);
+                if (!match) {
+                    hidden.value = '';
+                }
+            }
+
+            // Find a datalist option whose value exactly matches the given text.
+            function findMatchFor(text) {
+                if (!text) return null;
+                var opts = datalist.querySelectorAll('option');
+                for (var i = 0; i < opts.length; i++) {
+                    if (opts[i].value === text) return opts[i];
+                }
+                return null;
+            }
+
+            // User typed or picked something — resolve to ReferralID.
+            search.addEventListener('input', function () {
+                var match = findMatchFor(search.value);
+                hidden.value = match ? match.getAttribute('data-ref-id') : '';
+            });
+
+            // User changed a filter radio — rebuild the datalist.
+            for (var i = 0; i < radios.length; i++) {
+                radios[i].addEventListener('change', rebuildOptions);
+            }
+
+            // Initial render.
+            rebuildOptions();
+        })();
+    </script>
+}

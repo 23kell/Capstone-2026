@@ -10,8 +10,8 @@ namespace LogicLayer
     /// Creator: Yahya Halim
     /// Created: 02/08/2026
     /// Summary: Logic layer class for managing user bans and restrictions. Implements IRestrictedUserManager interface.
-    /// Last Updated By: 
-    /// Last Updated: 
+    /// Last Updated By: Yahya Halim
+    /// Last Updated: 02/15/2026
     /// What Was Changed: Initial Creation
     /// </summary>
     public class BanManager : IRestrictedUserManager
@@ -23,8 +23,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Default constructor using the standard accessor.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public BanManager()
@@ -37,8 +37,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Parameterized constructor for dependency injection.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public BanManager(IRestrictedUserAccessor accessor)
@@ -51,8 +51,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Parameterized constructor for dependency injection with user manager.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public BanManager(IRestrictedUserAccessor accessor, UserManager userManager)
@@ -65,8 +65,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Bans a user by adding a restriction record.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public int BanUser(RestrictedUser restrictedUser)
@@ -104,8 +104,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Gets details of a specific restriction by ID.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public RestrictedUser? GetRestrictionDetails(int restrictedUserID)
@@ -124,8 +124,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Gets all restrictions for a specific user.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<RestrictedUser> GetUserRestrictions(string userID)
@@ -144,8 +144,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Updates an existing restriction record.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool UpdateRestriction(RestrictedUser oldRestrictedUser, RestrictedUser newRestrictedUser)
@@ -164,8 +164,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Lifts (removes) a restriction from a user.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool LiftRestriction(int restrictedUserID)
@@ -198,8 +198,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Gets active restrictions for a specific user.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<RestrictedUser> GetActiveRestrictions(string userID)
@@ -218,8 +218,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Checks if a user is currently restricted.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool IsUserRestricted(string userID)
@@ -238,8 +238,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Returns all restrictions in the system.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<RestrictedUser> GetAllRestrictions()
@@ -258,8 +258,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Legacy method to add a ban.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public int AddBan(RestrictedUser restriction)
@@ -271,8 +271,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Legacy method to update a ban.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public void UpdateBan(RestrictedUser restriction)
@@ -288,8 +288,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Legacy method to check if user is restricted.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public int CheckUserRestricted(string userID)
@@ -301,8 +301,8 @@ namespace LogicLayer
         /// Creator: Yahya Halim
         /// Created: 02/12/2026
         /// Summary: Retrieves all active users for ban management dropdown.
-        /// Last Updated By: 
-        /// Last Updated: 
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 02/15/2026
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<User> GetUsersForBan()

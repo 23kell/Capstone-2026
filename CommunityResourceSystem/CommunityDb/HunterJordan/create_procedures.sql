@@ -959,4 +959,133 @@ AS
 	END
 GO
 
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-04-10
+Summary:			Returns all fields for a PerishableBatch
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-04-10
+What Was Changed:	Inital Creation
+</Summary>
+*/
+print '' print '*** creating sp_select_perishable_batch_by_id ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_perishable_batch_by_id]
+(
+	@PerishableBatchID			[int]
+)
+AS
+	BEGIN
+			SELECT	[PerishableBatch].[PerishableBatchID],[PerishableBatch].[PerishableItemTypeID],
+					[PerishableLocationID],[ItemCount],[PerishableBatch].[Description],[ExpirationDate],
+					[DateObtained],[Weight],[Fragile],[Active],
+					
+					[CorrectTemperature],[PerishableItemTypeImage],
+					[NutritionLabelImage]
+
+			FROM	[PerishableBatch] JOIN [PerishableItemType]
+				ON [PerishableBatch].[PerishableItemTypeID] = [PerishableItemType].[PerishableItemTypeID]
+			WHERE	[PerishableBatch].[PerishableBatchID] = @PerishableBatchID;
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-04-10
+Summary:			Insert a new record for PerishableBatch
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-04-10
+What Was Changed:	Inital Creation
+<Summary>
+*/
+print '' print '*** creating sp_insert_perishable_batch ***'
+GO
+CREATE PROCEDURE [dbo].[sp_insert_perishable_batch]
+	(
+		@PerishableLocationID	[int],	
+		@PerishableItemTypeID	[nvarchar](100),
+		@ItemCount				[int],			
+		@Description			[nvarchar](100),	
+		@ExpirationDate			[datetime],		
+		@Weight					[decimal](9,2),	
+		@Fragile				[bit]			
+	)
+AS
+	BEGIN
+		INSERT INTO [dbo].[PerishableBatch]
+			([PerishableLocationID],[ItemCount],[Description],
+			[PerishableItemTypeID],[ExpirationDate],[Weight],[Fragile])
+		VALUES
+			(@PerishableLocationID,@ItemCount,@Description,
+			 @PerishableItemTypeID,@ExpirationDate,@Weight,@Fragile)
+		SELECT SCOPE_IDENTITY();
+	END
+GO
+
+/*
+<Summary>
+Creator: 			Hunter Jordan
+Created:			2026-02-02
+Summary:			Update a record a PerishableBatch at PerishableBatchID
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-02-03
+What Was Changed:	Added Active parameter		
+</Summary>
+*/
+print '' print '*** creating sp_update_perishable_batch ***'
+GO
+CREATE PROCEDURE [dbo].[sp_update_perishable_batch]
+(
+	@PerishableBatchID			[int],			
+	@PerishableItemTypeID		[nvarchar](100),	
+	@PerishableLocationID		[int],			
+	@ItemCount					[int],			
+	@Description				[nvarchar](100),	
+	@ExpirationDate				[datetime],		
+	@DateObtained				[datetime],		
+	@Weight						[decimal](9,2),	
+	@Fragile					[bit],			
+	@Active						[bit]			
+)
+AS
+	BEGIN
+		UPDATE 	[dbo].[PerishableBatch]
+		SET 	[PerishableItemTypeID] = @PerishableItemTypeID,
+				[PerishableLocationID] = @PerishableLocationID,
+				[ItemCount] = @ItemCount,
+				[Description] = @Description,
+				[ExpirationDate] = @ExpirationDate,
+				[DateObtained] = @DateObtained,
+				[Weight] = @Weight,
+				[Fragile] = @Fragile,
+				[Active] = @Active
+				
+		WHERE 	[PerishableBatchID] = @PerishableBatchID
+		
+		RETURN @@ROWCOUNT
+	END
+GO
+
+/*
+<Summary>
+Creator:			Hunter Jordan
+Created:			2026-04-13
+Summary:			Returns all PerishableItemTypeIDs
+Last Updated By:	Hunter Jordan
+Last Updated:		2026-04-13
+What Was Changed:	Inital Creation
+</Summary>
+*/
+print '' print '*** creating sp_select_perishable_item_type_ids ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_perishable_item_type_ids]
+AS
+	BEGIN
+			SELECT	[PerishableItemTypeID]
+			FROM	[PerishableItemType]
+	END
+GO
+
 print '' print 'End Hunter Jordan'

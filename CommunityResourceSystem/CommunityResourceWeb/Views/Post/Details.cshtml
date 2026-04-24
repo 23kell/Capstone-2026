@@ -1,0 +1,177 @@
+﻿@*
+    Creator:        Blake Blong
+    Created:        04/05/2026
+    Summary:        Detailed view of an individual post. Also displays comments on the post and allows
+                    for new comments to be added.
+    Last Updated By: N/A
+    Last Updated: N/A
+    What Was Changed:
+*@
+@model DataDomain.PostVM
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = Model.Title;
+    var comments = ViewBag.Comments as List<DataDomain.PostVM>;
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        &larr; Back to Posts
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="card-title">
+            @Html.DisplayFor(model => model.Title)
+        </h2>
+        <h6 class="card-subtitle mb-3 text-muted">
+            Posted by @Html.DisplayFor(model => model.UserFullName)
+            on @Model.CreatedAt.ToString("MMM dd, yyyy hh:mm tt")
+        </h6>
+        @if (Model.UpdatedAt.HasValue)
+        {
+            <small class="text-muted d-block mb-3">
+                Updated: @Model.UpdatedAt.Value.ToString("MMM dd, yyyy hh:mm tt")
+            </small>
+        }
+        <p class="card-text" style="white-space: pre-line;">
+            @Html.DisplayFor(model => model.Content)
+        </p>
+    </div>
+    <div class="card-footer d-flex justify-content-end">
+        @if (Model.UserID == currentUserId)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.PostID" class="btn btn-sm btn-outline-secondary me-1">Edit</a>
+            <form asp-action="Deactivate" asp-route-id="@Model.PostID"
+                  method="post" style="display:inline;"
+                  onsubmit="return confirm('Are you sure you want to delete this post?');">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="PostID" value="@Model.PostID" />
+                <input type="hidden" name="UserID" value="@currentUserId" />
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                    Delete
+                </button>
+            </form>
+        }
+        else
+        {
+            <a asp-action="Report" asp-route-id="@Model.PostID" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-flag"></i> Report
+            </a>
+        }
+    </div>
+</div>
+
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">
+            Comments (@(comments != null ? comments.Count : 0))
+        </h4>
+        <button id="toggleCommentBtn" class="btn btn-sm btn-primary" onclick="toggleCommentForm()" style="background-color: var(--crs-primary); color: white;">
+            <i class="bi bi-plus-lg"></i> Add Comment
+        </button>
+    </div>
+    <hr />
+</div>
+
+<!-- Add Comment Form (hidden by default) -->
+<div id="addCommentForm" class="card mb-4" style="display: none;">
+    <div class="card-body">
+        <h6 class="card-title mb-3">Write a Comment</h6>
+        <form asp-action="AddComment" method="post">
+            <input type="hidden" name="ParentPostID" value="@Model.PostID" />
+            <div class="mb-3">
+                <textarea name="Content" class="form-control" rows="4" placeholder="Write your comment here..." required></textarea>
+            </div>
+            <div class="d-flex justify-content-end">
+                <button type="button" class="btn btn-sm btn-outline-secondary me-2" onclick="toggleCommentForm()">
+                    Cancel
+                </button>
+                <button type="submit" class="btn btn-sm btn-primary" style="background-color: var(--crs-primary); color: white;">
+                    <i class="bi bi-send"></i> Submit Comment
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (comments != null && comments.Count > 0)
+{
+    @foreach (var comment in comments)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="card-subtitle text-muted mb-0">
+                        @Html.DisplayFor(modelItem => comment.UserFullName)
+                    </h6>
+                    <small class="text-muted">
+                        @comment.CreatedAt.ToString("MMM dd, yyyy hh:mm tt")
+                    </small>
+                </div>
+                @if (comment.UpdatedAt.HasValue)
+                {
+                    <small class="text-muted d-block mb-2">
+                        Updated: @comment.UpdatedAt.Value.ToString("MMM dd, yyyy hh:mm tt")
+                    </small>
+                }
+                <p class="card-text mb-0" style="white-space: pre-line;">
+                    @Html.DisplayFor(modelItem => comment.Content)
+                </p>
+            </div>
+            <div class="card-footer d-flex justify-content-end">
+                @if (comment.UserID == currentUserId)
+                {
+                    <form asp-action="Deactivate" asp-route-id="@comment.PostID"
+                          method="post" style="display:inline;"
+                          onsubmit="return confirm('Are you sure you want to delete this comment?');">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="PostID" value="@comment.PostID" />
+                        <input type="hidden" name="UserID" value="@currentUserId" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                            Delete
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-action="Report" asp-route-id="@comment.PostID" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-flag"></i> Report
+                    </a>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="text-muted text-center py-4">
+        <p>No comments yet. Be the first to comment!</p>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        function toggleCommentForm() {
+            var form = document.getElementById('addCommentForm');
+            var btn = document.getElementById('toggleCommentBtn');
+
+            if (form.style.display === 'none') {
+                form.style.display = 'block';
+                btn.innerHTML = '<i class="bi bi-x-lg"></i> Cancel';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-outline-secondary');
+                form.querySelector('textarea').focus();
+            } else {
+                form.style.display = 'none';
+                btn.innerHTML = '<i class="bi bi-plus-lg"></i> Add Comment';
+                btn.classList.remove('btn-outline-secondary');
+                btn.classList.add('btn-primary');
+                form.querySelector('textarea').value = '';
+            }
+        }
+    </script>
+}

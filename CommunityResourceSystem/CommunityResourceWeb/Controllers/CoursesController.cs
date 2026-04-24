@@ -19,9 +19,8 @@ namespace CommunityResourceWeb.Controllers
     ///         does not require authentication. Create, Edit, Update, 
     ///         and Delete require authentication as a Service Provider or Admin  
     /// Last Updated By: Cameron Bredberg
-    /// Last Updated: 2026-01-12
-    /// What Was Changed: Added summary
-
+    /// Last Updated: 04/23/2026
+    /// What Was Changed: Added null reference exception catch to populate drop downs
     /// </summary>
     public class CoursesController : Controller
     {
@@ -59,7 +58,7 @@ namespace CommunityResourceWeb.Controllers
                 return RedirectToAction("Error", "Home");
             }
 
-            // populate dropdowns from compelte list
+            // populate dropdowns from complete list
             ViewBag.CourseCategories = allCourses
                 .Where(c => !string.IsNullOrWhiteSpace(c.CourseCategory))
                 .Select(c => c.CourseCategory)
@@ -198,7 +197,7 @@ namespace CommunityResourceWeb.Controllers
                     }
                     else
                     {
-                        TempData["SuccessMessage"] = "Unable to create course.";
+                        TempData["ErrorMessage"] = "Unable to create course.";
                     }
                     return RedirectToAction(nameof(Index));
                 }
@@ -233,10 +232,12 @@ namespace CommunityResourceWeb.Controllers
                 var courseVM = _courseManager.GetCourseVMByID(id);
                 return View(courseVM);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
-                throw;
+                // _logger.LogError(ex, "Error loading volunteer requests");
+                ViewBag.FriendlyMessage = "Unable to load edit page Please try again later.";
+                return RedirectToAction("Error", "Home");
             }
         }
 
@@ -270,7 +271,7 @@ namespace CommunityResourceWeb.Controllers
                     }
                     else
                     {
-                        TempData["SuccessMessage"] = $"Unable to update.";
+                        TempData["ErrorMessage"] = $"Unable to update.";
                         return View(courseVM);
                     }
                 }
@@ -334,7 +335,7 @@ namespace CommunityResourceWeb.Controllers
                 }
                 else
                 {
-                    TempData["SuccessMessage"] = $"Unable to deactivate course.";
+                    TempData["ErrorMessage"] = $"Unable to deactivate course.";
                 }
                 return RedirectToAction(nameof(Index));
             }
@@ -348,16 +349,16 @@ namespace CommunityResourceWeb.Controllers
 
         /// <summary>
         /// Creator: Cameron Bredberg
-        /// Created: 2026-03-14
+        /// Created: 03/14/2026
         /// Summary: Populates the Organization Drop Down with appropriate 
         ///     organizations depending on User permissions
         /// Last Updated By: Cameron Bredberg
-        /// Last Updated: 2026-03-14
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 04/23/2026
+        /// What Was Changed: added ?.Value ?? string.Empty to catch null reference exception
         /// </summary>
         private void PopulateDropDowns()
         {
-            string userID = User.Claims.FirstOrDefault().ToString();
+            string userID = User.Claims.FirstOrDefault()?.Value ?? string.Empty;
             // get user info?
             List<string> Organization = new List<string>();
 

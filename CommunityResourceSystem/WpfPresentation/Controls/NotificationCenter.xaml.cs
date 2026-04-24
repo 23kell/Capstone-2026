@@ -40,7 +40,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public NotificationCenter()
         {
             InitializeComponent();
@@ -58,7 +59,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         /// <param name="userID">The current user's ID</param>
         public void SetCurrentUser(string userID)
         {
@@ -79,19 +81,30 @@ namespace WpfPresentation.Controls
             try
             {
                 if (string.IsNullOrEmpty(_currentUser))
+                {
+                    System.Diagnostics.Debug.WriteLine("NotificationCenter: _currentUser is null or empty");
                     return;
+                }
 
+                System.Diagnostics.Debug.WriteLine("NotificationCenter: Loading notifications for user: " + _currentUser);
+                
                 var notifications = _notificationManager.GetUserNotifications(_currentUser);
+                System.Diagnostics.Debug.WriteLine("NotificationCenter: Retrieved " + (notifications?.Count ?? 0) + " notifications");
+                
                 itemsNotifications.ItemsSource = notifications;
 
                 UpdateNotificationCount(notifications);
             }
             catch (Exception ex)
             {
+                System.Diagnostics.Debug.WriteLine("NotificationCenter Error: " + ex.Message);
+                System.Diagnostics.Debug.WriteLine("NotificationCenter StackTrace: " + ex.StackTrace);
+                
                 // Check if it's a database schema issue
                 if (ex.Message.Contains("Could not find stored procedure") || 
                     ex.Message.Contains("Invalid object name") ||
-                    ex.Message.Contains("Could not retrieve user notifications"))
+                    ex.Message.Contains("Could not retrieve user notifications") ||
+                    ex.Message.Contains("Cannot open database"))
                 {
                     // Database schema not set up yet - show test data for debugging
                     var testNotifications = new List<Notification>
@@ -101,7 +114,7 @@ namespace WpfPresentation.Controls
                             NotificationID = "test-1",
                             Title = "Test Notification",
                             Message = "This is a test notification - database schema not set up",
-                            Type = "Completion",
+                            Type = NotificationType.DonationStatus,
                             IsRead = false,
                             CreatedAt = DateTime.Now
                         }
@@ -115,7 +128,7 @@ namespace WpfPresentation.Controls
                 }
                 
                 // For other errors, show the message
-                MessageBox.Show($"Error loading notifications: {ex.Message}", "Error", 
+                MessageBox.Show("Error loading notifications: " + ex.Message, "Error", 
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -258,7 +271,8 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
-        /// </summary>
+        
+    /// </summary>
         public ICommand ConfirmPickUpCommand
         {
             get { return new RelayCommand<string>(ConfirmPickUp); }
@@ -277,6 +291,9 @@ namespace WpfPresentation.Controls
             get { return new RelayCommand<string>(MarkDelivered); }
         }
 
+        /// <summary>
+        /// Summary: Confirms donation pickup from the organization.
+        /// </summary>
         private void ConfirmPickUp(string donationID)
         {
             if (MessageBox.Show("Did someone from the organization or a volunteer pick up this donation?", 
@@ -286,6 +303,9 @@ namespace WpfPresentation.Controls
             }
         }
 
+        /// <summary>
+        /// Summary: Marks donation as delivered by user.
+        /// </summary>
         private void MarkDelivered(string donationID)
         {
             if (MessageBox.Show("Have you delivered this donation?", 
@@ -295,13 +315,16 @@ namespace WpfPresentation.Controls
             }
         }
 
+        /// <summary>
+        /// Summary: Completes the donation action.
+        /// </summary>
         private void CompleteDonationAction(string donationID)
         {
             try
             {
                 var accessor = new DonationAccessor();
                 var notificationManager = new NotificationManager();
-                var donationManager = new DonationManager(accessor, notificationManager);
+                var donationManager = new DonationManager();
                 if (donationManager.CompleteDonation(donationID))
                 {
                     MessageBox.Show("Donation marked as complete!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -321,6 +344,7 @@ namespace WpfPresentation.Controls
         /// Last Updated By: 
         /// Last Updated: 
         /// What Was Changed: Initial Creation
+        
         /// </summary>
         public void RefreshNotifications()
         {

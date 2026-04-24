@@ -44,11 +44,28 @@ namespace WpfPresentation
             _itemManager = new ItemManager();
             _batchManager = new BatchManager();
 
-            // Fill item grid with items
-            int itemCount = AddItemRow();
+        }
 
-            //Fill item grid with batches, starting at row count of items to avoid overlap
-            AddBatchesRow(itemCount);
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 04/17/2026
+        /// Summary: When the page loads tries to add all Items and Batches
+        ///          into the data grid
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 04/17/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                int itemCount = AddItemRow();
+                AddBatchesRow(itemCount);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
+            }
         }
 
         /// <summary>
@@ -135,7 +152,7 @@ namespace WpfPresentation
                 int totalBatchItemCount = 0;
                 foreach (PerishableBatch batch in batchesByType)
                 {
-                    totalBatchItemCount += batch.ItemCount;
+                    totalBatchItemCount += (int)batch.ItemCount;
                 }
 
                 // create text block for batch type total item count
@@ -156,7 +173,7 @@ namespace WpfPresentation
                 {
                     if (batch.ExpirationDate < nearestExpiration)
                     {
-                        nearestExpiration = batch.ExpirationDate;
+                        nearestExpiration = (DateTime)batch.ExpirationDate;
                         nearestBatch = batch;
                     }
                 }
@@ -173,7 +190,7 @@ namespace WpfPresentation
                 decimal totalBatchTypeWeight = 0;
                 foreach (PerishableBatch batch in batchesByType)
                 {
-                    totalBatchTypeWeight += batch.Weight;
+                    totalBatchTypeWeight += (decimal)batch.Weight;
                 }
                 // create text block for batch type total item count
                 TextBlock txtBatchesWeight = CreateItemTextBlock(rowCount, "txtBatchWeight");
@@ -609,6 +626,13 @@ namespace WpfPresentation
                 NavigationService.Navigate(detailsPage);
             }
 
+            if (selectedItemOrBatch is PerishableBatch batch)
+            {
+                // Navigate to a perishable batch details page
+                var detailsPage = new DetailPerishableBatch(batch.PerishableBatchID);
+                NavigationService.Navigate(detailsPage);
+            }
+
         }
 
         /// <summary>
@@ -639,5 +663,40 @@ namespace WpfPresentation
             var detailsPage = new AddEditInventory(_itemManager);
             NavigationService.Navigate(detailsPage);
         }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 04/17/2026
+        /// Summary: Navigates the user to the Create page
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 04/17/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        private void btnAddPerishableInvView_Click(object sender, RoutedEventArgs e)
+        {
+            var createPage = new CreatePerishableBatch();
+            NavigationService.Navigate(createPage);
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 04/17/2026
+        /// Summary: Navigate the user to the Edit page
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 04/17/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        private void btnEditItem_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedItemOrBatch = GetSelectedItemOrBatch();
+
+            if (selectedItemOrBatch is PerishableBatch batch)
+            {
+                var editPage = new CreatePerishableBatch(batch.PerishableBatchID);
+                NavigationService.Navigate(editPage);
+            }
+        }
+
+        
     }
 }

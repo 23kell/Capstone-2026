@@ -131,8 +131,8 @@ INSERT INTO [dbo].[ServiceProvider]
      [Active], [CreatedAt], [UpdatedAt])
 VALUES
     -- Format: SP-{YYYYMMDD}-{6-random}
-    -- Cedar Rapids Food Pantry (Walk-in) - full pre-fill profile data
-    ('47474747-4747-4747-4747-474747474747', '11111111-1111-1111-1111-111111111111', 'Cedar Rapids Food Pantry', 'Maria Johnson', 
+    -- Area of Greatest Need (Walk-in) - full pre-fill profile data
+    ('47474747-4747-4747-4747-474747474747', '11111111-1111-1111-1111-111111111111', 'Area of Greatest Need', 'Maria Johnson', 
      'maria@crfoodpantry.org', '(319) 555-0101', '1234 Main St', 'Cedar Rapids', 'Iowa', '52401', 'Walk-in',
      'Emergency food assistance for families and individuals in need throughout Linn County.', 
      'https://www.crfoodpantry.org', 'Mon-Fri 9am-5pm, Sat 10am-2pm',

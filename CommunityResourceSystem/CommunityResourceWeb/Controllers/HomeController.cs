@@ -1,4 +1,37 @@
-﻿using CommunityResourceWeb.Models;
+﻿// <summary>
+// Creator: Edward McKeown
+// Created: 03/09/2026
+// Summary: MVC controller for top-level site pages — Home, About, Privacy,
+//          Terms, Contact, global Search, and the default Error handler.
+//          Routes registered here back the links in the sidebar "Main"
+//          section and the footer across all pages in the CRS web
+//          application. Index populates ViewData["RecentAnnouncements"]
+//          for authenticated non-banned users so the home view's
+//          _RecentAnnouncements partial can render above Quick Actions.
+//          Search aggregates results across service providers, walk-in
+//          services, and featured services entirely in memory via the
+//          injected manager interfaces; no dedicated search index or
+//          stored procedure is required.
+//
+//          Most actions are marked [Authorize] so anonymous visitors see
+//          only the public home page; Index and Privacy are deliberately
+//          open to both authenticated and anonymous users so the sign-in
+//          and registration flows can reach them.
+//
+//          Dependencies injected via constructor:
+//            ILogger<HomeController>   — diagnostic logging
+//            IServiceProviderManager    — search across provider records
+//            IWalkInPeriodManager       — walk-in service coordination
+//            IServiceListManager        — featured-services search
+//            IAnnouncementManager       — home-page recent announcements
+// Last Updated By: Edward McKeown
+// Last Updated:    04/22/2026
+// What Was Changed: Added Terms action to back the new footer link for the
+//                   Terms of Use page introduced alongside the
+//                   academic-scope Privacy Policy revision.
+// </summary>
+
+using CommunityResourceWeb.Models;
 using LogicLayerInterfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -12,27 +45,67 @@ namespace CommunityResourceWeb.Controllers
         private readonly IServiceProviderManager _serviceProviderManager;
         private readonly IWalkInPeriodManager _walkInPeriodManager;
         private readonly IServiceListManager _serviceListManager;
+        private readonly IAnnouncementManager _announcementManager;
 
         public HomeController(
             ILogger<HomeController> logger,
             IServiceProviderManager serviceProviderManager,
             IWalkInPeriodManager walkInPeriodManager,
-            IServiceListManager serviceListManager)
+            IServiceListManager serviceListManager,
+            IAnnouncementManager announcementManager)
         {
             _logger = logger;
             _serviceProviderManager = serviceProviderManager;
             _walkInPeriodManager = walkInPeriodManager;
             _serviceListManager = serviceListManager;
+            _announcementManager = announcementManager;
         }
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 03/09/2026
+        /// Summary: GET — Renders the default landing page. For authenticated,
+        ///          non-banned users, populates ViewData["RecentAnnouncements"]
+        ///          with up to three currently-active announcements so the home
+        ///          view can render the _RecentAnnouncements partial above
+        ///          Quick Actions. CRS-SP-64.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated:    04/19/2026
+        /// What Was Changed: Added CRS-SP-64 recent-announcements fetch for the
+        ///                   authenticated home view.
+        /// </summary>
         public IActionResult Index()
         {
+            // ── CRS-SP-64: Recent announcements for the authenticated view ──
+            if (User.Identity?.IsAuthenticated == true &&
+                !User.IsInRole("Banned"))
+            {
+                try
+                {
+                    var recent = _announcementManager.GetRecentAnnouncements(3);
+
+                    ViewData["RecentAnnouncements"] = recent
+                        .Select(RecentAnnouncementCardViewModel.FromDomain)
+                        .ToList();
+                }
+                catch (Exception ex)
+                {
+                    // Log but never block the home page on an announcement failure.
+                    _logger.LogError(ex,
+                        "Could not load recent announcements for home page.");
+                    ViewData["RecentAnnouncements"] =
+                        new List<RecentAnnouncementCardViewModel>();
+                }
+            }
+
             return View();
         }
 
         public IActionResult Privacy()
         {
-            return View();
+            ViewData["Title"] = "Privacy Policy";
+            ViewData["ActivePage"] = "Privacy";
+            return View("~/Views/Home/Privacy.cshtml");
         }
 
         /// <summary>
@@ -199,6 +272,25 @@ namespace CommunityResourceWeb.Controllers
             return View("~/Views/Home/Contact.cshtml");
         }
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: GET — Renders the Terms of Use page. Open to any
+        ///          authenticated user so the footer "Terms" link (added
+        ///          alongside About / Privacy / Contact in _Layout.cshtml)
+        ///          works site-wide for authenticated sessions.
+        ///          Route: GET /Home/Terms
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        [Authorize]
+        public IActionResult Terms()
+        {
+            ViewData["Title"] = "Terms of Use";
+            ViewData["ActivePage"] = "Terms";
+            return View("~/Views/Home/Terms.cshtml");
+        }
 
     }
 }

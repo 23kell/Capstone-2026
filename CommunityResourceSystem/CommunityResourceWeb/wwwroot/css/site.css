@@ -925,3 +925,1865 @@ html[data-theme="dark"] {
     html[data-theme="dark"] .modal-footer {
         border-color: var(--crs-border);
     }
+
+/* ═════════════════════════════════════════════════════════════════════════
+   site.css — NOTIFICATION DROPDOWN ADDENDUM
+   ═════════════════════════════════════════════════════════════════════════
+   Creator:         Edward McKeown
+   Created:         04/19/2026
+   Summary:         Utility classes that replace the inline styles in the
+                    repo's notifications dropdown (04/13). Paste this block
+                    into wwwroot/css/site.css — the exact location doesn't
+                    matter, but a reasonable home is at the bottom of the
+                    file next to the other topbar utility classes.
+   ═════════════════════════════════════════════════════════════════════════
+   If you already have .soon-badge, .topbar-chevron, .user-avatar-banned,
+   .content-wrapper-banned, and .text-primary-crs from the 04/17 cleanup,
+   skip those and just paste the NOTIFICATION section.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+
+/* ─── NOTIFICATIONS DROPDOWN ──────────────────────────────────────────── */
+
+/* Dropdown <ul> sizing (replaces inline "width:300px; max-height:400px; overflow-y:auto") */
+.notification-list {
+    width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* Notification message text — fixed width so long messages wrap
+   (replaces inline "width:260px") */
+.notification-message {
+    width: 260px;
+}
+
+/* Timestamp next to each notification — small, muted
+   (replaces inline "font-size:0.7em") */
+.notification-time {
+    font-size: 0.7em;
+}
+
+/* Unread count badge — toggled by loadNotificationBadge() / fetchNotifications()
+   (replaces inline "display:none" / "display:block" manipulation) */
+.unread-badge-hidden {
+    display: none !important;
+}
+
+.unread-badge-visible {
+    display: block !important;
+}
+
+
+/* ─── 04/17 CLEANUP UTILITY CLASSES ──────────────────────────────────────
+   These were added during the inline-style cleanup in the 04/17 commit.
+   If they're already in site.css, do nothing. If your site.css got
+   overwritten and they're missing, paste these in too.
+   ─────────────────────────────────────────────────────────────────────── */
+
+/* "Coming Soon" badge in user menu and sidebar links */
+.soon-badge {
+    display: inline-block;
+    padding: 0.2em 0.5em;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: #6c757d;
+    border-radius: 0.25rem;
+    white-space: nowrap;
+}
+
+/* Chevron next to the user pill */
+.topbar-chevron {
+    font-size: 10px;
+    opacity: 0.6;
+}
+
+/* Banned-user avatar — red background (replaces inline "background:#dc3545") */
+.user-avatar-banned {
+    background: #dc3545 !important;
+}
+
+/* Banned-user content wrapper — no sidebar offset (replaces inline "margin-left:0") */
+.content-wrapper-banned {
+    margin-left: 0 !important;
+}
+
+/* Footer CRS brand name — uses the CSS variable set elsewhere in site.css */
+.text-primary-crs {
+    color: var(--crs-primary);
+}
+
+/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
+.crs-case-header {
+    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.crs-case-header h2 {
+    color: white;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.crs-case-header small {
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+}
+
+.crs-btn-reports {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.45);
+    padding: 6px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+    .crs-btn-reports:hover {
+        background: rgba(255,255,255,0.25);
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-newcase {
+    background: #4A90A4;
+    color: white;
+    border: 0;
+    padding: 6px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+    .crs-btn-newcase:hover {
+        background: #1F8A38;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-filter-bar {
+    background: #F7FBFD;
+    border: 1px solid #D4EAF2;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+    .crs-filter-bar .form-check-label {
+        font-size: 13px;
+        color: #2C3E50;
+        font-weight: 500;
+    }
+
+.crs-case-card {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-left: 4px solid #4A90A4;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+    .crs-case-card:hover {
+        border-color: #4A90A4;
+        border-left-color: #2C5F6F;
+        box-shadow: 0 3px 10px rgba(74,144,164,0.18);
+        transform: translateY(-1px);
+    }
+
+    .crs-case-card a {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+.crs-case-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 4px;
+}
+
+.crs-case-meta {
+    font-size: 12px;
+    color: #6C757D;
+}
+
+    .crs-case-meta i {
+        margin-right: 3px;
+    }
+
+.crs-case-id {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: #F1F5F7;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #4A90A4;
+    font-weight: 600;
+}
+
+.crs-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    margin-left: 6px;
+}
+
+.crs-badge-open {
+    background: #17A2B8;
+}
+
+.crs-badge-inprogress {
+    background: #4A90A4;
+}
+
+.crs-badge-closed {
+    background: #6C757D;
+}
+
+.crs-badge-priohigh {
+    background: #DC3545;
+}
+
+.crs-badge-priorm {
+    background: #6C757D;
+}
+
+.crs-badge-prionormal {
+    background: #28A745;
+}
+
+.crs-empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background: white;
+    border: 1px dashed #D4EAF2;
+    border-radius: 8px;
+}
+
+    .crs-empty-state .icon {
+        font-size: 48px;
+        color: #B0BEC5;
+        margin-bottom: 12px;
+    }
+
+    .crs-empty-state .title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2C3E50;
+        margin-bottom: 6px;
+    }
+
+    .crs-empty-state .msg {
+        font-size: 13px;
+        color: #6C757D;
+        margin-bottom: 18px;
+    }
+
+.crs-count {
+    font-size: 13px;
+    color: #6C757D;
+    margin-bottom: 10px;
+}
+
+    .crs-count strong {
+        color: #2C3E50;
+    }
+
+/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
+.crs-form-header {
+    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+    .crs-form-header h2 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .crs-form-header small {
+        color: rgba(255,255,255,0.9);
+        font-size: 13px;
+        display: block;
+        margin-top: 4px;
+    }
+
+.crs-section {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.crs-section-title {
+    color: #4A90A4;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #D4EAF2;
+}
+
+    .crs-section-title i {
+        margin-right: 6px;
+    }
+
+.crs-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 4px;
+}
+
+.crs-required {
+    color: #DC3545;
+    margin-left: 2px;
+}
+
+.crs-hint {
+    font-size: 11px;
+    color: #888;
+    margin-top: 3px;
+}
+
+.crs-form-control, .crs-form-select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #CED4DA;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #2C3E50;
+    background: white;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .crs-form-control:focus, .crs-form-select:focus {
+        border-color: #4A90A4;
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(74,144,164,0.15);
+    }
+
+    .crs-form-control[disabled], .crs-form-select[disabled] {
+        background: #F1F5F7;
+        color: #95A5A6;
+    }
+
+textarea.crs-form-control {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.crs-field-error {
+    color: #DC3545;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.crs-action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
+    margin-bottom: 30px;
+}
+
+.crs-btn {
+    padding: 10px 28px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.crs-btn-primary {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-primary:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-cancel {
+    background: #5A6C7D;
+    color: white;
+}
+
+    .crs-btn-cancel:hover {
+        background: #465663;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@@media (max-width: 640px) {
+    .crs-two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+.crs-alert-errors {
+    background: #FFF5F5;
+    border: 1px solid #DC3545;
+    border-left: 4px solid #DC3545;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+    .crs-alert-errors strong {
+        color: #DC3545;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .crs-alert-errors ul {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 13px;
+        color: #721C24;
+    }
+
+
+
+/* ===== Page-scoped for Referral/Details.cshtml styles — match CRS teal aesthetic ===== */
+.crs-case-header {
+    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.crs-case-header h2 {
+    color: white;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.crs-case-header small {
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+}
+
+.crs-section {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.crs-section-title {
+    color: #4A90A4;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #D4EAF2;
+}
+
+    .crs-section-title i {
+        margin-right: 6px;
+    }
+
+.crs-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+@@media (max-width: 640px) {
+    .crs-two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+.crs-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6C757D;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    margin-bottom: 2px;
+}
+
+    .crs-field-label:first-child {
+        margin-top: 0;
+    }
+
+.crs-field-value {
+    font-size: 14px;
+    color: #2C3E50;
+}
+
+    .crs-field-value.is-bold {
+        font-weight: 600;
+    }
+
+    .crs-field-value.is-muted {
+        color: #95A5A6;
+        font-style: italic;
+    }
+
+.crs-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    margin-left: 6px;
+}
+
+.crs-badge-open {
+    background: #17A2B8;
+}
+
+.crs-badge-inprogress {
+    background: #4A90A4;
+}
+
+.crs-badge-closed {
+    background: #6C757D;
+}
+
+.crs-badge-priohigh {
+    background: #DC3545;
+}
+
+.crs-badge-priolow {
+    background: #6C757D;
+}
+
+.crs-badge-prionormal {
+    background: #28A745;
+}
+
+/* Progress-note cards */
+.crs-note-card {
+    border: 1px solid #E1E8EB;
+    border-left: 4px solid #4A90A4;
+    background: #F9FBFC;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+}
+
+.crs-note-author {
+    color: #4A90A4;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.crs-note-date {
+    color: #6C757D;
+    font-size: 11px;
+}
+
+.crs-note-body {
+    color: #2C3E50;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.crs-note-empty {
+    color: #95A5A6;
+    font-style: italic;
+    font-size: 13px;
+}
+
+/* Add-note form */
+.crs-note-form textarea {
+    width: 100%;
+    border: 1px solid #CED4DA;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 56px;
+}
+
+    .crs-note-form textarea:focus {
+        border-color: #4A90A4;
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(74,144,164,0.15);
+    }
+
+.crs-note-form .crs-btn-addnote {
+    margin-top: 8px;
+    background: #4A90A4;
+    color: white;
+    border: 0;
+    padding: 6px 16px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+    .crs-note-form .crs-btn-addnote:hover {
+        background: #3A7080;
+    }
+
+/* Action bar */
+.crs-action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.crs-btn {
+    padding: 9px 20px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.crs-btn-back {
+    background: #6C757D;
+    color: white;
+}
+
+    .crs-btn-back:hover {
+        background: #565E64;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-edit {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-edit:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-assign {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-assign:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-close-case {
+    background: #DC3545;
+    color: white;
+}
+
+    .crs-btn-close-case:hover {
+        background: #B02A37;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-history {
+    background: white;
+    color: #4A90A4;
+    border: 1px solid #4A90A4;
+}
+
+    .crs-btn-history:hover {
+        background: #F1F7F9;
+        color: #3A7080;
+        text-decoration: none;
+    }
+
+.crs-notes-count {
+    color: #6C757D;
+    font-size: 12px;
+}
+
+/* Client History Styles */
+
+/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
+.crs-case-header {
+    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+    .crs-case-header h2 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .crs-case-header small {
+        color: rgba(255,255,255,0.9);
+        font-size: 13px;
+        display: block;
+        margin-top: 4px;
+    }
+
+.crs-btn-back-header {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.45);
+    padding: 6px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+    .crs-btn-back-header:hover {
+        background: rgba(255,255,255,0.25);
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-count {
+    font-size: 13px;
+    color: #6C757D;
+    margin-bottom: 10px;
+}
+
+    .crs-count strong {
+        color: #2C3E50;
+    }
+
+/* Case cards */
+.crs-case-card {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-left: 4px solid #4A90A4;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+    .crs-case-card:hover {
+        border-color: #4A90A4;
+        border-left-color: #2C5F6F;
+        box-shadow: 0 3px 10px rgba(74,144,164,0.18);
+        transform: translateY(-1px);
+    }
+
+    .crs-case-card a {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+.crs-case-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 4px;
+}
+
+.crs-case-meta {
+    font-size: 12px;
+    color: #6C757D;
+}
+
+    .crs-case-meta i {
+        margin-right: 3px;
+    }
+
+.crs-case-id {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: #F1F5F7;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #4A90A4;
+    font-weight: 600;
+}
+
+/* Badges */
+.crs-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    margin-left: 6px;
+}
+
+.crs-badge-open {
+    background: #17A2B8;
+}
+
+.crs-badge-inprogress {
+    background: #4A90A4;
+}
+
+.crs-badge-closed {
+    background: #6C757D;
+}
+
+.crs-badge-priohigh {
+    background: #DC3545;
+}
+
+.crs-badge-priolow {
+    background: #6C757D;
+}
+
+.crs-badge-prionormal {
+    background: #28A745;
+}
+
+/* Empty state */
+.crs-empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background: white;
+    border: 1px dashed #D4EAF2;
+    border-radius: 8px;
+}
+
+    .crs-empty-state .icon {
+        font-size: 48px;
+        color: #B0BEC5;
+        margin-bottom: 12px;
+    }
+
+    .crs-empty-state .title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2C3E50;
+        margin-bottom: 6px;
+    }
+
+    .crs-empty-state .msg {
+        font-size: 13px;
+        color: #6C757D;
+        margin-bottom: 0;
+    }
+
+/* Referral Report Styles */
+
+/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
+.crs-case-header {
+    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+    .crs-case-header h2 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .crs-case-header small {
+        color: rgba(255,255,255,0.9);
+        font-size: 13px;
+        display: block;
+        margin-top: 4px;
+    }
+
+.crs-btn-back-header {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.45);
+    padding: 6px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+    .crs-btn-back-header:hover {
+        background: rgba(255,255,255,0.25);
+        color: white;
+        text-decoration: none;
+    }
+
+/* Section cards */
+.crs-section {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+    .crs-section.is-padless {
+        padding: 0;
+        overflow: hidden;
+    }
+
+.crs-section-title {
+    color: #4A90A4;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #D4EAF2;
+}
+
+    .crs-section-title i {
+        margin-right: 6px;
+    }
+
+/* Filter form */
+.crs-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.crs-form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #CED4DA;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #2C3E50;
+    background: white;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .crs-form-control:focus {
+        border-color: #4A90A4;
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(74,144,164,0.15);
+    }
+
+.crs-filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+@@media (max-width: 720px) {
+    .crs-filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.crs-filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.crs-btn {
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.crs-btn-apply {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-apply:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-clear {
+    background: white;
+    color: #6C757D;
+    border: 1px solid #CED4DA;
+}
+
+    .crs-btn-clear:hover {
+        background: #F1F5F7;
+        color: #2C3E50;
+        border-color: #6C757D;
+        text-decoration: none;
+    }
+
+/* Count summary */
+.crs-count {
+    font-size: 13px;
+    color: #6C757D;
+    margin-bottom: 10px;
+}
+
+    .crs-count strong {
+        color: #2C3E50;
+    }
+
+/* Report table */
+.crs-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+    .crs-report-table thead th {
+        background: linear-gradient(135deg, #4A90A4 0%, #3A7080 100%);
+        color: white;
+        padding: 12px 16px;
+        text-align: left;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 700;
+        border-bottom: 2px solid #2C5F6F;
+    }
+
+        .crs-report-table thead th.num {
+            text-align: right;
+        }
+
+    .crs-report-table tbody td {
+        padding: 10px 16px;
+        border-bottom: 1px solid #E1E8EB;
+        color: #2C3E50;
+    }
+
+        .crs-report-table tbody td.num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: #4A90A4;
+        }
+
+    .crs-report-table tbody tr:nth-child(even) td {
+        background: #F9FBFC;
+    }
+
+    .crs-report-table tbody tr:hover td {
+        background: #EDF4F7;
+    }
+
+    .crs-report-table tfoot td {
+        background: #2C5F6F;
+        color: white;
+        padding: 12px 16px;
+        font-weight: 700;
+        font-size: 13px;
+        border-top: 2px solid #1E3F4A;
+    }
+
+        .crs-report-table tfoot td.num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-size: 15px;
+        }
+
+        .crs-report-table tfoot td.label {
+            text-align: right;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 12px;
+        }
+
+/* Empty state */
+.crs-empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background: white;
+    border: 1px dashed #D4EAF2;
+    border-radius: 8px;
+}
+
+    .crs-empty-state .icon {
+        font-size: 48px;
+        color: #B0BEC5;
+        margin-bottom: 12px;
+    }
+
+    .crs-empty-state .title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2C3E50;
+        margin-bottom: 6px;
+    }
+
+    .crs-empty-state .msg {
+        font-size: 13px;
+        color: #6C757D;
+        margin-bottom: 0;
+    }
+
+/* Referral Styles */
+
+.ref-header {
+    background: #4A90A4;
+    color: #fff;
+    padding: 1rem 1.25rem 0.85rem;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+}
+
+    .ref-header h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0 0 2px;
+    }
+
+    .ref-header small {
+        font-size: 0.8rem;
+        opacity: 0.85;
+    }
+
+.section-card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+    background: #fff;
+}
+
+    .section-card h5 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #4A90A4;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.85rem;
+    }
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #2C3E50;
+}
+
+.required-star {
+    color: #C0392B;
+    margin-left: 2px;
+}
+
+.field-hint {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+.considerations-card {
+    background: #f0fbf3;
+    border-color: #c3e6cb;
+}
+
+    .considerations-card h5 {
+        color: #155724;
+    }
+
+.checkbox-group {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+}
+
+    .checkbox-group .form-check {
+        min-width: 160px;
+    }
+
+    .checkbox-group .form-check-label {
+        font-size: 0.875rem;
+    }
+
+/* Referral Confirmation styles */
+
+/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
+.crs-confirm-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.crs-confirm-col {
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Success banner at top — replaces the bland Bootstrap alert */
+.crs-confirm-banner {
+    background: linear-gradient(135deg, #28A745 0%, #1F8A38 100%);
+    color: white;
+    padding: 18px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(40,167,69,0.25);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+    .crs-confirm-banner .icon {
+        font-size: 28px;
+    }
+
+    .crs-confirm-banner .text {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+/* Big ID card */
+.crs-id-card {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-top: 4px solid #4A90A4;
+    border-radius: 8px;
+    padding: 32px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    text-align: center;
+}
+
+.crs-id-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6C757D;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.crs-id-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: #4A90A4;
+    font-family: 'Consolas', 'Courier New', monospace;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.crs-id-hint {
+    font-size: 13px;
+    color: #6C757D;
+    font-style: italic;
+}
+
+/* Next-steps card */
+.crs-next-card {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-left: 4px solid #4A90A4;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.crs-next-title {
+    color: #4A90A4;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #D4EAF2;
+}
+
+    .crs-next-title i {
+        margin-right: 6px;
+    }
+
+.crs-next-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .crs-next-list li {
+        padding: 8px 0 8px 28px;
+        position: relative;
+        font-size: 14px;
+        color: #2C3E50;
+        line-height: 1.5;
+    }
+
+        .crs-next-list li::before {
+            content: "\F26B"; /* bi-check-circle-fill */
+            font-family: "bootstrap-icons";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            color: #4A90A4;
+            font-size: 16px;
+        }
+
+/* Action bar */
+.crs-action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.crs-btn {
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.crs-btn-another {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-another:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-home {
+    background: white;
+    color: #4A90A4;
+    border: 1px solid #4A90A4;
+}
+
+    .crs-btn-home:hover {
+        background: #F1F7F9;
+        color: #3A7080;
+        text-decoration: none;
+    }
+
+@@media (max-width: 480px) {
+    .crs-id-number {
+        font-size: 36px;
+    }
+
+    .crs-action-bar {
+        flex-direction: column;
+    }
+
+    .crs-btn {
+        width: 100%;
+    }
+}
+
+/* Referral Detail Styles */
+
+/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
+.crs-ref-header {
+    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+    .crs-ref-header h2 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .crs-ref-header small {
+        color: rgba(255,255,255,0.9);
+        font-size: 13px;
+        display: block;
+        margin-top: 4px;
+    }
+
+/* Section cards */
+.crs-section {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.crs-section-title {
+    color: #4A90A4;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #D4EAF2;
+}
+
+    .crs-section-title i {
+        margin-right: 6px;
+    }
+
+/* Progress bar */
+.crs-progress {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.crs-progress-step {
+    text-align: center;
+    padding: 10px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #E9ECEF;
+    color: #444;
+}
+
+    .crs-progress-step.is-active {
+        background: #4A90A4;
+        color: white;
+        box-shadow: 0 2px 4px rgba(74,144,164,0.35);
+    }
+
+/* Field label / value grid */
+.crs-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+@@media (max-width: 640px) {
+    .crs-two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+.crs-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6C757D;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    margin-bottom: 2px;
+}
+
+    .crs-field-label:first-child {
+        margin-top: 0;
+    }
+
+.crs-field-value {
+    font-size: 14px;
+    color: #2C3E50;
+}
+
+    .crs-field-value.is-bold {
+        font-weight: 600;
+    }
+
+    .crs-field-value.is-muted {
+        color: #95A5A6;
+        font-style: italic;
+    }
+
+/* Badges */
+.crs-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+}
+
+.crs-badge-submitted {
+    background: #4A90A4;
+}
+
+.crs-badge-assigned {
+    background: #2C7BE5;
+}
+
+.crs-badge-inprogress {
+    background: #E8941A;
+}
+
+.crs-badge-resolved {
+    background: #28A745;
+}
+
+.crs-badge-closed {
+    background: #6C757D;
+}
+
+.crs-badge-urgent {
+    background: #C0392B;
+}
+
+.crs-badge-normal {
+    background: #2C3E50;
+}
+
+.crs-badge-low {
+    background: #6C757D;
+}
+
+/* Special-considerations check pills */
+.crs-check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #E8F4F8;
+    color: #2C5F6F;
+    padding: 5px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-bottom: 6px;
+}
+
+    .crs-check-item i {
+        color: #4A90A4;
+    }
+
+/* Action bar */
+.crs-action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.crs-btn {
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.crs-btn-back {
+    background: #6C757D;
+    color: white;
+}
+
+    .crs-btn-back:hover {
+        background: #565E64;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-newref {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-newref:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+/* Referral MyReferrals Style */
+
+/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
+.crs-ref-header {
+    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+    .crs-ref-header h2 {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .crs-ref-header small {
+        color: rgba(255,255,255,0.9);
+        font-size: 13px;
+        display: block;
+        margin-top: 4px;
+    }
+
+.crs-btn-newref {
+    background: #4A90A4;
+    color: white;
+    border: 0;
+    padding: 6px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+    .crs-btn-newref:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+
+.crs-count {
+    font-size: 13px;
+    color: #6C757D;
+    margin-bottom: 10px;
+}
+
+    .crs-count strong {
+        color: #2C3E50;
+    }
+
+/* Referral cards */
+.crs-ref-card {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-left: 4px solid #4A90A4;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+    .crs-ref-card:hover {
+        border-color: #4A90A4;
+        border-left-color: #2C5F6F;
+        box-shadow: 0 3px 10px rgba(74,144,164,0.18);
+        transform: translateY(-1px);
+    }
+
+    .crs-ref-card a {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+.crs-ref-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 4px;
+}
+
+.crs-ref-meta {
+    font-size: 12px;
+    color: #6C757D;
+}
+
+    .crs-ref-meta i {
+        margin-right: 3px;
+    }
+
+.crs-ref-id {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: #F1F5F7;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #4A90A4;
+    font-weight: 600;
+}
+
+/* Normalized status + priority badges.
+           These match the ReferralListPage WPF colors (see ReferralListPage.xaml.cs
+           StatusColor switch) and the CSS classes on .StatusCssClass /
+           .PriorityCssClass from ReferralListViewModel. If the ViewModel emits
+           an unknown class string, it falls through to the default gray. */
+.crs-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    margin-left: 6px;
+}
+/* Status */
+.crs-badge-submitted {
+    background: #4A90A4;
+}
+
+.crs-badge-assigned {
+    background: #2C7BE5;
+}
+
+.crs-badge-inprogress {
+    background: #E8941A;
+}
+
+.crs-badge-resolved {
+    background: #28A745;
+}
+
+.crs-badge-closed {
+    background: #6C757D;
+}
+/* Priority */
+.crs-badge-urgent {
+    background: #C0392B;
+}
+
+.crs-badge-normal {
+    background: #2C3E50;
+}
+
+.crs-badge-low {
+    background: #6C757D;
+}
+/* Legacy class-name fallbacks for ReferralListViewModel bindings */
+.badge-status-submitted {
+    background: #4A90A4;
+    color: white;
+}
+
+.badge-status-assigned {
+    background: #2C7BE5;
+    color: white;
+}
+
+.badge-status-inprogress {
+    background: #E8941A;
+    color: white;
+}
+
+.badge-status-resolved {
+    background: #28A745;
+    color: white;
+}
+
+.badge-status-closed {
+    background: #6C757D;
+    color: white;
+}
+
+.badge-priority-urgent {
+    background: #C0392B;
+    color: white;
+}
+
+.badge-priority-normal {
+    background: #2C3E50;
+    color: white;
+}
+
+.badge-priority-low {
+    background: #6C757D;
+    color: white;
+}
+
+/* Empty state */
+.crs-empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background: white;
+    border: 1px dashed #D4EAF2;
+    border-radius: 8px;
+}
+
+    .crs-empty-state .icon {
+        font-size: 48px;
+        color: #B0BEC5;
+        margin-bottom: 12px;
+    }
+
+    .crs-empty-state .title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2C3E50;
+        margin-bottom: 6px;
+    }
+
+    .crs-empty-state .msg {
+        font-size: 13px;
+        color: #6C757D;
+        margin-bottom: 18px;
+    }

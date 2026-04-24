@@ -1,0 +1,115 @@
+﻿@*
+    Creator:        Lawson Brandenburg
+    Created:        04/08/2026
+    Summary:        MVC Razor view for creating a meeting
+    Last Updated By: Lawson Brandenburg
+    Last Updated:    04/08/2026
+    What Was Changed: Initial Creation.
+*@
+
+@model MeetingViewModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h2>Create New Meeting</h2>
+
+<form asp-action="Create" method="post">
+    
+    <div>
+        <label asp-for="MeetingName"></label>
+        <input asp-for="MeetingName" />
+        <span asp-validation-for="MeetingName"></span>
+    </div>
+
+    <div>
+        <label asp-for="MeetingDescription"></label>
+        <input asp-for="MeetingDescription" />
+        <span asp-validation-for="MeetingDescription"></span>
+    </div>
+
+    <div>
+        <label asp-for="Limitations"></label>
+        <input asp-for="Limitations" />
+        <span asp-validation-for="Limitations"></span>
+    </div>
+
+    <div>
+        <label asp-for="MeetingType"></label>
+        <select asp-for="MeetingType">
+            <option value="">-- Select Type --</option>
+            @foreach (var type in Model.MeetingTypes)
+            {
+                <option value="@type">@type</option>
+            }
+        </select>
+        <span asp-validation-for="MeetingType"></span>
+    </div>
+
+    <div>
+        <label asp-for="MeetingDay">Enter date in MM/DD/YYYY</label>
+        <input asp-for="MeetingDay" />
+        <span asp-validation-for="MeetingDay"></span>
+    </div>
+
+    <div>
+        <label>Start Time</label>
+        <select asp-for="StartTime">
+            @for (int h = 0; h < 24; h++)
+            {
+                <option value="@($"{h:D2}:00")">@($"{h:D2}:00")</option>
+                <option value="@($"{h:D2}:30")">@($"{h:D2}:30")</option>
+            }
+        </select>
+
+        <label>End Time</label>
+        <select asp-for="EndTime">
+            @for (int h = 0; h < 24; h++)
+            {
+                <option value="@($"{h:D2}:00")">@($"{h:D2}:00")</option>
+                <option value="@($"{h:D2}:30")">@($"{h:D2}:30")</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label asp-for="MeetingFrequency"></label>
+        <select asp-for="MeetingFrequency">
+            <option value="">-- Select Frequency --</option>
+            <option>Once</option>
+            <option>Daily</option>
+            <option>Weekly</option>
+            <option>Monthly</option>
+        </select>
+        <span asp-validation-for="MeetingFrequency"></span>
+    </div>
+
+    <div>
+            <label asp-for="MaxCapacity"></label>
+            <input asp-for="MaxCapacity" type="number" />
+            <span asp-validation-for="MaxCapacity"></span>
+    </div>
+
+    <div>
+        <label asp-for="MeetingAddress"></label>
+        <input asp-for="MeetingAddress" />
+        <span asp-validation-for="MeetingAddress"></span>
+    </div>
+
+    <div>
+        <label asp-for="Notes"></label>
+        <input asp-for="Notes" />
+        <span asp-validation-for="Notes"></span>
+    </div>
+
+    <div>
+        <button type="submit">Create Meeting</button>
+        <a asp-action="Index">Cancel</a>
+    </div>
+
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

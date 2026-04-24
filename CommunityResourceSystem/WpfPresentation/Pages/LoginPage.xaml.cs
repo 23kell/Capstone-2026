@@ -157,16 +157,42 @@ namespace WpfPresentation.Pages
 
         ///<summary>
         /// Creator: Edward McKeown
+        /// Created: 04/08/2026
+        /// Summary: Handles the Sign Up hyperlink click. Navigates to the
+        ///          AddEditUserAccount page in create mode (no access token),
+        ///          allowing a new user to register for an account.
+        /// Last updated by: Edward McKeown
+        /// Last updated: 04/08/2026
+        /// Changes: Initial Creation.
+        ///</summary>
+        private void lnkSignUp_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService?.Navigate(new AddEditUserAccount(_parent));
+        }
+
+        ///<summary>
+        /// Creator: Edward McKeown
         /// Created: 03/05/2026
         /// Summary: Opens the account recovery modal in the parent MainWindow,
         ///          allowing the user to reset their password without leaving the login page.
         /// Last updated by: Edward McKeown
         /// Last updated: 03/05/2026
-        /// Changes: Initial Creation.
-        ///</summary>
+        /// What Was Changed: Updated PasswordResetTokenManager construction to read SMTP
+        ///                   credentials from App.config via System.Configuration.ConfigurationManager
+        ///                   in the WPF presentation layer rather than relying on the manager
+        ///                   to read App.config directly. Resolves namespace collision between
+        ///                   System.Configuration.ConfigurationManager and
+        ///                   Microsoft.Extensions.Configuration.ConfigurationManager in LogicLayer.
+        /// </summary>
         private void forgotPassword_Click(object sender, RoutedEventArgs e)
         {
-            _parent.ModalHost.Content = new AccountRecoveryControl(new PasswordResetTokenManager());
+            var manager = new PasswordResetTokenManager(
+                fromEmail: System.Configuration.ConfigurationManager.AppSettings["EmailSettings:FromEmail"],
+                smtpPassword: System.Configuration.ConfigurationManager.AppSettings["EmailSettings:SmtpPassword"],
+                smtpHost: System.Configuration.ConfigurationManager.AppSettings["EmailSettings:SmtpHost"],
+                smtpPort: System.Configuration.ConfigurationManager.AppSettings["EmailSettings:SmtpPort"]
+            );
+            _parent.ModalHost.Content = new AccountRecoveryControl(manager);
             _parent.ModalHost.Visibility = Visibility.Visible;
         }
     }

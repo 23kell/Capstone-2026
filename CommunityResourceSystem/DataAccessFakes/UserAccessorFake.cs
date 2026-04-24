@@ -432,5 +432,29 @@ namespace DataAccessFakes
             }
             return _roles;
         }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeactivateUserByEmail(string userEmail)
+        {
+            int result = 0;
+
+            foreach (var user in _users)
+            {
+                if (userEmail == user.Email)
+                {
+                    user.IsActive = false;
+                    result++;
+                }
+            }
+
+            return result;
+        }
     }
 }

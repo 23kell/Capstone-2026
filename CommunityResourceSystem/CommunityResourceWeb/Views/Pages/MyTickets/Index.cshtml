@@ -1,0 +1,101 @@
+﻿@*
+    Creator:        Edward McKeown
+    Created:        04/19/2026
+    Summary:        User-facing "My Tickets" list page (CRS-SYS-40 self-service loop).
+                    Shows tickets the signed-in user has submitted, newest first.
+                    Status counts at the top, table of tickets below, with a clear
+                    "Submit New Ticket" CTA both at top and (when empty) center.
+                    Path: Views/Pages/MyTickets/Index.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   04/19/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.MyTicketsViewModel
+
+@{
+    ViewData["Title"] = "My Support Tickets";
+    ViewData["ActivePage"] = "MyTickets";
+}
+
+<div class="crs-page-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+        <h1 class="crs-page-title">
+            <i class="bi bi-ticket-perforated me-2" style="color: var(--crs-primary);"></i>
+            My Support Tickets
+        </h1>
+        <p class="crs-page-subtitle">
+            Track the status of support tickets you've submitted.
+        </p>
+    </div>
+    <a asp-controller="MyTickets" asp-action="Create"
+       class="btn btn-crs-primary">
+        <i class="bi bi-plus-circle me-1"></i> Submit New Ticket
+    </a>
+</div>
+
+@if (!Model.HasAnyTickets)
+{
+    <div class="content-card text-center py-5">
+        <i class="bi bi-ticket-perforated"
+           style="font-size:3rem; color: var(--crs-primary); opacity:.5;"></i>
+        <h2 class="h5 mt-3">You haven't submitted any tickets yet</h2>
+        <p class="text-muted mb-3">
+            If you run into a problem with the site or need help with your account,
+            you can submit a support ticket and our team will get back to you.
+        </p>
+        <a asp-controller="MyTickets" asp-action="Create"
+           class="btn btn-crs-primary">
+            <i class="bi bi-plus-circle me-1"></i> Submit Your First Ticket
+        </a>
+    </div>
+}
+else
+{
+    @* Status summary chips *@
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge bg-danger fs-6">
+            <i class="bi bi-circle-fill me-1"></i>@Model.OpenCount Open
+        </span>
+        <span class="badge bg-warning text-dark fs-6">
+            <i class="bi bi-hourglass-split me-1"></i>@Model.InProgressCount In Progress
+        </span>
+        <span class="badge bg-success fs-6">
+            <i class="bi bi-check-circle me-1"></i>@Model.ResolvedCount Resolved
+        </span>
+        <span class="badge bg-secondary fs-6">
+            <i class="bi bi-archive me-1"></i>@Model.ClosedCount Closed
+        </span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th>Last Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model.Tickets)
+                {
+                    <tr>
+                        <td class="text-muted small">@ticket.TicketID</td>
+                        <td class="fw-semibold">@ticket.TicketSubject</td>
+                        <td><span class="@ticket.StatusBadgeClass">@ticket.TicketStatus</span></td>
+                        <td class="small">@ticket.CreatedDisplay</td>
+                        <td class="small">@ticket.UpdatedDisplay</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <p class="text-muted small mt-2 mb-0">
+        <i class="bi bi-info-circle me-1"></i>
+        Tickets are reviewed in the order they're received. You'll see status
+        changes here as our team works through your request.
+    </p>
+}

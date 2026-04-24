@@ -27,22 +27,26 @@ namespace WpfPresentation.Pages
     ///          the "Admin" role on the authenticated user's access token. Organizes
     ///          admin-accessible features into categorized card-style navigation buttons
     ///          covering User Management, Service Providers, Donations, Programs,
-    ///          Inventory, and Communications.
+    ///          Volunteering, Inventory, and Communications.
     /// Last Updated By: Edward McKeown
-    /// Last Updated: 02/18/2026
-    /// What was Changed: Initial Creation.
+    /// Last Updated: 04/08/2026
+    /// What was Changed: Added Volunteering section with btnManageCoordinatorGroups_Click
+    ///                   handler for CRS-VT-76 (Deactivate a Coordinator Group).
+    ///                   Added ICoordinatorGroupManager field and instantiation.
+    ///                   Removed using WpfPresentation.Features.CoordinatorGroup —
+    ///                   ManageCoordinatorGroupPage now lives in WpfPresentation.Pages.
     /// </summary>
     public partial class AdminPanelPage : Page
     {
         private MainWindow _parent;
         private UserVM _accessToken;
         private IAnnouncementManager _announcementManager;
+        private ICoordinatorGroupManager _coordinatorGroupManager;
 
         public AdminPanelPage(UserVM? accessToken)
         {
             _accessToken = accessToken;
         }
-
 
         /// <summary>
         /// Creator: Edward McKeown
@@ -51,19 +55,17 @@ namespace WpfPresentation.Pages
         ///          user's access token. Verifies that the user has the "Admin" role
         ///          before displaying the panel contents. Sets the admin name in the header.
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 02/18/2026
-        /// What was Changed: Initial Creation.
+        /// Last Updated: 04/08/2026
+        /// What was Changed: Added ICoordinatorGroupManager instantiation for the
+        ///                   new Manage Coordinator Groups card (CRS-VT-76).
         /// </summary>
-        /// <param name="parent">The parent MainWindow that hosts this page and provides
-        ///                       frame navigation.</param>
-        /// <param name="accessToken">The authenticated user's UserVM access token containing
-        ///                            their name, roles, and account information.</param>
         public AdminPanelPage(MainWindow parent, UserVM accessToken)
         {
             InitializeComponent();
             _parent = parent;
             _accessToken = accessToken;
             _announcementManager = new AnnouncementManager();
+            _coordinatorGroupManager = new CoordinatorGroupManager();
 
             // Verify admin role
             if (_accessToken == null
@@ -84,7 +86,6 @@ namespace WpfPresentation.Pages
                 + " (Admin)";
         }
 
-        
         // ================================================================
         // USER MANAGEMENT
         // ================================================================
@@ -255,6 +256,28 @@ namespace WpfPresentation.Pages
         private void btnViewMeetingDetail_Click(object sender, MouseButtonEventArgs e)
         {
             _parent.FeatureFrame.Navigate(new ViewDetailMeetingPage());
+        }
+
+        // ================================================================
+        // VOLUNTEERING
+        // ================================================================
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/08/2026
+        /// Summary: Navigates to the ManageCoordinatorGroupPage where the admin
+        ///          can view all coordinator groups across all users and
+        ///          deactivate or reactivate them (CRS-VT-76).
+        ///          ManageCoordinatorGroupPage lives in WpfPresentation.Pages so
+        ///          no additional using statement is required.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/08/2026
+        /// What was Changed: Initial Creation.
+        /// </summary>
+        private void btnManageCoordinatorGroups_Click(object sender, MouseButtonEventArgs e)
+        {
+            _parent.FeatureFrame.Navigate(
+                new ManageCoordinatorGroupPage(_accessToken, _coordinatorGroupManager));
         }
 
         // ================================================================

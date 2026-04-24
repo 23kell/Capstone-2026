@@ -34,7 +34,7 @@ namespace LogicLayerInterfaces
         /// Last updated: 04/14/2026
         /// Changes: GetSectionUsers Initial Creation.
         /// </summary>
-        SectionUser GetSectionUserById(string userid);
+        SectionUser GetSectionUserById(string sectionid, string userid);
         ///<summary>
         /// Creator: Ryan VandenBerg
         /// Created: 04/14/2026
@@ -71,5 +71,15 @@ namespace LogicLayerInterfaces
         /// Changes: UpdateSectionUsers Initial Creation.
         /// </summary>
         bool UpdateSectionUsers(SectionUser sectionUser);
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 04/17/2026
+        /// Summary: Method for deactivating a section user
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        bool DeactivateSectionUser(SectionUser sectionUser);
     }
 }

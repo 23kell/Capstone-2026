@@ -93,5 +93,15 @@ namespace LogicLayerInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         public List<ProviderRestriction> GetExpiredProviderRestrictions();
+
+        /// <summary>
+        /// Creator: Lawson Brandenburg
+        /// Created: 04/17/2026
+        /// Summary: The interface for reactivating a provider restriction.
+        /// Last Updated By: Lawson Brandenburg
+        /// Last Updated: 04/17/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool ReactivateProviderRestriction(int restrictionID);
     }
 }

@@ -2,9 +2,9 @@
 /// Created:        03/27/2026
 /// Summary:        View model for the account creation form. Carries all info,
 ///                 including password, from the form
-/// Last Updated By: Celeste Brammer
-/// Last Updated:    03/27/2026
-/// What Was Changed: Initial Creation.
+/// Last Updated By: Cameron Bredberg
+/// Last Updated:    04/17/2026
+/// What Was Changed: Remove street address restrictions so that people with apartments can register
 using System.ComponentModel.DataAnnotations;
 
 namespace CommunityResourceWeb.Models
@@ -31,7 +31,7 @@ namespace CommunityResourceWeb.Models
         public string ZipCode { get; set; }
 
         [Display(Name = "Street Address")]
-        [RegularExpression("^\\d+ [a-zA-Z. ]+", ErrorMessage = "Invalid street address (Enter in the pattern \"101 Example Road\")")]
+        // [RegularExpression("^\\d+ [a-zA-Z. ]+", ErrorMessage = "Invalid street address (Enter in the pattern \"101 Example Road\")")]
         [StringLength(100, ErrorMessage = "Street Address cannot exceed 100 characters")]
         public string? StreetAddress { get; set; }
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,15 +16,16 @@ namespace DataAccessFakes
     ///          in the constructor to simulate the database.
     /// Last Updated By: Cooper Wilson
     /// Last Updated: 03/05/2026
-    /// What Was Changed: Added more fake data as well as methods related to updating everything involved in a donation request
+    /// What Was Changed: Added more fake data as well as methods related to 
+    ///         updating everything involved in a donation request
     /// </summary>
     public class DonationRequestAccessorFake : IDonationRequestAccessor
     {
         private List<DonationRequest> _donationRequests = new List<DonationRequest>();
         private List<DonationRequestLine> _donationRequestLines = new List<DonationRequestLine>();
         private int _nextDonationRequestID = 10002;
-        private List<DonationRequest> _requests = null;
-        private List<PickupDeliveryDetail> _deliveries = null;
+        private List<DonationRequest> _requests;
+        private List<PickupDeliveryDetail> _deliveries;
 		
 
         /// <summary>
@@ -107,8 +108,22 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10000,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10000, ItemID = "Dell Laptop", Quantity = 1, Perishable = false, StatusID = "Pending" },
-                        new DonationRequestLine { DonationRequestID = 10001, ItemID = "Plastic Cup", Quantity = 8, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10000, 
+                            ItemID = "Dell Laptop", 
+                            Quantity = 1, 
+                            Perishable = false, 
+                            StatusID = "Pending" 
+                        },
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10001, 
+                            ItemID = "Plastic Cup", 
+                            Quantity = 8, 
+                            Perishable = false, 
+                            StatusID = "Pending" 
+                        }
                     }
                 },
 
@@ -127,7 +142,14 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10001,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10002, ItemID = "HP Laptop", Quantity = 1, Perishable = false, StatusID = "Completed" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10002, 
+                            ItemID = "HP Laptop", 
+                            Quantity = 1, 
+                            Perishable = false, 
+                            StatusID = "Completed" 
+                        }
                     }
                 },
 
@@ -146,7 +168,14 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10002,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10004, ItemID = "Mug", Quantity = 4, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10004, 
+                            ItemID = "Mug", 
+                            Quantity = 4, 
+                            Perishable = false, 
+                            StatusID = "Pending" 
+                        }
                     }
                 },
 
@@ -165,7 +194,14 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10003,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10005, ItemID = "Plastic Cup", Quantity = 15, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10005, 
+                            ItemID = "Plastic Cup", 
+                            Quantity = 15, 
+                            Perishable = false, 
+                            StatusID = "Pending" 
+                        }
                     }
                 },
 
@@ -184,7 +220,14 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10004,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10006, ItemID = "Mug", Quantity = 3, Perishable = false, StatusID = "Completed" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10006, 
+                            ItemID = "Mug", 
+                            Quantity = 3,
+                            Perishable = false, 
+                            StatusID = "Completed" 
+                        }
                     }
                 },
 
@@ -203,8 +246,21 @@ namespace DataAccessFakes
                     PickupDeliveryDetailsID = 10005,
                     RequestLines = new List<DonationRequestLine>
                     {
-                        new DonationRequestLine { DonationRequestID = 10007, ItemID = "Mug", Quantity = 3, Perishable = false, StatusID = "Completed" },
-                        new DonationRequestLine { DonationRequestID = 10008, ItemID = "Plastic Cup", Quantity = 15, Perishable = false, StatusID = "Pending" }
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10007, 
+                            ItemID = "Mug", Quantity = 3, 
+                            Perishable = false, 
+                            StatusID = "Completed" 
+                        },
+                        new DonationRequestLine 
+                        { 
+                            DonationRequestID = 10008, 
+                            ItemID = "Plastic Cup", 
+                            Quantity = 15, 
+                            Perishable = false, 
+                            StatusID = "Pending" 
+                        }
                     }
                 }
             };
@@ -332,11 +388,28 @@ namespace DataAccessFakes
         {
             var results = new List<DonationRequest>();
 
+            if (string.IsNullOrEmpty(userID))
+            {
+                return results;
+            }
+
             foreach (DonationRequest donationRequest in _donationRequests)
             {
-                if (donationRequest.UserID.Equals(userID))
+                if (donationRequest.UserID != null && donationRequest.UserID.Equals(userID))
                 {
                     results.Add(donationRequest);
+                }
+            }
+
+            // Also check _requests list
+            if (_requests != null)
+            {
+                foreach (DonationRequest request in _requests)
+                {
+                    if (request.UserID != null && request.UserID.Equals(userID))
+                    {
+                        results.Add(request);
+                    }
                 }
             }
 
@@ -578,5 +651,149 @@ namespace DataAccessFakes
 
             return detail;
         }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Fakes retrieving expired donation requests based on days threshold
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        public List<ExpiredDonationRequestVM> SelectExpiredDonationRequests(int daysThreshold = 30)
+        {
+            List<ExpiredDonationRequestVM> expiredRequests = new List<ExpiredDonationRequestVM>();
+
+            var thresholdDate = DateTime.Now.AddDays(-daysThreshold);
+
+            foreach (var request in _requests)
+            {
+                if (request.IsActive && request.StatusID == "Pending" && request.RequestDate < thresholdDate)
+                {
+                    string userEmail = "";
+                    string givenName = "";
+                    string familyName = "";
+
+                    switch (request.UserID)
+                    {
+                        case "77777777-7777-7777-7777-777777777777":
+                            userEmail = "Robert.C@CommunityResource.com";
+                            givenName = "Robert";
+                            familyName = "Clark";
+                            break;
+                        case "88888888-8888-8888-8888-888888888888":
+                            userEmail = "Lisa.M@CommunityResource.com";
+                            givenName = "Lisa";
+                            familyName = "Martinez";
+                            break;
+                        case "99999999-9999-9999-9999-999999999999":
+                            userEmail = "James.T@CommunityResource.com";
+                            givenName = "James";
+                            familyName = "Taylor";
+                            break;
+                        case "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa":
+                            userEmail = "Patricia.L@CommunityResource.com";
+                            givenName = "Patricia";
+                            familyName = "Lewis";
+                            break;
+                        case "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb":
+                            userEmail = "Charles.H@CommunityResource.com";
+                            givenName = "Charles";
+                            familyName = "Harris";
+                            break;
+                    }
+
+                    string itemsSummary = "";
+                    if (request.RequestLines != null && request.RequestLines.Any())
+                    {
+                        itemsSummary = string.Join(", ", request.RequestLines.Select(rl => $"{rl.ItemID} (Qty: {rl.Quantity})"));
+                    }
+
+                    expiredRequests.Add(new ExpiredDonationRequestVM
+                    {
+                        DonationRequestID = request.DonationRequestID,
+                        UserID = request.UserID,
+                        Email = userEmail,
+                        GivenName = givenName,
+                        FamilyName = familyName,
+                        StreetAddress = request.StreetAddress,
+                        City = request.City,
+                        State = request.State,
+                        ZipCode = request.ZipCode,
+                        StatusID = request.StatusID,
+                        PickupDeliveryDetailsID = request.PickupDeliveryDetailsID,
+                        RequestDate = request.RequestDate,
+                        IsActive = request.IsActive,
+                        ItemsSummary = itemsSummary
+                    });
+                }
+            }
+
+            return expiredRequests;
+        }
+
+        /// <summary>
+        /// Creator: Yahya Halim
+        /// Created: 04/16/2026
+        /// Summary: Fakes updating a donation request status to Expired
+        /// Last Updated By: Yahya Halim
+        /// Last Updated: 04/16/2026
+        /// What Was Changed: Initial Creation - UC-EPK-02
+        /// </summary>
+        public int UpdateDonationRequestToExpired(int donationRequestID)
+        {
+            int rows = 0;
+
+            foreach (var request in _requests)
+            {
+                if (request.DonationRequestID == donationRequestID && 
+                    request.IsActive && 
+                    request.StatusID == "Pending")
+                {
+                    request.StatusID = "Expired";
+                    rows = 1;
+                    break;
+                }
+            }
+
+            return rows;
+        }
+		
+		/// <summary>
+		/// Creator: Edward McKeown
+		/// Created: 04/05/2026
+		/// Summary: Fakes inserting a new PickupDeliveryDetail record and
+		///          returns the next available fake PickupDeliveryDetailID.
+		/// Last Updated By: Edward McKeown
+		/// Last Updated: 04/05/2026
+		/// What Was Changed: Initial Creation
+		/// </summary>
+		public int InsertPickupDeliveryDetail(string userID, string streetAddress,
+			string city, string state, string zipCode, string specialInstruction)
+		{
+			if (string.IsNullOrWhiteSpace(userID))
+			{
+				throw new ApplicationException("UserID cannot be empty.");
+			}
+
+			// _deliveries is seeded at IDs 10000–10002; start the fake counter above that.
+			int newID = _deliveries.Count > 0
+				? _deliveries[_deliveries.Count - 1].PickupDeliveryDetailID + 1
+				: 10003;
+
+			_deliveries.Add(new PickupDeliveryDetail
+			{
+				PickupDeliveryDetailID = newID,
+				UserID = userID,
+				Status = "Pending",
+				StreetAddress = streetAddress,
+				City = city,
+				State = state,
+				ZipCode = zipCode,
+				SpecialInstruction = specialInstruction ?? string.Empty
+			});
+
+			return newID;
+		}
     }
 }

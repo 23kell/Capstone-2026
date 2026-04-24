@@ -8,13 +8,13 @@
      information about the user, such as account info, posts and comments, tickets, volunteer history, 
      services history, and other relevant information. It also contains administrative actions that can 
      be taken on the user, such as timing out the user or editing their roles.
-     Last Updated By: Gabriel Dillon
-     Last Updated: 02/04/2026
-     What was Changed: Initial Creation. Only the User Info section is fully implemented, 
-     the rest of the sections are placeholders for now. The administrative actions section is also a placeholder for now.
+     Last Updated By: Edward McKeown
+     Last Updated: 03/29/2026
+     What was Changed: Added Warning History column to the DataGrid so admins can
+                       navigate directly to a user's warning history from the list.
+                       CRS-SYS-116 — View User Warning History.
     </summary>
 -->
-
 
 <Page x:Class="WpfPresentation.Pages.SelectUsersAdminPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -33,7 +33,6 @@
             <RowDefinition Height="50"/>
             <!-- Content Area -->
             <RowDefinition />
-            <!-- Content Area -->
         </Grid.RowDefinitions>
 
         <!-- Header Section -->
@@ -43,62 +42,65 @@
                 Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
+        <!-- Main Content Area -->
         <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-        BorderThickness="1" Margin="10" Padding="15" Background="White">
+                BorderThickness="1" Margin="10" Padding="15" Background="White">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition></ColumnDefinition>
-                </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <!--<Border Background="#4A90A4">
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="User List" VerticalAlignment="Center" HorizontalAlignment="Center"
-                               Foreground="White" FontSize="30"/>
-                </Border>-->
-                <!---User Datagrid-->
                 <DataGrid Grid.Row="0"
-                        AutoGenerateColumns="False"
-                        RowBackground="White" 
-                        AlternatingRowBackground="LightGray"
-                        GridLinesVisibility="None"
-                        ItemsSource="{Binding UserAccounts}"
-                        CanUserAddRows="False"
-                        IsReadOnly="True"
-                      ColumnWidth="*"
-                      MouseDoubleClick="ViewUserDetail_Click">
+                          AutoGenerateColumns="False"
+                          RowBackground="White" 
+                          AlternatingRowBackground="LightGray"
+                          GridLinesVisibility="None"
+                          ItemsSource="{Binding UserAccounts}"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          ColumnWidth="*"
+                          MouseDoubleClick="ViewUserDetail_Click">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="User ID" Binding="{Binding UserID}"/>
-                        <DataGridTextColumn Header="Email" Binding="{Binding Email}"/>
-                        <DataGridTextColumn Header="Given Name" Binding="{Binding GivenName}"/>
-                        <DataGridTextColumn Header="Family Name" Binding="{Binding FamilyName}"/>
-                        <DataGridTextColumn Header="Phone Number" Binding="{Binding PhoneNumber}"/>
-                        <DataGridTextColumn Header="ZipCode" Binding="{Binding ZipCode}"/>
+                        <DataGridTextColumn Header="User ID"       Binding="{Binding UserID}"/>
+                        <DataGridTextColumn Header="Email"         Binding="{Binding Email}"/>
+                        <DataGridTextColumn Header="Given Name"    Binding="{Binding GivenName}"/>
+                        <DataGridTextColumn Header="Family Name"   Binding="{Binding FamilyName}"/>
+                        <DataGridTextColumn Header="Phone Number"  Binding="{Binding PhoneNumber}"/>
+                        <DataGridTextColumn Header="ZipCode"       Binding="{Binding ZipCode}"/>
                         <DataGridCheckBoxColumn Header="Is Active" Binding="{Binding IsActive}"/>
-                        <DataGridTextColumn Header="Date Timeout" Binding="{Binding DateTimeout}"/>
-                        <DataGridTextColumn Header="Created At" Binding="{Binding CreatedAt}"/>
+                        <DataGridTextColumn Header="Date Timeout"  Binding="{Binding DateTimeout}"/>
+                        <DataGridTextColumn Header="Created At"    Binding="{Binding CreatedAt}"/>
                         <DataGridCheckBoxColumn Header="Message Status" Binding="{Binding MessageStatus}"/>
+
+                        <!-- Existing View Details column — unchanged -->
                         <DataGridTemplateColumn Header="Details">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock>
-                                    <Hyperlink Click="ViewUserDetail_Click"
-                                               Cursor="Hand">
-                                        View Details
-                                    </Hyperlink>
+                                        <Hyperlink Click="ViewUserDetail_Click" Cursor="Hand">
+                                            View Details
+                                        </Hyperlink>
                                     </TextBlock>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
+
+                        <!-- CRS-SYS-116 — Warning History column -->
+                        <DataGridTemplateColumn Header="Warning History">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <Hyperlink Click="ViewWarningHistory_Click" Cursor="Hand"
+                                                   Foreground="#C0392B">
+                                            View History
+                                        </Hyperlink>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
                     </DataGrid.Columns>
                 </DataGrid>
-
-                <!---Bottom Button Area-->
-                <Grid Grid.Row="2" Margin="0,10,0,10">
-
-                </Grid>
             </Grid>
         </Border>
 

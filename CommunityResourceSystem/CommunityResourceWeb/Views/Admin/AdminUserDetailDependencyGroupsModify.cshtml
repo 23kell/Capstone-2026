@@ -401,6 +401,13 @@
         updateMode();
 
         // ----------------- Listbox Selection -----------------
+        /// <summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 04/03/2026
+        /// Summary: Handles the listboxs click functionality for ensuring only one item is selected at a time
+        /// Last Updated By: Gabriel Dillon
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation.
         [userContainer, systemContainer].forEach(container => {
             container.addEventListener('click', e => {
                 if(e.target && e.target.classList.contains('groups-listbox-item')){
@@ -411,6 +418,14 @@
         });
 
         // ----------------- Confirm Button Logic -----------------
+        /// <summary>
+        /// Creator: Gabriel Dillon
+        /// Created: 04/03/2026
+        /// Summary: Handles checking if the validations are correct and if so opens the model box, 
+        //  otherwise returns with the validation message
+        /// Last Updated By: Gabriel Dillon
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation.
         confirmBtn.addEventListener("click", function(){
             if(!validateSelections()) return;
             openModal("Are you sure you want to apply this group change?", applyGroupChange);
