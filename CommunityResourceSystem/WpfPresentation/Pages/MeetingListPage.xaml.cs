@@ -63,8 +63,8 @@ namespace WpfPresentation.Pages
         /// Created: 02/20/2026
         /// Summary: Adds options to filters
         /// Last Updated By: Cooper Wilson
-        /// Last Updated: 02/20/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Added default "All"
         /// </summary>
         private void AddFilterOptions()
         {
@@ -73,13 +73,16 @@ namespace WpfPresentation.Pages
             cboSecondFilter.Items.Clear();
             try
             {
-                List<string> meetingTypes = _meetingManager.GetAllMeetingTypes();
+                List<string> meetingTypes = new List<string>();
+                meetingTypes.Add("All");
+                meetingTypes.AddRange(_meetingManager.GetAllMeetingTypes());
                 for (int i = 0; i < meetingTypes.Count; i++)
                 {
                     ComboBoxItem item = new ComboBoxItem();
                     item.Content = meetingTypes[i];
                     cboFirstFilter.Items.Add(item);
                 }
+                cboFirstFilter.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
@@ -195,9 +198,9 @@ namespace WpfPresentation.Pages
 
                     Button viewDetailsButton = new Button
                     {
-                        Content = "View Details",
+                        Content = "Edit",
                         Tag = meetings[row - 1].MeetingID,
-                        Margin = new Thickness(10, 0, 10, 0)
+                        Margin = new Thickness(5, 0, 5, 0)
                     };
                     viewDetailsButton.Click += DynamicViewDetailsButton_Click;
                     _dataButtons.Add(viewDetailsButton);
@@ -211,26 +214,6 @@ namespace WpfPresentation.Pages
                     Grid.SetColumn(viewDetailsLabel, 6);
                     Grid.SetRow(viewDetailsLabel, row);
                     grdMeeting.Children.Add(viewDetailsLabel);
-
-                    Button viewAnnouncementsButton = new Button
-                    {
-                        Content = "View Announcements",
-                        Tag = meetings[row - 1].MeetingID,
-                        HorizontalAlignment = HorizontalAlignment.Center,
-                        Margin = new Thickness(10, 0, 10, 0)
-                    };
-                    viewAnnouncementsButton.Click += DynamicViewAnnouncementsButton_Click;
-                    _dataButtons.Add(viewAnnouncementsButton);
-
-                    Label viewAnnouncementsLabel = new Label
-                    {
-                        Content = viewAnnouncementsButton,
-                        BorderBrush = Brushes.Black,
-                        BorderThickness = new Thickness(1, 0, 1, 1),
-                    };
-                    Grid.SetColumn(viewAnnouncementsLabel, 7);
-                    Grid.SetRow(viewAnnouncementsLabel, row);
-                    grdMeeting.Children.Add(viewAnnouncementsLabel);
                 }
             }
             else
@@ -275,37 +258,6 @@ namespace WpfPresentation.Pages
                             {
                                 CreateOrEditMeetingPage editPage = new CreateOrEditMeetingPage(_meetingManager, meeting, _accessToken);
                                 NavigationService.Navigate(editPage);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// Creator: Cooper Wilson
-        /// Created: 02/10/2026
-        /// Summary: Click event given to every view announcements button,
-        ///          opens the view announcements page for the appropriate meeting
-        /// Last Updated By: Cooper Wilson
-        /// Last Updated: 02/10/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        private void DynamicViewAnnouncementsButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is Button btn)
-            {
-                foreach (var button in _dataButtons)
-                {
-                    if (button.Tag == btn.Tag)
-                    {
-                        foreach (var meeting in _meetings)
-                        {
-                            if (meeting.MeetingID == (int)button.Tag)
-                            {
-                                // Not necessary, just shows that the meeting can be passed in to something
-                                System.Windows.MessageBox.Show("View Announcements for meeting: " + meeting.MeetingID);
-
                             }
                         }
                     }

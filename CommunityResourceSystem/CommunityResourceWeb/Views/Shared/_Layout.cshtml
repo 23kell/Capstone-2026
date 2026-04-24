@@ -6,29 +6,9 @@
                     footer, and shared CSS/JS references. All styles live in
                     wwwroot/css/site.css. All tag helpers use asp-controller /
                     asp-action (MVC routing) — no asp-page references.
-    Last Updated By: Edward McKeown
-    Last Updated:    04/19/2026
-    What Was Changed: Merge — reconciled our cleaned layout (utility-class
-                      replacements for inline styles, Sign Up + Log In pair,
-                      Request Donations link, CoordinatorGroup link,
-                      Become a Provider link, Provider Applications /
-                      Support Tickets / Warning History Admin links,
-                      Account Recovery footer link, asp-antiforgery="true"
-                      logout form) with new repo additions that landed
-                      since 04/17: the bell-icon Notifications dropdown
-                      with fetchNotifications()/loadNotificationBadge()
-                      script, the user-menu Manage Shipping Addresses
-                      item, live Donations / Drop-off Appointments /
-                      Donation Offers / Where to Donate / Section Users
-                      links in Community, Check In Donation in Staff,
-                      Perishable Batches in Dev Access, and a new
-                      Management section (Admin | Manager | Receiving
-                      Clerk) with Donation Approval / Review Offers /
-                      Manage WasteLogs. Also fixed the repo's mismatched
-                      Razor braces around the Management section (it had
-                      an extra '}' and a </nav> inside an @if, which
-                      would break compilation). Kept utility classes
-                      over inline styles throughout.
+    Last Updated By: Cooper Wilson
+    Last Updated:    04/24/2026
+    What Was Changed: Changed Request Donation to view list of donation requests the user has made
 *@
 <!DOCTYPE html>
 <html lang="en">
@@ -355,7 +335,7 @@
             @* UC-GRP-39 — Create a Donation Request (authenticated users only) *@
             @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Banned"))
             {
-                <a asp-controller="DonationRequest" asp-action="Create"
+                <a asp-controller="DonationRequest" asp-action="Index"
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "DonationRequest" ? "active" : "")">
                     <i class="bi bi-box-seam"></i> Request Donations
                 </a>

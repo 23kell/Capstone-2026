@@ -20,7 +20,7 @@ namespace CommunityResourceWeb.Controllers
     /// </summary>
     public class MeetingController : Controller
     {
-        private IMeetingManager _meetingManager;
+        private readonly IMeetingManager _meetingManager;
 
         public MeetingController(IMeetingManager meetingManager)
         {
@@ -32,8 +32,8 @@ namespace CommunityResourceWeb.Controllers
         /// Created: 04/10/2026
         /// Summary: The request that displays a list of meetings.
         ///          It also handles filtering meetings
-        /// Last Updated: 04/10/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Added default "All" for filtering meetings
         /// </summary>
         public ActionResult Index(string meetingType, string sortingOption)
         {
@@ -42,7 +42,9 @@ namespace CommunityResourceWeb.Controllers
             try
             {
                 meetings = _meetingManager.GetMeetingsByActive();
-                meetingTypes = _meetingManager.GetAllMeetingTypes();
+                meetingTypes = new List<string>();
+                meetingTypes.Add("All");
+                meetingTypes.AddRange(_meetingManager.GetAllMeetingTypes());
             }
             catch (Exception ex)
             {
@@ -65,7 +67,10 @@ namespace CommunityResourceWeb.Controllers
 
             if (!string.IsNullOrWhiteSpace(meetingType))
             {
-                meetings = meetings.Where(m => m.MeetingType == meetingType).ToList<Meeting>();
+                if (!meetingType.Equals("All"))
+                {
+                    meetings = meetings.Where(m => m.MeetingType == meetingType).ToList<Meeting>();
+                }
             }
             if (!string.IsNullOrWhiteSpace(sortingOption))
             {
