@@ -245,8 +245,8 @@ namespace CommunityResourceWeb.Controllers
         /// Summary: POST method for the edit page. Validates the user input
         ///          Then tries to update the perishable location in the database
         /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-04-01
-        /// What Was Changed: Inital Creation
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Removed TempLogs from the modelstate so it can pass validation
         /// </summary>
         [HttpPost]
         [Authorize(Roles = "Admin,Manager,ServiceProvider")]
@@ -254,7 +254,7 @@ namespace CommunityResourceWeb.Controllers
         public ActionResult Edit(int id, PerishableLocationVM perishableLocation)
         {
             perishableLocation.PerishableLocationID = id;
-            Console.WriteLine(perishableLocation.ExpirationDate);
+            ModelState.Remove("TempLog");
 
             try
             {
