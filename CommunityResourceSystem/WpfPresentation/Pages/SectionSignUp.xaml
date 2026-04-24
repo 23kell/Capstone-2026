@@ -54,7 +54,13 @@ What Was Changed: Removed cancel sign-up functionality, updated UI text from "Cl
                     <ListView.View>
                         <GridView>
                             <GridViewColumn Header="Section ID" DisplayMemberBinding="{Binding SectionId}" Width="180"/>
-                            <GridViewColumn Header="Course ID" DisplayMemberBinding="{Binding CourseId}" Width="120"/>
+                            <GridViewColumn Header="Course" Width="220">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding CourseId}" Loaded="CourseNameTextBlock_Loaded"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn Header="Summary" DisplayMemberBinding="{Binding SectionSummary}" Width="260"/>
                             <GridViewColumn Header="Capacity" DisplayMemberBinding="{Binding UserCapacity}" Width="100"/>
                             <GridViewColumn Header="Online Only" DisplayMemberBinding="{Binding IsOnlineOnly}" Width="100"/>

@@ -20,6 +20,8 @@ namespace WpfPresentation.Pages
     {
         private readonly ISectionManager _sectionManager;
         private readonly UserVM _accessToken;
+        private readonly ICourseManager _courseManager;
+        private List<Course> _courses;
 
         /// <summary>
         /// Creator: Abraham Kidane
@@ -34,6 +36,8 @@ namespace WpfPresentation.Pages
             InitializeComponent();
             _sectionManager = new SectionManager();
             _accessToken = accessToken;
+            _courseManager = new CourseManager();
+            _courses = new List<Course>();
         }
 
         /// <summary>
@@ -62,6 +66,7 @@ namespace WpfPresentation.Pages
             try
             {
                 List<SectionRequest> sections = _sectionManager.SelectSections();
+                _courses = _courseManager.GetAllCourses();
                 lvSections.ItemsSource = sections;
 
                 if (sections == null || sections.Count == 0)
@@ -264,6 +269,22 @@ namespace WpfPresentation.Pages
                     "Section Sign Up",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
+            }
+        }
+        private void CourseNameTextBlock_Loaded(object sender, RoutedEventArgs e)
+        {
+            TextBlock textBlock = sender as TextBlock;
+
+            if (textBlock == null)
+            {
+                return;
+            }
+
+            if (int.TryParse(textBlock.Text, out int courseId))
+            {
+                Course course = _courses.FirstOrDefault(c => c.CourseID == courseId);
+
+                textBlock.Text = course != null ? course.CourseName : "Unknown Course";
             }
         }
     }

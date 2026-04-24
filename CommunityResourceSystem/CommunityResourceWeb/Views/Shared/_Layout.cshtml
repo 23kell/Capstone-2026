@@ -309,6 +309,11 @@
                 <i class="bi bi-journal-check"></i> My Signed-Up Sections
             </a>
 
+            <a asp-controller="Section" asp-action="BrowseSignUp"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "BrowseSignUp" ? "active" : "")">
+                <i class="bi bi-journal-check"></i> Browse Sign-Up Sections
+            </a>
+           
             <a asp-controller="Section" asp-action="Index"
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Sections" ? "active" : "")">
                 <i class="bi bi-mortarboard"></i> Sections
