@@ -4,9 +4,9 @@
 /// Created: 2026-01-29
 /// Summary: Create and Edit page for 
 /// Item Storage Locations
-/// Last Updated By: Hunter Jordan
-/// Last Updated: 2026-01-29
-/// What Was Changed: Initial Creation
+/// Last Updated By: Camren Munn
+/// Last Updated: 2026-04-23
+/// What Was Changed: Added initial temperature input field for create mode
 /// </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.CreatePerishableLocation"
@@ -56,8 +56,11 @@
                             <RowDefinition Height="27"/>
                             <RowDefinition Height="35"/>
                             <RowDefinition Height="50"/>
-                            <RowDefinition Height="130"/>
                             <RowDefinition Height="40"/>
+                            <RowDefinition Height="40"/>
+                            <!-- Added row for initial temperature input -->
+                            <RowDefinition Height="27"/>
+                            <RowDefinition Height="35"/>
                             <RowDefinition/>
                         </Grid.RowDefinitions>
 
@@ -76,14 +79,14 @@
                             <ComboBoxItem Content="Full"/>
                         </ComboBox>
 
-                        <!--Temperature Log-->
+                        <!--Temperature Log
                         <Label x:Name="lblTempLog" Grid.Row="4" Grid.Column="1" Content="Temperature History"
                                 VerticalAlignment="Center" Margin="5 0" FontWeight="Bold"/>
                         <Button x:Name="btnTempLog" Grid.Row="4" Grid.Column="1" Content="Add Temperature Log" Width="125" Height="20" IsEnabled="False"
                                 HorizontalAlignment="Right" Margin="8 0"/>
                         <ListView x:Name="lstTempLog" Grid.Row="5" Grid.Column="1" Margin="5 10 8 10" IsEnabled="False"/>
                         <Label x:Name="lblNoTempLog" Grid.Row="5" Grid.Column="1" Content="There are no temperature logs recorded."
-                                Margin="10 10" FontWeight="Bold"/>
+                                Margin="10 10" FontWeight="Bold"/> -->
 
                         <!--Size-->
                         <Label x:Name="lblSize" Grid.Row="0" Grid.Column="3" Content="Storage Volume"
@@ -103,8 +106,16 @@
                         <TextBox x:Name="txtStoring" Grid.Row="5" Grid.Column="3" Width="300" Height="25" Margin="10 0" IsEnabled="False" Text="N/A"
                                 VerticalContentAlignment="Center" VerticalAlignment="Top" HorizontalAlignment="Left"/>
 
+
+                        <Label x:Name="lblInitialTemp" Grid.Row="4" Grid.Column="1" Content="Initial Temperature (°F)"
+                                Margin="5 0" FontWeight="Bold"/>
+                        <TextBox x:Name="txtInitialTemp" Grid.Row="5" Grid.Column="1" Width="300" Height="25" 
+                                PreviewKeyDown="BlockSpaceAndPaste" PreviewTextInput="NumbersOnly"
+                                VerticalContentAlignment="Center" HorizontalAlignment="Left" Margin="10 0 0 0"
+                                PreviewMouseRightButtonDown="BlockRightClick"/>
+
                         <!--Save and Cancel Buttons-->
-                        <Grid Grid.Row="6" Grid.Column="1">
+                        <Grid Grid.Row="9" Grid.Column="1">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition/>
                                 <ColumnDefinition/>
@@ -115,7 +126,7 @@
                                     Margin="10 0" Click="btnCancel_Click"/>
                         </Grid>
                         <!--Delete Button-->
-                        <Grid Grid.Row="6" Grid.Column="3">
+                        <Grid Grid.Row="9" Grid.Column="3">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition/>
                                 <ColumnDefinition/>

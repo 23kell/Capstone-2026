@@ -1,0 +1,50 @@
+﻿<!--
+/// <summary>
+/// Creator: Camren Munn
+/// Created: 2026-04-23
+/// Summary: Popup dialog for logging an additional temperature
+/// reading to an existing PerishableLocation
+/// Last Updated By: Camren Munn
+/// Last Updated: 2026-04-23
+/// What Was Changed: Initial Creation
+/// </summary>
+-->
+<Window x:Class="WpfPresentation.Pages.LogTemperatureDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Title="Log Temperature" Height="200" Width="350"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Log Temperature Reading"
+                   FontSize="16" FontWeight="Bold" Margin="0,0,0,16"/>
+
+        <Label Grid.Row="1" Content="Temperature (°F)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+
+        <!-- Creator: Camren Munn, Created: 2026-04-23 -->
+        <!-- Temperature input with same number validation as create page -->
+        <TextBox Grid.Row="2" x:Name="txtTemperature" Height="25"
+                 VerticalContentAlignment="Center" Margin="0,0,0,16"
+                 PreviewKeyDown="BlockSpaceAndPaste"
+                 PreviewTextInput="NumbersOnly"
+                 PreviewMouseRightButtonDown="BlockRightClick"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <!-- Creator: Camren Munn, Created: 2026-04-23 -->
+            <Button x:Name="btnConfirm" Content="Confirm" Width="75" Height="25"
+                    Margin="0,0,10,0" IsDefault="True" Click="btnConfirm_Click"/>
+            <Button x:Name="btnCancel" Content="Cancel" Width="75" Height="25"
+                    IsCancel="True" Click="btnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -114,10 +114,37 @@ namespace CommunityResourceWeb.Controllers
         }
 
 
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 2026-04-24
+        /// Summary: GET method for the details page. Loads a single
+        ///          ItemLocationVM by ID and passes it to the view
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Initial Creation
+        /// </summary>
         [HttpGet]
         public ActionResult Details(int id)
         {
-            return View("~/Views/Pages/ItemLocation/Details.cshtml");
+            try
+            {
+                var itemLocationVM = _locationManager.GetItemLocationVMByID(id);
+
+                if (itemLocationVM == null)
+                {
+                    _logger.LogWarning("Item location with ID {Id} not found.", id);
+                    TempData["ErrorMessage"] = "The requested location could not be found.";
+                    return RedirectToAction("Index");
+                }
+
+                return View("~/Views/Pages/ItemLocation/Details.cshtml", itemLocationVM);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading item storage location for ID {Id}", id);
+                TempData["ErrorMessage"] = "An unexpected error occurred. Please try again later.";
+                return RedirectToAction("Error", "Home");
+            }
         }
 
         /// <summary>

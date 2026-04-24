@@ -67,38 +67,22 @@ INSERT INTO [dbo].[PerishableBatch]
 VALUES 
 
 -- Apple batches → WALK-IN-FREEZER (10000)
-('Honey Crisp Apple', 10003, 100, 'Red Apple Batch A', '2026-03-01', GETDATE(), 80.00, 0, 1),
-('Honey Crisp Apple', 10003, 120, 'Red Apple Batch B', '2026-03-10', GETDATE(), 95.00, 0, 1),
+('Honey Crisp Apple', 10003, 100, 'Red Apple Batch', '2026-03-01', GETDATE(), 80.00, 0, 1),\
 
 -- Milk batches → REFRIG-SHELF (10001)
-('Milk', 10004, 50, 'Whole Milk Batch A', '2026-02-20', GETDATE(), 52.50, 0, 1),
-('Milk', 10004, 75, 'Whole Milk Batch B', '2026-02-25', GETDATE(), 78.00, 0, 1),
+('Milk', 10004, 50, 'Whole Milk Batch', '2026-02-20', GETDATE(), 52.50, 0, 1),
 
 -- Bread batches → COLD-VAULT (10002)
-('Bread', 10005, 200, 'White Bread Batch A', '2026-02-18', GETDATE(), 120.00, 0, 1),
-('Bread', 10005, 180, 'Wheat Bread Batch B', '2026-02-19', GETDATE(), 110.00, 0, 1),
+('Bread', 10005, 200, 'White Bread Batch', '2026-02-18', GETDATE(), 120.00, 0, 1),
 
 -- Cheese batches → DEEP-CHILL (10003)
-('Cheese', 10006, 60, 'Cheddar Block Batch A', '2026-04-01', GETDATE(), 65.00, 0, 1),
-('Cheese', 10006, 80, 'Cheddar Block Batch B', '2026-04-15', GETDATE(), 85.00, 0, 1),
+('Cheese', 10006, 60, 'Cheddar Block Batch', '2026-04-01', GETDATE(), 65.00, 0, 1),
 
 -- Banana batches → WALK-IN-FREEZER #2 (10004)
-('Banana', 10007, 150, 'Banana Batch A', '2026-02-22', GETDATE(), 5.00, 0, 1),
-('Banana', 10007, 130, 'Banana Batch B', '2026-02-24', GETDATE(), 5.00, 0, 1),
+('Banana', 10007, 150, 'Banana Batch', '2026-02-22', GETDATE(), 5.00, 0, 1),
 
 -- Yogurt batches → REFRIG-SHELF #2 (10005)
-('Yogurt', 10008, 90, 'Greek Yogurt Batch A', '2026-03-05', GETDATE(), 60.00, 1, 1),
-('Yogurt', 10008, 110, 'Greek Yogurt Batch B', '2026-03-08', GETDATE(), 75.00, 1, 1),
-
--- Lettuce, Chicken, Eggs → reuse existing locations
-('Lettuce', 10003, 100, 'Iceberg Lettuce Batch A', '2026-02-21', GETDATE(), 40.00, 1, 1),
-('Lettuce', 10003, 90,  'Iceberg Lettuce Batch B', '2026-02-23', GETDATE(), 35.00, 1, 1),
-
-('Chicken', 10006, 70, 'Chicken Breast Batch A', '2026-02-17', GETDATE(), 140.00, 0, 1),
-('Chicken', 10006, 85, 'Chicken Breast Batch B', '2026-02-19', GETDATE(), 170.00, 0, 1),
-
-('Eggs', 10004, 300, 'Egg Carton Batch A', '2026-03-15', GETDATE(), 180.00, 1, 1),
-('Eggs', 10004, 280, 'Egg Carton Batch B', '2026-03-20', GETDATE(), 170.00, 1, 1)
+('Yogurt', 10008, 90, 'Greek Yogurt Batch', '2026-03-05', GETDATE(), 60.00, 1, 1)
 
 GO
 

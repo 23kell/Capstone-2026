@@ -152,3 +152,23 @@ GO
 		END
 GO
 
+/*                                                                
+<Summary>                                                         
+Creator: Camren Munn
+Created: 4/23/2026
+Summary: inserts a new templog into a perishable location
+Last Updated By: Camren Munn
+Last Updated: 4/23/2026
+What Was Changed: Initial Creation
+*/
+
+CREATE PROCEDURE sp_insert_perishable_location_temp_log
+    @PerishableLocationID   INT,
+    @UserID                 NVARCHAR(50),
+    @Temperature            DECIMAL(9,2),
+    @CorrectTemperature     DECIMAL(9,2)
+AS
+BEGIN
+    INSERT INTO TempLog (PerishableLocationID, UserID, Temperature, CorrectTemperature)
+    VALUES (@PerishableLocationID, @UserID, @Temperature, @CorrectTemperature)
+END
