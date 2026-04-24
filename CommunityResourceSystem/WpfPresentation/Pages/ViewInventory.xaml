@@ -66,7 +66,7 @@
         <Button x:Name="btnEditItem" Grid.Column="2" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5" Click="btnEditItem_Click">
             Edit
         </Button>
-        <Button x:Name="btnRemoveItem" Grid.Column="3" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5">
+        <Button x:Name="btnRemoveItem" Grid.Column="3" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5" Click="btnRemoveItem_Click">
             Remove
         </Button>
         <TextBox x:Name="txtInvSearch" Grid.Column="1" Grid.Row="1" Width="200" Height="35" FontSize="16" VerticalContentAlignment="Center" 

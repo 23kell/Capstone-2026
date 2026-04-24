@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Azure.Core;
+using DataDomain;
+using LogicLayer;
+using LogicLayerInterfaces;
+using Microsoft.IdentityModel.Tokens;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,10 +17,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using DataDomain;
-using LogicLayer;
-using LogicLayerInterfaces;
-using Microsoft.IdentityModel.Tokens;
 
 namespace WpfPresentation.Pages
 {
@@ -24,15 +25,16 @@ namespace WpfPresentation.Pages
     /// Created: 2026-01-29
     /// Summary: Code for Create and Edit page for 
     /// Perishable Storage Locations
-    /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-01-29
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Camren Munn
+    /// Last Updated: 2026-04-23
+    /// What Was Changed: Added initial temperature input handling in create mode
     /// </summary>
     public partial class CreatePerishableLocation : Page
     {
         IPerishableLocationManager _locationManager;
         PerishableLocationVM _currentLocation;
         bool isCreateMode;
+        UserVM _accessToken;
 
         /// <summary>
         /// Creator: Hunter Jordan
@@ -42,11 +44,12 @@ namespace WpfPresentation.Pages
         /// Last Updated: 2026-01-29
         /// What Was Changed: Initial Creation
         /// </summary>
-        public CreatePerishableLocation()
+        public CreatePerishableLocation(UserVM accessToken)
         {
             InitializeComponent();
             _locationManager = new PerishableLocationManager();
             isCreateMode = true;
+            _accessToken = accessToken;
         }
 
         /// <summary>
@@ -58,7 +61,7 @@ namespace WpfPresentation.Pages
         /// Last Updated: 2026-02-02
         /// What Was Changed: Initital Creation
         /// </summary>
-        public CreatePerishableLocation(PerishableLocationVM perishableLocation,IPerishableLocationManager perishableLocationManager)
+        public CreatePerishableLocation(PerishableLocationVM perishableLocation, IPerishableLocationManager perishableLocationManager)
         {
             InitializeComponent();
             _locationManager = perishableLocationManager;
@@ -70,9 +73,9 @@ namespace WpfPresentation.Pages
         /// Creator: Hunter Jordan
         /// Created: 2026-01-29
         /// Summary: Hides components depending on if it's for create or edit
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-02-02
-        /// What Was Changed: Added view for if isCreateMode is false
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
+        /// What Was Changed: Show/hide initial temperature field based on mode
         /// </summary>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
@@ -83,28 +86,31 @@ namespace WpfPresentation.Pages
             {
                 cmbStatus.SelectedIndex = 0;
                 cmbStatus.IsEnabled = false;
-                btnTempLog.IsEnabled = false;
+               // btnTempLog.IsEnabled = false;
                 txtStoring.IsEnabled = false;
-                lstTempLog.IsEnabled = false;
+               // lstTempLog.IsEnabled = false;
                 btnDelete.Visibility = Visibility.Collapsed;
-                lstTempLog.Items.Clear();
-                lblNoTempLog.Visibility = Visibility.Visible;
+                //lstTempLog.Items.Clear();
+               // lblNoTempLog.Visibility = Visibility.Visible;
                 lblStoring.Visibility = Visibility.Collapsed;
                 txtStoring.Visibility = Visibility.Collapsed;
+
+                // Show initial temperature field in create mode
+                lblInitialTemp.Visibility = Visibility.Visible;
+                txtInitialTemp.Visibility = Visibility.Visible;
             }
-            else 
+            else
             {
                 lblStoring.Visibility = Visibility.Visible;
                 txtStoring.Visibility = Visibility.Visible;
                 btnDelete.Visibility = Visibility.Visible;
-                btnTempLog.IsEnabled = true;
+               // btnTempLog.IsEnabled = true;
                 txtStoring.IsEnabled = true;
-
-                // Have txtStoring fill from the Item table where the
-                // PerishableLocationIDs match, if none than set to N/A
-                // Cameron B mentioned having it double clickable
-                // so it can load the detailed page for the Item
                 txtStoring.IsEnabled = false;
+
+                // Hide initial temperature field in edit mode
+                lblInitialTemp.Visibility = Visibility.Collapsed;
+                txtInitialTemp.Visibility = Visibility.Collapsed;
 
                 if (_currentLocation.PerishableItemTypeID == null ||
                     _currentLocation.PerishableItemTypeID.Replace(" ", "") == "")
@@ -112,15 +118,13 @@ namespace WpfPresentation.Pages
                     txtStoring.Text = "N/A";
                 }
                 else
-                { 
+                {
                     txtStoring.Text = _currentLocation.PerishableItemTypeID;
                 }
 
-
-                    // Fill Boxes with the Storage Location data
-                    cmbPerishableType.SelectedItem = cmbPerishableType.Items
-                                                        .OfType<PerishableLocationType>()
-                                                        .FirstOrDefault(type => type.PerishableLocationTypeID == _currentLocation.PerishableLocationTypeID);
+                cmbPerishableType.SelectedItem = cmbPerishableType.Items
+                                                    .OfType<PerishableLocationType>()
+                                                    .FirstOrDefault(type => type.PerishableLocationTypeID == _currentLocation.PerishableLocationTypeID);
 
                 txtSize.Text = _currentLocation.StorageSize.ToString();
                 txtMaxWeight.Text = _currentLocation.MaxWeight.ToString();
@@ -179,10 +183,8 @@ namespace WpfPresentation.Pages
             }
             catch (Exception ex)
             {
-
                 MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
             }
-
         }
 
         /// <summary>
@@ -190,9 +192,9 @@ namespace WpfPresentation.Pages
         /// Created: 2026-01-29
         /// Summary: Sends the form information to the manager to 
         /// Create a new storage location
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-01-29
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
+        /// What Was Changed: Added initial temperature log on create
         /// </summary>
         private void AddStorageLocation()
         {
@@ -212,8 +214,17 @@ namespace WpfPresentation.Pages
                     Active = true
                 };
 
-                if (0 != _locationManager.AddPerishableLocation(_currentLocation))
+                int newID = _locationManager.AddPerishableLocation(_currentLocation);
+
+                if (newID != 0)
                 {
+                    // Log the initial temperature if one was provided
+                    if (!txtInitialTemp.Text.IsNullOrEmpty())
+                    {
+                        double initialTemp = double.Parse(txtInitialTemp.Text);
+                        _locationManager.AddTemperatureLog(newID, _accessToken.UserID, initialTemp);
+                    }
+
                     MessageBox.Show("Your location was successfully added.");
                     NavigationService?.GoBack();
                 }
@@ -224,7 +235,6 @@ namespace WpfPresentation.Pages
             }
             catch (Exception ex)
             {
-
                 MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
             }
         }
@@ -269,7 +279,6 @@ namespace WpfPresentation.Pages
                 {
                     MessageBox.Show("Your storage location failed to updated.");
                 }
-
             }
             catch (Exception ex)
             {
@@ -289,8 +298,6 @@ namespace WpfPresentation.Pages
         private bool ValidateInput()
         {
             bool isValid = true;
-            decimal size = 0;
-            decimal maxWeight = 0;
 
             if (cmbPerishableType.SelectedIndex < 1)
             {
@@ -312,7 +319,7 @@ namespace WpfPresentation.Pages
             }
             else if (txtMaxWeight.Text.IsNullOrEmpty())
             {
-                txtMaxWeight.Focus();;
+                txtMaxWeight.Focus();
                 isValid = false;
                 MessageBox.Show("Please enter a max weight.");
             }
@@ -331,19 +338,16 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void BlockSpaceAndPaste(object sender, KeyEventArgs e)
         {
-            // Block space key input
             if (e.Key == Key.Space)
                 e.Handled = true;
 
-            // Block paste via Ctrl + V
             if (e.Key == Key.V && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
                 e.Handled = true;
 
-            // Block paste via Shift + Insert
             if (e.Key == Key.Insert && (Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift)
                 e.Handled = true;
         }
-        
+
         /// <summary>
         /// Creator: Camern Munn
         /// Created: 2026-01-29
@@ -357,37 +361,31 @@ namespace WpfPresentation.Pages
         {
             TextBox tb = sender as TextBox;
 
-            // Iterate through each typed character (covers pasted text as well)
             foreach (char c in e.Text)
             {
-                // Block any character that is not a digit or a decimal point
                 if (!char.IsDigit(c) && c != '.')
                 {
                     e.Handled = true;
                     break;
                 }
 
-                // Prevent entering more than one decimal point
                 if (c == '.' && tb.Text.Contains('.'))
                 {
                     e.Handled = true;
                     return;
                 }
 
-                // Prevent decimal point as the first character
                 if (c == '.' && tb.SelectionStart == 0)
                 {
                     e.Handled = true;
                     return;
                 }
 
-                // Limit to two digits after the decimal point
                 if (tb.Text.Contains('.'))
                 {
                     int indexOfDot = tb.Text.IndexOf('.');
                     int digitsAfterDot = tb.Text.Length - indexOfDot - 1;
 
-                    // If cursor is after the decimal and already has 2 digits, block input
                     if (tb.SelectionStart > indexOfDot && digitsAfterDot >= 2)
                     {
                         e.Handled = true;
@@ -395,11 +393,8 @@ namespace WpfPresentation.Pages
                     }
                 }
 
-                // Limit to 9 digits before the decimal point
-                // (Decimal itself is excluded from this count)
                 if (c != '.')
                 {
-                    // Case: No decimal present yet
                     if (!tb.Text.Contains('.'))
                     {
                         if (tb.Text.Length >= 7)
@@ -408,7 +403,6 @@ namespace WpfPresentation.Pages
                             return;
                         }
                     }
-                    // Case: Decimal exists, cursor is before the decimal
                     else
                     {
                         int indexOfDot = tb.Text.IndexOf('.');
@@ -436,10 +430,7 @@ namespace WpfPresentation.Pages
 
             if (tb != null)
             {
-                // Disable the default right-click context menu
                 tb.ContextMenu = null;
-
-                // Prevent further handling of the mouse event
                 e.Handled = true;
             }
         }
@@ -482,7 +473,6 @@ namespace WpfPresentation.Pages
                 if (conformationWindow == MessageBoxResult.Yes)
                 {
                     NavigationService?.GoBack();
-
                 }
             }
         }
@@ -497,7 +487,6 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
-            // Pop up window to confirm deactivation of the storage location
             MessageBoxResult conformationWindow = MessageBox.Show
             (
                 "Are you sure you want to deactivate this perishable storage location.",

@@ -215,7 +215,7 @@ namespace CommunityResourceWeb.Controllers
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = $"Could not deactivate sponsorr: {ex.Message}";
+                TempData["ErrorMessage"] = $"Could not deactivate sponsor: {ex.Message}";
             }
             return RedirectToAction(nameof(Index));
         }

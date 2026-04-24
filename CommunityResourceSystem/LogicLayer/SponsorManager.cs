@@ -41,25 +41,40 @@ namespace LogicLayer
         /// </summary>
         public void ActivateSponsor(string sponsorID)
         {
-            if (string.IsNullOrEmpty(sponsorID))
+            try
             {
-                throw new ArgumentNullException(nameof(sponsorID), "Sponsor ID cannot be null or empty");
-            }
-            var sponsor = _sponsorAccessor.SelectSponsorByID(sponsorID);
-            ///Credit for this if statement goes to Edward McKeown
-            if (sponsor.Active)
-            {
-                throw new InvalidOperationException($"Sponsor '{sponsor.Name}' (ID: {sponsorID}) is already active");
-            }
+                if (string.IsNullOrEmpty(sponsorID))
+                {
+                    throw new ArgumentNullException(nameof(sponsorID), "Sponsor ID cannot be null or empty");
+                }
+                var sponsor = _sponsorAccessor.SelectSponsorByID(sponsorID);
+                ///Credit for this if statement goes to Edward McKeown
+                if (sponsor.Active)
+                {
+                    throw new InvalidOperationException($"Sponsor '{sponsor.Name}' (ID: {sponsorID}) is already active");
+                }
 
-            int rowsAffected = _sponsorAccessor.ActivateSponsor(sponsorID);
-            if (rowsAffected == 0)
-            {
-                throw new InvalidOperationException($"Failed to activate sponsor '{sponsor.Name}' (ID: {sponsorID}). No records were updated.");
+                int rowsAffected = _sponsorAccessor.ActivateSponsor(sponsorID);
+                if (rowsAffected == 0)
+                {
+                    throw new InvalidOperationException($"Failed to activate sponsor '{sponsor.Name}' (ID: {sponsorID}). No records were updated.");
+                }
+                else if (rowsAffected > 1)
+                {
+                    throw new InvalidOperationException($"Failed to activate sponsor '{sponsor.Name}' (ID: {sponsorID}). Multiple records were updated.");
+                }
             }
-            else if (rowsAffected > 1)
+            catch (ArgumentNullException)
             {
-                throw new InvalidOperationException($"Failed to activate sponsor '{sponsor.Name}' (ID: {sponsorID}). Multiple records were updated.");
+                throw;
+            }
+            catch (InvalidOperationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Cannot activate sponsor.", ex);
             }
         }
 
@@ -73,18 +88,33 @@ namespace LogicLayer
         /// </summary>
         public Sponsor CreateSponsor(Sponsor sponsor)
         {
-            if (sponsor == null)
+            try
             {
-                throw new ArgumentNullException(nameof(sponsor), "Sponsor cannot be null");
-            }
+                if (sponsor == null)
+                {
+                    throw new ArgumentNullException(nameof(sponsor), "Sponsor cannot be null");
+                }
 
-            string sponsorID = _sponsorAccessor.InsertSponsor(sponsor);
-            if (string.IsNullOrEmpty(sponsorID))
+                string sponsorID = _sponsorAccessor.InsertSponsor(sponsor);
+                if (string.IsNullOrEmpty(sponsorID))
+                {
+                    throw new InvalidOperationException("Failed to create sponsor. Database insert cancelled.");
+                }
+
+                return _sponsorAccessor.SelectSponsorByID(sponsorID);
+            }
+            catch (ArgumentNullException)
             {
-                throw new InvalidOperationException("Failed to create sponsor. Database insert cancelled.");
+                throw;
             }
-
-            return _sponsorAccessor.SelectSponsorByID(sponsorID);
+            catch (InvalidOperationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Cannot create sponsor.", ex);
+            }
         }
 
         ///<summary>
@@ -97,25 +127,40 @@ namespace LogicLayer
         /// </summary>
         public void DeactivateSponsor(string sponsorID)
         {
-            if (string.IsNullOrEmpty(sponsorID))
+            try
             {
-                throw new ArgumentNullException(nameof(sponsorID), "Sponsor ID cannot be null or empty");
-            }
-            var sponsor = _sponsorAccessor.SelectSponsorByID(sponsorID);
-            ///Credit for this if statement goes to Edward McKeown
-            if (!sponsor.Active)
-            {
-                throw new InvalidOperationException($"Sponsor '{sponsor.Name}' (ID: {sponsorID}) is already deactivated");
-            }
+                if (string.IsNullOrEmpty(sponsorID))
+                {
+                    throw new ArgumentNullException(nameof(sponsorID), "Sponsor ID cannot be null or empty");
+                }
+                var sponsor = _sponsorAccessor.SelectSponsorByID(sponsorID);
+                ///Credit for this if statement goes to Edward McKeown
+                if (!sponsor.Active)
+                {
+                    throw new InvalidOperationException($"Sponsor '{sponsor.Name}' (ID: {sponsorID}) is already deactivated");
+                }
 
-            int rowsAffected = _sponsorAccessor.DeactivateSponsor(sponsorID);
-            if (rowsAffected == 0)
-            {
-                throw new InvalidOperationException($"Failed to deactivate sponsor '{sponsor.Name}' (ID: {sponsorID}). No records were updated.");
+                int rowsAffected = _sponsorAccessor.DeactivateSponsor(sponsorID);
+                if (rowsAffected == 0)
+                {
+                    throw new InvalidOperationException($"Failed to deactivate sponsor '{sponsor.Name}' (ID: {sponsorID}). No records were updated.");
+                }
+                else if (rowsAffected > 1)
+                {
+                    throw new InvalidOperationException($"Failed to deactivate sponsor '{sponsor.Name}' (ID: {sponsorID}). Multiple records were updated.");
+                }
             }
-            else if (rowsAffected > 1)
+            catch (ArgumentNullException)
             {
-                throw new InvalidOperationException($"Failed to deactivate sponsor '{sponsor.Name}' (ID: {sponsorID}). Multiple records were updated.");
+                throw;
+            }
+            catch (InvalidOperationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Cannot deactivate sponsor.", ex);
             }
         }
 
@@ -181,33 +226,52 @@ namespace LogicLayer
         /// </summary>
         public bool UpdateSponsor(Sponsor oldSponsor, Sponsor newSponsor)
         {
-            if (oldSponsor == null)
+            try
             {
-                throw new ArgumentNullException(nameof(oldSponsor),
-                    "Original provider object cannot be null");
-            }
+                if (oldSponsor == null)
+                {
+                    throw new ArgumentNullException(nameof(oldSponsor),
+                        "Original provider object cannot be null");
+                }
 
-            if (newSponsor == null)
-            {
-                throw new ArgumentNullException(nameof(newSponsor),
-                    "Updated provider object cannot be null");
-            }
+                if (newSponsor == null)
+                {
+                    throw new ArgumentNullException(nameof(newSponsor),
+                        "Updated provider object cannot be null");
+                }
 
-            if (oldSponsor.SponsorID != newSponsor.SponsorID)
-            {
-                throw new ArgumentException("Sponor IDs do not match.");
-            }
+                if (oldSponsor.SponsorID != newSponsor.SponsorID)
+                {
+                    throw new ArgumentException("Sponor IDs do not match.");
+                }
 
-            int rowsAffected = _sponsorAccessor.UpdateSponsor(oldSponsor, newSponsor);
-            if (rowsAffected == 0)
-            {
-                throw new InvalidOperationException("No records were updated. Update failed.");
+                int rowsAffected = _sponsorAccessor.UpdateSponsor(oldSponsor, newSponsor);
+                if (rowsAffected == 0)
+                {
+                    throw new InvalidOperationException("No records were updated. Update failed.");
+                }
+                else if (rowsAffected > 1)
+                {
+                    throw new InvalidOperationException("Multiple records were updated. Update failed.");
+                }
+                return true;
             }
-            else if (rowsAffected > 1)
+            catch (ArgumentNullException)
             {
-                throw new InvalidOperationException("Multiple records were updated. Update failed.");
+                throw;
             }
-            return true;
+            catch (ArgumentException)
+            {
+                throw;
+            }
+            catch (InvalidOperationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Cannot update sponsor.", ex);
+            }
         }
     }
 }

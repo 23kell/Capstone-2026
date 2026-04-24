@@ -359,6 +359,30 @@ namespace LogicLayer
         }
 
         /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns active Open requests the given volunteer has not yet responded to.
+        ///          Delegates to SelectOpenRequestsForVolunteer in the data access layer.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<Request> GetOpenRequestsForVolunteer(int volunteerID)
+        {
+            if (volunteerID <= 0)
+                throw new ArgumentException("Volunteer ID must be greater than zero.");
+
+            try
+            {
+                return _requestAccessor.SelectOpenRequestsForVolunteer(volunteerID);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to retrieve open requests for volunteer.", ex);
+            }
+        }
+
+        /// <summary>
         /// Creator: Lawson Brandenburg
         /// Created: 04/12/2026
         /// Summary: Retrieves all active requests and turns them into RequestVMs.

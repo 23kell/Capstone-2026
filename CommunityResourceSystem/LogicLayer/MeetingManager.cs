@@ -234,20 +234,24 @@ namespace LogicLayer
         /// Created: 02/19/2026
         /// Summary: Sorts meetings by type and then by name alphabetically
         /// Last Updated By: Cooper Wilson
-        /// Last Updated: 02/19/2026
-        /// What Was Changed: Initial Creation
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Added functionality if meetingType is All
         /// </summary>
         public List<Meeting> SortMeetingsByTypeThenNameAToZ(List<Meeting> meetings, string meetingType)
         {
             List<Meeting> sortedMeetings = new List<Meeting>();
             try
             {
-                if (GetAllMeetingTypes().Contains(meetingType))
+                if (meetingType.Equals("All"))
+                {
+                    sortedMeetings = meetings;
+                }
+                else if(GetAllMeetingTypes().Contains(meetingType))
                 {
                     sortedMeetings = meetings
-                        .OrderBy(meeting => meeting.MeetingName)
-                        .Where(meeting => meeting.MeetingType.Equals(meetingType))
-                        .ToList();
+                      .OrderBy(meeting => meeting.MeetingName)
+                      .Where(meeting => meeting.MeetingType.Equals(meetingType))
+                      .ToList();
                 }
             }
             catch (Exception ex)

@@ -504,6 +504,70 @@ namespace DataAccessLayer
         }
 
         /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns all active Open requests the given volunteer has not yet responded to.
+        ///          Calls sp_select_open_requests_for_volunteer. Accepted requests are excluded
+        ///          by RequestStatus; declined requests are excluded by NOT EXISTS on
+        ///          VolunteerRequestResponse inside the stored procedure.
+        /// </summary>
+        /// <param name="volunteerID">The volunteer whose prior responses drive the exclusion</param>
+        /// <returns>List of actionable open requests for that volunteer</returns>
+        /// <exception cref="ApplicationException">Thrown when the database operation fails</exception>
+        public List<Request> SelectOpenRequestsForVolunteer(int volunteerID)
+        {
+            List<Request> requests = new List<Request>();
+
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_select_open_requests_for_volunteer", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add("@VolunteerID", SqlDbType.Int).Value = volunteerID;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        requests.Add(new Request()
+                        {
+                            RequestID           = reader.GetInt32(0),
+                            UserID              = reader.GetString(1),
+                            VolunteerID         = reader.GetInt32(2),
+                            RequestTypeID       = reader.GetString(3),
+                            RequestDescription  = reader.GetString(4),
+                            StartDateTime       = reader.GetDateTime(5),
+                            StartAddress        = reader.GetString(6),
+                            EndDateTime         = reader.GetDateTime(7),
+                            EndAddress          = reader.GetString(8),
+                            Active              = reader.GetBoolean(9),
+                            DateCreated         = reader.GetDateTime(10),
+                            DateModified        = reader.IsDBNull(11) ? (DateTime?)null : reader.GetDateTime(11),
+                            DateCancelled       = reader.IsDBNull(12) ? (DateTime?)null : reader.GetDateTime(12),
+                            CreatedBy           = reader.GetInt32(13),
+                            ModifiedBy          = reader.IsDBNull(14) ? (int?)null : reader.GetInt32(14),
+                            CancellationReason  = reader.IsDBNull(15) ? null : reader.GetString(15),
+                            RequestStatus       = reader.GetString(16)
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error retrieving open requests for volunteer.", ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return requests;
+        }
+
+        /// <summary>
         /// Creator: Lawson Brandenburg
         /// Created: 04/12/2026
         /// Summary: Gets a list of active Requests and puts them in as RequestVMs for use in views.

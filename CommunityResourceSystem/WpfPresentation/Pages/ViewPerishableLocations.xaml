@@ -54,8 +54,9 @@
                         </Grid.RowDefinitions>
 
                         <!--Data Grid for Storage Locations-->
+                        <Button x:Name="btnAddTempLog" Grid.RowSpan="5" Grid.ColumnSpan="5" Width="80" Height="20" Margin="670 0 0 320" Click="btnAddTempLog_Click"  >Log Temp</Button>
                         <DataGrid x:Name="datStorageLocations" Grid.Column="1" Grid.Row="1" Margin="20" SelectionMode="Single" IsReadOnly="True"
-                                AutoGenerateColumns="False" HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False">
+                                AutoGenerateColumns="False" HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False" MouseDoubleClick="datStorageLocations_MouseDoubleClick">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Storage Location Type" Width="130" Binding="{Binding PerishableLocationTypeID}"/>
                                 <DataGridTextColumn Header="Perishable Name" Width="130" Binding="{Binding PerishableItemTypeID}"/>

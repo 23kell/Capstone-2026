@@ -63,5 +63,27 @@ namespace LogicLayerInterfaces
         /// What Was Changed: Inital Creation
         /// </summary>
         public bool EditPerishableBatch(PerishableBatch perishableBatch);
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Deactivates a perishable batch by id.
+        ///          Returns the number of rows affected.
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public bool DeactivatePerishableBatch(int perishableBatchID);
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Reactivates a perishable batch by id.
+        ///          Returns the number of rows affected.
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public bool ReactivatePerishableBatch(int perishableBatchID);
     }
 }

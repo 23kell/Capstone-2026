@@ -55,7 +55,7 @@
                         
                         <!--Data Grid for Storage Locations-->
                         <DataGrid x:Name="datStorageLocations" Grid.Column="1" Grid.Row="1" Margin="20" SelectionMode="Single" IsReadOnly="True"
-                                    AutoGenerateColumns="False" HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False">
+                                    AutoGenerateColumns="False" HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False" MouseDoubleClick="datStorageLocations_MouseDoubleClick">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Storage Location Type" Width="150" Binding="{Binding ItemLocationTypeID}"/>
                                 <DataGridTextColumn Header="Item Name" Width="160" Binding="{Binding ItemID}"/>

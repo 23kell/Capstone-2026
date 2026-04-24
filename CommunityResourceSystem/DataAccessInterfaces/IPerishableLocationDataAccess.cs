@@ -105,5 +105,17 @@ namespace DataAccessInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         public int ReactivatePerishableLocation(int perishableLocationID);
+
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 2026-04-23
+        /// Summary: Inserts a new temperature log entry for the
+        ///          PerishableLocation with a matching ID
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        int InsertTemperatureLog(int perishableLocationID, string userID, double temperature);
     }
+
 }

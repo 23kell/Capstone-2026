@@ -61,5 +61,27 @@ namespace DataAccessInterfaces
         /// What Was Changed: Inital Creation
         /// </summary>
         public int UpdatePerishableBatch(PerishableBatch perishableBatch);
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Deactivates the PerishableBatch at the id.
+        ///          Returns number of rows affected.
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int DeactivatePerishableBatch(int perishableBatchID);
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Reactivates the PerishableBatch at the id.
+        ///          Returns number of rows affected.
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int ReactivatePerishableBatch(int perishableBatchID);
     }
 }

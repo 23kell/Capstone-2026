@@ -209,6 +209,9 @@
                 <MenuItem x:Name="mnuDonationOffers"          Header="Browse Donation Offers"   Click="mnuDonationOffers_Click"/>
                 <MenuItem x:Name="mnuScheduleDropOff"         Header="Schedule Drop-off"        Click="mnuScheduleDropOff_Click"/>
                 <MenuItem x:Name="mnuViewDropOffAppointments" Header="My Drop-off Appointments" Click="mnuViewDropOffAppointments_Click"/>
+                <Separator/>
+                <!-- Mouftaou Orou Dramani — My Appointments (SR-UC-22, SR-UC-23) -->
+                <MenuItem x:Name="mnuMyAppointments" Header="My Appointments" Click="mnuMyAppointments_Click"/>
             </MenuItem>
 
             <!-- Volunteer: Volunteer / Manager / Admin -->
@@ -228,6 +231,12 @@
                 <!-- VolunteerCoordinator / Manager / Admin -->
                 <MenuItem x:Name="mnuCreateCoordinatorGroup" Header="Create Coordinator Group" Click="mnuCreateCoordinatorGroup_Click"/>
                 <MenuItem x:Name="mnuEditCoordinatorGroup"   Header="Edit Coordinator Group"   Click="mnuEditCoordinatorGroup_Click"/>
+                <Separator/>
+                <!-- Mouftaou Orou Dramani — Volunteer Sign-Up, Request Decisions, Tasks, Task Preferences -->
+                <MenuItem x:Name="mnuVolunteerSignUp"            Header="Sign Up to Volunteer"          Click="mnuVolunteerSignUp_Click"/>
+                <MenuItem x:Name="mnuVolunteerRequestDecisions"  Header="Volunteer Request Decisions"   Click="mnuVolunteerRequestDecisions_Click"/>
+                <MenuItem x:Name="mnuVolunteerTasks"             Header="View Volunteer Tasks"          Click="mnuVolunteerTasks_Click"/>
+                <MenuItem x:Name="mnuTaskPreferences"            Header="My Task Preferences"           Click="mnuTaskPreferences_Click"/>
             </MenuItem>
 
             <!-- Provider: ServiceProvider / Manager / Admin -->
@@ -301,6 +310,9 @@
                 <MenuItem x:Name="mnuProviderApplyList"      Header="Provider Applications"    Click="mnuProviderApplications_Click"/>
                 <MenuItem x:Name="mnuSupportTickets"         Header="Support Tickets"          Click="mnuSupportTickets_Click"/>
                 <MenuItem x:Name="mnuUserWarningHistory"     Header="User Warning History"     Click="mnuUserWarningHistory_Click"/>
+                <Separator/>
+                <!-- Mouftaou Orou Dramani — Admin Reset User Password (04/23/2026) -->
+                <MenuItem x:Name="mnuAdminResetPassword"     Header="Reset User Password"      Click="mnuAdminResetPassword_Click"/>
             </MenuItem>
 
             <MenuItem x:Name="mnuHelp" Header="Help">

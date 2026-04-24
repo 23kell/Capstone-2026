@@ -6,29 +6,9 @@
                     footer, and shared CSS/JS references. All styles live in
                     wwwroot/css/site.css. All tag helpers use asp-controller /
                     asp-action (MVC routing) — no asp-page references.
-    Last Updated By: Edward McKeown
-    Last Updated:    04/19/2026
-    What Was Changed: Merge — reconciled our cleaned layout (utility-class
-                      replacements for inline styles, Sign Up + Log In pair,
-                      Request Donations link, CoordinatorGroup link,
-                      Become a Provider link, Provider Applications /
-                      Support Tickets / Warning History Admin links,
-                      Account Recovery footer link, asp-antiforgery="true"
-                      logout form) with new repo additions that landed
-                      since 04/17: the bell-icon Notifications dropdown
-                      with fetchNotifications()/loadNotificationBadge()
-                      script, the user-menu Manage Shipping Addresses
-                      item, live Donations / Drop-off Appointments /
-                      Donation Offers / Where to Donate / Section Users
-                      links in Community, Check In Donation in Staff,
-                      Perishable Batches in Dev Access, and a new
-                      Management section (Admin | Manager | Receiving
-                      Clerk) with Donation Approval / Review Offers /
-                      Manage WasteLogs. Also fixed the repo's mismatched
-                      Razor braces around the Management section (it had
-                      an extra '}' and a </nav> inside an @if, which
-                      would break compilation). Kept utility classes
-                      over inline styles throughout.
+    Last Updated By: Cooper Wilson
+    Last Updated:    04/24/2026
+    What Was Changed: Changed Request Donation to view list of donation requests the user has made
 *@
 <!DOCTYPE html>
 <html lang="en">
@@ -287,6 +267,24 @@
                 <i class="bi bi-calendar2-check"></i> Appointments
             </a>
 
+            @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Banned"))
+            {
+                <a asp-controller="ScheduleAppointment" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ScheduleAppointment" ? "active" : "")">
+                    <i class="bi bi-calendar-plus"></i> Schedule Appointment
+                </a>
+
+                <a asp-controller="MyAppointments" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "MyAppointments" ? "active" : "")">
+                    <i class="bi bi-calendar-check"></i> My Appointments
+                </a>
+
+                <a asp-controller="MyRequests" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "MyRequests" ? "active" : "")">
+                    <i class="bi bi-clipboard2-check"></i> My Requests
+                </a>
+            }
+
             <a asp-controller="WalkIn" asp-action="Index"
             class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WalkIn" ? "active" : "")">
                 <i class="bi bi-person-walking"></i> Walk-In Services
@@ -360,16 +358,29 @@
             @* UC-GRP-39 — Create a Donation Request (authenticated users only) *@
             @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Banned"))
             {
-                <a asp-controller="DonationRequest" asp-action="Create"
+                <a asp-controller="DonationRequest" asp-action="Index"
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "DonationRequest" ? "active" : "")">
                     <i class="bi bi-box-seam"></i> Request Donations
                 </a>
             }
 
-            <span class="sidebar-link sidebar-link-soon">
-                <i class="bi bi-hand-thumbs-up"></i> Volunteering
-                <span class="soon-badge">Coming Soon</span>
-            </span>
+            @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Banned"))
+            {
+                <a asp-controller="VolunteerTasks" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "VolunteerTasks" ? "active" : "")">
+                    <i class="bi bi-hand-thumbs-up"></i> Volunteer Tasks
+                </a>
+
+                <a asp-controller="VolunteerSignUp" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "VolunteerSignUp" ? "active" : "")">
+                    <i class="bi bi-person-check"></i> Volunteer Sign-Up
+                </a>
+
+                <a asp-controller="TaskPreference" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "TaskPreference" ? "active" : "")">
+                    <i class="bi bi-sliders"></i> Task Preferences
+                </a>
+            }
 
             @* CRS-VT-74 / CRS-VT-75 — Coordinator Group (VolunteerCoordinator or Admin only) *@
             @if (User.IsInRole("VolunteerCoordinator") || User.IsInRole("Admin"))
@@ -436,6 +447,14 @@
                 class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ResourceUpdates" ? "active" : "")">
                     <i class="bi bi-newspaper"></i> Resource Updates
                 </a>
+
+                @if (User.IsInRole("VolunteerCoordinator") || User.IsInRole("Admin") || User.IsInRole("Manager"))
+                {
+                    <a asp-controller="VolunteerRequestDecision" asp-action="Index"
+                       class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "VolunteerRequestDecision" ? "active" : "")">
+                        <i class="bi bi-clipboard2-pulse"></i> Volunteer Request Decisions
+                    </a>
+                }
 
                 @* CRS-SP-81 — Apply to become a Service Provider *@
                 <a asp-controller="ProviderApplication" asp-action="Apply"
@@ -560,6 +579,11 @@
                 <a asp-controller="SupportTicket" asp-action="UserLookup"
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "WarningHistory" ? "active" : "")">
                     <i class="bi bi-shield-exclamation"></i> Warning History
+                </a>
+
+                <a asp-controller="Admin" asp-action="ResetPassword"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ResetPassword" ? "active" : "")">
+                    <i class="bi bi-key"></i> Reset User Password
                 </a>
 
             }

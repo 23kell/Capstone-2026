@@ -590,4 +590,49 @@ public class PerishableLocationManagerTests
         // assert
         // do nothing
     }
+    /// <summary>
+    /// Creator: Camren Munn
+    /// Created: 04/24/2026
+    /// Summary: Tests that a valid temperature log returns true
+    /// Last Updated By: Camren Munn
+    /// Last Updated 04/24/2026
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void AddTemperatureLog_ValidInput_ReturnsTrue()
+    {
+        bool result = _perishableLocationManager.AddTemperatureLog(10000, "testUser", 36.5);
+        Assert.IsTrue(result);
+    }
+
+    /// <summary>
+    /// Creator: Camren Munn
+    /// Created: 04/24/2026
+    /// Summary: Tests that a zero PerishableLocationID returns false
+    /// Last Updated By: Camren Munn
+    /// Last Updated 04/24/2026
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void AddTemperatureLog_InvalidLocationID_ReturnsFalse()
+    {
+        bool result = _perishableLocationManager.AddTemperatureLog(0, "testUser", 36.5);
+        Assert.IsFalse(result);
+    }
+
+    /// <summary>
+    /// Creator: Camren Munn
+    /// Created: 04/24/2026
+    /// Summary: Tests that a null or empty userID returns false
+    /// Last Updated By: Camren Munn
+    /// Last Updated 04/24/2026
+    /// What Was Changed: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void AddTemperatureLog_InvalidUserID_ReturnsFalse()
+    {
+        bool result = _perishableLocationManager.AddTemperatureLog(10000, "", 36.5);
+        Assert.IsFalse(result);
+    }
 }
+
