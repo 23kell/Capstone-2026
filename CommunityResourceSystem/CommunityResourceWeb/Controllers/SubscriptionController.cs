@@ -69,7 +69,7 @@ namespace CommunityResourceWeb.Controllers
 
                 vm.MySubscriptions = _subscriptionManager
                     .GetSubscriptionsByUser(userID)
-                    .Select(s => s.Addressees)
+                    .Select(s => s.GroupName)
                     .ToList();
 
                 var subscribedSet = vm.MySubscriptions.ToHashSet();

@@ -1,0 +1,125 @@
+@*
+    Creator:        Edward McKeown
+    Created:        04/19/2026
+    Summary:        Announcement list page (CRS-SP-63). Shows currently-
+                    active announcements by default with a toggle for the
+                    full archive. Admin / Manager / ServiceProvider see a
+                    "Post New Announcement" button; other users do not.
+                    Path: Views/Pages/Announcements/Index.cshtml
+    Last Updated By: Edward McKeown
+    Last Updated:   04/19/2026
+    What Was Changed: Initial Creation.
+*@
+@model CommunityResourceWeb.Models.AnnouncementIndexViewModel
+
+@{
+    ViewData["Title"] = "Announcements";
+    ViewData["ActivePage"] = "Announcements";
+
+    bool canPost = User.IsInRole("Admin")
+                || User.IsInRole("Manager")
+                || User.IsInRole("ServiceProvider");
+}
+
+<div class="crs-page-header d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+        <h1 class="crs-page-title">
+            <i class="bi bi-megaphone me-2" style="color: var(--crs-primary);"></i>
+            Announcements
+        </h1>
+        <p class="crs-page-subtitle">
+            Community news and important notices from the CRS network.
+        </p>
+    </div>
+
+    @if (canPost)
+    {
+        <a asp-controller="Announcement" asp-action="Create"
+           class="btn btn-crs-primary">
+            <i class="bi bi-plus-circle me-1"></i> Post New Announcement
+        </a>
+    }
+</div>
+
+@* Active-only toggle — GET round-trip keeps the controller authoritative *@
+<form asp-controller="Announcement" asp-action="Index" method="get"
+      class="mb-3">
+    @* Marker field so the controller knows the form was submitted.
+       Without this, we can't tell a first-page-load from an unchecked-submit. *@
+    <input type="hidden" name="submitted" value="1" />
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox"
+               role="switch"
+               id="activeOnlyToggle"
+               name="activeOnly"
+               value="true"
+               @(Model.ActiveOnly ? "checked" : "")
+               onchange="this.form.submit();" />
+        <label class="form-check-label" for="activeOnlyToggle">
+            Show only currently-displayed announcements
+        </label>
+    </div>
+</form>
+
+@if (!Model.HasAny)
+{
+    <div class="content-card text-center py-5">
+        <i class="bi bi-megaphone"
+           style="font-size:3rem; color: var(--crs-primary); opacity:.5;"></i>
+        <h2 class="h5 mt-3">
+            @(Model.ActiveOnly
+                    ? "No announcements are currently being displayed."
+                    : "No announcements have been posted yet.")
+    </h2>
+    @if (Model.ActiveOnly)
+        {
+            <p class="text-muted mb-0">
+                Uncheck the toggle above to see archived or future-dated announcements.
+            </p>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted small mb-2">
+        Showing @Model.Announcements.Count
+        @(Model.ActiveOnly ? "currently-active" : "total")
+        announcement@(Model.Announcements.Count == 1 ? "" : "s").
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Importance</th>
+                    <th>Location</th>
+                    <th>Begin</th>
+                    <th>End</th>
+                    <th class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Announcements)
+                {
+                    <tr>
+                        <td class="fw-semibold">@row.AnnouncementTitle</td>
+                        <td>@row.AnnouncementType</td>
+                        <td><span class="@row.ImportanceBadgeClass">@row.Importance</span></td>
+                        <td>@row.Location</td>
+                        <td class="small">@row.BeginDisplay</td>
+                        <td class="small">@row.EndDisplay</td>
+                        <td class="text-end">
+                            <a asp-controller="Announcement" asp-action="Details"
+                               asp-route-id="@row.AnnouncementID"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye me-1"></i> View
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

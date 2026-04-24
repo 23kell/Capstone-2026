@@ -29,7 +29,7 @@ namespace DataAccessLayer
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
-        public int InsertAnnouncement(string announcementTitle, string announcementDetails,string announcementType, string importance, string location, DateTime? beginDisplayAt, DateTime? endDisplayAt, DateTime? importantDateTime, string addressees)
+        public int InsertAnnouncement(string announcementTitle, string announcementDetails, string announcementType, string importance, string location, DateTime? beginDisplayAt, DateTime? endDisplayAt, DateTime? importantDateTime, string groupName)
         {
             int rows = 0;
 
@@ -54,7 +54,7 @@ namespace DataAccessLayer
             cmd.Parameters.Add("@BeginDisplayAt", System.Data.SqlDbType.DateTime).IsNullable = true;
             cmd.Parameters.Add("@EndDisplayAt", System.Data.SqlDbType.DateTime).IsNullable = true;
             cmd.Parameters.Add("@ImportantDateTime", System.Data.SqlDbType.DateTime).IsNullable = true;
-            cmd.Parameters.Add("@Addressees", System.Data.SqlDbType.NVarChar);
+            cmd.Parameters.Add("@GroupName", System.Data.SqlDbType.NVarChar);
 
             // parameter values
             cmd.Parameters["@AnnouncementTitle"].Value = announcementTitle;
@@ -65,7 +65,7 @@ namespace DataAccessLayer
             cmd.Parameters["@BeginDisplayAt"].Value = beginDisplayAt ?? (object)DBNull.Value; ;
             cmd.Parameters["@EndDisplayAt"].Value = endDisplayAt ?? (object)DBNull.Value; ;
             cmd.Parameters["@ImportantDateTime"].Value = importantDateTime ?? (object)DBNull.Value; ;
-            cmd.Parameters["@Addressees"].Value = addressees;
+            cmd.Parameters["@GroupName"].Value = groupName;
 
             // we need to open a connection, execute the command
             // and capture the results in a try block
@@ -111,7 +111,7 @@ namespace DataAccessLayer
                 DateTime? beginDisplayAt,
                 DateTime? endDisplayAt,
                 DateTime? importantDateTime,
-                string addressees,
+                string groupName,
 
                 string newAnnouncementTitle,
                 string newAnnouncementDetails,
@@ -121,7 +121,7 @@ namespace DataAccessLayer
                 DateTime? newBeginDisplayAt,
                 DateTime? newEndDisplayAt,
                 DateTime? newImportantDateTime,
-                string newAddressees
+                string newGroupName
             )
         {
             int rows = 0;
@@ -149,7 +149,7 @@ namespace DataAccessLayer
             cmd.Parameters.Add("@BeginDisplayAt", System.Data.SqlDbType.DateTime).IsNullable = true;
             cmd.Parameters.Add("@EndDisplayAt", System.Data.SqlDbType.DateTime).IsNullable = true;
             cmd.Parameters.Add("@ImportantDateTime", System.Data.SqlDbType.DateTime).IsNullable = true;
-            cmd.Parameters.Add("@Addressees", System.Data.SqlDbType.NVarChar);
+            cmd.Parameters.Add("@GroupName", System.Data.SqlDbType.NVarChar);
 
             cmd.Parameters.Add("@NewAnnouncementTitle", System.Data.SqlDbType.NVarChar);
             cmd.Parameters.Add("@NewAnnouncementDetails", System.Data.SqlDbType.Text);
@@ -159,7 +159,7 @@ namespace DataAccessLayer
             cmd.Parameters.Add("@NewBeginDisplayAt", System.Data.SqlDbType.DateTime).IsNullable = true;
             cmd.Parameters.Add("@NewEndDisplayAt", System.Data.SqlDbType.DateTime).IsNullable = true;
             cmd.Parameters.Add("@NewImportantDateTime", System.Data.SqlDbType.DateTime).IsNullable = true;
-            cmd.Parameters.Add("@NewAddressees", System.Data.SqlDbType.NVarChar);
+            cmd.Parameters.Add("@NewGroupName", System.Data.SqlDbType.NVarChar);
 
             // parameter values
             cmd.Parameters["@AnnouncementID"].Value = announcementID;
@@ -173,7 +173,7 @@ namespace DataAccessLayer
             cmd.Parameters["@BeginDisplayAt"].Value = beginDisplayAt ?? (object)DBNull.Value;
             cmd.Parameters["@EndDisplayAt"].Value = endDisplayAt ?? (object)DBNull.Value;
             cmd.Parameters["@ImportantDateTime"].Value = importantDateTime ?? (object)DBNull.Value;
-            cmd.Parameters["@Addressees"].Value = addressees;
+            cmd.Parameters["@GroupName"].Value = groupName;
 
             // New Announcement values
             cmd.Parameters["@NewAnnouncementTitle"].Value = newAnnouncementTitle;
@@ -184,7 +184,7 @@ namespace DataAccessLayer
             cmd.Parameters["@NewBeginDisplayAt"].Value = newBeginDisplayAt ?? (object)DBNull.Value;
             cmd.Parameters["@NewEndDisplayAt"].Value = newEndDisplayAt ?? (object)DBNull.Value;
             cmd.Parameters["@NewImportantDateTime"].Value = newImportantDateTime ?? (object)DBNull.Value;
-            cmd.Parameters["@NewAddressees"].Value = newAddressees;
+            cmd.Parameters["@NewGroupName"].Value = newGroupName;
 
             // we need to open a connection, execute the command
             // and capture the results in a try block
@@ -265,10 +265,10 @@ namespace DataAccessLayer
                         AnnouncementType = reader.GetString(3),
                         Importance = reader.GetString(4),
                         Location = reader.GetString(5),
-                        BeginDisplayAt = reader.GetDateTime(6),
-                        EndDisplayAt = reader.GetDateTime(7),
-                        ImportantDateTime = reader.GetDateTime(8),
-                        Addressees = reader.GetString(9),
+                        BeginDisplayAt = reader.IsDBNull(6) ? (DateTime?)null : reader.GetDateTime(6),
+                        EndDisplayAt = reader.IsDBNull(7) ? (DateTime?)null : reader.GetDateTime(7),
+                        ImportantDateTime = reader.IsDBNull(8) ? (DateTime?)null : reader.GetDateTime(8),
+                        GroupName = reader.IsDBNull(9) ? string.Empty : reader.GetString(9),
                     };
                 }
             }
@@ -282,6 +282,80 @@ namespace DataAccessLayer
             }
 
             return announcement;
+        }
+
+        /// <summary>
+        /// Creator:            Edward McKeown
+        /// Created:            04/19/2026
+        /// Summary:            Selects announcements ordered most recent first.
+        ///                     When activeOnly is true, the stored procedure
+        ///                     filters by BeginDisplayAt <= GETDATE() and
+        ///                     EndDisplayAt >= GETDATE() (with NULL-safe handling).
+        ///                     Calls: sp_select_announcements.
+        ///                     Uses the same positional reader mapping as
+        ///                     SelectAnnouncementByID for column consistency.
+        ///                     CRS-SP-63 — View announcement list
+        ///                     CRS-SP-64 — Sidebar recent announcements.
+        /// Last Updated By:    Edward McKeown
+        /// Last Updated:       04/19/2026
+        /// What Was Changed:   Initial Creation.
+        /// </summary>
+        public List<Announcement> SelectAnnouncements(bool activeOnly)
+        {
+            var announcements = new List<Announcement>();
+
+            var conn = DBConnection.GetConnection();
+            var cmdText = "sp_select_announcements";
+            var cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@ActiveOnly", System.Data.SqlDbType.Bit);
+            cmd.Parameters["@ActiveOnly"].Value = activeOnly ? 1 : 0;
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    // Positional mapping matches sp_select_announcement_by_id
+                    // and Robert's existing SelectAnnouncementByID reader code.
+                    // Column 9 is GroupName (formerly Addressees).
+                    var announcement = new Announcement
+                    {
+                        AnnouncementID = reader.GetString(0),
+                        AnnouncementTitle = reader.GetString(1),
+                        AnnouncementDetails = reader.GetString(2),
+                        AnnouncementType = reader.GetString(3),
+                        Importance = reader.GetString(4),
+                        Location = reader.GetString(5),
+                        BeginDisplayAt = reader.IsDBNull(6)
+                                                ? (DateTime?)null
+                                                : reader.GetDateTime(6),
+                        EndDisplayAt = reader.IsDBNull(7)
+                                                ? (DateTime?)null
+                                                : reader.GetDateTime(7),
+                        ImportantDateTime = reader.IsDBNull(8)
+                                                ? (DateTime?)null
+                                                : reader.GetDateTime(8),
+                        GroupName = reader.IsDBNull(9)
+                                                ? string.Empty
+                                                : reader.GetString(9)
+                    };
+                    announcements.Add(announcement);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return announcements;
         }
 
 

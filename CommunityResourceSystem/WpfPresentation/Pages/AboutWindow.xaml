@@ -475,22 +475,25 @@
                                                FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
-							
+
                             <!-- Yahya Halim -->
-                            <Border Margin="10" Padding="10" Background="White" 
-                                    BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
+                            <Border Margin="10" Padding="10" Background="#FFFFFF" 
+                                 BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="8" Width="160">
                                 <StackPanel HorizontalAlignment="Center">
                                     <Border Width="100" Height="100" CornerRadius="50" 
                                             BorderBrush="#CCCCCC" BorderThickness="2" 
                                             Background="#E0E0E0" Margin="0,0,0,8">
-                                        <TextBlock Text="YH" FontSize="28" FontWeight="Bold" 
-                                                   Foreground="#888888" 
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border.Clip>
+                                            <EllipseGeometry Center="55,55" RadiusX="52" RadiusY="52"/>
+                                        </Border.Clip>
+                                        <Image Source="/Images/headshots/yahya_halim_headshot.png" 
+                                           Width="110" Stretch="UniformToFill"
+                                           Canvas.Top="-15"/>
                                     </Border>
                                     <TextBlock Text="Yahya Halim" FontWeight="Bold" 
-                                               HorizontalAlignment="Center" FontSize="13"/>
+                                        HorizontalAlignment="Center" FontSize="13"/>
                                     <TextBlock Text="Developer" Foreground="#666666" 
-                                               FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                        FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
                         </WrapPanel>
@@ -510,9 +513,12 @@
                                     <Border Width="110" Height="110" CornerRadius="55" 
                                             BorderBrush="#4A90A4" BorderThickness="3" 
                                             Background="#E0E0E0" Margin="0,0,0,10">
-                                        <TextBlock Text="CB" FontSize="30" FontWeight="Bold" 
-                                                   Foreground="#4A90A4" 
-                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border.Clip>
+                                            <EllipseGeometry Center="55,55" RadiusX="52" RadiusY="52"/>
+                                        </Border.Clip>
+                                        <Image Source="/Images/headshots/CameronBredberg_headshot.jpg" 
+                                           Width="110" Stretch="UniformToFill"
+                                           Canvas.Top="-15"/>
                                     </Border>
                                     <TextBlock Text="Cameron Bredberg" FontWeight="Bold" 
                                                Foreground="White" HorizontalAlignment="Center" FontSize="14"/>

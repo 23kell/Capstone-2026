@@ -156,10 +156,10 @@
                         @if (!User.IsInRole("Banned"))
                         {
                             <li>
-                                <span class="dropdown-item text-muted d-flex align-items-center justify-content-between">
-                                    <span><i class="bi bi-person me-2"></i>My Profile</span>
-                                    <span class="badge bg-secondary ms-2" style="font-size:0.65rem;">Coming Soon</span>
-                                </span>
+                                <a class="dropdown-item"
+                                   asp-controller="Account" asp-action="Profile">
+                                   <i class="bi bi-person me-2"></i>My Profile
+                                </a>
                             </li>
                             <li>
                                 <a class="dropdown-item"
@@ -261,10 +261,10 @@
                 <i class="bi bi-bell"></i> Notice Preferences
             </a>
 
-            <span class="sidebar-link sidebar-link-soon">
+            <a asp-controller="Announcement" asp-action="Index"
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Announcements" ? "active" : "")">
                 <i class="bi bi-megaphone"></i> Announcements
-                <span class="soon-badge">Coming Soon</span>
-            </span>
+            </a>
 
             <a asp-controller="Event" asp-action="Index"
             class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Events" ? "active" : "")">
@@ -612,7 +612,8 @@
             <span>
                 <a asp-controller="Home" asp-action="About">About</a> &bull;
                 <a asp-controller="Home" asp-action="Privacy">Privacy</a> &bull;
-                <a asp-controller="Home" asp-action="Contact">Contact</a>
+                <a asp-controller="Home" asp-action="Terms">Terms</a> &bull;
+                <a asp-controller="Home" asp-action="Contact">Contact</a> &bull;
                 <a asp-controller="Account" asp-action="ForgotPassword">Account Recovery</a>
             </span>
         </footer>

@@ -119,6 +119,16 @@
         </div>
     </div>
 
+    @* CRS-SP-64 — Recent announcements, authenticated view only. *@
+    var recentAnnouncements =
+        ViewData["RecentAnnouncements"]
+            as List<CommunityResourceWeb.Models.RecentAnnouncementCardViewModel>;
+
+    if (recentAnnouncements != null && recentAnnouncements.Count > 0)
+    {
+        <partial name="_RecentAnnouncements" model="recentAnnouncements" />
+    }
+
     <h2 class="section-heading">Quick Actions</h2>
 
     <div class="row g-3">

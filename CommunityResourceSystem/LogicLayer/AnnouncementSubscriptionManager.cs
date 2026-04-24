@@ -39,21 +39,21 @@ namespace LogicLayer
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        public bool Subscribe(string userID, string Addressees)
+        public bool Subscribe(string userID, string GroupName)
         {
             if (string.IsNullOrWhiteSpace(userID))
                 throw new ArgumentException(
                     "UserID cannot be null or empty.", nameof(userID));
-            if (string.IsNullOrWhiteSpace(Addressees))
+            if (string.IsNullOrWhiteSpace(GroupName))
                 throw new ArgumentException(
-                    "Addressees cannot be null or empty.", nameof(Addressees));
-            if (Addressees.Length > 50)
+                    "GroupName cannot be null or empty.", nameof(GroupName));
+            if (GroupName.Length > 50)
                 throw new ArgumentException(
-                    "Addressees cannot exceed 50 characters.", nameof(Addressees));
+                    "GroupName cannot exceed 50 characters.", nameof(GroupName));
 
             try
             {
-                return 1 == _accessor.InsertSubscription(userID, Addressees);
+                return 1 == _accessor.InsertSubscription(userID, GroupName);
             }
             catch (Exception ex)
             {
@@ -70,18 +70,18 @@ namespace LogicLayer
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        public bool Unsubscribe(string userID, string Addressees)
+        public bool Unsubscribe(string userID, string GroupName)
         {
             if (string.IsNullOrWhiteSpace(userID))
                 throw new ArgumentException(
                     "UserID cannot be null or empty.", nameof(userID));
-            if (string.IsNullOrWhiteSpace(Addressees))
+            if (string.IsNullOrWhiteSpace(GroupName))
                 throw new ArgumentException(
-                    "Addressees cannot be null or empty.", nameof(Addressees));
+                    "GroupName cannot be null or empty.", nameof(GroupName));
 
             try
             {
-                return 1 == _accessor.DeactivateSubscription(userID, Addressees);
+                return 1 == _accessor.DeactivateSubscription(userID, GroupName);
             }
             catch (Exception ex)
             {

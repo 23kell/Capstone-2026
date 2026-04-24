@@ -87,6 +87,7 @@ namespace WpfPresentation
             _providerRestrictionManager = new ProviderRestrictionManager();
             _volunteerManager = new VolunteerManager();
             InitializeComponent();
+            FeatureFrame.NavigationFailed += FeatureFrame_NavigationFailed;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -579,10 +580,23 @@ namespace WpfPresentation
         // PHASE 6 — Sidebar role-gating
         // ════════════════════════════════════════════════════════════════════════════
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/2026
+        /// Summary: Sets visibility on role-gated sidebar controls.
+        ///          The Post New Announcement button is shown for
+        ///          ServiceProvider / Manager / Admin (matches the role
+        ///          list used by AnnouncementListPage for the same action).
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Renamed the gated button to match the new
+        ///                   sidebar XAML (btnSidebarPostAnnouncement).
+        ///                   Added ServiceProvider to the allowed role list.
+        /// </summary>
         private void UpdateSidebarRoles()
         {
-            btnAnnouncementNavigation.Visibility =
-                HasRole("Admin") || HasRole("Manager")
+            btnSidebarPostAnnouncement.Visibility =
+                (HasRole("ServiceProvider") || HasRole("Manager") || HasRole("Admin"))
                     ? Visibility.Visible
                     : Visibility.Collapsed;
 
@@ -754,6 +768,7 @@ namespace WpfPresentation
             BuildNavBar();
             UpdateMenuVisibility();
             UpdateSidebarRoles();
+            LoadSidebarAnnouncements();
 
             FeatureFrame.Navigate(new HomePage());
 
@@ -827,6 +842,7 @@ namespace WpfPresentation
             BuildNavBar();
             UpdateMenuVisibility();
             UpdateSidebarRoles();
+            LoadSidebarAnnouncements();
 
             string roleList = "";
             for (int i = 0; i < _accessToken.Roles.Count; i++)
@@ -948,18 +964,6 @@ namespace WpfPresentation
 
         private void mnuWhereToDonate_Click(object sender, RoutedEventArgs e)
             => FeatureFrame.Navigate(new pgWhereToDonate(this));
-
-        private void mnuPostAnnouncement_Click(object sender, RoutedEventArgs e)
-        {
-            if (_accessToken == null)
-            {
-                MessageBox.Show("Please log in to post an announcement.",
-                    "Authentication Required", MessageBoxButton.OK, MessageBoxImage.Information);
-                RequireLoginThenNavigate(() => new AnnouncementAddEditViewPage(_announcementManager));
-                return;
-            }
-            FeatureFrame.Navigate(new AnnouncementAddEditViewPage(_announcementManager));
-        }
 
         // ════════════════════════════════════════════════════════════════════════════
         // MY ACCOUNT MENU HANDLERS
@@ -2280,11 +2284,7 @@ namespace WpfPresentation
             FeatureFrame.Navigate(new HomePage());
         }
 
-        private void btnAnnouncementNavigation_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            Announcement existingAnnouncement = _announcementManager.GetAnnouncementByID("6f9612fc-8b82-dd51-b42d-00c04fc924fd");
-            FeatureFrame.Navigate(new AnnouncementAddEditViewPage(_announcementManager, existingAnnouncement));
-        }
+        
 
         private void mnuUpdateProvider_Click(object sender, RoutedEventArgs e)
         {
@@ -2354,6 +2354,306 @@ namespace WpfPresentation
                 MessageBox.Show("Error opening Events Page: " + ex.Message,
                     "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Opens the announcement list page (CRS-SP-63 / CRS-SP-64).
+        ///          Anyone may view; auth gating is handled by the LoginPage redirect
+        ///          pattern so that the original navigation target is honored after
+        ///          a successful login.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuViewAnnouncements_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view announcements.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new AnnouncementListPage(_accessToken, _announcementManager));
+                return;
+            }
+            FeatureFrame.Navigate(new AnnouncementListPage(_accessToken, _announcementManager));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Opens the announcement create page (CRS-SP-62). Role-gated to
+        ///          ServiceProvider, Manager, and Admin per the planning Q&amp;A.
+        ///          Falls through to the LoginPage redirect pattern when not signed in.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuPostAnnouncement_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to post an announcement.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new AnnouncementAddEditViewPage(_announcementManager));
+                return;
+            }
+
+            bool canPost = HasRole("ServiceProvider")
+                        || HasRole("Manager")
+                        || HasRole("Admin");
+
+            if (!canPost)
+            {
+                MessageBox.Show(
+                    "Only Service Providers, Managers, and Administrators can post announcements.",
+                    "Access Denied",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            FeatureFrame.Navigate(new AnnouncementAddEditViewPage(_announcementManager));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Fetches up to 3 currently-active announcements and
+        ///          binds them to the three sidebar title buttons. Each
+        ///          button's Content is the title and its DataContext is
+        ///          the full Announcement domain object, so the shared
+        ///          click handler can navigate to detail without another
+        ///          fetch. Handles the empty case by showing the
+        ///          "No announcements" TextBlock.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void LoadSidebarAnnouncements()
+        {
+            // Default all three buttons hidden, no-announcements hidden.
+            btnAnnouncement1.Visibility = Visibility.Collapsed;
+            btnAnnouncement2.Visibility = Visibility.Collapsed;
+            btnAnnouncement3.Visibility = Visibility.Collapsed;
+            btnAnnouncement1.DataContext = null;
+            btnAnnouncement2.DataContext = null;
+            btnAnnouncement3.DataContext = null;
+            txtNoAnnouncements.Visibility = Visibility.Collapsed;
+
+            List<Announcement> recent;
+            try
+            {
+                recent = _announcementManager.GetRecentAnnouncements(3);
+            }
+            catch
+            {
+                // Never block sidebar rendering on a data-layer hiccup.
+                recent = new List<Announcement>();
+            }
+
+            if (recent == null || recent.Count == 0)
+            {
+                txtNoAnnouncements.Visibility = Visibility.Visible;
+                return;
+            }
+
+            Button[] slots = { btnAnnouncement1, btnAnnouncement2, btnAnnouncement3 };
+
+            for (int i = 0; i < slots.Length && i < recent.Count; i++)
+            {
+                slots[i].Content = recent[i].AnnouncementTitle;
+                slots[i].ToolTip = BuildSidebarTooltip(recent[i]);
+                slots[i].DataContext = recent[i];
+                slots[i].Visibility = Visibility.Visible;
+            }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Shared click handler for the three sidebar title buttons.
+        ///          The sender's DataContext holds the Announcement to open.
+        ///          Same navigation pattern as AnnouncementListPage — opens
+        ///          AnnouncementAddEditViewPage in view/edit mode.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void btnSidebarAnnouncement_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.DataContext is Announcement announcement)
+            {
+                FeatureFrame.Navigate(
+                    new AnnouncementAddEditViewPage(_announcementManager, announcement));
+            }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: View All Announcements — navigates to AnnouncementListPage.
+        ///          Open to all users, including anonymous visitors, since
+        ///          announcements are public-facing content.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void btnViewAllAnnouncements_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new AnnouncementListPage(_accessToken, _announcementManager));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Post New Announcement sidebar button. Role-gated via
+        ///          UpdateSidebarRoles() at the Visibility level; this
+        ///          handler re-checks defensively.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void btnSidebarPostAnnouncement_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Please log in to post an announcement.",
+                    "Authentication Required",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                    new AnnouncementAddEditViewPage(_announcementManager));
+                return;
+            }
+
+            if (!(HasRole("ServiceProvider") || HasRole("Manager") || HasRole("Admin")))
+            {
+                MessageBox.Show(
+                    "Only Service Providers, Managers, and Administrators can post announcements.",
+                    "Access Denied",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            FeatureFrame.Navigate(new AnnouncementAddEditViewPage(_announcementManager));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Builds a multi-line tooltip for a sidebar announcement
+        ///          button. Shows importance, location, and a short date
+        ///          range so admins hovering have extra context without
+        ///          clicking through.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private string BuildSidebarTooltip(Announcement a)
+        {
+            if (a == null) return string.Empty;
+
+            string importance = string.IsNullOrWhiteSpace(a.Importance)
+                ? "" : $"[{a.Importance}] ";
+            string location = string.IsNullOrWhiteSpace(a.Location)
+                ? "" : $"\n{a.Location}";
+            string dates = "";
+            if (a.BeginDisplayAt.HasValue && a.EndDisplayAt.HasValue)
+            {
+                dates = $"\n{a.BeginDisplayAt:MMM d} – {a.EndDisplayAt:MMM d, yyyy}";
+            }
+
+            return $"{importance}{a.AnnouncementTitle}{location}{dates}";
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Centralized helper for sending the user to the shared
+        ///          ErrorPage with an optional friendly message + detail.
+        ///          Safe to call from any catch block. Mirrors the web
+        ///          "RedirectToAction Error" pattern so recoverable errors
+        ///          get a consistent UX on both platforms.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        public void NavigateToErrorPage(
+            string friendlyMessage = null,
+            string referenceId = null,
+            string technicalDetail = null)
+        {
+            try
+            {
+                FeatureFrame.Navigate(new ErrorPage(
+                    this,
+                    friendlyMessage,
+                    referenceId,
+                    technicalDetail));
+            }
+            catch
+            {
+                // If the ErrorPage itself can't be shown, fall back to a
+                // plain MessageBox so the user still gets some feedback.
+                MessageBox.Show(
+                    string.IsNullOrWhiteSpace(friendlyMessage)
+                        ? "An unexpected error occurred. Please return to the home page and try again."
+                        : friendlyMessage,
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Handles any navigation-time exception that isn't caught
+        ///          by an individual menu click handler. Marks the event as
+        ///          handled so WPF doesn't rethrow, then routes the user to
+        ///          ErrorPage with the exception message as technical detail.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void FeatureFrame_NavigationFailed(
+            object sender, NavigationFailedEventArgs e)
+        {
+            e.Handled = true;
+            NavigateToErrorPage(
+                friendlyMessage: "We couldn't open that page. Please try again, or return to the Home page.",
+                referenceId: null,
+                technicalDetail: e.Exception?.ToString());
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/19/2026
+        /// Summary: Navigates to the read-only View My Account page (CRS-SYS-121).
+        ///          Shows the signed-in user's identity, contact info, roles,
+        ///          and account status. Requires authentication.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/19/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void mnuViewMyAccount_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show("Please log in to view your account.",
+                    "Authentication Required",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                    new ViewAccountPage(this, _accessToken));
+                return;
+            }
+            FeatureFrame.Navigate(new ViewAccountPage(this, _accessToken));
         }
     }
 }
