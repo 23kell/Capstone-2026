@@ -439,5 +439,55 @@ namespace DataAccessLayer
 
             return count;
         }
+
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 2026-04-23
+        /// Summary: Inserts a new temperature log entry for the
+        ///          PerishableLocation with a matching ID
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int InsertTemperatureLog(int perishableLocationID, string userID, double temperature)
+        {
+            int count = 0;
+
+            SqlConnection conn = DBConnection.GetConnection();
+            string cmdText = "sp_insert_perishable_location_temp_log";
+            SqlCommand cmd = new SqlCommand(cmdText, conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@PerishableLocationID", System.Data.SqlDbType.Int);
+            cmd.Parameters.Add("@UserID", System.Data.SqlDbType.NVarChar, 50);
+            cmd.Parameters.Add("@Temperature", System.Data.SqlDbType.Decimal);
+            cmd.Parameters.Add("@CorrectTemperature", System.Data.SqlDbType.Decimal);
+
+            cmd.Parameters["@Temperature"].Precision = 9;
+            cmd.Parameters["@Temperature"].Scale = 2;
+            cmd.Parameters["@CorrectTemperature"].Precision = 9;
+            cmd.Parameters["@CorrectTemperature"].Scale = 2;
+
+            cmd.Parameters["@PerishableLocationID"].Value = perishableLocationID;
+            cmd.Parameters["@UserID"].Value = userID;
+            cmd.Parameters["@Temperature"].Value = (decimal)temperature;
+            cmd.Parameters["@CorrectTemperature"].Value = (decimal)temperature;
+
+            try
+            {
+                conn.Open();
+                count = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return count;
+        }
     }
 }

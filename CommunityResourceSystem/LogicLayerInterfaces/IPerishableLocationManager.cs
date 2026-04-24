@@ -86,5 +86,17 @@ namespace LogicLayerInterfaces
         /// What Was Changed: Initial Creation
         /// </summary>
         public bool ReactivatePerishableLocation(int perishableLocationID);
+
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 2026-04-23
+        /// Summary: Logs a new temperature reading for the
+        ///          PerishableLocation with a matching ID.
+        ///          Returns true if successful, false otherwise.
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        bool AddTemperatureLog(int perishableLocationID, string userID, double temperature);
     }
 }

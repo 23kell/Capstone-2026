@@ -268,5 +268,31 @@ namespace LogicLayer
 
             return wasReactivated;
         }
+
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 2026-04-23
+        /// Summary: Logs a new temperature reading for the
+        ///          PerishableLocation with a matching ID.
+        ///          Returns true if successful, false otherwise.
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public bool AddTemperatureLog(int perishableLocationID, string userID, double temperature)
+        {
+            bool wasAdded = false;
+
+            try
+            {
+                wasAdded = (1 == _perishableLocationDataAccess.InsertTemperatureLog(perishableLocationID, userID, temperature));
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to log temperature for the perishable location.", ex);
+            }
+
+            return wasAdded;
+        }
     }
 }

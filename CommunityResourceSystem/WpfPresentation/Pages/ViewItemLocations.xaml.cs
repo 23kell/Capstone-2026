@@ -193,5 +193,28 @@ namespace WpfPresentation.Pages
                 MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
             }
         }
+
+
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 04/23/2026
+        /// Summary: Brings up the detail view of the storage location that is double clicked.
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 04/23/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+
+        private void datStorageLocations_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            _currentLocation = datStorageLocations.SelectedItem as ItemLocationVM;
+
+            if (_currentLocation == null)
+            {
+                return;
+            }
+
+            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+            mainWindow.FeatureFrame.Navigate(new ItemLocationDetails(_currentLocation.ItemLocationID, _locationManager));
+        }
     }
 }

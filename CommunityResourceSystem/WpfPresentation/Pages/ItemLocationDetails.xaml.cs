@@ -1,67 +1,91 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using DataDomain;
+using LogicLayer;
 using LogicLayerInterfaces;
 
 namespace WpfPresentation.Pages
 {
     /// <summary>
-    /// Creator: Hunter Jordan
-    /// Created: 2026-04-02
-    /// Summary: Code for details of ItemLocations page
-    /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-04-02
+    /// Creator: Camren Munn
+    /// Created: 2026-04-23
+    /// Summary: Code for the Item Location Details page.
+    ///          Loads and displays all details for a single
+    ///          ItemLocationVM by ID.
+    /// Last Updated By: Camren Munn
+    /// Last Updated: 2026-04-23
     /// What Was Changed: Initial Creation
     /// </summary>
     public partial class ItemLocationDetails : Page
     {
-        private IItemLocationManager _itemLocationManager;
-        private ItemLocationVM _itemLocation;
-        private int _itemLocationID;
+        IItemLocationManager _locationManager;
+        int _itemLocationID;
 
         /// <summary>
-        /// Creator: Hunter Jordan
-        /// Created: 2026-04-02
-        /// Summary: Constructor to pass in a IItemLocationManger
-        ///          and an Id
-        /// will be used to check roles
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-04-02
+        /// Creator: Camren Munn
+        /// Created: 2026-04-23
+        /// Summary: Constructor that accepts the selected location's ID
+        ///          and an existing manager instance passed from the list page
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
         /// What Was Changed: Initial Creation
         /// </summary>
-        public ItemLocationDetails(IItemLocationManager itemLocationManager, int itemLocationID)
+        public ItemLocationDetails(int itemLocationID, IItemLocationManager locationManager)
         {
             InitializeComponent();
-            _itemLocationManager = itemLocationManager;
             _itemLocationID = itemLocationID;
+            _locationManager = locationManager;
         }
 
         /// <summary>
-        /// Creator: Hunter Jordan
-        /// Created: 2026-04-02
-        /// Summary: When the page loads try to get the ItemLocation from the database
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-04-02
+        /// Creator: Camren Munn
+        /// Created: 2026-04-23
+        /// Summary: Loads the location details when the page is navigated to
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
         /// What Was Changed: Initial Creation
         /// </summary>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
+            LoadLocationDetails();
+        }
+
+        /// <summary>
+        /// Creator: Camren Munn
+        /// Created: 2026-04-23
+        /// Summary: Retrieves the ItemLocationVM by ID and populates
+        ///          all fields on the page. Shows a message box if the
+        ///          location could not be found or retrieval fails.
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void LoadLocationDetails()
+        {
             try
             {
-                _itemLocation = _itemLocationManager.GetItemLocationVMByID(_itemLocationID);
-                DisplayInfo();
+                ItemLocationVM location = _locationManager.GetItemLocationVMByID(_itemLocationID);
+
+                if (location == null)
+                {
+                    MessageBox.Show("Item location not found.", "Not Found",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                txtLocationID.Text = location.ItemLocationID.ToString();
+                txtLocationType.Text = location.ItemLocationTypeID;
+                txtStorageSize.Text = location.StorageSize?.ToString("N2") ?? "N/A";
+                txtMaxWeight.Text = location.MaxWeight?.ToString("N2") ?? "N/A";
+                txtIsFull.Text = location.IsFull ? "Yes" : "No";
+                txtActive.Text = location.Active ? "Yes" : "No";
+
+                txtItemID.Text = location.ItemID ?? "None";
+                txtCurrentWeight.Text = location.CurrentWeight > 0 ? location.CurrentWeight.ToString("N2") : "None";
+                txtStorageAvailable.Text = location.MaxWeight.HasValue
+                    ? location.StorageAvailable.ToString("N2")
+                    : "N/A";
             }
             catch (Exception ex)
             {
@@ -70,46 +94,16 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Hunter Jordan
-        /// Created: 2026-04-02
-        /// Summary: navigates the user back to the previous page
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-04-02
+        /// Creator: Camren Munn
+        /// Created: 2026-04-23
+        /// Summary: Navigates back to the ViewItemLocations page
+        /// Last Updated By: Camren Munn
+        /// Last Updated: 2026-04-23
         /// What Was Changed: Initial Creation
         /// </summary>
         private void btnBack_Click(object sender, RoutedEventArgs e)
         {
-            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
-            mainWindow.FeatureFrame.GoBack();
-        }
-
-        /// <summary>
-        /// Creator: Hunter Jordan
-        /// Created: 2026-04-02
-        /// Summary: Displays the info from the ItemLocation
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-04-02
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        private void DisplayInfo() 
-        {
-            if (_itemLocation == null)
-            {
-                return;
-            }
-
-            if (!String.IsNullOrEmpty(_itemLocation.ItemID))
-            {
-                lblItemID.Content = _itemLocation.ItemID;
-            }
-
-            lblStorageType.Content = _itemLocation.ItemLocationTypeID;
-            lblStorageAvailable.Content = _itemLocation.StorageAvailable + " (lbs.)";
-            lblCurrentWeight.Content = _itemLocation.CurrentWeight + " (Volume)";
-            lblMaxWeight.Content = _itemLocation.MaxWeight + " (lbs.)";
-            lblStorageSize.Content = _itemLocation.StorageSize + " (lbs.)";
-            lblFull.Content = _itemLocation.IsFull ? "Full" : "Not Full";
-            lblActive.Content = _itemLocation.Active ? "Active" : "Inactive";
+            NavigationService.GoBack();
         }
     }
 }
