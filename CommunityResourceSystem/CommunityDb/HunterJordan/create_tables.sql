@@ -122,14 +122,15 @@ CREATE TABLE [dbo].[ItemType]
 GO
 
 /*
-<Summary>
-Creator:			Hunter Jordan
-Created:			2026-02-06
-Summary:			Creation for Item Table
-Last Updated By:	Hunter Jordan
-Last Updated:		2026-02-06
-What Was Changed:	Added active field
-<Summary>
+<summary>
+Creator: Hunter Jordan
+Created: 2026-02-06
+Summary: Creation for Item Table
+Last Updated By: Edward McKeown
+Last Updated: 04/26/2026
+What Was Changed: Added [CreatedAt] and [UpdatedAt] audit columns required by Yahya's sp_add_checkin_to_inventory 
+and sp_complete_donation_checkin procedures in the donation check-in flow.
+</summary>
 */
 print '' print '*** creating Item Table ***'
 GO
@@ -145,7 +146,8 @@ CREATE TABLE [dbo].[Item]
 	[QtyReserved]				[int]			NULL,
 	[ItemImage]					[varbinary](max)NULL,
 	[Active]					[bit]			NOT NULL	DEFAULT 1,
-
+	[CreatedAt]					[datetime]		NOT NULL	DEFAULT GETDATE(),
+	[UpdatedAt]					[datetime]		NOT NULL	DEFAULT GETDATE(),
 	CONSTRAINT [pk_item_itemid] PRIMARY KEY ([ItemID] ASC),
 	CONSTRAINT [fk_item_itemtypeid] FOREIGN KEY ([ItemTypeID]) REFERENCES [ItemType]([ItemTypeID]),
 	CONSTRAINT [fk_item_itemlocationid] FOREIGN KEY ([ItemLocationID]) REFERENCES [ItemLocation]([ItemLocationID])
@@ -214,9 +216,9 @@ GO
 Creator:			Hunter Jordan
 Created:			2026-02-09
 Summary:			Creation for TempLog
-Last Updated By:	Hunter Jordan
-Last Updated:		2026-02-09
-What Was Changed:	Initial Creation
+Last Updated By:	Edward McKeown
+Last Updated:		04/26/2026
+What Was Changed:	Added DonationCheckInID and changed PerishableLocationID to nullable, from Yahya's Alter Table
 </Summary>
 */
 print '' print '*** creating TempLog Table ***'
@@ -224,11 +226,12 @@ GO
 CREATE TABLE [dbo].[TempLog]
 (
 	[TempLogID]					[int]			NOT NULL	IDENTITY(10000,1),
-	[PerishableLocationID]		[int]			NOT NULL,
+	[PerishableLocationID]		[int]			NULL,
 	[UserID]					[nvarchar](50)	NOT NULL,
 	[Temperature]				[decimal](9,2)	NOT NULL,
 	[LoggedTime]				[datetime]		NOT NULL	DEFAULT GETDATE(),
 	[CorrectTemperature]		[decimal](9,2)	NOT NULL,
+	[DonationCheckInID] 		[nvarchar](50) 	NULL,
 
 	CONSTRAINT [pk_templog_templogid] PRIMARY KEY ([TempLogID]),
 	CONSTRAINT [fk_templog_perishablelocationid] 

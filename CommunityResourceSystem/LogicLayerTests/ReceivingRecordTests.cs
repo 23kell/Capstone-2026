@@ -265,6 +265,58 @@ public sealed class ReceivingRecordTests
         Assert.IsNull(actual);
     }
 
+    ///<summary>
+    /// Creator: Caspian Wilson
+    /// Created: 03/26/2026
+    /// Summary: Positive Test: whether the Receiving Record deletes properly.
+    /// Last updated by: Caspian Wilson
+    /// Last updated: 03/26/2026
+    /// Changes: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void ReceivingRecordDeletesProperly()
+    {
+        // arrange
+        const int receivingRecordID = 7;
+        const bool active = false;
+        const int expectedResult = 1;
+        int actualResult = 0;
+
+        // act
+        actualResult = _manager.ToggleReceivingRecord(receivingRecordID, active);
+
+        // assert
+        Assert.AreEqual(expectedResult, actualResult);
+    }
+
+    ///<summary>
+    /// Creator: Caspian Wilson
+    /// Created: 03/26/2026
+    /// Summary: Positive Test: whether the Receiving Record deletes properly.
+    /// Last updated by: Caspian Wilson
+    /// Last updated: 03/26/2026
+    /// Changes: Initial Creation
+    /// </summary>
+    [TestMethod]
+    public void ReceivingRecordRestoresProperly()
+    {
+        // arrange
+        const int receivingRecordID = 7;
+        const bool oldactive = false;
+        const bool newactive = true;
+        const int expectedResult = 1;
+        int actualResult = 0;
+        int resultAssist = _manager.ToggleReceivingRecord(receivingRecordID, oldactive);
+
+        // act
+        actualResult = _manager.ToggleReceivingRecord(receivingRecordID, newactive);
+
+        // assert
+        Assert.AreEqual(expectedResult, actualResult);
+    }
+
+
+
 }
 
 

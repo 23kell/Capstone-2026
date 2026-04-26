@@ -20,6 +20,7 @@ namespace DataAccessFakes
     /// </summary>
     public class ReceivingRecordAccessorFake : IReceivingRecordAccessor
     {
+        private List<ReceivingRecordVM> _receivingRecordsVM;
         private List<ReceivingRecord> _receivingRecords;
         ///<summary>
         /// Creator: Caspian Wilson
@@ -73,13 +74,39 @@ namespace DataAccessFakes
 
         ///<summary>
         /// Creator: Caspian Wilson
+        /// Created: 04/12/2026
+        /// Summary:  Test initialize for Delete Receiving Record
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 04/12/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        public int DeleteRestoreReceivingRecord(int receivingRecordID, bool active)
+        {
+            int count = 0;
+            for (int r = 0; r < _receivingRecords.Count; r++)
+            {
+                if (_receivingRecords[r].ReceivingRecordID == receivingRecordID)
+                {
+                    _receivingRecords[r].Active = active;
+                    count++;
+                }
+            }
+            if (count == 0)
+            {
+                throw new ArgumentException("Could not find Receiving Record.");
+            }
+            return count;
+        }
+
+        ///<summary>
+        /// Creator: Caspian Wilson
         /// Created: 03/06/2026
         /// Summary:  Test initialize for Insert Receiving Record
         /// Last updated by: Caspian Wilson
         /// Last updated: 03/06/2026
         /// Changes: Initial Creation
-        
-    /// </summary>
+
+        /// </summary>
         public int InsertReceivingRecord(int? perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string? notes, string unit, string? category)
         {
             int count = 0;
@@ -130,7 +157,34 @@ namespace DataAccessFakes
             return records;
         }
 
-      
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/03/2026
+        /// Summary: Test for Select All Receiving Records
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 04/03/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        public List<ReceivingRecordVM> SelectAllReceivingRecordsVM()
+        {
+            /*
+            This may look weird at first, but all this code does is turn this:
+
+            List<ReceivingRecordVM> records = new List<ReceivingRecordVM>();
+            foreach (var record in _receivingRecordsVM)
+            {
+                records.Add(record);
+            }
+             
+            into this:
+            List<ReceivingRecordVM> records = [.. _receivingRecordsVM];
+
+             */
+            List<ReceivingRecordVM> records = [.. _receivingRecordsVM];
+            return records;
+        }
+
+
 
 
         ///<summary>
@@ -140,8 +194,8 @@ namespace DataAccessFakes
         /// Last updated by: Caspian Wilson
         /// Last updated: 03/06/2026
         /// Changes: Initial Creation
-        
-    /// </summary>
+
+        /// </summary>
         public ReceivingRecord SelectReceivingRecord(int id)
         {
             foreach (ReceivingRecord r in _receivingRecords)

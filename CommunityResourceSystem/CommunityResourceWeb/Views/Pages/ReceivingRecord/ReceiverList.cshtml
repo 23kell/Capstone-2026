@@ -1,0 +1,158 @@
+@*
+    <Summary>
+    Creator: Caspian Wilson, Cursor
+    Created: 04/17/2026
+    Summary: Razor view for the Receiver List (grouped by receiver user).
+             Mirrors the WPF ReceiverList.xaml: shows receiver ID/email and
+             latest receiving record ID with actions to drill down.
+    Last Updated By: Caspian Wilson, Cursor
+    Last Updated: 04/17/2026
+    What Was Changed: Added attribution summary indicating this was written by Caspian Wilson and Cursor.
+    </Summary>
+*@
+@model IEnumerable<CommunityResourceWeb.Models.ReceiverListRowViewModel>
+
+@{
+    ViewData["Title"] = ViewData["Title"] ?? "Receiver List";
+    ViewData["ActivePage"] = ViewData["ActivePage"] ?? "Receiving Records";
+
+    string searchRecordId = ViewBag.SearchRecordId ?? "";
+    string searchEmail = ViewBag.SearchEmail ?? "";
+    string filterOutRecordId = ViewBag.FilterOutRecordId ?? "";
+    string filterOutEmail = ViewBag.FilterOutEmail ?? "";
+    string sortBy = ViewBag.SortBy ?? "record_desc";
+}
+
+@section Styles {
+    <style>
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+
+        html[data-theme="dark"] .filter-bar {
+            background: rgba(255,255,255,0.03);
+        }
+    </style>
+}
+
+<div class="d-flex align-items-start justify-content-between gap-3 flex-wrap mb-3">
+    <div>
+        <h1 class="mb-1">Receiver List</h1>
+        <p class="mb-0" style="font-size:13px; color:var(--crs-muted);">
+            Receivers are grouped by their receiving user ID.
+        </p>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm fw-bold">
+            <i class="bi bi-arrow-left me-1"></i>Back to Records
+        </a>
+    </div>
+</div>
+
+<div class="filter-bar">
+    <form asp-controller="ReceivingRecord" asp-action="ReceiverList" method="get">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Sort By</label>
+                <select name="sortBy" class="form-select form-select-sm">
+                    <option value="record_desc" selected="@(sortBy == "record_desc" ? "selected" : null)">Latest Record ID</option>
+                    <option value="receiver_id" selected="@(sortBy == "receiver_id" ? "selected" : null)">Receiver ID</option>
+                    <option value="email" selected="@(sortBy == "email" ? "selected" : null)">Receiver Email</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Search Record ID</label>
+                <input name="searchRecordId" value="@searchRecordId" class="form-control form-control-sm" placeholder="e.g. 27" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" style="font-size:12px;">Search Email</label>
+                <input name="searchEmail" value="@searchEmail" class="form-control form-control-sm" placeholder="name@example.com" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Filter Out Record ID</label>
+                <input name="filterOutRecordId" value="@filterOutRecordId" class="form-control form-control-sm" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Filter Out Email</label>
+                <input name="filterOutEmail" value="@filterOutEmail" class="form-control form-control-sm" />
+            </div>
+
+            <div class="col-md-1 d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100 fw-bold">Apply</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<p style="font-size:13px; color:var(--crs-muted); margin-bottom:16px;">
+    Showing <strong>@Model.Count()</strong> receivers
+</p>
+
+@if (Model.Any())
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Receiver ID</th>
+                <th>Email</th>
+                <th>Latest Receiving Record ID</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@row.ReceivingUserID</td>
+                    <td>@row.Email</td>
+                    <td>
+                        @(row.LatestReceivingRecordID?.ToString() ?? "N/A")
+                    </td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-2">
+                            <a asp-action="Index"
+                               asp-controller="ReceivingRecord"
+                               asp-route-receivingUserID="@row.ReceivingUserID"
+                               class="btn btn-outline-secondary btn-sm fw-bold">
+                                View Records
+                            </a>
+
+                            @if (row.LatestReceivingRecordID != null)
+                            {
+                                <a asp-action="Edit"
+                                   asp-route-id="@row.LatestReceivingRecordID"
+                                   class="btn btn-crs-primary btn-sm fw-bold">
+                                    Edit Latest Record
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="btn btn-sm btn-outline-secondary" style="opacity:.75;" aria-disabled="true">
+                                    No Records
+                                </span>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div style="text-align:center; padding:60px 20px; color:var(--crs-muted); border:1px dashed var(--crs-border); border-radius:10px;">
+        <i class="bi bi-people" style="font-size:40px; color:#CBD5E0; display:block; margin-bottom:10px;"></i>
+        <p class="fw-semibold mb-1">No receivers found.</p>
+        <p style="font-size:13px; margin-bottom:0;">Create receiving records to populate the list.</p>
+    </div>
+}
+

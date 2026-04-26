@@ -1,0 +1,74 @@
+<Page x:Class="WpfPresentation.Pages.AddEditVolunteerRequest"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="800" d:DesignWidth="1000"
+      Title="AddEditVolunteerRequest">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="80"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="#4A90A4" Grid.Row="0">
+            <TextBlock x:Name="lblTitle" Text="Volunteer Request Form" Foreground="White" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="50">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="100"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="100"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="User Email (ID):" FontSize="18" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbUserID" Grid.Row="0" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center" IsEditable="True" DisplayMemberPath="Email" SelectedValuePath="Email"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Group:" FontSize="18" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbGroupID" Grid.Row="1" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center" DisplayMemberPath="GroupName" SelectedValuePath="GroupID"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Status:" FontSize="18" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbStatus" Grid.Row="2" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center" DisplayMemberPath="StatusID" SelectedValuePath="StatusID"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Active:" FontSize="18" VerticalAlignment="Center"/>
+                    <CheckBox x:Name="chkActive" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" IsChecked="True"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Website:" FontSize="18" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtWebsite" Grid.Row="4" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Description:" FontSize="18" VerticalAlignment="Top" Margin="0,10,0,0"/>
+                    <TextBox x:Name="txtDescription" Grid.Row="5" Grid.Column="1" FontSize="16" Margin="0,5" AcceptsReturn="True" TextWrapping="Wrap"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Track Hours:" FontSize="18" VerticalAlignment="Center"/>
+                    <CheckBox x:Name="chkTrackHours" Grid.Row="6" Grid.Column="1" VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Avg Request Time:" FontSize="18" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtAvgRequestTime" Grid.Row="7" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center"/>
+
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="Willingness Desc:" FontSize="18" VerticalAlignment="Top" Margin="0,10,0,0"/>
+                    <TextBox x:Name="txtWillingness" Grid.Row="8" Grid.Column="1" FontSize="16" Margin="0,5" AcceptsReturn="True" TextWrapping="Wrap"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="20">
+            <Button x:Name="btnSave" Content="Save" Width="150" Height="40" Background="#E8F4F8" BorderBrush="#4A90A4" FontSize="18" Click="btnSave_Click"/>
+            <Button x:Name="btnCancel" Content="Cancel" Width="150" Height="40" Background="#F8D7DA" BorderBrush="#DC3545" FontSize="18" Click="btnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

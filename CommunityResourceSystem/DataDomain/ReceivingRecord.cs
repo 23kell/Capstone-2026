@@ -25,6 +25,11 @@ namespace DataDomain
         public DateTime DateReceived { get; set; }
         public string? Notes { get; set; }
         public string? Unit { get; set; }
+        public bool Active { get; set; }
         public string? Category { get; set; }
+    }
+    public class ReceivingRecordVM : ReceivingRecord
+    {
+        public string Email { get; set; }
     }
 }

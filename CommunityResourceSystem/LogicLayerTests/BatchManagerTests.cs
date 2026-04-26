@@ -69,8 +69,16 @@ namespace LogicLayerTests
             // Assert
             Assert.AreEqual(expectedCount, batches.Count);
         }
-		
-		[TestMethod]
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 02/12/2026
+        /// Summary: Tests get all batches by type succeeds
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 02/12/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+
+        [TestMethod]
         public void TestGetPerishableBatchByIDReturnsPerishableBatchWithValidID()
         {
             // arrange
@@ -86,7 +94,14 @@ namespace LogicLayerTests
             Assert.AreEqual(perishableLocationID, actual.PerishableBatchID);
             Assert.AreEqual(typeID, actual.PerishableItemTypeID);
         }
-
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 02/12/2026
+        /// Summary: Tests get all batches by type succeeds
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 02/12/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
         [TestMethod]
         [ExpectedException(typeof(ApplicationException))]
         public void TestGetPerishableBatchByIDThrowsApplicationExceptionWithInvalidID()
@@ -101,7 +116,14 @@ namespace LogicLayerTests
             // assert
             // do nothing
         }
-
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 02/12/2026
+        /// Summary: Tests get all batches by type succeeds
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 02/12/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
         [TestMethod]
         public void TestAddPerishableBatchReturnsNewIDWithValidInput()
         {
@@ -128,7 +150,14 @@ namespace LogicLayerTests
             // assert
             Assert.AreEqual(expectedID, actual);
         }
-
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 02/12/2026
+        /// Summary: Tests get all batches by type succeeds
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 02/12/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
         [TestMethod]
         [ExpectedException(typeof(ApplicationException))]
         public void TestAddPerishableBatchThrowsApplicationExceptionWithInvalidTypeID()
@@ -155,7 +184,14 @@ namespace LogicLayerTests
             // assert
             // do nothing
         }
-
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 02/12/2026
+        /// Summary: Tests get all batches by type succeeds
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 02/12/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
         [TestMethod]
         [ExpectedException(typeof(ApplicationException))]
         public void TestAddPerishableBatchThrowsApplicationExceptionWithInvalidLocationID()
@@ -182,7 +218,14 @@ namespace LogicLayerTests
             // assert
             // do nothing
         }
-
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 02/12/2026
+        /// Summary: Tests get all batches by type succeeds
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 02/12/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
         [TestMethod]
         public void TestEditPerishableBatchReturnsTrueWithValidInput()
         {
@@ -209,7 +252,14 @@ namespace LogicLayerTests
             // assert
             Assert.AreEqual(expected, actual);
         }
-
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 02/12/2026
+        /// Summary: Tests get all batches by type succeeds
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 02/12/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
         [TestMethod]
         [ExpectedException(typeof(ApplicationException))]
         public void TestEditPerishableBatchThrowsApplicationExceptionWithInvalidTypeID()
@@ -236,7 +286,14 @@ namespace LogicLayerTests
             // assert
             //do nothing
         }
-
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 02/12/2026
+        /// Summary: Tests get all batches by type succeeds
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 02/12/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
         [TestMethod]
         [ExpectedException(typeof(ApplicationException))]
         public void TestEditPerishableBatchThrowsApplicationExceptionWithInvalidLocationID()
@@ -263,7 +320,14 @@ namespace LogicLayerTests
             // assert
             //do nothing
         }
-
+        /// <summary>
+        /// Creator: Asle Hagen 
+        /// Created: 02/12/2026
+        /// Summary: Tests get all batches by type succeeds
+        /// Last Updated By: Asle Hagen
+        /// Last Updated: 02/12/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
         [TestMethod]
         public void TestGetPerishableItemTypesReturnList()
         {

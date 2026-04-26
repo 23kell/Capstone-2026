@@ -113,11 +113,11 @@ GO
 
 
 
-
+/*
 print '' print '*** attempting extra creation of Perishable Batch table in the case it does not exist yet NOT'
 GO
 
-/*
+
 CREATE TABLE [dbo].[PerishableBatch] (
 [PerishableBatchID]		[int]	IDENTITY(10000, 1)	NOT NULL,
 [PerishableItemTypeID]	[nvarchar](100)				NOT NULL,
@@ -207,6 +207,100 @@ AS
 		FROM 	[ReceivingRecord]
 	END
 GO
+
+print '' print '*** create procedure sp_deactivate_reactivate_perishablebatch_by_ID'
+GO
+CREATE PROCEDURE [dbo].[sp_deactivate_reactivate_perishablebatch_by_ID]
+(
+	@PerishableBatchID [int],
+	@NewActive [bit]
+)
+AS
+	BEGIN
+		UPDATE 	[PerishableBatch]
+		SET 	[Active] = @NewActive
+		WHERE 	[PerishableBatchID] = @PerishableBatchID
+		
+		RETURN @@ROWCOUNT
+	END
+GO
+
+
+print '' print '*** create procedure sp_insert_perishable_batch NOT'
+GO
+/*
+CREATE PROCEDURE [dbo].[sp_insert_perishable_batch]
+(
+	@PerishableItemTypeID [nvarchar](100),
+	@PerishableLocationID [int],
+	@ItemCount [int],
+	@Description [nvarchar](100),
+	@ExpirationDate [datetime],
+	@DateObtained [datetime],
+	@Weight [decimal](9,2),
+	@Fragile [bit]
+)
+AS
+	BEGIN
+		INSERT INTO [dbo].[PerishableBatch]
+			([PerishableItemTypeID], [PerishableLocationID], [ItemCount], [Description], [ExpirationDate], [DateObtained], [Weight], [Fragile], [Active])
+		VALUES
+			(@PerishableItemTypeID, @PerishableLocationID, @ItemCount, @Description, @ExpirationDate, @DateObtained, @Weight, @Fragile, 1)
+		
+		SELECT SCOPE_IDENTITY()
+	END
+GO
+*/
+
+print '' print '*** create procedure sp_update_perishable_batch NOT'
+GO
+/*
+CREATE PROCEDURE [dbo].[sp_update_perishable_batch]
+(
+	@PerishableBatchID [int],
+	@NewPerishableItemTypeID [nvarchar](100),
+	@NewPerishableLocationID [int],
+	@NewItemCount [int],
+	@NewDescription [nvarchar](100),
+	@NewExpirationDate [datetime],
+	@NewDateObtained [datetime],
+	@NewWeight [decimal](9,2),
+	@NewFragile [bit],
+	
+	@OldPerishableItemTypeID [nvarchar](100),
+	@OldPerishableLocationID [int],
+	@OldItemCount [int],
+	@OldDescription [nvarchar](100),
+	@OldExpirationDate [datetime],
+	@OldDateObtained [datetime],
+	@OldWeight [decimal](9,2),
+	@OldFragile [bit]
+)
+AS
+	BEGIN
+		UPDATE 	[PerishableBatch]
+		SET 	[PerishableItemTypeID] = @NewPerishableItemTypeID,
+				[PerishableLocationID] = @NewPerishableLocationID,
+				[ItemCount] = @NewItemCount,
+				[Description] = @NewDescription,
+				[ExpirationDate] = @NewExpirationDate,
+				[DateObtained] = @NewDateObtained,
+				[Weight] = @NewWeight,
+				[Fragile] = @NewFragile
+		WHERE 	[PerishableBatchID] = @PerishableBatchID
+		AND 	[PerishableItemTypeID] = @OldPerishableItemTypeID
+		AND 	[PerishableLocationID] = @OldPerishableLocationID
+		AND 	[ItemCount] = @OldItemCount
+		AND 	[Description] = @OldDescription
+		AND 	[ExpirationDate] = @OldExpirationDate
+		AND 	[DateObtained] = @OldDateObtained
+		AND 	[Weight] = @OldWeight
+		AND 	[Fragile] = @OldFragile
+		
+		RETURN @@ROWCOUNT
+	END
+GO
+*/
 
 print '' print '*** End of Perishable Batch section'
 GO

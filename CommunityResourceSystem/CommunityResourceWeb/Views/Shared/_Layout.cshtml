@@ -431,6 +431,15 @@
 
             <!-- ── Temp Dev Access ─────────────────────────────────────────── -->
             <span class="nav-section-label">Dev Access</span>
+
+            @if (User.IsInRole("Admin") || User.IsInRole("Volunteer Coordinator") || User.IsInRole("VolunteerCoordinator"))
+            {
+                <a asp-controller="VolunteerRequest" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "VolunteerRequests" ? "active" : "")">
+                    <i class="bi bi-person-heart"></i> Volunteer Requests
+                </a>
+            }
+
             <a asp-controller="Request" asp-action="AcceptedRequests"
             class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AcceptedRequests" ? "active" : "")">
                 <i class="bi bi-tools"></i> Your Accepted Requests
@@ -467,6 +476,11 @@
                 <a asp-controller="DonationOffers" asp-action="Review"
                    class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "DonationOffersReview" ? "active" : "")">
                     <i class="bi bi-clipboard-check"></i> Review Offers
+                </a>
+
+                <a asp-controller="Inventory" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "InventoryManagement" ? "active" : "")">
+                    <i class="bi bi-boxes"></i> Inventory Management
                 </a>
 
                 <a asp-controller="WasteLog" asp-action="Index"

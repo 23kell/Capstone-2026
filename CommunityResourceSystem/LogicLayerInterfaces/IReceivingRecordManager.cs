@@ -50,6 +50,15 @@ namespace LogicLayerInterfaces
         
     /// </summary>
         public List<ReceivingRecord> RetriveAllReceivingRecords();
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 02/27/2026   
+        /// Summary: Method for retriving all receiving records
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 2/27/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<ReceivingRecordVM> RetriveAllReceivingRecordsVM();
 
         /// <summary>
         /// Creator: Caspian Wilson
@@ -58,8 +67,17 @@ namespace LogicLayerInterfaces
         /// Last Updated By: Yahya Halim
         /// Last Updated: 3/8/2026
         /// What Was Changed: Added Category field
-        
-    /// </summary>
+
+        /// </summary>
         public int EditReceivingRecord(int domainID, int? perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string? notes, string unit, string? category);
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/12/2026   
+        /// Summary: Method for toggling or deleting a receiving record
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 4/12/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int ToggleReceivingRecord(int id, bool active);
     }
 }

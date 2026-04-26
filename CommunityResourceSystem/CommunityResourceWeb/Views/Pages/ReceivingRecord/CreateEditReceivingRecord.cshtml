@@ -1,0 +1,230 @@
+@*
+    <Summary>
+    Creator: Caspian Wilson, Cursor
+    Created: 04/17/2026
+    Summary: Razor view for creating/editing a Receiving Record.
+             Mirrors the WPF CreateEditReceivingRecord.xaml layout idea
+             (dropdowns for Batch/Item/User, notes + unit fields).
+    Last Updated By: Caspian Wilson, Cursor
+    Last Updated: 04/17/2026
+    What Was Changed: Added attribution summary indicating this was written by Caspian Wilson and Cursor.
+    </Summary>
+*@
+@model DataDomain.ReceivingRecord
+
+@{
+    bool isEditMode = ViewData["IsEditMode"] is bool b && b;
+    bool isViewMode = ViewData["IsViewMode"] is bool v && v;
+    string formAction = isEditMode ? "Edit" : "Create";
+
+    ViewData["Title"] = ViewData["Title"] ?? (isEditMode ? "Edit Receiving Record" : "Create Receiving Record");
+    ViewData["ActivePage"] = ViewData["ActivePage"] ?? "Receiving Records";
+
+    var perishableBatches = ViewBag.PerishableBatches as IEnumerable<DataDomain.PerishableBatch> ?? Enumerable.Empty<DataDomain.PerishableBatch>();
+    var itemIDs = ViewBag.ItemIDs as IEnumerable<string> ?? Enumerable.Empty<string>();
+    var users = ViewBag.Users as IEnumerable<DataDomain.User> ?? Enumerable.Empty<DataDomain.User>();
+}
+
+@section Styles {
+    <style>
+        .form-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        html[data-theme="dark"] .form-section {
+            background: rgba(255,255,255,0.03);
+        }
+
+        .form-section-header {
+            background: var(--crs-accent);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--crs-primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #C8E6EE;
+        }
+
+        .form-section-body {
+            padding: 18px;
+        }
+
+        .req {
+            color: #DC2626;
+            margin-left: 3px;
+        }
+    </style>
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">
+            <i class="bi bi-receipt me-2" style="color:var(--crs-primary)"></i>
+            @(isViewMode ? "View Receiving Record" : (isEditMode ? "Edit Receiving Record" : "Create Receiving Record"))
+        </h1>
+
+        @if (isEditMode || isViewMode)
+        {
+            <p class="page-subtitle" style="font-size:12.5px; color:var(--crs-muted);">
+                ID: @Model.ReceivingRecordID
+            </p>
+        }
+        else
+        {
+            <p class="page-subtitle" style="font-size:12.5px; color:var(--crs-muted);">
+                ID will be assigned automatically
+            </p>
+        }
+    </div>
+</div>
+
+@if (!isViewMode && !ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        Please correct the errors below before saving.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<form asp-controller="ReceivingRecord" asp-action="@formAction" method="post">
+    @if (isEditMode || isViewMode)
+    {
+        <input type="hidden" asp-for="ReceivingRecordID" />
+    }
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="form-section">
+                <div class="form-section-header"><i class="bi bi-database me-1"></i> Receiving Details</div>
+                <div class="form-section-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Perishable Batch
+                        </label>
+                        <select asp-for="PerishableBatchID" class="form-select" disabled="@isViewMode">
+                            <option value="">-- None --</option>
+                            @foreach (var b in perishableBatches)
+                            {
+                                <option value="@b.PerishableBatchID">
+                                    @b.PerishableBatchID
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Item ID
+                        </label>
+                        <select asp-for="ItemID" class="form-select" disabled="@isViewMode">
+                            <option value="">-- None --</option>
+                            @foreach (var itemId in itemIDs)
+                            {
+                                <option value="@itemId">
+                                    @itemId
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Donor <span class="req">*</span>
+                        </label>
+                        <select asp-for="DonorID" class="form-select" disabled="@isViewMode">
+                            <option value="">-- Select Donor --</option>
+                            @foreach (var u in users)
+                            {
+                                <option value="@u.UserID">
+                                    @u.Email
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Receiver <span class="req">*</span>
+                        </label>
+                        <select asp-for="ReceivingUserID" class="form-select" disabled="@isViewMode">
+                            <option value="">-- Select Receiver --</option>
+                            @foreach (var u in users)
+                            {
+                                <option value="@u.UserID">
+                                    @u.Email
+                                </option>
+                            }
+                        </select>
+                        <div class="form-text" style="font-size:12px;">
+                            Donor and receiver cannot be the same user.
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                Date Received <span class="req">*</span>
+                            </label>
+                            <input asp-for="DateReceived" type="date" class="form-control" readonly="@isViewMode" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                Unit <span class="req">*</span>
+                            </label>
+                            <input asp-for="Unit" class="form-control" readonly="@isViewMode" />
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="form-label fw-semibold">Notes</label>
+                        <textarea asp-for="Notes" class="form-control" rows="4" readonly="@isViewMode"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                @if (!isViewMode)
+                {
+                    <button type="submit" class="btn btn-crs-primary fw-bold">
+                        @(isEditMode ? "Save Changes" : "Create Receiving Record")
+                    </button>
+                }
+                <a asp-action="Index" asp-controller="ReceivingRecord" class="btn btn-outline-secondary">
+                    @(isViewMode ? "Back to List" : "Cancel")
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="form-section">
+                <div class="form-section-header">
+                    <i class="bi bi-card-text me-1"></i> Quick Tips
+                </div>
+                <div class="form-section-body">
+                    <ul class="mb-0" style="padding-left:18px;">
+                        <li class="mb-2" style="color:var(--crs-muted); font-size:13px;">
+                            Leave Notes blank if there is nothing to record.
+                        </li>
+                        <li class="mb-2" style="color:var(--crs-muted); font-size:13px;">
+                            Unit is required (e.g., `lb`, `kg`, `pcs`).
+                        </li>
+                        <li style="color:var(--crs-muted); font-size:13px;">
+                            If you need to change record status, use the action buttons on the list.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+

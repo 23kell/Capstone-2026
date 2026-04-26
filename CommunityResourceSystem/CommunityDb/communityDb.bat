@@ -57,7 +57,6 @@ sqlcmd -S localhost -C -E -i YahyaHalim\ViewRequestStatus.sql
 sqlcmd -S localhost -C -E -i YahyaHalim\DonationDrive.sql
 sqlcmd -S localhost -C -E -i YahyaHalim\DonationRequirements.sql
 sqlcmd -S localhost -C -E -i YahyaHalim\AdminDonationDeactivation.sql
-sqlcmd -S localhost -C -E -i YahyaHalim\DonationLineItemIDUpdate.sql
 sqlcmd -S localhost -C -E -i YahyaHalim\CheckInDonation.sql
 sqlcmd -S localhost -C -E -i YahyaHalim\DonationDropOffTime.sql
 
@@ -108,6 +107,7 @@ sqlcmd -S localhost -C -E -i AsleHagen\ViewInventory.sql
 REM Caspian Wilson DB Additions: Latest 2026-02-12
 sqlcmd -S localhost -C -E -i CaspianWilson\Perishable_Batch_DB.sql
 sqlcmd -S localhost -C -E -i CaspianWilson\Receiving_Record_DB.sql
+sqlcmd -S localhost -C -E -i CaspianWilson\Volunteer_DB.sql
 
 
 REM Abe Kidane DB Additions: Latest 2026-02-16

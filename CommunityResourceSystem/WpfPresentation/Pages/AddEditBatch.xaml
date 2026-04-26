@@ -1,0 +1,81 @@
+<Page x:Class="WpfPresentation.Pages.AddEditBatch"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="Add/Edit Batch"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock x:Name="txtTitle" Text="Add Batch" 
+                       FontSize="22" FontWeight="Bold" 
+                       Foreground="White" HorizontalAlignment="Center"/>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="30">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="100"/>
+                        <RowDefinition Height="60"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Batch ID:" FontSize="18" VerticalAlignment="Center" Visibility="Collapsed" x:Name="lblBatchID"/>
+                    <TextBox x:Name="txtBatchID" Grid.Row="0" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center" IsReadOnly="True" Visibility="Collapsed"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Item Type:" FontSize="18" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbItemType" Grid.Row="1" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center" IsEditable="True"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Location:" FontSize="18" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbLocation" Grid.Row="2" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center" DisplayMemberPath="PerishableLocationTypeID" SelectedValuePath="PerishableLocationID"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Item Count:" FontSize="18" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtItemCount" Grid.Row="3" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Weight:" FontSize="18" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtWeight" Grid.Row="4" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Expiration Date:" FontSize="18" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="dtpExpiration" Grid.Row="5" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Date Obtained:" FontSize="18" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="dtpObtained" Grid.Row="6" Grid.Column="1" FontSize="18" Margin="0,5" VerticalContentAlignment="Center"/>
+
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Fragile:" FontSize="18" VerticalAlignment="Center"/>
+                    <CheckBox x:Name="chkFragile" Grid.Row="7" Grid.Column="1" VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="Description:" FontSize="18" VerticalAlignment="Top" Margin="0,10,0,0"/>
+                    <TextBox x:Name="txtDescription" Grid.Row="8" Grid.Column="1" FontSize="16" Margin="0,5" AcceptsReturn="True" TextWrapping="Wrap"/>
+
+                    <StackPanel Grid.Row="9" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                        <Button x:Name="btnSave" Content="Save Batch" Width="150" Height="40" FontSize="18" FontWeight="Bold" Margin="0,0,10,0" Background="#E8F4F8" BorderBrush="#4A90A4" Click="btnSave_Click"/>
+                        <Button x:Name="btnCancel" Content="Cancel" Width="100" Height="40" FontSize="18" Background="White" BorderBrush="#CCCCCC" Click="btnCancel_Click"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

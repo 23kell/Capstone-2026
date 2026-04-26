@@ -82,5 +82,160 @@ namespace LogicLayerTests
         {
             _volunteerManager.GetVolunteerByUserID("NotActive");
         }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/22/2026
+        /// Summary: Tests that AddVolunteerRequest returns true when valid
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void AddVolunteerRequestReturnsTrueOnSuccess()
+        {
+            Volunteer newVolunteer = new Volunteer() { UserID = "NewVolunteer", Active = true };
+            bool result = _volunteerManager.AddVolunteerRequest(newVolunteer);
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/22/2026
+        /// Summary: Tests that GetAllVolunteerRequests returns all volunteers
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void GetAllVolunteerRequestsReturnsExpectedCount()
+        {
+            int expectedCount = 7;
+            var result = _volunteerManager.GetAllVolunteerRequests();
+            Assert.AreEqual(expectedCount, result.Count);
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/22/2026
+        /// Summary: Tests that EditVolunteerRequest returns true on success
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void EditVolunteerRequestReturnsTrueOnSuccess()
+        {
+            Volunteer oldV = _volunteerManager.GetAllVolunteerRequests()[0];
+            Volunteer newV = new Volunteer() { VolunteerID = oldV.VolunteerID, UserID = "Updated" };
+            bool result = _volunteerManager.EditVolunteerRequest(oldV, newV);
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/22/2026
+        /// Summary: Tests that DeactivateVolunteerRequest returns true on success
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void DeactivateVolunteerRequestReturnsTrueOnSuccess()
+        {
+            // arrange
+            const int volunteerID = 103;
+
+            // act
+            bool result = _volunteerManager.DeactivateVolunteerRequest(volunteerID);
+
+            // assert
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/22/2026
+        /// Summary: Tests that ActivateVolunteerRequest returns true on success
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void ActivateVolunteerRequestReturnsTrueOnSuccess()
+        {
+            // arrange
+            const int volunteerID = 102;
+
+            // act
+            bool result = _volunteerManager.ActivateVolunteerRequest(volunteerID);
+
+            // assert
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/22/2026
+        /// Summary: Tests that AcceptVolunteerRequest updates status to Accepted
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void AcceptVolunteerRequestReturnsTrueOnSuccess()
+        {
+            int volunteerID = 101; // Pending
+            bool result = _volunteerManager.AcceptVolunteerRequest(volunteerID);
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/22/2026
+        /// Summary: Tests that DenyVolunteerRequest updates status to Denied
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/22/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void DenyVolunteerRequestReturnsTrueOnSuccess()
+        {
+            int volunteerID = 101; // Pending
+            bool result = _volunteerManager.DenyVolunteerRequest(volunteerID);
+            Assert.IsTrue(result);
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/23/2026
+        /// Summary: Tests that GetAllGroups returns all groups
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/23/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void GetAllGroupsReturnsExpectedCount()
+        {
+            int expectedCount = 2;
+            var result = _volunteerManager.GetAllGroups();
+            Assert.AreEqual(expectedCount, result.Count);
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/23/2026
+        /// Summary: Tests that GetAllStatuses returns all statuses
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/23/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        [TestMethod]
+        public void GetAllStatusesReturnsExpectedCount()
+        {
+            int expectedCount = 5;
+            var result = _volunteerManager.GetAllStatuses();
+            Assert.AreEqual(expectedCount, result.Count);
+        }
     }
 }

@@ -160,24 +160,14 @@ print '' print '*** Sample data inserted successfully'
 GO
 
 /*
-<Summary>
+<summary>
 Creator: Yahya Halim
-
-Created:
-03/02/2026
-
-Summary:
-	Stored procedure for rescheduling a donation to a new date.
-	Implements part of UC-PRD-01: Reschedule A Planned Donation.
-
-Last Updated By: Yahya Halim
-
-Last Updated:
-03/02/2026
-
-What Was Changed:
-	Initial creation - Added reschedule donation functionality.
-<Summary>
+Created: 03/02/2026
+Summary: Stored procedure for rescheduling a donation to a new date. Implements part of UC-PRD-01: Reschedule A Planned Donation.
+Last Updated By: Edward McKeown
+Last Updated: 04/26/2026
+What Was Changed: Fixed @Reason parameter declared as [nvarchar] with no length, which was silently truncating reasons to 1 character. Set length to nvarchar(500) to match other Reason parameters in this file.
+</summary>
 */
 print '' print '*** create procedure sp_reschedule_donation'
 GO
@@ -186,14 +176,14 @@ CREATE PROCEDURE [dbo].[sp_reschedule_donation]
 		@DonationID				[nvarchar](50),
 		@UserID					[nvarchar](50),
 		@NewDonationDate		[date],
-		@Reason					[nvarchar] = NULL
+		@Reason					[nvarchar](500) = NULL
 	)
 AS
 	BEGIN
 		DECLARE @CurrentStatus [nvarchar](50)
 		DECLARE @CurrentDonationDate [date]
-		DECLARE @CurrentNotes [nvarchar](100)
-		DECLARE @NewNotes [nvarchar](100)
+		DECLARE @CurrentNotes [nvarchar](max)
+		DECLARE @NewNotes [nvarchar](max)
 		
 		-- Get current donation details
 		SELECT @CurrentStatus = [Status],
@@ -277,8 +267,8 @@ CREATE PROCEDURE [dbo].[sp_pause_donation]
 AS
 	BEGIN
 		DECLARE @CurrentStatus [nvarchar](50)
-		DECLARE @CurrentNotes [nvarchar](100)
-		DECLARE @NewNotes [nvarchar](100)
+		DECLARE @CurrentNotes [nvarchar](max)
+		DECLARE @NewNotes [nvarchar](max)
 		
 		-- Get current donation details
 		SELECT @CurrentStatus = [Status],
@@ -358,8 +348,8 @@ CREATE PROCEDURE [dbo].[sp_resume_donation]
 AS
 	BEGIN
 		DECLARE @CurrentStatus [nvarchar](50)
-		DECLARE @CurrentNotes [nvarchar](100)
-		DECLARE @NewNotes [nvarchar](100)
+		DECLARE @CurrentNotes [nvarchar](max)
+		DECLARE @NewNotes [nvarchar](max)
 		
 		-- Get current donation details
 		SELECT @CurrentStatus = [Status],

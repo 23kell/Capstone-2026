@@ -162,8 +162,44 @@ namespace DataAccessLayer
             }
             return batches;
         }
-		
-		/// <summary>
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/20/2026
+        /// Summary: deactivates a perishable batch, or enables it.
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 02/12/2026 
+        /// What Was Changed: Initial Creation
+        /// <Summary>
+
+        public int DeactivateReactivatePerishableBatchByID(int id, bool active)
+        {
+            int result = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_deactivate_reactivate_perishablebatch_by_ID", conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@PerishableBatchID", id);
+            cmd.Parameters.AddWithValue("@NewActive", active);
+
+            try
+            {
+                conn.Open();
+                result = cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-04-10
         /// Summary: Selects a PerishableBatch by the id

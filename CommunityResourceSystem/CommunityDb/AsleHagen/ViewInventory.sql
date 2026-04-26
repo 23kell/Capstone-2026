@@ -67,7 +67,7 @@ INSERT INTO [dbo].[PerishableBatch]
 VALUES 
 
 -- Apple batches → WALK-IN-FREEZER (10000)
-('Honey Crisp Apple', 10003, 100, 'Red Apple Batch', '2026-03-01', GETDATE(), 80.00, 0, 1),\
+('Honey Crisp Apple', 10003, 100, 'Red Apple Batch', '2026-03-01', GETDATE(), 80.00, 0, 1),
 
 -- Milk batches → REFRIG-SHELF (10001)
 ('Milk', 10004, 50, 'Whole Milk Batch', '2026-02-20', GETDATE(), 52.50, 0, 1),
