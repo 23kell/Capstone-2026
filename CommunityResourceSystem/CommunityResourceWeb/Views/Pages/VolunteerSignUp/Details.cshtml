@@ -1,0 +1,206 @@
+@*
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/22/2026
+    Summary:        Detail view for a single volunteer task. Displays all task
+                    information and provides a Sign Up form.
+    Last Updated By: Mouftaou Orou Dramani
+    Last Updated:   04/23/2026
+    What Was Changed: Added Requirements section showing TaskType, Difficulty, and
+                      PhysicalRequirements. Implements CRS-VT-24 (View Task Requirements).
+*@
+
+@model DataDomain.VolunteerOpportunity
+
+@{
+    ViewData["Title"] = $"Task #{Model.TaskID}";
+    ViewData["ActivePage"] = "VolunteerSignUp";
+}
+
+@section Styles {
+    <style>
+        .detail-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .detail-section-header {
+            background: var(--crs-accent);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--crs-primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #C8E6EE;
+        }
+        .detail-section-body { padding: 14px 18px; }
+        .field-label {
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--crs-muted); margin-bottom: 2px;
+        }
+        .field-value { font-size: 14px; color: var(--crs-dark); margin-bottom: 12px; }
+        .expect-card {
+            flex: 1; min-width: 0;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px; overflow: hidden;
+        }
+        .expect-card-header { padding: 8px 14px; font-weight: 700; font-size: 12px; color: white; }
+        .expect-card-body { padding: 12px 14px; font-size: 13px; line-height: 1.55; }
+    </style>
+}
+
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="VolunteerSignUp" asp-action="Index">Sign Up to Volunteer</a></li>
+                <li class="breadcrumb-item active">Task #@Model.TaskID</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Volunteer Task #@Model.TaskID</h1>
+        <p class="page-subtitle">
+            <span class="px-2 py-1 rounded-pill fw-bold"
+                  style="font-size:11px; background:#D1FAE5; color:#065F46;">
+                @Model.TaskStatus
+            </span>
+        </p>
+    </div>
+    <a asp-controller="VolunteerSignUp" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back to List
+    </a>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-card-text"></i> Task Description</div>
+            <div class="detail-section-body">
+                <p style="font-size:14px; line-height:1.6; margin:0;">@Model.TaskDescription</p>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-info-circle"></i> What to Expect</div>
+            <div class="detail-section-body">
+                <div class="d-flex flex-row gap-2 flex-wrap">
+                    <div class="expect-card">
+                        <div class="expect-card-header" style="background:#3B82F6;">
+                            <i class="bi bi-arrow-right-circle me-1"></i>Before
+                        </div>
+                        <div class="expect-card-body">@(Model.ExpectationBefore ?? "No information provided.")</div>
+                    </div>
+                    <div class="expect-card">
+                        <div class="expect-card-header" style="background:#10B981;">
+                            <i class="bi bi-play-circle me-1"></i>During
+                        </div>
+                        <div class="expect-card-body">@(Model.ExpectationDuring ?? "No information provided.")</div>
+                    </div>
+                    <div class="expect-card">
+                        <div class="expect-card-header" style="background:#8B5CF6;">
+                            <i class="bi bi-check-circle me-1"></i>After
+                        </div>
+                        <div class="expect-card-body">@(Model.ExpectationAfter ?? "No information provided.")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign Up Action -->
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-hand-thumbs-up"></i> Sign Up for This Task</div>
+            <div class="detail-section-body">
+                <p style="font-size:13px; color:var(--crs-muted); margin-bottom:12px;">
+                    By signing up, your request will be submitted for approval. You will be notified once it is confirmed.
+                </p>
+                <form asp-controller="VolunteerSignUp" asp-action="SignUp" method="post"
+                      onsubmit="return confirm('Confirm sign-up for Task #@Model.TaskID?\n\nThis will submit a pending approval request.')">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="taskID" value="@Model.TaskID" />
+                    <button type="submit" class="btn btn-crs-primary">
+                        <i class="bi bi-hand-thumbs-up me-1"></i>Sign Up for This Task
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-calendar-event"></i> Schedule &amp; Location</div>
+            <div class="detail-section-body">
+                <p class="field-label">Task Date</p>
+                <p class="field-value">
+                    @(Model.TaskDate.HasValue ? Model.TaskDate.Value.ToString("f") : "Date TBD")
+                </p>
+                <p class="field-label">Address</p>
+                <p class="field-value">@Model.Address</p>
+                @if (!string.IsNullOrWhiteSpace(Model.Phone))
+                {
+                    <p class="field-label">Phone</p>
+                    <p class="field-value"><a href="tel:@Model.Phone">@Model.Phone</a></p>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Email))
+                {
+                    <p class="field-label">Email</p>
+                    <p class="field-value"><a href="mailto:@Model.Email">@Model.Email</a></p>
+                }
+            </div>
+        </div>
+
+        @* Mouftaou Orou Dramani — Requirements section (CRS-VT-24) (04/23/2026) *@
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-clipboard-check"></i> Requirements</div>
+            <div class="detail-section-body">
+                <p class="field-label">Task Type</p>
+                <p class="field-value">
+                    <span class="px-2 py-1 rounded-pill fw-bold"
+                          style="font-size:11px; background:#EFF6FF; color:#1D4ED8;">
+                        @Model.TaskType
+                    </span>
+                </p>
+                <p class="field-label">Difficulty</p>
+                <p class="field-value">
+                    @{
+                        var diffBg = Model.Difficulty switch {
+                            "Light" => "#D1FAE5", "Heavy" => "#FEE2E2", _ => "#FEF3C7"
+                        };
+                        var diffColor = Model.Difficulty switch {
+                            "Light" => "#065F46", "Heavy" => "#991B1B", _ => "#92400E"
+                        };
+                    }
+                    <span class="px-2 py-1 rounded-pill fw-bold"
+                          style="font-size:11px; background:@diffBg; color:@diffColor;">
+                        @Model.Difficulty
+                    </span>
+                </p>
+                <p class="field-label">Physical Requirements</p>
+                <p class="field-value">
+                    @if (string.IsNullOrWhiteSpace(Model.PhysicalRequirements))
+                    {
+                        <span class="fst-italic text-muted">No specific physical requirements.</span>
+                    }
+                    else
+                    {
+                        @Model.PhysicalRequirements
+                    }
+                </p>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-info-circle"></i> Record Info</div>
+            <div class="detail-section-body">
+                <p class="field-label">Task ID</p>
+                <p class="field-value">@Model.TaskID</p>
+                <p class="field-label">Group ID</p>
+                <p class="field-value">@Model.GroupID</p>
+                <p class="field-label">Posted Date</p>
+                <p class="field-value">@Model.PostedDate.ToString("d")</p>
+            </div>
+        </div>
+    </div>
+</div>

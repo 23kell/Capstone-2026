@@ -32,6 +32,7 @@ namespace WpfPresentation.Pages
         private IServiceProviderManager _serviceProviderManager;
         private List<ServiceProviderDisplayItem> _allProviders;
         private List<ServiceProviderDisplayItem> _filteredProviders;
+        private readonly UserVM? _currentUser;
 
         /// <summary>
         /// Creator: Edward McKeown
@@ -39,13 +40,15 @@ namespace WpfPresentation.Pages
         /// Summary: Constructor that initializes the page components, creates the
         ///          ServiceProviderManager instance, and loads all service providers
         ///          from the logic layer for display and filtering.
-        /// Last updated by: Edward McKeown
-        /// Last updated: 01/31/2026
-        /// Changes: Initial Creation.
+        /// Last updated by: Mouftaou Orou Dramani
+        /// Last updated: 04/24/2026
+        /// Changes: Added optional currentUser parameter so the logged-in user is
+        ///          carried through to ServiceProviderDetailPage for appointment scheduling.
         /// </summary>
-        public ViewAllServiceProvidersPage()
+        public ViewAllServiceProvidersPage(UserVM? currentUser = null)
         {
             InitializeComponent();
+            _currentUser = currentUser;
             _serviceProviderManager = new ServiceProviderManager();
             LoadServiceProviders();
         }
@@ -332,7 +335,7 @@ namespace WpfPresentation.Pages
             Border border = sender as Border;
             if (border != null && border.DataContext is ServiceProviderDisplayItem selectedItem)
             {
-                NavigationService.Navigate(new ServiceProviderDetailPage(selectedItem.ProviderID));
+                NavigationService.Navigate(new ServiceProviderDetailPage(selectedItem.ProviderID, _currentUser));
             }
         }
 

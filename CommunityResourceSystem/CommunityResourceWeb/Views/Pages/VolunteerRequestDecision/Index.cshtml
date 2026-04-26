@@ -1,0 +1,116 @@
+@*
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/22/2026
+    Summary:        Volunteer Request Decisions list view. Shows all open (active) requests
+                    that volunteers can choose to accept or decline.
+*@
+
+@model IEnumerable<DataDomain.Request>
+
+@{
+    ViewData["Title"] = "Volunteer Request Decisions";
+    ViewData["ActivePage"] = "VolunteerRequestDecisions";
+}
+
+@section Styles {
+    <style>
+        .req-card {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 16px 18px;
+            transition: box-shadow 0.15s, border-color 0.15s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .req-card:hover {
+            box-shadow: 0 4px 12px rgba(74,144,164,0.15);
+            border-color: var(--crs-primary-light);
+        }
+        .meta-row {
+            font-size: 12.5px;
+            color: var(--crs-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .meta-row i { color: var(--crs-primary); }
+        .card-footer-row {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--crs-muted);
+        }
+        .no-results i { font-size: 40px; color: #CBD5E0; display: block; margin-bottom: 10px; }
+    </style>
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Volunteer Request Decisions</h1>
+        <p class="page-subtitle">
+            Review open community requests and decide whether to accept or decline them.
+        </p>
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        @foreach (var r in Model)
+        {
+            <div class="col">
+                <div class="req-card">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <span class="fw-semibold" style="font-size:14px;">@(r.RequestTypeID ?? "General")</span>
+                        <span class="px-2 py-1 rounded-pill fw-bold"
+                              style="font-size:10px; white-space:nowrap; background:#DBEAFE; color:#1E40AF;">
+                            Open
+                        </span>
+                    </div>
+
+                    <div class="meta-row">
+                        @(r.RequestDescription != null && r.RequestDescription.Length > 80
+                            ? r.RequestDescription.Substring(0, 80) + "…"
+                            : r.RequestDescription ?? "No description")
+                    </div>
+                    <div class="meta-row">
+                        <i class="bi bi-calendar-event"></i>
+                        @r.StartDateTime.ToString("ddd, MMM d yyyy h:mm tt")
+                    </div>
+                    <div class="meta-row">
+                        <i class="bi bi-geo-alt"></i> @(r.StartAddress ?? "—")
+                    </div>
+
+                    <div class="card-footer-row">
+                        <span style="font-size:11px; color:#9EAAB5;">ID: @r.RequestID</span>
+                        <a asp-controller="VolunteerRequestDecision" asp-action="Details"
+                           asp-route-id="@r.RequestID"
+                           class="btn btn-crs-outline btn-sm">
+                            <i class="bi bi-eye me-1"></i>Review
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="no-results">
+        <i class="bi bi-inbox"></i>
+        <p class="fw-semibold mb-1">No open requests at this time.</p>
+        <p style="font-size:13px;">Check back later — new requests are submitted regularly.</p>
+    </div>
+}

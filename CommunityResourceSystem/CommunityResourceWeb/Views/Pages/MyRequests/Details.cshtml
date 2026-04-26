@@ -1,0 +1,148 @@
+@*
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/22/2026
+    Summary:        Detail view for a single user request. Shows all fields and
+                    provides a cancel form with required reason input.
+*@
+
+@model DataDomain.Request
+
+@{
+    ViewData["Title"] = $"Request #{Model.RequestID}";
+    ViewData["ActivePage"] = "MyRequests";
+}
+
+@section Styles {
+    <style>
+        .detail-section {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        .detail-section-header {
+            background: var(--crs-accent);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--crs-primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #C8E6EE;
+        }
+        .detail-section-body { padding: 14px 18px; }
+        .field-label {
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--crs-muted); margin-bottom: 2px;
+        }
+        .field-value { font-size: 14px; color: var(--crs-dark); margin-bottom: 12px; }
+    </style>
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="MyRequests" asp-action="Index">My Requests</a></li>
+                <li class="breadcrumb-item active">Request #@Model.RequestID</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Request #@Model.RequestID</h1>
+        <p class="page-subtitle">
+            <span class="px-2 py-1 rounded-pill fw-bold"
+                  style="font-size:11px;
+                         background:@(Model.Active ? "#D1FAE5" : "#FEE2E2");
+                         color:@(Model.Active ? "#065F46" : "#991B1B");">
+                @(Model.Active ? "Active" : "Cancelled")
+            </span>
+        </p>
+    </div>
+    <a asp-controller="MyRequests" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back to My Requests
+    </a>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-card-text"></i> Request Details</div>
+            <div class="detail-section-body">
+                <p class="field-label">Request Type</p>
+                <p class="field-value">
+                    <span style="background:var(--crs-accent); color:var(--crs-primary-dark);
+                                 font-size:12px; font-weight:600; padding:2px 8px; border-radius:10px;">
+                        @(Model.RequestTypeID ?? "General")
+                    </span>
+                </p>
+                <p class="field-label">Description</p>
+                <p class="field-value">@(Model.RequestDescription ?? "—")</p>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-calendar-range"></i> Schedule</div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="field-label">Start Date &amp; Time</p>
+                        <p class="field-value">@Model.StartDateTime.ToString("f")</p>
+                        <p class="field-label">Start Address</p>
+                        <p class="field-value">@(Model.StartAddress ?? "—")</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">End Date &amp; Time</p>
+                        <p class="field-value">@Model.EndDateTime.ToString("f")</p>
+                        <p class="field-label">End Address</p>
+                        <p class="field-value">@(Model.EndAddress ?? "—")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Active)
+        {
+            <div class="detail-section">
+                <div class="detail-section-header"><i class="bi bi-x-circle"></i> Cancel Request</div>
+                <div class="detail-section-body">
+                    <form asp-controller="MyRequests" asp-action="Cancel" asp-route-id="@Model.RequestID"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to cancel this request? This action cannot be undone.')">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" style="font-size:13px;">
+                                Cancellation Reason <span class="text-danger">*</span>
+                            </label>
+                            <textarea name="cancellationReason" class="form-control" rows="3"
+                                      maxlength="1000" required
+                                      placeholder="Please explain why you are cancelling this request…"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-slash-circle me-1"></i>Cancel Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-5">
+        <div class="detail-section">
+            <div class="detail-section-header"><i class="bi bi-info-circle"></i> Record Info</div>
+            <div class="detail-section-body">
+                <p class="field-label">Request ID</p>
+                <p class="field-value">@Model.RequestID</p>
+                <p class="field-label">Submitted By (User ID)</p>
+                <p class="field-value">@(Model.UserID ?? "—")</p>
+                @if (Model.VolunteerID > 0)
+                {
+                    <p class="field-label">Assigned Volunteer ID</p>
+                    <p class="field-value">@Model.VolunteerID</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

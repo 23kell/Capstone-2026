@@ -1,0 +1,196 @@
+<!--
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/23/2026
+    Summary:        WPF page for CRS-VT-81 (View Upcoming Tasks), CRS-VT-23
+                    (Filter Tasks By Type), and CRS-VT-24 (View Task Requirements).
+                    Top area: filter bar (date picker, location text box, type ComboBox).
+                    Middle: DataGrid listing upcoming active tasks.
+                    Bottom: collapsible detail panel showing difficulty, physical
+                    requirements, and all three expectation fields when a row is selected.
+    Last Updated By: Mouftaou Orou Dramani
+    Last Updated:   04/23/2026
+    What Was Changed: Initial Creation
+-->
+<Page x:Class="WpfPresentation.Pages.VolunteerTasksPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:WpfPresentation.Pages"
+      mc:Ignorable="d"
+      d:DesignHeight="680" d:DesignWidth="950"
+      Title="Volunteer Tasks"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="50"/>
+            <!-- Filter bar -->
+            <RowDefinition Height="Auto"/>
+            <!-- Task list -->
+            <RowDefinition Height="*"/>
+            <!-- Detail panel -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ═══════════════════════════════════════════════════ -->
+        <!-- Header                                              -->
+        <!-- ═══════════════════════════════════════════════════ -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="btnBack" Grid.Column="0"
+                        Content="← Back" Click="btnBack_Click"
+                        Background="Transparent" Foreground="White"
+                        BorderThickness="0" FontSize="13" Cursor="Hand"
+                        Padding="0,0,15,0"/>
+                <TextBlock Grid.Column="1"
+                           Text="Volunteer Tasks"
+                           FontSize="18" FontWeight="Bold"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- ═══════════════════════════════════════════════════ -->
+        <!-- Filter bar (CRS-VT-81, CRS-VT-23)                  -->
+        <!-- ═══════════════════════════════════════════════════ -->
+        <Border Grid.Row="1" Background="#F5F5F5" Padding="15,10"
+                BorderBrush="#DDD" BorderThickness="0,0,0,1">
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+                <!-- Date filter -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,15,0" VerticalAlignment="Center">
+                    <TextBlock Text="Date:" Margin="0,0,6,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <DatePicker x:Name="dpTaskDate" Width="140"
+                                SelectedDateChanged="dpTaskDate_SelectedDateChanged"/>
+                </StackPanel>
+
+                <!-- Location filter -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,15,0" VerticalAlignment="Center">
+                    <TextBlock Text="Location:" Margin="0,0,6,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtLocation" Width="160"
+                             TextChanged="txtLocation_TextChanged"
+                             Padding="4,3"/>
+                </StackPanel>
+
+                <!-- Type filter -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,15,0" VerticalAlignment="Center">
+                    <TextBlock Text="Type:" Margin="0,0,6,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="cboTaskType" Width="160"
+                              SelectionChanged="cboTaskType_SelectionChanged"/>
+                </StackPanel>
+
+                <!-- Reset button -->
+                <Button x:Name="btnReset" Content="Reset Filters"
+                        Click="btnReset_Click"
+                        Background="#4A90A4" Foreground="White"
+                        BorderThickness="0" Padding="10,5"
+                        Cursor="Hand"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- ═══════════════════════════════════════════════════ -->
+        <!-- Task list                                           -->
+        <!-- ═══════════════════════════════════════════════════ -->
+        <Grid Grid.Row="2">
+            <!-- Empty-state message -->
+            <TextBlock x:Name="tbEmptyState"
+                       Text="No upcoming tasks match your filters."
+                       FontSize="15" Foreground="#888"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Visibility="Collapsed"/>
+
+            <DataGrid x:Name="dgTasks"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionChanged="dgTasks_SelectionChanged"
+                      HeadersVisibility="Column"
+                      CanUserResizeRows="False"
+                      GridLinesVisibility="Horizontal"
+                      AlternatingRowBackground="#F9FBFC"
+                      Margin="0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Type"        Binding="{Binding TaskType}"        Width="130"/>
+                    <DataGridTextColumn Header="Description" Binding="{Binding TaskDescription}" Width="*"/>
+                    <DataGridTextColumn Header="Date"        Binding="{Binding TaskDate, StringFormat=\{0:MM/dd/yyyy\}}" Width="100"/>
+                    <DataGridTextColumn Header="Difficulty"  Binding="{Binding Difficulty}"      Width="100"/>
+                    <DataGridTextColumn Header="Location"    Binding="{Binding Address}"         Width="200"/>
+                    <DataGridTextColumn Header="Status"      Binding="{Binding TaskStatus}"      Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <!-- ═══════════════════════════════════════════════════ -->
+        <!-- Detail panel (CRS-VT-24)                           -->
+        <!-- ═══════════════════════════════════════════════════ -->
+        <Border x:Name="pnlDetail" Grid.Row="3"
+                Background="#EEF6FA" Padding="15,12"
+                BorderBrush="#4A90A4" BorderThickness="0,2,0,0"
+                Visibility="Collapsed">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Task title -->
+                <TextBlock x:Name="tbDetailTitle" Grid.Row="0" Grid.ColumnSpan="2"
+                           FontSize="15" FontWeight="Bold" Foreground="#2C5F6F"
+                           Margin="0,0,0,8" TextWrapping="Wrap"/>
+
+                <!-- Difficulty -->
+                <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,6">
+                    <TextBlock Text="Difficulty: " FontWeight="SemiBold"/>
+                    <TextBlock x:Name="tbDifficulty"/>
+                </StackPanel>
+
+                <!-- Physical requirements -->
+                <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,6">
+                    <TextBlock Text="Physical Requirements:" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                    <TextBlock x:Name="tbPhysicalReq" TextWrapping="Wrap" Foreground="#555"/>
+                </StackPanel>
+
+                <!-- Contact -->
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,0,6">
+                    <TextBlock Text="Contact:" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                    <TextBlock x:Name="tbPhone" Foreground="#555"/>
+                    <TextBlock x:Name="tbEmail" Foreground="#555"/>
+                </StackPanel>
+
+                <!-- Expectations -->
+                <Expander Grid.Row="3" Grid.ColumnSpan="2" Header="What to Expect" Margin="0,6,0,0">
+                    <StackPanel Margin="10,6,0,0">
+                        <TextBlock Text="Before:" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="tbBefore" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                        <TextBlock Text="During:" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="tbDuring" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                        <TextBlock Text="After:" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="tbAfter"  TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Expander>
+
+                <!-- Close button -->
+                <Button Grid.Row="4" Grid.ColumnSpan="2" Content="Close Detail"
+                        Click="btnCloseDetail_Click"
+                        HorizontalAlignment="Right" Margin="0,10,0,0"
+                        Background="#888" Foreground="White"
+                        BorderThickness="0" Padding="10,4" Cursor="Hand"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

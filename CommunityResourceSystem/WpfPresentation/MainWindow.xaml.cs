@@ -163,6 +163,8 @@ namespace WpfPresentation
                 forClientsChildren.Add(new NavChild { IsSeparator = true });
                 forClientsChildren.AddRange(new List<NavChild>
                 {
+                    new NavChild { Label = "Schedule Appointment", Emoji = "🗓️",
+                        OnClick = () => FeatureFrame.Navigate(new ViewAllServiceProvidersPage(_accessToken)) },
                     new NavChild { Label = "My Appointments", Emoji = "📅",
                         OnClick = () => FeatureFrame.Navigate(new ViewAllAppointmentServices()) },
                     new NavChild { Label = "My Requests", Emoji = "📋",
@@ -261,7 +263,7 @@ namespace WpfPresentation
                             Label = $"── {prov.OrganizationName} ──",
                             Emoji = "🏢",
                             OnClick = () => FeatureFrame.Navigate(
-                                new ServiceProviderDetailPage(prov.ProviderID))
+                                new ServiceProviderDetailPage(prov.ProviderID, _accessToken))
                         });
                         providerChildren.AddRange(BuildSingleProviderChildren(prov));
                         providerChildren.Add(new NavChild { IsSeparator = true });
@@ -285,7 +287,7 @@ namespace WpfPresentation
                     Children = new List<NavChild>
                     {
                         new NavChild { Label = "All Service Providers", Emoji = "🔍",
-                            OnClick = () => FeatureFrame.Navigate(new ViewAllServiceProvidersPage()) },
+                            OnClick = () => FeatureFrame.Navigate(new ViewAllServiceProvidersPage(_accessToken)) },
                         new NavChild { Label = "Create Provider Account", Emoji = "➕",
                             OnClick = () =>
                             {
@@ -397,7 +399,7 @@ namespace WpfPresentation
             {
                 new NavChild { Label = "Provider Profile", Emoji = "📋",
                     OnClick = () => FeatureFrame.Navigate(
-                        new ServiceProviderDetailPage(prov.ProviderID)) },
+                        new ServiceProviderDetailPage(prov.ProviderID, _accessToken)) },
                 new NavChild { Label = "Walk-In Periods", Emoji = "🚶",
                     OnClick = () => FeatureFrame.Navigate(
                         new WalkInPeriodListPage(prov.ProviderID)) },
@@ -1432,10 +1434,10 @@ namespace WpfPresentation
             {
                 MessageBox.Show("Please log in to view providers.",
                     "Authentication Required", MessageBoxButton.OK, MessageBoxImage.Information);
-                RequireLoginThenNavigate(() => new ViewAllServiceProvidersPage());
+                RequireLoginThenNavigate(() => new ViewAllServiceProvidersPage(_accessToken));
                 return;
             }
-            FeatureFrame.Navigate(new ViewAllServiceProvidersPage());
+            FeatureFrame.Navigate(new ViewAllServiceProvidersPage(_accessToken));
         }
 
         private void mnuWalkInPeriodListPage_Click(object sender, RoutedEventArgs e)
@@ -2350,13 +2352,13 @@ namespace WpfPresentation
                 {
                     MessageBox.Show("Please select a provider from the list to update.",
                         "Select Provider", MessageBoxButton.OK, MessageBoxImage.Information);
-                    return new ViewAllServiceProvidersPage();
+                    return new ViewAllServiceProvidersPage(_accessToken);
                 });
                 return;
             }
             MessageBox.Show("Please select a provider from the list to update.",
                 "Select Provider", MessageBoxButton.OK, MessageBoxImage.Information);
-            FeatureFrame.Navigate(new ViewAllServiceProvidersPage());
+            FeatureFrame.Navigate(new ViewAllServiceProvidersPage(_accessToken));
         }
 
         private void mnuDeactivateProvider_Click(object sender, RoutedEventArgs e)
@@ -2369,13 +2371,13 @@ namespace WpfPresentation
                 {
                     MessageBox.Show("Please select a provider from the list to deactivate.",
                         "Select Provider", MessageBoxButton.OK, MessageBoxImage.Information);
-                    return new ViewAllServiceProvidersPage();
+                    return new ViewAllServiceProvidersPage(_accessToken);
                 });
                 return;
             }
             MessageBox.Show("Please select a provider from the list to deactivate.",
                 "Select Provider", MessageBoxButton.OK, MessageBoxImage.Information);
-            FeatureFrame.Navigate(new ViewAllServiceProvidersPage());
+            FeatureFrame.Navigate(new ViewAllServiceProvidersPage(_accessToken));
         }
 
         private void mnuEditAccount_Click(object sender, RoutedEventArgs e)
@@ -2708,6 +2710,212 @@ namespace WpfPresentation
                 return;
             }
             FeatureFrame.Navigate(new ViewAccountPage(this, _accessToken));
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/23/2026
+        /// Summary: Navigates to MyAppointmentsPage where the authenticated user can view
+        ///          upcoming confirmed appointments (SR-UC-23) and cancel them (SR-UC-22).
+        /// </summary>
+        private void mnuMyAppointments_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view your appointments.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new MyAppointmentsPage(this, _accessToken));
+                return;
+            }
+
+            FeatureFrame.Navigate(new MyAppointmentsPage(this, _accessToken));
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/22/2026
+        /// Summary: Navigates the logged-in volunteer to the Sign Up to Volunteer page.
+        ///          Retrieves the volunteer profile using IVolunteerManager and passes
+        ///          the VolunteerID to the page. Catches AuthenticationException if the
+        ///          user is not a registered volunteer.
+        /// </summary>
+        private void mnuVolunteerSignUp_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to sign up to volunteer.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    try
+                    {
+                        var volunteer = _volunteerManager.GetVolunteerByUserID(_accessToken.UserID);
+                        return (Page)new VolunteerSignUpPage(volunteer.VolunteerID);
+                    }
+                    catch (AuthenticationException)
+                    {
+                        MessageBox.Show("You must be a registered volunteer to access this page.");
+                        return new HomePage(_accessToken);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.InnerException != null
+                            ? ex.Message + "\n\n" + ex.InnerException.Message
+                            : ex.Message);
+                        return new HomePage(_accessToken);
+                    }
+                });
+                return;
+            }
+            try
+            {
+                var volunteer = _volunteerManager.GetVolunteerByUserID(_accessToken.UserID);
+                FeatureFrame.Navigate(new VolunteerSignUpPage(volunteer.VolunteerID));
+            }
+            catch (AuthenticationException)
+            {
+                MessageBox.Show("You must be a registered volunteer to access this page.");
+                FeatureFrame.Navigate(new HomePage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                string detail = ex.InnerException != null
+                    ? ex.Message + "\n\n" + ex.InnerException.Message
+                    : ex.Message;
+                MessageBox.Show("Unable to open the Volunteer Sign Up page.\n\n" + detail,
+                    "Navigation Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/22/2026
+        /// Summary: Navigates the logged-in volunteer to the View Open Requests page
+        ///          where they can accept or decline community requests.
+        ///          Retrieves the volunteer profile using IVolunteerManager and passes
+        ///          the VolunteerID to the page.
+        /// </summary>
+        private void mnuVolunteerRequestDecisions_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view volunteer request decisions.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    try
+                    {
+                        var volunteer = _volunteerManager.GetVolunteerByUserID(_accessToken.UserID);
+                        return (Page)new ViewOpenRequestsPage(volunteer.VolunteerID);
+                    }
+                    catch (AuthenticationException)
+                    {
+                        MessageBox.Show("You must be a registered volunteer to access this page.");
+                        return new HomePage(_accessToken);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.InnerException != null
+                            ? ex.Message + "\n\n" + ex.InnerException.Message
+                            : ex.Message);
+                        return new HomePage(_accessToken);
+                    }
+                });
+                return;
+            }
+            try
+            {
+                var volunteer = _volunteerManager.GetVolunteerByUserID(_accessToken.UserID);
+                FeatureFrame.Navigate(new ViewOpenRequestsPage(volunteer.VolunteerID));
+            }
+            catch (AuthenticationException)
+            {
+                MessageBox.Show("You must be a registered volunteer to access this page.");
+                FeatureFrame.Navigate(new HomePage(_accessToken));
+            }
+            catch (Exception ex)
+            {
+                string detail = ex.InnerException != null
+                    ? ex.Message + "\n\n" + ex.InnerException.Message
+                    : ex.Message;
+                MessageBox.Show("Unable to open the Volunteer Request Decisions page.\n\n" + detail,
+                    "Navigation Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/23/2026
+        /// Summary: Navigates to VolunteerTasksPage where the authenticated user can browse
+        ///          upcoming active tasks and filter by date, location, or type.
+        ///          Implements CRS-VT-81, CRS-VT-23, and CRS-VT-24.
+        /// </summary>
+        private void mnuVolunteerTasks_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view volunteer tasks.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new Pages.VolunteerTasksPage(this, _accessToken));
+                return;
+            }
+
+            FeatureFrame.Navigate(new Pages.VolunteerTasksPage(this, _accessToken));
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/23/2026
+        /// Summary: Navigates to SetTaskPreferencesPage where the authenticated user can
+        ///          select the task types they prefer. Implements CRS-VT-86.
+        /// </summary>
+        private void mnuTaskPreferences_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to set your task preferences.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() => new Pages.SetTaskPreferencesPage(this, _accessToken));
+                return;
+            }
+
+            FeatureFrame.Navigate(new Pages.SetTaskPreferencesPage(this, _accessToken));
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/23/2026
+        /// Summary: Navigates to AdminResetPasswordPage so the admin can search for
+        ///          a user and set a new password on their behalf.
+        /// </summary>
+        private void mnuAdminResetPassword_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null || !_accessToken.Roles.Contains("Admin"))
+            {
+                MessageBox.Show(
+                    "You must be logged in as an Admin to reset user passwords.",
+                    "Access Denied",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            FeatureFrame.Navigate(new Pages.AdminResetPasswordPage(this, _accessToken));
         }
     }
 }

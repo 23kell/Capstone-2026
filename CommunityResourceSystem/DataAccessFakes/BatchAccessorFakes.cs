@@ -289,7 +289,7 @@ namespace DataAccessFakes
             return results;
         }
 
-        /// <Summary>
+		/// <Summary>
         /// Creator: Asle Hagen, Caspian Wilson
         /// Created: 04/20/2026
         /// Summary: Delete/restore a perishable batch, or rather deactivate/reactivate
@@ -312,6 +312,64 @@ namespace DataAccessFakes
             }
 
             return updated;
+        }
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Deactivates an existing PerishableBatch from the _perishablesList
+        ///          where the PerishableBatchID matches
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeactivatePerishableBatch(int perishableBatchID)
+        {
+            int count = 0;
+
+            for (int i = 0; i < _perishablesList.Count; i++)
+            {
+                if (_perishablesList[i].PerishableBatchID == perishableBatchID)
+                {
+                    if (_perishablesList[i].Active == true)
+                    {
+                        _perishablesList[i].Active = false;
+                        count++;
+                    }
+                    break;
+                }
+            }
+
+            return count;
+        }
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Reactivates a deactivated PerishableBatch from the _perishablesList
+        ///          where the PerishableBatchID matches
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int ReactivatePerishableBatch(int perishableBatchID)
+        {
+            int count = 0;
+
+            for (int i = 0; i < _perishablesList.Count; i++)
+            {
+                if (_perishablesList[i].PerishableBatchID == perishableBatchID)
+                {
+                    if (_perishablesList[i].Active == false)
+                    {
+                        _perishablesList[i].Active = true;
+                        count++;
+                    }
+                    break;
+                }
+            }
+
+            return count;
         }
     }
 }

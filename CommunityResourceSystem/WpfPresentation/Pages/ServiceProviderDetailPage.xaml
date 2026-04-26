@@ -204,9 +204,15 @@
         <Border Grid.Row="2" Background="#F5F5F5" 
                 BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" 
                 Padding="15,10">
-            <StackPanel Orientation="Horizontal" 
+            <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Right">
-                <Button x:Name="btnContact" Content="Contact" 
+                <Button x:Name="btnScheduleAppointment"
+                        Content="Schedule Appointment"
+                        Width="160" Height="35" Margin="5"
+                        Background="#4A90A4" Foreground="White"
+                        FontWeight="Bold" Click="btnScheduleAppointment_Click"
+                        Visibility="Collapsed"/>
+                <Button x:Name="btnContact" Content="Contact"
                         Width="100" Height="35" Margin="5"
                         Background="#28A745" Foreground="White"
                         FontWeight="Bold" Click="btnContact_Click"/>

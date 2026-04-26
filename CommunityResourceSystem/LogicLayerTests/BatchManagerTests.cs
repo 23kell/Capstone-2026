@@ -343,5 +343,58 @@ namespace LogicLayerTests
             Assert.AreEqual(expectedType1, actual[0]);
             Assert.AreEqual(expectedType2, actual[1]);
         }
+
+        [TestMethod]
+        public void TestDeactivatePerishableBatchReturnsTrueWithValidID()
+        {
+            // arrange
+            const int perishableBatchID = 1;
+            const bool expected = true;
+            bool actual = false;
+
+            // act
+            actual = _batchManager.DeactivatePerishableBatch(perishableBatchID);
+
+            // assert
+            Assert.AreEqual(expected, actual);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestDeactivatePerishableBatchThrowsApplicationExceptionWithInvalidID()
+        {
+            const int perishableBatchID = 999;
+            bool actual = false;
+
+            actual = _batchManager.DeactivatePerishableBatch(perishableBatchID);
+
+        }
+
+        [TestMethod]
+        public void TestReactivatePerishableBatchReturnsTrueWithValidID()
+        {
+            // arrange
+            const int perishableBatchID = 1;
+            const bool expected = true;
+            bool actual = false;
+
+            // act
+            // We first deactivate so it is in a valid state to be reactivated
+            _batchManager.DeactivatePerishableBatch(perishableBatchID);
+            actual = _batchManager.ReactivatePerishableBatch(perishableBatchID);
+
+            // assert
+            Assert.AreEqual(expected, actual);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ApplicationException))]
+        public void TestReactivatePerishableBatchThrowsApplicationExceptionWithInvalidID()
+        {
+            const int perishableBatchID = 999;
+            bool actual = false;
+
+            actual = _batchManager.ReactivatePerishableBatch(perishableBatchID);
+        }
     }
 }

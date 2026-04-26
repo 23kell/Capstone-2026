@@ -281,25 +281,58 @@ namespace CommunityResourceWeb.Controllers
             }
         }
 
-        // GET: BatchController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: BatchController/Delete/5
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 04/24/2026
+        /// Summary: Deactivates a batch.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 04/24/2026
+        /// Changes: Deactivate [POST] Initial Creation.
+        /// </summary>
         [HttpPost]
+        [Route("Batch/Deactivate/{batchID}")]
+        [Authorize(Roles = "Admin,Service Provider")]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public ActionResult Deactivate(int batchID)
         {
             try
             {
-                return RedirectToAction(nameof(Index));
+                _batchManager.DeactivatePerishableBatch(batchID);
+                TempData["SuccessMessage"] = $"Perishable batch '{batchID}' deactivated successfully!";
             }
-            catch
+            catch (Exception ex)
             {
-                return View();
+                _logger.LogError(ex, "Error deactivating a perishable batch.");
+                TempData["ErrorMessage"] = $"Failed to deactivate perishable batch {batchID}. Please try again.";
             }
+            return RedirectToAction(nameof(Index));
+        }
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 04/24/2026
+        /// Summary: Reactivates a batch.
+        /// Last updated by: Ryan VandenBerg
+        /// Last updated: 04/24/2026
+        /// Changes: Reactivate [POST] Initial Creation.
+        /// </summary>
+        [HttpPost]
+        [Route("Batch/Activate/{batchID}")]
+        [Authorize(Roles = "Admin,Service Provider")]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reactivate(int batchID)
+        {
+            try
+            {
+                _batchManager.ReactivatePerishableBatch(batchID);
+                TempData["SuccessMessage"] = $"Perishable batch '{batchID}' reactivated successfully!";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error reactivating a perishable batch.");
+                TempData["ErrorMessage"] = $"Failed to reactivate perishable batch {batchID}. Please try again.";
+            }
+            return RedirectToAction(nameof(Index));
         }
 
         /// <summary>

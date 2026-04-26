@@ -81,11 +81,34 @@ namespace DataAccessInterfaces
         /// <summary>
         /// Creator: Caspian Wilson
         /// Created: 2026-04-10
-        /// Summary: Select a perishable batch based on the id
+        /// Summary: Deactivates or reactivates a perishable batch by ID.
+        ///          Pass active=false to deactivate, active=true to reactivate.
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2026-04-10
         /// What Was Changed: Inital Creation
         /// </summary>
         public int DeactivateReactivatePerishableBatchByID(int id, bool active);
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Deactivates the PerishableBatch at the id.
+        ///          Returns number of rows affected.
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int DeactivatePerishableBatch(int perishableBatchID);
+
+        /// <summary>
+        /// Creator: Ryan VandenBerg
+        /// Created: 2026-04-24
+        /// Summary: Reactivates the PerishableBatch at the id.
+        ///          Returns number of rows affected.
+        /// Last Updated By: Ryan VandenBerg
+        /// Last Updated: 2026-04-24
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int ReactivatePerishableBatch(int perishableBatchID);
     }
 }

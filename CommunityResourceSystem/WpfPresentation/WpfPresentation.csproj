@@ -32,11 +32,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Emoji.Wpf" Version="0.3.4" />
-    <PackageReference Include="Extended.Wpf.Toolkit" Version="5.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Resource Include="Images\BlankImage(NoImageSelected)\noimage.png" />
     <Resource Include="Images\headshots\CameronBredberg_headshot.jpg" />
     <Resource Include="Images\headshots\edward_mckeown.jpg">

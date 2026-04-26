@@ -7,20 +7,23 @@ sqlcmd -S localhost -C -E -i MohmedAhmed\LogIn_LogOut_db.sql
 sqlcmd -S localhost -C -E -i MohmedAhmed\Events_db.sql
 sqlcmd -S localhost -C -E -i MohmedAhmed\Shipment_db.sql
 
-REM Mouftaou Orou Dramani DB Additions: Latest 2026-02-18
+REM Mouftaou Orou Dramani DB Additions: My Requests / Recipient Request (CRS-SR-04 / CRS-SR-03) - Latest 2026-02-18
 sqlcmd -S localhost -C -E -i MouftaouO_Database\CRS-SR-04_And_CRS-SR-03_Recipient_Request.sql
 
 REM Edward M DB Additions: Latest 2026-02-6
 sqlcmd -S localhost -C -E -i EdwardMcKeown\service_provider_db.sql
 REM Edward M DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -C -E -i EdwardMcKeown\walk_in_period_db.sql
+
 REM Edward M DB Additions: Latest 2026-03-20
 sqlcmd -S localhost -C -E -i EdwardMcKeown\referral_select_SPs.sql
 sqlcmd -S localhost -C -E -i EdwardMcKeown\role_select_all_SP.sql
 sqlcmd -S localhost -C -E -i EdwardMcKeown\announcement_subscription_db.sql
 sqlcmd -S localhost -C -E -i EdwardMcKeown\announcement_subscription_sample_data.sql
+
 REM Edward M DB Additions: CRS-SYS-103 User Settings - Latest 2026-03-28
 sqlcmd -S localhost -C -E -i EdwardMcKeown\user_settings_db.sql
+
 REM Edward M DB Additions: CRS-SP-81 / CRS-SYS-104-106 Service Provider Application - Latest 2026-03-29
 sqlcmd -S localhost -C -E -i EdwardMcKeown\provider_application_db.sql
 REM Edward M DB Additions: CRS-SYS-110/111/112/113/116 - Latest 2026-03-29
@@ -59,6 +62,12 @@ sqlcmd -S localhost -C -E -i YahyaHalim\DonationRequirements.sql
 sqlcmd -S localhost -C -E -i YahyaHalim\AdminDonationDeactivation.sql
 sqlcmd -S localhost -C -E -i YahyaHalim\CheckInDonation.sql
 sqlcmd -S localhost -C -E -i YahyaHalim\DonationDropOffTime.sql
+REM Yahya Halim DB Additions (patch scripts - REMOVED 2026-04-26):
+REM TagDonations.sql had broken syntax (trailing commas) and conflicted with Caspian's
+REM Receiving_Record_DB.sql which now defines Category in the table directly.
+REM FixCheckInColumns.sql is no longer needed - DonationCheckIn columns are now in
+REM CheckInDonation.sql, TempLog.DonationCheckInID is in Hunter's create_tables.sql,
+REM and Item.UpdatedAt is in Hunter's create_tables.sql.
 
 REM Lawson DB Additions: Latest 2026-02-08
 sqlcmd -S localhost -C -E -i LawsonBrandenburg\LawsonTableBuildFiles.sql
@@ -86,7 +95,12 @@ sqlcmd -S localhost -C -E -i NicoleShireman\acceptableDonationItems.sql
 
 REM Ryan VandenBerg DB Additions: Latest 2026-02-11
 sqlcmd -S localhost -C -E -i RyanVandenBerg\sponsor.sql
-sqlcmd -S localhost -C -E -i RyanVandenBerg\appointmentslot.sql
+REM RyanVandenBerg\appointmentslot.sql -- COMMENTED OUT: Ryan's schema uses BookingID NVARCHAR(50) GUID
+REM which conflicts with Mouftaou Orou Dramani's Appointment_feature.sql (BookingID INT IDENTITY).
+REM Mouftaou has taken over the appointment scheduling feature.
+
+REM Mouftaou Orou Dramani DB Additions: Schedule Appointment / My Appointments (SR-UC-21/22/23) - Latest 2026-04-23
+sqlcmd -S localhost -C -E -i MouftaouO_Database\Appointment_feature.sql
 
 REM Cooper Wilson DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -C -E -i CooperWilson\user_SP.sql
@@ -96,6 +110,9 @@ sqlcmd -S localhost -C -E -i CooperWilson\donation_request_SP.sql
 
 REM Luke Hackman DB Additions: Latest 2026-02-18
 sqlcmd -S localhost -C -E -i LukeH_Database\password_reset_token.sql
+
+REM Mouftaou Orou Dramani DB Additions: Admin Reset User Password - Latest 2026-04-23
+sqlcmd -S localhost -C -E -i MouftaouO_Database\Admin_Reset_User_Password.sql
 
 REM Camren Munn DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -C -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql
@@ -109,6 +126,9 @@ sqlcmd -S localhost -C -E -i CaspianWilson\Perishable_Batch_DB.sql
 sqlcmd -S localhost -C -E -i CaspianWilson\Receiving_Record_DB.sql
 sqlcmd -S localhost -C -E -i CaspianWilson\Volunteer_DB.sql
 
+REM Yahya Halim DB Additions (REMOVED 2026-04-26):
+REM Add_Category_To_ReceivingRecord.sql duplicated 4 procs already created by Caspian's
+REM Receiving_Record_DB.sql with Category column. No longer needed.
 
 REM Abe Kidane DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -C -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql
@@ -133,6 +153,18 @@ sqlcmd -S localhost -C -E -i CelesteBrammer\create_update_referral_record.sql
 REM Celeste Brammer DB Additions: Latest 2026-02-13
 sqlcmd -S localhost -C -E -i CelesteBrammer\view_and_retract_from_accepted_requests.sql
 
+REM Mouftaou Orou Dramani DB Additions: Volunteer Sign-Up Feature (CRS-VT) - Latest 2026-04-22
+sqlcmd -S localhost -C -E -i MouftaouO_Database\Volunteer_SignUp_Feature.sql
+
+REM Mouftaou Orou Dramani DB Additions: Volunteer Request Decision (CRS-VT) - Latest 2026-04-22
+sqlcmd -S localhost -C -E -i MouftaouO_Database\Volunteer_Request_Decision.sql
+
+REM Mouftaou Orou Dramani DB Additions: View Upcoming Tasks / Filter By Type / Task Requirements (CRS-VT-81/23/24/86) - Latest 2026-04-23
+sqlcmd -S localhost -C -E -i MouftaouO_Database\Task_New_Features.sql
+
+REM Mouftaou Orou Dramani DB Additions: Task New Features Seed Data - Latest 2026-04-23
+sqlcmd -S localhost -C -E -i MouftaouO_Database\Task_New_Features_SeedData.sql
+
 REM Cameron Bredberg DB Additions: Latest 2026-03-22
 sqlcmd -S localhost -C -E -i CameronBredberg\insert_section_records.sql
 
@@ -143,7 +175,6 @@ REM Edward M DB Additions: CRS-SYS-103 User Settings - Latest 2026-04-19
 sqlcmd -S localhost -C -E -i EdwardMcKeown\service_referral_case_db.sql
 
 echo .
-echo if no error messages appear, the db was created 
+echo if no error messages appear, the db was created
 echo but you should still check for yourself
 pause
-

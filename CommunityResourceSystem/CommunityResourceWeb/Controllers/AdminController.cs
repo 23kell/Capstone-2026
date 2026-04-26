@@ -5,9 +5,11 @@
 //                 "Admin" role — mirrors the WPF AdminPanelPage role check and the
 //                 AboutWindow which is opened from the Help menu.
 //                 Route prefix: /Admin
-// Last Updated By: Edward McKeown
-// Last Updated:    03/26/2026
-// What Was Changed: Initial Creation.
+// Last Updated By: Mouftaou Orou Dramani
+// Last Updated:    04/23/2026
+// What Was Changed: Added IPasswordResetTokenManager injection and Admin Reset
+//                   Password actions (ResetPassword GET list, ResetPasswordConfirm
+//                   GET form, ResetPasswordConfirm POST handler).
 using CommunityResourceWeb.Models;
 using DataDomain;
 using LogicLayer;
@@ -42,13 +44,21 @@ namespace CommunityResourceWeb.Controllers
 		private readonly IUserManager _userManager;
         private readonly IRoleManager _roleManager;
         private readonly IDependencyGroupManager _dependencyGroupManager;
+        // Mouftaou Orou Dramani — 04/23/2026: injected for Admin Password Reset feature
+        private readonly IPasswordResetTokenManager _passwordResetTokenManager;
 
-        public AdminController(ILogger<AdminController> logger, IUserManager userManager, IRoleManager roleManager, IDependencyGroupManager dependencyGroupManager)
+        public AdminController(
+            ILogger<AdminController> logger,
+            IUserManager userManager,
+            IRoleManager roleManager,
+            IDependencyGroupManager dependencyGroupManager,
+            IPasswordResetTokenManager passwordResetTokenManager)
         {
             _logger = logger;
 			_userManager = userManager;
             _roleManager = roleManager;
             _dependencyGroupManager = dependencyGroupManager;
+            _passwordResetTokenManager = passwordResetTokenManager;
         }
 
         // =====================================================================
@@ -467,6 +477,128 @@ namespace CommunityResourceWeb.Controllers
             {
                 TempData["ErrorMessage"] = "Failed to deactivate account associated with " + email + ".\n" + ex.Message;
                 return View();
+            }
+        }
+
+        // =====================================================================
+        // Admin Password Reset  — Mouftaou Orou Dramani (04/23/2026)
+        // Mirrors the WPF AdminResetPasswordPage.xaml/cs flow.
+        // =====================================================================
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/23/2026
+        /// Summary: GET — Shows a searchable list of all users so the admin can
+        ///          pick one whose password needs to be reset. Accepts an optional
+        ///          search term that filters by name or email (case-insensitive).
+        ///          Route: /Admin/ResetPassword
+        /// </summary>
+        [HttpGet]
+        public IActionResult ResetPassword(string? search)
+        {
+            try
+            {
+                var users = _userManager.GetUsers();
+
+                if (!string.IsNullOrWhiteSpace(search))
+                {
+                    string term = search.Trim().ToLower();
+                    users = users.Where(u =>
+                        (u.GivenName  ?? "").ToLower().Contains(term) ||
+                        (u.FamilyName ?? "").ToLower().Contains(term) ||
+                        (u.Email      ?? "").ToLower().Contains(term))
+                        .ToList();
+                }
+
+                ViewBag.Search = search;
+                return View("~/Views/Pages/Admin/ResetPassword.cshtml", users);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading user list for password reset");
+                TempData["ErrorMessage"] = "Unable to load users. Please try again.";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/23/2026
+        /// Summary: GET — Shows the password-entry confirmation form for the
+        ///          user identified by userID. Pre-fills the display fields (name,
+        ///          email, active status) so the admin can confirm they chose the
+        ///          right account before typing a new password.
+        ///          Route: /Admin/ResetPasswordConfirm?userID=xxx
+        /// </summary>
+        [HttpGet]
+        public IActionResult ResetPasswordConfirm(string userID)
+        {
+            if (string.IsNullOrWhiteSpace(userID))
+            {
+                TempData["ErrorMessage"] = "No user selected.";
+                return RedirectToAction(nameof(ResetPassword));
+            }
+
+            try
+            {
+                var user = _userManager.GetUser(userID);
+                var vm = new AdminResetPasswordViewModel
+                {
+                    UserID   = user.UserID   ?? userID,
+                    FullName = $"{user.GivenName} {user.FamilyName}".Trim(),
+                    Email    = user.Email    ?? "",
+                    IsActive = user.IsActive,
+                };
+                return View("~/Views/Pages/Admin/ResetPasswordConfirm.cshtml", vm);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error loading user for password reset confirm");
+                TempData["ErrorMessage"] = "Could not load user details.";
+                return RedirectToAction(nameof(ResetPassword));
+            }
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/23/2026
+        /// Summary: POST — Validates the new password (min 8 chars, confirmation
+        ///          match enforced by model annotations) then calls
+        ///          IPasswordResetTokenManager.ResetUserPasswordViaEmail which
+        ///          hashes the plaintext password and writes it to the database via
+        ///          sp_reset_user_password_via_email. Redirects to ResetPassword on
+        ///          success so the admin can reset another account if needed.
+        ///          Route: POST /Admin/ResetPasswordConfirm
+        /// </summary>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult ResetPasswordConfirm(AdminResetPasswordViewModel vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View("~/Views/Pages/Admin/ResetPasswordConfirm.cshtml", vm);
+            }
+
+            try
+            {
+                bool success = _passwordResetTokenManager.ResetUserPasswordViaEmail(
+                    vm.UserID, vm.NewPassword);
+
+                if (success)
+                {
+                    TempData["SuccessMessage"] =
+                        $"Password for {vm.FullName} ({vm.Email}) has been reset successfully.";
+                    return RedirectToAction(nameof(ResetPassword));
+                }
+
+                ModelState.AddModelError("", "The password could not be updated. The user may be inactive.");
+                return View("~/Views/Pages/Admin/ResetPasswordConfirm.cshtml", vm);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error resetting password for user {UserID}", vm.UserID);
+                ModelState.AddModelError("", "An error occurred while resetting the password: " + ex.Message);
+                return View("~/Views/Pages/Admin/ResetPasswordConfirm.cshtml", vm);
             }
         }
     }

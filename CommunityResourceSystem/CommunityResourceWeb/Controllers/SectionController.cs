@@ -50,6 +50,7 @@ namespace CommunityResourceWeb.Controllers
         /// What Was Changed: Removed dependency injection dependency and retained section/course loading through local manager instances.
         /// </summary>
         [HttpGet]
+        [Authorize(Roles = "Admin,Manager")]
         public IActionResult Index(string searchText, int? courseId, string activeFilter = "active")
         {
             var vm = new SectionIndexViewModel
@@ -364,7 +365,7 @@ namespace CommunityResourceWeb.Controllers
         {
             ViewData["ActivePage"] = "MySignedUpSections";
 
-            var vm = new MySignedUpSectionsViewModel();
+            var vm = new SectionIndexViewModel();
 
             try
             {
@@ -372,6 +373,10 @@ namespace CommunityResourceWeb.Controllers
                     User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
                     ?? User.Identity?.Name
                     ?? "";
+                var allSections = _sectionManager.SelectSections().ToList();
+                var allCourses = _courseManager.GetAllActiveCourses().ToList();
+
+                vm.Courses = allCourses;
 
                 if (string.IsNullOrWhiteSpace(userId))
                 {

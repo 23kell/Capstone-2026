@@ -1,0 +1,174 @@
+@*
+    Creator:        Mouftaou Orou Dramani
+    Created:        04/23/2026
+    Summary:        Lists upcoming active volunteer tasks with optional filters for date,
+                    location, and task type. Implements CRS-VT-81 (View Upcoming Tasks)
+                    and CRS-VT-23 (Filter Tasks By Type). Each row links to Details
+                    (CRS-VT-24 — View Task Requirements).
+    Last Updated By: Mouftaou Orou Dramani
+    Last Updated:   04/23/2026
+    What Was Changed: Initial Creation
+*@
+
+@model List<DataDomain.VolunteerOpportunity>
+
+@{
+    ViewData["Title"]      = "Volunteer Tasks";
+    ViewData["ActivePage"] = "VolunteerTasks";
+
+    var taskTypes      = ViewData["TaskTypes"]      as List<string> ?? new List<string>();
+    var filterDate     = ViewData["FilterDate"]     as string;
+    var filterLocation = ViewData["FilterLocation"] as string;
+    var filterTaskType = ViewData["FilterTaskType"] as string;
+}
+
+@section Styles {
+    <style>
+        .task-table th {
+            background: var(--crs-primary);
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .task-table td {
+            vertical-align: middle;
+            font-size: 13.5px;
+        }
+        .task-table tr:hover td { background: #f0f8ff; }
+        .badge-difficulty {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .diff-light    { background: #d1fae5; color: #065f46; }
+        .diff-moderate { background: #fef3c7; color: #92400e; }
+        .diff-heavy    { background: #fee2e2; color: #991b1b; }
+        .empty-state   { text-align: center; padding: 60px 20px; color: var(--crs-muted); }
+        .empty-state i { font-size: 48px; display: block; margin-bottom: 12px; }
+        .filter-card   { background: #f8fbfd; border: 1px solid var(--crs-border); border-radius: 8px; }
+    </style>
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0" style="color: var(--crs-primary);">
+            <i class="bi bi-list-task me-2"></i>Volunteer Tasks
+        </h4>
+        <a asp-controller="TaskPreference" asp-action="Index" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-sliders me-1"></i>My Preferences
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Filter bar -->
+    <div class="card border-0 shadow-sm mb-3 filter-card">
+        <div class="card-body py-3">
+            <form method="get" asp-action="Index" class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold mb-1">Date</label>
+                    <input type="date" name="date" class="form-control form-control-sm"
+                           value="@filterDate"/>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold mb-1">Location</label>
+                    <input type="text" name="location" class="form-control form-control-sm"
+                           placeholder="City or street..." value="@filterLocation"/>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold mb-1">Task Type</label>
+                    <select name="taskType" class="form-select form-select-sm">
+                        <option value="">— All Types —</option>
+                        @foreach (var type in taskTypes)
+                        {
+                            <option value="@type" selected="@(type == filterTaskType)">@type</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary btn-sm flex-grow-1">
+                        <i class="bi bi-search me-1"></i>Filter
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Reset</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-clipboard-x text-muted"></i>
+            <p class="fs-5 mb-2">No tasks match your filters.</p>
+            <p class="text-muted mb-4">Try adjusting your filters or check back later for new opportunities.</p>
+            <a asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>View All Tasks
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 task-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                                <th>Difficulty</th>
+                                <th>Location</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var task in Model)
+                            {
+                                string diffClass = task.Difficulty switch
+                                {
+                                    "Light"  => "diff-light",
+                                    "Heavy"  => "diff-heavy",
+                                    _        => "diff-moderate"
+                                };
+
+                                <tr>
+                                    <td class="fw-semibold">@task.TaskType</td>
+                                    <td>@task.TaskDescription</td>
+                                    <td>@(task.TaskDate.HasValue ? task.TaskDate.Value.ToString("MM/dd/yyyy") : "TBD")</td>
+                                    <td>
+                                        <span class="badge-difficulty @diffClass">@task.Difficulty</span>
+                                    </td>
+                                    <td>@task.Address</td>
+                                    <td class="text-center">
+                                        <a asp-controller="VolunteerTasks" asp-action="Details"
+                                           asp-route-taskID="@task.TaskID"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye me-1"></i>View Requirements
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <p class="text-muted small mt-2 ms-1">@Model.Count task(s) found.</p>
+    }
+</div>

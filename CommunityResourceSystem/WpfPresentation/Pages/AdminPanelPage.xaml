@@ -102,6 +102,18 @@
                             </StackPanel>
                         </Border>
 
+                        <!-- Card: Reset User Password — Mouftaou Orou Dramani (04/23/2026) -->
+                        <Border Background="White" CornerRadius="5" Padding="15" Margin="0,0,15,15"
+                                BorderBrush="#CCCCCC" BorderThickness="1" Width="220" Height="120"
+                                Cursor="Hand" MouseLeftButtonUp="btnResetPassword_Click">
+                            <StackPanel>
+                                <TextBlock Text="🔑 Reset User Password" FontSize="14" FontWeight="Bold"
+                                           Foreground="#4A90A4" Margin="0,0,0,8"/>
+                                <TextBlock Text="Manually reset a user's password on their behalf."
+                                           FontSize="12" TextWrapping="Wrap" Foreground="#555555"/>
+                            </StackPanel>
+                        </Border>
+
                     </WrapPanel>
 
                     <!-- Divider -->
