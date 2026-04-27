@@ -44,9 +44,9 @@ GO
     <summary>
     Creator: Mouftaou Orou Dramani
     Created: 03/04/2026
-    Summary: Stores volunteer task opportunities available for sign-up. TaskType,
-             Difficulty, and PhysicalRequirements are added separately by
-             Task_New_Features.sql via ALTER TABLE.
+    Summary: Stores volunteer task opportunities available for sign-up. Includes
+             TaskType, Difficulty, and PhysicalRequirements columns needed by
+             the new volunteer task features.
     Last Updated By: Mouftaou Orou Dramani
     Last Updated: 03/04/2026
     What was changed: Initial Creation
@@ -67,7 +67,10 @@ CREATE TABLE [dbo].[Task]
     [ExpectationBefore] [nvarchar](1000)                        NULL,
     [ExpectationDuring] [nvarchar](1000)                        NULL,
     [ExpectationAfter]  [nvarchar](1000)                        NULL,
-    [TaskStatus]        [nvarchar](50)                          NOT NULL,
+    [TaskStatus]            [nvarchar](50)                          NOT NULL,
+    [TaskType]              [nvarchar](100)     DEFAULT 'General'   NOT NULL,
+    [Difficulty]            [nvarchar](50)      DEFAULT 'Moderate'  NOT NULL,
+    [PhysicalRequirements]  [nvarchar](1000)                        NULL,
 
     CONSTRAINT [pk_taskid]
         PRIMARY KEY ([TaskID] ASC),
@@ -186,8 +189,8 @@ GO
     Creator: Mouftaou Orou Dramani
     Created: 03/04/2026
     Summary: Seeds two Task rows with future dates. TaskType, Difficulty, and
-             PhysicalRequirements are set by Task_New_Features_SeedData.sql after
-             Task_New_Features.sql adds those columns.
+             PhysicalRequirements default to 'General', 'Moderate', and NULL
+             and are updated by Task_New_Features_SeedData.sql.
     Last Updated By: Mouftaou Orou Dramani
     Last Updated: 04/23/2026
     What was changed: Added future dates
@@ -270,11 +273,11 @@ GO
     <summary>
     Creator: Mouftaou Orou Dramani
     Created: 03/04/2026
-    Summary: Returns all active tasks ordered by task date. Returns 15 columns to
-             match TaskAccessor.MapOpportunity().
+    Summary: Returns all active tasks ordered by task date. Returns all 15 columns
+             to match TaskAccessor.MapOpportunity().
     Returns: ResultSet of 15-column active Task rows ordered by TaskDate ascending
     Last Updated By: Mouftaou Orou Dramani
-    Last Updated: 04/23/2026
+    Last Updated: 04/24/2026
     What was changed: Added TaskType, Difficulty, PhysicalRequirements to SELECT
     </summary>
 */
@@ -289,7 +292,7 @@ BEGIN
         [TaskID], [GroupID], [TaskDescription], [Address],
         [Phone], [Email], [PostedDate], [TaskDate],
         [ExpectationBefore], [ExpectationDuring], [ExpectationAfter],
-        [TaskStatus]
+        [TaskStatus], [TaskType], [Difficulty], [PhysicalRequirements]
     FROM dbo.[Task]
     WHERE [TaskStatus] = 'Active'
     ORDER BY [TaskDate] ASC;
@@ -323,7 +326,7 @@ BEGIN
         [TaskID], [GroupID], [TaskDescription], [Address],
         [Phone], [Email], [PostedDate], [TaskDate],
         [ExpectationBefore], [ExpectationDuring], [ExpectationAfter],
-        [TaskStatus]
+        [TaskStatus], [TaskType], [Difficulty], [PhysicalRequirements]
     FROM dbo.[Task]
     WHERE CAST([TaskDate] AS DATE) = CAST(@TaskDate AS DATE)
     ORDER BY [TaskDate] ASC;
@@ -357,7 +360,7 @@ BEGIN
         [TaskID], [GroupID], [TaskDescription], [Address],
         [Phone], [Email], [PostedDate], [TaskDate],
         [ExpectationBefore], [ExpectationDuring], [ExpectationAfter],
-        [TaskStatus]
+        [TaskStatus], [TaskType], [Difficulty], [PhysicalRequirements]
     FROM dbo.[Task]
     WHERE CAST([TaskDate] AS TIME) = CAST(@TaskTime AS TIME)
     ORDER BY [TaskDate] ASC;
@@ -391,7 +394,7 @@ BEGIN
         [TaskID], [GroupID], [TaskDescription], [Address],
         [Phone], [Email], [PostedDate], [TaskDate],
         [ExpectationBefore], [ExpectationDuring], [ExpectationAfter],
-        [TaskStatus]
+        [TaskStatus], [TaskType], [Difficulty], [PhysicalRequirements]
     FROM dbo.[Task]
     WHERE [TaskStatus] = @TaskStatus
     ORDER BY [TaskDate] ASC;

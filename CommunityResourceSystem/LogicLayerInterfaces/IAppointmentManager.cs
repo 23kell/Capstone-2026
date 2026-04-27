@@ -37,5 +37,32 @@ namespace LogicLayerInterfaces
         bool CancelAppointment(int bookingID, string userID, string? cancelReason);
 
         List<AppointmentSlotVM> GetUpcomingAppointmentsByUserID(string userID);
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns a paginated list of bookable appointment service slots,
+        ///          restricted to providers whose ServiceType = 'Appointment'. Used by
+        ///          ScheduleAppointmentController so Walk-in and other provider types
+        ///          are never shown on the booking page.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        PaginatedResult<AppointmentServiceVM> GetAppointmentServicesForBookingPaginated(
+            string status, string serviceType, int pageNumber, int pageSize);
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns a paginated list of bookable appointment service slots for a
+        ///          specific provider, restricted to Appointment-type providers. Used by
+        ///          ScheduleAppointmentController when navigating from a provider detail page.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        PaginatedResult<AppointmentServiceVM> GetAppointmentServicesForBookingByProviderPaginated(
+            string providerID, string status, string serviceType, int pageNumber, int pageSize);
     }
 }

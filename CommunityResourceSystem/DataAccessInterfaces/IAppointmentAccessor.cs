@@ -104,7 +104,7 @@ namespace DataAccessInterfaces
         ///          user's booking. Returns true when the cancel succeeds.
         /// Last Updated By: Mouftaou Orou Dramani
         /// Last Updated: 04/23/2026
-        /// What Was Changed: Initial Creation — SR-UC-22.
+        /// What Was Changed: Initial Creation ï¿½ SR-UC-22.
         /// </summary>
         bool CancelAppointmentSlot(int bookingID, string userID, string? cancelReason);
 
@@ -116,8 +116,34 @@ namespace DataAccessInterfaces
         ///          appointments with SlotDate >= today and Status = Confirmed are returned.
         /// Last Updated By: Mouftaou Orou Dramani
         /// Last Updated: 04/23/2026
-        /// What Was Changed: Initial Creation — SR-UC-23.
+        /// What Was Changed: Initial Creation ï¿½ SR-UC-23.
         /// </summary>
         List<AppointmentSlotVM> SelectUpcomingAppointmentsByUserID(string userID);
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns a paginated list of appointment service slots for the
+        ///          booking flow, limited to providers whose ServiceType = 'Appointment'.
+        ///          Calls sp_select_appointment_services_for_booking_paginated.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        PaginatedResult<AppointmentServiceVM> SelectAppointmentServicesForBookingPaginated(
+            string status, string serviceType, int pageNumber, int pageSize);
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns a paginated list of appointment service slots for a specific
+        ///          provider in the booking flow, limited to Appointment-type providers.
+        ///          Calls sp_select_appointment_services_for_booking_by_provider_paginated.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        PaginatedResult<AppointmentServiceVM> SelectAppointmentServicesForBookingByProviderPaginated(
+            string providerID, string status, string serviceType, int pageNumber, int pageSize);
     }
 }

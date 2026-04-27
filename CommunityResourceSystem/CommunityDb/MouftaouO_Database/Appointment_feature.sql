@@ -67,6 +67,7 @@ CREATE TABLE [dbo].[AppointmentSlot]
     [PhoneNumber]           [nvarchar](20)                          NOT NULL,
     [Email]                 [nvarchar](250)                         NOT NULL,
     [CreatedAt]             [datetime]          DEFAULT GETDATE()   NOT NULL,
+    [CancelReason]          [nvarchar](500)                         NULL,
 
     CONSTRAINT [pk_appointmentslot_bookingid] PRIMARY KEY ([BookingID]),
     CONSTRAINT [fk_appointmentslot_appointmentslotid]
@@ -76,27 +77,6 @@ CREATE TABLE [dbo].[AppointmentSlot]
         FOREIGN KEY ([UserID])
         REFERENCES [dbo].[User]([UserID])
 )
-GO
-
--- ============================================================================
--- ALTER TABLE AppointmentSlot — ADD CancelReason
--- ============================================================================
-
-/*
-    <summary>
-    Creator: Mouftaou Orou Dramani
-    Created: 04/10/2026
-    Summary: Adds CancelReason to AppointmentSlot so the reason provided during
-             cancellation can be persisted. Guarded so the script is safe to re-run.
-    Last Updated By: Mouftaou Orou Dramani
-    Last Updated: 04/10/2026
-    What was changed: Initial Creation
-    </summary>
-*/
-print '' print '*** Adding CancelReason column to AppointmentSlot ***'
-GO
-ALTER TABLE dbo.[AppointmentSlot]
-    ADD [CancelReason] NVARCHAR(500) NULL;
 GO
 
 -- ============================================================================
@@ -286,7 +266,7 @@ GO
 */
 print '' print '*** Creating sp_select_appointment_service_by_id ***'
 GO
-CREATE OR ALTER PROCEDURE [dbo].[sp_select_appointment_service_by_id]
+CREATE PROCEDURE [dbo].[sp_select_appointment_service_by_id]
 (
     @AppointmentSlotID INT
 )
@@ -694,6 +674,148 @@ BEGIN
       AND b.[Status]   = 'Confirmed'
       AND s.[SlotDate] >= CAST(GETDATE() AS DATE)
     ORDER BY s.[SlotDate] ASC, s.[SlotTime] ASC;
+END
+GO
+
+-- ============================================================================
+-- BOOKING-SPECIFIC PAGINATED STORED PROCEDURES
+-- ============================================================================
+
+/*
+    <summary>
+    Creator: Mouftaou Orou Dramani
+    Created: 04/24/2026
+    Summary: Returns a paginated list of available AppointmentService slots for
+             the booking flow, restricted to providers whose ServiceType is
+             'Appointment'. Mirrors sp_select_appointment_services_paginated
+             (Hunter Jordan) but adds the ServiceProvider.ServiceType filter so
+             Walk-in, Emergency, Classroom, and Group providers are excluded from
+             the Schedule Appointment booking page.
+    Accepts: @Status - slot status filter (NULL = all), @ServiceType - service
+             category filter (NULL = all), @PageNumber, @PageSize
+    Returns: Paginated AppointmentServiceVM rows with Capacity and BookedCount
+    Last Updated By: Mouftaou Orou Dramani
+    Last Updated: 04/24/2026
+    What was changed: Initial Creation
+    </summary>
+*/
+print '' print '*** Creating sp_select_appointment_services_for_booking_paginated ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_appointment_services_for_booking_paginated]
+(
+    @Status      [nvarchar](50)  = NULL,
+    @ServiceType [nvarchar](100) = NULL,
+    @PageNumber  [int]           = 1,
+    @PageSize    [int]           = 20
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        [AppointmentService].[AppointmentSlotID],
+        [AppointmentService].[ProviderID],
+        [AppointmentService].[ServiceName],
+        [ServiceProvider].[OrganizationName],
+        [AppointmentService].[ServiceDescription],
+        [AppointmentService].[SlotDate],
+        [AppointmentService].[SlotTime],
+        [AppointmentService].[StreetAddress],
+        [AppointmentService].[City],
+        [AppointmentService].[State],
+        [AppointmentService].[ZipCode],
+        [AppointmentService].[DurationMinutes],
+        [AppointmentService].[ServiceType],
+        [AppointmentService].[Capacity],
+        [AppointmentService].[BookedCount],
+        [AppointmentService].[Status],
+        [AppointmentService].[Active],
+
+        COUNT([AppointmentService].[AppointmentSlotID]) OVER() AS TotalCount,
+        @PageNumber AS PageNumber,
+        @PageSize   AS PageSize,
+        CEILING(1.0 * COUNT([AppointmentService].[AppointmentSlotID]) OVER() / @PageSize) AS TotalPages
+
+    FROM [dbo].[AppointmentService]
+    INNER JOIN [dbo].[ServiceProvider]
+        ON [AppointmentService].[ProviderID] = [ServiceProvider].[ProviderID]
+    WHERE [ServiceProvider].[ServiceType] = 'Appointment'
+      AND (@Status      IS NULL OR [AppointmentService].[Status]      = @Status)
+      AND (@ServiceType IS NULL OR [AppointmentService].[ServiceType] = @ServiceType)
+
+    ORDER BY [AppointmentService].[SlotDate] DESC
+    OFFSET  @PageSize * (@PageNumber - 1) ROWS
+    FETCH NEXT @PageSize ROWS ONLY;
+END
+GO
+
+/*
+    <summary>
+    Creator: Mouftaou Orou Dramani
+    Created: 04/24/2026
+    Summary: Returns a paginated list of available AppointmentService slots for a
+             specific provider in the booking flow, restricted to providers whose
+             ServiceType is 'Appointment'. Mirrors
+             sp_select_appointment_service_by_provider_paginated (Hunter Jordan)
+             but adds the ServiceProvider.ServiceType guard so the booking page
+             never shows slots from non-appointment-type providers.
+    Accepts: @ProviderID - provider to filter by, @Status (NULL = all),
+             @ServiceType (NULL = all), @PageNumber, @PageSize
+    Returns: Paginated AppointmentServiceVM rows with Capacity and BookedCount
+    Last Updated By: Mouftaou Orou Dramani
+    Last Updated: 04/24/2026
+    What was changed: Initial Creation
+    </summary>
+*/
+print '' print '*** Creating sp_select_appointment_services_for_booking_by_provider_paginated ***'
+GO
+CREATE PROCEDURE [dbo].[sp_select_appointment_services_for_booking_by_provider_paginated]
+(
+    @ProviderID  [nvarchar](50),
+    @Status      [nvarchar](50)  = NULL,
+    @ServiceType [nvarchar](100) = NULL,
+    @PageNumber  [int]           = 1,
+    @PageSize    [int]           = 20
+)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        [AppointmentService].[AppointmentSlotID],
+        [AppointmentService].[ProviderID],
+        [AppointmentService].[ServiceName],
+        [ServiceProvider].[OrganizationName],
+        [AppointmentService].[ServiceDescription],
+        [AppointmentService].[SlotDate],
+        [AppointmentService].[SlotTime],
+        [AppointmentService].[StreetAddress],
+        [AppointmentService].[City],
+        [AppointmentService].[State],
+        [AppointmentService].[ZipCode],
+        [AppointmentService].[DurationMinutes],
+        [AppointmentService].[ServiceType],
+        [AppointmentService].[Capacity],
+        [AppointmentService].[BookedCount],
+        [AppointmentService].[Status],
+        [AppointmentService].[Active],
+
+        COUNT([AppointmentService].[AppointmentSlotID]) OVER() AS TotalCount,
+        @PageNumber AS PageNumber,
+        @PageSize   AS PageSize,
+        CEILING(1.0 * COUNT([AppointmentService].[AppointmentSlotID]) OVER() / @PageSize) AS TotalPages
+
+    FROM [dbo].[AppointmentService]
+    INNER JOIN [dbo].[ServiceProvider]
+        ON [AppointmentService].[ProviderID] = [ServiceProvider].[ProviderID]
+    WHERE [ServiceProvider].[ServiceType] = 'Appointment'
+      AND [AppointmentService].[ProviderID] = @ProviderID
+      AND (@Status      IS NULL OR [AppointmentService].[Status]      = @Status)
+      AND (@ServiceType IS NULL OR [AppointmentService].[ServiceType] = @ServiceType)
+
+    ORDER BY [AppointmentService].[SlotDate] DESC
+    OFFSET  @PageSize * (@PageNumber - 1) ROWS
+    FETCH NEXT @PageSize ROWS ONLY;
 END
 GO
 

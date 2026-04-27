@@ -133,6 +133,27 @@
                 @Html.AntiForgeryToken()
                 <div class="mb-3">
                     <label class="form-label fw-semibold" style="font-size:13px;">
+                        Contact Name <span class="text-danger">*</span>
+                    </label>
+                    <input name="contactName" type="text" class="form-control form-control-sm"
+                           placeholder="Full name" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:13px;">
+                        Phone Number <span class="text-danger">*</span>
+                    </label>
+                    <input name="phoneNumber" type="tel" class="form-control form-control-sm"
+                           placeholder="e.g. 3195550101" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:13px;">
+                        Email <span class="text-danger">*</span>
+                    </label>
+                    <input name="email" type="email" class="form-control form-control-sm"
+                           placeholder="your@email.com" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:13px;">
                         Notes (optional)
                     </label>
                     <textarea name="notes" class="form-control form-control-sm" rows="2"

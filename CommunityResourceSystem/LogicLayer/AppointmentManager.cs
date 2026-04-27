@@ -346,6 +346,61 @@ namespace LogicLayer
         /// Last Updated: 04/23/2026
         /// What Was Changed: Initial Creation — SR-UC-23.
         /// </summary>
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns a paginated list of bookable appointment service slots,
+        ///          restricted to Appointment-type providers. Delegates to the accessor
+        ///          which calls sp_select_appointment_services_for_booking_paginated.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> GetAppointmentServicesForBookingPaginated(
+            string status, string serviceType, int pageNumber, int pageSize)
+        {
+            try
+            {
+                return _appointmentAccessor.SelectAppointmentServicesForBookingPaginated(
+                    status, serviceType, pageNumber, pageSize);
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to retrieve appointment services for booking.", ex);
+            }
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns a paginated list of bookable appointment service slots for a
+        ///          specific provider, restricted to Appointment-type providers. Delegates
+        ///          to sp_select_appointment_services_for_booking_by_provider_paginated.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> GetAppointmentServicesForBookingByProviderPaginated(
+            string providerID, string status, string serviceType, int pageNumber, int pageSize)
+        {
+            if (string.IsNullOrWhiteSpace(providerID))
+                throw new ValidationException("Provider ID is required.");
+
+            try
+            {
+                return _appointmentAccessor.SelectAppointmentServicesForBookingByProviderPaginated(
+                    providerID, status, serviceType, pageNumber, pageSize);
+            }
+            catch (ValidationException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Failed to retrieve appointment services for booking by provider.", ex);
+            }
+        }
+
         public List<AppointmentSlotVM> GetUpcomingAppointmentsByUserID(string userID)
         {
             List<AppointmentSlotVM> appointments = null;

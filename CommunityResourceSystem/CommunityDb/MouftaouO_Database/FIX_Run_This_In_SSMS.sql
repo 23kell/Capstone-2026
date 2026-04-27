@@ -6,13 +6,13 @@
 
     Creator: Mouftaou Orou Dramani
     Created: 04/23/2026
-    Summary: Adds the three new Task table columns (TaskType, Difficulty,
-             PhysicalRequirements), creates the UserTaskPreference table, and
-             inserts 6 future-dated seed tasks so every page has data to show.
+    Summary: Creates the UserTaskPreference table and inserts 6 future-dated seed
+             tasks so every page has data to show. TaskType, Difficulty, and
+             PhysicalRequirements are now defined in the Task CREATE TABLE in
+             Volunteer_SignUp_Feature.sql — no ALTER TABLE needed here.
     Last Updated By: Mouftaou Orou Dramani
-    Last Updated: 04/23/2026
-    What Was Changed: Initial Creation — combines Task_New_Features.sql and
-                      Task_New_Features_SeedData.sql into one safe script.
+    Last Updated: 04/24/2026
+    What Was Changed: Removed ALTER TABLE blocks — columns moved to CREATE TABLE.
 
 ================================================================================
 */
@@ -23,57 +23,9 @@ USE [communityDb]
 GO
 
 /* =========================================================
-   STEP 1 — ALTER TABLE Task: add 3 new columns
-   Safe: IF NOT EXISTS guards prevent duplicate-column errors.
-   ========================================================= */
-
-print '' print '*** STEP 1: Adding TaskType column to Task (safe if already exists) ***'
-GO
-IF NOT EXISTS (
-    SELECT 1 FROM sys.columns
-    WHERE object_id = OBJECT_ID('dbo.[Task]') AND name = 'TaskType'
-)
-BEGIN
-    ALTER TABLE dbo.[Task]
-        ADD [TaskType] NVARCHAR(100) NOT NULL DEFAULT 'General';
-    PRINT 'TaskType column added.';
-END
-ELSE
-    PRINT 'TaskType column already exists — skipped.';
-GO
-
-print '' print '*** STEP 1: Adding Difficulty column to Task (safe if already exists) ***'
-GO
-IF NOT EXISTS (
-    SELECT 1 FROM sys.columns
-    WHERE object_id = OBJECT_ID('dbo.[Task]') AND name = 'Difficulty'
-)
-BEGIN
-    ALTER TABLE dbo.[Task]
-        ADD [Difficulty] NVARCHAR(50) NOT NULL DEFAULT 'Moderate';
-    PRINT 'Difficulty column added.';
-END
-ELSE
-    PRINT 'Difficulty column already exists — skipped.';
-GO
-
-print '' print '*** STEP 1: Adding PhysicalRequirements column to Task (safe if already exists) ***'
-GO
-IF NOT EXISTS (
-    SELECT 1 FROM sys.columns
-    WHERE object_id = OBJECT_ID('dbo.[Task]') AND name = 'PhysicalRequirements'
-)
-BEGIN
-    ALTER TABLE dbo.[Task]
-        ADD [PhysicalRequirements] NVARCHAR(1000) NULL;
-    PRINT 'PhysicalRequirements column added.';
-END
-ELSE
-    PRINT 'PhysicalRequirements column already exists — skipped.';
-GO
-
-/* =========================================================
-   STEP 2 — UserTaskPreference table
+   STEP 1 — UserTaskPreference table
+   (TaskType/Difficulty/PhysicalRequirements are now defined
+    directly in the Task CREATE TABLE in Volunteer_SignUp_Feature.sql)
    ========================================================= */
 
 print '' print '*** STEP 2: Creating UserTaskPreference table (safe if already exists) ***'

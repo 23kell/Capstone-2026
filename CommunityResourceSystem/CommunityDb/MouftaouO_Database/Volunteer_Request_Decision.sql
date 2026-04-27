@@ -35,36 +35,6 @@ print '' print '*** Beginning Mouftaou Orou Dramani ***'
 GO
 
 -- ============================================================================
--- TABLE UPDATES
--- ============================================================================
-
-/*
-    <summary>
-    Creator: Mouftaou Orou Dramani
-    Created: 03/09/2026
-    Summary: Adds RequestStatus to the Request table if it does not already exist.
-             Supports volunteer decision workflow by tracking whether a request
-             is Open or Accepted.
-    Last Updated By: Mouftaou Orou Dramani
-    Last Updated: 03/09/2026
-    What was changed: Initial Creation
-    </summary>
-*/
-print '' print '*** Adding RequestStatus to Request table ***'
-GO
-ALTER TABLE dbo.[Request]
-ADD [RequestStatus] NVARCHAR(50) NOT NULL
-    CONSTRAINT [df_request_requeststatus] DEFAULT 'Open';
-GO
-
-print '' print '*** Backfilling RequestStatus on existing rows ***'
-GO
-UPDATE dbo.[Request]
-SET [RequestStatus] = 'Open'
-WHERE [RequestStatus] IS NULL;
-GO
-
--- ============================================================================
 -- TABLE CREATION
 -- ============================================================================
 
@@ -143,12 +113,12 @@ GO
     Returns: ResultSet of open requests ordered by most recent first
     Last Updated By: Mouftaou Orou Dramani
     Last Updated: 04/24/2026
-    What was changed: Changed to CREATE OR ALTER so re-running the batch is safe.
+    What was changed: Initial Creation
     </summary>
 */
 print '' print '*** Creating sp_select_open_requests ***'
 GO
-CREATE OR ALTER PROCEDURE [dbo].[sp_select_open_requests]
+CREATE PROCEDURE [dbo].[sp_select_open_requests]
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -185,7 +155,7 @@ GO
 */
 print '' print '*** Creating sp_select_open_requests_for_volunteer ***'
 GO
-CREATE OR ALTER PROCEDURE [dbo].[sp_select_open_requests_for_volunteer]
+CREATE PROCEDURE [dbo].[sp_select_open_requests_for_volunteer]
 (
     @VolunteerID INT
 )

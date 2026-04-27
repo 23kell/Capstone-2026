@@ -69,6 +69,7 @@ CREATE TABLE [dbo].[Request]
     [CreatedBy]             [int]                                   NOT NULL,
     [ModifiedBy]            [int]                                   NULL,
     [CancellationReason]    [nvarchar](1000)                        NULL,
+    [RequestStatus]         [nvarchar](50)      DEFAULT 'Open'      NOT NULL,
 
     CONSTRAINT [pk_requestid] PRIMARY KEY ([RequestID] ASC),
     CONSTRAINT [fk_request_userid]
