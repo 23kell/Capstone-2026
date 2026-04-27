@@ -23,9 +23,11 @@ namespace WpfPresentation.Pages
     /// Creator: Hunter Jordan
     /// Created: 2026-02-17
     /// Summary: Code for View a Detailed AppointmentService page
-    /// Last Updated By: Hunter Jordan
-    /// Last Updated: 2026-02-17
-    /// What Was Changed: Initial Creation
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 04/27/2026
+    /// What Was Changed: Added optional UserVM parameter to constructor; wired
+    ///                   btnBook_Click to navigate to CreateAppointmentPage passing
+    ///                   the current user, provider, and selected appointment service.
     /// </summary>
     public partial class DetailedAppointmentService : Page
     {
@@ -33,6 +35,7 @@ namespace WpfPresentation.Pages
         private AppointmentService _appointmentService;
         private ServiceProvider _serviceProvider;
         private int _appointmentSlotID;
+        private UserVM? _currentUser;
 
         /// <summary>
         /// Creator: Hunter Jordan
@@ -43,11 +46,12 @@ namespace WpfPresentation.Pages
         /// Last Updated: 2026-02-17
         /// What Was Changed: Initial Creation
         /// </summary>
-        public DetailedAppointmentService(int appointmentSlotID, IAppointmentServiceManager appointmentServiceManager)
+        public DetailedAppointmentService(int appointmentSlotID, IAppointmentServiceManager appointmentServiceManager, UserVM? currentUser = null)
         {
             InitializeComponent();
             _appointmentServiceManager = appointmentServiceManager;
             _appointmentSlotID = appointmentSlotID;
+            _currentUser = currentUser;
         }
 
         /// <summary>
@@ -87,7 +91,18 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void btnBook_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Needs implementation");
+            if (_currentUser == null)
+            {
+                MessageBox.Show(
+                    "Please log in to schedule an appointment.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                return;
+            }
+
+            MainWindow mainWindow = (MainWindow)Window.GetWindow(this);
+            mainWindow.FeatureFrame.Navigate(new CreateAppointmentPage(_currentUser, _serviceProvider, _appointmentService));
         }
 
         /// <summary>

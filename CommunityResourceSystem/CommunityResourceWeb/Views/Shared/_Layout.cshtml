@@ -9,6 +9,16 @@
     Last Updated By: Cooper Wilson
     Last Updated:    04/24/2026
     What Was Changed: Changed Request Donation to view list of donation requests the user has made
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Gated Appointment/Index link to Admin/Manager/ServiceProvider
+                      roles only and renamed it "Manage Appointments" to distinguish
+                      it from the client-facing Schedule Appointment link. Fixed
+                      duplicate ActivePage key "Index" on ProviderRestriction and
+                      Request/ViewAllRequests links — updated to "ProviderRestrictions"
+                      and "AllRequests" respectively. Wrapped Dev Access section label
+                      and all dev links in Admin-only role gate to hide them from
+                      clients and guests during presentation.
 *@
 <!DOCTYPE html>
 <html lang="en">
@@ -262,10 +272,13 @@
             <!-- ── Service Delivery ────────────────────────────────────────── -->
             <span class="nav-section-label">Services</span>
 
-            <a asp-controller="Appointment" asp-action="Index"
-            class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Appointment" ? "active" : "")">
-                <i class="bi bi-calendar2-check"></i> Appointments
-            </a>
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
+            {
+                <a asp-controller="Appointment" asp-action="Index"
+                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Appointment" ? "active" : "")">
+                    <i class="bi bi-calendar2-check"></i> Manage Appointments
+                </a>
+            }
 
             @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Banned"))
             {
@@ -474,15 +487,14 @@
             }
 
             <!-- ── Temp Dev Access ─────────────────────────────────────────── -->
-            <span class="nav-section-label">Dev Access</span>
-
             @if (User.IsInRole("Admin") || User.IsInRole("Volunteer Coordinator") || User.IsInRole("VolunteerCoordinator"))
             {
-                <a asp-controller="VolunteerRequest" asp-action="Index"
-                   class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "VolunteerRequests" ? "active" : "")">
-                    <i class="bi bi-person-heart"></i> Volunteer Requests
-                </a>
-            }
+            <span class="nav-section-label">Dev Access</span>
+           
+            <a asp-controller="VolunteerRequest" asp-action="Index"
+                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "VolunteerRequests" ? "active" : "")">
+                <i class="bi bi-person-heart"></i> Volunteer Requests
+            </a>
 
             <a asp-controller="Request" asp-action="AcceptedRequests"
             class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AcceptedRequests" ? "active" : "")">
@@ -506,6 +518,8 @@
                class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "PerishableBatch" ? "active" : "")">
                 <i class="bi bi-tools"></i> Perishable Batches
             </a>
+            }
+
 
             <!-- ── Management (Admin | Manager | Receiving Clerk) ──────────── -->
             @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Receiving Clerk"))
@@ -535,13 +549,13 @@
 
             <!-- ── Temp Dev Access To Provider Restrictions ─────────────────────────────────────────── -->
             <a asp-controller="ProviderRestriction" asp-action="Index"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Index" ? "active" : "")">
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "ProviderRestrictions" ? "active" : "")">
                 <i class="bi bi-tools"></i> View All Provider Restrictions.
             </a>
 
             <!-- ── Temp Dev Access To Viewing All Requests ─────────────────────────────────────────── -->
             <a asp-controller="Request" asp-action="ViewAllRequests"
-               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "Index" ? "active" : "")">
+               class="sidebar-link @(ViewData["ActivePage"]?.ToString() == "AllRequests" ? "active" : "")">
                 <i class="bi bi-tools"></i> View All Requests.
             </a>
 

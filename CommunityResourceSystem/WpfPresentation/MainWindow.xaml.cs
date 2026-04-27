@@ -48,6 +48,14 @@ namespace WpfPresentation
     ///                   mnuApplyAsProvider_Click, mnuProviderApplications_Click,
     ///                   mnuSupportTickets_Click, mnuUserWarningHistory_Click.
     ///                   Added btnSignUp show/hide in LogOut() and SetUpUI().
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 04/27/2026
+    /// What Was Changed: Added LoadSidebarAppointments() to load up to 3 upcoming confirmed
+    ///                   appointments into the My Appointments sidebar expander, mirroring
+    ///                   the LoadSidebarAnnouncements() pattern. Added btnSidebarAppointment_Click
+    ///                   and btnViewAllAppointments_Click handlers — both navigate to
+    ///                   MyAppointmentsPage. Added LoadSidebarAppointments() calls to both
+    ///                   SetUpUI() and LogOut() so the sidebar refreshes on login and logout.
     /// </summary>
     public partial class MainWindow : Window
     {
@@ -594,6 +602,11 @@ namespace WpfPresentation
         /// What Was Changed: Renamed the gated button to match the new
         ///                   sidebar XAML (btnSidebarPostAnnouncement).
         ///                   Added ServiceProvider to the allowed role list.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: No logic changes. Summary updated to reflect that
+        ///                   lblMyAppointments visibility is controlled here and
+        ///                   its content is populated by LoadSidebarAppointments().
         /// </summary>
         private void UpdateSidebarRoles()
         {
@@ -749,6 +762,10 @@ namespace WpfPresentation
         /// What Was Changed: Added BuildNavBar/UpdateMenuVisibility/UpdateSidebarRoles calls.
         ///                   Added breadcrumb clear. Resets theme to light/medium for next user.
         ///                   Added btnSignUp visibility reset.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Added LoadSidebarAppointments() call so the My Appointments
+        ///                   sidebar resets to the "No upcoming appointments" state on logout.
         /// </summary>
         public void LogOut()
         {
@@ -771,6 +788,7 @@ namespace WpfPresentation
             UpdateMenuVisibility();
             UpdateSidebarRoles();
             LoadSidebarAnnouncements();
+            LoadSidebarAppointments();
 
             FeatureFrame.Navigate(new HomePage());
 
@@ -790,6 +808,11 @@ namespace WpfPresentation
         /// What Was Changed: Added BuildNavBar/UpdateMenuVisibility/UpdateSidebarRoles calls.
         ///                   CRS-SYS-103 theme reload from database.
         ///                   Added btnSignUp hide.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Added LoadSidebarAppointments() call so the My Appointments
+        ///                   sidebar populates with the user's upcoming bookings after login
+        ///                   and after any navigation that triggers a UI refresh.
         /// </summary>
         private void SetUpUI()
         {
@@ -845,6 +868,7 @@ namespace WpfPresentation
             UpdateMenuVisibility();
             UpdateSidebarRoles();
             LoadSidebarAnnouncements();
+            LoadSidebarAppointments();
 
             string roleList = "";
             for (int i = 0; i < _accessToken.Roles.Count; i++)
@@ -2529,6 +2553,90 @@ namespace WpfPresentation
                 slots[i].DataContext = recent[i];
                 slots[i].Visibility = Visibility.Visible;
             }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/27/2026
+        /// Summary: Fetches up to 3 upcoming confirmed appointments for the logged-in
+        ///          user and binds them to the three sidebar appointment buttons.
+        ///          Each button's Content is the service name + date and its DataContext
+        ///          is the full AppointmentSlotVM so the click handler can navigate to
+        ///          MyAppointmentsPage. Shows the "No upcoming appointments" TextBlock
+        ///          when the user has no confirmed future bookings or is not logged in.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void LoadSidebarAppointments()
+        {
+            btnSidebarAppointment1.Visibility = Visibility.Collapsed;
+            btnSidebarAppointment2.Visibility = Visibility.Collapsed;
+            btnSidebarAppointment3.Visibility = Visibility.Collapsed;
+            btnSidebarAppointment1.DataContext = null;
+            btnSidebarAppointment2.DataContext = null;
+            btnSidebarAppointment3.DataContext = null;
+            txtNoAppointments.Visibility = Visibility.Collapsed;
+
+            if (_accessToken == null)
+            {
+                txtNoAppointments.Visibility = Visibility.Visible;
+                return;
+            }
+
+            List<AppointmentSlotVM> upcoming;
+            try
+            {
+                var appointmentManager = new AppointmentManager();
+                upcoming = appointmentManager.GetUpcomingAppointmentsByUserID(_accessToken.UserID);
+            }
+            catch
+            {
+                upcoming = new List<AppointmentSlotVM>();
+            }
+
+            if (upcoming == null || upcoming.Count == 0)
+            {
+                txtNoAppointments.Visibility = Visibility.Visible;
+                return;
+            }
+
+            Button[] slots = { btnSidebarAppointment1, btnSidebarAppointment2, btnSidebarAppointment3 };
+
+            for (int i = 0; i < slots.Length && i < upcoming.Count; i++)
+            {
+                slots[i].Content = $"{upcoming[i].ServiceName}\n{upcoming[i].SlotDate:MMM d} at {upcoming[i].SlotTime:hh\\:mm tt}";
+                slots[i].DataContext = upcoming[i];
+                slots[i].Visibility = Visibility.Visible;
+            }
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/27/2026
+        /// Summary: Shared click handler for the three sidebar appointment buttons.
+        ///          Navigates to MyAppointmentsPage so the user can see full details
+        ///          and cancel if needed.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void btnSidebarAppointment_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new MyAppointmentsPage(this, _accessToken));
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/27/2026
+        /// Summary: View My Appointments sidebar button. Navigates to MyAppointmentsPage.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void btnViewAllAppointments_Click(object sender, RoutedEventArgs e)
+        {
+            FeatureFrame.Navigate(new MyAppointmentsPage(this, _accessToken));
         }
 
         /// <summary>

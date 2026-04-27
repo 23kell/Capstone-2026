@@ -10,6 +10,15 @@
                       in site.css. Inline styles with hardcoded hex values have
                       higher specificity than class-level CSS variable overrides,
                       so they must be removed from the markup entirely.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Fixed "My Appointments" quick action — changed controller from
+                      Appointment/MyServices (provider-side) to MyAppointments/Index
+                      (client booking list). Added "Schedule Appointment" quick action
+                      card for all authenticated users routing to ScheduleAppointment/Index.
+                      Added "Manage Appointments" quick action card gated to Admin/Manager/
+                      ServiceProvider routing to Appointment/Index. Replaced inline
+                      onmouseover/onmouseout hacks on Shipment card with qa-card class.
 *@
 @using System.Security.Claims
 
@@ -134,16 +143,31 @@
     <div class="row g-3">
 
         <div class="col-12 col-sm-6 col-lg-3">
-            <a asp-controller="Appointment" asp-action="MyServices" class="text-decoration-none">
+            <a asp-controller="MyAppointments" asp-action="Index" class="text-decoration-none">
                 <div class="crs-card h-100 p-3 qa-card">
                     <div class="d-flex align-items-center gap-2 mb-2">
-                        <i class="bi bi-calendar2-check"
+                        <i class="bi bi-calendar-check"
                            style="font-size:20px; color:var(--crs-primary);"></i>
                         <span class="fw-semibold" style="color:var(--crs-primary); font-size:14px;">
                             My Appointments
                         </span>
                     </div>
-                    <p class="crs-card-text">View and manage your upcoming appointments.</p>
+                    <p class="crs-card-text">View your upcoming confirmed appointments and cancel if needed.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <a asp-controller="ScheduleAppointment" asp-action="Index" class="text-decoration-none">
+                <div class="crs-card h-100 p-3 qa-card">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-calendar-plus"
+                           style="font-size:20px; color:var(--crs-primary);"></i>
+                        <span class="fw-semibold" style="color:var(--crs-primary); font-size:14px;">
+                            Schedule Appointment
+                        </span>
+                    </div>
+                    <p class="crs-card-text">Browse available appointment slots and book a service provider.</p>
                 </div>
             </a>
         </div>
@@ -178,10 +202,29 @@
             </a>
         </div>
 
+        @if (isAdmin || isManager || isProvider)
+        {
+            <div class="col-12 col-sm-6 col-lg-3">
+                <a asp-controller="Appointment" asp-action="Index" class="text-decoration-none">
+                    <div class="crs-card h-100 p-3 qa-card"
+                         style="border-left: 3px solid var(--crs-primary);">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <i class="bi bi-calendar2-check"
+                               style="font-size:20px; color:var(--crs-primary);"></i>
+                            <span class="fw-semibold" style="color:var(--crs-primary); font-size:14px;">
+                                Manage Appointments
+                            </span>
+                        </div>
+                        <p class="crs-card-text">Create, edit, and manage your organization's appointment services.</p>
+                    </div>
+                </a>
+            </div>
+        }
+
         @if (isAdmin || isManager)
         {
             <div class="col-12 col-sm-6 col-lg-3">
-                <a asp-controller="ServiceProvider" asp-action="Create" class="text-decoration-none">
+                <a asp-controller="ServiceProvider" asp-action="Index" class="text-decoration-none">
                     <div class="crs-card h-100 p-3 qa-card"
                          style="border-left: 3px solid var(--crs-primary);">
                         <div class="d-flex align-items-center gap-2 mb-2">
@@ -224,10 +267,8 @@
             <div class="col-12 col-sm-6 col-lg-3">
                 <a asp-controller="Shipment" asp-action="Index"
                    class="text-decoration-none">
-                    <div class="crs-card h-100 p-3" style="transition: box-shadow .15s, transform .15s;
-                                                                            border-left: 3px solid var(--crs-primary);"
-                         onmouseover="this.style.boxShadow='0 4px 12px rgba(74,144,164,0.18)';this.style.transform='translateY(-2px)'"
-                         onmouseout="this.style.boxShadow='';this.style.transform=''">
+                    <div class="crs-card h-100 p-3 qa-card"
+                         style="border-left: 3px solid var(--crs-primary);">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <i class="bi bi-truck" style="font-size:20px; color:var(--crs-primary);"></i>
                             <span class="fw-semibold" style="color:var(--crs-primary); font-size:14px;">Manage Shipments</span>

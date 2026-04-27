@@ -11,37 +11,45 @@ namespace WpfPresentation.Pages
     /// <summary>
     /// Creator: Mouftaou Orou Dramani
     /// Created: 03/10/2026
-    /// Summary: Interaction logic for creating an appointment with an appointment-based provider.
-    /// Last Updated By: Mouftaou Orou Dramani
-    /// Last Updated: 04/10/2026
-    /// What Was Changed:
-    ///     Updated to use UserVM and shared provider detail navigation flow.
+    /// Summary: Interaction logic for booking an appointment with an appointment-based provider.
+    ///          Receives a pre-selected AppointmentService from DetailedAppointmentService,
+    ///          displays a read-only slot summary, pre-fills contact info, and submits the booking.
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 04/27/2026
+    /// What Was Changed: Added AppointmentService selectedSlot parameter to constructor;
+    ///                   replaced LoadAvailableAppointmentServices (DataGrid) with
+    ///                   LoadSelectedSlotSummary; removed btnRefreshSlots_Click; updated
+    ///                   btnSubmit_Click to use _selectedSlot instead of DataGrid selection.
     /// </summary>
     public partial class CreateAppointmentPage : Page
     {
         private readonly UserVM _user;
         private readonly ServiceProvider _provider;
+        private readonly AppointmentService _selectedSlot;
         private readonly IAppointmentManager _appointmentManager;
 
         /// <summary>
         /// Creator: Mouftaou Orou Dramani
         /// Created: 03/10/2026
-        /// Summary: Constructor that initializes the page with the logged-in user and
-        ///          the selected service provider, then loads provider, user, and slot data.
-        /// Last Updated By: Mouftaou Orou Dramani
-        /// Last Updated: 03/10/2026
-        /// What Was Changed: Initial Creation.
+        /// Summary: Constructor that initializes the page with the logged-in user, the selected
+        ///          service provider, and the pre-selected appointment slot. Loads provider info,
+        ///          pre-fills user contact fields, and displays the selected slot summary.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Added AppointmentService selectedSlot parameter; replaced
+        ///                   LoadAvailableAppointmentServices call with LoadSelectedSlotSummary.
         /// </summary>
-        public CreateAppointmentPage(UserVM user, ServiceProvider provider)
+        public CreateAppointmentPage(UserVM user, ServiceProvider provider, AppointmentService selectedSlot)
         {
             InitializeComponent();
             _user = user ?? throw new ArgumentNullException(nameof(user));
             _provider = provider ?? throw new ArgumentNullException(nameof(provider));
+            _selectedSlot = selectedSlot ?? throw new ArgumentNullException(nameof(selectedSlot));
             _appointmentManager = new AppointmentManager();
 
             LoadProviderInformation();
             LoadUserInformation();
-            LoadAvailableAppointmentServices();
+            LoadSelectedSlotSummary();
         }
 
         /// <summary>
@@ -81,54 +89,23 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Mouftaou Orou Dramani
-        /// Created: 03/10/2026
-        /// Summary: Loads all available appointment services for the selected provider.
-        /// Last Updated By: Mouftaou Orou Dramani
-        /// Last Updated: 03/10/2026
+        /// Creator: Edward McKeown
+        /// Created: 04/27/2026
+        /// Summary: Populates the read-only selected slot summary panel with the
+        ///          service name, date/time, and duration of the pre-selected
+        ///          AppointmentService passed in from DetailedAppointmentService.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        private void LoadAvailableAppointmentServices()
+        private void LoadSelectedSlotSummary()
         {
-            try
-            {
-                List<AppointmentService> services =
-                    _appointmentManager.GetAvailableAppointmentServicesByProvider(_provider.ProviderID);
-
-                dgAppointmentServices.ItemsSource = services;
-
-                if (services.Count == 0)
-                {
-                    MessageBox.Show(
-                        "There are currently no available appointment dates for this provider.",
-                        "No Available Dates",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Unable to load available appointment slots.\n\n" + ex.Message,
-                    "Load Error",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-            }
+            txtSelectedServiceName.Text = _selectedSlot.ServiceName;
+            txtSelectedDateTime.Text = $"{_selectedSlot.SlotDate} at {_selectedSlot.SlotTime}";
+            txtSelectedDuration.Text = $"Duration: {_selectedSlot.DurationMinutes} minutes";
         }
 
-        /// <summary>
-        /// Creator: Mouftaou Orou Dramani
-        /// Created: 03/10/2026
-        /// Summary: Refreshes the available appointment slot list for the provider.
-        /// Last Updated By: Mouftaou Orou Dramani
-        /// Last Updated: 03/10/2026
-        /// What Was Changed: Initial Creation.
-        /// </summary>
-        private void btnRefreshSlots_Click(object sender, RoutedEventArgs e)
-        {
-            LoadAvailableAppointmentServices();
-        }
-
+        
         /// <summary>
         /// Creator: Mouftaou Orou Dramani
         /// Created: 03/10/2026
@@ -148,34 +125,23 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Mouftaou Orou Dramani
         /// Created: 03/10/2026
-        /// Summary: Validates the selected slot, confirms the action with the user,
-        ///          creates the appointment booking, and refreshes the slot list from
-        ///          the database so the UI reflects current availability accurately.
-        /// Last Updated By: Mouftaou Orou Dramani
-        /// Last Updated: 04/16/2026
-        /// What Was Changed:
-        ///     Replaced manual grid item removal with a database refresh to keep
-        ///     available slot display consistent with actual database state.
+        /// Summary: Confirms the pre-selected slot with the user and submits the booking.
+        ///          Navigates to MyAppointmentsPage on success. Handles capacity/conflict
+        ///          errors gracefully with a Warning MessageBox instead of crashing.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Added separate catch for InvalidOperationException so full/
+        ///                   unavailable slots show a friendly warning instead of an
+        ///                   unhandled exception. Changed post-success navigation from
+        ///                   GoBack() to MyAppointmentsPage.
         /// </summary>
         private void btnSubmit_Click(object sender, RoutedEventArgs e)
         {
-            if (dgAppointmentServices.SelectedItem == null)
-            {
-                MessageBox.Show(
-                    "Please select an appointment slot first.",
-                    "No Slot Selected",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-                return;
-            }
-
-            AppointmentService selectedService = (AppointmentService)dgAppointmentServices.SelectedItem;
-
             MessageBoxResult result = MessageBox.Show(
                 $"Do you want to schedule this appointment?\n\n" +
-                $"Service: {selectedService.ServiceName}\n" +
-                $"Date: {selectedService.SlotDate}\n" +
-                $"Time: {selectedService.SlotTime}",
+                $"Service: {_selectedSlot.ServiceName}\n" +
+                $"Date: {_selectedSlot.SlotDate}\n" +
+                $"Time: {_selectedSlot.SlotTime}",
                 "Confirm Appointment",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
@@ -188,7 +154,7 @@ namespace WpfPresentation.Pages
             try
             {
                 bool created = _appointmentManager.CreateAppointment(
-                    selectedService.AppointmentSlotID,
+                                _selectedSlot.AppointmentSlotID,
                     _user.UserID ?? "",
                     txtNotes.Text,
                     txtUserContactName.Text,
@@ -203,13 +169,17 @@ namespace WpfPresentation.Pages
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
 
-                    LoadAvailableAppointmentServices();
-
-                    if (NavigationService != null && NavigationService.CanGoBack)
-                    {
-                        NavigationService.GoBack();
-                    }
+                    MainWindow mainWindow = (MainWindow)Window.GetWindow(this);
+                    mainWindow.FeatureFrame.Navigate(new MyAppointmentsPage(mainWindow, _user));
                 }
+            }
+            catch (InvalidOperationException ioex)
+            {
+                MessageBox.Show(
+                    ioex.Message,
+                    "Appointment Unavailable",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
             }
             catch (Exception ex)
             {

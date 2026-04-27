@@ -1,13 +1,15 @@
 ﻿<!--
-/// <summary>
-/// Creator: Hunter Jordan
-/// Created: 2026-02-16
-/// Summary: Displays a list of all records
-/// related to AppointmentServicesVM
-/// Last Updated By: Hunter Jordan
-/// Last Updated: 2026-02-16
-/// What Was Changed: Initial Creation
-/// </summary>
+     <summary>
+     Creator: Hunter Jordan
+     Created: 2026-02-16
+     Summary: Displays a list of appointment service records for the logged-in
+              service provider. Includes status/type filters, pagination, and
+              per-card View Details, Edit, and Activate/Deactivate actions.
+     Last Updated By: Edward McKeown
+     Last Updated: 04/27/2026
+     What Was Changed: No XAML structure changes. Code-behind updated to accept
+                       optional UserVM and pass it through to DetailedAppointmentService.
+    </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.ViewAppointmentServices"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"

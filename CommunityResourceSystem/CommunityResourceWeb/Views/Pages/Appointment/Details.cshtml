@@ -2,10 +2,19 @@
     Creator: Hunter Jordan
     Created: 2026-03-23
     Summary: MVC Razor view for the Appointment Service details page.
-			 Displays all information about a single appointment service.
-    Last Updated By: Hunter Jordan
-    Last Updated: 2026-03-23
-    What Was Changed: Initial Creation
+             Displays all information about a single appointment service
+             including schedule, location, eligibility, what to expect,
+             access methods, practice areas, and related services.
+             Providers with manage rights see Edit and Close Early buttons.
+             Clients see a Book Appointment link when slots are available,
+             or a disabled Fully Booked button when capacity is reached.
+    Last Updated By: Edward McKeown
+    Last Updated: 04/27/2026
+    What Was Changed: Replaced stub Book Appointment form (asp-controller=""
+                      asp-action="" onsubmit="Coming soon") with a working
+                      anchor tag routing to ScheduleAppointment/Book passing
+                      AppointmentSlotID. Added capacity check so the button
+                      shows as disabled when BookedCount >= Capacity.
 *@
 
 @using DataDomain
@@ -446,16 +455,23 @@
 
 
 		@* Booking Button *@
-		@* Needs implementation*@
-		@if (Model.Active)
+		@if (Model.Active && (int)(Model.Capacity - Model.BookedCount) > 0)
 		{
 			<div>
-				<form asp-controller="" asp-action=""
-					  method="post"
-					  onsubmit="return confirm('Coming soon.')">
-					@Html.AntiForgeryToken()
-					<button type="submit" class="btn btn-crs-primary">Book Appointment</button>
-				</form>
+				<a asp-controller="ScheduleAppointment"
+				   asp-action="Book"
+				   asp-route-appointmentSlotID="@Model.AppointmentSlotID"
+				   class="btn btn-crs-primary">
+					<i class="bi bi-calendar-plus me-1"></i>Book Appointment
+				</a>
+			</div>
+		}
+		else if (Model.Active)
+		{
+			<div>
+				<button class="btn btn-crs-primary" disabled>
+					<i class="bi bi-calendar-x me-1"></i>Fully Booked
+				</button>
 			</div>
 		}
 	</div>

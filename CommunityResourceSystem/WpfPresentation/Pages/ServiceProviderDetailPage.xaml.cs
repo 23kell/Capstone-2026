@@ -243,13 +243,13 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Mouftaou Orou Dramani
         /// Created: 03/10/2026
-        /// Summary: Verifies the user is logged in and navigates to the CreateAppointmentPage
-        ///          for appointment-based providers. Shows appropriate messages if the user
-        ///          is not logged in, the provider is null, or the provider does not offer
-        ///          appointment-based services.
-        /// Last Updated By: Mouftaou Orou Dramani
-        /// Last Updated: 03/10/2026
-        /// What Was Changed: Initial Creation.
+        /// Summary: Verifies the user is logged in and navigates to ViewAppointmentServices
+        ///          so the user can select a specific slot before booking. The slot selection
+        ///          flows through DetailedAppointmentService then into CreateAppointmentPage.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Changed navigation target from CreateAppointmentPage directly
+        ///                   to ViewAppointmentServices so slot selection happens first.
         /// </summary>
         private void btnScheduleAppointment_Click(object sender, RoutedEventArgs e)
         {
@@ -283,7 +283,7 @@ namespace WpfPresentation.Pages
                 return;
             }
 
-            NavigationService?.Navigate(new CreateAppointmentPage(_currentUser, _currentProvider));
+            NavigationService?.Navigate(new ViewAppointmentServices(_currentProvider, _currentUser));
         }
     }
 }

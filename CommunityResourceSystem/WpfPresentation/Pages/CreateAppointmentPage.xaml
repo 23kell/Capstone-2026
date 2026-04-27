@@ -2,11 +2,15 @@
      <summary>
      Creator: Mouftaou Orou Dramani
      Created: 03/10/2026
-     Summary: XAML page for creating an appointment with an appointment-based service provider.
-              Displays provider details, available appointment slots, and prefilled contact information.
-     Last Updated By: Mouftaou Orou Dramani
-     Last Updated: 03/10/2026
-     What Was Changed: Initial Creation.
+     Summary: XAML page for booking an appointment with an appointment-based service provider.
+              Displays provider details, a read-only summary of the pre-selected appointment slot,
+              and prefilled contact information for the booking form.
+     Last Updated By: Edward McKeown
+     Last Updated: 04/27/2026
+     What Was Changed: Removed DataGrid available-slots section (Grid.Row=4) and its
+                       spacer row — slot selection now happens in DetailedAppointmentService
+                       before navigating here. Added read-only selected slot summary panel.
+                       Renumbered Contact Information Border from Grid.Row=6 to Grid.Row=4.
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.CreateAppointmentPage"
@@ -25,8 +29,6 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="15"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="20"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="20"/>
                 <RowDefinition Height="Auto"/>
@@ -102,42 +104,23 @@
                 </Grid>
             </Border>
 
-            <!-- Available Slots -->
+            <!-- Contact Information -->
             <Border Grid.Row="4"
                     Background="White"
                     CornerRadius="8"
                     Padding="20">
+                
                 <StackPanel>
-                    <TextBlock Text="Available Appointment Slots"
-                               FontSize="20"
-                               FontWeight="Bold"
-                               Margin="0,0,0,15"/>
-
-                    <DataGrid x:Name="dgAppointmentServices"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              SelectionMode="Single"
-                              SelectionUnit="FullRow"
-                              Height="220">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Slot ID" Binding="{Binding AppointmentSlotID}" Width="90"/>
-                            <DataGridTextColumn Header="Service Name" Binding="{Binding ServiceName}" Width="180"/>
-                            <DataGridTextColumn Header="Date" Binding="{Binding SlotDate}" Width="140"/>
-                            <DataGridTextColumn Header="Time" Binding="{Binding SlotTime}" Width="120"/>
-                            <DataGridTextColumn Header="Duration" Binding="{Binding DurationMinutes}" Width="100"/>
-                            <DataGridTextColumn Header="Location" Binding="{Binding AppointmentLocation}" Width="240"/>
-                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </StackPanel>
-            </Border>
-
-            <!-- Contact Information -->
-            <Border Grid.Row="6"
-                    Background="White"
-                    CornerRadius="8"
-                    Padding="20">
-                <StackPanel>
+                    <!-- Selected Appointment Summary (read-only) -->
+                    <Border Background="#E8F4F8" BorderBrush="#4A90A4" BorderThickness="1"
+                        CornerRadius="4" Padding="12" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="Selected Appointment" FontSize="14" FontWeight="Bold" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="txtSelectedServiceName" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="txtSelectedDateTime" Foreground="#555555"/>
+                            <TextBlock x:Name="txtSelectedDuration" Foreground="#555555"/>
+                        </StackPanel>
+                    </Border>
                     <TextBlock Text="Contact Information"
                                FontSize="20"
                                FontWeight="Bold"
@@ -177,13 +160,6 @@
                                      Margin="0,0,0,12"/>
 
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button x:Name="btnRefreshSlots"
-                                        Content="Refresh Slots"
-                                        Width="120"
-                                        Height="35"
-                                        Margin="0,0,10,0"
-                                        Click="btnRefreshSlots_Click"/>
-
                                 <Button x:Name="btnCancel"
                                         Content="Cancel"
                                         Width="120"
