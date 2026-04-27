@@ -485,6 +485,160 @@ namespace DataAccessLayer
         /// Last Updated: 04/23/2026
         /// What Was Changed: Initial Creation — SR-UC-23.
         /// </summary>
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns a paginated list of appointment service slots for the
+        ///          booking flow, scoped to Appointment-type providers only.
+        ///          Passes @Status and @ServiceType only when they are not "all".
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> SelectAppointmentServicesForBookingPaginated(
+            string status, string serviceType, int pageNumber, int pageSize)
+        {
+            var results = new PaginatedResult<AppointmentServiceVM>();
+            results.Item = new List<AppointmentServiceVM>();
+
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_select_appointment_services_for_booking_paginated", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@PageNumber", pageNumber);
+            cmd.Parameters.AddWithValue("@PageSize", pageSize);
+
+            if (!string.IsNullOrWhiteSpace(status) && status.ToLower() != "all")
+                cmd.Parameters.AddWithValue("@Status", status);
+
+            if (!string.IsNullOrWhiteSpace(serviceType) && serviceType.ToLower() != "all")
+                cmd.Parameters.AddWithValue("@ServiceType", serviceType);
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    results.Item.Add(new AppointmentServiceVM()
+                    {
+                        AppointmentSlotID = reader.GetInt32(0),
+                        ProviderID        = reader.GetString(1),
+                        ServiceName       = reader.GetString(2),
+                        ProviderName      = reader.GetString(3),
+                        ServiceDescription = reader.GetString(4),
+                        SlotDate          = DateOnly.FromDateTime(reader.GetDateTime(5)),
+                        SlotTime          = TimeOnly.FromTimeSpan(reader.GetTimeSpan(6)),
+                        StreetAddress     = reader.GetString(7),
+                        City              = reader.GetString(8),
+                        State             = reader.GetString(9),
+                        ZipCode           = reader.GetString(10),
+                        DurationMinutes   = reader.IsDBNull(11) ? null : reader.GetInt32(11),
+                        ServiceType       = reader.GetString(12),
+                        Capacity          = reader.IsDBNull(13) ? null : reader.GetInt32(13),
+                        BookedCount       = reader.GetInt32(14),
+                        Status            = reader.GetString(15),
+                        Active            = reader.GetBoolean(16)
+                    });
+
+                    results.TotalCount  = reader.GetInt32(17);
+                    results.PageNumber  = reader.GetInt32(18);
+                    results.PageSize    = reader.GetInt32(19);
+                    results.TotalPages  = Convert.ToInt32(reader.GetDecimal(20));
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("There was a problem retrieving appointment services for booking.", ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return results;
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/24/2026
+        /// Summary: Returns a paginated list of appointment service slots for a specific
+        ///          provider in the booking flow, scoped to Appointment-type providers only.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/24/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> SelectAppointmentServicesForBookingByProviderPaginated(
+            string providerID, string status, string serviceType, int pageNumber, int pageSize)
+        {
+            var results = new PaginatedResult<AppointmentServiceVM>();
+            results.Item = new List<AppointmentServiceVM>();
+
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_select_appointment_services_for_booking_by_provider_paginated", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.AddWithValue("@ProviderID", providerID);
+            cmd.Parameters.AddWithValue("@PageNumber", pageNumber);
+            cmd.Parameters.AddWithValue("@PageSize", pageSize);
+
+            if (!string.IsNullOrWhiteSpace(status) && status.ToLower() != "all")
+                cmd.Parameters.AddWithValue("@Status", status);
+
+            if (!string.IsNullOrWhiteSpace(serviceType) && serviceType.ToLower() != "all")
+                cmd.Parameters.AddWithValue("@ServiceType", serviceType);
+
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    results.Item.Add(new AppointmentServiceVM()
+                    {
+                        AppointmentSlotID = reader.GetInt32(0),
+                        ProviderID        = reader.GetString(1),
+                        ServiceName       = reader.GetString(2),
+                        ProviderName      = reader.GetString(3),
+                        ServiceDescription = reader.GetString(4),
+                        SlotDate          = DateOnly.FromDateTime(reader.GetDateTime(5)),
+                        SlotTime          = TimeOnly.FromTimeSpan(reader.GetTimeSpan(6)),
+                        StreetAddress     = reader.GetString(7),
+                        City              = reader.GetString(8),
+                        State             = reader.GetString(9),
+                        ZipCode           = reader.GetString(10),
+                        DurationMinutes   = reader.IsDBNull(11) ? null : reader.GetInt32(11),
+                        ServiceType       = reader.GetString(12),
+                        Capacity          = reader.IsDBNull(13) ? null : reader.GetInt32(13),
+                        BookedCount       = reader.GetInt32(14),
+                        Status            = reader.GetString(15),
+                        Active            = reader.GetBoolean(16)
+                    });
+
+                    results.TotalCount  = reader.GetInt32(17);
+                    results.PageNumber  = reader.GetInt32(18);
+                    results.PageSize    = reader.GetInt32(19);
+                    results.TotalPages  = Convert.ToInt32(reader.GetDecimal(20));
+                }
+
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("There was a problem retrieving appointment services for booking by provider.", ex);
+            }
+            finally
+            {
+                conn.Close();
+            }
+
+            return results;
+        }
+
         public List<AppointmentSlotVM> SelectUpcomingAppointmentsByUserID(string userID)
         {
             List<AppointmentSlotVM> bookings = new List<AppointmentSlotVM>();

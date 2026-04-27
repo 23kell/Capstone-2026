@@ -430,12 +430,12 @@ AS
 				@PageSize AS PageSize,
 				CEILING(1.0 *  COUNT([AppointmentSlotID]) OVER() / @PageSize) AS TotalPages
 				
-		FROM	[AppointmentService] JOIN [ServiceProvider] 
+		FROM	[AppointmentService] JOIN [ServiceProvider]
 					ON [AppointmentService].[ProviderID] = [ServiceProvider].[ProviderID]
 		WHERE	[AppointmentService].[ProviderID] = @ProviderID
 			AND (@Status IS NULL OR [Status] = @Status)
 			AND (@ServiceType IS NULL OR [AppointmentService].[ServiceType] = @ServiceType)
-			
+
 		/*Pagination*/
 		ORDER BY [SlotDate] DESC
 		OFFSET	@PageSize * (@PageNumber - 1) ROWS
@@ -882,11 +882,12 @@ AS
 				@PageSize AS PageSize,
 				CEILING(1.0 *  COUNT([AppointmentSlotID]) OVER() / @PageSize) AS TotalPages
 				
-		FROM	[AppointmentService] JOIN [ServiceProvider] 
+		FROM	[AppointmentService] JOIN [ServiceProvider]
 					ON [AppointmentService].[ProviderID] = [ServiceProvider].[ProviderID]
-		WHERE	(@Status IS NULL OR [Status] = @Status)
+		WHERE	[ServiceProvider].[ServiceType] = 'Appointment'
+			AND (@Status IS NULL OR [Status] = @Status)
 			AND (@ServiceType IS NULL OR [AppointmentService].[ServiceType] = @ServiceType)
-			
+
 		/*Pagination*/
 		ORDER BY [SlotDate] DESC
 		OFFSET	@PageSize * (@PageNumber - 1) ROWS

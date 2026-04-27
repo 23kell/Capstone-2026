@@ -623,5 +623,194 @@ namespace DataAccessFakes
                 .ThenBy(vm => vm.SlotTime)
                 .ToList();
         }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/25/2026
+        /// Summary: Returns a paginated list of bookable appointment service slots.
+        ///          Filters the in-memory list by Status and ServiceType when those
+        ///          parameters are not null, empty, or "All", then paginates and
+        ///          wraps the results in a PaginatedResult.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/25/2026
+        /// What Was Changed: Initial Creation — satisfies IAppointmentAccessor contract
+        ///                   added for the Schedule Appointment booking flow.
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> SelectAppointmentServicesForBookingPaginated(
+            string status, string serviceType, int pageNumber, int pageSize)
+        {
+            IEnumerable<AppointmentService> query = _appointmentServices.Where(s => s.Active);
+
+            if (!string.IsNullOrWhiteSpace(status) &&
+                !status.Equals("All", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(s =>
+                    s.Status != null &&
+                    s.Status.Equals(status, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(serviceType) &&
+                !serviceType.Equals("All", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(s =>
+                    s.ServiceType != null &&
+                    s.ServiceType.Equals(serviceType, StringComparison.OrdinalIgnoreCase));
+            }
+
+            List<AppointmentService> filtered = query.ToList();
+            int totalCount = filtered.Count;
+            int totalPages = pageSize > 0
+                ? (int)Math.Ceiling(totalCount / (double)pageSize)
+                : 0;
+
+            List<AppointmentServiceVM> items = filtered
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(s => new AppointmentServiceVM
+                {
+                    AppointmentSlotID   = s.AppointmentSlotID,
+                    ProviderID          = s.ProviderID,
+                    ServiceName         = s.ServiceName,
+                    ProviderName        = s.ProviderID,
+                    ServiceDescription  = s.ServiceDescription,
+                    SlotDate            = s.SlotDate,
+                    SlotTime            = s.SlotTime,
+                    DurationMinutes     = s.DurationMinutes,
+                    ServiceType         = s.ServiceType,
+                    Capacity            = s.Capacity,
+                    BookedCount         = s.BookedCount,
+                    Status              = s.Status,
+                    Active              = s.Active,
+                    StreetAddress       = s.StreetAddress,
+                    City                = s.City,
+                    State               = s.State,
+                    ZipCode             = s.ZipCode,
+                    Phone               = s.Phone,
+                    Email               = s.Email,
+                    Website             = s.Website,
+                    ServiceSpecialties  = s.ServiceSpecialties,
+                    Requirements        = s.Requirements,
+                    BeforeInstructions  = s.BeforeInstructions,
+                    DuringInstructions  = s.DuringInstructions,
+                    AfterInstructions   = s.AfterInstructions,
+                    OnlineBooking       = s.OnlineBooking,
+                    PhoneCheckIn        = s.PhoneCheckIn,
+                    OnlineQueueSystem   = s.OnlineQueueSystem,
+                    AdvanceNotice       = s.AdvanceNotice,
+                    SpecialRequirements = s.SpecialRequirements,
+                    DeactivationReason  = s.DeactivationReason,
+                    DeactivationNotes   = s.DeactivationNotes,
+                    DeactivationTiming  = s.DeactivationTiming,
+                    ModificationReason  = s.ModificationReason,
+                    CreatedAt           = s.CreatedAt,
+                    UpdatedAt           = s.UpdatedAt,
+                    DeactivatedAt       = s.DeactivatedAt
+                })
+                .ToList();
+
+            return new PaginatedResult<AppointmentServiceVM>
+            {
+                Item       = items,
+                TotalCount = totalCount,
+                PageNumber = pageNumber,
+                PageSize   = pageSize,
+                TotalPages = totalPages
+            };
+        }
+
+        /// <summary>
+        /// Creator: Mouftaou Orou Dramani
+        /// Created: 04/25/2026
+        /// Summary: Returns a paginated list of bookable appointment service slots for
+        ///          a specific provider. Filters the in-memory list by ProviderID, and
+        ///          optionally by Status and ServiceType, then paginates and wraps the
+        ///          results in a PaginatedResult.
+        /// Last Updated By: Mouftaou Orou Dramani
+        /// Last Updated: 04/25/2026
+        /// What Was Changed: Initial Creation — satisfies IAppointmentAccessor contract
+        ///                   added for the Schedule Appointment booking flow.
+        /// </summary>
+        public PaginatedResult<AppointmentServiceVM> SelectAppointmentServicesForBookingByProviderPaginated(
+            string providerID, string status, string serviceType, int pageNumber, int pageSize)
+        {
+            IEnumerable<AppointmentService> query = _appointmentServices
+                .Where(s => s.Active && s.ProviderID == providerID);
+
+            if (!string.IsNullOrWhiteSpace(status) &&
+                !status.Equals("All", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(s =>
+                    s.Status != null &&
+                    s.Status.Equals(status, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(serviceType) &&
+                !serviceType.Equals("All", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(s =>
+                    s.ServiceType != null &&
+                    s.ServiceType.Equals(serviceType, StringComparison.OrdinalIgnoreCase));
+            }
+
+            List<AppointmentService> filtered = query.ToList();
+            int totalCount = filtered.Count;
+            int totalPages = pageSize > 0
+                ? (int)Math.Ceiling(totalCount / (double)pageSize)
+                : 0;
+
+            List<AppointmentServiceVM> items = filtered
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(s => new AppointmentServiceVM
+                {
+                    AppointmentSlotID   = s.AppointmentSlotID,
+                    ProviderID          = s.ProviderID,
+                    ServiceName         = s.ServiceName,
+                    ProviderName        = s.ProviderID,
+                    ServiceDescription  = s.ServiceDescription,
+                    SlotDate            = s.SlotDate,
+                    SlotTime            = s.SlotTime,
+                    DurationMinutes     = s.DurationMinutes,
+                    ServiceType         = s.ServiceType,
+                    Capacity            = s.Capacity,
+                    BookedCount         = s.BookedCount,
+                    Status              = s.Status,
+                    Active              = s.Active,
+                    StreetAddress       = s.StreetAddress,
+                    City                = s.City,
+                    State               = s.State,
+                    ZipCode             = s.ZipCode,
+                    Phone               = s.Phone,
+                    Email               = s.Email,
+                    Website             = s.Website,
+                    ServiceSpecialties  = s.ServiceSpecialties,
+                    Requirements        = s.Requirements,
+                    BeforeInstructions  = s.BeforeInstructions,
+                    DuringInstructions  = s.DuringInstructions,
+                    AfterInstructions   = s.AfterInstructions,
+                    OnlineBooking       = s.OnlineBooking,
+                    PhoneCheckIn        = s.PhoneCheckIn,
+                    OnlineQueueSystem   = s.OnlineQueueSystem,
+                    AdvanceNotice       = s.AdvanceNotice,
+                    SpecialRequirements = s.SpecialRequirements,
+                    DeactivationReason  = s.DeactivationReason,
+                    DeactivationNotes   = s.DeactivationNotes,
+                    DeactivationTiming  = s.DeactivationTiming,
+                    ModificationReason  = s.ModificationReason,
+                    CreatedAt           = s.CreatedAt,
+                    UpdatedAt           = s.UpdatedAt,
+                    DeactivatedAt       = s.DeactivatedAt
+                })
+                .ToList();
+
+            return new PaginatedResult<AppointmentServiceVM>
+            {
+                Item       = items,
+                TotalCount = totalCount,
+                PageNumber = pageNumber,
+                PageSize   = pageSize,
+                TotalPages = totalPages
+            };
+        }
     }
 }
