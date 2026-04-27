@@ -16,10 +16,28 @@ namespace CommunityResourceWeb.Controllers
     /// </summary>
     public class ItemController : Controller
     {
-        IItemManager _itemManager;
-        public ItemController(IItemManager itemManager)
+        private readonly IItemManager _itemManager;
+        private readonly IDonationManager _donationManager;
+        private readonly IDonationCheckInManager _checkInManager;
+
+        /// <summary>
+        /// Creator: Nicole Shireman
+        /// Created: 03/19/2026
+        /// Summary: Constructor for ItemController.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/26/2026
+        /// What Was Changed: Added constructor injection for IDonationManager and 
+        /// IDonationCheckInManager (were instantiated with `new LogicLayer.DonationManager()` 
+        /// and `new LogicLayer.DonationCheckInManager()` inside Index action, violating n-tier 
+        /// and scope rules). Marked _itemManager as readonly to match standard pattern.
+        /// </summary>
+        public ItemController(IItemManager itemManager, 
+                            IDonationManager donationManager, 
+                            IDonationCheckInManager checkInManager)
         {
             _itemManager = itemManager;
+            _donationManager = donationManager;
+            _checkInManager = checkInManager;
         }
 
         /// <summary>
@@ -35,19 +53,19 @@ namespace CommunityResourceWeb.Controllers
         [HttpGet]
         public ActionResult Index(string searchText, string itemTypeFilter, string sortBy = "ascending")
         {
+            ViewData["ActivePage"] = "AcceptedItems";
             try
             {
                 ViewBag.SortBy = sortBy;
                 var items = _itemManager.GetAllItems();
-                
+
                 // Calculate incoming quantities from approved donations
-                LogicLayer.DonationManager donationManager = new LogicLayer.DonationManager();
                 var incomingQuantities = new Dictionary<string, int>();
-                var approvedDonations = donationManager.GetDonationsByStatus("Approved");
-                
+                var approvedDonations = _donationManager.GetDonationsByStatus("Approved");
+
                 foreach (var donation in approvedDonations)
                 {
-                    var lines = donationManager.GetDonationLines(donation.DonationID);
+                    var lines = _donationManager.GetDonationLines(donation.DonationID);
                     foreach (var line in lines)
                     {
                         string targetItemID = !string.IsNullOrEmpty(line.ItemID) ? line.ItemID : line.LineDescription;
@@ -62,11 +80,10 @@ namespace CommunityResourceWeb.Controllers
                 ViewBag.IncomingQuantities = incomingQuantities;
 
                 // Calculate received quantities from already completed check-ins
-                LogicLayer.DonationCheckInManager checkInManager = new LogicLayer.DonationCheckInManager();
                 var receivedQuantities = new Dictionary<string, int>();
                 try
                 {
-                    var allCheckIns = checkInManager.GetAllDonationCheckIns();
+                    var allCheckIns = _checkInManager.GetAllDonationCheckIns();
                     var completedCheckIns = allCheckIns?.Where(c => c.StorageStatus == "In Storage" && c.Active).ToList() ?? new List<DataDomain.DonationCheckIn>();
                     
                     foreach (var checkIn in completedCheckIns)
@@ -79,7 +96,10 @@ namespace CommunityResourceWeb.Controllers
                         }
                     }
                 }
-                catch { }
+                catch (Exception ex)
+                {
+                    // Check-in retrieval failed; show empty received quantities rather than blocking the page
+                }
                 ViewBag.ReceivedQuantities = receivedQuantities;
 
                 // populate item filter

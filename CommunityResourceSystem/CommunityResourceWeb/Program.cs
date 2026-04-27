@@ -25,6 +25,7 @@ namespace CommunityResourceWeb
         {
             var builder = WebApplication.CreateBuilder(args);
 
+
             // ── MVC + Razor Pages ─────────────────────────────────────────────
             builder.Services.AddControllersWithViews();
             builder.Services.AddRazorPages();
@@ -93,13 +94,11 @@ namespace CommunityResourceWeb
             builder.Services.AddScoped<ISectionUserManager, SectionUserManager>();
             builder.Services.AddScoped<ISectionManager, SectionManager>();
             builder.Services.AddScoped<ICourseManager, CourseManager>();
-            builder.Services.AddScoped<IDonationRequestManager, DonationRequestManager>();
             builder.Services.AddScoped<ISectionUserRecordManager, SectionUserRecordManager>();
             builder.Services.AddScoped<IProviderRestrictionManager, ProviderRestrictionManager>();
             builder.Services.AddScoped<IServiceReferralCaseManager, ServiceReferralCaseManager>();
             builder.Services.AddScoped<IServiceProviderApplicationManager, ServiceProviderApplicationManager>();
             builder.Services.AddScoped<ISupportTicketManager, SupportTicketManager>();
-            builder.Services.AddScoped<IRestrictedUserManager, BanManager>();
             builder.Services.AddScoped<IPasswordResetTokenManager>(sp =>
                 new PasswordResetTokenManager(sp.GetRequiredService<IConfiguration>()));
             builder.Services.AddScoped<ICoordinatorGroupManager, CoordinatorGroupManager>();
@@ -137,7 +136,6 @@ namespace CommunityResourceWeb
             app.UseStaticFiles();
 
             app.UseRouting();
-
             app.UseSession();
 
             // UseAuthentication MUST come before UseAuthorization

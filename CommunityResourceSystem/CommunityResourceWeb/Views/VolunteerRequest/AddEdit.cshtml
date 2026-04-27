@@ -1,0 +1,178 @@
+<!--
+    Creator: Caspian Wilson
+    Created: 04/22/2026
+    Summary: Web view for Add/Edit Volunteer Request
+    Last Updated By: Caspian Wilson
+    Last Updated: 04/23/2026
+    What Was Changed: Replaced StatusID and GroupID inputs with dropdown lists.
+-->
+@model DataDomain.VolunteerVM
+
+@{
+    ViewData["Title"] = ViewBag.Title;
+}
+
+<style>
+    .glass-form {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(220, 220, 220, 0.5);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #2A5D6B;
+        font-weight: 700;
+    }
+
+    .premium-input {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .premium-input:focus {
+        border-color: #6c5ce7;
+        box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+    }
+
+    .btn-premium {
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .btn-premium:hover {
+        background: linear-gradient(135deg, #5b4bc4, #8e86eb);
+        box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        color: white;
+    }
+</style>
+
+<div class="container mt-5">
+    
+    @if(ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger text-center">@ViewBag.ErrorMessage</div>
+    }
+
+    <div class="glass-form">
+        <h2 class="form-header">@ViewBag.Title</h2>
+        
+        <form asp-action="Save" method="post">
+            <input type="hidden" asp-for="VolunteerID" />
+            
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="UserID" class="form-label fw-bold">User Email</label>
+                        <select asp-for="UserID" class="form-select premium-input" required>
+                            <option value="">-- Select an Email --</option>
+                            @if (ViewBag.Users != null)
+                            {
+                                foreach (var user in (List<DataDomain.User>)ViewBag.Users)
+                                {
+                                    // Use standard <option> tags. UserID is a string in your model,
+                                    // so @user.Email or @user.UserID (if that's the string ID) will work.
+                                    <option value="@user.Email">@user.Email (@user.GivenName @user.FamilyName)</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="UserID" class="text-danger"></span>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="GroupID" class="form-label fw-bold">Group</label>
+                        <select asp-for="GroupID" class="form-select premium-input" required>
+                            <option value="">-- Select a Group --</option>
+                            @if (ViewBag.Groups != null)
+                            {
+                                foreach (var group in (List<DataDomain.Group>)ViewBag.Groups)
+                                {
+                                    <option value="@group.GroupID">@group.GroupName</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="GroupID" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="StatusID" class="form-label fw-bold">Status</label>
+                        <select asp-for="StatusID" class="form-select premium-input" required>
+                            @if (ViewBag.Statuses != null)
+                            {
+                                foreach (var status in (List<DataDomain.Status>)ViewBag.Statuses)
+                                {
+                                    <option value="@status.StatusID">@status.StatusID</option>
+                                }
+                            }
+                            else
+                            {
+                                <option value="Pending">Pending</option>
+                                <option value="Accepted">Approved</option>
+                                <option value="Denied">Denied</option>
+                            }
+                        </select>
+                        <span asp-validation-for="StatusID" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Website" class="form-label fw-bold">Website</label>
+                        <input asp-for="Website" type="text" class="form-control premium-input" placeholder="e.g. https://example.com" />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="AvgRequestTime" class="form-label fw-bold">Avg Request Time</label>
+                        <input asp-for="AvgRequestTime" class="form-control premium-input" />
+                    </div>
+                </div>
+
+                <div class="col-md-12 d-flex align-items-center gap-4 my-3">
+                    <div class="form-check form-switch">
+                        <input asp-for="VolunteerHourTrack" class="form-check-input" type="checkbox" role="switch" style="width: 3em; height: 1.5em;" />
+                        <label asp-for="VolunteerHourTrack" class="form-check-label ms-2 mt-1 fw-bold">Track Hours</label>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-bold">Description</label>
+                        <textarea asp-for="Description" class="form-control premium-input" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="mb-3">
+                        <label asp-for="WillingnessDescription" class="form-label fw-bold">Willingness Description</label>
+                        <textarea asp-for="WillingnessDescription" class="form-control premium-input" rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <button type="submit" class="btn-premium">Save Request ✨</button>
+                <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2 rounded-3 py-2 fw-bold">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

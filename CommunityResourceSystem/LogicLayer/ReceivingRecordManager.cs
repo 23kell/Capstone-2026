@@ -130,13 +130,36 @@ namespace LogicLayer
 
         /// <summary>
         /// Creator: Caspian Wilson
+        /// Created: 04/03/2026   
+        /// Summary: Method for retrieving all receiving records.
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<ReceivingRecordVM> RetriveAllReceivingRecordsVM()
+        {
+            List<ReceivingRecordVM> item = null;
+
+            try
+            {
+                item = _recordAccessor.SelectAllReceivingRecordsVM();
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Select all Receiving Records VM Failed", ex);
+            }
+            return item;
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
         /// Created: 02/27/2026   
         /// Summary: Method for getting a receiving record
         /// Last Updated By: Caspian Wilson
         /// Last Updated: 2/27/2026
         /// What Was Changed: Initial Creation
-        
-    /// </summary>
+
+        /// </summary>
 
         public ReceivingRecord RetriveReceivingRecord(int id)
         {
@@ -151,6 +174,35 @@ namespace LogicLayer
                 throw new ApplicationException("Select Receiving Record Failed.", ex);
             }
             return receivingRecord;
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/12/2026   
+        /// Summary: Method for toggling a receiving record
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/12/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+
+        public int ToggleReceivingRecord(int id, bool active)
+        {
+            int result = 0;
+
+            try
+            {
+                result = (_recordAccessor.DeleteRestoreReceivingRecord(id, active));
+                if (result == 0)
+                {
+                    throw new ApplicationException("Failed to delete the record");
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Could not delete ", ex);
+            }
+
+            return result;
         }
     }
 }

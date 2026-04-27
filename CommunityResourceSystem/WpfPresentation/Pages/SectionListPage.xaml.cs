@@ -325,5 +325,28 @@ namespace WpfPresentation.Pages
                 FilterSections();
             }
         }
+        private void CourseNameTextBlock_Loaded(object sender, RoutedEventArgs e)
+        {
+            TextBlock textBlock = sender as TextBlock;
+
+            if (textBlock == null)
+            {
+                return;
+            }
+
+            if (int.TryParse(textBlock.Text, out int courseId))
+            {
+                Course course = _courses.FirstOrDefault(c => c.CourseID == courseId);
+
+                if (course != null)
+                {
+                    textBlock.Text = course.CourseName;
+                }
+                else
+                {
+                    textBlock.Text = "Unknown Course";
+                }
+            }
+        }
     }
 }

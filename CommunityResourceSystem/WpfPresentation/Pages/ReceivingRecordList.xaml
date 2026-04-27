@@ -167,7 +167,7 @@
                             </TextBlock>
                         </Grid>
                         <Grid Grid.Column="8" HorizontalAlignment="Center">
-                            <TextBlock Text="Delete" FontSize="15" FontWeight="Bold">
+                            <TextBlock x:Name="txt_deleteRestore" Text="Delete" FontSize="15" FontWeight="Bold" Margin="0,0,0,0">
 
                             </TextBlock>
                         </Grid>
@@ -223,7 +223,7 @@
                                         <Button Content="Edit" Width="40" Click="ReceivingRecordList_btn_edit_click"/>
                                     </Grid>
                                     <Grid Grid.Column="8" Grid.Row="0" x:Name="ReceivingRecordList_btn_delete" HorizontalAlignment="Center">
-                                        <Button Content="Delete" Width="40" Click="ReceivingRecordList_btn_delete_click"/>
+                                        <Button Content="Toggle" Width="40" Click="ReceivingRecordList_btn_delete_click"/>
                                     </Grid>
                                     <Grid Grid.Row="1"></Grid>
                                 </Grid>
@@ -236,5 +236,7 @@
         </Border> 
         <Button x:Name="btn_Create" Content="Go Back" Width="70" Height="20" Click="Btn_GoBack_Click" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0, 0, 30, 0"></Button>
         <Button x:Name="btn_GoBack" Content="Create" Width="70" Height="20" Click="Btn_Create_Click" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0, 0, 120, 0"></Button>
+        <Button x:Name="btn_ReceiverList" Content="Receiver List" Width="70" Height="20" Click="Btn_ReceiverList_Click" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0, 0, 210, 0"></Button>
+        <Button x:Name="btn_DeletedList" Content="See Deleted List" Width="90" Height="20" Click="Btn_Delete_Click" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0, 0, 300, 0"></Button>
     </Grid>
 </Page>

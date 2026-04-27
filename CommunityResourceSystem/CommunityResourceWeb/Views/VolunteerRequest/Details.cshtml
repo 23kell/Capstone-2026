@@ -1,0 +1,160 @@
+<!--
+    Creator: Caspian Wilson
+    Created: 04/22/2026
+    Summary: Read-only Details view for a Volunteer Request
+-->
+@model DataDomain.VolunteerVM
+
+@{
+    ViewData["Title"] = "Volunteer Request Details";
+}
+
+<style>
+    .detail-header {
+        background: linear-gradient(135deg, #2A5D6B, #4A90A4);
+        color: white;
+        padding: 25px 30px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        font-family: 'Inter', sans-serif;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(220, 220, 220, 0.5);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        max-width: 860px;
+        margin: 0 auto;
+    }
+
+    .detail-row {
+        display: flex;
+        border-bottom: 1px solid #f0f0f0;
+        padding: 12px 0;
+    }
+
+    .detail-row:last-child { border-bottom: none; }
+
+    .detail-label {
+        font-weight: 700;
+        color: #2A5D6B;
+        min-width: 200px;
+    }
+
+    .detail-value {
+        color: #333;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="detail-header">
+        <h2>👁 Volunteer Request #@Model.VolunteerID</h2>
+        <p class="mb-0">Read-only view of volunteer request details.</p>
+    </div>
+
+    <div class="glass-card">
+
+        <div class="detail-row">
+            <span class="detail-label">Volunteer ID</span>
+            <span class="detail-value">@Model.VolunteerID</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">User ID</span>
+            <span class="detail-value">@Model.UserID</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Group ID</span>
+            <span class="detail-value">@Model.GroupID</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Status</span>
+            <span class="detail-value">
+                @if (Model.StatusID == "InProgress") { <span class="badge bg-info text-dark">In Progress</span> }
+                else if (Model.StatusID == "Pending")   { <span class="badge bg-warning text-dark">Pending</span>  }
+                else if (Model.StatusID == "Accepted") { <span class="badge bg-success">Accepted</span> }
+                else { <span class="badge bg-danger">@Model.StatusID</span> }
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Active</span>
+            <span class="detail-value">
+                <span class="badge @(Model.Active ? "bg-success" : "bg-secondary")">
+                    @(Model.Active ? "Active" : "Inactive")
+                </span>
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Signed Up</span>
+            <span class="detail-value">@Model.SignedUp.ToLongDateString()</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Website</span>
+            <span class="detail-value">
+                @if (!string.IsNullOrWhiteSpace(Model.Website))
+                {
+                    <a href="@Model.Website" target="_blank">@Model.Website</a>
+                }
+                else
+                {
+                    <em class="text-muted">Not provided</em>
+                }
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Description</span>
+            <span class="detail-value">@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Willingness Description</span>
+            <span class="detail-value">@(string.IsNullOrWhiteSpace(Model.WillingnessDescription) ? "—" : Model.WillingnessDescription)</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Track Hours</span>
+            <span class="detail-value">@(Model.VolunteerHourTrack ? "Yes" : "No")</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Volunteer Hours</span>
+            <span class="detail-value">@Model.VolunteerHours</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Requests Completed</span>
+            <span class="detail-value">@Model.RequestsCompleted</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Requests In Progress</span>
+            <span class="detail-value">@Model.RequestsInProgress</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Avg Request Time</span>
+            <span class="detail-value">@(string.IsNullOrWhiteSpace(Model.AvgRequestTime) ? "—" : Model.AvgRequestTime)</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Review Average</span>
+            <span class="detail-value">@(string.IsNullOrWhiteSpace(Model.ReviewAvg) ? "—" : Model.ReviewAvg)</span>
+        </div>
+
+        <div class="mt-4 d-flex gap-3">
+            <a asp-action="Edit" asp-route-id="@Model.VolunteerID" class="btn btn-primary px-4 fw-bold">✏️ Edit</a>
+            <a asp-action="Index" class="btn btn-outline-secondary px-4 fw-bold">← Back to List</a>
+        </div>
+    </div>
+</div>

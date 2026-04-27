@@ -101,7 +101,8 @@ namespace DataAccessLayer
                         DateReceived = reader.GetDateTime(5),
                         Notes = reader.IsDBNull(6) ? null : reader.GetString(6),
                         Unit = reader.GetString(7),
-                        Category = reader.IsDBNull(8) ? null : reader.GetString(8)
+                        Active = reader.GetBoolean(8),
+                        Category = reader.IsDBNull(9) ? null : reader.GetString(9)
                     };
                 }
             }
@@ -146,7 +147,8 @@ namespace DataAccessLayer
                     s.DateReceived = reader.GetDateTime(5);
                     s.Notes = reader.IsDBNull(6) ? null : reader.GetString(6);
                     s.Unit = reader.GetString(7);
-                    s.Category = reader.IsDBNull(8) ? null : reader.GetString(8);
+                    s.Active = reader.GetBoolean(8);
+                    s.Category = reader.IsDBNull(9) ? null : reader.GetString(9);
                     receivingRecords.Add(s);
                 }
                 ;
@@ -154,6 +156,69 @@ namespace DataAccessLayer
             catch (Exception e)
             {
                 throw new Exception($"Error executing sp_select_all_receivingrecords: {e.Message}", e);
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return receivingRecords;
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/03/2026   
+        /// Summary: Method for obtaining all receiving records
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 04/03/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public List<ReceivingRecordVM> SelectAllReceivingRecordsVM()
+        {
+            List<ReceivingRecordVM> receivingRecords = new List<ReceivingRecordVM>();
+            var conn = DBConnection.GetConnection();
+            string cmdtextbasic = "sp_select_all_receivingrecords";
+            string cmdtextvm = "sp_select_user";
+            var cmd = new SqlCommand(cmdtextbasic, conn);
+            var cmdex = new SqlCommand(cmdtextvm, conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmdex.CommandType = CommandType.StoredProcedure;
+            try
+            {
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    ReceivingRecordVM s = new ReceivingRecordVM();
+                    s.ReceivingRecordID = reader.GetInt32(0);
+                    s.PerishableBatchID = reader.IsDBNull(1) ? null : reader.GetInt32(1);
+                    s.ItemID = reader.IsDBNull(2) ? null : reader.GetString(2);
+                    s.DonorID = reader.GetString(3);
+                    s.ReceivingUserID = reader.GetString(4);
+                    s.DateReceived = reader.GetDateTime(5);
+                    s.Notes = reader.IsDBNull(6) ? null : reader.GetString(6);
+                    s.Unit = reader.GetString(7);
+                    s.Active = reader.GetBoolean(8);
+                    s.Category = reader.IsDBNull(9) ? null : reader.GetString(9);
+                    receivingRecords.Add(s);
+                }
+                ;
+                reader.Close();
+                foreach (var s in receivingRecords)
+                {
+                    cmdex.Parameters.AddWithValue("@UserID", s.ReceivingUserID);
+                    var readervm = cmdex.ExecuteReader();
+                    if (readervm.HasRows)
+                    {
+                        readervm.Read();
+                        s.Email = readervm.GetString(1);
+                    }
+                    cmdex.Parameters.Clear();
+                    readervm.Close();
+                }
+            }
+            catch (Exception e)
+            {
+                throw new Exception();
             }
             finally
             {
@@ -170,8 +235,8 @@ namespace DataAccessLayer
         /// Last Updated By: Yahya Halim
         /// Last Updated: 3/8/2026
         /// What Was Changed: Added Category field
-        
-    /// </summary>
+
+        /// </summary>
         public int UpdateReceivingRecord(int receivingRecordID, int? perishableBatchID, string itemID, string receivingUserID, string donorID, DateTime dateReceived, string? notes, string unit, string? category)
         {
             int result = 0;
@@ -209,6 +274,44 @@ namespace DataAccessLayer
             catch (Exception) 
             { 
                 throw; 
+            }
+            finally
+            {
+                conn.Close();
+            }
+            return result;
+        }
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/26/2026   
+        /// Summary: Method for deleting receiving records.
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 03/26/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        public int DeleteRestoreReceivingRecord(int receivingRecordID, bool active)
+        {
+            int result = 0;
+
+            var conn = DBConnection.GetConnection();
+            var cmd = new SqlCommand("sp_delete_restore_receivingrecord", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@Id", SqlDbType.Int);
+            cmd.Parameters.Add("@Active", SqlDbType.Bit);
+
+            cmd.Parameters["@Id"].Value = receivingRecordID;
+            cmd.Parameters["@Active"].Value = active;
+
+
+            try
+            {
+                conn.Open();
+                result = cmd.ExecuteNonQuery();
+            }
+            catch (Exception)
+            {
+                throw;
             }
             finally
             {

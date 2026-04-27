@@ -1,0 +1,192 @@
+@*
+    <Summary>
+    Creator: Caspian Wilson, Cursor
+    Created: 04/17/2026
+    Summary: Razor view for the Receiving Record list page.
+             Includes simple search/filter, sorting, and edit/deactivate controls.
+    Last Updated By: Caspian Wilson, Cursor
+    Last Updated: 04/17/2026
+    What Was Changed: Added attribution summary indicating this was written by Caspian Wilson and Cursor.
+    </Summary>
+*@
+@model IEnumerable<DataDomain.ReceivingRecordVM>
+
+@{
+    ViewData["Title"] = ViewData["Title"] ?? "Receiving Records";
+    ViewData["ActivePage"] = ViewData["ActivePage"] ?? "Receiving Records";
+
+    string recordId = ViewBag.RecordId ?? "";
+    string donorId = ViewBag.DonorId ?? "";
+    string receivingUserEmail = ViewBag.ReceivingUserEmail ?? "";
+    string receivingUserID = ViewBag.ReceivingUserID ?? "";
+    string sortBy = ViewBag.SortBy ?? "date_desc";
+    string statusFilter = ViewBag.StatusFilter ?? "active";
+}
+
+@section Styles {
+    <style>
+        .filter-bar {
+            background: white;
+            border: 1px solid var(--crs-border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+
+        html[data-theme="dark"] .filter-bar {
+            background: rgba(255,255,255,0.03);
+        }
+    </style>
+}
+
+<div class="d-flex align-items-start justify-content-between gap-3 flex-wrap mb-3">
+    <div>
+        <h1 class="mb-1">Receiving Records</h1>
+        <p class="mb-0" style="font-size:13px; color:var(--crs-muted);">
+            View and manage records of items we've received.
+        </p>
+    </div>
+
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
+    {
+        <div class="d-flex gap-2">
+            <a asp-action="Create" class="btn btn-crs-primary btn-sm fw-bold">
+                <i class="bi bi-plus-circle me-1"></i>Create
+            </a>
+            <a asp-action="ReceiverList" class="btn btn-outline-secondary btn-sm fw-bold">
+                <i class="bi bi-people me-1"></i>Receivers
+            </a>
+        </div>
+    }
+</div>
+
+<div class="filter-bar">
+    <form asp-controller="ReceivingRecord" asp-action="Index" method="get">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Status</label>
+                <select name="statusFilter" class="form-select form-select-sm">
+                    <option value="active" selected="@(statusFilter == "active" ? "selected" : null)">Active</option>
+                    <option value="inactive" selected="@(statusFilter == "inactive" ? "selected" : null)">Inactive</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Record ID</label>
+                <input name="recordId" value="@recordId" class="form-control form-control-sm" placeholder="e.g. 12" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" style="font-size:12px;">Receiver Email (contains)</label>
+                <input name="receivingUserEmail" value="@receivingUserEmail" class="form-control form-control-sm" placeholder="name@example.com" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Donor ID</label>
+                <input name="donorId" value="@donorId" class="form-control form-control-sm" placeholder="UserID" />
+            </div>
+
+            <div class="col-md-2 ms-auto">
+                <label class="form-label fw-semibold" style="font-size:12px;">Sort</label>
+                <select name="sortBy" class="form-select form-select-sm">
+                    <option value="date_desc" selected="@(sortBy == "date_desc" ? "selected" : null)">Newest</option>
+                    <option value="id_desc" selected="@(sortBy == "id_desc" ? "selected" : null)">Highest ID</option>
+                </select>
+            </div>
+
+            <div class="col-md-1 d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100 fw-bold">Filter</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<p style="font-size:13px; color:var(--crs-muted); margin-bottom:16px;">
+    Showing <strong>@Model.Count()</strong> receiving records
+</p>
+
+@if (Model.Any())
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Record ID</th>
+                <th>Item ID</th>
+                <th>Donor ID</th>
+                <th>Receiver ID</th>
+                <th>Receiver Email</th>
+                <th>Date</th>
+                <th>View</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@r.ReceivingRecordID</td>
+                    <td>@r.ItemID</td>
+                    <td>@r.DonorID</td>
+                    <td>@r.ReceivingUserID</td>
+                    <td>
+                        <a asp-action="Index"
+                           asp-controller="ReceivingRecord"
+                           asp-route-receivingUserID="@r.ReceivingUserID"
+                           class="link-underline link-underline-opacity-0">
+                            @r.Email
+                        </a>
+                    </td>
+                    <td>@r.DateReceived.ToString("MM/dd/yyyy")</td>
+                    <td>
+                        <a asp-action="ViewRecord"
+                           asp-route-id="@r.ReceivingRecordID"
+                           class="btn btn-outline-primary btn-sm fw-bold">
+                            <i class="bi bi-eye me-1"></i>View
+                        </a>
+                    </td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-2 align-items-center">
+                            <a asp-action="Edit"
+                               asp-route-id="@r.ReceivingRecordID"
+                               class="btn btn-outline-secondary btn-sm fw-bold">
+                                <i class="bi bi-pencil me-1"></i>Edit
+                            </a>
+
+                            @if (r.Active)
+                            {
+                                <form asp-controller="ReceivingRecord" asp-action="Deactivate" method="post"
+                                      class="d-inline">
+                                    <input type="hidden" name="id" value="@r.ReceivingRecordID" />
+                                    <button type="submit" class="btn btn-danger btn-sm fw-bold"
+                                            onclick="return confirm('Deactivate this receiving record?')">
+                                        Deactivate
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-controller="ReceivingRecord" asp-action="Reactivate" method="post"
+                                      class="d-inline">
+                                    <input type="hidden" name="id" value="@r.ReceivingRecordID" />
+                                    <button type="submit" class="btn btn-crs-primary btn-sm fw-bold"
+                                            onclick="return confirm('Reactivate this receiving record?')">
+                                        Reactivate
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div style="text-align:center; padding:60px 20px; color:var(--crs-muted); border:1px dashed var(--crs-border); border-radius:10px;">
+        <i class="bi bi-journal-text" style="font-size:40px; color:#CBD5E0; display:block; margin-bottom:10px;"></i>
+        <p class="fw-semibold mb-1">No receiving records found.</p>
+        <p style="font-size:13px; margin-bottom:0;">Try adjusting your filters.</p>
+    </div>
+}
+

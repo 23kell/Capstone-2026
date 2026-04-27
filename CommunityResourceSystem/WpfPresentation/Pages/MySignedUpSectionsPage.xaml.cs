@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Linq;
 
 namespace WpfPresentation.Pages
 {
@@ -20,6 +21,8 @@ namespace WpfPresentation.Pages
     {
         private readonly ISectionManager _sectionManager;
         private readonly UserVM _accessToken;
+        private readonly ICourseManager _courseManager;
+        private List<Course> _courses;
 
         /// <summary>
         /// Creator: Abraham Kidane
@@ -34,6 +37,8 @@ namespace WpfPresentation.Pages
             InitializeComponent();
             _sectionManager = new SectionManager();
             _accessToken = accessToken;
+            _courseManager = new CourseManager();
+            _courses = new List<Course>();
         }
 
         /// <summary>
@@ -90,7 +95,7 @@ namespace WpfPresentation.Pages
                 {
                     return;
                 }
-
+                _courses = _courseManager.GetAllCourses();
                 List<SectionRequest> sections = _sectionManager.GetSignedUpSectionsForUser(userId);
                 lvSignedUpSections.ItemsSource = sections;
 
@@ -226,6 +231,23 @@ namespace WpfPresentation.Pages
                 "Return",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
+        }
+    
+    private void CourseNameTextBlock_Loaded(object sender, RoutedEventArgs e)
+        {
+            TextBlock textBlock = sender as TextBlock;
+
+            if (textBlock == null)
+            {
+                return;
+            }
+
+            if (int.TryParse(textBlock.Text, out int courseId))
+            {
+                Course course = _courses.FirstOrDefault(c => c.CourseID == courseId);
+
+                textBlock.Text = course != null ? course.CourseName : "Unknown Course";
+            }
         }
     }
 }

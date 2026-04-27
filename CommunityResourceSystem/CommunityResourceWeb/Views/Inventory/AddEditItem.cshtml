@@ -1,0 +1,150 @@
+<!--
+    Creator: Caspian Wilson
+    Created: 04/20/2026
+    Summary: Web version of AddEditInventory (Item)
+-->
+@model DataDomain.Item
+
+@{
+    ViewData["Title"] = ViewBag.Title;
+}
+
+<style>
+    .glass-form {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(220, 220, 220, 0.5);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #2A5D6B;
+        font-weight: 700;
+    }
+
+    .premium-input {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .premium-input:focus {
+        border-color: #6c5ce7;
+        box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+    }
+
+    .btn-premium {
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .btn-premium:hover {
+        background: linear-gradient(135deg, #5b4bc4, #8e86eb);
+        box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        color: white;
+    }
+</style>
+
+<div class="container mt-5">
+    
+    @if(ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger text-center">@ViewBag.ErrorMessage</div>
+    }
+
+    <div class="glass-form">
+        <h2 class="form-header">@ViewBag.Title</h2>
+        
+        <form asp-action="AddEditItem" method="post">
+            @if (Model.ItemID != null)
+            {
+                <input type="hidden" asp-for="ItemID" />
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Item ID</label>
+                    <input type="text" class="form-control premium-input" value="@Model.ItemID" readonly disabled />
+                </div>
+            }
+            else
+            {
+                <div class="mb-3">
+                    <label asp-for="ItemID" class="form-label fw-bold">Item ID (leave blank to auto-generate)</label>
+                    <input asp-for="ItemID" class="form-control premium-input" placeholder="e.g. CUSTOM123 (optional)" />
+                </div>
+            }
+            @* IsActive is preserved by the controller from the existing record on edit *@
+            
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ItemTypeID" class="form-label fw-bold">Item Type</label>
+                        <input asp-for="ItemTypeID" list="itemTypesList" class="form-control premium-input" placeholder="e.g. Clothing, Furniture" required />
+                        <datalist id="itemTypesList">
+                            @if (ViewBag.ItemTypes != null)
+                            {
+                                foreach (var type in ViewBag.ItemTypes as List<string>)
+                                {
+                                    <option value="@type"></option>
+                                }
+                            }
+                        </datalist>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ItemLocationID" class="form-label fw-bold">Location ID</label>
+                        <input asp-for="ItemLocationID" list="locationsList" type="number" class="form-control premium-input" placeholder="e.g. 1" />
+                        <datalist id="locationsList">
+                            @if (ViewBag.Locations != null)
+                            {
+                                foreach (var loc in ViewBag.Locations as List<int>)
+                                {
+                                    <option value="@loc"></option>
+                                }
+                            }
+                        </datalist>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label asp-for="Weight" class="form-label fw-bold">Weight (kgs)</label>
+                        <input asp-for="Weight" type="number" step="0.1" class="form-control premium-input" required />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label asp-for="QtyOnHand" class="form-label fw-bold">Quantity On Hand</label>
+                        <input asp-for="QtyOnHand" type="number" class="form-control premium-input" required />
+                    </div>
+                </div>
+
+                <div class="col-md-4 d-flex align-items-center">
+                    <div class="form-check form-switch mt-4">
+                        <input asp-for="IsFragile" class="form-check-input" type="checkbox" role="switch" style="width: 3em; height: 1.5em;" />
+                        <label asp-for="IsFragile" class="form-check-label ms-2 mt-1 fw-bold">Is Fragile?</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <button type="submit" class="btn-premium">Save Item 💾</button>
+                <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2 rounded-3 py-2 fw-bold">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

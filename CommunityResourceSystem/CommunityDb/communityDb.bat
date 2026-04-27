@@ -50,21 +50,25 @@ REM Edward M DB Additions: Latest 2026-03-21: needed after Emilia's Tables
 sqlcmd -S localhost -C -E -i EdwardMcKeown\resource_update_db.sql
 
 REM Yahya Halim DB Additions: Latest 2026-02-6
-sqlcmd -S localhost -E -i YahyaHalim\Donation.sql
-sqlcmd -S localhost -E -i YahyaHalim\RestrictedUser.sql
-sqlcmd -S localhost -E -i YahyaHalim\NotificationCenter.sql
-sqlcmd -S localhost -E -i YahyaHalim\UpdateDonationHandoffType.sql
-sqlcmd -S localhost -E -i YahyaHalim\PauseRescheduleDonation.sql
-sqlcmd -S localhost -E -i YahyaHalim\DonationReceipt.sql
-sqlcmd -S localhost -E -i YahyaHalim\ViewRequestStatus.sql
-sqlcmd -S localhost -E -i YahyaHalim\DonationDrive.sql
-sqlcmd -S localhost -E -i YahyaHalim\DonationRequirements.sql
-sqlcmd -S localhost -E -i YahyaHalim\AdminDonationDeactivation.sql
-sqlcmd -S localhost -E -i YahyaHalim\CheckInDonation.sql
-sqlcmd -S localhost -E -i YahyaHalim\DonationDropOffTime.sql
-REM Yahya Halim DB Additions (patch scripts - run after base Yahya tables): Latest 2026-04-XX
-sqlcmd -S localhost -E -i YahyaHalim\TagDonations.sql
-sqlcmd -S localhost -E -i YahyaHalim\FixCheckInColumns.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\Donation.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\RestrictedUser.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\NotificationCenter.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\UpdateDonationHandoffType.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\PauseRescheduleDonation.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\DonationReceipt.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\ViewRequestStatus.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\DonationDrive.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\DonationRequirements.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\AdminDonationDeactivation.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\CheckInDonation.sql
+sqlcmd -S localhost -C -E -i YahyaHalim\DonationDropOffTime.sql
+REM Yahya Halim DB Additions (patch scripts - REMOVED 2026-04-26):
+REM TagDonations.sql had broken syntax (trailing commas) and conflicted with Caspian's
+REM Receiving_Record_DB.sql which now defines Category in the table directly.
+REM FixCheckInColumns.sql is no longer needed - DonationCheckIn columns are now in
+REM CheckInDonation.sql, TempLog.DonationCheckInID is in Hunter's create_tables.sql,
+REM and Item.UpdatedAt is in Hunter's create_tables.sql.
+
 REM Lawson DB Additions: Latest 2026-02-08
 sqlcmd -S localhost -C -E -i LawsonBrandenburg\LawsonTableBuildFiles.sql
 sqlcmd -S localhost -C -E -i LawsonBrandenburg\LawsonStoredProceduresBuildFile.sql
@@ -120,9 +124,11 @@ sqlcmd -S localhost -C -E -i AsleHagen\ViewInventory.sql
 REM Caspian Wilson DB Additions: Latest 2026-02-12
 sqlcmd -S localhost -C -E -i CaspianWilson\Perishable_Batch_DB.sql
 sqlcmd -S localhost -C -E -i CaspianWilson\Receiving_Record_DB.sql
+sqlcmd -S localhost -C -E -i CaspianWilson\Volunteer_DB.sql
 
-REM Yahya Halim DB Additions (patch): Adds category column to ReceivingRecord - must run after CaspianWilson
-sqlcmd -S localhost -E -i YahyaHalim\Add_Category_To_ReceivingRecord.sql
+REM Yahya Halim DB Additions (REMOVED 2026-04-26):
+REM Add_Category_To_ReceivingRecord.sql duplicated 4 procs already created by Caspian's
+REM Receiving_Record_DB.sql with Category column. No longer needed.
 
 REM Abe Kidane DB Additions: Latest 2026-02-16
 sqlcmd -S localhost -C -E -i AbeKidane\Create_A_Section_And_Update_A_Section.sql

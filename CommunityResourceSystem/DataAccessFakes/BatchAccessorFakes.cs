@@ -8,16 +8,16 @@ using System.Threading.Tasks;
 
 namespace DataAccessFakes
 {
-   
-       /// <Summary>
-       /// Creator: Asle Hagen
-       /// Created: 02/12/2026
-       /// Summary: Perishable Batch class of fakes to represent items in inventory (not items) for testing
-       /// Last Updated By: Asle Hagen 
-       /// Last Updated: 02/12/2026 
-       /// What Was Changed: Initital Creation, added getallperishablesbatches and getallperishablesbatchesbytype methods
-       /// <Summary>
-    
+
+    /// <Summary>
+    /// Creator: Asle Hagen
+    /// Created: 02/12/2026
+    /// Summary: Perishable Batch class of fakes to represent items in inventory (not items) for testing
+    /// Last Updated By: Asle Hagen 
+    /// Last Updated: 02/12/2026 
+    /// What Was Changed: Initital Creation, added getallperishablesbatches and getallperishablesbatchesbytype methods
+    /// <Summary>
+
     public class BatchAccessorFakes : IBatchAccessor
     {
         List<PerishableBatch> _perishablesList = new List<PerishableBatch>();
@@ -203,6 +203,7 @@ namespace DataAccessFakes
             return result;
         }
 
+
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-04-10
@@ -286,6 +287,31 @@ namespace DataAccessFakes
             List<string> results = new List<string>();
             results = _perishablesList.Select(b => b.PerishableItemTypeID).Distinct().ToList();
             return results;
+        }
+
+		/// <Summary>
+        /// Creator: Asle Hagen, Caspian Wilson
+        /// Created: 04/20/2026
+        /// Summary: Delete/restore a perishable batch, or rather deactivate/reactivate
+        /// Last Updated By: Asle Hagen 
+        /// Last Updated: 04/20/2026 
+        /// What Was Changed: Moved from ItemAccessor to BatchAccessor
+        /// <Summary>
+        public int DeactivateReactivatePerishableBatchByID(int id, bool active)
+        {
+            int updated = 0;
+
+            foreach (PerishableBatch item in _perishablesList)
+            {
+                if (item.PerishableBatchID == id)
+                {
+                    item.Active = active;
+                    updated = 1;
+                    break;
+                }
+            }
+
+            return updated;
         }
 
         /// <summary>

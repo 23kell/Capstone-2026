@@ -89,12 +89,12 @@
                     <thead class="table-light">
                         <tr>
                             <th>Section ID</th>
-                            <th>Course ID</th>
+                            <th>Course</th>
                             <th>Summary</th>
                             <th>Capacity</th>
                             <th>Online Only</th>
                             <th>Active</th>
-                            <th style="width: 160px;">Actions</th>
+                            <th style="width: 240px;">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -102,7 +102,13 @@
                         {
                             <tr>
                                 <td>@item.SectionId</td>
-                                <td>@item.CourseId</td>
+                                <td>
+                                    @{
+                                        var course = Model.Courses.FirstOrDefault(c => c.CourseID == item.CourseId);
+                                    }
+
+                                    @(course != null ? course.CourseName : "Unknown Course")
+                                </td>
                                 <td>@item.SectionSummary</td>
                                 <td>@item.UserCapacity</td>
                                 <td>@(item.IsOnlineOnly ? "Yes" : "No")</td>
@@ -122,7 +128,12 @@
                                               method="post"
                                               onsubmit="disableButton(this)"
                                               class="d-inline">
-
+                                            <a asp-controller="Section"
+                                               asp-action="Detail"
+                                               asp-route-id="@item.SectionId"
+                                               class="btn btn-sm btn-primary me-1">
+                                                Details
+                                            </a>
                                             @Html.AntiForgeryToken()
 
                                             <button type="submit" class="btn btn-success">

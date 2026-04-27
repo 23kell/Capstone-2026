@@ -17,7 +17,23 @@ namespace DataAccessInterfaces
     /// </summary>
     public interface IBatchAccessor
     {
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 2026-04-10
+        /// Summary: Select a perishable batch based on the id
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
         public List<PerishableBatch> GetAllPerishableBatches();
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-04-10
+        /// Summary: Select a perishable batch based on the id
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
         public List<PerishableBatch> GetPerishableBatchesByType(string perishableItemTypeID);
 
         /// <summary>
@@ -61,6 +77,17 @@ namespace DataAccessInterfaces
         /// What Was Changed: Inital Creation
         /// </summary>
         public int UpdatePerishableBatch(PerishableBatch perishableBatch);
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 2026-04-10
+        /// Summary: Deactivates or reactivates a perishable batch by ID.
+        ///          Pass active=false to deactivate, active=true to reactivate.
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 2026-04-10
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public int DeactivateReactivatePerishableBatchByID(int id, bool active);
 
         /// <summary>
         /// Creator: Ryan VandenBerg

@@ -1298,6 +1298,60 @@ namespace WpfPresentation
             }
             FeatureFrame.Navigate(new ReceivingRecordList(_accessToken));
         }
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 03/06/2026
+        /// Summary: This method handles the navigation to the modify dependency groups page. It checks if the user is authentic
+        /// Last Updated By: Caspian Wilson
+        /// Last Updated: 03/06/2026
+        /// What was Changed: Initial Creation.
+        /// </summary>
+        private void mnuVolunteerRequestList_Click(object sender, RoutedEventArgs e)
+        {
+            if (_accessToken == null)
+            {
+                MessageBox.Show(
+                    "Please log in to view the receiving record list.",
+                    "Authentication Required",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+                RequireLoginThenNavigate(() =>
+                {
+                    if (!_accessToken.Roles.Contains("Admin")
+                        && !_accessToken.Roles.Contains("Coordinator"))
+                    {
+                        MessageBox.Show(
+                        "You need proper privileges to view this page.",
+                        "Volunteer List Access Not Permitted",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                        return new HomePage();
+                    }
+                    else
+                    {
+                        return new ViewVolunteerRequests();
+                    }
+                });
+                return;
+            }
+            else
+            {
+                if (!_accessToken.Roles.Contains("Admin")
+                    && !_accessToken.Roles.Contains("Coordinator"))
+                {
+                    MessageBox.Show(
+                    "You need proper privileges to view this page.",
+                    "Volunteer List Access Not Permitted",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                    FeatureFrame.Navigate(new HomePage());
+                }
+                else
+                {
+                    FeatureFrame.Navigate(new ViewVolunteerRequests());
+                }
+            }
+        }
 
         private void mnuCheckInDonation_Click(object sender, RoutedEventArgs e)
         {

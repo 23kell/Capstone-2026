@@ -1,7 +1,7 @@
-﻿// TODO: Add these using statements as needed:
-using DataDomain;
+﻿using DataDomain;
 using LogicLayer;
 using LogicLayerInterfaces;
+using Microsoft.Data.SqlClient;
 using System.Diagnostics;
 using System.Threading.Channels;
 using System.Windows;
@@ -29,6 +29,8 @@ namespace WpfPresentation
         // Managers
         private IItemManager _itemManager;
         private IBatchManager _batchManager;
+        private IItemLocationManager _itemLocationManager;
+        private IPerishableLocationManager _perishableLocationManager;
 
         // Variables to keep track of selected rows for highlighting
         // _selectedRow keeps track of the currently selected main item row (black border)
@@ -43,29 +45,9 @@ namespace WpfPresentation
 
             _itemManager = new ItemManager();
             _batchManager = new BatchManager();
+            _itemLocationManager = new ItemLocationManager();
+            _perishableLocationManager = new PerishableLocationManager();
 
-        }
-
-        /// <summary>
-        /// Creator: Hunter Jordan
-        /// Created: 04/17/2026
-        /// Summary: When the page loads tries to add all Items and Batches
-        ///          into the data grid
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 04/17/2026
-        /// What was Changed: Initial Creation
-        /// </summary>
-        private void Page_Loaded(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                int itemCount = AddItemRow();
-                AddBatchesRow(itemCount);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
-            }
         }
 
         /// <summary>
@@ -87,6 +69,58 @@ namespace WpfPresentation
 
             // get list of perishable batches
             List<PerishableBatch> _batchesList = _batchManager.GetAllPerishableBatches();
+            List<PerishableLocation> locations = _perishableLocationManager.GetPerishableLocations();
+
+            // apply filter
+            string filter = "All";
+            if (cbxInvFilter.SelectedItem is ComboBoxItem cboItem)
+            {
+                filter = cboItem.Content.ToString();
+            }
+
+            if (filter == "Filter out Heavy")
+                _batchesList = _batchesList.Where(b => b.Weight < 80m).ToList();
+            else if (filter == "Filter out Light")
+                _batchesList = _batchesList.Where(b => b.Weight > 15m).ToList();
+            else if (filter == "Has Storage Location")
+                _batchesList = _batchesList.Where(b => b.PerishableLocationID != 0).ToList();
+            else if (filter == "Filter out non-expired")
+                _batchesList = _batchesList.Where(b => b.ExpirationDate < DateTime.Now).ToList();
+
+            // Toggle active/inactive based on checkbox
+            bool showInactive = chkShowInactive.IsChecked ?? false;
+            _batchesList = _batchesList.Where(b => b.Active == !showInactive).ToList();
+
+            // Apply Sort
+            string sortBy = "Alphabetical";
+            if (cbxInvSort.SelectedItem is ComboBoxItem cboSort)
+            {
+                sortBy = cboSort.Content.ToString();
+            }
+
+            switch (sortBy)
+            {
+                case "Alphabetical":
+                case "Perishable Item Type":
+                    _batchesList = _batchesList.OrderBy(b => b.PerishableItemTypeID).ToList();
+                    break;
+                case "Date Obtained":
+                    _batchesList = _batchesList.OrderBy(b => b.DateObtained).ToList();
+                    break;
+                case "Expiration Date":
+                    _batchesList = _batchesList.OrderBy(b => b.ExpirationDate).ToList();
+                    break;
+                case "Weight":
+                    _batchesList = _batchesList.OrderBy(b => b.Weight).ToList();
+                    break;
+                case "Quantity":
+                    _batchesList = _batchesList.OrderBy(b => b.ItemCount).ToList();
+                    break;
+            }
+
+            // Update Remove/Restore button text
+            btnRemoveItem.Content = showInactive ? "Restore" : "Remove";
+
 
             // update result count 
             lblInvItemResultCount.Content = "Result Count: " + (_batchesList.Count + itemCount);
@@ -104,6 +138,7 @@ namespace WpfPresentation
             foreach (string type in perishableTypes)
             {
                 List<PerishableBatch> batchesByType = _batchManager.GetPerishableBatchesByType(type);
+                
 
                 // create row
                 RowDefinition rowBatch = new RowDefinition();
@@ -152,6 +187,7 @@ namespace WpfPresentation
                 int totalBatchItemCount = 0;
                 foreach (PerishableBatch batch in batchesByType)
                 {
+                    
                     totalBatchItemCount += (int)batch.ItemCount;
                 }
 
@@ -180,7 +216,17 @@ namespace WpfPresentation
 
                 // create text block for location of batch with nearest expiration date
                 TextBlock txtBatchNearestExpirationLocation = CreateItemTextBlock(rowCount, "txtBatchNearestExpirationLocation");
-                txtBatchNearestExpirationLocation.Text = nearestBatch.PerishableLocationID.ToString();
+                txtBatchNearestExpirationLocation.FontSize = 16;
+                txtBatchNearestExpirationLocation.VerticalAlignment = VerticalAlignment.Center;
+
+                foreach (var j in locations)
+                {
+                    if (nearestBatch.PerishableLocationID == j.PerishableLocationID)
+                    {
+                        txtBatchNearestExpirationLocation.Text = j.PerishableLocationTypeID;
+                        break;
+                    }
+                }
                 grdExpanderHeaderGrid.Children.Add(txtBatchNearestExpirationLocation);
 
                 //Grid.SetRow(txtBatchNearestExpirationLocation, rowCount);
@@ -219,7 +265,6 @@ namespace WpfPresentation
                 UniformGrid grdBatchDetails = new UniformGrid();
                 grdBatchDetails.Columns = 4;
                 spBatches.Children.Add(grdBatchDetails);
-
                 // loop through batches of this type, adding textblocks into the uniform grid for each batch's info
                 int i = 1;
                 foreach (PerishableBatch periBatch in batchesByType)
@@ -253,9 +298,20 @@ namespace WpfPresentation
                     grdBatchRow.Children.Add(txtBatchItemCount);
 
                     TextBlock txtBatchLocation = CreateItemTextBlock(rowCount, "txtBatchLocation");
-                    txtBatchLocation.Text = periBatch.PerishableLocationID.ToString();
+                    
                     txtBatchLocation.Tag = batchRowBorder;
-                    grdBatchRow.Children.Add(txtBatchLocation);
+                    txtBatchLocation.FontSize = 16;
+                    txtBatchLocation.VerticalAlignment = VerticalAlignment.Center;
+                    foreach (var j in locations)
+                    {
+                        if (periBatch.PerishableLocationID == j.PerishableLocationID)
+                        {
+                            txtBatchLocation.Text = j.PerishableLocationTypeID;
+                            grdBatchRow.Children.Add(txtBatchLocation);
+                            break;
+                        }
+                    }
+                    
 
                     TextBlock txtBatchWeight = CreateItemTextBlock(rowCount, "txtBatchWeight");
                     txtBatchWeight.Text = periBatch.Weight.ToString();
@@ -299,6 +355,54 @@ namespace WpfPresentation
 
             // get list of items
             List<Item> _itemList = _itemManager.GetAllItems();
+            List<ItemLocation> locations = _itemLocationManager.GetItemLocations();
+
+            // apply filter
+            string filter = "All";
+            if (cbxInvFilter.SelectedItem is ComboBoxItem cboItem)
+            {
+                filter = cboItem.Content.ToString();
+            }
+
+            if (filter == "Filter out Heavy")
+                _itemList = _itemList.Where(i => i.Weight < 80m).ToList();
+            else if (filter == "Filter out Light")
+                _itemList = _itemList.Where(i => i.Weight > 15m).ToList();
+            else if (filter == "Has Storage Location")
+                _itemList = _itemList.Where(i => i.ItemLocationID != null && i.ItemLocationID != 0).ToList();
+            else if (filter == "Filter out non-expired")
+                _itemList = new List<Item>(); // Items don't expire
+
+            // Toggle active/inactive based on checkbox
+            bool showInactive = chkShowInactive.IsChecked ?? false;
+            _itemList = _itemList.Where(i => i.IsActive == showInactive).ToList();
+
+            // Apply Sort
+            string sortBy = "Alphabetical";
+            if (cbxInvSort != null && cbxInvSort.SelectedItem is ComboBoxItem cboSort)
+            {
+                sortBy = cboSort.Content.ToString();
+            }
+
+            switch (sortBy)
+            {
+                case "Alphabetical":
+                    _itemList = _itemList.OrderBy(i => i.ItemID).ToList();
+                    break;
+                case "Item Type Alphabetically":
+                case "Item Type":
+                    _itemList = _itemList.OrderBy(i => i.ItemTypeID).ToList();
+                    break;
+                case "Weight":
+                    _itemList = _itemList.OrderBy(i => i.Weight).ToList();
+                    break;
+                case "Quantity":
+                    _itemList = _itemList.OrderBy(i => i.QtyOnHand).ToList();
+                    break;
+                    // Date Obtained and Expiration Date are for batches only
+            }
+
+
 
             // update result count 
             lblInvItemResultCount.Content = "Result Count: " + _itemList.Count;
@@ -334,10 +438,31 @@ namespace WpfPresentation
                 Grid.SetColumn(txtItemCount, 1);
                 // create text block for item location
                 TextBlock txtItemLocation = CreateItemTextBlock(rowCount, "txtItemLocation");
-                txtItemLocation.Text = i.ItemLocationID.ToString();
+
+
+                // txtItemLocation.Tag = batchRowBorder;
+                txtItemLocation.FontSize = 16;
+                txtItemLocation.VerticalAlignment = VerticalAlignment.Center;
+                bool indicator = false;
+                foreach (var j in locations)
+                {
+                    if (i.ItemLocationID == j.ItemLocationID)
+                    {
+                        txtItemLocation.Text = j.ItemLocationTypeID;
+                        grdItem.Children.Add(txtItemLocation);
+                        indicator = true;
+                        break;
+                    }
+                }
+                if (!indicator)
+                {
+                    txtItemLocation.Text = "No Location Determined";
+                }
+
+
+
 
                 // add text block to grid and set col and row
-                grdItem.Children.Add(txtItemLocation);
                 Grid.SetRow(txtItemLocation, rowCount);
                 Grid.SetColumn(txtItemLocation, 2);
 
@@ -402,6 +527,18 @@ namespace WpfPresentation
             return txtItemName;
         }
 
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/18/2026
+        /// Summary: Sorts, Filters, And Searches the list when needed.
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/06/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void ChangeList()
+        {
+
+        }
         /// <summary>
         /// Creator: Asle Hagen
         /// Created: 2/5/2026
@@ -412,10 +549,19 @@ namespace WpfPresentation
         /// </summary>
         private void grdItem_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            // if sender (object clicked) is framework element (A ui component in xaml space) 
-            // and Tag of element is a border (set when items and batches are created)
-            // create a border variable called itemSelected and set it to the tag of the sender (which is the border around the item or batch row we want to highlight)
-            if (sender is FrameworkElement element && element.Tag is Border itemSelected)
+            Border itemSelected = null;
+
+            // Determine which border was selected
+            if (sender is Border border)
+            {
+                itemSelected = border;
+            }
+            else if (sender is FrameworkElement element && element.Tag is Border tagBorder)
+            {
+                itemSelected = tagBorder;
+            }
+
+            if (itemSelected != null)
             {
                 // check if border selected is a batch
                 bool isSubBatch = itemSelected.Child is UniformGrid;
@@ -470,6 +616,18 @@ namespace WpfPresentation
             }
         }
 
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/23/2026
+        /// Summary: Triggers reload when 'Show Inactive' is toggled.
+        /// </summary>
+        private void chkShowInactive_Changed(object sender, RoutedEventArgs e)
+        {
+            if (btnAddItem == null) return;
+            cbxInvFilter_SelectionChanged(null, null); // Reuse the refresh logic
+        }
+
+
 
 
 
@@ -484,6 +642,40 @@ namespace WpfPresentation
         private void cbxInvFilter_GotFocus(object sender, RoutedEventArgs e)
         {
             cbxInvFilter.IsDropDownOpen = true;
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/24/2026
+        /// Summary: Triggers reload on sort change.
+        /// </summary>
+        private void cbxInvSort_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (btnAddItem == null) return; // Wait until UI is fully initialized
+            cbxInvFilter_SelectionChanged(null, null); // Reuse the refresh logic
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/20/2026
+        /// Summary: Triggers reload on filter change.
+        /// </summary>
+        private void cbxInvFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (btnAddItem == null) return; // Wait until UI is fully initialized
+
+            if (btnAddItem.Visibility == Visibility.Hidden)
+            {
+                btnViewInv_Click(null, null);
+            }
+            else if (btnAddItem.Content != null && btnAddItem.Content.ToString() == "Add Item")
+            {
+                btnViewItem_Click(null, null);
+            }
+            else if (btnAddItem.Content != null && btnAddItem.Content.ToString() == "Add Batch")
+            {
+                btnViewPerishables_Click(null, null);
+            }
         }
 
         /// <summary>
@@ -625,11 +817,10 @@ namespace WpfPresentation
                 var detailsPage = new AddEditInventory(item, "view");
                 NavigationService.Navigate(detailsPage);
             }
-
-            if (selectedItemOrBatch is PerishableBatch batch)
+            else if (selectedItemOrBatch is PerishableBatch batch)
             {
-                // Navigate to a perishable batch details page
-                var detailsPage = new DetailPerishableBatch(batch.PerishableBatchID);
+                // Navigate to batch details page in view mode
+                var detailsPage = new AddEditBatch(batch, true);
                 NavigationService.Navigate(detailsPage);
             }
 
@@ -645,9 +836,16 @@ namespace WpfPresentation
         /// </summary>
         private void btnAddItem_Click(object sender, RoutedEventArgs e)
         {
-            var detailsPage = new AddEditInventory(_itemManager);
-            NavigationService.Navigate(detailsPage);
-
+            if (btnAddItem.Content != null && btnAddItem.Content.ToString() == "Add Batch")
+            {
+                var batchPage = new AddEditBatch();
+                NavigationService.Navigate(batchPage);
+            }
+            else
+            {
+                var detailsPage = new AddEditInventory(_itemManager);
+                NavigationService.Navigate(detailsPage);
+            }
         }
 
         /// <summary>
@@ -664,6 +862,60 @@ namespace WpfPresentation
             NavigationService.Navigate(detailsPage);
         }
 
+
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/20/2026
+        /// Summary: Remove/Deactivate an item or batch.
+        /// </summary>
+        private void btnRemoveItem_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedItemOrBatch = GetSelectedItemOrBatch();
+            if (selectedItemOrBatch == null)
+            {
+                MessageBox.Show("No item or batch selected.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            try
+            {
+                bool isRestore = chkShowInactive.IsChecked ?? false;
+                string successVerb = isRestore ? "restored" : "removed";
+
+                if (selectedItemOrBatch is Item item)
+                {
+                    _itemManager.DeactivateReactivateItemByID(item.ItemID, isRestore);
+                    MessageBox.Show($"Item successfully {successVerb}.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else if (selectedItemOrBatch is PerishableBatch batch)
+                {
+                    _batchManager.DeactivateReactivatePerishableBatchByID(batch.PerishableBatchID, isRestore);
+                    MessageBox.Show($"Batch successfully {successVerb}.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+
+                // Refresh the view
+                if (btnAddItem.Visibility == Visibility.Hidden)
+                {
+                    btnViewInv_Click(null, null);
+                }
+                else if (btnAddItem.Content != null && btnAddItem.Content.ToString() == "Add Item")
+                {
+                    btnViewItem_Click(null, null);
+                }
+                else if (btnAddItem.Content != null && btnAddItem.Content.ToString() == "Add Batch")
+                {
+                    btnViewPerishables_Click(null, null);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error removing: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+    
+
+
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 04/17/2026
@@ -674,8 +926,8 @@ namespace WpfPresentation
         /// </summary>
         private void btnAddPerishableInvView_Click(object sender, RoutedEventArgs e)
         {
-            var createPage = new CreatePerishableBatch();
-            NavigationService.Navigate(createPage);
+            var batchPage = new AddEditBatch();
+            NavigationService.Navigate(batchPage);
         }
 
         /// <summary>
@@ -688,27 +940,48 @@ namespace WpfPresentation
         /// </summary>
         private void btnEditItem_Click(object sender, RoutedEventArgs e)
         {
-            var selectedItemOrBatch = GetSelectedItemOrBatch();
-
-            if (selectedItemOrBatch is PerishableBatch batch)
+            var selected = GetSelectedItemOrBatch();
+            if (selected == null)
             {
-                var editPage = new CreatePerishableBatch(batch.PerishableBatchID);
+                MessageBox.Show("Please select an item or batch to edit.", "No Selection", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (selected is Item item)
+            {
+                var editPage = new AddEditInventory(item, "edit");
+                NavigationService.Navigate(editPage);
+            }
+            else if (selected is PerishableBatch batch)
+            {
+                var editPage = new AddEditBatch(batch);
                 NavigationService.Navigate(editPage);
             }
         }
-
-        private void btnRemoveItem_Click(object sender, RoutedEventArgs e)
+        
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 04/17/2026
+        /// Summary: When the page loads tries to add all Items and Batches
+        ///          into the data grid
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 04/17/2026
+        /// What was Changed: Initial Creation
+        /// </summary>
+        private void Page_Loaded(object sender, RoutedEventArgs e)
         {
-            var selectedItemOrBatch = GetSelectedItemOrBatch();
-            if (selectedItemOrBatch is Item item)
+            try
             {
-                _itemManager.DeactivateReactivateItemByID(item.ItemID, false);
-                MessageBox.Show($"Item {item.ItemID} has been deactivated.");
+                grdItem.Children.Clear();
+                grdItem.RowDefinitions.Clear();
+
+
+                int itemCount = AddItemRow();
+                AddBatchesRow(itemCount);
             }
-            if (selectedItemOrBatch is PerishableBatch batch)
+            catch (Exception ex)
             {
-                _batchManager.DeactivatePerishableBatch(batch.PerishableBatchID);
-                MessageBox.Show($"Perishable batch {batch.PerishableBatchID} has been deactivated.");
+                MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
             }
         }
     }

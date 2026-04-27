@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace LogicLayer
 {
-    
+
     ///    <Summary>
     ///    Creator: Asle Hagen
     ///    Created: 02/12/2026
@@ -19,7 +19,7 @@ namespace LogicLayer
     ///    Last Updated: 02/12/2026 
     ///    What Was Changed: Inital Creation
     ///    <Summary>
-    
+
     public class BatchManager : IBatchManager
     {
         private IBatchAccessor _batchAccessor;
@@ -181,6 +181,28 @@ namespace LogicLayer
             }
 
             return results;
+        }
+
+        /// <summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/20/2026
+        /// Summary: Method to deactivate or reactivate perishable batch
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-04-20
+        /// What Was Changed: Inital Creation
+        /// </summary>
+        public bool DeactivateReactivatePerishableBatchByID(int id, bool active)
+        {
+            bool result = false;
+            try
+            {
+                result = _batchAccessor.DeactivateReactivatePerishableBatchByID(id, active) > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Could not deactivate batch." + ex);
+            }
+            return result;
         }
 
         /// <summary>

@@ -42,6 +42,7 @@ CREATE TABLE [dbo].[ReceivingRecord] (
 	[DateReceived]			[date]							NOT NULL DEFAULT GETDATE(),
 	[Notes]					[nvarchar](500)					NULL,
 	[Unit]					[nvarchar](50)					NOT NULL DEFAULT 'Each',
+	[Active]				[bit]							NOT NULL DEFAULT 1,
 	[Category]				[nvarchar](50)					NULL,
 	CONSTRAINT [pk_ReceivingRecordID] PRIMARY KEY([ReceivingRecordID] ASC), 
 	CONSTRAINT [ak_ReceivingRecordID] UNIQUE([ReceivingRecordID] ASC), 
@@ -157,6 +158,7 @@ AS
 				[DateReceived], 
 				[Notes], 
 				[Unit],
+				[Active],
 				[Category]
 		FROM 	[ReceivingRecord]
 		WHERE	[ReceivingRecordID] = @id
@@ -176,6 +178,7 @@ AS
 				[DateReceived], 
 				[Notes], 
 				[Unit],
+				[Active],
 				[Category]
 		FROM 	[ReceivingRecord]
 	END
@@ -240,7 +243,8 @@ What Was Changed: Initial Creation
 <Summary>
 */
 
-print '' print '*** create procedure sp_delete_receivingrecord ***'
+print '' print '*** create procedure sp_delete_receivingrecord NOT ***'
+/*
 GO
 CREATE PROCEDURE [dbo].[sp_delete_receivingrecord]
     @id int
@@ -251,6 +255,46 @@ BEGIN
     RETURN @@ROWCOUNT
 END
 GO
+*/
+
+/*
+<Summary>
+Creator: Caspian Wilson
+Created: 02/27/2026
+Summary: Stored Procedure to delete receiving records
+Last Updated By: Caspian Wilson
+Last Updated: 02/27/2026 
+What Was Changed: Initial Creation
+<Summary>
+*/
+
+print '' print '*** create procedure sp_delete_restore_receivingrecord ***'
+GO
+CREATE PROCEDURE [dbo].[sp_delete_restore_receivingrecord]
+	(
+		@Id						[int],
+		@Active					[bit]
+	)
+AS
+	BEGIN
+		UPDATE [dbo].[ReceivingRecord]		
+		SET		[Active]			= @Active
+		WHERE 	[ReceivingRecordID] = @Id
+		RETURN @@ROWCOUNT
+	END
+GO
+
+print '' print '*** setting up procedure sp_delete_restore_receivingrecord'
+GO
+EXEC sp_insert_receivingrecord null, 'Ball Peen Hammer','55555555-5555-5555-5555-555555555555', '44444444-4444-4444-4444-444444444444', '09-02-24', 'This is a duplicate that must be eradicated', 'urp'
+GO
+
+print '' print '*** testing procedure sp_delete_restore_receivingrecord'
+GO
+EXEC sp_delete_restore_receivingrecord 8, 0 
+GO
+
+
 
 /*
 <Summary>

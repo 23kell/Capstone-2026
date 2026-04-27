@@ -1747,7 +1747,7 @@ namespace DataAccessLayer
             {
                 DonationLineID = reader.GetInt32(reader.GetOrdinal("DonationLineID")),
                 DonationID = reader.GetString(reader.GetOrdinal("DonationID")),
-                ItemID = itemID,
+                ItemID = null,
                 LineDescription = reader["LineDescription"] as string,
                 ItemQuantity = reader.GetInt32(reader.GetOrdinal("ItemQuantity")),
                 Perishable = reader.GetBoolean(reader.GetOrdinal("Perishable")),

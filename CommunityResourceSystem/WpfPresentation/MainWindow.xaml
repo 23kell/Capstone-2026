@@ -222,6 +222,7 @@
                 <MenuItem x:Name="mnuReceivingRecords"    Header="Receiving Records"          Click="mnuViewReceivingRecordList_Click"/>
                 <MenuItem x:Name="mnuCheckInDonation"     Header="Check In Donation"          Click="mnuCheckInDonation_Click"/>
                 <MenuItem x:Name="mnuManageWasteLogs"     Header="Waste Logs"                 Click="mnuManageWasteLogs_Click"/>
+                <MenuItem x:Name="mnuVolunteerRequestList" Header="Volunteer Requests List"   Click="mnuVolunteerRequestList_Click"/>
                 <MenuItem x:Name="mnuVehicles"            Header="Vehicles"                   Click="mnuVehicles_Click"/>
                 <MenuItem x:Name="mnuViewSponsors"        Header="Sponsors"                   Click="mnuViewSponsors_Click"/>
                 <MenuItem x:Name="mnuViewInventory"       Header="Inventory"                  Click="mnuViewInventory_Click"/>

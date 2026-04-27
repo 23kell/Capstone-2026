@@ -60,7 +60,7 @@
             <emoji:TextBlock Text="👕" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Button>
         <Button x:Name="btnAddPerishableInvView" Grid.Column="1" Grid.Row="5" Width="75" Height="42" FontWeight="Bold" FontSize="18"  
-                Background="#E8F4F8" BorderBrush="#4A90A4" Margin="70 0 0 0"  ToolTip="Add Perishable" Click="btnAddPerishableInvView_Click">
+        Background="#E8F4F8" BorderBrush="#4A90A4" Margin="70 0 0 0"  ToolTip="Add Perishable" Click="btnAddPerishableInvView_Click">
             <emoji:TextBlock Text="🍎" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
         </Button>
         <Button x:Name="btnEditItem" Grid.Column="2" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5" Click="btnEditItem_Click">
@@ -70,9 +70,14 @@
             Remove
         </Button>
         <TextBox x:Name="txtInvSearch" Grid.Column="1" Grid.Row="1" Width="200" Height="35" FontSize="16" VerticalContentAlignment="Center" 
-                 Text="Search..." Margin="5"/>
+         Text="Search..." Margin="5"/>
         <Label x:Name="lblInvItemResultCount" Grid.Column="0" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" 
-           FontSize="16" FontWeight="DemiBold" Content="Result Count: 0" Panel.ZIndex="1"/>
+   FontSize="16" FontWeight="DemiBold" Content="Result Count: 0" Panel.ZIndex="1"/>
+
+        <CheckBox x:Name="chkShowInactive" Grid.Column="0" Grid.Row="0" Content="Show Inactive" 
+                  HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="16" FontWeight="DemiBold" 
+                  Foreground="White" Margin="0,0,20,0" Checked="chkShowInactive_Changed" Unchecked="chkShowInactive_Changed"/>
+        
 
         <Label x:Name="lblInvItemName" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" 
            FontSize="24" FontWeight="DemiBold" Content="Name"/>
@@ -85,11 +90,29 @@
         <!-- <DataGrid x:Name="datItemsView" Grid.Row="3" IsReadOnly="True" Margin="5" Grid.ColumnSpan="4"/> -->
         <!-- Link for code i found on stackoverflow https://stackoverflow.com/questions/2575718/how-to-add-items-rows-to-a-listview-wpf-and-vb-net -->
 
+        <!-- Start Sort Stuff -->
+        <ComboBox x:Name="cbxInvSort" Grid.Column="2" Grid.Row="1" Width="100" Height="40" FontWeight="DemiBold"  Background="#E8F4F8" BorderBrush="#4A90A4" IsReadOnly="True" Margin="80 0 0 0" FlowDirection="RightToLeft" Padding="10 0 0 0"
+          Text="Sort" FontSize="24" IsEditable="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" SelectionChanged="cbxInvSort_SelectionChanged">
+            <ComboBoxItem Content="Alphabetical" FontSize="16" HorizontalAlignment="Center"/>
+            <ComboBoxItem Content="Item Type" FontSize="16" HorizontalAlignment="Center"/>
+            <ComboBoxItem Content="Date Obtained" FontSize="16" HorizontalAlignment="Center"/>
+            <ComboBoxItem Content="Expiration Date" FontSize="16" HorizontalAlignment="Center"/>
+            <ComboBoxItem Content="Weight" FontSize="16" HorizontalAlignment="Center"/>
+            <ComboBoxItem Content="Quantity" FontSize="16" HorizontalAlignment="Center"/>
+        </ComboBox>
+        <!-- End Sort Stuff -->
+
         <!--Start Filter Stuff -->
         <ComboBox x:Name="cbxInvFilter" Grid.Column="3" Grid.Row="1" Width="100" Height="40" FontWeight="DemiBold"  Background="#E8F4F8" BorderBrush="#4A90A4" IsReadOnly="True" Margin="0 0 40 0" FlowDirection="RightToLeft" Padding="10 0 0 0"
-                  Text="Filter" FontSize="24" IsEditable="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"  GotFocus="cbxInvFilter_GotFocus" >
+          Text="Filter" FontSize="24" IsEditable="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"  GotFocus="cbxInvFilter_GotFocus" SelectionChanged="cbxInvFilter_SelectionChanged">
             <ComboBoxItem Content="All" FontSize="16" HorizontalAlignment="Center"/>
+            <ComboBoxItem Content="Filter out Heavy" FontSize="16" HorizontalAlignment="Center"/>
+            <ComboBoxItem Content="Filter out Light" FontSize="16" HorizontalAlignment="Center"/>
+            <ComboBoxItem Content="Has Storage Location" FontSize="16" HorizontalAlignment="Center"/>
+            <ComboBoxItem Content="Filter out non-expired" FontSize="16" HorizontalAlignment="Center"/>
         </ComboBox>
+
+
         <!-- <Expander x:Name="epdInvFilter" IsExpanded="True" Grid.Column="0" Grid.Row="1" Width="150" Height="35" FontWeight="DemiBold"  Background="#E8F4F8" BorderBrush="#4A90A4" >
             <Expander.Header >
                 <StackPanel Orientation="Horizontal" Margin="20 -6 0 0 ">

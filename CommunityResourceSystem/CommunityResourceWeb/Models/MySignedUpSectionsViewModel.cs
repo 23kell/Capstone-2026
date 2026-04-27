@@ -1,8 +1,8 @@
-﻿using DataDomain;
-using System.Collections.Generic;
+﻿//using DataDomain;
+//using System.Collections.Generic;
 
-namespace CommunityResourceWeb.Models
-{
+//namespace CommunityResourceWeb.Models
+//{
     /// <summary>
     /// Creator: Abraham Kidane
     /// Created: 04/14/2026
@@ -11,8 +11,9 @@ namespace CommunityResourceWeb.Models
     /// Last Updated: 04/14/2026
     /// What Was Changed: Initial Creation
     /// </summary>
-    public class MySignedUpSectionsViewModel
-    {
-        public List<SectionRequest> Sections { get; set; } = new List<SectionRequest>();
-    }
-}
+    //public class MySignedUpSectionsViewModel
+    //{
+       // public List<SectionRequest> Sections { get; set; } = new List<SectionRequest>();
+    
+  //  }
+//}

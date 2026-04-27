@@ -8,23 +8,15 @@ GO
 print '' print '*** Starting Yahya Halims Donation Drop-Off Time scripts'
 GO
 /*
-<Summary>
+<summary>
 Creator: Yahya Halim
-
-Created:
-02/14/2026
-
-Summary:
-	Creation for DonationDropOffTime table and related stored procedures for UC-CCW-05.
-
-Last Updated By: Yahya Halim
-
-Last Updated:
-02/20/2026
-
-What Was Changed:
-	Updated column definitions and added comprehensive CRUD operations following standard format.
-<Summary>
+Created: 02/14/2026
+Summary: Creation for DonationDropOffTime table and related stored procedures for UC-CCW-05.
+Last Updated By: Edward McKeown
+Last Updated: 04/26/2026
+What Was Changed: Sample Drop-Off Time 03 referenced DonationID '6f9612fc-8b86-d011-b42d-00c04fc964fd' which does not exist in the Donation table, 
+causing FK violation at script run. Replaced with '1003' which is owned by UserID '22222222-...' in Donation.sql sample data.
+</summary>
 */
 print '' print '*** Creating the DonationDropOffTime table'
 GO
@@ -87,7 +79,7 @@ VALUES
 (	-- Sample Drop-Off Time 03
     'DOT-003', -- DropOffTimeID
     '22222222-2222-2222-2222-222222222222', -- UserID
-    '6f9612fc-8b86-d011-b42d-00c04fc964fd', -- DonationID
+    '1003', -- DonationID (matches sample row in Donation.sql owned by this UserID)
     '2026-02-16', -- DropOffDate
     '10:00:00', -- DropOffStartTime
     '12:00:00', -- DropOffEndTime

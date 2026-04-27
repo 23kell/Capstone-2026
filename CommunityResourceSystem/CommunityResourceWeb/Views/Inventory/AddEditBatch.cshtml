@@ -1,0 +1,151 @@
+<!--
+    Creator: Caspian Wilson
+    Created: 04/20/2026
+    Summary: Web version of AddEditInventory (Batch)
+-->
+@model DataDomain.PerishableBatch
+
+@{
+    ViewData["Title"] = ViewBag.Title;
+}
+
+<style>
+    .glass-form {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(220, 220, 220, 0.5);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #2A5D6B;
+        font-weight: 700;
+    }
+
+    .premium-input {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .premium-input:focus {
+        border-color: #6c5ce7;
+        box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+    }
+
+    .btn-premium {
+        background: linear-gradient(135deg, #00b894, #55efc4);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .btn-premium:hover {
+        background: linear-gradient(135deg, #00997a, #3fd1a6);
+        box-shadow: 0 5px 15px rgba(0, 184, 148, 0.4);
+        color: white;
+    }
+</style>
+
+<div class="container mt-5">
+    
+    @if(ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger text-center">@ViewBag.ErrorMessage</div>
+    }
+
+    <div class="glass-form">
+        <h2 class="form-header">@ViewBag.Title</h2>
+        
+        <form asp-action="AddEditBatch" method="post">
+            <input type="hidden" asp-for="PerishableBatchID" />
+            <input type="hidden" asp-for="Active" value="true" />
+            
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="PerishableItemTypeID" class="form-label fw-bold">Perishable Item Type</label>
+                        <input asp-for="PerishableItemTypeID" list="perishableTypesList" class="form-control premium-input" placeholder="e.g. Fruits, Veggies, Meat" required />
+                        <datalist id="perishableTypesList">
+                            @if (ViewBag.PerishableItemTypes != null)
+                            {
+                                foreach (var type in ViewBag.PerishableItemTypes as List<string>)
+                                {
+                                    <option value="@type"></option>
+                                }
+                            }
+                        </datalist>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="PerishableLocationID" class="form-label fw-bold">Location</label>
+                        <select asp-for="PerishableLocationID" class="form-select premium-input" required>
+                            <option value="">-- Select a Location --</option>
+                            @if (ViewBag.Locations != null)
+                            {
+                                foreach (var loc in (List<DataDomain.PerishableLocation>)ViewBag.Locations)
+                                {
+                                    <option value="@loc.PerishableLocationID">@loc.PerishableLocationTypeID</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="PerishableLocationID" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label asp-for="Weight" class="form-label fw-bold">Weight (kgs)</label>
+                        <input asp-for="Weight" type="number" step="0.1" class="form-control premium-input" required />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label asp-for="ItemCount" class="form-label fw-bold">Item Count</label>
+                        <input asp-for="ItemCount" type="number" class="form-control premium-input" required />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label asp-for="ExpirationDate" class="form-label fw-bold">Expiration Date</label>
+                        <input asp-for="ExpirationDate" type="date" class="form-control premium-input" required />
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-bold">Description</label>
+                        <textarea asp-for="Description" class="form-control premium-input" rows="3" required></textarea>
+                    </div>
+                </div>
+
+                <div class="col-md-12 d-flex align-items-center">
+                    <div class="form-check form-switch mt-2">
+                        <input asp-for="Fragile" class="form-check-input" type="checkbox" role="switch" style="width: 3em; height: 1.5em;" />
+                        <label asp-for="Fragile" class="form-check-label ms-2 mt-1 fw-bold">Is Fragile?</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <button type="submit" class="btn-premium">Save Batch 🍎</button>
+                <a asp-action="Index" class="btn btn-outline-secondary w-100 mt-2 rounded-3 py-2 fw-bold">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

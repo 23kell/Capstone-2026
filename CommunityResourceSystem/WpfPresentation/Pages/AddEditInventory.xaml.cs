@@ -18,6 +18,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
+using static System.Collections.Specialized.BitVector32;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace WpfPresentation.Pages
@@ -35,6 +36,8 @@ namespace WpfPresentation.Pages
 
         private IItemManager _itemManager;
         private IItemLocationManager _itemLocationManager;
+        private DataDomain.Item _oldItem;
+        private string _action;
 
         /// <summary>
         /// Creator: Asle Hagen
@@ -148,7 +151,8 @@ namespace WpfPresentation.Pages
             AddItemTypesToDropDown();
             AddItemLocationsToDropDown();
             AddDefaultImage();
-
+            _action = "add";
+            btnSaveItem.Content = "Add Item";
 
 
 
@@ -170,6 +174,7 @@ namespace WpfPresentation.Pages
             InitializeComponent();
             _itemManager = new ItemManager();
             _itemLocationManager = new ItemLocationManager();
+            List<ItemLocation> locations = _itemLocationManager.GetItemLocations();
 
             // Load item info into boxes 
             txtItemName.Text = item.ItemID;
@@ -179,9 +184,22 @@ namespace WpfPresentation.Pages
             cmbItemType.Items.Add(itemType);
             cmbItemType.SelectedItem = itemType;
             ComboBoxItem itemLocation = new ComboBoxItem();
-            itemLocation.Content = item.ItemLocationID;
-            cmbItemLocation.Items.Add(itemLocation);
-            cmbItemLocation.SelectedItem = itemLocation;
+            foreach (var j in locations)
+            {
+                cmbItemLocation.Items.Add(j.ItemLocationID);
+                if ((itemLocation.Content != null) && (itemLocation.Content.Equals(j.ItemLocationID)))
+                {
+                    cmbItemLocation.SelectedItem = itemLocation;
+                }
+                /*
+                cmbItemLocation.Items.Add(j.ItemLocationTypeID);
+                if ((itemLocation.Content != null) && (itemLocation.Content.Equals(j.ItemLocationID)))
+                {
+                    cmbItemLocation.SelectedItem = itemLocation;
+                }
+                // This code naturally works, but prevents the item from saving for some reason.
+                */
+            }
             if (item.IsFragile)
             {
                 chkIsFragile.IsChecked = true;
@@ -200,6 +218,7 @@ namespace WpfPresentation.Pages
                 imgItem.Visibility = Visibility.Hidden;
                 txtNoImage.Visibility = Visibility.Visible;
             }
+            // UI Adjustments based on action
             // Make boxes non -editable if action is view
             if (action == "view")
             {
@@ -214,15 +233,20 @@ namespace WpfPresentation.Pages
                 // set buttons up
                 btnChangeImage.IsEnabled = false;
                 btnChangeImage.Visibility = Visibility.Hidden;
-                btnSaveItem.Content = "Edit Item";
+                btnSaveItem.Visibility = Visibility.Collapsed;
                 btnBack.Content = "Back";
-
-
-
+            }
+            else if (action == "edit")
+            {
+                txtItemName.IsReadOnly = true; // Primary keys usually shouldn't be edited
+                btnSaveItem.Content = "Update Item";
+                btnBack.Content = "Cancel";
             }
 
-
         }
+
+
+        
 
         /// <summary>
         /// Creator: Random Dev
@@ -262,73 +286,94 @@ namespace WpfPresentation.Pages
         /// </summary>
         private void btnSaveItem_Click(object sender, RoutedEventArgs e)
         {
-            if (btnSaveItem.Content.Equals("Add Item"))
+            bool isEdit = true;
+
+            if (_action != null)
             {
-                DataDomain.Item itemToAdd = null;
-                try
+                isEdit = (_action.Equals("edit"));
+            }
+            
+            try
+            {
+                // check if item location selected
+                if (cmbItemLocation.SelectedItem != null)
                 {
-                    ValidateItemInputs();
-                }
-                catch (Exception ex)
+                    ValidateItemInputs(isEdit);
+                } else
                 {
-
-                    MessageBox.Show(ex.Message);
-                    
-                }
-                // Create item object from inputs
-                try
-                {
-                    itemToAdd = new DataDomain.Item()
-                    {
-                        ItemID = txtItemName.Text,
-                        ItemTypeID = ((ComboBoxItem)cmbItemType.SelectedItem).Content.ToString(),
-
-                        ItemLocationID = int.Parse(((ComboBoxItem)cmbItemLocation.SelectedItem).Content.ToString()),
-                        AvgValue = decimal.Parse(txtAvgValue.Text),
-                        Weight = decimal.Parse(txtItemWeight.Text),
-                        QtyOnHand = int.Parse(txtItemQtyOnHand.Text),
-                        QtyReserved = int.Parse(txtItemQtyReserved.Text),
-
-                        ItemImage = null
-                    };
-
-                    if ((bool)chkIsFragile.IsChecked)
-                    {
-                        itemToAdd.IsFragile = true;
-                    }
-
-                    // value returned by source tostring when app has the blank image loaded
-                    string imagePathNoImage = "pack://application:,,,/Images/BlankImage(NoImageSelected)/noimage.png";
-
-                        // if not default image, convert to byte array and add to item
-                    if (!imgItem.Source.Equals(imagePathNoImage))
-                    {
-                        string itemImagePath = imgItem.Source.ToString();
-                        Uri imageUri = new Uri(itemImagePath);
-                        byte[] itemImage = System.IO.File.ReadAllBytes(imageUri.LocalPath);
-                        itemToAdd.ItemImage = itemImage;
-                    }
-                }
-                catch (Exception ex)
-                {
-
-                    MessageBox.Show("Failed to create item successfully");
+                    MessageBox.Show("You Need to Select an Item Location!", "Reset", MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
+                
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
-                // add item to database
-                try
+            try
+            {
+                DataDomain.Item itemData = new DataDomain.Item()
                 {
-                    _itemManager.AddNewItem(itemToAdd);
-                    MessageBox.Show("Item added successfully!");
-                    var inventoryPage = new ViewInventory();
-                    NavigationService.Navigate(inventoryPage);
-                }
-                catch (Exception ex)
-                {
+                    ItemID = txtItemName.Text,
+                    ItemTypeID = (cmbItemType.SelectedItem).ToString(),
+                    ItemLocationID = 
+                    int.Parse((cmbItemLocation.SelectedItem).ToString()),
+                    AvgValue = string.IsNullOrWhiteSpace(txtAvgValue.Text) ? (decimal?)null : decimal.Parse(txtAvgValue.Text),
+                    Weight = decimal.Parse(txtItemWeight.Text),
+                    QtyOnHand = int.Parse(txtItemQtyOnHand.Text),
+                    QtyReserved = int.Parse(txtItemQtyReserved.Text),
+                    IsFragile = chkIsFragile.IsChecked ?? false
+                };
 
-                    MessageBox.Show("Failed to add item to database." + ex);
+                // Handle Image
+                string imagePathNoImage = "pack://application:,,,/Images/BlankImage(NoImageSelected)/noimage.png";
+                if (imgItem.Source != null && !imgItem.Source.ToString().Equals(imagePathNoImage))
+                {
+                    string itemImagePath = imgItem.Source.ToString();
+                    if (itemImagePath.StartsWith("file:///"))
+                    {
+                        Uri imageUri = new Uri(itemImagePath);
+                        itemData.ItemImage = System.IO.File.ReadAllBytes(imageUri.LocalPath);
+                    }
+                    else if (isEdit)
+                    {
+                        if (_oldItem != null)
+                        {
+                            itemData.ItemImage = _oldItem.ItemImage;
+                        }
+                    }
                 }
+                else if (isEdit)
+                {
+                    if (_oldItem != null)
+                    {
+                        itemData.ItemImage = _oldItem.ItemImage;
+                    }
+                }
+
+                if (!isEdit)
+                {
+                    _itemManager.AddNewItem(itemData);
+                    MessageBox.Show("Item added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    if (_oldItem != null)
+                    {
+                        if (_itemManager.UpdateItemByID(_oldItem.ItemID, _oldItem, itemData))
+                        {
+                            MessageBox.Show("Item updated successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                        }
+                    }
+                }
+
+                NavigationService.Navigate(new ViewInventory());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to save item: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -340,7 +385,7 @@ namespace WpfPresentation.Pages
         /// Last Updated: 04/08/2026
         /// What was Changed: Initial Creation
         /// </summary
-        private void ValidateItemInputs()
+        private void ValidateItemInputs(bool isEdit = false)
         {
             List<DataDomain.Item> items = null;
             // check item name null or empty
@@ -360,13 +405,19 @@ namespace WpfPresentation.Pages
                 throw new ApplicationException("Failed to get list of items." + ex);
             }
             // check if item name already exists
-            foreach (DataDomain.Item item in items)
+            // check if item name already exists (skip if editing same item)
+            if (!isEdit)
             {
-                if (item.ItemID == txtItemName.Text)
+                foreach (DataDomain.Item item in items)
                 {
-                    throw new ApplicationException("An item with that name already exists. Please choose a different name.");
+                    if (item.ItemID == txtItemName.Text)
+                    {
+                        throw new ApplicationException("An item with that name already exists. Please choose a different name.");
+                    }
                 }
             }
+
+
 
             //check item type selected
             if (cmbItemType.SelectedIndex == -1)

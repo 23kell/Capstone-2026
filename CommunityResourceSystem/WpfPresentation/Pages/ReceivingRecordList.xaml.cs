@@ -217,17 +217,31 @@ namespace WpfPresentation
         }
         ///<summary>
         /// Creator: Caspian Wilson
-        /// Created: 02/18/2026
-        /// Summary: Placeholder
+        /// Created: 03/27/2026
+        /// Summary: Button designed to offer the deletion or restoration of an item.
         /// Last updated by: Caspian Wilson
-        /// Last updated: 02/18/2026
+        /// Last updated: 03/27/2026
         /// Changes: Initial Creation
         /// </summary>
         private void ReceivingRecordList_btn_delete_click(object sender, RoutedEventArgs e)
         {
-
+            var result = MessageBox.Show("Are you sure?", "This action is not permanent", MessageBoxButton.YesNo);
+            if (result == MessageBoxResult.Yes)
+            {
+                Button textBox = (Button)sender;
+                if (txt_deleteRestore.Text.Equals("Delete"))
+                {
+                    _receivingRecordManager.ToggleReceivingRecord(((ReceivingRecord)textBox.DataContext).ReceivingRecordID, false);
+                    ChangeList();
+                }
+                else
+                {
+                    _receivingRecordManager.ToggleReceivingRecord(((ReceivingRecord)textBox.DataContext).ReceivingRecordID, true);
+                    ChangeList();
+                }
+            }
         }
-        
+
         ///<summary>
         /// Creator: Caspian Wilson
         /// Created: 02/28/2026
@@ -255,31 +269,57 @@ namespace WpfPresentation
         {
             try
             {
-                _receivingRecordList = _receivingRecordManager.RetriveAllReceivingRecords();
+                List<ReceivingRecord> templist = new List<ReceivingRecord>();
+                templist = _receivingRecordManager.RetriveAllReceivingRecords();
 
-                foreach (var i in _receivingRecordList)
+                foreach (var i in templist)
                 {
                     i.ReceivingUserID = _userManager.GetUser(i.ReceivingUserID).Email;
                     i.DonorID = _userManager.GetUser(i.DonorID).Email;
                 }
 
-                List<ReceivingRecord> newlist = new List<ReceivingRecord>();
 
+
+                //Active Filter Section
+                List<ReceivingRecord> filterlist = new List<ReceivingRecord>();
+
+                if (btn_DeletedList.Content.Equals("See Deleted List"))
+                {
+                    foreach (var i in templist)
+                    {
+                        if (i.Active == true)
+                        {
+                            filterlist.Add(i);
+                        }
+                    }
+                    templist = filterlist;
+                }
+                else
+                {
+                    foreach (var i in templist)
+                    {
+                        if (i.Active == false)
+                        {
+                            filterlist.Add(i);
+                        }
+                    }
+                    templist = filterlist;
+                }
 
                 // Date Filter Sector
-
+                List<ReceivingRecord> newlist = new List<ReceivingRecord>();
                 try
                 {
-                    foreach (var r in _receivingRecordList)
+                    foreach (var r in templist)
                     {
                         if (DateTime.Compare(r.DateReceived, dtpDatePicker.SelectedDate ?? DateTime.MinValue) >= 0)
                         {
                             newlist.Add(r);
                         }
                     }
-                    _receivingRecordList = newlist;
+                    templist = newlist;
                 }
-                catch (NullReferenceException e) 
+                catch (NullReferenceException e)
                 {
                     //continue
                 }
@@ -289,7 +329,7 @@ namespace WpfPresentation
                 if (cmbDonorPicker.SelectedIndex > 0)
                 {
 
-                    _receivingRecordList = _receivingRecordList.Where(s =>
+                    templist = templist.Where(s =>
                     s.DonorID != null &&
                     s.DonorID.Equals(_userManager.GetUserByEmail((string)cmbDonorPicker.SelectedItem).Email)).
                     ToList();
@@ -298,24 +338,40 @@ namespace WpfPresentation
                 // Sort Sector
                 if (cmbSort_ReceivingRecords.SelectedItem.Equals(citSortByItem))
                 {
-                    _receivingRecordList = _receivingRecordList.OrderBy(x => x.ItemID).ToList();
+                    templist = templist.OrderBy(x => x.ItemID).ToList();
                 }
                 if (cmbSort_ReceivingRecords.SelectedItem.Equals(citSortByDate))
                 {
-                    _receivingRecordList = _receivingRecordList.OrderBy(x => x.DateReceived).ToList();
+                    templist = templist.OrderBy(x => x.DateReceived).ToList();
                 }
                 if (cmbSort_ReceivingRecords.SelectedItem.Equals(citByID))
                 {
-                    _receivingRecordList = _receivingRecordList.OrderBy(x => x.ReceivingRecordID).ToList();
+                    templist = templist.OrderBy(x => x.ReceivingRecordID).ToList();
                 }
 
 
                 //Search Sector
                 if (!tbxReceivingRecordSearch.Text.Equals(""))
                 {
-                    _receivingRecordList = _receivingRecordList.Where(s => s.ReceivingRecordID.ToString().StartsWith(tbxReceivingRecordSearch.Text)).ToList();
+                    templist = templist.Where(s => s.ReceivingRecordID.ToString().StartsWith(tbxReceivingRecordSearch.Text)).ToList();
                 }
 
+                /*
+                 // Figure this one out if needed, for now, it breaks the entire program
+                if (changer == true)
+                {
+                    templist.RemoveAll(s => s.ReceivingRecordID == _haunting_record.ReceivingRecordID);
+                    _receivingRecordList.Add(_haunting_record);
+
+                    templist.AddRange(_receivingRecordList);
+                    _receivingRecordList = templist;
+                }
+                else
+                {
+                    _receivingRecordList = templist;
+                }
+                */
+                _receivingRecordList = templist;
                 itemsControl_ReceivingRecordList.ItemsSource = _receivingRecordList;
             }
             catch (SqlException ex)
@@ -349,6 +405,52 @@ namespace WpfPresentation
         private void btnReceivingRecordSearch_Click(object sender, RoutedEventArgs e)
         {
             ChangeList();
+        }
+
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/12/2026
+        /// Summary: A method for calling the delete receiving record when needed.
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 03/06/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void Btn_Delete_Click(object sender, RoutedEventArgs e)
+        {
+            if (btn_DeletedList.Content.Equals("See Deleted List"))
+            {
+                btn_DeletedList.Content = "See Normal List";
+                txt_deleteRestore.Text = "Restore";
+            }
+            else
+            {
+                btn_DeletedList.Content = "See Deleted List";
+                txt_deleteRestore.Text = "Delete";
+            }
+            ChangeList();
+        }
+
+        ///<summary>
+        /// Creator: Caspian Wilson
+        /// Created: 04/03/2026
+        /// Summary: Receiver List Access Function
+        /// Last updated by: Caspian Wilson
+        /// Last updated: 04/03/2026
+        /// Changes: Initial Creation
+        /// </summary>
+        private void Btn_ReceiverList_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var editPage = new ReceiverList(_accessToken);
+                this.NavigationService.Navigate(editPage);
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not access database", ex.Message);
+                this.NavigationService.GoBack();
+            }
         }
     }
 }
