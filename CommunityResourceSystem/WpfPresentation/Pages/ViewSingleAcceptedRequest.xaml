@@ -2,108 +2,123 @@
      <summary>
      Creator: Celeste Brammer
      Created: 03/17/2026
-     Summary: Shows a single request that a user accepted
-     Last Updated By: Celeste Brammer
-     Last Updated: 03/17/2026
-     What was Changed: Initial Creation.
+     Summary: Shows a single request that a user accepted. Displays request type,
+              description, start/end date+time, and start/end address.
+     Last Updated By: Edward McKeown
+     Last Updated:    04/25/2026
+     What Was Changed: Added MaxHeight=485 MaxWidth=850 to Page. Set
+                       d:DesignHeight=485 d:DesignWidth=850 to match. Corrected
+                       footer RowDefinition Height from 70 to 50. Replaced
+                       missing style on btnBack with BtnNeutral. Replaced
+                       hardcoded Background=#DC3545 on btnCancel with BtnDanger
+                       style. Standardized summary block format.
     </summary>
 -->
-    <Page x:Class="WpfPresentation.Pages.ViewSingleAcceptedRequest"
+<Page x:Class="WpfPresentation.Pages.ViewSingleAcceptedRequest"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="ViewSingleAcceptedRequest">
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="Request Details"
+      Background="White">
 
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="70"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
             <TextBlock x:Name="txtHeader"
                        Text="Request Details"
-                       FontSize="20"
-                       FontWeight="Bold"
+                       FontSize="20" FontWeight="Bold"
                        Foreground="White"/>
         </Border>
 
-        <!-- Form -->
-        <ScrollViewer Grid.Row="1"
-                      VerticalScrollBarVisibility="Auto"
-                      HorizontalScrollBarVisibility="Disabled"
-                      Padding="0">
-            <Grid Margin="20">
+        <!-- Form Content -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <!-- 0 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 1 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 2 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 3 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 4 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 5 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 6 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 7 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 8 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 9 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 10 -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- 11 -->
-                </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="Request Type"
+                               FontWeight="SemiBold" FontSize="12"/>
+                    <Label x:Name="lblType" Grid.Row="1"
+                           Height="32" Margin="0,4,0,12"
+                           Content="Request Type"/>
 
-                <TextBlock Grid.Row="0" Text="Request Type" FontWeight="Bold"/>
-                <Label x:Name="lblType" Grid.Row="1" Height="32" Margin="0,6,0,14" Content="Request Type"/>
+                    <TextBlock Grid.Row="2" Text="Description"
+                               FontWeight="SemiBold" FontSize="12"/>
+                    <TextBlock x:Name="txtDescription" Grid.Row="3"
+                               Height="70" TextWrapping="Wrap"
+                               Margin="0,4,0,12"
+                               Text="Request description here..."/>
 
+                    <TextBlock Grid.Row="4" Text="Start (Date + Time)"
+                               FontWeight="SemiBold" FontSize="12"/>
+                    <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,4,0,12">
+                        <Label x:Name="lblStartDateAndTime" Width="200"
+                               Content="01/01 at 12:00 AM"/>
+                    </StackPanel>
 
-                <TextBlock Grid.Row="2" Text="Description" FontWeight="Bold"/>
-                <TextBlock x:Name="txtDescription" Grid.Row="3" Height="70"
-                         TextWrapping="Wrap" Margin="0,6,0,14" Text="Request discription here..."/>
+                    <TextBlock Grid.Row="6" Text="Start Address"
+                               FontWeight="SemiBold" FontSize="12"/>
+                    <TextBlock x:Name="txtStartAddress" Grid.Row="7"
+                               Height="32" Margin="0,4,0,12"/>
 
-                <TextBlock Grid.Row="4" Text="Start (Date + Time)" FontWeight="Bold"/>
-                <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,6,0,14">
-                    <Label x:Name="lblStartDateAndTime" Width="200" Content="01/01 at 12:00 AM"/>
-                </StackPanel>
+                    <TextBlock Grid.Row="8" Text="End (Date + Time)"
+                               FontWeight="SemiBold" FontSize="12"/>
+                    <StackPanel Grid.Row="9" Orientation="Horizontal" Margin="0,4,0,12">
+                        <Label x:Name="lblEndDateAndTime" Width="200"
+                               Content="01/01 at 12:00 AM"/>
+                    </StackPanel>
 
-                <TextBlock Grid.Row="6" Text="Start Address" FontWeight="Bold"/>
-                <TextBlock x:Name="txtStartAddress" Grid.Row="7" Height="32" Margin="0,6,0,14"/>
+                    <TextBlock Grid.Row="10" Text="End Address"
+                               FontWeight="SemiBold" FontSize="12"/>
+                    <TextBlock x:Name="txtEndAddress" Grid.Row="11"
+                               Height="32" Margin="0,4,0,20"/>
+                </Grid>
+            </ScrollViewer>
+        </Border>
 
-                <TextBlock Grid.Row="8" Text="End (Date + Time)" FontWeight="Bold"/>
-                <StackPanel Grid.Row="9" Orientation="Horizontal" Margin="0,6,0,14">
-                    <Label x:Name="lblEndDateAndTime" Width="200" Content="01/01 at 12:00 AM"/>
-                </StackPanel>
-
-                <TextBlock Grid.Row="10" Text="End Address" FontWeight="Bold"/>
-                <TextBlock x:Name="txtEndAddress" Grid.Row="11" Height="32" Margin="0,6,0,20"/>
-            </Grid>
-        </ScrollViewer>
-
-        <!-- Buttons -->
+        <!-- Footer -->
         <Border Grid.Row="2"
-                Background="#F5F5F5"
-                BorderBrush="#CCCCCC"
-                BorderThickness="1"
-                Padding="15,10">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button x:Name="btnBack" Content="Back" Width="100" Height="35" Margin="0,0,10,0" Click="btnBack_Click"/>
-                <Button x:Name="btnCancel" Content="Cancel" Width="120" Height="35"
-                        Background="#DC3545" Foreground="White" FontWeight="Bold" Click="btnCancel_Click"/>
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnBack"
+                        Content="← Back" Width="100" Height="32"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource BtnNeutral}"
+                        Click="btnBack_Click"/>
+                <Button x:Name="btnCancel"
+                        Content="Cancel Request" Width="130" Height="32"
+                        Style="{StaticResource BtnDanger}"
+                        Click="btnCancel_Click"/>
             </StackPanel>
         </Border>
     </Grid>

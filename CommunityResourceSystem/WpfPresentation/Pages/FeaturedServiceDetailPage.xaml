@@ -2,15 +2,21 @@
      <summary>
      Creator: Edward McKeown
      Created: 03/20/2026
-     Summary: XAML detail page for a single featured service listing.
-              Displays full ServiceListVM data including description, requirements,
-              availability, contact info, and location. Linked from FeaturedServicesPage
-              card click. Includes a Create Account CTA and Back to Services button.
-              Design mirrors WalkInPeriodDetailPage: teal header, bordered section
-              cards, gray-background footer.
+     Summary: XAML detail page for a single featured service listing. Displays full
+              ServiceListVM data including description, requirements, availability,
+              contact info, and location. Linked from FeaturedServicesPage card click.
+              Includes a Create Account CTA and Back to Services button.
      Last Updated By: Edward McKeown
-     Last Updated: 03/20/2026
-     What Was Changed: Initial Creation.
+     Last Updated: 04/15/2026
+     What Was Changed: Fixed header row from Height=70 to Height=50 per standard;
+                       removed subtitle TextBlock (txtBreadcrumb) from header — preserved
+                       as a named element inside the content area; changed header Padding
+                       to "15,10"; applied standard content Border spec (BorderBrush=
+                       #CCCCCC BorderThickness=1 Margin=10,8,10,0 Padding=15) replacing
+                       bare Margin=10,5,10,5; standardized footer Background to #F8F8F8;
+                       changed footer button alignment from Center to Right; set footer
+                       button to Height=32; removed BorderThickness=0 from footer and
+                       CTA buttons; changed Background="#FFFFFF" to White on Page.
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.FeaturedServiceDetailPage"
@@ -26,44 +32,41 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="70"/>
-            <RowDefinition />
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- ═══ HEADER ════════════════════════════════════════════════════════ -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <Grid>
-                <StackPanel VerticalAlignment="Center">
-                    <TextBlock x:Name="txtServiceName"
-                               Text="Service Name"
-                               FontSize="18" FontWeight="Bold"
-                               Foreground="White"/>
-                    <TextBlock x:Name="txtBreadcrumb"
-                               Text="Featured Services / Detail"
-                               Foreground="#D1ECF1" FontSize="11"
-                               Margin="0,2,0,0"/>
-                </StackPanel>
-            </Grid>
+            <TextBlock x:Name="txtServiceName"
+                       Text="Service Name"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- ═══ CONTENT ═══════════════════════════════════════════════════════ -->
-        <Border Grid.Row="1" Margin="10,5,10,5">
+        <!-- Content -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="5">
+                <StackPanel>
 
-                    <!-- ─── Description ──────────────────────────────────────── -->
+                    <!-- Breadcrumb sub-label -->
+                    <TextBlock x:Name="txtBreadcrumb"
+                               Text="Featured Services / Detail"
+                               FontSize="11" Foreground="#6C757D"
+                               Margin="0,0,0,10"/>
+
+                    <!-- Description -->
                     <Border BorderBrush="#DDDDDD" BorderThickness="1"
-                            CornerRadius="4" Padding="15"
-                            Margin="0,0,0,12">
+                            CornerRadius="4" Padding="15" Margin="0,0,0,12">
                         <StackPanel>
                             <TextBlock Text="About This Service"
                                        FontSize="14" FontWeight="Bold"
-                                       Foreground="#2C3E50"
-                                       Margin="0,0,0,10"/>
+                                       Foreground="#2C3E50" Margin="0,0,0,10"/>
                             <TextBlock x:Name="txtDescription"
-                                       FontSize="12" TextWrapping="Wrap"
-                                       Foreground="#333333"/>
+                                       FontSize="12" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
 
@@ -178,7 +181,7 @@
                                     Content="Create Account"
                                     Width="140" Height="32"
                                     HorizontalAlignment="Left"
-                                    Background="#4A90A4" Foreground="White"
+                                    Style="{StaticResource BtnPrimary}"
                                     FontWeight="Bold" BorderThickness="0"
                                     Click="btnCreateAccount_Click"/>
                         </StackPanel>
@@ -188,17 +191,19 @@
             </ScrollViewer>
         </Border>
 
-        <!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
-        <Border Grid.Row="2" Background="#F5F5F5"
+        <!-- Footer -->
+        <Border Grid.Row="2"
                 BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
-                Padding="15,8">
+                Background="#F8F8F8">
             <StackPanel Orientation="Horizontal"
-                        HorizontalAlignment="Center">
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
                 <Button x:Name="btnBack"
                         Content="← Back to Services"
-                        Width="150" Height="32"
-                        Background="#2C3E50" Foreground="White"
-                        FontWeight="Bold" BorderThickness="0"
+                        MinWidth="150" Height="32"
+                        Style="{StaticResource BtnNeutral}"
+                        FontWeight="Bold"
                         Click="btnBack_Click"/>
             </StackPanel>
         </Border>

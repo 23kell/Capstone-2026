@@ -37,7 +37,7 @@ namespace LogicLayerInterfaces
             DateTime? beginDisplayAt,
             DateTime? endDisplayAt,
             DateTime? importantDateTime,
-            string groupName
+            string groupsName
             );
 
 
@@ -60,7 +60,7 @@ namespace LogicLayerInterfaces
             DateTime? beginDisplayAt,
             DateTime? endDisplayAt,
             DateTime? importantDateTime,
-            string groupName,
+            string groupsName,
 
             string newAnnouncementTitle,
             string newAnnouncementDetails,
@@ -70,7 +70,7 @@ namespace LogicLayerInterfaces
             DateTime? newBeginDisplayAt,
             DateTime? newEndDisplayAt,
             DateTime? newImportantDateTime,
-            string newGroupName
+            string newGroupsName
             );
 
         /// <summary>

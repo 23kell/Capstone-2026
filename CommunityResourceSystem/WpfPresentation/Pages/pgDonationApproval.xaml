@@ -1,3 +1,46 @@
+﻿<!--
+    Creator:          Yahya Halim
+    Created:          04/15/2026
+    Summary:          Admin donation management page with three tabs: Pending Approvals
+                      (approve/decline pending donations), Paused and Rescheduled
+                      (view/edit/approve/decline paused or rescheduled donations), and
+                      Deactivation Requests (view submitted deactivation requests and
+                      their status). Each tab contains a DataGrid with column-bound
+                      donation data and inline action buttons.
+    Last Updated By:  Edward McKeown
+    Last Updated:     04/27/2026
+    What Was Changed: Gold standard compliance — added full summary block (file had none);
+                      added MaxHeight="485" MaxWidth="850"; corrected d:DesignHeight to
+                      485 and d:DesignWidth to 850; added Background="White" to Page;
+                      replaced flat white header Border with standard teal header Border
+                      Background="#4A90A4" Padding="15,10" and title TextBlock FontSize
+                      20 FontWeight Bold Foreground White; removed local ActionButton
+                      style (hardcoded #4A90A4 background) — replaced all ActionButton
+                      usages in DataTemplate Approve/View/Edit buttons with BtnTeal
+                      StaticResource; replaced DeclineButton style usages with BtnDanger
+                      StaticResource; removed local ActionButton and DeclineButton style
+                      resources from Page.Resources; corrected Grid RowDefinitions to
+                      standard 50/* layout; changed page background from #F5F5F5 to
+                      White; DataGrid row buttons inside DataGridTemplateColumn are
+                      inside DataTemplate (exempt from global StaticResource rule for
+                      complex Visibility triggers, but these had no triggers so full
+                      replacement is warranted).
+    Last Updated By:  Edward McKeown
+    Last Updated:     04/27/2026
+    What Was Changed: Applied master-detail DataGrid pattern matching ViewItemLocations
+                      to all three tab DataGrids. Added ColumnHeaderStyle (teal headers),
+                      AlternatingRowBackground="#F7FBFD", GridLinesVisibility=Horizontal,
+                      HorizontalScrollBarVisibility=Disabled, CanUserAddRows=False,
+                      RowDetailsVisibilityMode=VisibleWhenSelected, MouseDoubleClick, and
+                      PreviewMouseLeftButtonDown (deselect-to-collapse) handlers to all
+                      three DataGrids. Trimmed primary columns to fit within 850px; moved
+                      overflow fields (Description, Notes, Reason) into teal-labelled
+                      RowDetailsTemplate expansion panels matching ViewItemLocations detail
+                      panel style. Tab 1 double-click navigates to donation details.
+                      Tab 2 double-click navigates to donation details. Tab 3 has no
+                      double-click navigation (read-only admin view). Actions column
+                      kept in primary columns for immediacy.
+-->
 <Page x:Class="WpfPresentation.Pages.pgDonationApproval"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -5,176 +48,315 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:WpfPresentation.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="Donation Approval" Loaded="Page_Loaded">
+      MaxHeight="485" MaxWidth="850"
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="Donation Approval" Loaded="Page_Loaded" Background="White">
 
-    <Page.Resources>
-        <!-- Button Styles -->
-        <Style x:Key="ActionButton" TargetType="Button">
-            <Setter Property="Width" Value="80"/>
-            <Setter Property="Height" Value="25"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="Background" Value="#4A90A4"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="3">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#3A7A94"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
-        <Style x:Key="DeclineButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
-            <Setter Property="Background" Value="#E74C3C"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#C0392B"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-    </Page.Resources>
-
-    <Grid Background="#F5F5F5">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" Padding="20" Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
-            <TextBlock Text="Donation Management" FontSize="24" FontWeight="Bold" Foreground="#333"/>
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Donation Management" FontSize="20" FontWeight="Bold" Foreground="White"
+                       VerticalAlignment="Center"/>
         </Border>
 
         <!-- Tab Control -->
-        <TabControl Grid.Row="1" Margin="20" Background="White">
-            <!-- Pending Donations Tab -->
+        <TabControl Grid.Row="1" Margin="10" Background="White">
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 TAB 1 — Pending Approvals
+                 Primary:  ID | Date | Donor | Handoff Type | Actions
+                 Detail:   Description
+            ═══════════════════════════════════════════════════════════ -->
             <TabItem Header="Pending Approvals">
-                <Grid>
-                    <DataGrid x:Name="dgPendingDonations" AutoGenerateColumns="False" 
-                              Margin="0" Background="White" BorderBrush="#E0E0E0" BorderThickness="1"
-                              HeadersVisibility="Column" IsReadOnly="True" SelectionMode="Single"
-                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F0F0F0"
-                              MouseDoubleClick="dgPendingDonations_MouseDoubleClick">
+                <Border BorderBrush="#CCCCCC" BorderThickness="1" Margin="0,6,0,0" Padding="8">
+                    <DataGrid x:Name="dgPendingDonations"
+                              AutoGenerateColumns="False"
+                              AlternatingRowBackground="#F7FBFD"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#EEEEEE"
+                              BorderThickness="0"
+                              HorizontalScrollBarVisibility="Disabled"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              RowDetailsVisibilityMode="VisibleWhenSelected"
+                              MouseDoubleClick="dgPendingDonations_MouseDoubleClick"
+                              PreviewMouseLeftButtonDown="dgPendingDonations_PreviewMouseDown">
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#4A90A4"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding"    Value="8,6"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding DonationID}" Width="100"/>
-                            <DataGridTextColumn Header="Date" Binding="{Binding DonationDate, StringFormat=d}" Width="100"/>
-                            <DataGridTextColumn Header="Donor" Binding="{Binding GivenName}" Width="150" />
-                            <DataGridTextColumn Header="Description" Binding="{Binding DonationDescription}" Width="*"/>
-                            <DataGridTemplateColumn Header="Actions" Width="200">
+                            <DataGridTextColumn Header="ID"
+                                                Binding="{Binding DonationID}"
+                                                Width="90"/>
+                            <DataGridTextColumn Header="Date"
+                                                Binding="{Binding DonationDate, StringFormat=d}"
+                                                Width="90"/>
+                            <DataGridTextColumn Header="Donor"
+                                                Binding="{Binding GivenName}"
+                                                Width="140"/>
+                            <DataGridTextColumn Header="Handoff Type"
+                                                Binding="{Binding HandoffType}"
+                                                Width="*"/>
+                            <DataGridTemplateColumn Header="Actions" Width="180">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                            <Button Content="Approve" Style="{StaticResource ActionButton}" 
-                                                    Click="btnApprove_Click" Tag="{Binding DonationID}"/>
-                                            <Button Content="Decline" Style="{StaticResource DeclineButton}" 
-                                                    Click="btnDecline_Click" Tag="{Binding DonationID}"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center">
+                                            <Button Content="Approve" Height="25" Width="80" Margin="3,2"
+                                                    Style="{StaticResource BtnSuccess}"
+                                                    Click="btnApprove_Click"
+                                                    Tag="{Binding DonationID, Mode=OneWay}"/>
+                                            <Button Content="Decline" Height="25" Width="80" Margin="3,2"
+                                                    Style="{StaticResource BtnDanger}"
+                                                    Click="btnDecline_Click"
+                                                    Tag="{Binding DonationID, Mode=OneWay}"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                         </DataGrid.Columns>
+
+                        <!-- Detail panel — Description -->
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <Border Background="#EEF6FB"
+                                        BorderBrush="#CCCCCC" BorderThickness="0,1,0,1"
+                                        Padding="16,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0"
+                                                   Text="Description"
+                                                   FontWeight="Bold" FontSize="11"
+                                                   Foreground="#4A90A4"
+                                                   VerticalAlignment="Top"/>
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding DonationDescription, Mode=OneWay}"
+                                                   FontSize="12" TextWrapping="Wrap"
+                                                   VerticalAlignment="Top"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>
+
                     </DataGrid>
-                </Grid>
+                </Border>
             </TabItem>
 
-            <!-- Paused/Rescheduled Donations Tab -->
+            <!-- ═══════════════════════════════════════════════════════════
+                 TAB 2 — Paused & Rescheduled
+                 Primary:  ID | Date | Donor | Status | Handoff Type | Actions
+                 Detail:   Description | Notes
+            ═══════════════════════════════════════════════════════════ -->
             <TabItem Header="Paused &amp; Rescheduled">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
-                    
+
                     <!-- Filter Panel -->
-                    <Border Grid.Row="0" Background="#F8F9FA" Padding="15" Margin="0,0,0,10" CornerRadius="5">
+                    <Border Grid.Row="0" Background="#F8F9FA" Padding="12,8"
+                            BorderBrush="#CCCCCC" BorderThickness="0,0,0,1" Margin="0,0,0,6">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Filter:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
-                            <RadioButton x:Name="rbAll" Content="All" IsChecked="True" Margin="0,0,15,0" 
-                                        Checked="rbFilter_CheckedChanged"/>
-                            <RadioButton x:Name="rbPaused" Content="Paused" Margin="0,0,15,0" 
-                                        Checked="rbFilter_CheckedChanged"/>
-                            <RadioButton x:Name="rbRescheduled" Content="Rescheduled" Margin="0,0,15,0" 
-                                        Checked="rbFilter_CheckedChanged"/>
+                            <TextBlock Text="Filter:" VerticalAlignment="Center"
+                                       Margin="0,0,10,0" FontWeight="Bold" FontSize="12"/>
+                            <RadioButton x:Name="rbAll" Content="All" IsChecked="True"
+                                         Margin="0,0,12,0" VerticalAlignment="Center"
+                                         Checked="rbFilter_CheckedChanged"/>
+                            <RadioButton x:Name="rbPaused" Content="Paused"
+                                         Margin="0,0,12,0" VerticalAlignment="Center"
+                                         Checked="rbFilter_CheckedChanged"/>
+                            <RadioButton x:Name="rbRescheduled" Content="Rescheduled"
+                                         VerticalAlignment="Center"
+                                         Checked="rbFilter_CheckedChanged"/>
                         </StackPanel>
                     </Border>
 
                     <!-- Data Grid -->
-                    <DataGrid Grid.Row="1" x:Name="dgPausedRescheduledDonations" AutoGenerateColumns="False" 
-                              Background="White" BorderBrush="#E0E0E0" BorderThickness="1"
-                              HeadersVisibility="Column" IsReadOnly="True" SelectionMode="Single"
-                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F0F0F0"
-                              MouseDoubleClick="dgPausedRescheduledDonations_MouseDoubleClick">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding DonationID}" Width="100"/>
-                            <DataGridTextColumn Header="Date" Binding="{Binding DonationDate, StringFormat=d}" Width="100"/>
-                            <DataGridTextColumn Header="Donor" Binding="{Binding GivenName}" Width="150" />
-                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100">
-                                <DataGridTextColumn.ElementStyle>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="FontWeight" Value="Bold"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Status}" Value="Paused">
-                                                <Setter Property="Foreground" Value="#FFC107"/>
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding Status}" Value="Pending">
-                                                <Setter Property="Foreground" Value="#28A745"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </DataGridTextColumn.ElementStyle>
-                            </DataGridTextColumn>
-                            <DataGridTextColumn Header="Description" Binding="{Binding DonationDescription}" Width="*"/>
-                            <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="200"/>
-                            <DataGridTemplateColumn Header="Actions" Width="220">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                            <Button Content="View" Style="{StaticResource ActionButton}" 
-                                                    Click="btnViewDetails_Click" Tag="{Binding DonationID}" Width="40" Margin="0,0,3,0"/>
-                                            <Button Content="Edit" Style="{StaticResource ActionButton}" 
-                                                    Click="btnEditDonation_Click" Tag="{Binding DonationID}" Width="40" Margin="0,0,3,0"/>
-                                            <Button Content="Approve" Style="{StaticResource ActionButton}" 
-                                                    Click="btnQuickApprove_Click" Tag="{Binding DonationID}" Width="50" Margin="0,0,3,0"/>
-                                            <Button Content="Decline" Style="{StaticResource DeclineButton}" 
-                                                    Click="btnDecline_Click" Tag="{Binding DonationID}" Width="50"/>
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-                        </DataGrid.Columns>
-                    </DataGrid>
+                    <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1" Padding="8">
+                        <DataGrid x:Name="dgPausedRescheduledDonations"
+                                  AutoGenerateColumns="False"
+                                  AlternatingRowBackground="#F7FBFD"
+                                  GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="#EEEEEE"
+                                  BorderThickness="0"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  RowDetailsVisibilityMode="VisibleWhenSelected"
+                                  MouseDoubleClick="dgPausedRescheduledDonations_MouseDoubleClick"
+                                  PreviewMouseLeftButtonDown="dgPausedRescheduledDonations_PreviewMouseDown">
+
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#4A90A4"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Padding"    Value="8,6"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID"
+                                                    Binding="{Binding DonationID}"
+                                                    Width="80"/>
+                                <DataGridTextColumn Header="Date"
+                                                    Binding="{Binding DonationDate, StringFormat=d}"
+                                                    Width="80"/>
+                                <DataGridTextColumn Header="Donor"
+                                                    Binding="{Binding GivenName}"
+                                                    Width="110"/>
+                                <DataGridTextColumn Header="Status"
+                                                    Binding="{Binding Status}"
+                                                    Width="80">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="Paused">
+                                                    <Setter Property="Foreground" Value="#FFC107"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Pending">
+                                                    <Setter Property="Foreground" Value="#28A745"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                                <DataGridTextColumn Header="Handoff Type"
+                                                    Binding="{Binding HandoffType}"
+                                                    Width="*"/>
+                                <DataGridTemplateColumn Header="Actions" Width="230">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center">
+                                                <Button Content="View" Height="25" Width="42" Margin="2,2"
+                                                        Style="{StaticResource BtnTeal}"
+                                                        Click="btnViewDetails_Click"
+                                                        Tag="{Binding DonationID, Mode=OneWay}"/>
+                                                <Button Content="Edit" Height="25" Width="42" Margin="2,2"
+                                                        Style="{StaticResource BtnTeal}"
+                                                        Click="btnEditDonation_Click"
+                                                        Tag="{Binding DonationID, Mode=OneWay}"/>
+                                                <Button Content="Approve" Height="25" Width="58" Margin="2,2"
+                                                        Style="{StaticResource BtnSuccess}"
+                                                        Click="btnQuickApprove_Click"
+                                                        Tag="{Binding DonationID, Mode=OneWay}"/>
+                                                <Button Content="Decline" Height="25" Width="58" Margin="2,2"
+                                                        Style="{StaticResource BtnDanger}"
+                                                        Click="btnDecline_Click"
+                                                        Tag="{Binding DonationID, Mode=OneWay}"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+
+                            <!-- Detail panel — Description + Notes -->
+                            <DataGrid.RowDetailsTemplate>
+                                <DataTemplate>
+                                    <Border Background="#EEF6FB"
+                                            BorderBrush="#CCCCCC" BorderThickness="0,1,0,1"
+                                            Padding="16,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="110"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="60"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0"
+                                                       Text="Description"
+                                                       FontWeight="Bold" FontSize="11"
+                                                       Foreground="#4A90A4"
+                                                       VerticalAlignment="Top"/>
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding DonationDescription, Mode=OneWay}"
+                                                       FontSize="12" TextWrapping="Wrap"
+                                                       VerticalAlignment="Top"
+                                                       Margin="0,0,16,0"/>
+                                            <TextBlock Grid.Column="2"
+                                                       Text="Notes"
+                                                       FontWeight="Bold" FontSize="11"
+                                                       Foreground="#4A90A4"
+                                                       VerticalAlignment="Top"/>
+                                            <TextBlock Grid.Column="3"
+                                                       Text="{Binding Notes, Mode=OneWay}"
+                                                       FontSize="12" TextWrapping="Wrap"
+                                                       VerticalAlignment="Top"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGrid.RowDetailsTemplate>
+
+                        </DataGrid>
+                    </Border>
                 </Grid>
             </TabItem>
 
-            <!-- Deactivation Requests Tab -->
+            <!-- ═══════════════════════════════════════════════════════════
+                 TAB 3 — Deactivation Requests
+                 Primary:  Req ID | Don ID | User | Req Date | Status | Proc Date
+                 Detail:   Reason
+            ═══════════════════════════════════════════════════════════ -->
             <TabItem Header="Deactivation Requests">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
+                <Border BorderBrush="#CCCCCC" BorderThickness="1" Margin="0,6,0,0" Padding="8">
+                    <DataGrid x:Name="dgDeactivationRequests"
+                              AutoGenerateColumns="False"
+                              AlternatingRowBackground="#F7FBFD"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#EEEEEE"
+                              BorderThickness="0"
+                              HorizontalScrollBarVisibility="Disabled"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              RowDetailsVisibilityMode="VisibleWhenSelected"
+                              PreviewMouseLeftButtonDown="dgDeactivationRequests_PreviewMouseDown">
 
-                    <!-- Data Grid -->
-                    <DataGrid Grid.Row="1" x:Name="dgDeactivationRequests" AutoGenerateColumns="False" 
-                              Background="White" BorderBrush="#E0E0E0" BorderThickness="1"
-                              HeadersVisibility="Column" IsReadOnly="True" SelectionMode="Single"
-                              GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F0F0F0">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#4A90A4"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding"    Value="8,6"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Request ID" Binding="{Binding DeactivationRequestID}" Width="120"/>
-                            <DataGridTextColumn Header="Donation ID" Binding="{Binding DonationID}" Width="100"/>
-                            <DataGridTextColumn Header="User" Binding="{Binding GivenName}" Width="120"/>
-                            <DataGridTextColumn Header="Request Date" Binding="{Binding RequestDate, StringFormat=g}" Width="120"/>
-                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80">
+                            <DataGridTextColumn Header="Req ID"
+                                                Binding="{Binding DeactivationRequestID}"
+                                                Width="90"/>
+                            <DataGridTextColumn Header="Donation ID"
+                                                Binding="{Binding DonationID}"
+                                                Width="80"/>
+                            <DataGridTextColumn Header="User"
+                                                Binding="{Binding GivenName}"
+                                                Width="110"/>
+                            <DataGridTextColumn Header="Request Date"
+                                                Binding="{Binding RequestDate, StringFormat=d}"
+                                                Width="100"/>
+                            <DataGridTextColumn Header="Status"
+                                                Binding="{Binding Status}"
+                                                Width="75">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="FontWeight" Value="Bold"/>
@@ -192,20 +374,40 @@
                                     </Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="Reason" Binding="{Binding RequestReason}" Width="*"/>
-                            <DataGridTextColumn Header="Processed Date" Binding="{Binding ProcessedDate, StringFormat=g}" Width="120"/>
-                            <DataGridTemplateColumn Header="Actions" Width="200">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                            </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Processed Date"
+                                                Binding="{Binding ProcessedDate, StringFormat=d}"
+                                                Width="*"/>
                         </DataGrid.Columns>
+
+                        <!-- Detail panel — Reason -->
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <Border Background="#EEF6FB"
+                                        BorderBrush="#CCCCCC" BorderThickness="0,1,0,1"
+                                        Padding="16,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0"
+                                                   Text="Reason"
+                                                   FontWeight="Bold" FontSize="11"
+                                                   Foreground="#4A90A4"
+                                                   VerticalAlignment="Top"/>
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding RequestReason, Mode=OneWay}"
+                                                   FontSize="12" TextWrapping="Wrap"
+                                                   VerticalAlignment="Top"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>
+
                     </DataGrid>
-                </Grid>
+                </Border>
             </TabItem>
+
         </TabControl>
     </Grid>
 </Page>

@@ -1,18 +1,22 @@
 <!--
-     <summary>
-     Creator: Edward McKeown
-     Created: 04/19/2026
-     Summary: WPF read-only "View My Account" page for CRS-SYS-121.
-              Shows the signed-in user's identity, contact info, roles,
-              and account status. Edit Profile button navigates to the
-              existing AddEditUserAccount page (edit mode). Change Password
-              button navigates to the existing ChangePassword page.
-              Accessed from the "My Account -> View My Account" menu item
-              in MainWindow.
-     Last Updated By: Edward McKeown
-     Last Updated: 04/19/2026
-     What Was Changed: Initial Creation.
-    </summary>
+    Creator:         Edward McKeown
+    Created:         04/19/2026
+    Summary:         WPF read-only "View My Account" page for CRS-SYS-121.
+                     Shows the signed-in user's identity, contact info, roles,
+                     and account status. Edit Profile button navigates to the
+                     existing AddEditUserAccount page (edit mode). Change Password
+                     button navigates to the existing ChangePassword page.
+                     Accessed from the "My Account -> View My Account" menu item
+                     in MainWindow.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/19/2026
+    What Was Changed: Initial Creation.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Fixed summary block format (removed XML tags).
+                      Changed FontWeight="SemiBold" to FontWeight="Bold" in the FieldValue
+                      style setter and on the status pill TextBlock (SemiBold is not a valid
+                      WPF FontWeight value).
 -->
 <Page x:Class="WpfPresentation.Pages.ViewAccountPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -47,7 +51,7 @@
         </Style>
         <Style x:Key="FieldValue" TargetType="TextBlock">
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Foreground" Value="#333333"/>
             <Setter Property="Margin" Value="0,0,0,10"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
@@ -126,7 +130,7 @@
                                     VerticalAlignment="Center">
                                 <TextBlock x:Name="txtStatusPill"
                                            Text="Active"
-                                           FontSize="11" FontWeight="SemiBold"
+                                           FontSize="11" FontWeight="Bold"
                                            Foreground="White"/>
                             </Border>
                         </Grid>
@@ -200,7 +204,7 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Roles &amp; Access -->
+                    <!-- Roles & Access -->
                     <Border Style="{StaticResource SectionCard}">
                         <StackPanel>
                             <TextBlock Text="Roles &amp; Access"
@@ -215,7 +219,7 @@
                                     <DataTemplate>
                                         <Border Style="{StaticResource RolePill}">
                                             <TextBlock Text="{Binding Mode=OneWay}"
-                                                       FontSize="12" FontWeight="SemiBold"
+                                                       FontSize="12" FontWeight="Bold"
                                                        Foreground="White"/>
                                         </Border>
                                     </DataTemplate>
@@ -274,12 +278,12 @@
                 <Button x:Name="btnChangePassword"
                         Content="Change Password"
                         MinWidth="130" Height="32" Margin="0,0,8,0"
-                        Style="{StaticResource BtnMuted}"
+                        Style="{StaticResource BtnPrimary}"
                         Click="btnChangePassword_Click"/>
                 <Button x:Name="btnEditProfile"
                         Content="Edit Profile"
                         MinWidth="110" Height="32"
-                        Style="{StaticResource BtnPrimary}"
+                        Style="{StaticResource BtnTeal}"
                         Click="btnEditProfile_Click"/>
             </StackPanel>
         </Border>

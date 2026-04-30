@@ -1,17 +1,31 @@
 ﻿<!--
-     <summary>
-     Creator: Mouftaou Orou Dramani
-     Created: 03/10/2026
-     Summary: XAML page for booking an appointment with an appointment-based service provider.
-              Displays provider details, a read-only summary of the pre-selected appointment slot,
-              and prefilled contact information for the booking form.
-     Last Updated By: Edward McKeown
-     Last Updated: 04/27/2026
-     What Was Changed: Removed DataGrid available-slots section (Grid.Row=4) and its
-                       spacer row — slot selection now happens in DetailedAppointmentService
-                       before navigating here. Added read-only selected slot summary panel.
-                       Renumbered Contact Information Border from Grid.Row=6 to Grid.Row=4.
-    </summary>
+    Creator:         Mouftaou Orou Dramani
+    Created:         03/10/2026
+    Summary:         XAML page for booking an appointment with an appointment-based
+                     service provider. Displays provider details, a read-only summary
+                     of the pre-selected appointment slot, and prefilled contact
+                     information for the booking form.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Removed DataGrid available-slots section (Grid.Row=4) and its
+                      spacer row — slot selection now happens in DetailedAppointmentService
+                      before navigating here. Added read-only selected slot summary panel.
+                      Renumbered Contact Information Border from Grid.Row=6 to Grid.Row=4.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Fixed summary block format (removed XML tags).
+                      Added MaxHeight="485" MaxWidth="850" to Page.
+                      Changed Background="#F5F5F5" to Background="White" on Page.
+                      Corrected d:DesignHeight to 485 and d:DesignWidth to 850.
+                      Rebuilt into standard 3-row grid layout (Header / Content / Footer).
+                      Moved teal header into standard Border row at Height=50; removed
+                      CornerRadius=8 and FontSize=28 from header; corrected to FontSize=20.
+                      Moved Submit/Cancel buttons into standard footer Border.
+                      Applied Style BtnTeal to btnSubmit and Style BtnMuted to btnCancel.
+                      Corrected all TextBox controls to Height=32 Padding=6,0
+                      VerticalContentAlignment=Center.
+                      Changed FontWeight=SemiBold to FontWeight=Bold on all TextBlocks
+                      (SemiBold is not a valid WPF FontWeight value).
 -->
 <Page x:Class="WpfPresentation.Pages.CreateAppointmentPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -19,167 +33,186 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
-      d:DesignHeight="720"
-      d:DesignWidth="1100"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
       Title="CreateAppointmentPage"
-      Background="#F5F5F5">
+      Background="White">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Grid Margin="20">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="15"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="20"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-
+    <Grid>
+        <Grid.RowDefinitions>
             <!-- Header -->
-            <Border Grid.Row="0"
-                    Background="#4A90A4"
-                    CornerRadius="8"
-                    Padding="20">
+            <RowDefinition Height="50"/>
+            <!-- Content -->
+            <RowDefinition Height="*"/>
+            <!-- Footer -->
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                <TextBlock Text="Create an Appointment"
+                           FontSize="20" FontWeight="Bold"
+                           Foreground="White"/>
+                <TextBlock x:Name="txtProviderHeader"
+                           Text="Provider"
+                           FontSize="11" Foreground="#D1ECF1"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                    <TextBlock Text="Create an Appointment"
-                               FontSize="28"
-                               FontWeight="Bold"
-                               Foreground="White"/>
-                    <TextBlock x:Name="txtProviderHeader"
-                               Text="Provider"
-                               FontSize="15"
-                               Foreground="White"
-                               Margin="0,8,0,0"/>
-                </StackPanel>
-            </Border>
 
-            <!-- Provider Information -->
-            <Border Grid.Row="2"
-                    Background="White"
-                    CornerRadius="8"
-                    Padding="20">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="20"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                    <!-- Provider Information -->
+                    <Border Background="White" BorderBrush="#CCCCCC" BorderThickness="1"
+                            CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Text="Provider Information"
-                                   FontSize="20"
-                                   FontWeight="Bold"
-                                   Margin="0,0,0,15"/>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Provider Information"
+                                           FontSize="14" FontWeight="Bold"
+                                           Foreground="#4A90A4"
+                                           Margin="0,0,0,10"/>
+                                <TextBlock Text="Organization Name"
+                                           FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtOrganizationName" FontSize="12" Margin="0,0,0,8"/>
 
-                        <TextBlock Text="Organization Name" FontWeight="Bold"/>
-                        <TextBlock x:Name="txtOrganizationName" Margin="0,0,0,10"/>
+                                <TextBlock Text="Contact Name"
+                                           FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtContactName" FontSize="12" Margin="0,0,0,8"/>
 
-                        <TextBlock Text="Contact Name" FontWeight="Bold"/>
-                        <TextBlock x:Name="txtContactName" Margin="0,0,0,10"/>
+                                <TextBlock Text="Email"
+                                           FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtProviderEmail" FontSize="12" Margin="0,0,0,8"/>
 
-                        <TextBlock Text="Email" FontWeight="Bold"/>
-                        <TextBlock x:Name="txtProviderEmail" Margin="0,0,0,10"/>
+                                <TextBlock Text="Phone Number"
+                                           FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtProviderPhone" FontSize="12"/>
+                            </StackPanel>
 
-                        <TextBlock Text="Phone Number" FontWeight="Bold"/>
-                        <TextBlock x:Name="txtProviderPhone" Margin="0,0,0,10"/>
-                    </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Location and Service"
+                                           FontSize="14" FontWeight="Bold"
+                                           Foreground="#4A90A4"
+                                           Margin="0,0,0,10"/>
+                                <TextBlock Text="Address"
+                                           FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtProviderAddress" FontSize="12"
+                                           TextWrapping="Wrap" Margin="0,0,0,8"/>
 
-                    <StackPanel Grid.Column="2">
-                        <TextBlock Text="Location and Service"
-                                   FontSize="20"
-                                   FontWeight="Bold"
-                                   Margin="0,0,0,15"/>
+                                <TextBlock Text="City / State / Zip"
+                                           FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtProviderCityStateZip" FontSize="12" Margin="0,0,0,8"/>
 
-                        <TextBlock Text="Address" FontWeight="Bold"/>
-                        <TextBlock x:Name="txtProviderAddress" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                <TextBlock Text="Service Type"
+                                           FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtServiceType" FontSize="12" Margin="0,0,0,8"/>
 
-                        <TextBlock Text="City / State / Zip" FontWeight="Bold"/>
-                        <TextBlock x:Name="txtProviderCityStateZip" Margin="0,0,0,10"/>
+                                <TextBlock Text="Description"
+                                           FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                <TextBlock x:Name="txtProviderDescription" FontSize="12"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
 
-                        <TextBlock Text="Service Type" FontWeight="Bold"/>
-                        <TextBlock x:Name="txtServiceType" Margin="0,0,0,10"/>
-
-                        <TextBlock Text="Description" FontWeight="Bold"/>
-                        <TextBlock x:Name="txtProviderDescription" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                    </StackPanel>
-                </Grid>
-            </Border>
-
-            <!-- Contact Information -->
-            <Border Grid.Row="4"
-                    Background="White"
-                    CornerRadius="8"
-                    Padding="20">
-                
-                <StackPanel>
                     <!-- Selected Appointment Summary (read-only) -->
                     <Border Background="#E8F4F8" BorderBrush="#4A90A4" BorderThickness="1"
-                        CornerRadius="4" Padding="12" Margin="0,0,0,16">
+                            CornerRadius="4" Padding="12" Margin="0,0,0,12">
                         <StackPanel>
-                            <TextBlock Text="Selected Appointment" FontSize="14" FontWeight="Bold" Margin="0,0,0,8"/>
-                            <TextBlock x:Name="txtSelectedServiceName" FontWeight="SemiBold"/>
-                            <TextBlock x:Name="txtSelectedDateTime" Foreground="#555555"/>
-                            <TextBlock x:Name="txtSelectedDuration" Foreground="#555555"/>
+                            <TextBlock Text="Selected Appointment"
+                                       FontSize="13" FontWeight="Bold"
+                                       Foreground="#2C5F6F" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="txtSelectedServiceName"
+                                       FontWeight="Bold" FontSize="12"/>
+                            <TextBlock x:Name="txtSelectedDateTime"
+                                       FontSize="12" Foreground="#555555"/>
+                            <TextBlock x:Name="txtSelectedDuration"
+                                       FontSize="12" Foreground="#555555"/>
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="Contact Information"
-                               FontSize="20"
-                               FontWeight="Bold"
-                               Margin="0,0,0,15"/>
 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="20"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
+                    <!-- Contact Information -->
+                    <Border Background="White" BorderBrush="#CCCCCC" BorderThickness="1"
+                            CornerRadius="6" Padding="16" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Contact Information"
+                                       FontSize="14" FontWeight="Bold"
+                                       Foreground="#4A90A4"
+                                       Margin="0,0,0,10"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
 
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="Full Name" FontWeight="Bold"/>
-                            <TextBox x:Name="txtUserContactName"
-                                     Height="32"
-                                     Margin="0,0,0,12"/>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Full Name"
+                                               FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="txtUserContactName"
+                                             Height="32" Padding="6,0"
+                                             VerticalContentAlignment="Center"
+                                             Margin="0,0,0,10"/>
 
-                            <TextBlock Text="Phone Number" FontWeight="Bold"/>
-                            <TextBox x:Name="txtUserPhoneNumber"
-                                     Height="32"
-                                     Margin="0,0,0,12"/>
+                                    <TextBlock Text="Phone Number"
+                                               FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="txtUserPhoneNumber"
+                                             Height="32" Padding="6,0"
+                                             VerticalContentAlignment="Center"
+                                             Margin="0,0,0,10"/>
 
-                            <TextBlock Text="Email" FontWeight="Bold"/>
-                            <TextBox x:Name="txtUserEmail"
-                                     Height="32"
-                                     Margin="0,0,0,12"/>
+                                    <TextBlock Text="Email"
+                                               FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="txtUserEmail"
+                                             Height="32" Padding="6,0"
+                                             VerticalContentAlignment="Center"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Additional Notes"
+                                               FontWeight="Bold" FontSize="12" Margin="0,0,0,2"/>
+                                    <TextBox x:Name="txtNotes"
+                                             Height="108" Padding="6"
+                                             AcceptsReturn="True"
+                                             TextWrapping="Wrap"
+                                             VerticalContentAlignment="Top"
+                                             VerticalScrollBarVisibility="Auto"/>
+                                </StackPanel>
+                            </Grid>
                         </StackPanel>
+                    </Border>
 
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Text="Additional Notes" FontWeight="Bold"/>
-                            <TextBox x:Name="txtNotes"
-                                     Height="108"
-                                     AcceptsReturn="True"
-                                     TextWrapping="Wrap"
-                                     VerticalScrollBarVisibility="Auto"
-                                     Margin="0,0,0,12"/>
-
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button x:Name="btnCancel"
-                                        Content="Cancel"
-                                        Width="120"
-                                        Height="35"
-                                        Margin="0,0,10,0"
-                                        Click="btnCancel_Click"/>
-
-                                <Button x:Name="btnSubmit"
-                                        Content="Submit"
-                                        Width="120"
-                                        Height="35"
-                                        Background="#4A90A4"
-                                        Foreground="White"
-                                        FontWeight="Bold"
-                                        Click="btnSubmit_Click"/>
-                            </StackPanel>
-                        </StackPanel>
-                    </Grid>
                 </StackPanel>
-            </Border>
-        </Grid>
-    </ScrollViewer>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#F8F8F8"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnCancel"
+                        Content="Cancel"
+                        Width="100" Height="32" Margin="0,0,8,0"
+                        Style="{StaticResource BtnMuted}"
+                        Click="btnCancel_Click"/>
+                <Button x:Name="btnSubmit"
+                        Content="Submit"
+                        Width="120" Height="32"
+                        Style="{StaticResource BtnTeal}"
+                        Click="btnSubmit_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
 </Page>

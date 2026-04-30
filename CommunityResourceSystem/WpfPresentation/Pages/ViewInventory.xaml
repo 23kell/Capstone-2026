@@ -1,10 +1,37 @@
-﻿<Page x:Class="WpfPresentation.ViewInventory"
+﻿<!--
+    <Summary>
+    Creator: Unknown
+    Created: Unknown
+    Summary: Page to view inventory items with filtering, sorting, and search.
+    Last Updated By: Edward McKeown
+    Last Updated:    2026-04-13
+    What Was Changed: Reduced column header Label FontSize from 14 to 12.
+                      Combined version 1 toolbar structure (Filter, Clear Filter, Result Count,
+                      Search) with version 2 emoji icon buttons (View Inventory, View Items,
+                      View Perishables). Icon buttons now show emoji + text label beneath for
+                      clarity. Applied shared ButtonStyles.xaml styles throughout. Fixed
+                      header FontSize to 20 per standard. Removed HorizontalAlignment=Center
+                      from header TextBlock. All x:Name attributes from both versions preserved.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Merged Sort feature from repo: added cbxInvSort ComboBox with
+                      Alphabetical/Item Type/Date Obtained/Expiration Date/Weight/Quantity
+                      options and SelectionChanged=cbxInvSort_SelectionChanged. Added
+                      chkShowInactive CheckBox to header row with Checked/Unchecked=
+                      chkShowInactive_Changed. Added missing Click handlers to btnRemoveItem
+                      (btnRemoveItem_Click), btnEditItem (btnEditItem_Click), and
+                      btnAddPerishableInvView (btnAddPerishableInvView_Click). Expanded
+                      cbxInvFilter options to match repo: Filter out Heavy, Filter out Light,
+                      Has Storage Location, Filter out non-expired.
+    </Summary>
+-->
+<Page x:Class="WpfPresentation.ViewInventory"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:emoji="clr-namespace:Emoji.Wpf;assembly=Emoji.Wpf"
-      mc:Ignorable="d" 
+      mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
       MaxHeight="485" MaxWidth="850"
       Title="View Inventory"
@@ -12,126 +39,175 @@
 
     <Grid x:Name="grdMain">
         <Grid.RowDefinitions>
-            <!-- Header -->
+            <!-- Row 0: Page header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition Height="45"/>
+            <!-- Row 1: Toolbar -->
+            <RowDefinition Height="55"/>
+            <!-- Row 2: Column headers -->
+            <RowDefinition Height="32"/>
+            <!-- Row 3: Content / scroll area -->
+            <RowDefinition Height="*"/>
+            <!-- Row 4: Footer buttons -->
             <RowDefinition Height="50"/>
-            <RowDefinition />
-            <RowDefinition Height="45"/>
-            <!-- Content Area -->
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition />
-            <ColumnDefinition />
-            <ColumnDefinition />
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
 
-        <Line x:Name="lneSplitNameCount" Grid.ColumnSpan="1" Grid.RowSpan="5" X1="210" Y1="50" X2="210" Y2="440" Stroke="#CCCCCC" StrokeThickness="2" VerticalAlignment="Top" HorizontalAlignment="Center"/>
-        <Line x:Name="lneSplitCountStored" Grid.ColumnSpan="2" Grid.RowSpan="5" X1="420" Y1="50" X2="420" Y2="440" Stroke="#CCCCCC" StrokeThickness="2" VerticalAlignment="Top" HorizontalAlignment="Center"/>
-        <Line x:Name="lneSplitStoredReserve" Grid.ColumnSpan="3" Grid.RowSpan="5" X1="630" Y1="50" X2="630" Y2="440" Stroke="#CCCCCC" StrokeThickness="2" VerticalAlignment="Top" HorizontalAlignment="Center"/>
+        <!-- Column divider lines -->
+        <Line x:Name="lneSplitNameCount"    Grid.RowSpan="5" Grid.ColumnSpan="1" X1="210" Y1="50" X2="210" Y2="485" Stroke="#CCCCCC" StrokeThickness="1" VerticalAlignment="Top" HorizontalAlignment="Center"/>
+        <Line x:Name="lneSplitCountStored"  Grid.RowSpan="5" Grid.ColumnSpan="2" X1="420" Y1="50" X2="420" Y2="485" Stroke="#CCCCCC" StrokeThickness="1" VerticalAlignment="Top" HorizontalAlignment="Center"/>
+        <Line x:Name="lneSplitStoredReserve" Grid.RowSpan="5" Grid.ColumnSpan="3" X1="630" Y1="50" X2="630" Y2="485" Stroke="#CCCCCC" StrokeThickness="1" VerticalAlignment="Top" HorizontalAlignment="Center"/>
 
+        <!-- ═══════════════════════════════════════
+             ROW 0 — Page Header
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="0" Grid.ColumnSpan="4" Background="#4A90A4" Padding="15,10">
+            <Grid>
+                <TextBlock Text="View Inventory"
+                           FontSize="20" FontWeight="Bold"
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
+                <CheckBox x:Name="chkShowInactive"
+                          Content="Show Inactive"
+                          HorizontalAlignment="Right" VerticalAlignment="Center"
+                          FontSize="12" FontWeight="Bold"
+                          Foreground="White" Margin="0,0,20,0"
+                          Checked="chkShowInactive_Changed"
+                          Unchecked="chkShowInactive_Changed"/>
+            </Grid>
+        </Border>
 
-        <Button x:Name="btnClearInvFilter" Grid.Column="3" Grid.Row="1" Width="40" Height="40" FontWeight="DemiBold" FontSize="20"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="100 0 0 0">
-            <emoji:TextBlock Text="❌" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </Button>
-        <Button x:Name="btnViewInv" Grid.Column="0" Grid.Row="1" Width="70.8333333" Height="49" FontWeight="DemiBold" FontSize="20"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="0 0 0 0" 
-                HorizontalAlignment="Left" ToolTip="View Inventory" Click="btnViewInv_Click">
-            <emoji:TextBlock Text="📦" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </Button>
-        <Button x:Name="btnViewItem" Grid.Column="0" Grid.Row="1" Width="70.8333333" Height="49" FontWeight="DemiBold" FontSize="20"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="0 0 0 0"
-                HorizontalAlignment="Center" ToolTip="View Items" Click="btnViewItem_Click">
-            <emoji:TextBlock Text="👕" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="0 0 0 5" />
-        </Button>
-        <Button x:Name="btnViewPerishables" Grid.Column="0" Grid.Row="1" Width="70.8333333" Height="49" FontWeight="DemiBold" FontSize="20"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="0 0 0 0"
-                HorizontalAlignment="Right" ToolTip="View Perishables" Click="btnViewPerishables_Click">
-            <emoji:TextBlock Text="🍎" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        </Button>
+        <!-- ═══════════════════════════════════════
+             ROW 1 — Toolbar
+             Left:   View-type icon buttons (Inventory / Items / Perishables)
+             Center: Filter ComboBox + Sort ComboBox + Clear Filter
+             Right:  Result count + Search box
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="1" Grid.ColumnSpan="4"
+                BorderBrush="#CCCCCC" BorderThickness="0,0,0,1"
+                Background="#F8F8F8">
+            <DockPanel Margin="8,0" LastChildFill="False">
 
-        <Button x:Name="btnViewItemDetails" Grid.Column="0" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5" Click="btnViewItemDetails_Click">
-            View Details
-        </Button>
-        <Button x:Name="btnAddItem" Grid.Column="1" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5" Visibility="Hidden" Click="btnAddItem_Click" >
-            Add Item
-        </Button>
-        <Button x:Name="btnAddItemInvView" Grid.Column="1" Grid.Row="5"  Width="75" Height="42" FontWeight="Bold" FontSize="18"  
-                Background="#E8F4F8" BorderBrush="#4A90A4" Margin="0 0 70 0"  ToolTip="Add Item" Click="btnAddItemInvView_Click" >
-            <emoji:TextBlock Text="👕" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
-        </Button>
-        <Button x:Name="btnAddPerishableInvView" Grid.Column="1" Grid.Row="5" Width="75" Height="42" FontWeight="Bold" FontSize="18"  
-        Background="#E8F4F8" BorderBrush="#4A90A4" Margin="70 0 0 0"  ToolTip="Add Perishable" Click="btnAddPerishableInvView_Click">
-            <emoji:TextBlock Text="🍎" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
-        </Button>
-        <Button x:Name="btnEditItem" Grid.Column="2" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5" Click="btnEditItem_Click">
-            Edit
-        </Button>
-        <Button x:Name="btnRemoveItem" Grid.Column="3" Grid.Row="5" Width="150" Height="35" FontWeight="Bold" FontSize="18"  Background="#E8F4F8" BorderBrush="#4A90A4" Margin="5" Click="btnRemoveItem_Click">
-            Remove
-        </Button>
-        <TextBox x:Name="txtInvSearch" Grid.Column="1" Grid.Row="1" Width="200" Height="35" FontSize="16" VerticalContentAlignment="Center" 
-         Text="Search..." Margin="5"/>
-        <Label x:Name="lblInvItemResultCount" Grid.Column="0" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" 
-   FontSize="16" FontWeight="DemiBold" Content="Result Count: 0" Panel.ZIndex="1"/>
+                <!-- View-type icon buttons — left side -->
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal"
+                            VerticalAlignment="Center">
 
-        <CheckBox x:Name="chkShowInactive" Grid.Column="0" Grid.Row="0" Content="Show Inactive" 
-                  HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="16" FontWeight="DemiBold" 
-                  Foreground="White" Margin="0,0,20,0" Checked="chkShowInactive_Changed" Unchecked="chkShowInactive_Changed"/>
-        
+                    <Button x:Name="btnViewInv"
+                            Width="62" Height="46" Margin="0,0,4,0"
+                            Background="#E8F4F8" BorderBrush="#4A90A4"
+                            ToolTip="View Inventory" Click="btnViewInv_Click">
+                        <StackPanel HorizontalAlignment="Center">
+                            <emoji:TextBlock Text="📦" FontSize="22" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Inventory" FontSize="9" HorizontalAlignment="Center" Foreground="#333"/>
+                        </StackPanel>
+                    </Button>
 
-        <Label x:Name="lblInvItemName" Grid.Column="0" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" 
-           FontSize="24" FontWeight="DemiBold" Content="Name"/>
-        <Label x:Name="lblInvItemCount" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" 
-           FontSize="24" FontWeight="DemiBold" Content="Items Count"/>
-        <Label x:Name="lblInvItemStoredAt" Grid.Column="2" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" 
-           FontSize="24" FontWeight="DemiBold" Content="Stored At"/>
-        <Label x:Name="lblInvWeight" Grid.Column="3" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" 
-           FontSize="24" FontWeight="DemiBold" Content="Weight" />
-        <!-- <DataGrid x:Name="datItemsView" Grid.Row="3" IsReadOnly="True" Margin="5" Grid.ColumnSpan="4"/> -->
-        <!-- Link for code i found on stackoverflow https://stackoverflow.com/questions/2575718/how-to-add-items-rows-to-a-listview-wpf-and-vb-net -->
+                    <Button x:Name="btnViewItem"
+                            Width="62" Height="46" Margin="0,0,4,0"
+                            Background="#E8F4F8" BorderBrush="#4A90A4"
+                            ToolTip="View Items" Click="btnViewItem_Click">
+                        <StackPanel HorizontalAlignment="Center">
+                            <emoji:TextBlock Text="👕" FontSize="22" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Items" FontSize="9" HorizontalAlignment="Center" Foreground="#333"/>
+                        </StackPanel>
+                    </Button>
 
-        <!-- Start Sort Stuff -->
-        <ComboBox x:Name="cbxInvSort" Grid.Column="2" Grid.Row="1" Width="100" Height="40" FontWeight="DemiBold"  Background="#E8F4F8" BorderBrush="#4A90A4" IsReadOnly="True" Margin="80 0 0 0" FlowDirection="RightToLeft" Padding="10 0 0 0"
-          Text="Sort" FontSize="24" IsEditable="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" SelectionChanged="cbxInvSort_SelectionChanged">
-            <ComboBoxItem Content="Alphabetical" FontSize="16" HorizontalAlignment="Center"/>
-            <ComboBoxItem Content="Item Type" FontSize="16" HorizontalAlignment="Center"/>
-            <ComboBoxItem Content="Date Obtained" FontSize="16" HorizontalAlignment="Center"/>
-            <ComboBoxItem Content="Expiration Date" FontSize="16" HorizontalAlignment="Center"/>
-            <ComboBoxItem Content="Weight" FontSize="16" HorizontalAlignment="Center"/>
-            <ComboBoxItem Content="Quantity" FontSize="16" HorizontalAlignment="Center"/>
-        </ComboBox>
-        <!-- End Sort Stuff -->
+                    <Button x:Name="btnViewPerishables"
+                            Width="62" Height="46" Margin="0,0,12,0"
+                            Background="#E8F4F8" BorderBrush="#4A90A4"
+                            ToolTip="View Perishables" Click="btnViewPerishables_Click">
+                        <StackPanel HorizontalAlignment="Center">
+                            <emoji:TextBlock Text="🍎" FontSize="22" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Perishables" FontSize="9" HorizontalAlignment="Center" Foreground="#333"/>
+                        </StackPanel>
+                    </Button>
 
-        <!--Start Filter Stuff -->
-        <ComboBox x:Name="cbxInvFilter" Grid.Column="3" Grid.Row="1" Width="100" Height="40" FontWeight="DemiBold"  Background="#E8F4F8" BorderBrush="#4A90A4" IsReadOnly="True" Margin="0 0 40 0" FlowDirection="RightToLeft" Padding="10 0 0 0"
-          Text="Filter" FontSize="24" IsEditable="True" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"  GotFocus="cbxInvFilter_GotFocus" SelectionChanged="cbxInvFilter_SelectionChanged">
-            <ComboBoxItem Content="All" FontSize="16" HorizontalAlignment="Center"/>
-            <ComboBoxItem Content="Filter out Heavy" FontSize="16" HorizontalAlignment="Center"/>
-            <ComboBoxItem Content="Filter out Light" FontSize="16" HorizontalAlignment="Center"/>
-            <ComboBoxItem Content="Has Storage Location" FontSize="16" HorizontalAlignment="Center"/>
-            <ComboBoxItem Content="Filter out non-expired" FontSize="16" HorizontalAlignment="Center"/>
-        </ComboBox>
+                    <!-- Filter ComboBox -->
+                    <ComboBox x:Name="cbxInvFilter"
+                              Width="130" Height="32" Margin="0,0,6,0"
+                              FontSize="12" VerticalContentAlignment="Center"
+                              IsEditable="True" IsReadOnly="True"
+                              Text="Filter" GotFocus="cbxInvFilter_GotFocus"
+                              SelectionChanged="cbxInvFilter_SelectionChanged">
+                        <ComboBoxItem Content="All"                    FontSize="12" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Filter out Heavy"       FontSize="12" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Filter out Light"       FontSize="12" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Has Storage Location"   FontSize="12" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Filter out non-expired" FontSize="12" HorizontalAlignment="Center"/>
+                    </ComboBox>
 
+                    <!-- Sort ComboBox -->
+                    <ComboBox x:Name="cbxInvSort"
+                              Width="120" Height="32" Margin="0,0,6,0"
+                              FontSize="12" VerticalContentAlignment="Center"
+                              IsEditable="True" IsReadOnly="True"
+                              Text="Sort"
+                              SelectionChanged="cbxInvSort_SelectionChanged">
+                        <ComboBoxItem Content="Alphabetical"   FontSize="12" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Item Type"      FontSize="12" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Date Obtained"  FontSize="12" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Expiration Date" FontSize="12" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Weight"         FontSize="12" HorizontalAlignment="Center"/>
+                        <ComboBoxItem Content="Quantity"       FontSize="12" HorizontalAlignment="Center"/>
+                    </ComboBox>
 
-        <!-- <Expander x:Name="epdInvFilter" IsExpanded="True" Grid.Column="0" Grid.Row="1" Width="150" Height="35" FontWeight="DemiBold"  Background="#E8F4F8" BorderBrush="#4A90A4" >
-            <Expander.Header >
-                <StackPanel Orientation="Horizontal" Margin="20 -6 0 0 ">
-                    <TextBlock Text="Filter" FontSize="30" HorizontalAlignment="Center"/>
+                    <!-- Filter / Clear Filter buttons -->
+                    <Button x:Name="btnInvFilter"
+                            Width="70" Height="32" Margin="0,0,6,0"
+                            Style="{StaticResource BtnPrimary}"
+                            Content="Filter"/>
+                    <Button x:Name="btnClearInvFilter"
+                            Width="90" Height="32"
+                            Style="{StaticResource BtnWarning}"
+                            Content="Clear Filter"/>
                 </StackPanel>
-            </Expander.Header>
 
+                <!-- Result count + Search — right side -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Label x:Name="lblInvItemResultCount"
+                           Content="Result Count: 0"
+                           FontSize="12" FontWeight="Bold"
+                           VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="txtInvSearch"
+                             Width="180" Height="32"
+                             FontSize="13" VerticalContentAlignment="Center"
+                             Padding="6,0"
+                             Text="Search..."/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
 
-            <RadioButton x:Name="rdobtnInvView" Height="20" Width="150" FontSize="16" Margin="0  20 0 0" HorizontalAlignment="Left" 
-                             Content="Evil" Background="Red">
+        <!-- ═══════════════════════════════════════
+             ROW 2 — Column Headers
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="2" Grid.ColumnSpan="4"
+                Background="#4A90A4"
+                BorderBrush="#3A7A8A" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Label x:Name="lblInvItemName"    Grid.Column="0" Content="Name"        FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Label x:Name="lblInvItemCount"   Grid.Column="1" Content="Items Count" FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Label x:Name="lblInvItemStoredAt" Grid.Column="2" Content="Stored At"  FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Label x:Name="lblInvWeight"       Grid.Column="3" Content="Weight"     FontSize="12" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
 
-                </RadioButton>
-
-
-        </Expander> -->
-
-        <!-- end filter stuff -->
-
-        <ScrollViewer x:Name="srvItemScrollView" VerticalScrollBarVisibility="Auto" Grid.Row="3" Grid.ColumnSpan="4" Margin="0">
+        <!-- ═══════════════════════════════════════
+             ROW 3 — Scrollable Item List
+             ═══════════════════════════════════════ -->
+        <ScrollViewer x:Name="srvItemScrollView"
+                      Grid.Row="3" Grid.ColumnSpan="4"
+                      VerticalScrollBarVisibility="Auto" Margin="0">
             <Grid x:Name="grdItem" Margin="0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -139,63 +215,70 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                </Grid.RowDefinitions>
-                <!-- test code for what an item would look like in list
-                <Border x:Name="brdItem1" Grid.Row="0" Grid.ColumnSpan="4" BorderBrush="Red" BorderThickness="2" Margin="5 0 5 0" Padding="0" /> 
-                
-                <Border x:Name="brdItem1" Grid.Row="0" Grid.ColumnSpan="4" BorderBrush="#CCCCCC" BorderThickness="1" Margin="0" Padding="0" />
-                <TextBlock x:Name="txtItem1" Text="Item" Grid.Row="0" Grid.Column="0" FontSize="36" 
-                           HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="210" TextAlignment="Center"/>
-                -->
+                <Grid.RowDefinitions/>
             </Grid>
         </ScrollViewer>
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" Grid.ColumnSpan="4" Grid.RowSpan="5"
-        BorderThickness="1" Margin="0" Padding="0" >
 
-        </Border>
+        <!-- ═══════════════════════════════════════
+             ROW 4 — Footer Buttons
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="4" Grid.ColumnSpan="4"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
 
-        <Border Grid.Row="2" BorderBrush="#CCCCCC" Grid.ColumnSpan="4" Grid.RowSpan="5"
-                BorderThickness="1" Margin="0" Padding="0" >
+                <Button x:Name="btnViewItemDetails" Grid.Column="0"
+                        Width="150" Height="34"
+                        Style="{StaticResource BtnSuccess}"
+                        Click="btnViewItemDetails_Click">
+                    View Details
+                </Button>
 
-        </Border>
-        <Border Grid.Row="3" BorderBrush="#CCCCCC" Grid.ColumnSpan="4" Grid.RowSpan="5"
-        BorderThickness="1" Margin="0" Padding="0" >
-
-        </Border>
-        <Border Grid.Row="4" BorderBrush="#CCCCCC" Grid.ColumnSpan="4" Grid.RowSpan="5"
-BorderThickness="1" Margin="0" Padding="0" >
-
-        </Border>
-        <!-- Header Section -->
-        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10" Grid.ColumnSpan="4">
-            <TextBlock Text="View Inventory"  
-                       FontSize="22" FontWeight="Bold" 
-                       Foreground="White" HorizontalAlignment="Center"/>
-        </Border>
-
-        <!-- Main Content Area - PUT YOUR FEATURE UI HERE 
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" Grid.ColumnSpan="4" Grid.RowSpan="5"
-                BorderThickness="1" Margin="10" Padding="15" >
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel>
-                    
-                    ============================================
-                    DEVELOPERS: ADD YOUR FEATURE CONTENT HERE
-                    ============================================
-                    Examples:
-                    - Forms (Labels, TextBoxes, ComboBoxes, DatePickers)
-                    - DataGrids
-                    - Lists
-                    - Charts
-                    ============================================
-                    
-                    
-                    
-
+                <!-- Add item buttons -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal"
+                            HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button x:Name="btnAddItem"
+                            Width="100" Height="34" Margin="0,0,6,0"
+                            Style="{StaticResource BtnPrimary}"
+                            Visibility="Hidden" Click="btnAddItem_Click">
+                        Add Item
+                    </Button>
+                    <Button x:Name="btnAddItemInvView"
+                            Width="42" Height="42" Margin="0,0,4,0"
+                            Background="#E8F4F8" BorderBrush="#4A90A4"
+                            ToolTip="Add Item" Click="btnAddItemInvView_Click">
+                        <emoji:TextBlock Text="👕" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+                    <Button x:Name="btnAddPerishableInvView"
+                            Width="42" Height="42"
+                            Background="#E8F4F8" BorderBrush="#4A90A4"
+                            ToolTip="Add Perishable"
+                            Click="btnAddPerishableInvView_Click">
+                        <emoji:TextBlock Text="🍎" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
                 </StackPanel>
-            </ScrollViewer>
-        </Border> -->
+
+                <Button x:Name="btnEditItem" Grid.Column="2"
+                        Width="150" Height="34"
+                        Style="{StaticResource BtnTeal}"
+                        Click="btnEditItem_Click">
+                    Edit Item
+                </Button>
+
+                <Button x:Name="btnRemoveItem" Grid.Column="3"
+                        Width="150" Height="34"
+                        Style="{StaticResource BtnDanger}"
+                        Click="btnRemoveItem_Click">
+                    Remove Item
+                </Button>
+            </Grid>
+        </Border>
 
     </Grid>
 </Page>

@@ -1,24 +1,31 @@
 ﻿@*
-    Creator: Cameron Bredberg
-    Created: 2026-03-10
-    Summary: A list view model of all the courses
+    Creator:         Cameron Bredberg
+    Created:         03/10/2026
+    Summary:         List view for all courses. Filterable by search text,
+                     category, and organization. Sortable. Admin/Manager/
+                     ServiceProvider see the Create New Course button.
     Last Updated By: Emilia Keller
-    Last Updated: 2026-04-10
-    What Was Changed: limited length of search queries
+    Last Updated:    04/10/2026
+    What Was Changed: Limited length of search queries.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Gold standard compliance — added summary block; added
+                     ViewData["ActivePage"]; removed redundant Layout declaration;
+                     replaced raw <h1> with page-header/breadcrumb pattern;
+                     removed @section Styles inline <style> block — extracted
+                     .filter-bar to site.css (courses- prefix); replaced raw
+                     <table> with data-table pattern; replaced inline style
+                     no-results div with no-results pattern; replaced
+                     Html.ActionLink with asp-action/asp-controller tag helpers;
+                     replaced btn-outline-secondary Clear button with BtnWarning;
+                     added asp-controller to filter form and all nav links.
 *@
 
 @model IEnumerable<DataDomain.CourseVM>
-
 @{
     ViewData["Title"] = "Courses";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["ActivePage"] = "Courses";
 
-    /*
-     * read properties from the viewbags and try to cast as strings
-     * if casting fails, return null instead of an exception
-     * if return null the operator ?? turns it to an empty list
-     *  
-     */
     var searchText = ViewBag.SearchText as string;
     var courseCategory = ViewBag.CourseCategory as string;
     var organization = ViewBag.Organization as string;
@@ -28,34 +35,35 @@
     var sortOptions = ViewBag.SortOptions as List<string> ?? new List<string>();
 }
 
-<!-- style the filter bar with AI assist to match the website's theme -->
-@section Styles {
-    <style>
-        .filter-bar {
-            background: white;
-            border: 1px solid var(--crs-border);
-            border-radius: 8px;
-            padding: 14px 18px;
-            margin-bottom: 20px;
-        }
-    </style>
-}
-
-<h1>Courses</h1>
-
-<p>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item active">Courses</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-book me-2" style="color:var(--crs-primary);"></i>Courses
+        </h1>
+        <p class="page-subtitle">Browse available courses offered by service providers.</p>
+    </div>
     @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
     {
-        <a asp-action="Create">Create New Course</a>
+        <a asp-controller="Courses" asp-action="Create" class="btn btn-crs-primary">
+            <i class="bi bi-plus-circle me-1"></i> Create New Course
+        </a>
     }
-</p>
+</div>
 
 <!-- Filter Bar -->
-<div class="filter-bar">
+<div class="courses-filter-bar mb-4">
     <form asp-controller="Courses" asp-action="Index" method="get">
         <div class="row g-2 align-items-end">
             <div class="col-md-3">
-                <label class="form-label fw-semibold" style="font-size:12px;">Search</label>
+                <label class="field-label">Search</label>
                 <div class="input-group input-group-sm">
                     <span class="input-group-text"><i class="bi bi-search"></i></span>
                     <input type="text" name="searchText" value="@searchText" maxlength="200"
@@ -63,7 +71,7 @@
                 </div>
             </div>
             <div class="col-md-2">
-                <label class="form-label fw-semibold" style="font-size:12px;">Category</label>
+                <label class="field-label">Category</label>
                 <select name="courseCategory" class="form-select form-select-sm">
                     <option value="">All Categories</option>
                     @foreach (var cat in courseCategories)
@@ -75,7 +83,7 @@
                 </select>
             </div>
             <div class="col-md-2">
-                <label class="form-label fw-semibold" style="font-size:12px;">Organization</label>
+                <label class="field-label">Organization</label>
                 <select name="organization" class="form-select form-select-sm">
                     <option value="">All Organizations</option>
                     @foreach (var org in organizations)
@@ -87,7 +95,7 @@
                 </select>
             </div>
             <div class="col-md-2">
-                <label class="form-label fw-semibold" style="font-size:12px;">Sort By</label>
+                <label class="field-label">Sort By</label>
                 <select name="sortBy" class="form-select form-select-sm">
                     @foreach (var opt in sortOptions)
                     {
@@ -98,16 +106,20 @@
                 </select>
             </div>
             <div class="col-md-3 d-flex gap-2">
-                <button type="submit" class="btn btn-crs-primary btn-sm w-100">Filter</button>
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100">
+                    <i class="bi bi-funnel me-1"></i>Filter
+                </button>
                 <a asp-controller="Courses" asp-action="Index"
-                   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+                   class="btn btn-warning btn-sm w-100">
+                    <i class="bi bi-x-circle me-1"></i>Clear
+                </a>
             </div>
         </div>
     </form>
 </div>
 
 <!-- Results Summary -->
-<p style="font-size:13px; color:var(--crs-muted); margin-bottom:16px;">
+<p class="small text-muted mb-3">
     Showing <strong>@Model.Count()</strong>
     course@(Model.Count() != 1 ? "s" : "")
     @if (!string.IsNullOrWhiteSpace(searchText))
@@ -116,74 +128,62 @@
     }
 </p>
 
-<!-- add an if model.any -->
 @if (Model.Any())
 {
-    <table class="table">
-        <thead>
-            <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.CourseName)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Organization)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.CourseCategory)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.CourseCredits)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.CourseDescription)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.CourseSyllabus)
-                </th>
-
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
+    <div class="data-table">
+        <table class="table table-hover mb-0">
+            <thead>
                 <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.CourseName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Organization)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.CourseCategory)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.CourseCredits)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.CourseDescription)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.CourseSyllabus)
-                    </td>
-
-                    <td>
-                        @Html.ActionLink("Edit", "Edit", new { id = item.CourseID }) |
-                        @Html.ActionLink("Details", "Details", new { id = item.CourseID }) |
-                        @Html.ActionLink("Deactivate", "Delete", new { id = item.CourseID })
-                    </td>
+                    <th>@Html.DisplayNameFor(model => model.CourseName)</th>
+                    <th>@Html.DisplayNameFor(model => model.Organization)</th>
+                    <th>@Html.DisplayNameFor(model => model.CourseCategory)</th>
+                    <th>@Html.DisplayNameFor(model => model.CourseCredits)</th>
+                    <th>@Html.DisplayNameFor(model => model.CourseDescription)</th>
+                    <th>@Html.DisplayNameFor(model => model.CourseSyllabus)</th>
+                    <th class="text-end pe-4">Actions</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.CourseName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Organization)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CourseCategory)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CourseCredits)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CourseDescription)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CourseSyllabus)</td>
+                        <td class="text-end pe-4">
+                            <a asp-controller="Courses" asp-action="Edit"
+                               asp-route-id="@item.CourseID"
+                               class="btn btn-sm btn-crs-primary me-1">
+                                <i class="bi bi-pencil me-1"></i>Edit
+                            </a>
+                            <a asp-controller="Courses" asp-action="Details"
+                               asp-route-id="@item.CourseID"
+                               class="btn btn-sm btn-light border me-1">
+                                <i class="bi bi-eye me-1"></i>Details
+                            </a>
+                            <a asp-controller="Courses" asp-action="Delete"
+                               asp-route-id="@item.CourseID"
+                               class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-slash-circle me-1"></i>Deactivate
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 }
 else
 {
-    <!-- display a no results message -->
-    <div style="text-align:center; padding:60px 20px; color:var(--crs-muted);">
-        <i class="bi bi-book" style="font-size:40px; color:#CBD5E0; display:block; margin-bottom:10px;"></i>
-        <p class="fw-semibold mb-1">No courses found.</p>
-        <p style="font-size:13px;">Try adjusting your filters or search terms.</p>
+    <div class="no-results">
+        <i class="bi bi-book no-results-icon"></i>
+        <p class="no-results-text">No courses found.</p>
+        <p class="small text-muted">Try adjusting your filters or search terms.</p>
+        <a asp-controller="Courses" asp-action="Index" class="btn btn-warning mt-2">
+            Clear Filters
+        </a>
     </div>
-
 }

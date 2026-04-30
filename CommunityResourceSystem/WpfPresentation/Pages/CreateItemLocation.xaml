@@ -2,123 +2,150 @@
 /// <summary>
 /// Creator: Hunter Jordan
 /// Created: 2026-01-29
-/// Summary: Create and Edit page for 
-/// Item Storage Locations
-/// Last Updated By: Hunter Jordan
-/// Last Updated: 2026-01-29
-/// What Was Changed: Initial Creation
+/// Summary: Create and Edit page for Item Storage Locations.
+/// Last Updated By: Edward McKeown
+/// Last Updated: 04/15/2026
+/// What Was Changed: Replaced Label elements with TextBlock FontWeight=SemiBold.
+///                   Moved Save, Cancel, and Deactivate buttons out of inner ScrollViewer
+///                   grid into a proper footer row (Row 2, Height=50) outside the
+///                   ScrollViewer. Replaced nested StackPanel+Grid wrapper with a clean
+///                   two-column form card. Normalized all inputs to Height=28 with
+///                   consistent Padding. Removed Width=300 fixed widths — fields now
+///                   stretch to fill their columns. All x:Name and Click handlers
+///                   unchanged.
 /// </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.CreateItemLocation"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation"
-      mc:Ignorable="d" 
+      mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
       Title="Create Item Storage Location"
       Background="White" Loaded="Page_Loaded">
 
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition />
-            <!-- Content Area -->
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="Create an Item Storage Location" 
-                   FontSize="20" FontWeight="Bold" 
-                   Foreground="White"/>
+            <TextBlock Text="Create an Item Storage Location"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-            BorderThickness="1" Margin="10" Padding="15">
+        <!-- Form Card -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="20,16">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition />
-                            <ColumnDefinition Width="320"/>
-                            <ColumnDefinition />
-                            <ColumnDefinition Width="320"/>
-                            <ColumnDefinition />
-                        </Grid.ColumnDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="25"/>
-                            <RowDefinition Height="27"/>
-                            <RowDefinition Height="35"/>
-                            <RowDefinition Height="27"/>
-                            <RowDefinition Height="35"/>
-                            <RowDefinition Height="50"/>
-                            <RowDefinition Height="35"/>
-                            <RowDefinition Height="50"/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
+                    <!-- Item Storage Location Type -->
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="Item Storage Location Type:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <ComboBox x:Name="cmbItemType" Grid.Row="1" Grid.Column="0"
+                              Height="28" VerticalContentAlignment="Center"
+                              DisplayMemberPath="ItemLocationTypeID"
+                              Margin="0,0,0,14"/>
 
-                        <!--Item Location Type-->
-                        <Label x:Name="lblItemType" Grid.Row="1" Grid.Column="1" Content="Item Storage Location Type"
-                                Margin="5 0" FontWeight="Bold"/>
-                        <ComboBox x:Name="cmbItemType" Grid.Row="2" Grid.Column="1" Width="300" Height="25"
-                                VerticalContentAlignment="Center" HorizontalAlignment="Left" Margin="10 0" DisplayMemberPath="ItemLocationTypeID"/>
+                    <!-- Status -->
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               Text="Status:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <ComboBox x:Name="cmbStatus" Grid.Row="3" Grid.Column="0"
+                              Height="28" VerticalContentAlignment="Center"
+                              SelectedIndex="0"
+                              Margin="0,0,0,14">
+                        <ComboBoxItem Content="Empty"/>
+                        <ComboBoxItem Content="Full"/>
+                    </ComboBox>
 
-                        <!--Status-->
-                        <Label x:Name="lblStatus" Grid.Row="3" Grid.Column="1" Content="Status"
-                                Margin="5 0" FontWeight="Bold"/>
-                        <ComboBox x:Name="cmbStatus" Grid.Row="4" Grid.Column="1" Width="300" Height="25" SelectedIndex="0"
-                                VerticalContentAlignment="Center" HorizontalAlignment="Left" Margin="10 0">
-                            <ComboBoxItem Content="Empty"/>
-                            <ComboBoxItem Content="Full"/>
-                        </ComboBox>
+                    <!-- Storage Volume -->
+                    <TextBlock Grid.Row="0" Grid.Column="2"
+                               Text="Storage Volume:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtSize" Grid.Row="1" Grid.Column="2"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             PreviewKeyDown="BlockSpaceAndPaste"
+                             PreviewTextInput="NumbersOnly"
+                             PreviewMouseRightButtonDown="BlockRightClick"
+                             Margin="0,0,0,14"/>
 
-                        <!--Size-->
-                        <Label x:Name="lblSize" Grid.Row="1" Grid.Column="3" Content="Storage Volume"
-                                Margin="5 0" FontWeight="Bold"/>
-                        <TextBox x:Name="txtSize" Grid.Row="2" Grid.Column="3" Width="300" Height="25" PreviewKeyDown="BlockSpaceAndPaste" PreviewTextInput="NumbersOnly"
-                                VerticalContentAlignment="Center" HorizontalAlignment="Left" Margin="10 0" PreviewMouseRightButtonDown="BlockRightClick"/>
+                    <!-- Max Weight -->
+                    <TextBlock Grid.Row="2" Grid.Column="2"
+                               Text="Max Weight:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtMaxWeight" Grid.Row="3" Grid.Column="2"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             PreviewKeyDown="BlockSpaceAndPaste"
+                             PreviewTextInput="NumbersOnly"
+                             PreviewMouseRightButtonDown="BlockRightClick"
+                             Margin="0,0,0,14"/>
 
-                        <!--Max Weight-->
-                        <Label x:Name="lblMaxWeight" Grid.Row="3" Grid.Column="3" Content="Max Weight"
-                                Margin="5 0" FontWeight="Bold"/>
-                        <TextBox x:Name="txtMaxWeight" Grid.Row="4" Grid.Column="3" Width="300" Height="25" PreviewKeyDown="BlockSpaceAndPaste" PreviewTextInput="NumbersOnly"
-                                VerticalContentAlignment="Center" HorizontalAlignment="Left" Margin="10 0" PreviewMouseRightButtonDown="BlockRightClick"/>
-
-                        <!--Currently Storing-->
-                        <Label x:Name="lblStoring" Grid.Row="5" Grid.Column="3" Content="Currently Storing"
-                                Margin="5 0" FontWeight="Bold" VerticalAlignment="Center"/>
-                        <TextBox x:Name="txtStoring" Grid.Row="6" Grid.Column="3" Width="300" Height="25" Margin="10 0" IsEnabled="False" Text="N/A"
-                                VerticalContentAlignment="Center" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-
-                        <!--Save and Cancel Buttons-->
-                        <Grid Grid.Row="7" Grid.Column="1">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition/>
-                                <ColumnDefinition/>
-                            </Grid.ColumnDefinitions>
-                            <Button x:Name="btnSave" Grid.Row="0" Grid.Column="0" Content="Save" Height="25" Width="75" 
-                                    Margin="10 0" Click="btnSave_Click"/>
-                            <Button x:Name="btnCancel" Grid.Row="0" Grid.Column="1" Content="Cancel" Height="25" Width="75"
-                                    Margin="10 0" Click="btnCancel_Click"/>
-                        </Grid>
-                        <!--Delete Button-->
-                        <Grid Grid.Row="7" Grid.Column="3">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition/>
-                                <ColumnDefinition/>
-                            </Grid.ColumnDefinitions>
-                            <Button x:Name="btnDelete" Grid.Row="0" Grid.Column="0" Content="Deactivate" Height="25" Width="75"
-                                    Margin="10 0" Click="btnDelete_Click"/>
-                        </Grid>
-                    </Grid>
-                </StackPanel>
+                    <!-- Currently Storing -->
+                    <Label x:Name="lblStoring"
+                           Grid.Row="4" Grid.Column="2"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtStoring" Grid.Row="4" Grid.Column="2"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             IsEnabled="False" Text="N/A"/>
+                </Grid>
             </ScrollViewer>
         </Border>
 
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <Grid Margin="10,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" x:Name="btnDelete"
+                        Content="Deactivate" Width="100" Height="32"
+                        Style="{StaticResource BtnDanger}"
+                        Click="btnDelete_Click"/>
+                <Button Grid.Column="2" x:Name="btnSave"
+                        Content="Save" Width="100" Height="32"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        Click="btnSave_Click"/>
+                <Button Grid.Column="3" x:Name="btnCancel"
+                        Content="Cancel" Width="90" Height="32"
+                        Style="{StaticResource BtnMuted}"
+                        Click="btnCancel_Click"/>
+            </Grid>
+        </Border>
     </Grid>
 </Page>

@@ -64,7 +64,7 @@ BEGIN
             [BeginDisplayAt],
             [EndDisplayAt],
             [ImportantDateTime],
-            [Addressees]
+            [GroupsName]
     FROM    [dbo].[Announcement]
     ORDER BY [BeginDisplayAt] DESC;
 END

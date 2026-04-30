@@ -25,14 +25,14 @@ namespace DataAccessLayer
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        public int InsertSubscription(string userID, string groupName)
+        public int InsertSubscription(string userID, string groupsName)
         {
             int rows = 0;
             var conn = DBConnection.GetConnection();
             var cmd = new SqlCommand("sp_insert_announcement_subscription", conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@UserID", userID);
-            cmd.Parameters.AddWithValue("@GroupName", groupName);
+            cmd.Parameters.AddWithValue("@GroupsName", groupsName);
             try
             {
                 conn.Open();
@@ -57,14 +57,14 @@ namespace DataAccessLayer
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        public int DeactivateSubscription(string userID, string groupName)
+        public int DeactivateSubscription(string userID, string groupsName)
         {
             int rows = 0;
             var conn = DBConnection.GetConnection();
             var cmd = new SqlCommand("sp_deactivate_announcement_subscription", conn);
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
             cmd.Parameters.AddWithValue("@UserID", userID);
-            cmd.Parameters.AddWithValue("@GroupName", groupName);
+            cmd.Parameters.AddWithValue("@GroupsName", groupsName);
             try
             {
                 conn.Open();
@@ -106,7 +106,7 @@ namespace DataAccessLayer
                         {
                             SubscriptionID = reader.GetInt32(reader.GetOrdinal("SubscriptionID")),
                             UserID = reader.GetString(reader.GetOrdinal("UserID")),
-                            GroupName = reader.GetString(reader.GetOrdinal("GroupName")),
+                            GroupsName = reader.GetString(reader.GetOrdinal("GroupsName")),
                             SubscribedAt = reader.GetDateTime(reader.GetOrdinal("SubscribedAt")),
                             Active = reader.GetBoolean(reader.GetOrdinal("Active"))
                         });
@@ -125,7 +125,7 @@ namespace DataAccessLayer
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/20/2026
-        /// Summary: Retrieves all distinct GroupName values from Announcement.
+        /// Summary: Retrieves all distinct GroupsName values from Announcement.
         /// Last Updated By: Edward McKeown
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.

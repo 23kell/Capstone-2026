@@ -1,141 +1,218 @@
-﻿@* 
-/// <summary>
-/// Creator: Hunter Jordan
-/// Created: 2026-03-31
-/// Summary: Details view for a single PerishableLocation
-/// Last Updated By: Camren Munn
-/// Last Updated: 2026-04-24
-/// What Was Changed: Updated model to PerishableLocationVM, added temp log display and log temperature form
-/// </summary>
+﻿@*
+    Creator: Hunter Jordan
+    Created: 03/31/2026
+    Summary: Details view for a single PerishableLocation. Shows location-level
+             metadata (type, capacity, weight, full/active status) plus stored-item
+             details (item type, expiration, count) when present, the temperature
+             log history, and a Log Temperature mini-form for staff users.
+    Last Updated By: Camren Munn
+    Last Updated:    04/24/2026
+    What Was Changed: Updated model to PerishableLocationVM, added temp log display
+                      and log temperature form.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Full gold-standard rewrite for May 1st industry presentation:
+                      converted summary block from C# triple-slash format to plain
+                      Razor comment style; replaced raw <h1>Details</h1> / <h4>
+                      Perishable Location</h4> scaffold with standard page-header /
+                      breadcrumb / page-title pattern; replaced Bootstrap 4
+                      <dl class="row"> + <dt><dd> pattern with detail-section /
+                      detail-section-header / detail-section-body cards using
+                      <p class="field-label"> + <p class="field-value"> per gold
+                      standard; replaced @Html.DisplayFor with direct @Model.Property
+                      expressions; wrapped Temperature Log section in detail-section
+                      card with Bootstrap list-group rendering; wrapped Log
+                      Temperature form in detail-section card with mb-3 / field-label
+                      / form-control pattern (replacing form-group + inline
+                      style="width:200px"); replaced btn-primary with btn-crs-primary
+                      on Log Temperature submit; replaced btn-secondary on Edit with
+                      btn-crs-primary (Edit is a primary action per gold-standard
+                      detail-view convention); added asp-controller=
+                      "PerishableLocation" on all navigation anchors; converted
+                      ExpirationDate display to gold-standard nullable pattern
+                      (Model.ExpirationDate?.ToString("MM/dd/yyyy")). DEVIATION:
+                      retained TempData success/error alert blocks despite the
+                      gold-standard rule that strips them from feature views —
+                      these are load-bearing for the LogTemperature post-redirect-
+                      get cycle and removing them would silently eliminate the only
+                      user feedback channel for that mini-form action.
 *@
+
 @model DataDomain.PerishableLocationVM
+
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Storage Location Details";
     ViewData["ActivePage"] = "Perishable Storage Location";
+    var canManage = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider");
 }
 
-<h1>Details</h1>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="PerishableLocation" asp-action="Index">Perishable Storage Locations</a>
+                </li>
+                <li class="breadcrumb-item active">Details</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-archive me-2" style="color:var(--crs-primary)"></i>Storage Location #@Model.PerishableLocationID
+        </h1>
+        <p class="page-subtitle">@Model.PerishableLocationTypeID storage location detail.</p>
+    </div>
+    <div class="d-flex gap-2">
+        @if (canManage)
+        {
+            <a asp-controller="PerishableLocation" asp-action="Edit"
+               asp-route-id="@Model.PerishableLocationID"
+               class="btn btn-crs-primary btn-sm">
+                <i class="bi bi-pencil me-1"></i> Edit
+            </a>
+        }
+        <a asp-controller="PerishableLocation" asp-action="Index"
+           class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back to List
+        </a>
+    </div>
+</div>
 
 @if (TempData["ErrorMessage"] != null)
 {
-    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
 }
 @if (TempData["SuccessMessage"] != null)
 {
-    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
-}
-
-<div>
-    <h4>Perishable Location</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            Perishable Location ID
-
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.PerishableLocationID)
-        </dd>
-        <dt class="col-sm-2">
-            Perishable Location Type ID
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.PerishableLocationTypeID)
-        </dd>
-        <dt class="col-sm-2">
-            Is Full
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.IsFull)
-        </dd>
-        <dt class="col-sm-2">
-            Max Weight
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaxWeight)
-        </dd>
-        <dt class="col-sm-2">
-            Storage Size
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.StorageSize)
-        </dd>
-        <dt class="col-sm-2">
-            Current Weight
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CurrentWeight)
-        </dd>
-        <dt class="col-sm-2">
-            Storage Available
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.StorageAvailable)
-        </dd>
-        <dt class="col-sm-2">
-            Perishable item Type ID
-        </dt>
-        <dd class="col-sm-10">
-            @(Model.PerishableItemTypeID ?? "None")
-        </dd>
-        <dt class="col-sm-2">
-            Expiration Date
-        </dt>
-        <dd class="col-sm-10">
-            @(Model.ExpirationDate.HasValue? Model.ExpirationDate.Value.ToShortDateString() : "None")
-        </dd>
-        <dt class="col-sm-2">
-            Active
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Active)
-        </dd>
-    </dl>
-</div>
-
-<hr />
-
-<!-- Temperature Log Section - Creator: Camren Munn, Created: 2026-04-24 -->
-<div>
-    <h4>Temperature Log</h4>
-    @if (Model.TempLog != null && Model.TempLog.Count > 0)
-    {
-        <ul>
-            @foreach (var temp in Model.TempLog)
-            {
-                <li>@temp °F</li>
-            }
-        </ul>
-    }
-    else
-    {
-        <p>No temperature logs recorded.</p>
-    }
-</div>
-
-<!-- Log Temperature Form - Creator: Camren Munn, Created: 2026-04-24 -->
-@if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
-{
-    <div>
-        <h4>Log Temperature</h4>
-        <form asp-action="LogTemperature" asp-route-id="@Model.PerishableLocationID" method="post">
-            @Html.AntiForgeryToken()
-            <div class="form-group">
-                <label for="temperature">Temperature (°F)</label>
-                <input type="number" step="0.01" class="form-control" id="temperature"
-                       name="temperature" style="width: 200px;" required />
-            </div>
-            <br />
-            <button type="submit" class="btn btn-primary">Log Temperature</button>
-        </form>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 }
 
-<br />
-<div>
-    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
-    {
-        <a asp-action="Edit" asp-route-id="@Model.PerishableLocationID" class="btn btn-secondary">Edit</a>
-    }
-    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+<div class="row g-3">
+    <div class="col-lg-7">
+
+        <!-- Location Information -->
+        <div class="detail-section mb-3">
+            <div class="detail-section-header">
+                <i class="bi bi-info-circle me-1"></i> Location Information
+            </div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="field-label">Perishable Location ID</p>
+                        <p class="field-value">@Model.PerishableLocationID</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Storage Type</p>
+                        <p class="field-value">@Model.PerishableLocationTypeID</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Max Weight</p>
+                        <p class="field-value">@Model.MaxWeight</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Storage Size</p>
+                        <p class="field-value">@Model.StorageSize</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Current Weight</p>
+                        <p class="field-value">@Model.CurrentWeight</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Storage Available</p>
+                        <p class="field-value">@Model.StorageAvailable</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Is Full</p>
+                        <p class="field-value">@(Model.IsFull ? "Yes" : "No")</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Active</p>
+                        <p class="field-value mb-0">@(Model.Active ? "Yes" : "No")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stored Item -->
+        <div class="detail-section mb-3">
+            <div class="detail-section-header">
+                <i class="bi bi-box-seam me-1"></i> Stored Item
+            </div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="field-label">Perishable Item Type</p>
+                        <p class="field-value mb-0">@(Model.PerishableItemTypeID ?? "None")</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Expiration Date</p>
+                        <p class="field-value mb-0">
+                            @(Model.ExpirationDate?.ToString("MM/dd/yyyy") ?? "None")
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Temperature Log -->
+        <div class="detail-section mb-3">
+            <div class="detail-section-header">
+                <i class="bi bi-thermometer-half me-1"></i> Temperature Log
+            </div>
+            <div class="detail-section-body">
+                @if (Model.TempLog != null && Model.TempLog.Count > 0)
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var temp in Model.TempLog)
+                        {
+                            <li class="list-group-item px-0">@temp °F</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="field-value mb-0 text-muted fst-italic">No temperature logs recorded.</p>
+                }
+            </div>
+        </div>
+
+        <!-- Log Temperature Form -->
+        @if (canManage)
+        {
+            <div class="detail-section mb-3">
+                <div class="detail-section-header">
+                    <i class="bi bi-plus-circle me-1"></i> Log Temperature
+                </div>
+                <div class="detail-section-body">
+                    <form asp-action="LogTemperature"
+                          asp-controller="PerishableLocation"
+                          asp-route-id="@Model.PerishableLocationID"
+                          method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="row align-items-end">
+                            <div class="col-sm-6 mb-3">
+                                <label for="temperature" class="field-label">Temperature (°F)</label>
+                                <input type="number" step="0.01" class="form-control"
+                                       id="temperature" name="temperature" required />
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <button type="submit" class="btn btn-crs-primary">
+                                    <i class="bi bi-thermometer me-1"></i> Log Temperature
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        }
+
+    </div>
 </div>

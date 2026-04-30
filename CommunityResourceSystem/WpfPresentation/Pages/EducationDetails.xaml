@@ -1,94 +1,279 @@
 ﻿<!--
-    <Summary>
-    Creator: Cameron Bredberg
-    Created: 2026-03-19
-    Summary: A page to display a the details of a chosen course
-    Last Updated By: Cameron Bredberg
-    Last Updated: 2026-03-19
-    What Was Changed: initial creation
-    </Summary>
+     <summary>
+     Creator: Cameron Bredberg
+     Created: 03/19/2026
+     Summary: A page to display the details of a chosen course. Shows
+              the course name, ID, category, credits, organization,
+              description, and syllabus. A View Course Sections button
+              loads available sections into a DataGrid below the form.
+              A Back to List button returns to the EducationList page.
+     Last Updated By: Cameron Bredberg
+     Last Updated:    03/19/2026
+     What Was Changed: Initial Creation
+     Last Updated By: Edward McKeown
+     Last Updated:    04/27/2026
+     What Was Changed: Applied gold-standard layout pass — added
+                       MaxHeight="485" MaxWidth="850" and corrected
+                       d:DesignHeight/Width to 485/850; added
+                       Background="White" on Page; restructured the
+                       2-row Grid (Header 50 / Content *) into the
+                       standard 3-row layout (Header 50 / Content * /
+                       Footer 50); standardized content Border
+                       (BorderBrush=#CCCCCC BorderThickness=1
+                       Margin=10,8,10,0 Padding=15) replacing
+                       Margin=10; replaced all FontWeight="DemiBold"
+                       with FontWeight="Bold" (DemiBold is invalid in
+                       WPF and was being silently ignored throughout);
+                       moved btnViewSections and btnBack out of the
+                       ScrollViewer StackPanel into the standard footer
+                       Border (Background=#F8F8F8
+                       BorderBrush=#CCCCCC BorderThickness=0,1,0,0)
+                       with right-aligned StackPanel at Height=32;
+                       applied BtnPrimary to btnViewSections and
+                       BtnNeutral to btnBack per the CRS button
+                       legend; replaced hardcoded inner Grid
+                       Height=100/Height=30 with auto-sized rows that
+                       fit naturally within the 485 viewport; added
+                       gold-standard DataGrid styling to grdSectionData
+                       (AlternatingRowBackground=#F7FBFD, teal
+                       ColumnHeaderStyle, GridLinesVisibility=Horizontal,
+                       HorizontalGridLinesBrush=#EEEEEE,
+                       BorderBrush=#CCCCCC, RowHeaderWidth=0); replaced
+                       txtNoData TextBlock with a proper no-results
+                       Border using the standard amber warning palette
+                       (#FFF3CD background, #FFEEBA border, #856404
+                       text) so the empty state is visible and
+                       on-brand; converted all non-empty Label
+                       elements to TextBlock for typographic
+                       consistency with the rest of the gold-standard
+                       pages; preserved all x:Name values and Click
+                       handlers (btnViewSections_Click, btnBack_Click);
+                       fixed summary block format from
+                       <Summary>...</Summary> to standard summary tags
+                       and added Edward as updater.
+     </summary>
 -->
-
-    <Page x:Class="WpfPresentation.Pages.EducationDetails"
+<Page x:Class="WpfPresentation.Pages.EducationDetails"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="EducationDetails">
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="EducationDetails"
+      Background="White">
 
     <Grid>
         <Grid.RowDefinitions>
             <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition />
-            <!-- Content Area -->
+            <!-- Content -->
+            <RowDefinition Height="*"/>
+            <!-- Footer -->
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- ═══════════════════════════════════════
+             ROW 0 — Header
+             ═══════════════════════════════════════ -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="View Course Details" 
-                       FontSize="20" FontWeight="Bold" 
+            <TextBlock Text="View Course Details"
+                       FontSize="20" FontWeight="Bold"
                        Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-                BorderThickness="1" Margin="10" Padding="15">
+        <!-- ═══════════════════════════════════════
+             ROW 1 — Content
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
 
+                    <!-- ── Course title ── -->
+                    <TextBlock x:Name="lblCourseName"
+                               FontWeight="Bold" FontSize="20"
+                               Foreground="#2C3E50"
+                               Margin="0,0,0,4"/>
 
-                    <Label x:Name="lblCourseName" FontWeight="DemiBold" FontSize="20"/>
-                    <TextBox x:Name="txtCourseID" FontSize="14" IsEnabled="False"/>
-                    <Grid Height="100">
+                    <TextBlock Text="Course ID"
+                               FontWeight="Bold" FontSize="12"
+                               Foreground="#4A90A4"
+                               Margin="0,4,0,2"/>
+                    <TextBox x:Name="txtCourseID"
+                             FontSize="14"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             IsEnabled="False"
+                             Margin="0,0,0,8"/>
+
+                    <!-- ── Category / Credits row ── -->
+                    <Grid Margin="0,0,0,8">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition />
-                            <ColumnDefinition />
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
-                            <RowDefinition />
-                            <RowDefinition />
-                            <RowDefinition />
-                            <RowDefinition />
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <Label x:Name="lblCategory" FontWeight="DemiBold" Grid.Row="0" Grid.Column="0" Content="Category"/>
-                        <TextBox x:Name="txtCategory" FontWeight="DemiBold" IsEnabled="False" Grid.Row="1" Margin="0 0 10 0"/>
 
-                        <Label x:Name="lblCredits" Grid.Row="0" Grid.Column="1" Content="Credits" FontWeight="DemiBold"/>
-                        <TextBox x:Name="txtCredits" Grid.Row="1" Grid.Column="1" IsEnabled="False" Margin="10 0 0 0"/>
+                        <TextBlock x:Name="lblCategory"
+                                   Grid.Row="0" Grid.Column="0"
+                                   Text="Category"
+                                   FontWeight="Bold" FontSize="12"
+                                   Foreground="#4A90A4"
+                                   Margin="0,0,0,2"/>
+                        <TextBox x:Name="txtCategory"
+                                 Grid.Row="1" Grid.Column="0"
+                                 Height="28" Padding="6,0"
+                                 VerticalContentAlignment="Center"
+                                 IsEnabled="False"/>
 
-                        <Label x:Name="lblOrganization" FontWeight="DemiBold" Content="Course Organization" Grid.Row="2" Grid.ColumnSpan="2"/>
-                        <TextBox x:Name="txtOrganization" IsEnabled="False" Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="2"/>
-                    
+                        <TextBlock x:Name="lblCredits"
+                                   Grid.Row="0" Grid.Column="2"
+                                   Text="Credits"
+                                   FontWeight="Bold" FontSize="12"
+                                   Foreground="#4A90A4"
+                                   Margin="0,0,0,2"/>
+                        <TextBox x:Name="txtCredits"
+                                 Grid.Row="1" Grid.Column="2"
+                                 Height="28" Padding="6,0"
+                                 VerticalContentAlignment="Center"
+                                 IsEnabled="False"/>
                     </Grid>
 
-                    <Label x:Name="lblDescription" Content="Course Description" FontWeight="DemiBold"/>
-                    <TextBox x:Name="txtDescription" IsEnabled="False" />
+                    <!-- ── Organization ── -->
+                    <TextBlock x:Name="lblOrganization"
+                               Text="Course Organization"
+                               FontWeight="Bold" FontSize="12"
+                               Foreground="#4A90A4"
+                               Margin="0,0,0,2"/>
+                    <TextBox x:Name="txtOrganization"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             IsEnabled="False"
+                             Margin="0,0,0,8"/>
 
-                    <Label x:Name="lblSyllabus" Content="Course Syllabus" FontWeight="DemiBold"/>
-                    <TextBox x:Name="txtSyllabus" IsEnabled="False" />
-                    
-                    
-                    <Grid Height="30">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition />
-                            <ColumnDefinition />
-                            <ColumnDefinition />
-                        </Grid.ColumnDefinitions>
-                        <Button x:Name="btnViewSections" Grid.Column="0" Content="View Course Sections" Click="btnViewSections_Click"/>
-                        <Button x:Name="btnBack" Grid.Column="2" Content="Back to List" Click="btnBack_Click"/>
-                    </Grid>
-                    <Grid>
-                        <DataGrid x:Name="grdSectionData" Margin="10" IsReadOnly="True" >
-                        </DataGrid>
-                        <TextBlock x:Name="txtNoData" Visibility="Hidden"/>
-                    </Grid>
+                    <!-- ── Description ── -->
+                    <TextBlock x:Name="lblDescription"
+                               Text="Course Description"
+                               FontWeight="Bold" FontSize="12"
+                               Foreground="#4A90A4"
+                               Margin="0,0,0,2"/>
+                    <TextBox x:Name="txtDescription"
+                             IsEnabled="False"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             MinHeight="60" MaxHeight="80"
+                             Padding="6,4"
+                             Margin="0,0,0,8"/>
+
+                    <!-- ── Syllabus ── -->
+                    <TextBlock x:Name="lblSyllabus"
+                               Text="Course Syllabus"
+                               FontWeight="Bold" FontSize="12"
+                               Foreground="#4A90A4"
+                               Margin="0,0,0,2"/>
+                    <TextBox x:Name="txtSyllabus"
+                             IsEnabled="False"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             MinHeight="60" MaxHeight="80"
+                             Padding="6,4"
+                             Margin="0,0,0,12"/>
+
+                    <!-- ── Sections section heading ── -->
+                    <Border BorderBrush="#4A90A4" BorderThickness="3,0,0,0"
+                            Padding="10,6" Margin="0,0,0,8"
+                            Background="#F7FBFD">
+                        <TextBlock Text="Course Sections"
+                                   FontSize="13" FontWeight="Bold"
+                                   Foreground="#2C3E50"/>
+                    </Border>
+
+                    <!-- ── Sections DataGrid ── -->
+                    <DataGrid x:Name="grdSectionData"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              CanUserResizeRows="False"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#EEEEEE"
+                              AlternatingRowBackground="#F7FBFD"
+                              BorderBrush="#CCCCCC" BorderThickness="1"
+                              RowHeaderWidth="0"
+                              MaxHeight="160">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background"      Value="#4A90A4"/>
+                                <Setter Property="Foreground"      Value="White"/>
+                                <Setter Property="FontWeight"      Value="SemiBold"/>
+                                <Setter Property="FontSize"        Value="12"/>
+                                <Setter Property="Padding"         Value="8,5"/>
+                                <Setter Property="BorderBrush"     Value="#3A7A8A"/>
+                                <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                    </DataGrid>
+
+                    <!-- ── No-sections banner ── -->
+                    <Border x:Name="txtNoData"
+                            Background="#FFF3CD"
+                            BorderBrush="#FFEEBA"
+                            BorderThickness="1.5"
+                            CornerRadius="5"
+                            Padding="20"
+                            Margin="20,12,20,0"
+                            HorizontalAlignment="Center"
+                            Visibility="Collapsed">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="📚 No Sections Found"
+                                       FontSize="16" FontWeight="Bold"
+                                       Foreground="#856404"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock Text="No sections have been scheduled for this course yet."
+                                       FontSize="12" Foreground="#856404"
+                                       HorizontalAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
                 </StackPanel>
             </ScrollViewer>
+        </Border>
+
+        <!-- ═══════════════════════════════════════
+             ROW 2 — Footer
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnViewSections"
+                        Content="View Course Sections"
+                        MinWidth="150" Height="32" Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        FontWeight="Bold"
+                        Click="btnViewSections_Click"/>
+                <Button x:Name="btnBack"
+                        Content="Back to List"
+                        MinWidth="100" Height="32"
+                        Style="{StaticResource BtnNeutral}"
+                        FontWeight="Bold"
+                        Click="btnBack_Click"/>
+            </StackPanel>
         </Border>
 
     </Grid>

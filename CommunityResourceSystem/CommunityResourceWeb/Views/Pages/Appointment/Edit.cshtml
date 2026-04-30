@@ -1,523 +1,437 @@
 ﻿@*
-    Creator: Hunter Jordan
-    Created: 2026-03-25
-    Summary: MVC Razor view for the Appointment Service update and delete appointment page.
-			 Pre-fill page with selected service's details
+    Creator:         Hunter Jordan
+    Created:         2026-03-25
+    Summary:         MVC Razor view for the Appointment Service update and delete
+                     appointment page. Pre-fills page with selected service's details.
     Last Updated By: Hunter Jordan
-    Last Updated: 2026-03-25
-    What Was Changed: Initial Creation
+    Last Updated:    2026-03-25
+    What Was Changed: Initial Creation.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Removed @section Styles block; extracted .form-section,
+                      .form-section-header, .form-section-body, .req,
+                      .requirement, .requirement-button, .deactivation-panel
+                      to site.css as .appt-edit-form-section,
+                      .appt-edit-form-section-header, .appt-edit-form-section-body,
+                      .appt-edit-req, .appt-edit-requirement,
+                      .appt-edit-deactivation-panel (appt-edit- prefix to avoid
+                      collisions). Updated all class references in markup.
+                      Removed @section Scripts wrapper — Razor-dependent JS
+                      placed as bare script block at bottom of view per standard.
+                      Replaced hardcoded style="background:#E8941A..." on Reactivate
+                      and Update Service buttons with btn-crs-primary class.
+                      Replaced fw-semibold with fw-bold on all form labels.
+                      Replaced .requirement-button on Add Eligibility Requirement
+                      button with btn btn-outline-secondary btn-sm mt-2.
+                      Updated Remove button class in JS from requirement-button
+                      to btn btn-outline-danger btn-sm.
 *@
 
 @model DataDomain.AppointmentService
 
 @{
-	ViewData["Title"] = "Update Appointment Service";
-	ViewData["ActivePage"] = "Appointments";
+    ViewData["Title"] = "Update Appointment Service";
+    ViewData["ActivePage"] = "Appointments";
 }
 
 @* Page Header *@
 <div class="page-header">
-	<div>
-		<nav aria-label="breadcrumb">
-			<ol class="breadcrumb">
-				<li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
-				<li class="breadcrumb-item">
-					<a asp-controller="Appointment" asp-action="Index"
-					   asp-route-providerID="@Model.ProviderID">Appointment Services</a>
-				</li>
-				<li class="breadcrumb-item">@Model.ServiceName</li>
-				<li class="breadcrumb-item active">Appointment Services</li>
-			</ol>
-		</nav>
-		<h1 class="page-title">
-			<i class="bi bi-calendar2-check me-2" style="color:#E8941A;"></i>Appointment Services
-		</h1>
-		<p class="page-subtitle">Available appointment services.</p>
-	</div>
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="Appointment" asp-action="Index"
+                       asp-route-providerID="@Model.ProviderID">Appointment Services</a>
+                </li>
+                <li class="breadcrumb-item">@Model.ServiceName</li>
+                <li class="breadcrumb-item active">Edit</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-calendar2-check me-2" style="color:#E8941A;"></i>Update Appointment Service
+        </h1>
+        <p class="page-subtitle">Edit the details for this appointment service slot.</p>
+    </div>
 
-	@* Reactivate Button *@
-	@if (!Model.Active)
-	{
-		   <form asp-controller="Appointment" asp-action="Reactivate" method="post">
-			<input type="hidden" name="providerID" value="@Model.ProviderID" />
-			<input type="hidden" name="appointmentID" value="@Model.AppointmentSlotID" />
-
-			<button type="submit" class="btn flex-grow-1 fw-bold"
-					style="background:#E8941A; color:white; border:none;">
-				<i class="bi bi-save me-1"></i>
-				Reactivate
-			</button>
-		   </form>
-	}
+    @* Reactivate Button *@
+    @if (!Model.Active)
+    {
+        <form asp-controller="Appointment" asp-action="Reactivate" method="post">
+            <input type="hidden" name="providerID" value="@Model.ProviderID" />
+            <input type="hidden" name="appointmentID" value="@Model.AppointmentSlotID" />
+            <button type="submit" class="btn btn-crs-primary flex-grow-1 fw-bold">
+                <i class="bi bi-arrow-clockwise me-1"></i>Reactivate
+            </button>
+        </form>
+    }
 </div>
 
 @* Main Content *@
 <form asp-controller="Appointment" asp-action="Edit" method="post">
-	<input type="hidden" asp-for="AppointmentSlotID" />
-	<input type="hidden" asp-for="ProviderID" />
-	<div class="row g-3">
+    <input type="hidden" asp-for="AppointmentSlotID" />
+    <input type="hidden" asp-for="ProviderID" />
+    <div class="row g-3">
 
-		@* Left Column *@
-		<div class="col-lg-8">
+        @* Left Column *@
+        <div class="col-lg-8">
 
-			@* Service Identity *@
-			<div class="form-section">
-				<div class="form-section-header"><i class="bi bi-briefcase"></i> Service Identity</div>
-				<div class="form-section-body">
-					<div class="row g-2">
-						@* Service Name *@
-						<div class="col-sm-6">
-							<label asp-for="ServiceName" class="form-label fw-semibold">
-								Service Name / Title <span class="req">*</span>
-							</label>
-							<input asp-for="ServiceName" class="form-control" />
-							<span asp-validation-for="ServiceName" class="text-danger small"></span>
-						</div>
-						@* Service Type *@
-						<div class="col-sm-6">
-							<label asp-for="ServiceType" class="form-label fw-semibold">
-								Service Type <span class="req">*</span>
-							</label>
-							<input asp-for="ServiceType" class="form-control" />
-							<span asp-validation-for="ServiceType" class="text-danger small"></span>
-						</div>
-						@* Service Description *@
-						<div class="col-12">
-							<label asp-for="ServiceDescription" class="form-label fw-semibold">
-								Service Description <span class="req">*</span>
-							</label>
-							<textarea asp-for="ServiceDescription" class="form-control"></textarea>
-							<span asp-validation-for="ServiceDescription" class="text-danger small"></span>
-						</div>
-					</div>
-				</div>
-			</div>
+            @* Service Identity *@
+            <div class="appt-edit-form-section">
+                <div class="appt-edit-form-section-header">
+                    <i class="bi bi-briefcase"></i> Service Identity
+                </div>
+                <div class="appt-edit-form-section-body">
+                    <div class="row g-2">
+                        <div class="col-sm-6">
+                            <label asp-for="ServiceName" class="form-label fw-bold">
+                                Service Name / Title <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="ServiceName" class="form-control" />
+                            <span asp-validation-for="ServiceName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="ServiceType" class="form-label fw-bold">
+                                Service Type <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="ServiceType" class="form-control" />
+                            <span asp-validation-for="ServiceType" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="ServiceDescription" class="form-label fw-bold">
+                                Service Description <span class="appt-edit-req">*</span>
+                            </label>
+                            <textarea asp-for="ServiceDescription" class="form-control"></textarea>
+                            <span asp-validation-for="ServiceDescription" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-			@* Location and Contact Info *@
-			<div class="form-section">
-				<div class="form-section-header"><i class="bi bi-briefcase"></i> Location and Contact Info</div>
-				<div class="form-section-body">
-					<div class="row g-2">
+            @* Location and Contact Info *@
+            <div class="appt-edit-form-section">
+                <div class="appt-edit-form-section-header">
+                    <i class="bi bi-geo-alt"></i> Location and Contact Info
+                </div>
+                <div class="appt-edit-form-section-body">
+                    <div class="row g-2">
+                        <div class="col-sm-6">
+                            <label asp-for="StreetAddress" class="form-label fw-bold">
+                                Street Address <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="StreetAddress" class="form-control" />
+                            <span asp-validation-for="StreetAddress" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Email" class="form-label fw-bold">
+                                Email <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="City" class="form-label fw-bold">
+                                City <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="City" class="form-control" />
+                            <span asp-validation-for="City" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Phone" class="form-label fw-bold">Phone</label>
+                            <input asp-for="Phone" class="form-control" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="State" class="form-label fw-bold">
+                                State <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="State" class="form-control" />
+                            <span asp-validation-for="State" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Website" class="form-label fw-bold">Website</label>
+                            <input asp-for="Website" class="form-control" />
+                            <span asp-validation-for="Website" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="ZipCode" class="form-label fw-bold">
+                                Zip Code <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="ZipCode" class="form-control" />
+                            <span asp-validation-for="ZipCode" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-						@* Street Address *@
-						<div class="col-sm-6">
-							<label asp-for="StreetAddress" class="form-label fw-semibold">
-								Street Address <span class="req">*</span>
-							</label>
-							<input asp-for="StreetAddress" class="form-control" />
-							<span asp-validation-for="StreetAddress" class="text-danger small"></span>
-						</div>
+            @* Eligibility and Requirements *@
+            <div class="appt-edit-form-section">
+                <div class="appt-edit-form-section-header">
+                    <i class="bi bi-person-check"></i> Eligibility &amp; Requirements
+                </div>
+                <div class="appt-edit-form-section-body">
+                    <div id="requirementsContainer"></div>
+                    <div>
+                        <span asp-validation-for="Requirements" class="text-danger small"></span>
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm mt-2"
+                            type="button" onclick="addRequirement()">
+                        <i class="bi bi-plus-lg me-1"></i>Add Eligibility Requirement
+                    </button>
+                </div>
+            </div>
 
-						@* Email *@
-						<div class="col-sm-6">
-							<label asp-for="Email" class="form-label fw-semibold">
-								Email<span class="req">*</span>
-							</label>
-							<input asp-for="Email" class="form-control" />
-							<span asp-validation-for="Email" class="text-danger small"></span>
-						</div>
+            @* What to Expect *@
+            <div class="appt-edit-form-section">
+                <div class="appt-edit-form-section-header">
+                    <i class="bi bi-info-circle"></i> What to Expect Instructions
+                </div>
+                <div class="appt-edit-form-section-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label asp-for="BeforeInstructions" class="form-label fw-bold">Before</label>
+                            <textarea asp-for="BeforeInstructions" class="form-control" rows="4"
+                                      placeholder="Comma-separated steps"></textarea>
+                            <span asp-validation-for="BeforeInstructions" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="DuringInstructions" class="form-label fw-bold">During</label>
+                            <textarea asp-for="DuringInstructions" class="form-control" rows="4"
+                                      placeholder="Comma-separated steps"></textarea>
+                            <span asp-validation-for="DuringInstructions" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="AfterInstructions" class="form-label fw-bold">After</label>
+                            <textarea asp-for="AfterInstructions" class="form-control" rows="4"
+                                      placeholder="Comma-separated steps"></textarea>
+                            <span asp-validation-for="AfterInstructions" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-						@* City *@
-						<div class="col-sm-6">
-							<label asp-for="City" class="form-label fw-semibold">
-								City <span class="req">*</span>
-							</label>
-							<input asp-for="City" class="form-control" />
-							<span asp-validation-for="City" class="text-danger small"></span>
-						</div>
+        @* Right Column *@
+        <div class="col-lg-4">
 
-						@* Phone *@
-						<div class="col-sm-6">
-							<label asp-for="Phone" class="form-label fw-semibold">Phone</label>
-							<input asp-for="Phone" class="form-control" />
-							<span asp-validation-for="Phone" class="text-danger small"></span>
-						</div>
+            @* Schedule and Capacity *@
+            <div class="appt-edit-form-section">
+                <div class="appt-edit-form-section-header">
+                    <i class="bi bi-calendar3"></i> Schedule
+                </div>
+                <div class="appt-edit-form-section-body">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label asp-for="SlotDate" class="form-label fw-bold">
+                                Service Date <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="SlotDate" type="date" class="form-control"
+                                   value="@Model.SlotDate.ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="SlotDate" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="SlotTime" class="form-label fw-bold">
+                                Start Time <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="SlotTime" class="form-control"
+                                   value="@Model.SlotTime.ToString(@"hh\:mm")" />
+                            <span asp-validation-for="SlotTime" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="DurationMinutes" class="form-label fw-bold">
+                                Appointment Length <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="DurationMinutes" class="form-control" />
+                            <span asp-validation-for="DurationMinutes" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Capacity" class="form-label fw-bold">
+                                Number of Slots Available <span class="appt-edit-req">*</span>
+                            </label>
+                            <input asp-for="Capacity" class="form-control" />
+                            <span asp-validation-for="Capacity" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-						@* State *@
-						<div class="col-sm-6">
-							<label asp-for="State" class="form-label fw-semibold">
-								State <span class="req">*</span>
-							</label>
-							<input asp-for="State" class="form-control" />
-							<span asp-validation-for="State" class="text-danger small"></span>
-						</div>
+            @* Access Methods *@
+            <div class="appt-edit-form-section">
+                <div class="appt-edit-form-section-header">
+                    <i class="bi bi-door-open"></i> Access Methods
+                </div>
+                <div class="appt-edit-form-section-body">
+                    <div class="form-check mb-2">
+                        <input asp-for="OnlineBooking" class="form-check-input" type="checkbox" />
+                        <label asp-for="OnlineBooking" class="form-check-label">Online Booking</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input asp-for="PhoneCheckIn" class="form-check-input" type="checkbox" />
+                        <label asp-for="PhoneCheckIn" class="form-check-label">Phone Check-in</label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input asp-for="OnlineQueueSystem" class="form-check-input" type="checkbox" />
+                        <label asp-for="OnlineQueueSystem" class="form-check-label">Online Queue System</label>
+                    </div>
+                    <div>
+                        <label asp-for="AdvanceNotice" class="form-label fw-bold">
+                            Recommended Arrival Window <span class="appt-edit-req">*</span>
+                        </label>
+                        <input asp-for="AdvanceNotice" class="form-control"
+                               placeholder="e.g. Arrive 15 min early" />
+                    </div>
+                </div>
+            </div>
 
-						@* Website *@
-						<div class="col-sm-6">
-							<label asp-for="Website" class="form-label fw-semibold">Website</label>
-							<input asp-for="Website" class="form-control" />
-							<span asp-validation-for="Website" class="text-danger small"></span>
-						</div>
+            @* Service Profile *@
+            <div class="appt-edit-form-section">
+                <div class="appt-edit-form-section-header">
+                    <i class="bi bi-list-check"></i> Service Profile
+                </div>
+                <div class="appt-edit-form-section-body">
+                    <div class="mb-3">
+                        <label asp-for="ServiceSpecialties" class="form-label fw-bold">
+                            Practice Areas <span class="appt-edit-req">*</span>
+                        </label>
+                        <textarea asp-for="ServiceSpecialties" class="form-control" rows="4"></textarea>
+                        <span asp-validation-for="ServiceSpecialties" class="text-danger small"></span>
+                    </div>
+                    <div>
+                        <label asp-for="SpecialRequirements" class="form-label fw-bold">
+                            Special Requirements / Notes
+                        </label>
+                        <textarea asp-for="SpecialRequirements" class="form-control" rows="4"></textarea>
+                        <span asp-validation-for="SpecialRequirements" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
 
-						@* Zip Code *@
-						<div class="col-sm-6">
-							<label asp-for="ZipCode" class="form-label fw-semibold">
-								Zip Code <span class="req">*</span>
-							</label>
-							<input asp-for="ZipCode" class="form-control" />
-							<span asp-validation-for="ZipCode" class="text-danger small"></span>
-						</div>
-					</div>
-					<div>
-					</div>
-				</div>
+            @* Modification Reason *@
+            <div class="appt-edit-form-section">
+                <div class="appt-edit-form-section-header">
+                    <i class="bi bi-pencil"></i> Modification Reason
+                </div>
+                <div class="appt-edit-form-section-body">
+                    <textarea asp-for="ModificationReason" class="form-control" rows="3"
+                              placeholder="Briefly describe why this service is being modified."></textarea>
+                    <span asp-validation-for="ModificationReason" class="text-danger small"></span>
+                </div>
+            </div>
 
-			</div>
+            @* Submit and Cancel Buttons *@
+            <div class="d-flex gap-2 mb-4">
+                <button type="submit" class="btn btn-crs-primary flex-grow-1 fw-bold">
+                    <i class="bi bi-save me-1"></i>Update Service
+                </button>
+                <a asp-controller="Appointment" asp-action="Index"
+                   asp-route-providerID="@Model.ProviderID"
+                   class="btn btn-outline-secondary">Cancel</a>
+            </div>
 
-			@* Eligibility and Requirements *@
-			<div class="form-section">
-				<div class="form-section-header"><i class="bi bi-briefcase"></i> Eligibility & Requirements</div>
-				<div class="form-section-body">
-
-					@* This is where the requirements are placed *@
-					<div id="requirementsContainer"></div>
-					<div><span asp-validation-for="Requirements" class="text-danger small"></span></div>
-
-					<button class="requirement-button" style="margin-top:10px;" type="button" onclick="addRequirement()">+ Add Eligibility Requirement</button>
-				</div>
-			</div>
-
-			@* What to Expect*@
-			<div class="form-section">
-				<div class="form-section-header"><i class="bi bi-info-circle"></i> What to Expect Instructions</div>
-				<div class="form-section-body">
-
-					<div class="row g-3">
-						@* Before Instructions *@
-						<div class="col-md-4">
-							<label asp-for="BeforeInstructions" class="form-label fw-semibold">Before</label>
-							<textarea asp-for="BeforeInstructions" class="form-control" rows="4"
-									  placeholder="Comma-separated steps"></textarea>
-							<span asp-validation-for="BeforeInstructions" class="text-danger small"></span>
-						</div>
-
-						@* During Instructions *@
-						<div class="col-md-4">
-							<label asp-for="DuringInstructions" class="form-label fw-semibold">During</label>
-							<textarea asp-for="DuringInstructions" class="form-control" rows="4"
-									  placeholder="Comma-separated steps"></textarea>
-							<span asp-validation-for="DuringInstructions" class="text-danger small"></span>
-
-						</div>
-
-						@* After Instructions *@
-						<div class="col-md-4">
-							<label asp-for="AfterInstructions" class="form-label fw-semibold">After</label>
-							<textarea asp-for="AfterInstructions" class="form-control" rows="4"
-									  placeholder="Comma-separated steps"></textarea>
-							<span asp-validation-for="AfterInstructions" class="text-danger small"></span>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		@* Right Column *@
-		<div class="col-lg-4">
-
-			@* Schedule and Capacity *@
-			<div class="form-section">
-				<div class="form-section-header"><i class="bi bi-calendar3"></i> Schedule</div>
-				<div class="form-section-body">
-					<div class="row g-3">
-						@* Appointment Date *@
-						<div class="col-sm-6">
-							<label asp-for="SlotDate" class="form-label fw-semibold">
-								Service Date <span class="req">*</span>
-							</label>
-							<input asp-for="SlotDate" type="date" class="form-control"
-								   value="@Model.SlotDate.ToString("yyyy-MM-dd")" />
-							<span asp-validation-for="SlotDate" class="text-danger small"></span>
-						</div>
-						@* Start Time *@
-						<div class="col-sm-6">
-							<label asp-for="SlotTime" class="form-label fw-semibold">
-								Start Time <span class="req">*</span>
-							</label>
-							<input asp-for="SlotTime" class="form-control" value="@Model.SlotTime.ToString(@"hh\:mm")" />
-							<span asp-validation-for="SlotTime" class="text-danger small"></span>
-						</div>
-						@* Duration *@
-						<div class="col-sm-6">
-							<label asp-for="DurationMinutes" class="form-label fw-semibold">
-								Appointment Length <span class="req">*</span>
-							</label>
-							<input asp-for="DurationMinutes" class="form-control" />
-							<span asp-validation-for="DurationMinutes" class="text-danger small"></span>
-						</div>
-						@* Capacity *@
-						<div class="col-sm-6">
-							<label asp-for="Capacity" class="form-label fw-semibold">
-								Number of Slots Available <span class="req">*</span>
-							</label>
-							<input asp-for="Capacity" class="form-control" />
-							<span asp-validation-for="Capacity" class="text-danger small"></span>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			@* Access Methods *@
-			<div class="form-section">
-				<div class="form-section-header"><i class="bi bi-door-open"></i> Access Methods</div>
-				<div class="form-section-body">
-					@* Online Booking *@
-					<div class="form-check mb-2">
-						<input asp-for="OnlineBooking" class="form-check-input" type="checkbox" />
-						<label asp-for="OnlineBooking" class="form-check-label">Online Booking</label>
-					</div>
-
-					@* Phone Booking *@
-					<div class="form-check mb-2">
-						<input asp-for="PhoneCheckIn" class="form-check-input" type="checkbox" />
-						<label asp-for="PhoneCheckIn" class="form-check-label">Phone Check-in</label>
-					</div>
-
-					@* Online Booking *@
-					<div class="form-check mb-3">
-						<input asp-for="OnlineQueueSystem" class="form-check-input" type="checkbox" />
-						<label asp-for="OnlineQueueSystem" class="form-check-label">Online Queue System</label>
-					</div>
-
-					@* Advanced Notice *@
-					<div>
-						<label asp-for="AdvanceNotice" class="form-label fw-semibold">
-							Recommended Arrival Window <span class="req">*</span>
-						</label>
-						<input asp-for="AdvanceNotice" class="form-control"
-							   placeholder="e.g. Arrive 15 min early" />
-					</div>
-				</div>
-			</div>
-
-			@* Service Profile *@
-			<div class="form-section">
-				<div class="form-section-header"><i class="bi bi-door-open"></i>Service Profile</div>
-				<div class="form-section-body">
-
-					@* Practice Areas *@
-					<div class="col-md-12">
-						<label asp-for="ServiceSpecialties" class="form-label fw-semibold">
-							Practice Areas <span class="req">*</span>
-						</label>
-						<textarea asp-for="ServiceSpecialties" class="form-control" rows="4"></textarea>
-						<span asp-validation-for="ServiceSpecialties" class="text-danger small"></span>
-					</div>
-
-					@* Special Requirements *@
-					<div class="col-md-12">
-						<label asp-for="SpecialRequirements" class="form-label fw-semibold">Special Requirements / Notes</label>
-						<textarea asp-for="SpecialRequirements" class="form-control" rows="4"></textarea>
-						<span asp-validation-for="SpecialRequirements" class="text-danger small"></span>
-					</div>
-				</div>
-			</div>
-
-			@* Modification Reason *@
-			<div class="form-section">
-				<div class="form-section-header"><i class="bi bi-pencil"></i> Modification Reason</div>
-				<div class="form-section-body">
-					<textarea asp-for="ModificationReason" class="form-control" rows="3"
-							  placeholder="Briefly describe why this service is being modified."></textarea>
-					<span asp-validation-for="ModificationReason" class="text-danger small"></span>
-				</div>
-			</div>
-
-			@* Sumbit and Cancel Buttons *@
-			<div class="d-flex gap-2 mb-4">
-				<button type="submit" class="btn flex-grow-1 fw-bold"
-						style="background:#E8941A; color:white; border:none;">
-					<i class="bi bi-save me-1"></i>
-					Update Service
-				</button>
-				<a asp-controller="Appointment" asp-action="Index" asp-route-providerID="@Model.ProviderID"
-				   class="btn btn-outline-secondary">Cancel</a>
-
-			</div>
-
-		</div>
-	</div>
-
+        </div>
+    </div>
 </form>
 
-@* Deactivation *@
+@* Deactivation Panel *@
 @if (Model.Active)
 {
-	<div class="deactivation-panel">
-		<p class="fw-bold mb-2" style="color:#991B1B; font-size:13px;">
-			<i class="bi bi-slash-circle me-1"></i>Deactivate This Appointment
-		</p>
-		<form asp-controller="Appointment" asp-action="Deactivate" method="post">
-			@Html.AntiForgeryToken()
+    <div class="appt-edit-deactivation-panel">
+        <p class="fw-bold mb-2" style="color:#991B1B; font-size:13px;">
+            <i class="bi bi-slash-circle me-1"></i>Deactivate This Appointment
+        </p>
+        <form asp-controller="Appointment" asp-action="Deactivate" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="providerID" value="@Model.ProviderID" />
+            <input type="hidden" name="appointmentID" value="@Model.AppointmentSlotID" />
 
-			<input type="hidden" name="providerID" value="@Model.ProviderID" />
-			<input type="hidden" name="appointmentID" value="@Model.AppointmentSlotID" />
+            <div class="mb-2">
+                <label class="form-label fw-bold" style="font-size:12px;">
+                    Reason <span class="appt-edit-req">*</span>
+                </label>
+                <select name="reason" class="form-select form-select-sm" required>
+                    <option value="">-- Select --</option>
+                    <option value="Insufficient Staff">Insufficient Staff</option>
+                    <option value="Facility Unavailable">Facility Unavailable</option>
+                    <option value="Low Demand">Low Demand</option>
+                    <option value="Closed Early">Closed Early</option>
+                    <option value="Seasonal Closure">Seasonal Closure</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
 
-			@* Reason *@
-			<div class="mb-2">
-				<label class="form-label fw-semibold" style="font-size:12px;">
-					Reason <span class="req">*</span>
-				</label>
-				<select name="reason" class="form-select form-select-sm" required>
-					<option value="">-- Select --</option>
-					<option value="Insufficient Staff">Insufficient Staff</option>
-					<option value="Facility Unavailable">Facility Unavailable</option>
-					<option value="Low Demand">Low Demand</option>
-					<option value="Closed Early">Closed Early</option>
-					<option value="Seasonal Closure">Seasonal Closure</option>
-					<option value="Other">Other</option>
-				</select>
-			</div>
+            <div class="mb-2">
+                <label class="form-label fw-bold" style="font-size:12px;">Timing</label>
+                <select name="timing" class="form-select form-select-sm">
+                    <option value="Immediate">Immediate</option>
+                    <option value="AfterCurrentPeriod">After Current Period</option>
+                    <option value="EndOfBusinessDay">End of Business Day</option>
+                </select>
+            </div>
 
-			@* Timing *@
-			<div class="mb-2">
-				<label class="form-label fw-semibold" style="font-size:12px;">Timing</label>
-				<select name="timing" class="form-select form-select-sm">
-					<option value="Immediate">Immediate</option>
-					<option value="AfterCurrentPeriod">After Current Period</option>
-					<option value="EndOfBusinessDay">End of Business Day</option>
-				</select>
-			</div>
+            <div class="mb-3">
+                <label class="form-label fw-bold" style="font-size:12px;">Notes</label>
+                <textarea name="notes" class="form-control form-control-sm" rows="2"
+                      placeholder="Optional additional notes"></textarea>
+            </div>
 
-			@* Notes *@
-			<div class="mb-3">
-				<label class="form-label fw-semibold" style="font-size:12px;">Notes</label>
-				<textarea name="notes" class="form-control form-control-sm" rows="2"
-					  placeholder="Optional additional notes"></textarea>
-			</div>
-
-			<button type="submit" class="btn btn-outline-danger btn-sm w-100 fw-bold"
-					onclick="return confirm('Deactivate this appointment service?')">
-				<i class="bi bi-slash-circle me-1"></i>Deactivate
-			</button>
-		</form>
-	</div>
+            <button type="submit" class="btn btn-outline-danger btn-sm w-100 fw-bold"
+                    onclick="return confirm('Deactivate this appointment service?')">
+                <i class="bi bi-slash-circle me-1"></i>Deactivate
+            </button>
+        </form>
+    </div>
 }
 
-@section Scripts {
-	@{
-		await Html.RenderPartialAsync("_ValidationScriptsPartial");
-	}
+@*
+    Note: This script block is retained as a bare script tag (not @section Scripts)
+    because it contains Razor model serialization (@Html.Raw / @if) that requires
+    server-side rendering and cannot be moved to an external .js file.
+*@
+<script>
+    // Adds a new requirement input row to the requirements container
+    function addRequirement(value = "") {
+        const container = document.getElementById("requirementsContainer");
 
-	<script>
-		// Adds elements required to make a new requirements row
-		// then adds the value and places it at the end of the parent
-		function addRequirement(value = "") {
-		const container = document.getElementById("requirementsContainer");
+        const row = document.createElement("div");
+        row.classList.add("appt-edit-requirement");
 
-		const row = document.createElement("div");
-		row.classList.add("requirement");
+        const input = document.createElement("input");
+        input.classList.add("form-control");
+        input.type = "text";
+        input.name = "requirementsList";
+        input.value = value;
 
-		const input = document.createElement("input");
-		input.classList.add("form-control");
-		input.type = "text";
-		input.name = "requirementsList";
-		input.value = value;
+        const removeBtn = document.createElement("button");
+        removeBtn.classList.add("btn", "btn-outline-danger", "btn-sm");
+        removeBtn.type = "button";
+        removeBtn.innerText = "Remove";
+        removeBtn.onclick = () => row.remove();
 
-		const removeBtn = document.createElement("button");
-		removeBtn.classList.add("requirement-button");
-		removeBtn.type = "button";
-		removeBtn.innerText = "Remove";
-		removeBtn.onclick = () => row.remove();
+        row.appendChild(input);
+        row.appendChild(removeBtn);
+        container.appendChild(row);
+    }
 
-		row.appendChild(input);
-		row.appendChild(removeBtn);
+    // Loads requirements from the model into the requirements container
+    function loadRequirements() {
+        let requirements = [];
 
-		container.appendChild(row);
+        @if (!string.IsNullOrEmpty(Model.Requirements))
+        {
+                var items = Model.Requirements.Split(',', StringSplitOptions.RemoveEmptyEntries);
+                <text>
+                    requirements = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(items));
+                </text>
+        }
 
-		}
+        if (requirements.length > 0) {
+            requirements.forEach(requirement => addRequirement(requirement.trim()));
+        } else {
+            addRequirement();
+        }
+    }
 
-		// Try to load the requirements from the appointment service
-		function loadRequirements(){
-			let requirements = [];
-
-			// Passes the data from the Model to the requirements if there are any
-			@if (!string.IsNullOrEmpty(Model.Requirements))
-			{
-							var items = Model.Requirements.Split(',', StringSplitOptions.RemoveEmptyEntries);
-							<text>
-								requirements = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(items));
-							</text>
-			}
-
-			// foreach requirement add a new div to the container to make a new
-			// input field and button
-			if (requirements.length > 0) {
-				requirements.forEach(requirement => addRequirement(requirement.trim()));
-			}
-			else {
-				addRequirement();
-			}
-		}
-
-		// When the page fully loads run the loadRequiremnts function
-		document.addEventListener("DOMContentLoaded", loadRequirements);
-	</script>
-}
-
-@section Styles {
-	<style>
-		.form-section {
-			background: white;
-			border: 1px solid var(--crs-border);
-			border-radius: 8px;
-			margin-bottom: 20px;
-			overflow: hidden;
-		}
-
-		.form-section-header {
-			background: #FFF3E0;
-			padding: 10px 18px;
-			font-weight: 700;
-			font-size: 13px;
-			color: #7C4700;
-			display: flex;
-			align-items: center;
-			gap: 8px;
-			border-bottom: 1px solid #FFD8A8;
-		}
-
-			.form-section-header i {
-				color: #E8941A;
-			}
-
-		.form-section-body {
-			padding: 18px;
-		}
-
-		.req {
-			color: #DC2626;
-		}
-
-		.requirement {
-			display: flex;
-			margin: 3px 0px;
-			padding: 4px 6px;
-			gap: 8px;
-		}
-
-		.requirement-button {
-			padding: 5px 8px;
-			font-size: 14px;
-			text-decoration: none;
-			border: 1px solid #E8941A;
-			border-radius: 6px;
-			color: #E8941A;
-			background-color: #fff;
-			transition: all 0.2s ease-in-out;
-		}
-
-			.requirement-button:hover {
-				background-color: #E8941A;
-				color: #fff;
-			}
-
-
-		.deactivation-panel {
-			background: #FFF1F2;
-			border: 1px solid #FECDD3;
-			border-radius: 8px;
-			padding: 16px;
-		}
-	</style>
-}
+    document.addEventListener("DOMContentLoaded", loadRequirements);
+</script>

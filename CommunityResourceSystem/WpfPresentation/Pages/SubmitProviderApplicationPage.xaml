@@ -11,6 +11,18 @@
     Last Updated By: Edward McKeown
     Last Updated:   03/29/2026
     What Was Changed: Initial Creation.
+    Last Updated By: Edward McKeown
+    Last Updated:   04/27/2026
+    What Was Changed: CRS gold-standard styling pass for May 1st industry presentation:
+                      collapsed 4-row grid (50/Auto/*/65) into standard 3-row layout
+                      (50/*/50) with the info banner moved inside the content border;
+                      updated content Border margin to "10,8,10,0" and padding to "10";
+                      updated footer Border Background to "#F8F8F8"; replaced hardcoded
+                      btnSubmit Background/Foreground/FontWeight with Style
+                      "{StaticResource BtnPrimary}" at Height="32"; replaced hardcoded
+                      btnCancel red Background/Foreground with Style "{StaticResource
+                      BtnMuted}" at Height="32" (Cancel is a dismiss action, not a
+                      destructive action).
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.SubmitProviderApplicationPage"
@@ -27,9 +39,8 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition />
-            <RowDefinition Height="65"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
@@ -39,22 +50,22 @@
                        Foreground="White"/>
         </Border>
 
-        <!-- Info Banner -->
-        <Border Grid.Row="1" Background="#D1ECF1" BorderBrush="#BEE5EB"
-                BorderThickness="1" Padding="15,10" Margin="10,10,10,0">
-            <TextBlock Text="ⓘ Complete the form below to apply. An administrator will review your application and notify you of the decision."
-                       FontSize="12" Foreground="#0C5460" TextWrapping="Wrap"/>
-        </Border>
-
         <!-- Form Content -->
-        <Border Grid.Row="2" BorderBrush="#CCCCCC"
-                BorderThickness="1" Margin="10" Padding="15">
+        <Border Grid.Row="1" BorderBrush="#CCCCCC"
+                BorderThickness="1" Margin="10,8,10,0" Padding="10">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
 
+                    <!-- Info Banner -->
+                    <Border Background="#D1ECF1" BorderBrush="#BEE5EB"
+                            BorderThickness="1" Padding="15,10" Margin="0,0,0,15">
+                        <TextBlock Text="ⓘ Complete the form below to apply. An administrator will review your application and notify you of the decision."
+                                   FontSize="12" Foreground="#0C5460" TextWrapping="Wrap"/>
+                    </Border>
+
                     <!-- Organization Name -->
                     <Label Content="Organization Name *" FontWeight="Bold"
-                           Foreground="#4A90A4" Margin="0,0,0,5"/>
+                           Margin="0,0,0,5"/>
                     <TextBox x:Name="txtOrganizationName" Height="30"
                              Margin="0,0,0,15"/>
 
@@ -68,13 +79,13 @@
 
                         <StackPanel Grid.Column="0">
                             <Label Content="Contact Name *" FontWeight="Bold"
-                                   Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                   Margin="0,0,0,5"/>
                             <TextBox x:Name="txtContactName" Height="30"/>
                         </StackPanel>
 
                         <StackPanel Grid.Column="2">
                             <Label Content="Service Type *" FontWeight="Bold"
-                                   Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                   Margin="0,0,0,5"/>
                             <ComboBox x:Name="cmbServiceType" Height="30">
                                 <ComboBoxItem Content="Appointment"/>
                                 <ComboBoxItem Content="Walk-in"/>
@@ -95,13 +106,13 @@
 
                         <StackPanel Grid.Column="0">
                             <Label Content="Email Address *" FontWeight="Bold"
-                                   Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                   Margin="0,0,0,5"/>
                             <TextBox x:Name="txtEmail" Height="30"/>
                         </StackPanel>
 
                         <StackPanel Grid.Column="2">
                             <Label Content="Phone Number *" FontWeight="Bold"
-                                   Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                   Margin="0,0,0,5"/>
                             <TextBox x:Name="txtPhoneNumber" Height="30"/>
                         </StackPanel>
                     </Grid>
@@ -115,7 +126,7 @@
                             <StackPanel Margin="10,5" Background="White">
 
                                 <Label Content="Street Address *" FontWeight="Bold"
-                                       Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                       Margin="0,0,0,5"/>
                                 <TextBox x:Name="txtAddress" Height="30" Margin="0,0,0,10"/>
 
                                 <Grid>
@@ -129,19 +140,19 @@
 
                                     <StackPanel Grid.Column="0">
                                         <Label Content="City *" FontWeight="Bold"
-                                               Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                               Margin="0,0,0,5"/>
                                         <TextBox x:Name="txtCity" Height="30"/>
                                     </StackPanel>
 
                                     <StackPanel Grid.Column="2">
                                         <Label Content="State *" FontWeight="Bold"
-                                               Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                               Margin="0,0,0,5"/>
                                         <TextBox x:Name="txtState" Height="30"/>
                                     </StackPanel>
 
                                     <StackPanel Grid.Column="4">
                                         <Label Content="Zip Code *" FontWeight="Bold"
-                                               Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                               Margin="0,0,0,5"/>
                                         <TextBox x:Name="txtZipCode" Height="30"/>
                                     </StackPanel>
                                 </Grid>
@@ -159,15 +170,15 @@
                             <StackPanel Margin="10,5" Background="White">
 
                                 <Label Content="Website" FontWeight="Bold"
-                                       Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                       Margin="0,0,0,5"/>
                                 <TextBox x:Name="txtWebsite" Height="30" Margin="0,0,0,10"/>
 
                                 <Label Content="Operating Hours" FontWeight="Bold"
-                                       Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                       Margin="0,0,0,5"/>
                                 <TextBox x:Name="txtOperatingHours" Height="30" Margin="0,0,0,10"/>
 
                                 <Label Content="Description of Services" FontWeight="Bold"
-                                       Foreground="#4A90A4" Margin="0,0,0,5"/>
+                                       Margin="0,0,0,5"/>
                                 <TextBox x:Name="txtDescription" Height="80"
                                          TextWrapping="Wrap" AcceptsReturn="True"
                                          VerticalScrollBarVisibility="Auto"/>
@@ -183,10 +194,10 @@
             </ScrollViewer>
         </Border>
 
-        <!-- Status Bar / Action Buttons -->
-        <Border Grid.Row="3" Background="#F5F5F5"
+        <!-- Footer / Action Buttons -->
+        <Border Grid.Row="2" Background="#F8F8F8"
                 BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
-                Padding="15,10">
+                Padding="15,0">
             <Grid>
                 <StatusBar HorizontalAlignment="Left" VerticalAlignment="Center"
                            Background="Transparent">
@@ -199,12 +210,12 @@
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button x:Name="btnSubmit" Content="Submit Application"
-                            Width="150" Height="35" Margin="5"
-                            Background="#4682B4" Foreground="White"
-                            FontWeight="Bold" Click="btnSubmit_Click"/>
+                            Width="150" Height="32" Margin="0,0,10,0"
+                            Style="{StaticResource BtnPrimary}"
+                            Click="btnSubmit_Click"/>
                     <Button x:Name="btnCancel" Content="Cancel"
-                            Width="80" Height="35" Margin="5"
-                            Background="#DC3545" Foreground="White"
+                            Width="80" Height="32" 
+                            Style="{StaticResource BtnMuted}"
                             Click="btnCancel_Click"/>
                 </StackPanel>
             </Grid>

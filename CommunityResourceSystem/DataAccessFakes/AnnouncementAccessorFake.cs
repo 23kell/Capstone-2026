@@ -36,7 +36,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Iowa City Group 1",
+                GroupsName = "Iowa City Group 1",
             });
             _announcements.Add(new Announcement
             {
@@ -49,7 +49,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "All Students",
+                GroupsName = "All Students",
             });
             _announcements.Add(new Announcement
             {
@@ -62,7 +62,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 3",
+                GroupsName = "Class 3",
             });
             _announcements.Add(new Announcement
             {
@@ -75,7 +75,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 1",
+                GroupsName = "Class 1",
             });
             _announcements.Add(new Announcement
             {
@@ -88,7 +88,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 1",
+                GroupsName = "Class 1",
             });
             _announcements.Add(new Announcement
             {
@@ -101,7 +101,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -114,7 +114,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -127,7 +127,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -140,7 +140,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -153,7 +153,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -166,7 +166,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -179,7 +179,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -192,7 +192,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -205,7 +205,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -218,7 +218,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -231,7 +231,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -244,7 +244,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -257,7 +257,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -270,7 +270,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -283,7 +283,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
             _announcements.Add(new Announcement
             {
@@ -296,7 +296,7 @@ namespace DataAccessFakes
                 BeginDisplayAt = new DateTime(2025, 1, 1, 10, 0, 0),
                 EndDisplayAt = new DateTime(2025, 1, 8, 22, 0, 0),
                 ImportantDateTime = new DateTime(2025, 1, 2, 11, 0, 0),
-                GroupName = "Class 2",
+                GroupsName = "Class 2",
             });
         }
 
@@ -309,7 +309,7 @@ namespace DataAccessFakes
         /// Last Updated: 02/01/2026
         /// What Was Changed: Updated Parameters and Fake Announcment
         /// </summary>
-        public int InsertAnnouncement(string announcementTitle, string announcementDetails, string announcementType, string importance, string location, DateTime? beginDisplayAt, DateTime? endDisplayAt, DateTime? importantDateTime, string groupName)
+        public int InsertAnnouncement(string announcementTitle, string announcementDetails, string announcementType, string importance, string location, DateTime? beginDisplayAt, DateTime? endDisplayAt, DateTime? importantDateTime, string groupsName)
         {
             int result = 0;
 
@@ -368,7 +368,7 @@ namespace DataAccessFakes
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
-        public int UpdateAnnouncement(string announcementID, string announcementTitle, string announcementDetails, string announcementType, string importance, string location, DateTime? beginDisplayAt, DateTime? endDisplayAt, DateTime? importantDateTime, string groupName, string newAnnouncementTitle, string newAnnouncementDetails, string newAnnouncementType, string newImportance, string newLocation, DateTime? newBeginDisplayAt, DateTime? newEndDisplayAt, DateTime? newImportantDateTime, string newGroupName)
+        public int UpdateAnnouncement(string announcementID, string announcementTitle, string announcementDetails, string announcementType, string importance, string location, DateTime? beginDisplayAt, DateTime? endDisplayAt, DateTime? importantDateTime, string groupsName, string newAnnouncementTitle, string newAnnouncementDetails, string newAnnouncementType, string newImportance, string newLocation, DateTime? newBeginDisplayAt, DateTime? newEndDisplayAt, DateTime? newImportantDateTime, string newGroupsName)
         {
             int rows = 0;
 
@@ -385,7 +385,7 @@ namespace DataAccessFakes
                         && announcement.BeginDisplayAt == beginDisplayAt
                         && announcement.EndDisplayAt == endDisplayAt
                         && announcement.ImportantDateTime == importantDateTime
-                        && announcement.GroupName == groupName
+                        && announcement.GroupsName == groupsName
                     )
                 {
 
@@ -401,7 +401,7 @@ namespace DataAccessFakes
                     announcement.BeginDisplayAt = newBeginDisplayAt;
                     announcement.EndDisplayAt = newEndDisplayAt;
                     announcement.ImportantDateTime = newImportantDateTime;
-                    announcement.GroupName = newGroupName;
+                    announcement.GroupsName = newGroupsName;
 
                     break;
                 }
@@ -419,7 +419,7 @@ namespace DataAccessFakes
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
-        public int UpdateAnnouncementByGroupName()
+        public int UpdateAnnouncementByGroupsName()
         {
             throw new NotImplementedException();
         }

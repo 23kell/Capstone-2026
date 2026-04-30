@@ -1,56 +1,91 @@
-﻿<!--                                                                 
-         <Summary>                                                         
-         Creator: Camren Munn
-         Created: 03/01/2026
-         Summary: This Xaml page is used to edit waste logs, specifically the item count and waste reason.
-         Last Updated By: Camren Munn
-         Last Updated: 03/01/2026
-         What Was Changed: Initial Creation
-         -->
+﻿<!--
+     <Summary>
+     Creator: Camren Munn
+     Created: 03/01/2026
+     Summary: This XAML page is used to edit waste logs, specifically the item count
+              and waste reason.
+     Last Updated By: Edward McKeown
+     Last Updated: 04/15/2026
+     What Was Changed: Replaced Label elements with TextBlock FontWeight=SemiBold.
+                       Moved Save and Cancel buttons from inside ScrollViewer (where they
+                       used Margin="350,-40,0,0" negative margins) into a proper footer
+                       row (Row 2, Height=50) outside the ScrollViewer. Normalized
+                       TextBox sizing. Applied BtnPrimary/BtnMuted — buttons already had
+                       styles in code but were missing from the project file. All x:Name
+                       and Click handlers unchanged.
+     </Summary>
+-->
 <Page x:Class="WpfPresentation.Pages.EditWasteLog"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/extension/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
-       d:DesignHeight="485" d:DesignWidth="850"
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
       MaxHeight="485" MaxWidth="850"
       Title="Edit Wastelog"
       Background="White">
 
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition />
-            <!-- Content Area -->
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="Edit WasteLog" 
-                       FontSize="20" FontWeight="Bold" 
+            <TextBlock Text="Edit Waste Log"
+                       FontSize="20" FontWeight="Bold"
                        Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-                BorderThickness="1" Margin="10" Padding="15">
+        <!-- Form Card -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="20,16">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
 
-                    <Label x:Name="lblItemCount" Margin="0 30 500 0" FontSize="14" FontWeight="Bold" >Item Count:</Label>
-                    <TextBox x:Name="txtItemCount" Margin="0 10 500 0" Height="25" Width="200" ></TextBox>
-                    <Label x:Name="lblWasteReason" Margin="0 30 500 0" FontSize="14" FontWeight="Bold" >Waste Reason:</Label>
-                    <TextBox x:Name="txtWasteReason" Margin="50 10 370 0" Height="150" Width="340" TextWrapping="Wrap" ></TextBox>
+                    <TextBlock Text="Item Count:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtItemCount"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             Margin="0,0,0,14"/>
 
-                    <Button x:Name="btnSaveWasteLogEdit" Content="Save" Margin="350 -40 00 0" Width="100" Height="30" Click="btnSaveWasteLogEdit_Click" ></Button>
-                    <Button x:Name="btnCancelWasteLogEdit" Content="Cancel" Margin="650 -40 0 0" Width="100" Height="30" Click="btnCancelWasteLogEdit_Click" ></Button>
+                    <TextBlock Text="Waste Reason:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtWasteReason"
+                             Height="120" Padding="6"
+                             VerticalContentAlignment="Top"
+                             TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+
                 </StackPanel>
             </ScrollViewer>
         </Border>
 
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnSaveWasteLogEdit"
+                        Content="Save" Width="100" Height="32"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        Click="btnSaveWasteLogEdit_Click"/>
+                <Button x:Name="btnCancelWasteLogEdit"
+                        Content="Cancel" Width="100" Height="32"
+                        Style="{StaticResource BtnMuted}"
+                        Click="btnCancelWasteLogEdit_Click"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>

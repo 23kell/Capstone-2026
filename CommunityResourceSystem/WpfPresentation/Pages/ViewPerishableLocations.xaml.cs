@@ -78,7 +78,11 @@ namespace WpfPresentation.Pages
 
         private void btnViewLocation_Click(object sender, RoutedEventArgs e)
         {
-            // needs implementation  
+            MessageBox.Show(
+               "View Available Storage is coming soon.",
+               "Coming Soon",
+               MessageBoxButton.OK,
+               MessageBoxImage.Information);
         }
 
         /// <summary>

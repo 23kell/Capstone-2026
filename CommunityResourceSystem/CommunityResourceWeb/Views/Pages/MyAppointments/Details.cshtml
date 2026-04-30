@@ -8,141 +8,152 @@
     Last Updated By: Mouftaou Orou Dramani
     Last Updated:   04/23/2026
     What Was Changed: Initial Creation
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: CRS gold-standard styling pass for May 1st industry presentation:
+                      replaced ad-hoc <div container max-width:750px> + <h4> header
+                      with standard page-header / breadcrumb / page-title; removed
+                      max-width inline style (use standard layout width); replaced
+                      three custom-styled cards (Service & Date/Time, Provider Contact,
+                      Booking Notes) with detail-section / detail-section-header /
+                      detail-section-body pattern; removed all hardcoded inline color
+                      values (background:var(--crs-primary), background:#f0f4f8,
+                      color:#2c5e6f, color:var(--crs-accent) on icons) — section
+                      headers now use shared .detail-section-header styling from
+                      site.css; replaced ad-hoc <div text-muted small> + <div fw-semibold>
+                      label/value pairs with standard <p class="field-label"> +
+                      <p class="field-value"> pattern; removed TempData alert block
+                      per gold-standard rule for feature views; added .appt-notes-preserve
+                      class for white-space: pre-wrap on booking notes (slot-prefixed
+                      per CSS extraction rule); kept btn-danger for Cancel action
+                      (destructive — correct per legend); btn-outline-secondary
+                      retained for Back per canonical detail-view convention.
 *@
 
 @model DataDomain.AppointmentSlotVM
 
 @{
-    ViewData["Title"]      = "Appointment Details";
+    ViewData["Title"] = "Appointment Details";
     ViewData["ActivePage"] = "MyAppointments";
 }
 
-<div class="container py-4" style="max-width: 750px;">
-
-    <div class="d-flex align-items-center mb-4 gap-3">
-        <a asp-controller="MyAppointments" asp-action="Index" class="btn btn-sm btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i>Back to My Appointments
-        </a>
-        <h4 class="fw-bold mb-0" style="color: var(--crs-primary);">
-            <i class="bi bi-calendar-event me-2"></i>Appointment Details
-        </h4>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="MyAppointments" asp-action="Index">My Appointments</a>
+                </li>
+                <li class="breadcrumb-item active">Details</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-calendar-event me-2" style="color:var(--crs-primary)"></i>Appointment Details
+        </h1>
+        <p class="page-subtitle">@Model.ServiceName</p>
     </div>
+    <a asp-controller="MyAppointments" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Back to My Appointments
+    </a>
+</div>
 
-    @if (TempData["ErrorMessage"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
+<div class="row g-3">
+    <div class="col-lg-8">
 
-    <!-- Service & Date/Time Card -->
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-header fw-bold" style="background: var(--crs-primary); color: white; border-radius: 8px 8px 0 0;">
-            <i class="bi bi-info-circle me-2"></i>@Model.ServiceName
-        </div>
-        <div class="card-body">
-            <div class="row g-3">
-                <div class="col-sm-6">
-                    <div class="d-flex align-items-start gap-2">
-                        <i class="bi bi-calendar3 mt-1" style="color: var(--crs-accent);"></i>
-                        <div>
-                            <div class="text-muted" style="font-size: 12px;">Date</div>
-                            <div class="fw-semibold">@Model.SlotDateDisplay</div>
-                        </div>
+        <!-- Service & Date/Time -->
+        <div class="detail-section mb-3">
+            <div class="detail-section-header">
+                <i class="bi bi-info-circle me-1"></i> @Model.ServiceName
+            </div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="field-label">
+                            <i class="bi bi-calendar3 me-1"></i> Date
+                        </p>
+                        <p class="field-value">@Model.SlotDateDisplay</p>
                     </div>
-                </div>
-                <div class="col-sm-6">
-                    <div class="d-flex align-items-start gap-2">
-                        <i class="bi bi-clock mt-1" style="color: var(--crs-accent);"></i>
-                        <div>
-                            <div class="text-muted" style="font-size: 12px;">Time</div>
-                            <div class="fw-semibold">@Model.SlotTimeDisplay</div>
-                        </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">
+                            <i class="bi bi-clock me-1"></i> Time
+                        </p>
+                        <p class="field-value">@Model.SlotTimeDisplay</p>
                     </div>
-                </div>
-                <div class="col-sm-6">
-                    <div class="d-flex align-items-start gap-2">
-                        <i class="bi bi-stopwatch mt-1" style="color: var(--crs-accent);"></i>
-                        <div>
-                            <div class="text-muted" style="font-size: 12px;">Duration</div>
-                            <div class="fw-semibold">@(Model.DurationMinutes.HasValue ? $"{Model.DurationMinutes} minutes" : "N/A")</div>
-                        </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">
+                            <i class="bi bi-stopwatch me-1"></i> Duration
+                        </p>
+                        <p class="field-value">@(Model.DurationMinutes.HasValue ? $"{Model.DurationMinutes} minutes" : "N/A")</p>
                     </div>
-                </div>
-                <div class="col-sm-6">
-                    <div class="d-flex align-items-start gap-2">
-                        <i class="bi bi-tag mt-1" style="color: var(--crs-accent);"></i>
-                        <div>
-                            <div class="text-muted" style="font-size: 12px;">Service Type</div>
-                            <div class="fw-semibold">@Model.ServiceType</div>
-                        </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">
+                            <i class="bi bi-tag me-1"></i> Service Type
+                        </p>
+                        <p class="field-value">@Model.ServiceType</p>
                     </div>
-                </div>
-                <div class="col-12">
-                    <div class="d-flex align-items-start gap-2">
-                        <i class="bi bi-geo-alt mt-1" style="color: var(--crs-accent);"></i>
-                        <div>
-                            <div class="text-muted" style="font-size: 12px;">Location</div>
-                            <div class="fw-semibold">@Model.LocationDisplay</div>
-                        </div>
+                    <div class="col-12">
+                        <p class="field-label">
+                            <i class="bi bi-geo-alt me-1"></i> Location
+                        </p>
+                        <p class="field-value mb-0">@Model.LocationDisplay</p>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Provider Contact Card -->
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-header fw-semibold" style="background: #f0f4f8; color: #2c5e6f;">
-            <i class="bi bi-person-lines-fill me-2"></i>Provider Contact
-        </div>
-        <div class="card-body">
-            <div class="row g-3">
-                <div class="col-sm-6">
-                    <div class="d-flex align-items-start gap-2">
-                        <i class="bi bi-telephone mt-1 text-muted"></i>
-                        <div>
-                            <div class="text-muted" style="font-size: 12px;">Phone</div>
-                            <div>@(string.IsNullOrWhiteSpace(Model.ProviderPhone) ? "N/A" : Model.ProviderPhone)</div>
-                        </div>
+        <!-- Provider Contact -->
+        <div class="detail-section mb-3">
+            <div class="detail-section-header">
+                <i class="bi bi-person-lines-fill me-1"></i> Provider Contact
+            </div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="field-label">
+                            <i class="bi bi-telephone me-1"></i> Phone
+                        </p>
+                        <p class="field-value mb-0">
+                            @(string.IsNullOrWhiteSpace(Model.ProviderPhone) ? "N/A" : Model.ProviderPhone)
+                        </p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">
+                            <i class="bi bi-envelope me-1"></i> Email
+                        </p>
+                        <p class="field-value mb-0">
+                            @(string.IsNullOrWhiteSpace(Model.ProviderEmail) ? "N/A" : Model.ProviderEmail)
+                        </p>
                     </div>
                 </div>
-                <div class="col-sm-6">
-                    <div class="d-flex align-items-start gap-2">
-                        <i class="bi bi-envelope mt-1 text-muted"></i>
-                        <div>
-                            <div class="text-muted" style="font-size: 12px;">Email</div>
-                            <div>@(string.IsNullOrWhiteSpace(Model.ProviderEmail) ? "N/A" : Model.ProviderEmail)</div>
-                        </div>
-                    </div>
+            </div>
+        </div>
+
+        <!-- Booking Notes -->
+        @if (!string.IsNullOrWhiteSpace(Model.Notes))
+        {
+            <div class="detail-section mb-3">
+                <div class="detail-section-header">
+                    <i class="bi bi-journal-text me-1"></i> Your Booking Notes
+                </div>
+                <div class="detail-section-body">
+                    <p class="field-value mb-0 appt-notes-preserve">@Model.Notes</p>
                 </div>
             </div>
-        </div>
-    </div>
+        }
 
-    <!-- Booking Notes -->
-    @if (!string.IsNullOrWhiteSpace(Model.Notes))
-    {
-        <div class="card border-0 shadow-sm mb-4">
-            <div class="card-header fw-semibold" style="background: #f0f4f8; color: #2c5e6f;">
-                <i class="bi bi-journal-text me-2"></i>Your Booking Notes
-            </div>
-            <div class="card-body">
-                <p class="mb-0" style="white-space: pre-wrap;">@Model.Notes</p>
-            </div>
+        <!-- Actions -->
+        <div class="d-flex gap-2 mb-4">
+            <a asp-controller="MyAppointments" asp-action="Cancel"
+               asp-route-bookingID="@Model.BookingID"
+               class="btn btn-danger">
+                <i class="bi bi-x-circle me-1"></i> Cancel This Appointment
+            </a>
+            <a asp-controller="MyAppointments" asp-action="Index"
+               class="btn btn-outline-secondary">
+                Back to List
+            </a>
         </div>
-    }
 
-    <!-- Actions -->
-    <div class="d-flex gap-3">
-        <a asp-controller="MyAppointments" asp-action="Cancel"
-           asp-route-bookingID="@Model.BookingID"
-           class="btn btn-danger">
-            <i class="bi bi-x-circle me-1"></i>Cancel This Appointment
-        </a>
-        <a asp-controller="MyAppointments" asp-action="Index" class="btn btn-outline-secondary">
-            Back to List
-        </a>
     </div>
 </div>

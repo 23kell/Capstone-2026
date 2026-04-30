@@ -9,6 +9,11 @@
     Last Updated By: Edward McKeown
     Last Updated:   03/29/2026
     What Was Changed: Initial Creation.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Replaced crs-page-header/crs-page-title with standard
+                      page-header/page-title classes. Moved back link into breadcrumb
+                      nav inside page-header. Removed standalone back link div.
 *@
 @model CommunityResourceWeb.Models.ProviderApplicationDetailViewModel
 
@@ -18,18 +23,27 @@
     ViewData["ActivePage"] = "ProviderApplications";
 }
 
-<!-- Back link -->
-<div class="mb-3">
-    <a asp-action="Index" class="text-decoration-none">
-        <i class="bi bi-arrow-left me-1"></i> Back to Application List
-    </a>
-</div>
-
-<div class="crs-page-header">
-    <h1 class="crs-page-title">@app.OrganizationName</h1>
-    <div class="d-flex align-items-center gap-3 mt-1">
-        <span class="@Model.StatusBadgeClass">@app.Status</span>
-        <span class="text-muted small">Application #@app.ApplicationID &mdash; Submitted @app.SubmittedAt.ToString("MMM d, yyyy h:mm tt")</span>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="ProviderApplication" asp-action="Index">Provider Applications</a>
+                </li>
+                <li class="breadcrumb-item active">@app.OrganizationName</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">@app.OrganizationName</h1>
+        <div class="d-flex align-items-center gap-3 mt-1">
+            <span class="@Model.StatusBadgeClass">@app.Status</span>
+            <span class="text-muted small">
+                Application #@app.ApplicationID &mdash;
+                Submitted @app.SubmittedAt.ToString("MMM d, yyyy h:mm tt")
+            </span>
+        </div>
     </div>
 </div>
 
@@ -44,11 +58,13 @@
 
 <div class="row g-3 mb-4">
 
-    <!-- Left column — org info -->
+    <!-- Left column: org info -->
     <div class="col-md-6">
-        <div class="card h-100">
-            <div class="card-header fw-bold">Organization Information</div>
-            <div class="card-body">
+        <div class="detail-section h-100">
+            <div class="detail-section-header">
+                <i class="bi bi-building me-1"></i> Organization Information
+            </div>
+            <div class="detail-section-body">
                 <dl class="row mb-0">
                     <dt class="col-sm-5">Contact Name</dt>
                     <dd class="col-sm-7">@app.ContactName</dd>
@@ -75,25 +91,29 @@
                     </dd>
 
                     <dt class="col-sm-5">Operating Hours</dt>
-                    <dd class="col-sm-7">@(string.IsNullOrWhiteSpace(app.OperatingHours) ? "Not provided" : app.OperatingHours)</dd>
+                    <dd class="col-sm-7">
+                        @(string.IsNullOrWhiteSpace(app.OperatingHours) ? "Not provided" : app.OperatingHours)
+                    </dd>
                 </dl>
             </div>
         </div>
     </div>
 
-    <!-- Right column — location + description -->
+    <!-- Right column: location + description -->
     <div class="col-md-6">
-        <div class="card h-100">
-            <div class="card-header fw-bold">Location &amp; Description</div>
-            <div class="card-body">
-                <p class="mb-1 fw-semibold">Address</p>
-                <p class="text-muted mb-3">
+        <div class="detail-section h-100">
+            <div class="detail-section-header">
+                <i class="bi bi-geo-alt me-1"></i> Location &amp; Description
+            </div>
+            <div class="detail-section-body">
+                <p class="field-label">Address</p>
+                <p class="field-value mb-3">
                     @app.Address<br />
                     @app.City, @app.State @app.ZipCode
                 </p>
 
-                <p class="mb-1 fw-semibold">Description of Services</p>
-                <p class="text-muted mb-0">
+                <p class="field-label">Description of Services</p>
+                <p class="field-value mb-0">
                     @(string.IsNullOrWhiteSpace(app.Description) ? "Not provided" : app.Description)
                 </p>
             </div>
@@ -105,12 +125,13 @@
 <!-- Approve / Deny forms — only shown for Pending applications -->
 @if (Model.IsPending)
 {
-    <div class="card border-0 bg-light mb-4">
-        <div class="card-body">
-            <h5 class="fw-bold mb-3">Admin Decision</h5>
-
+    <div class="detail-section mb-4">
+        <div class="detail-section-header">
+            <i class="bi bi-check2-square me-1"></i> Admin Decision
+        </div>
+        <div class="detail-section-body">
             <div class="mb-3">
-                <label for="reviewNotes" class="form-label fw-semibold">
+                <label for="reviewNotes" class="form-label fw-bold">
                     Admin Notes <span class="text-muted fw-normal">(optional)</span>
                 </label>
                 <textarea id="reviewNotes" name="reviewNotes" class="form-control" rows="3"

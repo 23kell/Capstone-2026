@@ -1,16 +1,26 @@
 <!--
-    Creator:    Yahya Halim
-    Created:    01/30/2026
-    Summary:    The "Where to Donate" page displays a grid of service provider cards that
-                the user can browse. Each card shows the provider's name, description,
-                address, and phone number with action buttons for "View Details", "Edit"
-                (admin only), and "Donate Now". Clicking "Donate Now" navigates to the
-                Add Donation form pre-filled with the selected provider. Admins can also
-                add new providers via the header button.
-    Last Updated By:    Yahya Halim
-    Last Updated:       02/10/2026
-    What Was Changed:   Redesigned UI with gradient header, modern shadow cards, hover
-                        effects, and polished action buttons.
+    Creator:          Yahya Halim
+    Created:          01/30/2026
+    Summary:          The "Where to Donate" page displays a grid of service provider cards that
+                      the user can browse. Each card shows the provider's name, description,
+                      address, and phone number with action buttons for "View Details", "Edit"
+                      (admin only), and "Donate Now". Clicking "Donate Now" navigates to the
+                      Add Donation form pre-filled with the selected provider. Admins can also
+                      add new providers via the header button.
+    Last Updated By:  Yahya Halim
+    Last Updated:     02/10/2026
+    What Was Changed: Redesigned UI with gradient header, modern shadow cards, hover
+                      effects, and polished action buttons.
+    Last Updated By:  Edward McKeown
+    Last Updated:     04/27/2026
+    What Was Changed: Gold standard compliance: removed LinearGradientBrush from header
+                      (replaced with flat #4A90A4); corrected d:DesignHeight to 485;
+                      added MaxHeight="485" MaxWidth="850"; set Background="White" on Page;
+                      corrected header Padding to "15,10" and title FontSize to 20;
+                      replaced local BtnAddProvider style usage on btnManageDonation with
+                      BtnTeal StaticResource and btnAddOrganization with BtnPrimary
+                      StaticResource; removed empty unused Grid Row 1; corrected
+                      FontWeight="SemiBold" to "Bold" in CardActionButton style.
 -->
 <Page x:Class="WpfPresentation.Pages.pgWhereToDonate"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -19,39 +29,18 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:WpfPresentation"
       mc:Ignorable="d" 
-      d:DesignHeight="550" d:DesignWidth="850"
-      Title="Where to Donate" Loaded="Page_Loaded" Background="#F0F2F5">
+      MaxHeight="485" MaxWidth="850"
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="Where to Donate" Loaded="Page_Loaded" Background="White">
 
     <Page.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
-        
-        <!-- Add Provider button style -->
-        <Style x:Key="BtnAddProvider" TargetType="Button">
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="#4A90A4"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="border" Background="White" CornerRadius="6" Padding="16,8">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#E3F2FD"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
 
-        <!-- Card action button -->
+        <!-- Card action button: used inside DataTemplate (exempt from global StaticResource rule) -->
         <Style x:Key="CardActionButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -70,7 +59,7 @@
             </Setter>
         </Style>
 
-        <!-- Donate Now button -->
+        <!-- Donate Now button : inside DataTemplate card design (exempt from global StaticResource rule) -->
         <Style x:Key="DonateButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -99,42 +88,31 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Header with gradient -->
-        <Border Grid.Row="0" Padding="25,18">
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#4A90A4" Offset="0"/>
-                    <GradientStop Color="#5AA3B8" Offset="1"/>
-                </LinearGradientBrush>
-            </Border.Background>
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
             <DockPanel>
-                <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="Where to Donate" FontSize="22" FontWeight="Bold" Foreground="White"/>
-                    <TextBlock Text="Select a provider to start your donation" 
-                               FontSize="12" Foreground="#D0EBF3" Margin="0,3,0,0"/>
-                </StackPanel>
+                <TextBlock Text="Where to Donate" FontSize="20" FontWeight="Bold" Foreground="White"
+                           VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button x:Name="btnManageDonation" Content="My Donation" 
-                            VerticalAlignment="Center" Margin="0,0,10,0"
-                            Style="{StaticResource BtnAddProvider}"
+                    <Button x:Name="btnManageDonation" Content="My Donation"
+                            VerticalAlignment="Center" Width="100" Margin="0,0,10,0" Height="32"
+                            Style="{StaticResource BtnNeutral}"
                             Click="btnManageDonation_Click"/>
-                    <Button x:Name="btnAddOrganization" Content="+  Add Provider" 
-                            VerticalAlignment="Center"
-                            Visibility="Collapsed" Style="{StaticResource BtnAddProvider}"
+                    <Button x:Name="btnAddOrganization" Content="+  Add Provider"
+                            VerticalAlignment="Center" Width="100" Height="32"
+                            Visibility="Collapsed"
+                            Style="{StaticResource BtnPrimary}"
                             Click="btnAddOrganization_Click"/>
                 </StackPanel>
             </DockPanel>
         </Border>
 
-        
-
         <!-- Provider Cards -->
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="15">
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="15">
             <ItemsControl x:Name="icOrganizations">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -143,7 +121,7 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Width="280" MinHeight="230" Margin="12" Background="White" 
+                        <Border Width="280" MinHeight="230" Margin="12" Background="White"
                                 CornerRadius="10" BorderBrush="#E8EAED" BorderThickness="1">
                             <Border.Effect>
                                 <DropShadowEffect BlurRadius="12" Color="#000000" Opacity="0.06" ShadowDepth="2"/>
@@ -163,33 +141,33 @@
                                     <RowDefinition Height="*"/>
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
-                                
+
                                 <!-- Provider Name -->
-                                <TextBlock Grid.Row="0" Text="{Binding OrganizationName}" FontSize="17" 
-                                           FontWeight="Bold" Foreground="#2C3E50" TextWrapping="Wrap" 
+                                <TextBlock Grid.Row="0" Text="{Binding OrganizationName, Mode=OneWay}" FontSize="17"
+                                           FontWeight="Bold" Foreground="#2C3E50" TextWrapping="Wrap"
                                            Margin="0,0,0,8"/>
-                                
+
                                 <!-- Description -->
                                 <StackPanel Grid.Row="1" VerticalAlignment="Top">
-                                    <TextBlock Text="{Binding Description}" FontSize="12" Foreground="#7F8C8D" 
+                                    <TextBlock Text="{Binding Description, Mode=OneWay}" FontSize="12" Foreground="#7F8C8D"
                                                TextWrapping="Wrap"/>
                                 </StackPanel>
-                                
+
                                 <!-- Footer info + buttons -->
                                 <StackPanel Grid.Row="2">
                                     <Border BorderBrush="#EEF0F2" BorderThickness="0,1,0,0" Margin="0,8,0,0" Padding="0,8,0,0">
                                         <StackPanel>
-                                            <TextBlock Text="{Binding Address}" FontSize="11" Foreground="#95A5A6" Margin="0,0,0,2"/>
-                                            <TextBlock Text="{Binding PhoneNumber}" FontSize="11" Foreground="#95A5A6" Margin="0,0,0,10"/>
+                                            <TextBlock Text="{Binding Address, Mode=OneWay}" FontSize="11" Foreground="#95A5A6" Margin="0,0,0,2"/>
+                                            <TextBlock Text="{Binding PhoneNumber, Mode=OneWay}" FontSize="11" Foreground="#95A5A6" Margin="0,0,0,10"/>
                                         </StackPanel>
                                     </Border>
                                     <Button x:Name="btnViewDetails" Content="View Details" Height="30" Margin="2,0,0,6"
-                                                Background="#F7F9FA" Foreground="#2C3E50" BorderBrush="#D5D8DC"
-                                                Style="{StaticResource CardActionButton}"
-                                                Click="btnViewDetails_Click" Tag="{Binding}"/>
-                                    <Button x:Name="btnDonateNow" Content="Donate Now" Height="34" 
+                                            Background="#F7F9FA" Foreground="#2C3E50" BorderBrush="#D5D8DC"
+                                            Style="{StaticResource CardActionButton}"
+                                            Click="btnViewDetails_Click" Tag="{Binding Mode=OneWay}"/>
+                                    <Button x:Name="btnDonateNow" Content="Donate Now" Height="34"
                                             Style="{StaticResource DonateButton}"
-                                            Click="btnDonateNow_Click" Tag="{Binding}"/>
+                                            Click="btnDonateNow_Click" Tag="{Binding Mode=OneWay}"/>
                                 </StackPanel>
                             </Grid>
                         </Border>

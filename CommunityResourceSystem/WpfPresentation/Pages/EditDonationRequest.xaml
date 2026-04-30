@@ -2,12 +2,27 @@
 <Summary>
 Creator: Cooper Wilson
 Created: 03/24/2026
-Summary: Based on CreateDonationRequestPage layout, adapted for editing an existing donation request.
-         Allows a user to edit a donation request that they have already made.
-Last Updated By:    
-Last Updated:       
-What Was Changed:   Initial creation
-<Summary>
+Summary: Based on CreateDonationRequestPage layout, adapted for editing an existing
+         donation request. Allows a user to edit a donation request they have made.
+Last Updated By: Edward McKeown
+Last Updated:    04/15/2026
+What Was Changed: Fixed header from ALL CAPS "EDIT A DONATION REQUEST" to title case.
+                  Completed blank Last Updated By / Last Updated fields. Replaced inline
+                  Background="#4A90A4" on btnAddLine, btnSubmitDonationRequest, and
+                  btnCancelEdit with BtnTeal, BtnPrimary, and BtnMuted respectively.
+                  Moved Submit and Cancel buttons from inside ScrollViewer floating grid
+                  into a proper footer row (Row 2, Height=50). Added teal section heading
+                  cards. Applied teal ColumnHeaderStyle and AlternatingRowBackground to
+                  dgLineItems DataGrid. Normalized field sizing to Height=28 Padding=6,0.
+                  City/State/Zip regrouped into single row matching CreateDonationRequestPage.
+                  All x:Name and Click handlers unchanged.
+Last Updated By: Edward McKeown
+Last Updated:    04/27/2026
+What Was Changed: Gold standard compliance — upload was the pre-04/15 version lacking
+                  MaxHeight="485" MaxWidth="850", standard 50/*/50 Grid layout, gold
+                  standard footer, and button style resources. Adopted project file gold
+                  standard version in full. All x:Name and Click handlers preserved.
+</Summary>
 -->
 <Page x:Class="WpfPresentation.Pages.EditDonationRequest"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -15,129 +30,103 @@ What Was Changed:   Initial creation
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
       Title="Edit Donation Request"
       Background="White">
+
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content -->
-            <RowDefinition />
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="EDIT A DONATION REQUEST"
+            <TextBlock Text="Edit Donation Request"
                        FontSize="20" FontWeight="Bold"
                        Foreground="White"/>
         </Border>
 
-        <!-- Main Content -->
+        <!-- Content -->
         <Border Grid.Row="1" BorderBrush="#CCCCCC"
-                BorderThickness="1" Margin="10" Padding="15">
+                BorderThickness="1" Margin="10,8,10,0" Padding="16,12">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
 
-                    <!-- ===== Request Header ===== -->
-                    <TextBlock Text="Request Details"
-                               FontSize="15" FontWeight="SemiBold"
-                               Margin="0,0,0,10"/>
+                    <!-- Section: Request Details -->
+                    <Border BorderBrush="#4A90A4" BorderThickness="3,0,0,0"
+                            Padding="10,6" Margin="0,0,0,12" Background="#F7FBFD">
+                        <TextBlock Text="Request Details"
+                                   FontSize="13" FontWeight="Bold" Foreground="#2C3E50"/>
+                    </Border>
 
-                    <!-- Address Fields -->
-                    <Grid Margin="0,0,0,10">
+                    <!-- Street Address -->
+                    <TextBlock Text="Street Address" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtStreetAddress" Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center" Margin="0,0,0,4"/>
+                    <TextBlock x:Name="lblStreetAddressWarning"
+                               Text="Street address is required."
+                               Foreground="Red" FontSize="11" Margin="2,0,0,10"
+                               Visibility="Collapsed"/>
+
+                    <!-- City / State / Zip -->
+                    <Grid Margin="0,0,0,4">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="20"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <!-- Row 0: Street Address -->
-                        <StackPanel Grid.Row="0" Grid.ColumnSpan="3">
-                            <TextBlock Text="Street Address"
-                                       FontWeight="SemiBold" Margin="0,0,0,3"/>
-                            <TextBox x:Name="txtStreetAddress"
-                                     Height="28" Padding="5,4"/>
-                            <TextBlock x:Name="lblStreetAddressWarning"
-                                       Text="Street address is required."
-                                       Foreground="Red" FontSize="11"
-                                       Margin="2,2,0,0"
-                                       Visibility="Collapsed"/>
-                        </StackPanel>
-
-                        <!-- Row 1: City and State -->
-                        <StackPanel Grid.Row="1" Grid.Column="0">
-                            <TextBlock Text="City"
-                                       FontWeight="SemiBold" Margin="0,0,0,3"/>
-                            <TextBox x:Name="txtCity"
-                                     Height="28" Padding="5,4"/>
-                            <TextBlock x:Name="lblCityWarning"
-                                       Text="City is required."
-                                       Foreground="Red" FontSize="11"
-                                       Margin="2,2,0,0"
-                                       Visibility="Collapsed"/>
-                        </StackPanel>
-
-                        <StackPanel Grid.Row="1" Grid.Column="2">
-                            <TextBlock Text="State"
-                                       FontWeight="SemiBold" Margin="0,0,0,3"/>
-                            <TextBox x:Name="txtState"
-                                     Height="28" Padding="5,4"/>
-                            <TextBlock x:Name="lblStateWarning"
-                                       Text="State is required."
-                                       Foreground="Red" FontSize="11"
-                                       Margin="2,2,0,0"
-                                       Visibility="Collapsed"/>
-                        </StackPanel>
-
-                        <!-- Row 2: Zip Code (spanning both columns for simplicity) -->
-                        <StackPanel Grid.Row="2" Grid.ColumnSpan="3">
-                            <TextBlock Text="Zip Code"
-                                       FontWeight="SemiBold" Margin="0,0,0,3"/>
-                            <TextBox x:Name="txtZipCode"
-                                     Height="28" Padding="5,4" MaxLength="10"/>
-                            <TextBlock x:Name="lblZipCodeWarning"
-                                       Text="Zip code is required."
-                                       Foreground="Red" FontSize="11"
-                                       Margin="2,2,0,0"
-                                       Visibility="Collapsed"/>
-                        </StackPanel>
-                    </Grid>
-
-                    <!-- Pickup / Delivery Option & Status -->
-                    <Grid Margin="0,0,0,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="20"/>
-                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="110"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- Status (read-only) -->
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="Status"
-                                       FontWeight="SemiBold" Margin="0,0,0,3"/>
-                            <TextBox x:Name="txtStatus"
-                                     IsReadOnly="True"
-                                     Height="28"
-                                     Padding="5,4"
-                                     Background="#F0F0F0"
-                                     Foreground="Gray"/>
+                            <TextBlock Text="City" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtCity" Height="28" Padding="6,0" VerticalContentAlignment="Center"/>
+                            <TextBlock x:Name="lblCityWarning" Text="City is required."
+                                       Foreground="Red" FontSize="11" Margin="2,2,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="State" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtState" Height="28" Padding="6,0" VerticalContentAlignment="Center"/>
+                            <TextBlock x:Name="lblStateWarning" Text="State is required."
+                                       Foreground="Red" FontSize="11" Margin="2,2,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Zip Code" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtZipCode" Height="28" Padding="6,0"
+                                     VerticalContentAlignment="Center" MaxLength="10"/>
+                            <TextBlock x:Name="lblZipCodeWarning" Text="Zip code is required."
+                                       Foreground="Red" FontSize="11" Margin="2,2,0,0" Visibility="Collapsed"/>
                         </StackPanel>
                     </Grid>
 
-                    <Separator Margin="0,5,0,10"/>
+                    <!-- Status (read-only) -->
+                    <Grid Margin="0,10,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Status" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtStatus" IsReadOnly="True"
+                                     Height="28" Padding="6,0" VerticalContentAlignment="Center"
+                                     Background="#F0F0F0" Foreground="Gray"/>
+                        </StackPanel>
+                    </Grid>
 
-                    <!-- ===== Line Items ===== -->
-                    <TextBlock Text="Items Being Requested"
-                               FontSize="15" FontWeight="SemiBold"
-                               Margin="0,0,0,8"/>
+                    <Separator Margin="0,12,0,12"/>
 
-                    <!-- Add a line item row -->
+                    <!-- Section: Line Items -->
+                    <Border BorderBrush="#4A90A4" BorderThickness="3,0,0,0"
+                            Padding="10,6" Margin="0,0,0,12" Background="#F7FBFD">
+                        <TextBlock Text="Items Being Requested"
+                                   FontSize="13" FontWeight="Bold" Foreground="#2C3E50"/>
+                    </Border>
+
+                    <!-- Add line item row -->
                     <Grid Margin="0,0,0,8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -149,128 +138,99 @@ What Was Changed:   Initial creation
                             <ColumnDefinition Width="90"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- Item ID -->
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="Item" FontWeight="SemiBold" Margin="0,0,0,3"/>
-                            <TextBox x:Name="txtItemID"
-                                     Text="Enter item name..."
-                                     Padding="5,4"
-                                     Foreground="Gray"
+                            <TextBlock Text="Item" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtItemID" Height="28" Padding="6,0"
+                                     VerticalContentAlignment="Center"
+                                     Text="Enter item name..." Foreground="Gray"
                                      GotFocus="TxtItemID_GotFocus"
                                      LostFocus="TxtItemID_LostFocus"/>
-                            <TextBlock x:Name="lblItemIDWarning"
-                                       Text="Item name is required."
-                                       Foreground="Red" FontSize="11"
-                                       Margin="2,2,0,0"
-                                       Visibility="Collapsed"/>
+                            <TextBlock x:Name="lblItemIDWarning" Text="Item name is required."
+                                       Foreground="Red" FontSize="11" Margin="2,2,0,0" Visibility="Collapsed"/>
                         </StackPanel>
 
-                        <!-- Quantity -->
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="Quantity" FontWeight="SemiBold" Margin="0,0,0,3"/>
-                            <TextBox x:Name="txtQuantity"
-                                     Text="1"
-                                     Padding="5,4"
-                                     TextAlignment="Center"
+                            <TextBlock Text="Qty" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtQuantity" Height="28" Padding="6,0"
+                                     VerticalContentAlignment="Center"
+                                     Text="1" TextAlignment="Center"
                                      PreviewTextInput="TxtQuantity_PreviewTextInput"/>
-                            <TextBlock x:Name="lblQuantityWarning"
-                                       Text="Must be ≥ 1."
-                                       Foreground="Red" FontSize="11"
-                                       Margin="2,2,0,0"
-                                       Visibility="Collapsed"/>
+                            <TextBlock x:Name="lblQuantityWarning" Text="Must be ≥ 1."
+                                       Foreground="Red" FontSize="11" Margin="2,2,0,0" Visibility="Collapsed"/>
                         </StackPanel>
 
-                        <!-- Perishable -->
                         <StackPanel Grid.Column="4" VerticalAlignment="Bottom">
-                            <TextBlock Text="Perishable?" FontWeight="SemiBold" Margin="0,0,0,3"/>
-                            <CheckBox x:Name="chkPerishable"
-                                      Content="Yes"
-                                      VerticalAlignment="Center"
-                                      Height="28"/>
+                            <TextBlock Text="Perishable?" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                            <CheckBox x:Name="chkPerishable" Content="Yes" Height="28" VerticalAlignment="Center"/>
                         </StackPanel>
 
-                        <!-- Add Line Button -->
-                        <Button Grid.Column="6"
-                                x:Name="btnAddLine"
-                                Content="Add Item"
-                                Height="28"
+                        <Button Grid.Column="6" x:Name="btnAddLine"
+                                Content="+ Add Item" Height="28" Width="90"
                                 VerticalAlignment="Bottom"
-                                Background="#4A90A4"
-                                Foreground="White"
+                                Style="{StaticResource BtnTeal}"
                                 FontWeight="Bold"
-                                BorderThickness="0"
                                 Click="BtnAddLine_Click"/>
                     </Grid>
 
                     <!-- Line Items DataGrid -->
                     <DataGrid x:Name="dgLineItems"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
+                              AutoGenerateColumns="False" IsReadOnly="True"
                               HeadersVisibility="Column"
                               GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#EEEEEE"
+                              AlternatingRowBackground="#F7FBFD"
                               CanUserResizeRows="False"
-                              BorderBrush="#CCCCCC"
-                              BorderThickness="1"
-                              RowHeaderWidth="0"
-                              MaxHeight="120"
-                              Margin="0,0,0,4" MouseDoubleClick="dgLineItems_MouseDoubleClick">
+                              BorderBrush="#CCCCCC" BorderThickness="1"
+                              RowHeaderWidth="0" MaxHeight="120"
+                              Margin="0,0,0,4"
+                              MouseDoubleClick="dgLineItems_MouseDoubleClick">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background"      Value="#4A90A4"/>
+                                <Setter Property="Foreground"      Value="White"/>
+                                <Setter Property="FontWeight"      Value="SemiBold"/>
+                                <Setter Property="FontSize"        Value="12"/>
+                                <Setter Property="Padding"         Value="8,5"/>
+                                <Setter Property="BorderBrush"     Value="#3A7A8A"/>
+                                <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Item"
-                                               Binding="{Binding ItemID}"
-                                               Width="*"/>
-                            <DataGridTextColumn Header="Quantity"
-                                               Binding="{Binding Quantity}"
-                                               Width="70"/>
-                            <DataGridCheckBoxColumn Header="Perishable"
-                                               Binding="{Binding Perishable}"
-                                               Width="80"/>
+                            <DataGridTextColumn Header="Item"      Binding="{Binding ItemID}"    Width="*"/>
+                            <DataGridTextColumn Header="Quantity"  Binding="{Binding Quantity}"  Width="70"/>
+                            <DataGridCheckBoxColumn Header="Perishable" Binding="{Binding Perishable}" Width="80"/>
                         </DataGrid.Columns>
                     </DataGrid>
 
                     <TextBlock x:Name="lblLineItemsWarning"
                                Text="At least one item is required."
                                Foreground="Red" FontSize="11"
-                               Margin="2,0,0,6"
-                               Visibility="Collapsed"/>
+                               Margin="2,0,0,8" Visibility="Collapsed"/>
 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition/>
-                            <ColumnDefinition/>
-                        </Grid.ColumnDefinitions>
-                        
-                        <!-- Submit Button -->
-                        <Button x:Name="btnSubmitDonationRequest"
-                            Content="Submit Request"
-                            Height="35"
-                            HorizontalAlignment="Right"
-                            Background="#4A90A4"
-                            Foreground="White"
-                            FontWeight="Bold"
-                            BorderThickness="0"
-                            Margin="0,4,0,10"
-                            Padding="10 0"
-                            Grid.Column="1"
-                            Click="BtnSubmitDonationRequest_Click"/>
-
-                        <!-- Cancel Button -->
-                        <Button x:Name="btnCancelEdit"
-                            Content="Cancel"
-                            Height="35"
-                            HorizontalAlignment="Right"
-                            Background="#4A90A4"
-                            Foreground="White"
-                            FontWeight="Bold"
-                            BorderThickness="0"
-                            Margin="0,4,120,10"
-                            Padding="10 0"
-                            Grid.Column="1" Click="btnCancelEdit_Click"/>
-                    </Grid>
-
-
-                    <Separator Margin="0,0,0,10"/>
                 </StackPanel>
             </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnSubmitDonationRequest"
+                        Content="Submit Request" Width="130" Height="32"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        FontWeight="Bold"
+                        Click="BtnSubmitDonationRequest_Click"/>
+                <Button x:Name="btnCancelEdit"
+                        Content="Cancel" Width="100" Height="32"
+                        Style="{StaticResource BtnMuted}"
+                        FontWeight="Bold"
+                        Click="btnCancelEdit_Click"/>
+            </StackPanel>
         </Border>
     </Grid>
 </Page>

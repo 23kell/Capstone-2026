@@ -23,7 +23,7 @@ namespace LogicLayerInterfaces
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        bool Subscribe(string userID, string GroupName);
+        bool Subscribe(string userID, string GroupsName);
 
         /// <summary>
         /// Creator: Edward McKeown
@@ -34,7 +34,7 @@ namespace LogicLayerInterfaces
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        bool Unsubscribe(string userID, string GroupName);
+        bool Unsubscribe(string userID, string GroupsName);
 
         /// <summary>
         /// Creator: Edward McKeown

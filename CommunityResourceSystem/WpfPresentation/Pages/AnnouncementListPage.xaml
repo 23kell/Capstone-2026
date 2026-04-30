@@ -10,7 +10,7 @@
 
                     Layout: MaxHeight=485, MaxWidth=850, 3-row Grid with teal
                     header. DataGrid avoids horizontal scroll by tucking
-                    overflow columns (GroupName, ImportantDateTime, Details
+                    overflow columns (GroupsName, ImportantDateTime, Details
                     preview) into a RowDetailsTemplate that expands on row
                     selection.
 
@@ -192,7 +192,7 @@
                                            FontWeight="SemiBold" FontSize="12"
                                            Margin="0,0,8,4"/>
                                 <TextBlock Grid.Row="0" Grid.Column="1"
-                                           Text="{Binding GroupName}"
+                                           Text="{Binding GroupsName}"
                                            FontSize="12" Margin="0,0,0,4"/>
 
                                 <TextBlock Grid.Row="1" Grid.Column="0"

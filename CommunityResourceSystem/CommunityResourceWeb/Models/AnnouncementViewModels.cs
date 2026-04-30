@@ -181,7 +181,7 @@ namespace CommunityResourceWeb.Models
         public DateTime? ImportantDateTime { get; set; }
 
         [Display(Name = "Group Name")]
-        public string GroupName { get; set; } = string.Empty;
+        public string GroupsName { get; set; } = string.Empty;
 
         // Dropdown source lists for the view.
         public static List<string> TypeChoices => new()

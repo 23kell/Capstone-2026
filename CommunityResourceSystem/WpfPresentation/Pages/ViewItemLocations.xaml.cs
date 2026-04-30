@@ -1,5 +1,4 @@
 ﻿using System;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,10 +22,28 @@ namespace WpfPresentation.Pages
     /// <summary>
     /// Creator: Hunter Jordan
     /// Created: 2026-02-09
-    /// Summary: Code for View list of ItemLocations page
+    /// Summary: Code for View list of ItemLocations page.
     /// Last Updated By: Hunter Jordan
     /// Last Updated: 2026-02-09
-    /// What Was Changed: Initial Creation
+    /// What Was Changed: Initial Creation.
+    /// Last Updated By: Camren Munn
+    /// Last Updated: 04/23/2026
+    /// What Was Changed: Added datStorageLocations_MouseDoubleClick to navigate
+    ///                   to ItemLocationDetails when a row is double-clicked.
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 04/27/2026
+    /// What Was Changed: Merged Camren Munn's 04/23/2026 datStorageLocations_MouseDoubleClick
+    ///                   method onto the Gold Standard code-behind base. XAML updated to
+    ///                   wire MouseDoubleClick="datStorageLocations_MouseDoubleClick"
+    ///                   on the DataGrid element.
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 04/27/2026
+    /// What Was Changed: Changed LoadDataGrid SelectedIndex from 0 to -1 so no row
+    ///                   is auto-selected (and auto-expanded) on page load.
+    ///                   Added datStorageLocations_PreviewMouseDown handler so clicking
+    ///                   an already-selected row deselects it, collapsing the detail
+    ///                   panel — without this rows had no way to be closed.
+    ///                   Implemented btnViewLocation_Click with a "Coming Soon" popup.
     /// </summary>
     public partial class ViewItemLocations : Page
     {
@@ -37,11 +54,10 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-09
-        /// Summary: Constructor to pass in a UserVM
-        /// will be used to check roles
+        /// Summary: Constructor to pass in a UserVM — used to check roles.
         /// Last Updated By: Hunter Jordan
         /// Last Updated: 2026-02-09
-        /// What Was Changed: Initial Creation
+        /// What Was Changed: Initial Creation.
         /// </summary>
         public ViewItemLocations(UserVM accessToken)
         {
@@ -53,11 +69,11 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-09
-        /// Summary: Checks if the user should see some buttons
-        /// also loads the data grid
+        /// Summary: Checks if the user should see some buttons,
+        ///          then loads the DataGrid.
         /// Last Updated By: Hunter Jordan
         /// Last Updated: 2026-02-09
-        /// What Was Changed: Initial Creation
+        /// What Was Changed: Initial Creation.
         /// </summary>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
@@ -69,27 +85,38 @@ namespace WpfPresentation.Pages
                 btnEditStorage.Visibility = Visibility.Visible;
                 btnDeleteStorage.Visibility = Visibility.Visible;
             }
-            else 
+            else
             {
-
                 btnAddStorage.Visibility = Visibility.Collapsed;
                 btnEditStorage.Visibility = Visibility.Collapsed;
                 btnDeleteStorage.Visibility = Visibility.Collapsed;
             }
         }
 
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-09
+        /// Summary: Displays a "Coming Soon" message — feature not yet implemented.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Replaced empty stub with Coming Soon MessageBox.
+        /// </summary>
         private void btnViewLocation_Click(object sender, RoutedEventArgs e)
         {
-            // needs implementation  
+            MessageBox.Show(
+                "View Available Storage is coming soon.",
+                "Coming Soon",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
 
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-09
-        /// Summary: Sends the user to the CreateItemLocation Page
+        /// Summary: Sends the user to the CreateItemLocation page.
         /// Last Updated By: Hunter Jordan
         /// Last Updated: 2026-02-09
-        /// What Was Changed: Initial Creation
+        /// What Was Changed: Initial Creation.
         /// </summary>
         private void btnAddStorage_Click(object sender, RoutedEventArgs e)
         {
@@ -100,11 +127,11 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-09
-        /// Summary: Sends the user to the CreateItemLocation Page
-        /// sends the selected item to be edited
+        /// Summary: Sends the user to the CreateItemLocation page in edit mode,
+        ///          passing the selected item.
         /// Last Updated By: Hunter Jordan
         /// Last Updated: 2026-02-09
-        /// What Was Changed: Initial Creation
+        /// What Was Changed: Initial Creation.
         /// </summary>
         private void btnEditStorage_Click(object sender, RoutedEventArgs e)
         {
@@ -122,11 +149,12 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-09
-        /// Summary: Asks for conformation to deactivate the record
-        /// if approved it deactivates the record otherwise returns
+        /// Summary: Asks for confirmation to deactivate the selected record.
+        ///          Prevents deactivation if the location still has items stored.
         /// Last Updated By: Hunter Jordan
         /// Last Updated: 2026-02-24
-        /// What Was Changed: Changed it so a user can only deactivate locations with no items in them
+        /// What Was Changed: Changed it so a user can only deactivate locations
+        ///                   with no items in them.
         /// </summary>
         private void btnDeleteStorage_Click(object sender, RoutedEventArgs e)
         {
@@ -147,7 +175,6 @@ namespace WpfPresentation.Pages
 
             try
             {
-                
                 if (!String.IsNullOrWhiteSpace(_currentLocation.ItemID))
                 {
                     MessageBox.Show("Can not deactivate a storage location with items still inside.");
@@ -174,36 +201,66 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-09
-        /// Summary: Sets the ItemsSource for the data grid
-        /// also sets a defualt SelectedIndex
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-02-09
-        /// What Was Changed: Initial Creation
+        /// Summary: Sets the ItemsSource for the DataGrid. SelectedIndex is -1 so
+        ///          no row is pre-selected or pre-expanded on load.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Changed SelectedIndex from 0 to -1 so the detail panel
+        ///                   is not automatically expanded when the page opens.
         /// </summary>
         private void LoadDataGrid()
         {
             try
             {
                 datStorageLocations.ItemsSource = _locationManager.GetItemLocationVMs();
-                datStorageLocations.SelectedIndex = 0;
+                datStorageLocations.SelectedIndex = -1;
             }
             catch (Exception ex)
             {
-
                 MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
             }
         }
 
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/27/2026
+        /// Summary: Handles PreviewMouseLeftButtonDown on the DataGrid. If the user
+        ///          clicks a row that is already selected, deselects it so the
+        ///          RowDetailsTemplate collapses. Without this, rows expanded by a
+        ///          single click have no way to be closed.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void datStorageLocations_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            // Find the DataGridRow under the mouse
+            var row = ItemsControl.ContainerFromElement(
+                datStorageLocations,
+                e.OriginalSource as DependencyObject) as DataGridRow;
+
+            if (row == null)
+            {
+                return;
+            }
+
+            // If the clicked row is already selected, deselect it to collapse the panel
+            if (row.IsSelected)
+            {
+                datStorageLocations.SelectedIndex = -1;
+                e.Handled = true;
+            }
+        }
 
         /// <summary>
         /// Creator: Camren Munn
         /// Created: 04/23/2026
-        /// Summary: Brings up the detail view of the storage location that is double clicked.
+        /// Summary: Navigates to ItemLocationDetails for the storage location
+        ///          that is double-clicked in the DataGrid.
         /// Last Updated By: Camren Munn
         /// Last Updated: 04/23/2026
-        /// What Was Changed: Initial Creation
+        /// What Was Changed: Initial Creation.
         /// </summary>
-
         private void datStorageLocations_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             _currentLocation = datStorageLocations.SelectedItem as ItemLocationVM;

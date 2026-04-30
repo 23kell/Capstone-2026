@@ -1,155 +1,211 @@
-﻿@model DataDomain.ServiceListVM
+﻿@*
+    Creator:        Emilia Keller
+    Created:        02/03/2026
+    Summary:        Admin-only form to edit an existing service list entry.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/25/2026
+    What Was Changed: Full gold standard rewrite — replaced raw scaffold (h1, h4,
+                      form-group/control-label, btn-primary) with page-header/
+                      breadcrumbs/detail-section form pattern; added ViewData;
+                      replaced form-group with mb-3; replaced control-label with
+                      field-label; replaced btn-primary with btn-crs-primary;
+                      fixed state option typos (Kansas, Louisiana).
+*@
 
+@model DataDomain.ServiceListVM
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Edit Service List";
+    ViewData["ActivePage"] = "ServiceList";
 }
 
 @if (User.IsInRole("Admin"))
-{<h1>Edit</h1>
-
-<h4>Edit @Model.ServiceName</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <div class="form-group">
-                    <label asp-for="ServiceName" class="control-label"></label>
-                    <input asp-for="ServiceName" class="form-control" />
-                    <span asp-validation-for="ServiceName" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ServiceDescription" class="control-label"></label>
-                    <input asp-for="ServiceDescription" class="form-control" />
-                    <span asp-validation-for="ServiceDescription" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ListingRequirements" class="control-label"></label>
-                    <input asp-for="ListingRequirements" class="form-control" />
-                    <span asp-validation-for="ListingRequirements" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="WebsiteLink" class="control-label"></label>
-                    <input asp-for="WebsiteLink" class="form-control" />
-                    <span asp-validation-for="WebsiteLink" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="Email" class="control-label"></label>
-                    <input asp-for="Email" class="form-control" />
-                    <span asp-validation-for="Email" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="Phone" class="control-label"></label>
-                    <input asp-for="Phone" class="form-control" />
-                    <span asp-validation-for="Phone" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="GeneralAvailability" class="control-label"></label>
-                    <input asp-for="GeneralAvailability" class="form-control" />
-                    <span asp-validation-for="GeneralAvailability" class="text-danger"></span>
-                </div>
-                <br></br>
-                <div class="form-group">
-                    <label class="control-label">Address Information (Optional)</label>
-                </div>
-                
-                <div class="form-group">
-
-                    <label asp-for="USState" class="control-label"></label>
-                    <select asp-for="USState" class="form-select form-select-sm">
-                        <option value="">N/A</option>
-                        <option value="AL">Alabama (AL)</option>
-                        <option value="AK">Alaska (AK)</option>
-                        <option value="AZ">Arizona (AZ)</option>
-                        <option value="AR">Arkansas (AR)</option>
-                        <option value="AS">American Samoa (AS)</option>
-                        <option value="CA">California (CA)</option>
-                        <option value="CO">Colorado (CO)</option>
-                        <option value="CT">Connecticut (CT)</option>
-                        <option value="DE">Delaware (DE)</option>
-                        <option value="DC">District of Columbia (DC)</option>
-                        <option value="FL">Florida (FL)</option>
-                        <option value="GA">Georgia (GA)</option>
-                        <option value="GU">Guam (GU)</option>
-                        <option value="HI">Hawaii (HI)</option>
-                        <option value="ID">Idaho (ID)</option>
-                        <option value="IL">Illinois (IL)</option>
-                        <option value="IN">Indiana (IN)</option>
-                        <option value="IA">Iowa (IA)</option>
-                        <option value="KS">Kanasas (KS)</option>
-                        <option value="KY">Kentucky (KY)</option>
-                        <option value="KY">Louisiana (KY)</option>
-                        <option value="ME">Maine (ME)</option>
-                        <option value="MD">Maryland (MD)</option>
-                        <option value="MA">Massachusetts (MA)</option>
-                        <option value="MI">Michigan (MI)</option>
-                        <option value="MN">Minnesota (MN)</option>
-                        <option value="MS">Mississippi (MS)</option>
-                        <option value="MO">Missouri (MO)</option>
-                        <option value="MT">Montana (MT)</option>
-                        <option value="NE">Nebraska (NE)</option>
-                        <option value="NV">Nevada (NV)</option>
-                        <option value="NH">New Hampshire (NH)</option>
-                        <option value="NJ">New Jersey (NJ)</option>
-                        <option value="NM">New Mexico (NM)</option>
-                        <option value="NY">New York (NY)</option>
-                        <option value="NC">North Carolina (NC)</option>
-                        <option value="ND">North Dakota (ND)</option>
-                        <option value="MP">Northern Mariana Islands (MP)</option>
-                        <option value="OH">Ohio (OH)</option>
-                        <option value="OK">Oklahoma (OK)</option>
-                        <option value="OR">Oregon (OR)</option>
-                        <option value="PA">Pennsylvania (PA)</option>
-                        <option value="PR">Puerto Rico (PR)</option>
-                        <option value="RI">Rhode Island (RI)</option>
-                        <option value="SC">South Carolina (SC)</option>
-                        <option value="SD">South Dakota (SD)</option>
-                        <option value="TN">Tennessee (TN)</option>
-                        <option value="TX">Texas (TX)</option>
-                        <option value="TT">Trust Territories (TT)</option>
-                        <option value="UT">Utah (UT)</option>
-                        <option value="VT">Vermont (VT)</option>
-                        <option value="VA">Virginia (VA)</option>
-                        <option value="VI">Virgin Islands (VI)</option>
-                        <option value="WA">Washington (WA)</option>
-                        <option value="WV">West Virginia (WV)</option>
-                        <option value="WI">Wisconsin (WI)</option>
-                        <option value="WY">Wyoming (WY)</option>
-                    </select>
-
-                    <span asp-validation-for="USState" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="City" class="control-label"></label>
-                    <input asp-for="City" class="form-control" />
-                    <span asp-validation-for="City" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ZipCode" class="control-label"></label>
-                    <input asp-for="ZipCode" class="form-control" />
-                    <span asp-validation-for="ZipCode" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="Address" class="control-label"></label>
-                    <input asp-for="Address" class="form-control" />
-                    <span asp-validation-for="Address" class="text-danger"></span>
-                </div>
-            <div class="form-group">
-                <input type="submit" value="Edit" class="btn btn-primary" />
-            </div>
-        </form>
+{
+    <div class="page-header">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Service Lists</a></li>
+                    <li class="breadcrumb-item active">Edit</li>
+                </ol>
+            </nav>
+            <h1 class="page-title">
+                <i class="bi bi-pencil me-2" style="color:var(--crs-primary)"></i>Edit @Model.ServiceName
+            </h1>
+            <p class="page-subtitle">ID: @Model.ServiceListID</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back to List
+        </a>
     </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+    <div class="row">
+        <div class="col-lg-7">
+            <form asp-action="Edit">
+                <input type="hidden" asp-for="ServiceListID" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+                <div class="detail-section mb-3">
+                    <div class="detail-section-header">
+                        <i class="bi bi-info-circle me-1"></i> Service Information
+                    </div>
+                    <div class="detail-section-body">
+                        <div class="mb-3">
+                            <label asp-for="ServiceName" class="field-label"></label>
+                            <input asp-for="ServiceName" class="form-control" />
+                            <span asp-validation-for="ServiceName" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ServiceDescription" class="field-label"></label>
+                            <textarea asp-for="ServiceDescription" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="ServiceDescription" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ListingRequirements" class="field-label"></label>
+                            <input asp-for="ListingRequirements" class="form-control" />
+                            <span asp-validation-for="ListingRequirements" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="GeneralAvailability" class="field-label"></label>
+                            <input asp-for="GeneralAvailability" class="form-control" />
+                            <span asp-validation-for="GeneralAvailability" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section mb-3">
+                    <div class="detail-section-header">
+                        <i class="bi bi-telephone me-1"></i> Contact Information
+                    </div>
+                    <div class="detail-section-body">
+                        <div class="mb-3">
+                            <label asp-for="WebsiteLink" class="field-label"></label>
+                            <input asp-for="WebsiteLink" class="form-control" />
+                            <span asp-validation-for="WebsiteLink" class="text-danger small"></span>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 mb-3">
+                                <label asp-for="Email" class="field-label"></label>
+                                <input asp-for="Email" type="email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label asp-for="Phone" class="field-label"></label>
+                                <input asp-for="Phone" class="form-control" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section mb-3">
+                    <div class="detail-section-header">
+                        <i class="bi bi-geo-alt me-1"></i> Location (Optional)
+                    </div>
+                    <div class="detail-section-body">
+                        <div class="mb-3">
+                            <label asp-for="Address" class="field-label"></label>
+                            <input asp-for="Address" class="form-control" />
+                            <span asp-validation-for="Address" class="text-danger small"></span>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5 mb-3">
+                                <label asp-for="City" class="field-label"></label>
+                                <input asp-for="City" class="form-control" />
+                                <span asp-validation-for="City" class="text-danger small"></span>
+                            </div>
+                            <div class="col-sm-4 mb-3">
+                                <label asp-for="USState" class="field-label"></label>
+                                <select asp-for="USState" class="form-select">
+                                    <option value="">N/A</option>
+                                    <option value="AL">Alabama (AL)</option>
+                                    <option value="AK">Alaska (AK)</option>
+                                    <option value="AZ">Arizona (AZ)</option>
+                                    <option value="AR">Arkansas (AR)</option>
+                                    <option value="AS">American Samoa (AS)</option>
+                                    <option value="CA">California (CA)</option>
+                                    <option value="CO">Colorado (CO)</option>
+                                    <option value="CT">Connecticut (CT)</option>
+                                    <option value="DE">Delaware (DE)</option>
+                                    <option value="DC">District of Columbia (DC)</option>
+                                    <option value="FL">Florida (FL)</option>
+                                    <option value="GA">Georgia (GA)</option>
+                                    <option value="GU">Guam (GU)</option>
+                                    <option value="HI">Hawaii (HI)</option>
+                                    <option value="ID">Idaho (ID)</option>
+                                    <option value="IL">Illinois (IL)</option>
+                                    <option value="IN">Indiana (IN)</option>
+                                    <option value="IA">Iowa (IA)</option>
+                                    <option value="KS">Kansas (KS)</option>
+                                    <option value="KY">Kentucky (KY)</option>
+                                    <option value="LA">Louisiana (LA)</option>
+                                    <option value="ME">Maine (ME)</option>
+                                    <option value="MD">Maryland (MD)</option>
+                                    <option value="MA">Massachusetts (MA)</option>
+                                    <option value="MI">Michigan (MI)</option>
+                                    <option value="MN">Minnesota (MN)</option>
+                                    <option value="MS">Mississippi (MS)</option>
+                                    <option value="MO">Missouri (MO)</option>
+                                    <option value="MT">Montana (MT)</option>
+                                    <option value="NE">Nebraska (NE)</option>
+                                    <option value="NV">Nevada (NV)</option>
+                                    <option value="NH">New Hampshire (NH)</option>
+                                    <option value="NJ">New Jersey (NJ)</option>
+                                    <option value="NM">New Mexico (NM)</option>
+                                    <option value="NY">New York (NY)</option>
+                                    <option value="NC">North Carolina (NC)</option>
+                                    <option value="ND">North Dakota (ND)</option>
+                                    <option value="MP">Northern Mariana Islands (MP)</option>
+                                    <option value="OH">Ohio (OH)</option>
+                                    <option value="OK">Oklahoma (OK)</option>
+                                    <option value="OR">Oregon (OR)</option>
+                                    <option value="PA">Pennsylvania (PA)</option>
+                                    <option value="PR">Puerto Rico (PR)</option>
+                                    <option value="RI">Rhode Island (RI)</option>
+                                    <option value="SC">South Carolina (SC)</option>
+                                    <option value="SD">South Dakota (SD)</option>
+                                    <option value="TN">Tennessee (TN)</option>
+                                    <option value="TX">Texas (TX)</option>
+                                    <option value="TT">Trust Territories (TT)</option>
+                                    <option value="UT">Utah (UT)</option>
+                                    <option value="VT">Vermont (VT)</option>
+                                    <option value="VA">Virginia (VA)</option>
+                                    <option value="VI">Virgin Islands (VI)</option>
+                                    <option value="WA">Washington (WA)</option>
+                                    <option value="WV">West Virginia (WV)</option>
+                                    <option value="WI">Wisconsin (WI)</option>
+                                    <option value="WY">Wyoming (WY)</option>
+                                </select>
+                                <span asp-validation-for="USState" class="text-danger small"></span>
+                            </div>
+                            <div class="col-sm-3 mb-3">
+                                <label asp-for="ZipCode" class="field-label"></label>
+                                <input asp-for="ZipCode" class="form-control" />
+                                <span asp-validation-for="ZipCode" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mb-4">
+                    <button type="submit" class="btn btn-crs-primary">
+                        <i class="bi bi-check-lg me-1"></i> Save Changes
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
 }
 else
 {
-    <h3>You are not authorized to view this page.</h3>
-
-}
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <div class="alert alert-danger">
+        <i class="bi bi-shield-exclamation me-2"></i>You are not authorized to view this page.
+    </div>
 }

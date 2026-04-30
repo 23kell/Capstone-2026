@@ -1,41 +1,82 @@
+@*
+    Creator:        Caspian Wilson
+    Created:        04/15/2026
+    Summary:        Receiving Records list view. Displays all receiving records
+                    in a table format with item, category, donor, receiving user,
+                    date, and unit; provides a Create button and per-row Edit
+                    action.
+    Last Updated By: Caspian Wilson
+    Last Updated:    04/15/2026
+    What Was Changed: Initial Creation
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: CRS gold-standard styling pass for May 1st industry presentation:
+                      added missing summary block; added missing ViewData["ActivePage"];
+                      added missing breadcrumb to page-header (Home > Receiving
+                      Records); replaced <div class="crs-card"> + crs-card-header /
+                      crs-card-body with detail-section / detail-section-header /
+                      detail-section-body (gold-standard 38:6 over crs-card across
+                      project); wrapped table in <div class="data-table"> per gold-
+                      standard table pattern; removed redundant <thead class=
+                      "table-light"> (data-table styles handle thead coloring);
+                      moved empty-state out of the table and replaced with shared
+                      <div class="no-results"> pattern; added explicit
+                      asp-controller="ReceivingRecord" to all navigation anchors
+                      (Create button, Edit action) per gold standard "never rely on
+                      implicit routing" rule; converted DateReceived display from
+                      ToShortDateString() to ToString("MM/dd/yyyy") for project
+                      consistency; added title="Edit" to icon-only Edit anchor for
+                      accessibility.
+*@
+
 @model IEnumerable<DataDomain.ReceivingRecord>
+
 @{
     ViewData["Title"] = "Receiving Records";
+    ViewData["ActivePage"] = "Receiving Records";
 }
 
 <div class="page-header">
     <div>
-        <h1 class="page-title">Receiving Records</h1>
-        <p class="page-subtitle">Manage incoming goods and donations</p>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Receiving Records</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-box-seam me-2" style="color:var(--crs-primary)"></i>Receiving Records
+        </h1>
+        <p class="page-subtitle">Manage incoming goods and donations.</p>
     </div>
-    <a asp-action="Create" class="btn btn-crs-primary">
-        <i class="bi bi-plus-lg me-2"></i>New Receipt
+    <a asp-controller="ReceivingRecord" asp-action="Create" class="btn btn-crs-primary">
+        <i class="bi bi-plus-lg me-1"></i> New Receipt
     </a>
 </div>
 
-<div class="crs-card">
-    <div class="crs-card-header">
-        <span>Recent Activity</span>
-    </div>
-    <div class="crs-card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover mb-0">
-                <thead class="table-light">
-                    <tr>
-                        <th>ID</th>
-                        <th>Item</th>
-                        <th>Category</th>
-                        <th>Donor</th>
-                        <th>User</th>
-                        <th>Date</th>
-                        <th>Unit</th>
-                        <th class="text-end">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model != null && Model.Any())
-                    {
-                        foreach (var item in Model)
+@if (Model != null && Model.Any())
+{
+    <div class="detail-section">
+        <div class="detail-section-header">
+            <i class="bi bi-clock-history me-1"></i> Recent Activity
+        </div>
+        <div class="detail-section-body p-0">
+            <div class="data-table">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Item</th>
+                            <th>Category</th>
+                            <th>Donor</th>
+                            <th>User</th>
+                            <th>Date</th>
+                            <th>Unit</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
                         {
                             <tr>
                                 <td>@item.ReceivingRecordID</td>
@@ -52,26 +93,33 @@
                                 </td>
                                 <td>@item.DonorID</td>
                                 <td>@item.ReceivingUserID</td>
-                                <td>@item.DateReceived.ToShortDateString()</td>
+                                <td>@item.DateReceived.ToString("MM/dd/yyyy")</td>
                                 <td>@item.Unit</td>
                                 <td class="text-end">
-                                    <a asp-action="Edit" asp-route-id="@item.ReceivingRecordID" class="btn btn-sm btn-outline-secondary">
+                                    <a asp-controller="ReceivingRecord" asp-action="Edit"
+                                       asp-route-id="@item.ReceivingRecordID"
+                                       class="btn btn-sm btn-outline-secondary"
+                                       title="Edit">
                                         <i class="bi bi-pencil"></i>
                                     </a>
                                 </td>
                             </tr>
                         }
-                    }
-                    else
-                    {
-                        <tr>
-                            <td colspan="8" class="text-center py-4 text-muted">
-                                No receiving records found.
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-</div>
+}
+else
+{
+    <div class="no-results">
+        <i class="bi bi-inbox d-block mb-2" style="font-size:2rem;"></i>
+        <h5>No receiving records found.</h5>
+        <p>Create a new receipt to get started tracking incoming goods.</p>
+        <a asp-controller="ReceivingRecord" asp-action="Create"
+           class="btn btn-crs-primary btn-sm">
+            <i class="bi bi-plus-lg me-1"></i> New Receipt
+        </a>
+    </div>
+}

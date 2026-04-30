@@ -17,7 +17,7 @@ Summary:
 
 Last Updated By: Edward McKeown
 Last Updated: 04/19/2026
-What Was Changed: Changed Addressees to GroupName, which is more descriptive, Added more detailed announcements for starting data.
+What Was Changed: Changed GroupsName to GroupsName, which is more descriptive, Added more detailed announcements for starting data.
 <Summary>
 */
 print '' print '*** Creating the Announcement table'
@@ -32,7 +32,7 @@ CREATE TABLE [dbo].[Announcement] (
 	[BeginDisplayAt]		[datetime]							DEFAULT GETDATE(), 							-- Added Column
 	[EndDisplayAt]			[datetime],																		-- Added Column
 	[ImportantDateTime]		[datetime], 																	-- Added Column
-	[GroupName]				[nvarchar](50),																		-- Added Column  6f9619ff-8b86-d011-b42d-00c04fc964ff
+	[GroupsName]				[nvarchar](50),																		-- Added Column  6f9619ff-8b86-d011-b42d-00c04fc964ff
 	[CreatedAt]				[datetime],					
 	[UpdatedAt]				[datetime]							DEFAULT GETDATE(),
 	[Notes]					[text],
@@ -64,7 +64,7 @@ INSERT INTO [dbo].[Announcement]
     [BeginDisplayAt],
     [EndDisplayAt],
     [ImportantDateTime],
-    [GroupName],
+    [GroupsName],
     [Notes]
 )
 VALUES
@@ -327,7 +327,7 @@ CREATE PROCEDURE [dbo].[sp_insert_announcement]
 		@BeginDisplayAt			[datetime],
 		@EndDisplayAt			[datetime],
 		@ImportantDateTime		[datetime],
-		@GroupName				[nvarchar](50)
+		@GroupsName				[nvarchar](50)
 	)
 AS
 	BEGIN
@@ -341,7 +341,7 @@ AS
 				[BeginDisplayAt],
 				[EndDisplayAt],
 				[ImportantDateTime],
-				[GroupName],
+				[GroupsName],
 				[CreatedAt]
 			)
 		VALUES
@@ -354,7 +354,7 @@ AS
 				@BeginDisplayAt,
 				@EndDisplayAt,
 				@ImportantDateTime,
-				@GroupName,
+				@GroupsName,
 				GETDATE() -- CreatedAt
 			)
 		RETURN SCOPE_IDENTITY()
@@ -393,7 +393,7 @@ CREATE PROCEDURE [dbo].[sp_update_announcement]
 		@BeginDisplayAt				[datetime],
 		@EndDisplayAt				[datetime],
 		@ImportantDateTime			[datetime],
-		@GroupName					[nvarchar](50),
+		@GroupsName					[nvarchar](50),
 		
 		
 		-- New Value(s)
@@ -405,7 +405,7 @@ CREATE PROCEDURE [dbo].[sp_update_announcement]
 		@NewBeginDisplayAt			[datetime],
 		@NewEndDisplayAt			[datetime],
 		@NewImportantDateTime		[datetime],
-		@NewGroupName				[nvarchar](50)
+		@NewGroupsName				[nvarchar](50)
 	)
 AS
 	BEGIN
@@ -419,7 +419,7 @@ AS
 				[BeginDisplayAt] = @NewBeginDisplayAt,
 				[EndDisplayAt] = @NewEndDisplayAt,
 				[ImportantDateTime] = @NewImportantDateTime,
-				[GroupName] = @NewGroupName,
+				[GroupsName] = @NewGroupsName,
 				[UpdatedAt] = GETDATE()
 
 		WHERE 	[AnnouncementID] = @AnnouncementID
@@ -434,8 +434,8 @@ AS
 		   OR ([EndDisplayAt] IS NULL AND @EndDisplayAt IS NULL))
 		  AND (([ImportantDateTime] = @ImportantDateTime) 
 		   OR ([ImportantDateTime] IS NULL AND @ImportantDateTime IS NULL))
-		  AND (([GroupName] = @GroupName) 
-		   OR ([GroupName] IS NULL AND @GroupName IS NULL))
+		  AND (([GroupsName] = @GroupsName) 
+		   OR ([GroupsName] IS NULL AND @GroupsName IS NULL))
 		RETURN @@ROWCOUNT
 	END
 GO
@@ -477,7 +477,7 @@ AS
 				[BeginDisplayAt],
 				[EndDisplayAt],
 				[ImportantDateTime],
-				[GroupName]
+				[GroupsName]
 		
 		FROM 	[Announcement]
 		WHERE	[AnnouncementID] = @AnnouncementID
@@ -527,7 +527,7 @@ AS
                 [BeginDisplayAt],
                 [EndDisplayAt],
                 [ImportantDateTime],
-                [GroupName]
+                [GroupsName]
         FROM    [dbo].[Announcement]
         WHERE   (
                     @ActiveOnly = 0

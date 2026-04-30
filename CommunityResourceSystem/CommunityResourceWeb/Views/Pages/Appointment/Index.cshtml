@@ -2,359 +2,252 @@
     Creator: Hunter Jordan
     Created: 2026-03-23
     Summary: MVC Razor view for the Appointment Service list page.
-			 Displays service cards, with pagination
-    Last Updated By: Hunter Jordan
-    Last Updated: 2026-03-23
-    What Was Changed: Initial Creation
+             Displays service cards with type/status filters and pagination.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/25/2026
+    What Was Changed: Removed @section Styles inline style block — all classes
+                      (.service-card, .service-title, .service-provider-name,
+                      .service-description, .service-pagination, .meta-row,
+                      .filter-bar, .provider-banner, .no-results) moved to
+                      site.css. Replaced hardcoded style="background:#E8941A;
+                      color:white; border:none;" on Filter submit button with
+                      class="btn btn-crs-primary btn-sm w-100". Fixed typo
+                      fw-smibold → fw-semibold on filter labels.
 *@
 
 @model CommunityResourceWeb.Models.AppointmentServiceIndexVM
 
 @{
-	ViewData["Title"] = "Appointment Services";
-	ViewData["ActivePage"] = "Appointments";
+    ViewData["Title"] = "Appointment Services";
+    ViewData["ActivePage"] = "Appointments";
 }
-
-@section Styles
-{
-	<style>
-		.service-card {
-			border: 1px solid var(--crs-border);
-			border-radius: 8px;
-			background: white;
-			padding: 16px 18px;
-			display: flex;
-			flex-direction: column;
-			gap: 8px;
-			height: 100%;
-			transition: box-shadow 0.15s, border-color 0.15s;
-		}
-
-			.service-card:hover {
-				box-shadow: 0 4px 12px rgba(232,148,26,0.15);
-				border-color: #F0A84D;
-			}
-
-		.service-title {
-			font-family: var(--font-heading);
-			font-size: 15px;
-			font-weight: 600;
-			color: var(--crs-dark);
-			margin: 0;
-		}
-
-		.service-provider-name {
-			font-family: var(--font-heading);
-			font-size: 12px;
-			color: var(--crs-dark);
-			margin: 0;
-		}
-
-		.service-description {
-			font-family: var(--font-heading);
-			font-size: 12px;
-			color: var(--crs-dark);
-			margin: 0;
-		}
-
-		.meta-row {
-			font-size: 12.5px;
-			color: var(--crs-muted);
-			display: flex;
-			align-items: center;
-			gap: 6px;
-		}
-
-			.meta-row i {
-				color: #E8941A;
-			}
-
-		.filter-bar {
-			background: white;
-			border: 1px solid var(--crs-border);
-			border-radius: 8px;
-			padding: 14px 18px;
-			margin-bottom: 20px;
-		}
-
-		.provider-banner {
-			background: var(--crs-accent);
-			border: 1px solid #C8E6EE;
-			border-radius: 8px;
-			padding: 10px 16px;
-			margin-bottom: 18px;
-			font-size: 13px;
-			color: var(--crs-primary-dark);
-			display: flex;
-			align-items: center;
-			gap: 10px;
-		}
-
-		.service-pagination {
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			gap: 20px;
-			margin: 20px auto;
-			padding: 10px 20px;
-			width: fit-content;
-		}
-
-			.service-pagination a {
-				display: inline-block;
-				padding: 8px 14px;
-				font-size: 16px;
-				text-decoration: none;
-				border: 1px solid var(--crs-primary);
-				border-radius: 6px;
-				color: var(--crs-primary);
-				background-color: #fff;
-				transition: all 0.2s ease-in-out;
-			}
-
-				.service-pagination a:hover {
-					background-color: var(--crs-primary);
-					color: #fff;
-				}
-
-			.service-pagination p {
-				margin: 0;
-				font-weight: 500;
-			}
-
-		.no-results {
-			text-align: center;
-			padding: 60px 20px;
-			color: var(--crs-muted);
-		}
-
-			.no-results i {
-				font-size: 40px;
-				color: #CBD5E0;
-				display: block;
-				margin-bottom: 10px;
-			}
-	</style>
-}
-
 
 @* Page Header *@
 <div class="page-header">
-	<div>
-		<nav aria-label="breadcrumb">
-			<ol class="breadcrumb">
-				<li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
-				@if (!string.IsNullOrWhiteSpace(Model.ProviderID))
-				{
-					<li class="breadcrumb-item">
-						<a asp-controller="ServiceProvider" asp-action="Detail"
-						   asp-route-id="@Model.ProviderID">@Model.ProviderName</a>
-					</li>
-				}
-				<li class="breadcrumb-item active">Appointment Services</li>
-			</ol>
-		</nav>
-		<h1 class="page-title">
-			<i class="bi bi-calendar2-check me-2" style="color:#E8941A;"></i>Appointment Services
-		</h1>
-		<p class="page-subtitle">Available appointment services.</p>
-	</div>
-	@if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
-	{
-		<a asp-controller="Appointment" asp-action="Create"
-		   asp-route-providerID="@Model.ProviderID"
-		   class="btn btn-crs-primary">
-			<i class="bi bi-plus-lg me-1"></i> New Service
-		</a>
-	}
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                @if (!string.IsNullOrWhiteSpace(Model.ProviderID))
+                {
+                    <li class="breadcrumb-item">
+                        <a asp-controller="ServiceProvider" asp-action="Detail"
+                           asp-route-id="@Model.ProviderID">@Model.ProviderName</a>
+                    </li>
+                }
+                <li class="breadcrumb-item active">Appointment Services</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-calendar2-check me-2" style="color:#E8941A;"></i>Appointment Services
+        </h1>
+        <p class="page-subtitle">Available appointment services.</p>
+    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
+    {
+        <a asp-controller="Appointment" asp-action="Create"
+           asp-route-providerID="@Model.ProviderID"
+           class="btn btn-crs-primary">
+            <i class="bi bi-plus-lg me-1"></i> New Service
+        </a>
+    }
 </div>
 
-@* Provider's Name *@
+@* Provider Banner *@
 @if (!string.IsNullOrWhiteSpace(Model.ProviderName))
 {
-	<div class="provider-banner">
-		<i class="bi bi-building-check" style="font-size:16px;"></i>
-		<span>Showing appointment services for <strong>@Model.ProviderName</strong></span>
-		<a asp-controller="Appointment" asp-action="Index" class="ms-auto" style="font-size:12px;">
-			View all providers
-		</a>
-	</div>
+    <div class="provider-banner">
+        <i class="bi bi-building-check" style="font-size:16px;"></i>
+        <span>Showing appointment services for <strong>@Model.ProviderName</strong></span>
+        <a asp-controller="Appointment" asp-action="Index" class="ms-auto" style="font-size:12px;">
+            View all providers
+        </a>
+    </div>
 }
 
-@* Page Filter Options *@
+@* Filter Bar *@
 <div class="filter-bar">
-	<form asp-controller="Appointment" asp-action="Index" method="get">
-		<input type="hidden" name="providerID" value="@Model.ProviderID" />
-		<div class="row g-2 align-items-end">
-			@* Service Type Drop Down *@
-			<div class="col-md-3">
+    <form asp-controller="Appointment" asp-action="Index" method="get">
+        <input type="hidden" name="providerID" value="@Model.ProviderID" />
+        <div class="row g-2 align-items-end">
+            @* Service Type *@
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" style="font-size:12px;">Service Type</label>
+                <select name="serviceTypeFilter" class="form-select form-select-sm">
+                    <option value="all">All Service Types</option>
+                    @if (Model.ServiceTypes != null)
+                    {
+                        @foreach (var type in Model.ServiceTypes)
+                        {
+                            @if (Model.ServiceTypeFilter == type)
+                            {
+                                <option value="@type" selected="selected">@type</option>
+                            }
+                            else
+                            {
+                                <option value="@type">@type</option>
+                            }
+                        }
+                    }
+                </select>
+            </div>
 
-				<label class="form-label fw-smibold" style="font-size:12px;">Service Type</label>
-				<select name="serviceTypeFilter" class="form-select form-select-sm">
-					<option value="all">All Service Types</option>
-					@if (Model.ServiceTypes != null)
-					{
-						@foreach (var type in Model.ServiceTypes)
-						{
-							<option value="@type" selected="@(Model.ServiceTypeFilter == type ? "Selected" : null)">@type</option>
-						}
-					}
-				</select>
-			</div>
+            @* Status (provider-scoped only) *@
+            @if (!string.IsNullOrEmpty(Model.ProviderID))
+            {
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold" style="font-size:12px;">Status</label>
+                    <select name="statusFilter" class="form-select form-select-sm">
+                        @if (Model.StatusFilter == "available")
+                        {
+                            <option value="available" selected="selected">Available Only</option>
+                        }
+                        else
+                        {
+                            <option value="available">Available Only</option>
+                        }
+                        @if (Model.StatusFilter == "inactive")
+                        {
+                            <option value="inactive" selected="selected">Inactive</option>
+                        }
+                        else
+                        {
+                            <option value="inactive">Inactive</option>
+                        }
+                        @if (Model.StatusFilter == "full")
+                        {
+                            <option value="full" selected="selected">Full</option>
+                        }
+                        else
+                        {
+                            <option value="full">Full</option>
+                        }
+                        @if (Model.StatusFilter == "all")
+                        {
+                            <option value="all" selected="selected">All</option>
+                        }
+                        else
+                        {
+                            <option value="all">All</option>
+                        }
+                    </select>
+                </div>
+            }
 
-			@* Status Drop Down *@
-			@if (!String.IsNullOrEmpty(Model.ProviderID))
-			{
-				<div class="col-md-2">
-					<label class="form-label fw-smibold" style="font-size:12px;">Status</label>
-					<select name="statusFilter" class="form-select form-select-sm">
-						<option value="available" selected="@(Model.StatusFilter == "available" ? "selected" : null)">Available Only</option>
-						<option value="inactive" selected="@(Model.StatusFilter == "inactive" ? "selected" : null)">Inactive</option>
-						<option value="full" selected="@(Model.StatusFilter == "full" ? "selected" : null)">Full</option>
-						<option value="all" selected="@(Model.StatusFilter == "all" ? "selected" : null)">All</option>
-					</select>
-				</div>
-			}
-
-			@* Filter and Clear Buttons *@
-			<div class="col-md-2 ms-auto d-flex gap-2">
-				<button type="submit" class="btn btn-sm w-100 fw-bold"
-						style="background:#E8941A; color:white; border:none;">
-					Filter
-				</button>
-				<a asp-controller="Appointment" asp-action="Index"
-				   asp-route-providerId="@Model.ProviderID"
-				   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
-			</div>
-		</div>
-	</form>
+            @* Filter / Clear Buttons *@
+            <div class="col-md-2 ms-auto d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100">Filter</button>
+                <a asp-controller="Appointment" asp-action="Index"
+                   asp-route-providerId="@Model.ProviderID"
+                   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+            </div>
+        </div>
+    </form>
 </div>
 
-@* Display number of appointments *@
+@* Result count *@
 @{
-	int start = (Model.Services.PageNumber - 1) * Model.Services.PageSize + 1;
-	int end = start + Model.Services.Item.Count - 1;
-
-	if (Model.Services.TotalCount == 0)
-	{
-		start = 0;
-		end = 0;
-	}
+    int start = (Model.Services.PageNumber - 1) * Model.Services.PageSize + 1;
+    int end = start + Model.Services.Item.Count - 1;
+    if (Model.Services.TotalCount == 0) { start = 0; end = 0; }
 }
 <p style="font-size:13px; color:var(--crs-muted); margin-bottom:16px;">
-	Showing <strong>@start - @end</strong> of @Model.Services.TotalCount
+    Showing <strong>@start – @end</strong> of @Model.Services.TotalCount
 </p>
-
-
 
 @if (Model.Services.Item.Any())
 {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+        @foreach (var service in Model.Services.Item)
+        {
+            var statusBackground = service.Status switch
+            {
+                "Inactive" => "#FEE2E2",
+                "Full" => "#FEF3C7",
+                "Available" => "#D1FAE5",
+                _ => "#F3F4F6"
+            };
+            var statusForeground = service.Status switch
+            {
+                "Inactive" => "#991B1B",
+                "Full" => "#92400E",
+                "Available" => "#065F46",
+                _ => "#6B7280"
+            };
 
+            <div class="col">
+                <div class="appt-service-card">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <h3 class="appt-service-title">@service.ServiceName</h3>
+                        <span class="px-2 py-1 rounded-pill fw-bold"
+                              style="font-size:10.5px; white-space:nowrap;
+                                                     background:@statusBackground; color:@statusForeground;">
+                            @service.Status
+                        </span>
+                    </div>
 
-	@* Page Results *@
-	<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
-		@foreach (var service in Model.Services.Item)
-		{
-			var statusBackground = service.Status switch
-			{
-				"Inactive" => "#FEE2E2",
-				"Full" => "#FEF3C7",
-				"Available" => "#D1FAE5",
-				_ => "#F3F4F6"
-			};
-			var statusForeground = service.Status switch
-			{
-				"Inactive" => "#991B1B",
-				"Full" => "#92400E",
-				"Available" => "#065F46",
-				_ => "#6B7280"
-			};
+                    <p class="appt-service-provider-name">@service.ProviderName</p>
+                    <p class="appt-service-description">@service.DescriptionDisplay</p>
 
-			<div class="col">
-				<div class="service-card">
+                    <div class="meta-row"><i class="bi bi-calendar3"></i> @service.SlotDateTime</div>
+                    <div class="meta-row"><i class="bi bi-clock"></i> @service.DurationDisplay</div>
+                    <div class="meta-row"><i class="bi bi-geo-alt"></i> @service.LocationDisplay</div>
 
-					@* Service Name and Status *@
-					<div class="d-flex align-items-start justify-content-between gap-2">
-						<h3 class="service-title">@service.ServiceName</h3>
-						<span class="px-2 py-1 rounded-pill fw-bold"
-							  style="font-size:10.5px; white-space:nowrap;background:@statusBackground; color:@statusForeground;">
-							@service.Status
-						</span>
-					</div>
+                    <div class="d-flex gap-2 mt-auto pt-2" style="border-top:1px solid #f0f0f0;">
+                        <a asp-controller="Appointment" asp-action="Details"
+                           asp-route-appointmentID="@service.AppointmentSlotID"
+                           class="btn btn-sm btn-crs-outline flex-grow-1">
+                            <i class="bi bi-eye me-1"></i>Details
+                        </a>
 
-					@* Service Provider Name and Description *@
-					<p class="service-provider-name">@service.ProviderName</p>
-					<p class="service-description">@service.DescriptionDisplay</p>
+                        @if (!string.IsNullOrEmpty(Model.ProviderID))
+                        {
+                            bool hasRole = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider");
+                            bool isProvider = Model.ProviderID.Equals(service.ProviderID);
+                            if (hasRole && isProvider)
+                            {
+                                <a asp-controller="Appointment" asp-action="Edit"
+                                   asp-route-appointmentID="@service.AppointmentSlotID"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
 
-					@* Service Time, Durtaion, and Location *@
-					<div class="meta-row"><i class="bi bi-calendar3"></i> @service.SlotDateTime</div>
-					<div class="meta-row"><i class="bi bi-clock"></i> @service.DurationDisplay</div>
-					<div class="meta-row"><i class="bi bi-geo-alt"></i> @service.LocationDisplay</div>
-
-
-					<div class="d-flex gap-2 mt-auto pt-2" style="border-top:1px solid #f0f0f0;">
-
-						@* View Service Details *@
-						<a asp-controller="Appointment" asp-action="Details" asp-route-appointmentID="@service.AppointmentSlotID"
-						   class="btn btn-sm btn-crs-outline flex-grow-1">
-							<i class="bi bi-eye me-1"></i>Details
-						</a>
-
-						@* Edit Service Details *@
-						@{
-							if (!String.IsNullOrEmpty(Model.ProviderID))
-							{
-								bool hasRole = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider");
-								bool isProvider = Model.ProviderID.Equals(service.ProviderID);
-
-								if (hasRole && isProvider)
-								{
-									<a asp-controller="Appointment" asp-action="Edit" asp-route-appointmentID="@service.AppointmentSlotID"
-									   class="btn btn-sm btn-outline-secondary">
-										<i class="bi bi-pencil"></i>
-									</a>
-								}
-							}
-						}
-					</div>
-
-				</div>
-			</div>
-		}
-	</div>
-
-	@* Pagination *@
-	<div class="service-pagination">
-		@if (Model.Services.PageNumber > 1)
-		{
-			<a asp-action="Index"
-			   asp-route-providerID="@Model.ProviderID"
-			   asp-route-serviceTypeFilter="@Model.ServiceTypeFilter"
-			   asp-route-statusFilter="@Model.StatusFilter"
-			   asp-route-pageNumber="@(Model.Services.PageNumber - 1)">
-				Previous Page
-			</a>
-		}
-
-		<p>Page @Model.Services.PageNumber of @Model.Services.TotalPages</p>
-
-		@if (Model.Services.PageNumber < Model.Services.TotalPages)
-		{
-			<a asp-action="Index"
-			   asp-route-providerID="@Model.ProviderID"
-			   asp-route-serviceTypeFilter="@Model.ServiceTypeFilter"
-			   asp-route-statusFilter="@Model.StatusFilter"
-			   asp-route-pageNumber="@(Model.Services.PageNumber + 1)">
-				Next Page
-			</a>
-		}
-	</div>
+    <div class="appt-service-pagination">
+        @if (Model.Services.PageNumber > 1)
+        {
+            <a asp-action="Index"
+               asp-route-providerID="@Model.ProviderID"
+               asp-route-serviceTypeFilter="@Model.ServiceTypeFilter"
+               asp-route-statusFilter="@Model.StatusFilter"
+               asp-route-pageNumber="@(Model.Services.PageNumber - 1)">
+                Previous Page
+            </a>
+        }
+        <p>Page @Model.Services.PageNumber of @Model.Services.TotalPages</p>
+        @if (Model.Services.PageNumber < Model.Services.TotalPages)
+        {
+            <a asp-action="Index"
+               asp-route-providerID="@Model.ProviderID"
+               asp-route-serviceTypeFilter="@Model.ServiceTypeFilter"
+               asp-route-statusFilter="@Model.StatusFilter"
+               asp-route-pageNumber="@(Model.Services.PageNumber + 1)">
+                Next Page
+            </a>
+        }
+    </div>
 }
 else
 {
-	<div class="no-results">
-		<i class="bi bi-calendar2-check"></i>
-		<p class="fw-semibold mb-1">No appointment services found.</p>
-		<p style="font-size:13px;">Try adjusting your filters.</p>
-	</div>
+    <div class="no-results">
+        <i class="bi bi-calendar2-check"></i>
+        <p class="fw-semibold mb-1">No appointment services found.</p>
+        <p style="font-size:13px;">Try adjusting your filters.</p>
+    </div>
 }

@@ -1,124 +1,116 @@
 ﻿@*
     Creator:        Celeste Brammer
     Created:        03/30/2026
-    Summary:        Webpage for both creating and editing an account
-    Last Updated By: Celeste Brammer
-    Last Updated:    03/30/2026
-    What Was Changed: Initial Creation.
+    Summary:        Webpage for both creating and editing an account.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/24/2026
+    What Was Changed: Removed @section Styles block with inline CSS; added standard
+                      page-header with breadcrumbs and page-title class; replaced raw
+                      <h1> with <h1 class="page-title">; converted form sections to
+                      detail-section / detail-section-header / detail-section-body pattern;
+                      replaced btn-primary with btn-crs-primary.
 *@
 @model CommunityResourceWeb.Models.AccountViewModel
 
 @{
     bool isEdit = ViewBag.IsEdit == null ? false : (bool)ViewBag.IsEdit;
-    ViewData["Title"] = isEdit ? "Create Account" : "Edit Profile";
-}
-@section Styles {
-    <style>
-        .form-section {
-            background: white;
-            border: 1px solid var(--crs-border);
-            border-radius: 8px;
-            margin-bottom: 20px;
-            overflow: hidden;
-        }
-
-        .form-section-header {
-            background: var(--crs-accent);
-            padding: 10px 18px;
-            font-weight: 700;
-            font-size: 13px;
-            color: var(--crs-primary-dark);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid #C8E6EE;
-        }
-
-        .form-section-body {
-            padding: 18px;
-        }
-
-        .req {
-            color: #DC2626;
-        }
-    </style>
+    ViewData["Title"] = isEdit ? "Edit Profile" : "Register Your Account";
 }
 
 <div class="page-header">
     <div>
-        <h1>@(isEdit ? "Edit Profile" : "Register Your Account")</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item active">@(isEdit ? "Edit Profile" : "Register")</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-person-plus me-2" style="color:var(--crs-primary)"></i>
+            @(isEdit ? "Edit Profile" : "Register Your Account")
+        </h1>
+        <p class="page-subtitle">@(isEdit ? "Update your account information." : "Create a new CRS account.")</p>
     </div>
 </div>
 
-<hr />
 <div class="row">
-    <div>
+    <div class="col-lg-8">
         <form asp-action="@(isEdit ? "Edit" : "Register")">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-section">
-                <div class="form-section-header">Login Information</div>
-                <div class="form-section-body">
-                    <div class="form-group">
-                        <label asp-for="Email" class="control-label">
-                            Email <span class="req">*</span>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="detail-section">
+                <div class="detail-section-header">
+                    <i class="bi bi-key me-1"></i> Login Information
+                </div>
+                <div class="detail-section-body">
+                    <div class="mb-3">
+                        <label asp-for="Email" class="field-label">
+                            Email <span class="text-danger">*</span>
                         </label>
                         <input asp-for="Email" class="form-control" autocomplete="off" />
-                        <span asp-validation-for="Email" class="text-danger"></span>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
                     </div>
-                    <div class="form-group">
-                        <label asp-for="Password" class="control-label" hidden=@isEdit>Password <span class="req">*</span></label>
-                        <input asp-for="Password" asp-for="ConfirmPassword" type="password" autocomplete="off" class="form-control" hidden=@isEdit value="@(isEdit ? "placeholder" : "")">
-                        <span asp-validation-for="Password" class="text-danger"></span>
+                    <div class="mb-3" hidden="@isEdit">
+                        <label asp-for="Password" class="field-label">Password <span class="text-danger">*</span></label>
+                        <input asp-for="Password" asp-for="ConfirmPassword" type="password" autocomplete="off" class="form-control" value="@(isEdit ? "placeholder" : "")">
+                        <span asp-validation-for="Password" class="text-danger small"></span>
                     </div>
-                    <div class="form-group">
-                        <label asp-for="ConfirmPassword" class="control-label" hidden=@isEdit">Confirm Password<span class="req">*</span></label>
-                        <input asp-for="ConfirmPassword" type="password" autocomplete="off" class="form-control" hidden=@isEdit value="@(isEdit ? "placeholder" : "")"/>
-                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    <div class="mb-3" hidden="@isEdit">
+                        <label asp-for="ConfirmPassword" class="field-label">Confirm Password <span class="text-danger">*</span></label>
+                        <input asp-for="ConfirmPassword" type="password" autocomplete="off" class="form-control" value="@(isEdit ? "placeholder" : "")" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
                     </div>
                 </div>
             </div>
 
-            <div class="form-section">
-                <div class="form-section-header">Contact Information</div>
-                <div class="form-section-body">
-                    <div class="form-group">
-                        <label asp-for="GivenName" class="control-label">Given Name <span class="req">*</span></label>
+            <div class="detail-section">
+                <div class="detail-section-header">
+                    <i class="bi bi-person me-1"></i> Contact Information
+                </div>
+                <div class="detail-section-body">
+                    <div class="mb-3">
+                        <label asp-for="GivenName" class="field-label">Given Name <span class="text-danger">*</span></label>
                         <input asp-for="GivenName" class="form-control" autocomplete="off" />
-                        <span asp-validation-for="GivenName" class="text-danger"></span>
+                        <span asp-validation-for="GivenName" class="text-danger small"></span>
                     </div>
-                    <div class="form-group">
-                        <label asp-for="FamilyName" class="control-label">Family Name <span class="req">*</span></label>
+                    <div class="mb-3">
+                        <label asp-for="FamilyName" class="field-label">Family Name <span class="text-danger">*</span></label>
                         <input asp-for="FamilyName" class="form-control" autocomplete="off" />
-                        <span asp-validation-for="FamilyName" class="text-danger"></span>
+                        <span asp-validation-for="FamilyName" class="text-danger small"></span>
                     </div>
-                    <div class="form-group">
-                        <label asp-for="PhoneNumber" class="control-label"></label>
+                    <div class="mb-3">
+                        <label asp-for="PhoneNumber" class="field-label"></label>
                         <input asp-for="PhoneNumber" class="form-control" autocomplete="off" placeholder="(111) 111-1111" />
-                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
                     </div>
-                    <div class="form-group">
-                        <label asp-for="ZipCode" class="control-label">Zip Code <span class="req">*</span></label>
+                    <div class="mb-3">
+                        <label asp-for="ZipCode" class="field-label">Zip Code <span class="text-danger">*</span></label>
                         <input asp-for="ZipCode" class="form-control" autocomplete="off" placeholder="12345 or 12345-6789" />
-                        <span asp-validation-for="ZipCode" class="text-danger"></span>
+                        <span asp-validation-for="ZipCode" class="text-danger small"></span>
                     </div>
-                    <div class="form-group">
-                        <label asp-for="StreetAddress" class="control-label"></label>
-                        <input asp-for="StreetAddress" class="form-control" autocomplete="off" placeholder="101 Example St"/>
-                        <span asp-validation-for="StreetAddress" class="text-danger"></span>
+                    <div class="mb-3">
+                        <label asp-for="StreetAddress" class="field-label"></label>
+                        <input asp-for="StreetAddress" class="form-control" autocomplete="off" placeholder="101 Example St" />
+                        <span asp-validation-for="StreetAddress" class="text-danger small"></span>
                     </div>
                 </div>
             </div>
+
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-crs-primary">
-                    @(isEdit ? "Save Changes" : "Register")
+                    <i class="bi bi-check-lg me-1"></i> @(isEdit ? "Save Changes" : "Register")
                 </button>
-                    <a asp-controller="Home" asp-action="Index"
-                       class="btn btn-outline-secondary">Cancel</a>
+                <a asp-controller="Home" asp-action="Index"
+                   class="btn btn-outline-secondary">Cancel</a>
             </div>
         </form>
     </div>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

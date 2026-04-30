@@ -134,7 +134,7 @@ namespace WpfPresentation.Pages
 
             // Update button text
             btnSubmit.Content = "Save Changes";
-            btnSubmit.Background = new SolidColorBrush(Color.FromRgb(40, 167, 69)); // Green
+            btnSubmit.Background = new SolidColorBrush(Color.FromRgb(70, 130, 180)); // Steel Blue
         }
 
         // ==================== DATA LOADING (UPDATE MODE ONLY) ====================

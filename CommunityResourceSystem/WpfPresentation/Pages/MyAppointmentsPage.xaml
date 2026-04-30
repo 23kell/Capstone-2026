@@ -9,7 +9,19 @@
                     the appointment by entering an optional reason and confirming.
     Last Updated By: Mouftaou Orou Dramani
     Last Updated:   04/23/2026
-    What Was Changed: Initial Creation
+    What Was Changed: Initial Creation.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Added MaxHeight="485" MaxWidth="850" to Page.
+                      Corrected d:DesignHeight to 485 and d:DesignWidth to 850.
+                      Corrected content Border Margin from "10,8,10,4" to "10,8,10,0".
+                      Applied Style="{StaticResource BtnDanger}" to btnCancelAppointment
+                      (replaced hardcoded Background=#DC2626 Foreground=White).
+                      Applied Style="{StaticResource BtnMuted}" to btnCloseDetail
+                      (replaced hardcoded Background=White BorderBrush=#CCCCCC).
+                      Changed FontWeight=SemiBold to FontWeight=Bold on txtDetailService
+                      and Provider Contact/Your Booking Notes label TextBlocks
+                      (SemiBold is not a valid WPF FontWeight value).
 -->
 <Page x:Class="WpfPresentation.Pages.MyAppointmentsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -18,7 +30,8 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
       mc:Ignorable="d"
-      d:DesignHeight="680" d:DesignWidth="900"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
       Title="My Appointments"
       Background="White">
 
@@ -57,7 +70,7 @@
         <!-- Appointment DataGrid                                -->
         <!-- ═══════════════════════════════════════════════════ -->
         <Border Grid.Row="1" BorderBrush="#CCCCCC"
-                BorderThickness="1" Margin="10,8,10,4" Background="White">
+                BorderThickness="1" Margin="10,8,10,0" Background="White">
             <Grid>
                 <DataGrid x:Name="dgAppointments"
                           AutoGenerateColumns="False"
@@ -130,7 +143,7 @@
                 <!-- Left column: service info -->
                 <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,12,0">
                     <TextBlock x:Name="txtDetailService"
-                               FontSize="13" FontWeight="SemiBold" Foreground="#2C3E50"/>
+                               FontSize="13" FontWeight="Bold" Foreground="#2C3E50"/>
                     <TextBlock x:Name="txtDetailDateTime"
                                FontSize="12" Foreground="#555" Margin="0,2,0,0"/>
                     <TextBlock x:Name="txtDetailDuration"
@@ -144,13 +157,13 @@
 
                 <!-- Right column: provider contact + booking notes -->
                 <StackPanel Grid.Row="1" Grid.Column="1">
-                    <TextBlock Text="Provider Contact" FontSize="12" FontWeight="SemiBold"
+                    <TextBlock Text="Provider Contact" FontSize="12" FontWeight="Bold"
                                Foreground="#2C3E50" Margin="0,0,0,4"/>
                     <TextBlock x:Name="txtDetailProviderPhone"
                                FontSize="12" Foreground="#555" Margin="0,0,0,2"/>
                     <TextBlock x:Name="txtDetailProviderEmail"
                                FontSize="12" Foreground="#555" Margin="0,0,0,8"/>
-                    <TextBlock Text="Your Booking Notes" FontSize="12" FontWeight="SemiBold"
+                    <TextBlock Text="Your Booking Notes" FontSize="12" FontWeight="Bold"
                                Foreground="#2C3E50" Margin="0,0,0,4"/>
                     <TextBlock x:Name="txtDetailNotes"
                                FontSize="12" Foreground="#555"
@@ -160,7 +173,7 @@
                 <!-- Cancel reason input -->
                 <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,12,0,0">
                     <TextBlock Text="Reason for Cancellation (optional)"
-                               FontSize="12" FontWeight="SemiBold" Foreground="#92400E"
+                               FontSize="12" FontWeight="Bold" Foreground="#92400E"
                                Margin="0,0,0,4"/>
                     <TextBox x:Name="txtCancelReason"
                              Height="50" FontSize="12" Padding="6,4"
@@ -174,15 +187,14 @@
                             Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,0">
                     <Button x:Name="btnCancelAppointment"
                             Content="✖  Cancel Appointment"
-                            Width="180" Height="32" FontSize="13"
-                            Background="#DC2626" Foreground="White"
-                            BorderThickness="0" Cursor="Hand"
+                            Width="180" Height="32"
+                            Style="{StaticResource BtnDanger}"
                             Click="btnCancelAppointment_Click"/>
                     <Button x:Name="btnCloseDetail"
                             Content="Close"
-                            Width="80" Height="32" FontSize="13"
+                            Width="80" Height="32"
                             Margin="10,0,0,0"
-                            Background="White" BorderBrush="#CCCCCC"
+                            Style="{StaticResource BtnMuted}"
                             Click="btnCloseDetail_Click"/>
                 </StackPanel>
             </Grid>

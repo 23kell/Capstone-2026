@@ -8,94 +8,126 @@
     Last Updated By: Mouftaou Orou Dramani
     Last Updated:   04/23/2026
     What Was Changed: Initial Creation
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: CRS gold-standard styling pass for May 1st industry presentation:
+                      replaced ad-hoc <div container max-width:620px> + <h4> header
+                      with standard page-header / breadcrumb / page-title; removed
+                      max-width inline style; replaced custom-styled <div card-header
+                      style="background:#f0f4f8; color:#2c5e6f;"> with standard
+                      detail-section / detail-section-header / detail-section-body
+                      pattern (eliminates hardcoded hex colors); replaced ad-hoc
+                      <span class="text-muted small"> + <div class="fw-semibold"> pairs
+                      with <p class="field-label"> + <p class="field-value"> pattern;
+                      removed TempData alert block per gold-standard rule for feature
+                      views; preserved the alert-warning danger banner (Bootstrap
+                      utility, valid pattern); kept btn-danger for Confirm Cancellation
+                      (destructive action — correct per legend) and btn-outline-secondary
+                      for "Keep My Appointment" dismiss action; preserved
+                      @Html.AntiForgeryToken() and form post wiring unchanged.
 *@
 
 @model DataDomain.AppointmentSlotVM
 
 @{
-    ViewData["Title"]      = "Cancel Appointment";
+    ViewData["Title"] = "Cancel Appointment";
     ViewData["ActivePage"] = "MyAppointments";
 }
 
-<div class="container py-4" style="max-width: 620px;">
-
-    <div class="d-flex align-items-center mb-4 gap-3">
-        <a asp-controller="MyAppointments" asp-action="Index" class="btn btn-sm btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i>Back
-        </a>
-        <h4 class="fw-bold mb-0 text-danger">
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="MyAppointments" asp-action="Index">My Appointments</a>
+                </li>
+                <li class="breadcrumb-item active">Cancel</li>
+            </ol>
+        </nav>
+        <h1 class="page-title text-danger">
             <i class="bi bi-x-circle me-2"></i>Cancel Appointment
-        </h4>
+        </h1>
+        <p class="page-subtitle">Review the appointment below before confirming cancellation.</p>
     </div>
+    <a asp-controller="MyAppointments" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Back
+    </a>
+</div>
 
-    @if (TempData["ErrorMessage"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+<div class="row g-3">
+    <div class="col-lg-7">
+
+        <!-- Warning banner -->
+        <div class="alert alert-warning d-flex gap-2 mb-3">
+            <i class="bi bi-exclamation-triangle-fill fs-5 mt-1"></i>
+            <div>
+                <strong>Are you sure you want to cancel this appointment?</strong><br />
+                <span>This action cannot be undone. The appointment slot will be released back to the provider.</span>
+            </div>
         </div>
-    }
 
-    <!-- Warning banner -->
-    <div class="alert alert-warning d-flex gap-2 mb-4">
-        <i class="bi bi-exclamation-triangle-fill fs-5 mt-1"></i>
-        <div>
-            <strong>Are you sure you want to cancel this appointment?</strong><br/>
-            <span>This action cannot be undone. The appointment slot will be released back to the provider.</span>
-        </div>
-    </div>
-
-    <!-- Appointment summary -->
-    <div class="card border-danger border-opacity-50 shadow-sm mb-4">
-        <div class="card-body">
-            <h5 class="fw-bold mb-3" style="color: var(--crs-primary);">@Model.ServiceName</h5>
-            <div class="row g-2">
-                <div class="col-sm-6">
-                    <span class="text-muted small">Date</span>
-                    <div class="fw-semibold">@Model.SlotDateDisplay</div>
-                </div>
-                <div class="col-sm-6">
-                    <span class="text-muted small">Time</span>
-                    <div class="fw-semibold">@Model.SlotTimeDisplay</div>
-                </div>
-                <div class="col-sm-6">
-                    <span class="text-muted small">Service Type</span>
-                    <div>@Model.ServiceType</div>
-                </div>
-                <div class="col-sm-6">
-                    <span class="text-muted small">Duration</span>
-                    <div>@(Model.DurationMinutes.HasValue ? $"{Model.DurationMinutes} minutes" : "N/A")</div>
-                </div>
-                <div class="col-12">
-                    <span class="text-muted small">Location</span>
-                    <div>@Model.LocationDisplay</div>
+        <!-- Appointment summary -->
+        <div class="detail-section mb-3">
+            <div class="detail-section-header">
+                <i class="bi bi-calendar-event me-1"></i> @Model.ServiceName
+            </div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="field-label">Date</p>
+                        <p class="field-value">@Model.SlotDateDisplay</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Time</p>
+                        <p class="field-value">@Model.SlotTimeDisplay</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Service Type</p>
+                        <p class="field-value">@Model.ServiceType</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="field-label">Duration</p>
+                        <p class="field-value">@(Model.DurationMinutes.HasValue ? $"{Model.DurationMinutes} minutes" : "N/A")</p>
+                    </div>
+                    <div class="col-12">
+                        <p class="field-label">Location</p>
+                        <p class="field-value mb-0">@Model.LocationDisplay</p>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <!-- Cancel form -->
+        <form asp-controller="MyAppointments" asp-action="Cancel" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="bookingID" value="@Model.BookingID" />
+
+            <div class="detail-section mb-3">
+                <div class="detail-section-header">
+                    <i class="bi bi-pencil-square me-1"></i> Reason for Cancellation
+                </div>
+                <div class="detail-section-body">
+                    <label for="cancelReason" class="field-label">
+                        Reason <span class="text-muted fw-normal">(optional)</span>
+                    </label>
+                    <textarea id="cancelReason" name="cancelReason" class="form-control"
+                              rows="3" maxlength="500"
+                              placeholder="Briefly describe why you are cancelling..."></textarea>
+                    <div class="form-text">Max 500 characters.</div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mb-4">
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-x-circle me-1"></i> Confirm Cancellation
+                </button>
+                <a asp-controller="MyAppointments" asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Keep My Appointment
+                </a>
+            </div>
+        </form>
+
     </div>
-
-    <!-- Cancel form -->
-    <form asp-controller="MyAppointments" asp-action="Cancel" method="post">
-        @Html.AntiForgeryToken()
-        <input type="hidden" name="bookingID" value="@Model.BookingID" />
-
-        <div class="mb-4">
-            <label for="cancelReason" class="form-label fw-semibold">
-                Reason for Cancellation <span class="text-muted fw-normal">(optional)</span>
-            </label>
-            <textarea id="cancelReason" name="cancelReason" class="form-control"
-                      rows="3" maxlength="500"
-                      placeholder="Briefly describe why you are cancelling..."></textarea>
-            <div class="form-text">Max 500 characters.</div>
-        </div>
-
-        <div class="d-flex gap-3">
-            <button type="submit" class="btn btn-danger">
-                <i class="bi bi-x-circle me-1"></i>Confirm Cancellation
-            </button>
-            <a asp-controller="MyAppointments" asp-action="Index" class="btn btn-outline-secondary">
-                Keep My Appointment
-            </a>
-        </div>
-    </form>
 </div>

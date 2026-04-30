@@ -50,7 +50,7 @@ namespace LogicLayer
             DateTime? beginDisplayAt,
             DateTime? endDisplayAt,
             DateTime? importantDateTime,
-            string groupName
+            string groupsName
             )
         {
             int rows = 0;
@@ -99,10 +99,10 @@ namespace LogicLayer
                     throw new ArgumentOutOfRangeException("Location is too long", nameof(location));
                 }
 
-                // GroupName (Nullable check)
-                if (groupName != null && groupName.Length > 50)
+                // GroupsName (Nullable check)
+                if (groupsName != null && groupsName.Length > 50)
                 {
-                    throw new ArgumentOutOfRangeException("GroupName is too long", nameof(groupName));
+                    throw new ArgumentOutOfRangeException("GroupsName is too long", nameof(groupsName));
                 }
 
                 // Date Validation
@@ -140,7 +140,7 @@ namespace LogicLayer
                     beginDisplayAt,
                     endDisplayAt,
                     importantDateTime,
-                    groupName
+                    groupsName
                     );
             }
             catch (Exception ex)
@@ -172,7 +172,7 @@ namespace LogicLayer
             DateTime? beginDisplayAt,
             DateTime? endDisplayAt,
             DateTime? importantDateTime,
-            string groupName,
+            string groupsName,
 
             string newAnnouncementTitle,
             string newAnnouncementDetails,
@@ -182,7 +182,7 @@ namespace LogicLayer
             DateTime? newBeginDisplayAt,
             DateTime? newEndDisplayAt,
             DateTime? newImportantDateTime,
-            string newGroupName)
+            string newGroupsName)
         {
             int rows = 0;
 
@@ -231,10 +231,10 @@ namespace LogicLayer
                     throw new ArgumentOutOfRangeException("Location is too long", nameof(newLocation));
                 }
 
-                // GroupName (Nullable check)
-                if (newGroupName != null && newGroupName.Length > 50)
+                // GroupsName (Nullable check)
+                if (newGroupsName != null && newGroupsName.Length > 50)
                 {
-                    throw new ArgumentOutOfRangeException("GroupName is too long", nameof(newGroupName));
+                    throw new ArgumentOutOfRangeException("GroupsName is too long", nameof(newGroupsName));
                 }
 
                 // Date Validation
@@ -274,7 +274,7 @@ namespace LogicLayer
                     beginDisplayAt,
                     endDisplayAt,
                     importantDateTime,
-                    groupName,
+                    groupsName,
 
                     newAnnouncementTitle,
                     newAnnouncementDetails,
@@ -284,7 +284,7 @@ namespace LogicLayer
                     newBeginDisplayAt,
                     newEndDisplayAt,
                     newImportantDateTime,
-                    newGroupName
+                    newGroupsName
                     );
             }
             catch (Exception ex)

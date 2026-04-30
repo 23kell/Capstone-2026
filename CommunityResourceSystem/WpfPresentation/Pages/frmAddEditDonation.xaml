@@ -1,18 +1,34 @@
 <!--
-    Creator:    Yahya Halim
-    Created:    01/30/2026
-    Summary:    The Add/Edit Donation form allows users to create a new donation or edit
-                an existing donation record. The form includes fields for selecting the
-                user (auto-filled and read-only), service provider (auto-filled from the
-                selected provider), item name, quantity (numeric only), delivery type
-                (Pickup or Delivery), notes, and a read-only auto-generated summary. A
-                checkbox indicates whether the donation contains perishable items. The 
-                Save button creates or updates the donation record, and Cancel returns
-                to the previous page.
-    Last Updated By:    Yahya Halim
-    Last Updated:       02/10/2026
-    What Was Changed:   Redesigned UI with modern card form layout, gradient header,
-                        styled inputs, and polished action buttons.
+    Creator:          Yahya Halim
+    Created:          01/30/2026
+    Summary:          The Add/Edit Donation form allows users to create a new donation or edit
+                      an existing donation record. The form includes fields for selecting the
+                      user (auto-filled and read-only), service provider (auto-filled from the
+                      selected provider), item name, quantity (numeric only), delivery type
+                      (Pickup or Delivery), notes, and a read-only auto-generated summary. A
+                      checkbox indicates whether the donation contains perishable items. The
+                      Save button creates or updates the donation record, and Cancel returns
+                      to the previous page.
+    Last Updated By:  Yahya Halim
+    Last Updated:     02/10/2026
+    What Was Changed: Redesigned UI with modern card form layout, gradient header,
+                      styled inputs, and polished action buttons.
+    Last Updated By:  Edward McKeown
+    Last Updated:     04/27/2026
+    What Was Changed: Gold standard compliance — added MaxHeight="485" MaxWidth="850";
+                      corrected d:DesignHeight to 485 and d:DesignWidth to 850;
+                      changed Background="#F0F2F5" to Background="White" on Page;
+                      removed LinearGradientBrush from header and replaced with flat
+                      #4A90A4; corrected header Padding to "15,10" and title FontSize
+                      to 20; replaced local BtnPrimary style on btnSave with
+                      BtnPrimary StaticResource; replaced local BtnSecondary style on
+                      btnCancel with BtnMuted StaticResource; removed local BtnPrimary
+                      and BtnSecondary style resources from Page.Resources; corrected
+                      FontWeight "SemiBold" to "Bold" in FormLabel style; corrected
+                      footer Border to gold standard footer pattern with Background
+                      #F8F8F8 and top border; removed DropShadowEffect and CornerRadius
+                      from form card Border (not inside DataTemplate); corrected Grid
+                      RowDefinitions to standard 50/*/50 layout.
 -->
 <Page x:Class="WpfPresentation.Pages.frmAddEditDonation"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -20,8 +36,9 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       mc:Ignorable="d" 
-      d:DesignHeight="580" d:DesignWidth="480"
-      Title="Donation Details" Background="#F0F2F5">
+      MaxHeight="485" MaxWidth="850"
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="Add / Edit Donation" Background="White">
 
     <Page.Resources>
         <!-- Form input style -->
@@ -54,96 +71,34 @@
         </Style>
         <Style x:Key="FormLabel" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Foreground" Value="#5A6C7D"/>
             <Setter Property="Margin" Value="0,10,0,5"/>
-        </Style>
-
-        <!-- Primary save button -->
-        <Style x:Key="BtnPrimary" TargetType="Button">
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="border" Background="#4A90A4"
-                                CornerRadius="6" Padding="20,10">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#3A7A94"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#2C5F6F"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Cancel button -->
-        <Style x:Key="BtnSecondary" TargetType="Button">
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="#5A6C7D"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="border" Background="#F0F2F5"
-                                BorderBrush="#D5D8DC" BorderThickness="1"
-                                CornerRadius="6" Padding="20,10">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#E4E7EB"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
         </Style>
     </Page.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" Padding="25,18">
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#4A90A4" Offset="0"/>
-                    <GradientStop Color="#5AA3B8" Offset="1"/>
-                </LinearGradientBrush>
-            </Border.Background>
-            <StackPanel>
-                <TextBlock x:Name="lblTitle" Text="Add New Donation" 
-                           FontSize="20" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="Fill in the details below to create a donation" 
-                           FontSize="12" Foreground="#D0EBF3" Margin="0,3,0,0"/>
-            </StackPanel>
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock x:Name="lblTitle" Text="Add New Donation"
+                       FontSize="20" FontWeight="Bold" Foreground="White"
+                       VerticalAlignment="Center"/>
         </Border>
 
-        <!-- Form Card -->
-        <Border Grid.Row="1" Background="White" Margin="20,15,20,10" CornerRadius="10" Padding="25">
-            <Border.Effect>
-                <DropShadowEffect BlurRadius="12" Color="#000000" Opacity="0.06" ShadowDepth="2"/>
-            </Border.Effect>
+        <!-- Form Content -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1" Margin="10,8,10,0" Padding="10">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel>
+                <StackPanel Margin="10">
                     <!-- User Selection -->
                     <TextBlock Text="USER" Style="{StaticResource FormLabel}"/>
                     <ComboBox x:Name="cboUsers" Height="34" FontSize="13" Padding="8,5"
-                              DisplayMemberPath="FullDisplayName" SelectedValuePath="UserId" 
+                              DisplayMemberPath="FullDisplayName" SelectedValuePath="UserId"
                               IsEnabled="False">
                         <ComboBox.Resources>
                             <Style TargetType="Border">
@@ -155,7 +110,7 @@
                     <!-- Service Provider -->
                     <TextBlock Text="SERVICE PROVIDER" Style="{StaticResource FormLabel}"/>
                     <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
-                        <CheckBox x:Name="chkAreaOfGreatestNeed" Content="Area of Greatest Need" 
+                        <CheckBox x:Name="chkAreaOfGreatestNeed" Content="Area of Greatest Need"
                                   VerticalAlignment="Center" FontSize="13"
                                   Checked="chkAreaOfGreatestNeed_Changed" Unchecked="chkAreaOfGreatestNeed_Changed"/>
                     </StackPanel>
@@ -177,44 +132,34 @@
                                     </Style>
                                 </ComboBox.Resources>
                             </ComboBox>
-                            <TextBlock x:Name="txtOtherItemLabel" Text="OTHER ITEM NAME" Style="{StaticResource FormLabel}" Margin="0,10,0,5" Visibility="Collapsed"/>
-                            <TextBox x:Name="txtOtherItemName" Style="{StaticResource FormInput}" TextChanged="Input_Changed" Visibility="Collapsed"/>
+                            <TextBlock x:Name="txtOtherItemLabel" Text="OTHER ITEM NAME" Style="{StaticResource FormLabel}"
+                                       Margin="0,10,0,5" Visibility="Collapsed"/>
+                            <TextBox x:Name="txtOtherItemName" Style="{StaticResource FormInput}"
+                                     TextChanged="Input_Changed" Visibility="Collapsed"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1">
                             <TextBlock Text="QUANTITY" Style="{StaticResource FormLabel}"/>
-
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-
-                                <TextBox x:Name="txtQuantity" 
-                 Grid.Column="0"
-                 Style="{StaticResource FormInput}"
-                 TextChanged="Input_Changed"
-                 PreviewTextInput="TxtQuantity_PreviewTextInput"
-                 PreviewKeyDown="TxtQuantity_PreviewKeyDown"
-                 DataObject.Pasting="TxtQuantity_Pasting"/>
-
-                                <StackPanel Grid.Column="1" 
-                    Orientation="Vertical" 
-                    Margin="4,0,0,0">
+                                <TextBox x:Name="txtQuantity"
+                                         Grid.Column="0"
+                                         Style="{StaticResource FormInput}"
+                                         TextChanged="Input_Changed"
+                                         PreviewTextInput="TxtQuantity_PreviewTextInput"
+                                         PreviewKeyDown="TxtQuantity_PreviewKeyDown"
+                                         DataObject.Pasting="TxtQuantity_Pasting"/>
+                                <StackPanel Grid.Column="1" Orientation="Vertical" Margin="4,0,0,0">
                                     <Button x:Name="btnIncreaseQuantity"
-                    Content="▲"
-                    Width="20" 
-                    Height="15"
-                    FontSize="8"
-                    Padding="0"
-                    Margin="0,0,0,2"
-                    Click="BtnIncreaseQuantity_Click" Cursor="ScrollN"/>
+                                            Content="▲" Width="20" Height="15"
+                                            FontSize="8" Padding="0" Margin="0,0,0,2"
+                                            Click="BtnIncreaseQuantity_Click" Cursor="ScrollN"/>
                                     <Button x:Name="btnDecreaseQuantity"
-                    Content="▼"
-                    Width="20" 
-                    Height="15"
-                    FontSize="8"
-                    Padding="0"
-                    Click="BtnDecreaseQuantity_Click" Cursor="ScrollS"/>
+                                            Content="▼" Width="20" Height="15"
+                                            FontSize="8" Padding="0"
+                                            Click="BtnDecreaseQuantity_Click" Cursor="ScrollS"/>
                                 </StackPanel>
                             </Grid>
                         </StackPanel>
@@ -236,31 +181,31 @@
                     <!-- Notes -->
                     <TextBlock Text="NOTES" Style="{StaticResource FormLabel}"/>
                     <TextBox x:Name="txtNotes" Style="{StaticResource FormInput}" Height="60"
-                             TextWrapping="Wrap" AcceptsReturn="True" 
-                             ScrollViewer.VerticalScrollBarVisibility="Auto" 
+                             TextWrapping="Wrap" AcceptsReturn="True"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
                              VerticalContentAlignment="Top"
                              TextChanged="Input_Changed"/>
 
                     <!-- Summary -->
                     <TextBlock Text="SUMMARY" Style="{StaticResource FormLabel}"/>
                     <TextBox x:Name="txtSummary" Style="{StaticResource ReadOnlyInput}" Height="60"
-                             TextWrapping="Wrap" AcceptsReturn="True" 
+                             TextWrapping="Wrap" AcceptsReturn="True"
                              ScrollViewer.VerticalScrollBarVisibility="Auto"
                              VerticalContentAlignment="Top"/>
 
                     <!-- Perishable Checkbox -->
-                    <CheckBox x:Name="chkIsPerishable" Content="  Contains Perishable Items" 
+                    <CheckBox x:Name="chkIsPerishable" Content="  Contains Perishable Items"
                               Margin="0,15,0,0" FontSize="13" Foreground="#2C3E50"/>
                 </StackPanel>
             </ScrollViewer>
         </Border>
 
-        <!-- Footer Actions -->
-        <Border Grid.Row="2" Padding="20,10,20,15">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button x:Name="btnCancel" Content="Cancel" Width="110" Height="38" Margin="5"
-                        Style="{StaticResource BtnSecondary}" Click="btnCancel_Click"/>
-                <Button x:Name="btnSave" Content="Save Donation" Width="140" Height="38" Margin="5"
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#F8F8F8" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="15,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="btnCancel" Content="Cancel" Width="110" Height="32" Margin="5"
+                        Style="{StaticResource BtnMuted}" Click="btnCancel_Click"/>
+                <Button x:Name="btnSave" Content="Save Donation" Width="140" Height="32" Margin="5"
                         Style="{StaticResource BtnPrimary}" Click="btnSave_Click"/>
             </StackPanel>
         </Border>

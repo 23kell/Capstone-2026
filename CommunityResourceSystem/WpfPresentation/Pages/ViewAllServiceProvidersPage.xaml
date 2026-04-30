@@ -57,7 +57,7 @@
                 <Button x:Name="btnSearch" Grid.Column="1" 
                         Content="🔍 Search" Width="120" Height="35" 
                         Margin="10,0,0,0"
-                        Background="#4682B4" Foreground="White"
+                        Style="{StaticResource BtnPrimary}"
                         FontWeight="Bold" Click="btnSearch_Click"/>
             </Grid>
         </Border>
@@ -126,9 +126,7 @@
                 <!-- Clear Filters Button -->
                 <Button x:Name="btnClearFilters" Grid.Column="8" 
                         Content="Clear All" Width="80" Height="28" 
-                        Foreground="#4682B4" Background="White"
-                        BorderBrush="#4682B4" BorderThickness="1"
-                        FontWeight="Bold" FontSize="11"
+                        Style="{StaticResource BtnWarning}"
                         Click="btnClearFilters_Click"/>
             </Grid>
         </Border>

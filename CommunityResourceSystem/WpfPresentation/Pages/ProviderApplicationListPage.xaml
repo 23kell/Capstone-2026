@@ -10,6 +10,19 @@
     Last Updated By: Edward McKeown
     Last Updated:   03/29/2026
     What Was Changed: Initial Creation.
+    Last Updated By: Edward McKeown
+    Last Updated:   04/27/2026
+    What Was Changed: CRS gold-standard styling pass for May 1st industry presentation:
+                      collapsed 3-row grid (50/50/*) into standard 3-row layout
+                      (50/*/50) with the filter bar moved inside the content Border
+                      (matches FeaturedServicesPage pattern); applied standard content
+                      Border spec (BorderBrush="#CCCCCC" BorderThickness="1"
+                      Margin="10,8,10,0" Padding="10"); moved txtResultsCount into
+                      filter bar grid and btnRefresh into the new footer; replaced
+                      hardcoded btnRefresh Background/Foreground/BorderBrush/BorderThickness
+                      with Style="{StaticResource BtnTeal}" at Height="32" (Refresh is
+                      a secondary brand action); standardized footer Background to
+                      "#F8F8F8" with Height="50".
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.ProviderApplicationListPage"
@@ -26,8 +39,8 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="50"/>
-            <RowDefinition />
         </Grid.RowDefinitions>
 
         <!-- Header -->
@@ -37,164 +50,173 @@
                        Foreground="White"/>
         </Border>
 
-        <!-- Filter Bar -->
-        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#CCCCCC"
-                BorderThickness="0,1" Padding="15,8">
+        <!-- Content -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC"
+                BorderThickness="1" Margin="10,8,10,0" Padding="10">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="180"/>
-                    <ColumnDefinition Width="20"/>
-                    <ColumnDefinition />
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-                <TextBlock Grid.Column="0" Text="Show:"
-                           VerticalAlignment="Center"
-                           FontWeight="Bold" FontSize="12" Margin="0,0,10,0"/>
+                <!-- Filter Bar -->
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
 
-                <ComboBox x:Name="cmbStatusFilter" Grid.Column="1"
-                          Height="28" VerticalContentAlignment="Center"
-                          FontSize="12"
-                          SelectionChanged="cmbStatusFilter_SelectionChanged">
-                    <ComboBoxItem Content="Pending Only" IsSelected="True"/>
-                    <ComboBoxItem Content="Approved"/>
-                    <ComboBoxItem Content="Denied"/>
-                    <ComboBoxItem Content="All Applications"/>
-                </ComboBox>
+                    <TextBlock Grid.Column="0" Text="Show:"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold" FontSize="12" Margin="0,0,10,0"/>
 
-                <TextBlock x:Name="txtResultsCount" Grid.Column="3"
-                           Text="Loading..."
-                           VerticalAlignment="Center"
-                           FontSize="11" Foreground="#666666"
-                           Margin="10,0,0,0"/>
+                    <ComboBox x:Name="cmbStatusFilter" Grid.Column="1"
+                              Height="28" VerticalContentAlignment="Center"
+                              FontSize="12"
+                              SelectionChanged="cmbStatusFilter_SelectionChanged">
+                        <ComboBoxItem Content="Pending Only" IsSelected="True"/>
+                        <ComboBoxItem Content="Approved"/>
+                        <ComboBoxItem Content="Denied"/>
+                        <ComboBoxItem Content="All Applications"/>
+                    </ComboBox>
 
-                <Button x:Name="btnRefresh" Grid.Column="4"
-                        Content="↻ Refresh" Width="90" Height="28"
-                        Background="White" Foreground="#4682B4"
-                        BorderBrush="#4682B4" BorderThickness="1"
-                        FontWeight="Bold" FontSize="11"
-                        Click="btnRefresh_Click"/>
+                    <TextBlock x:Name="txtResultsCount" Grid.Column="3"
+                               Text="Loading..."
+                               VerticalAlignment="Center"
+                               FontSize="11" Foreground="#666666"
+                               Margin="10,0,0,0"/>
+                </Grid>
+
+                <!-- Application Cards -->
+                <Grid Grid.Row="1">
+                    <ScrollViewer x:Name="scrollApplications"
+                                  VerticalScrollBarVisibility="Auto"
+                                  Visibility="Visible">
+                        <ItemsControl x:Name="icApplications">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#DDDDDD" BorderThickness="2"
+                                            CornerRadius="5" Margin="0,0,10,10"
+                                            Padding="12" Background="White"
+                                            Width="375"
+                                            MouseLeftButtonDown="ApplicationCard_Click"
+                                            Cursor="Hand">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#F0F8FF"/>
+                                                        <Setter Property="BorderBrush" Value="#4A90A4"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <!-- Row 0: Org Name + Status Badge -->
+                                            <Grid Grid.Row="0" Margin="0,0,0,5">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition />
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock Grid.Column="0"
+                                                           Text="{Binding OrganizationName, Mode=OneWay}"
+                                                           FontSize="15" FontWeight="Bold"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           VerticalAlignment="Center"/>
+
+                                                <Border Grid.Column="1"
+                                                        Background="{Binding StatusColor, Mode=OneWay}"
+                                                        CornerRadius="10" Padding="8,2"
+                                                        Margin="5,0,0,0">
+                                                    <TextBlock Text="{Binding Status, Mode=OneWay}"
+                                                               Foreground="Black"
+                                                               FontWeight="Bold" FontSize="9"/>
+                                                </Border>
+                                            </Grid>
+
+                                            <!-- Row 1: Location summary -->
+                                            <TextBlock Grid.Row="1"
+                                                       Text="{Binding LocationSummary, Mode=OneWay}"
+                                                       FontSize="12" Foreground="#4A90A4"
+                                                       Margin="0,0,0,5"/>
+
+                                            <!-- Row 2: Contact -->
+                                            <StackPanel Grid.Row="2" Margin="0,0,0,5">
+                                                <TextBlock FontSize="11" Foreground="#666666">
+                                                    <Run Text="👤 "/>
+                                                    <Run Text="{Binding ContactName, Mode=OneWay}"/>
+                                                </TextBlock>
+                                                <TextBlock FontSize="11" Foreground="#666666">
+                                                    <Run Text="📧 "/>
+                                                    <Run Text="{Binding Email, Mode=OneWay}"/>
+                                                </TextBlock>
+                                            </StackPanel>
+
+                                            <!-- Row 3: Submitted date -->
+                                            <TextBlock Grid.Row="3"
+                                                       Text="{Binding SubmittedSummary, Mode=OneWay}"
+                                                       FontSize="10" Foreground="#999999"
+                                                       FontStyle="Italic"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- No Results -->
+                    <Border x:Name="bdrNoResults"
+                            Background="#FFF3CD" BorderBrush="#FFEEBA"
+                            BorderThickness="2" CornerRadius="5"
+                            Padding="20" Margin="50"
+                            Visibility="Collapsed"
+                            VerticalAlignment="Center">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="📋 No Applications Found"
+                                       FontSize="20" FontWeight="Bold"
+                                       Foreground="#856404"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock Text="There are no applications matching the selected filter."
+                                       FontSize="14" Foreground="#856404"
+                                       HorizontalAlignment="Center"
+                                       TextWrapping="Wrap" TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </Grid>
         </Border>
 
-        <!-- Application Card List -->
-        <Border Grid.Row="2" BorderBrush="#CCCCCC"
-                BorderThickness="1" Margin="10" Padding="0">
-            <Grid>
-
-                <!-- Application Cards -->
-                <ScrollViewer x:Name="scrollApplications"
-                              VerticalScrollBarVisibility="Auto"
-                              Visibility="Visible">
-                    <ItemsControl x:Name="icApplications" Margin="10">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel Orientation="Horizontal"/>
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border BorderBrush="#DDDDDD" BorderThickness="2"
-                                        CornerRadius="5" Margin="0,0,10,10"
-                                        Padding="12" Background="White"
-                                        Width="375"
-                                        MouseLeftButtonDown="ApplicationCard_Click"
-                                        Cursor="Hand">
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Style.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Background" Value="#F0F8FF"/>
-                                                    <Setter Property="BorderBrush" Value="#4A90A4"/>
-                                                </Trigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-
-                                    <Grid>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="Auto"/>
-                                        </Grid.RowDefinitions>
-
-                                        <!-- Row 0: Org Name + Status Badge -->
-                                        <Grid Grid.Row="0" Margin="0,0,0,5">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition />
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-
-                                            <TextBlock Grid.Column="0"
-                                                       Text="{Binding OrganizationName}"
-                                                       FontSize="15" FontWeight="Bold"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       VerticalAlignment="Center"/>
-
-                                            <Border Grid.Column="1"
-                                                    Background="{Binding StatusColor}"
-                                                    CornerRadius="10" Padding="8,2"
-                                                    Margin="5,0,0,0">
-                                                <TextBlock Text="{Binding Status}"
-                                                           Foreground="Black"
-                                                           FontWeight="Bold" FontSize="9"/>
-                                            </Border>
-                                        </Grid>
-
-                                        <!-- Row 1: Service Type + Location -->
-                                        <TextBlock Grid.Row="1"
-                                                   Text="{Binding LocationSummary}"
-                                                   FontSize="12" Foreground="#4A90A4"
-                                                   Margin="0,0,0,5"/>
-
-                                        <!-- Row 2: Contact -->
-                                        <StackPanel Grid.Row="2" Margin="0,0,0,5">
-                                            <TextBlock FontSize="11" Foreground="#666666">
-                                                <Run Text="👤 "/>
-                                                <Run Text="{Binding ContactName}"/>
-                                            </TextBlock>
-                                            <TextBlock FontSize="11" Foreground="#666666">
-                                                <Run Text="📧 "/>
-                                                <Run Text="{Binding Email}"/>
-                                            </TextBlock>
-                                        </StackPanel>
-
-                                        <!-- Row 3: Submitted date -->
-                                        <TextBlock Grid.Row="3"
-                                                   Text="{Binding SubmittedSummary}"
-                                                   FontSize="10" Foreground="#999999"
-                                                   FontStyle="Italic"/>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
-
-                <!-- No Results -->
-                <Border x:Name="bdrNoResults"
-                        Background="#FFF3CD" BorderBrush="#FFEEBA"
-                        BorderThickness="2" CornerRadius="5"
-                        Padding="20" Margin="50"
-                        Visibility="Collapsed"
-                        VerticalAlignment="Center">
-                    <StackPanel HorizontalAlignment="Center">
-                        <TextBlock Text="📋 No Applications Found"
-                                   FontSize="20" FontWeight="Bold"
-                                   Foreground="#856404"
-                                   HorizontalAlignment="Center"
-                                   Margin="0,0,0,10"/>
-                        <TextBlock Text="There are no applications matching the selected filter."
-                                   FontSize="14" Foreground="#856404"
-                                   HorizontalAlignment="Center"
-                                   TextWrapping="Wrap" TextAlignment="Center"/>
-                    </StackPanel>
-                </Border>
-
-            </Grid>
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnRefresh" Content="↻ Refresh"
+                        Width="100" Height="32"
+                        Style="{StaticResource BtnTeal}"
+                        Click="btnRefresh_Click"/>
+            </StackPanel>
         </Border>
 
     </Grid>

@@ -255,7 +255,7 @@ namespace WpfPresentation.Pages
         /// Last Updated: 2026-03-19
         /// What Was Changed: Initial Creation
         /// </summary>
-        private void grdCourseData_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        private void grdCourseData_MouseDoubleClick(object sender, RoutedEventArgs e)
         {
             if (grdCourseData.SelectedItems.Count > 0)
             {
@@ -343,5 +343,20 @@ namespace WpfPresentation.Pages
             LoadCourseData();
         }
 
+        private void btnBack_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Navigate back — adjust to match how other List pages return
+                if (NavigationService != null && NavigationService.CanGoBack)
+                {
+                    NavigationService.GoBack();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
     }
 }

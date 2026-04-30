@@ -56,7 +56,7 @@ namespace WpfPresentation.Pages
             if (_course != null)
             {
                 txtCourseID.Text = _course.CourseID.ToString();
-                lblCourseName.Content = _course.CourseName;
+                lblCourseName.Text = _course.CourseName;
                 txtOrganization.Text = _course.Organization;
                 txtCategory.Text = _course.CourseCategory;
                 txtDescription.Text = _course.CourseDescription;
@@ -121,7 +121,6 @@ namespace WpfPresentation.Pages
                     {
                         // display message no sections available
                         grdSectionData.Visibility = Visibility.Hidden;
-                        txtNoData.Text = "There are no sections available for this course";
                         txtNoData.Visibility = Visibility.Visible;
 
 

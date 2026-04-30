@@ -1,159 +1,179 @@
 ﻿<!---
     <Summary>
     Creator: Nicole Shireman
-    Created: 02/27/2026     
+    Created: 02/27/2026
     Summary: Page for adding to a list of items that are acceptable for a donation.
-    Last Updated By: Nicole Shireman
-    Last Updated: 02/27/2026
-    What Was Changed: Inital Creation
-    </summary>
+    Last Updated By: Edward McKeown
+    Last Updated:    04/14/2026
+    What Was Changed: Full layout cleanup. Replaced margin-hack label/input layout with
+                      a clean two-column card grid (label above field per column).
+                      Added proper footer row with Save (BtnPrimary) and Cancel (BtnMuted)
+                      outside the ScrollViewer. Upload Image button moved inside a styled
+                      image placeholder card with descriptive text. Replaced inline
+                      Background="Green"/"Yellow" on buttons with shared styles.
+                      Removed Label elements, replaced with TextBlock FontWeight=Bold.
+                      Removed developer field-mapping comment block.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Gold standard compliance — upload was the pre-04/14 Nicole version
+                      using margin-hack label/input positioning, inline button colors, and
+                      no MaxHeight/MaxWidth or standard 50/*/50 layout. Adopted project
+                      file gold standard version in full. All x:Name and Click handlers
+                      preserved (btnSave, btnCancel, btnUploadItemImage).
+    </Summary>
 -->
 <Page x:Class="WpfPresentation.Pages.AddAcceptedDonationItem"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
+      mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
       Title="AddAcceptedDonationItem"
       Background="White">
 
-    <!-- 
-    ItemID - Name
-    ItemLocationID - NULL, no field
-    Weight - decimal field, number field default 0
-    Fragile - checkbox
-    ItemTypeID - method to pull a list of all ItemTypeIDs (strings),
-        list will populate a dropdown here
-    AvgValue - field that only accepts numbers (textbox with restriction or decimal/number field)
-    QtyOnHand - number field, whole numbers
-    QtyReserved - number field, whole numbers
-    ItemImage - already have :)
--->
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content -->
             <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- ROW 0: Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="Add A New Item To The Donation List"
-                   FontSize="20"
-                   FontWeight="Bold"
-                   Foreground="White"/>
+            <TextBlock Text="Add a New Accepted Donation Item"
+                       FontSize="20" FontWeight="Bold" Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area -->
-        <Border Grid.Row="1"
-            BorderBrush="#CCCCCC"
-            BorderThickness="1"
-            Margin="10"
-            Padding="15">
-
+        <!-- ROW 1: Form Card -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="16">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <Grid>
-
-                    <!-- FORM GRID -->
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="180"/>
+                    </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="45"/>
-                        <RowDefinition Height="45"/>
-                        <RowDefinition Height="45"/>
-                        <RowDefinition Height="70"/>
-                        <RowDefinition Height="100"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="265"/>
-                        <ColumnDefinition Width="265"/>
-                        <ColumnDefinition Width="265"/>
-                    </Grid.ColumnDefinitions>
+                    <!-- Column 0: Item Name -->
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="Item Name" FontWeight="Bold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox Grid.Row="1" Grid.Column="0"
+                             x:Name="txtItemName"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             Margin="0,0,0,12"/>
 
-                    <!-- Labels -->
-                    <Label x:Name="lblItemName" Grid.Row="0" Grid.Column="0">Item Name</Label>
-                    <Label x:Name="lblItemWeight" Grid.Row="2" Grid.Column="0">Item Weight</Label>
-                    <Label x:Name="lblItemType" Grid.Row="4" Grid.Column="0">Item Type</Label>
-                    <Label x:Name="lblAvgValue" Grid.Row="0" Grid.Column="1" Grid.RowSpan="2">Average Value</Label>
-                    <Label x:Name="lblQtyOnHand" Grid.Row="2" Grid.Column="1" Grid.RowSpan="2">Quantity On Hand</Label>
-                    <Label x:Name="lblQtyReserved" Grid.Row="4" Grid.Column="1" Grid.RowSpan="2">Quantity Reserved</Label>
-                    <Label x:Name="lblItemImage" Grid.Row="0" Grid.Column="2" Margin="0">Item Image</Label>
+                    <!-- Column 0: Item Weight -->
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               Text="Item Weight" FontWeight="Bold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox Grid.Row="3" Grid.Column="0"
+                             x:Name="txtItemWeight"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             Margin="0,0,0,12"/>
 
-                    <!-- Inputs -->
-                    <TextBox x:Name="txtItemName"
-                         Grid.Row="0"
-                         Grid.Column="0"
-                         Margin="5,25,35,28" Grid.RowSpan="2"/>
+                    <!-- Column 0: Item Type + Fragile -->
+                    <TextBlock Grid.Row="4" Grid.Column="0"
+                               Text="Item Type" FontWeight="Bold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <ComboBox Grid.Row="5" Grid.Column="0"
+                              x:Name="cmbxItemType"
+                              Height="28" IsEditable="True"
+                              Margin="0,0,0,8"/>
 
-                    <TextBox x:Name="txtItemWeight"
-                         Grid.Row="2"
-                         Grid.Column="0"
-                         Margin="5,25,35,60" Grid.RowSpan="2"/>
+                    <CheckBox Grid.Row="5" Grid.Column="0"
+                              x:Name="ckboxFragile"
+                              Content="Fragile"
+                              VerticalAlignment="Bottom"/>
 
-                    <ComboBox x:Name="cmbxItemType"
-                         Grid.Row="4"
-                         Grid.Column="0"
-                         Margin="5,25,35,28" Grid.RowSpan="2"
-                         IsEditable="True"/>
+                    <!-- Column 2: Average Value -->
+                    <TextBlock Grid.Row="0" Grid.Column="2"
+                               Text="Average Value ($)" FontWeight="Bold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox Grid.Row="1" Grid.Column="2"
+                             x:Name="txtAvgValue"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             Margin="0,0,0,12"/>
 
-                    <TextBox x:Name="txtAvgValue"
-                         Grid.Row="0"
-                         Grid.Column="1"
-                         Margin="5,25,35,28" Grid.RowSpan="2"/>
+                    <!-- Column 2: Quantity On Hand -->
+                    <TextBlock Grid.Row="2" Grid.Column="2"
+                               Text="Quantity On Hand" FontWeight="Bold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox Grid.Row="3" Grid.Column="2"
+                             x:Name="txtQtyOnHand"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             Margin="0,0,0,12"/>
 
-                    <TextBox x:Name="txtQtyOnHand"
-                         Grid.Row="2"
-                         Grid.Column="1"
-                         Margin="5,25,35,60" Grid.RowSpan="2"/>
+                    <!-- Column 2: Quantity Reserved -->
+                    <TextBlock Grid.Row="4" Grid.Column="2"
+                               Text="Quantity Reserved" FontWeight="Bold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox Grid.Row="5" Grid.Column="2"
+                             x:Name="txtQtyReserved"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"/>
 
-                    <TextBox x:Name="txtQtyReserved"
-                         Grid.Row="4"
-                         Grid.Column="1"
-                         Margin="5,25,35,28" Grid.RowSpan="2"/>
-
-                    <CheckBox  x:Name="ckboxFragile"
-                               Grid.Row="4"
-                               Grid.Column="0"
-                               Content="Fragile"
-                               VerticalAlignment="Bottom"></CheckBox>
-
-                    <Border
-                    Grid.Row="0"
-                    Grid.Column="2"
-                    Grid.RowSpan="5"
-                    BorderBrush="Black"
-                    BorderThickness=".5" 
-                    CornerRadius="5"
-                    Margin="10,25,60,70"></Border>
-                    
-                    <!-- Buttons -->
-
-                    <Button x:Name="btnSave"
-                        Grid.Row="4"
-                        Grid.Column="1"
-                        Content="Save"
-                        Background="Green"
-                        Margin="99,105,99,-35" Click="btnSave_Click"></Button>
-
-                    <Button x:Name="btnCancel"
-                        Grid.Row="4"
-                        Grid.Column="2"
-                        Content="Cancel"
-                        Background="Yellow"
-                        Margin="100,105,100,-35" Click="btnCancel_Click"></Button>
-
-                    <Button x:Name="btnUploadItemImage"
-                        Grid.Row="4"
-                        Grid.Column="2"
-                        Content="Upload Image"
-                        Width="94" Height="35"
-                        HorizontalAlignment="Left"
-                        Margin="71,45,0,20" ></Button>
-
+                    <!-- Column 4: Image placeholder -->
+                    <Border Grid.Row="0" Grid.Column="4"
+                            Grid.RowSpan="6"
+                            BorderBrush="#CCCCCC" BorderThickness="1"
+                            CornerRadius="6" Background="#F8F8F8">
+                        <StackPanel VerticalAlignment="Center"
+                                    HorizontalAlignment="Center"
+                                    Margin="10">
+                            <TextBlock Text="🖼️" FontSize="36"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,8"/>
+                            <TextBlock Text="Item Image"
+                                       FontSize="11" Foreground="#888888"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,12"/>
+                            <Button x:Name="btnUploadItemImage"
+                                    Content="Upload Image"
+                                    Width="120" Height="30"
+                                    Style="{StaticResource BtnNeutral}"/>
+                        </StackPanel>
+                    </Border>
                 </Grid>
             </ScrollViewer>
+        </Border>
+
+        <!-- ROW 2: Footer Buttons -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnSave"
+                        Content="Save" Width="100" Height="32"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        Click="btnSave_Click"/>
+                <Button x:Name="btnCancel"
+                        Content="Cancel" Width="90" Height="32"
+                        Style="{StaticResource BtnMuted}"
+                        Click="btnCancel_Click"/>
+            </StackPanel>
         </Border>
     </Grid>
 </Page>

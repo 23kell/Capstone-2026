@@ -1,31 +1,41 @@
 ﻿<!--
-     <summary>
-     Creator: Mohmed Ahmed
-     Created: 01/29/2026
-     Summary: This page allows users to securely log in to the application 
-              by entering their email address and password. 
-     Last Updated By: Luke Hackman
-     Last Updated: 
-        2026-02-19 - Added handling for the "forgot password hyperlink."
-                     Added the overlay for the account recovery control.
-    </summary>
+    Creator:         Mohmed Ahmed
+    Created:         01/29/2026
+    Summary:         This page allows users to securely log in to the application
+                     by entering their email address and password.
+    Last Updated By: Luke Hackman
+    Last Updated:    02/19/2026
+    What Was Changed: Added handling for the forgot password hyperlink.
+                      Added the overlay for the account recovery control.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Fixed summary block format (removed XML tags, added What Was Changed field).
+                      Added MaxHeight="485" MaxWidth="850" to Page.
+                      Corrected d:DesignHeight to 485 and d:DesignWidth to 850.
+                      Corrected content Border Margin to "10,8,10,0".
+                      Replaced hardcoded Background/Foreground on Login button with
+                      Style="{StaticResource BtnTeal}".
+                      Changed FontWeight="SemiBold" to FontWeight="Bold" on label TextBlocks
+                      (SemiBold is not a valid WPF FontWeight value).
 -->
 <Page x:Class="WpfPresentation.Pages.LoginPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="LoginPage"  Background="White">
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="LoginPage"
+      Background="White"
+      MaxHeight="485" MaxWidth="850">
 
     <Grid>
         <Grid.RowDefinitions>
             <!-- Header -->
             <RowDefinition Height="50"/>
             <!-- Content Area -->
-            <RowDefinition />
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <!-- Header Section -->
@@ -40,7 +50,7 @@
         <Border Grid.Row="1"
                 BorderBrush="#CCCCCC"
                 BorderThickness="1"
-                Margin="10"
+                Margin="10,8,10,0"
                 Padding="20">
 
             <StackPanel Width="300"
@@ -50,28 +60,28 @@
                 <!-- Email -->
                 <TextBlock Text="Email"
                            TextAlignment="Center"
-                           FontWeight="SemiBold"
+                           FontWeight="Bold"
                            Foreground="#4A90A4"
                            Margin="0,0,0,5"/>
-                <TextBox x:Name="txtEmail" 
+                <TextBox x:Name="txtEmail"
                          BorderThickness="2"
-                         VerticalContentAlignment="Center" 
+                         VerticalContentAlignment="Center"
                          HorizontalContentAlignment="Left"
                          FontWeight="Bold"
                          Height="30"
                          Margin="0,0,0,15"
-                        KeyDown="Input_KeyDown"
+                         KeyDown="Input_KeyDown"
                          Text="John.S@CommunityResource.com"/>
 
                 <!-- Password -->
                 <TextBlock Text="Password"
                            TextAlignment="Center"
-                           FontWeight="SemiBold"
+                           FontWeight="Bold"
                            Foreground="#4A90A4"
                            Margin="0,0,0,5"/>
                 <PasswordBox x:Name="pwdPassword"
                              BorderThickness="2"
-                             VerticalContentAlignment="Center" 
+                             VerticalContentAlignment="Center"
                              HorizontalContentAlignment="Left"
                              FontWeight="Bold"
                              Height="30"
@@ -90,9 +100,7 @@
                 <!-- Login Button -->
                 <Button x:Name="btnConfirmLogin" Content="Login"
                         Height="35"
-                        Background="#4A90A4"
-                        Foreground="White"
-                        FontWeight="Bold"
+                        Style="{StaticResource BtnTeal}"
                         Margin="0,0,0,15"
                         Click="btnConfirmLogin_Click"/>
 
@@ -108,11 +116,12 @@
                 </StackPanel>
             </StackPanel>
         </Border>
+
         <!-- Account Recovery Overlay -->
         <ContentControl x:Name="ModalHost"
-        Grid.RowSpan="6"
-        Visibility="Collapsed"
-        Panel.ZIndex="999"/>
-        
+                        Grid.RowSpan="2"
+                        Visibility="Collapsed"
+                        Panel.ZIndex="999"/>
+
     </Grid>
 </Page>

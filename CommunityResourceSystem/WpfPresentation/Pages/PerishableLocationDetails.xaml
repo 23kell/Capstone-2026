@@ -1,13 +1,48 @@
 ﻿<!--
-/// <summary>
-/// Creator: Camren Munn
-/// Created: 2026-04-23
-/// Summary: Displays detailed information for a single
-/// PerishableLocation record selected from the list page
-/// Last Updated By: Camren Munn
-/// Last Updated: 2026-04-23
-/// What Was Changed: Initial Creation
-/// </summary>
+    <summary>
+    Creator:        Camren Munn
+    Created:        04/23/2026
+    Summary:        Displays detailed information for a single PerishableLocation
+                    record selected from the list page. Read-only two-column Label
+                    readout: location metadata on the left (Location ID, Location
+                    Type, Storage Size, Max Weight, Is Full, Active) and current-
+                    batch info on the right (Item Type, Item Count, Current Weight,
+                    Storage Available, Expiration Date). Below the two columns is
+                    a full-width Temperature Log ListBox.
+    Last Updated By: Camren Munn
+    Last Updated:   04/23/2026
+    What Was Changed: Initial Creation
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: CRS gold-standard styling pass for May 1st industry presentation:
+                      converted summary block from C# triple-slash format to standard
+                      XML doc style; rebuilt page on the two-column Label readout
+                      pattern (matches the ItemLocationDetails gold-standard reference
+                      design); added MaxHeight=485 MaxWidth=850 and Background=White;
+                      standard 3-row layout (50/*/50); content Border (Margin=10,8,10,0
+                      Padding=15) wrapping a ScrollViewer with two side-by-side inner
+                      Grids (140/* on the left, 160/* on the right) separated by a
+                      30px gutter column; LEFT column rows: Location ID, Location
+                      Type, Storage Size, Max Weight, Is Full, Active (6 rows);
+                      RIGHT column rows: blank alignment-spacer row matching Location
+                      ID's vertical position, then Item Type, Item Count, Current
+                      Weight, Storage Available, Expiration Date (6 rows including
+                      spacer); Temperature Log section moved below the two-column
+                      grid as a full-width section with a Bold section header
+                      and the existing lstTempLog ListBox preserved; replaced all
+                      TextBox IsReadOnly=True controls with Label x:Name=lbl*
+                      (matches ItemLocationDetails Label-based readout style and
+                      the new code-behind .Content assignments); static field-name
+                      TextBlocks use FontWeight=Bold FontSize=12 (gold-standard
+                      pattern from DetailPerishableBatch / ItemLocationDetails);
+                      moved btnBack from inside the content Grid (where it occupied
+                      a reserved 50-pixel row) into a dedicated footer Border
+                      (Background=#F8F8F8 BorderThickness=0,1,0,0) at Height=32 with
+                      Style="{StaticResource BtnNeutral}", right-aligned per gold
+                      standard; collapsed the redundant outer StackPanel and the
+                      now-empty padding cells in the inner grid since the button
+                      moved out.
+    </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.PerishableLocationDetails"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -17,155 +52,177 @@
       xmlns:local="clr-namespace:WpfPresentation.Pages"
       mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
-      Title="Perishable Location Details" Loaded="Page_Loaded">
+      MaxHeight="485" MaxWidth="850"
+      Title="Perishable Location Details"
+      Background="White"
+      Loaded="Page_Loaded">
 
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition />
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
             <TextBlock Text="Perishable Location Details"
                        FontSize="20" FontWeight="Bold"
                        Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC"
-                BorderThickness="1" Margin="10" Padding="15">
+        <!-- Content -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
+
+                    <!-- Two-column Label readout -->
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="10"/>
-                            <ColumnDefinition />
-                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="30"/>
+                            <ColumnDefinition/>
                         </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="10"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="50"/>
-                        </Grid.RowDefinitions>
 
-                        <!-- Details Panel -->
-                        <StackPanel Grid.Column="1" Grid.Row="1" Margin="20">
-
-                            <!-- Location Info -->
-                            <TextBlock Text="Location Information" FontSize="16"
-                                       FontWeight="Bold" Margin="0,0,0,10"/>
-
-                            <Grid Margin="0,0,0,20">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="180"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="35"/>
-                                    <RowDefinition Height="35"/>
-                                    <RowDefinition Height="35"/>
-                                    <RowDefinition Height="35"/>
-                                    <RowDefinition Height="35"/>
-                                    <RowDefinition Height="35"/>
-                                </Grid.RowDefinitions>
-
-                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Location ID:"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtLocationID"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-
-                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Location Type:"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtLocationType"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-
-                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Storage Size (cu ft):"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtStorageSize"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-
-                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Max Weight (lbs):"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtMaxWeight"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-
-                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Is Full:"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="4" Grid.Column="1" x:Name="txtIsFull"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-
-                                <TextBlock Grid.Row="5" Grid.Column="0" Text="Active:"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="5" Grid.Column="1" x:Name="txtActive"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-                            </Grid>
-
-                            <!-- Current Batch Info -->
-                            <TextBlock Text="Current Batch" FontSize="16"
-                                       FontWeight="Bold" Margin="0,0,0,10"/>
-
-                            <Grid Margin="0,0,0,20">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="180"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="35"/>
-                                    <RowDefinition Height="35"/>
-                                    <RowDefinition Height="35"/>
-                                    <RowDefinition Height="35"/>
-                                    <RowDefinition Height="35"/>
-                                </Grid.RowDefinitions>
-
-                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Item Type:"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtItemType"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-
-                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Item Count:"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtItemCount"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-
-                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Current Weight (lbs):"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtCurrentWeight"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-
-                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Storage Available (lbs):"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtStorageAvailable"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-
-                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Expiration Date:"
-                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
-                                <TextBox Grid.Row="4" Grid.Column="1" x:Name="txtExpirationDate"
-                                         IsReadOnly="True" VerticalContentAlignment="Center"/>
-                            </Grid>
-
-                            <!-- Temp Log -->
-                            <TextBlock Text="Temperature Log" FontSize="16"
-                                       FontWeight="Bold" Margin="0,0,0,10"/>
-                            <ListBox x:Name="lstTempLog" Height="120" Margin="0,0,0,20"/>
-
-                        </StackPanel>
-
-                        <!-- Back Button -->
-                        <Grid Grid.Column="1" Grid.Row="2">
+                        <!-- Left Side -->
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition/>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="btnBack" Grid.Column="0" Content="Back" Width="100" Height="30"
-                                    HorizontalAlignment="Left"
-                                    VerticalContentAlignment="Center" Click="btnBack_Click"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0"
+                                       Text="Location ID:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblLocationID" Grid.Row="0" Grid.Column="1"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0"
+                                       Text="Location Type:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblLocationType" Grid.Row="1" Grid.Column="1"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0"
+                                       Text="Storage Size:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblStorageSize" Grid.Row="2" Grid.Column="1"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0"
+                                       Text="Max Weight:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblMaxWeight" Grid.Row="3" Grid.Column="1"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                            <TextBlock Grid.Row="4" Grid.Column="0"
+                                       Text="Is Full:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblIsFull" Grid.Row="4" Grid.Column="1"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                            <TextBlock Grid.Row="5" Grid.Column="0"
+                                       Text="Active:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblActive" Grid.Row="5" Grid.Column="1"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
                         </Grid>
 
+                        <!-- Right Side -->
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Row 0 is intentionally blank to vertically align with
+                                 the Location ID row on the left side. -->
+
+                            <TextBlock Grid.Row="1" Grid.Column="0"
+                                       Text="Item Type:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblItemType" Grid.Row="1" Grid.Column="1"
+                                   Content="None"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0"
+                                       Text="Item Count:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblItemCount" Grid.Row="2" Grid.Column="1"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0"
+                                       Text="Current Weight:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblCurrentWeight" Grid.Row="3" Grid.Column="1"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                            <TextBlock Grid.Row="4" Grid.Column="0"
+                                       Text="Storage Available:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblStorageAvailable" Grid.Row="4" Grid.Column="1"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+                            <TextBlock Grid.Row="5" Grid.Column="0"
+                                       Text="Expiration Date:"
+                                       FontWeight="Bold" FontSize="12"
+                                       VerticalAlignment="Center" Margin="0,0,0,10"/>
+                            <Label x:Name="lblExpirationDate" Grid.Row="5" Grid.Column="1"
+                                   FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+                        </Grid>
                     </Grid>
+
+                    <!-- Temperature Log -->
+                    <TextBlock Text="Temperature Log"
+                               FontWeight="Bold" FontSize="12"
+                               Margin="0,10,0,5"/>
+                    <ListBox x:Name="lstTempLog" Height="120" Margin="0,0,0,10"/>
+
                 </StackPanel>
             </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnBack" Content="Back"
+                        Width="100" Height="32"
+                        Style="{StaticResource BtnNeutral}"
+                        Click="btnBack_Click"/>
+            </StackPanel>
         </Border>
 
     </Grid>

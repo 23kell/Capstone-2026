@@ -7,8 +7,9 @@
                     to it after a successful login (equivalent of WPF _pendingNavigation).
                     Pressing Enter in either field submits the form (mirrors WPF Input_KeyDown).
     Last Updated By: Edward McKeown
-    Last Updated:    03/09/2026
-    What Was Changed: Initial Creation.
+    Last Updated:    04/24/2026
+    What Was Changed: Replaced inline style= on submit button with btn btn-crs-primary;
+                      replaced inline style= color on sign-up link with CSS variable class.
 *@
 @model CommunityResourceWeb.Models.LoginViewModel
 
@@ -92,8 +93,7 @@
                 </div>
 
                 <!-- Submit -->
-                <button type="submit" class="btn w-100"
-                        style="background:var(--crs-primary); color:#fff; font-weight:600;">
+                <button type="submit" class="btn btn-crs-primary w-100">
                     <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
                 </button>
 
@@ -105,7 +105,7 @@
             <p class="text-center small mb-0 text-muted">
                 Don't have an account?
                 <a asp-controller="Account" asp-action="Register"
-                   style="color:var(--crs-primary); font-weight:600;">
+                   class="fw-bold" style="color:var(--crs-primary);">
                     Create one
                 </a>
             </p>

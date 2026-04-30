@@ -1,279 +1,132 @@
 @*
     Creator:        Gabriel Dillon
     Created:        04/03/2026
-    Summary:        Displays a list of all system roles in the left panel. When a role is selected, the 
-                    right panel shows details about that role, including its description, admin status, 
-                    and active status. Admins can activate or deactivate roles using buttons that trigger 
-                    confirmation modals. Below the role details, a data grid lists all users currently 
+    Summary:        Displays a list of all system roles in the left panel. When a role is selected, the
+                    right panel shows details about that role, including its description, admin status,
+                    and active status. Admins can activate or deactivate roles using buttons that trigger
+                    confirmation modals. Below the role details, a data grid lists all users currently
                     assigned to the selected role.
-    Last Updated By: Gabriel Dillon
-    Last Updated:    04/03/2026
-    What Was Changed: Initial Creation.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/24/2026
+    What Was Changed: Removed inline <style> block; replaced custom .role-header/.role-content
+                      with page-header and detail-section pattern; replaced .action-btn with
+                      btn-crs-primary/btn-danger/btn-success; replaced .panel-header divs with
+                      detail-section-header pattern; added breadcrumbs. All JS logic preserved verbatim.
 *@
 
 @*@model IEnumerable<DataDomain.User>*@
 
 @{
     ViewData["Title"] = "Modify System Roles";
+    ViewData["ActivePage"] = "Admin";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<style>
-    .role-container {
-        font-family: inherit;
-    }
-    .role-header {
-        background-color: #4A90A4;
-        padding: 10px 15px;
-        margin-bottom: 20px;
-    }
-    .role-header h2 {
-        color: white;
-        font-size: 20px;
-        font-weight: bold;
-        margin: 0;
-    }
-    .role-content {
-        border: 1px solid #CCCCCC;
-        margin: 10px 0;
-        padding: 15px;
-        background-color: white;
-        display: flex;
-        gap: 20px;
-    }
-    
-    /* Left Panel */
-    .left-panel {
-        flex: 1;
-        border: 1px solid #4A90A4;
-        display: flex;
-        flex-direction: column;
-    }
-    .panel-header {
-        background-color: #4A90A4;
-        color: white;
-        font-weight: bold;
-        padding: 10px;
-        text-align: center;
-    }
-    .radio-container {
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        max-height: 500px;
-        overflow-y: auto;
-    }
-    .radio-container input[type="radio"] {
-        display: none;
-    }
-    .role-radio-btn {
-        display: block;
-        padding: 8px 10px;
-        border: 1px solid #CCCCCC;
-        background-color: #F0F0F0;
-        text-align: center;
-        cursor: pointer;
-        border-radius: 3px;
-        font-size: 14px;
-        user-select: none;
-        margin: 0;
-    }
-    .radio-container input[type="radio"]:checked + .role-radio-btn {
-        background-color: #DCDCDC;
-        border-color: #B0B0B0;
-        box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
-        font-weight: bold;
-    }
-    .role-radio-btn:hover {
-        background-color: #E8E8E8;
-    }
-    
-    /* Right Panel Layout */
-    .right-panel {
-        flex: 3;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-    }
-    
-    .info-box {
-        border: 1px solid #4A90A4;
-    }
-    .info-content {
-        padding: 15px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-    .desc-box {
-        border: 1px solid #4A90A4;
-        padding: 10px;
-        text-align: center;
-    }
-    .status-group {
-        display: flex;
-        gap: 10px;
-    }
-    .status-box {
-        border: 1px solid #4A90A4;
-        padding: 10px;
-        text-align: center;
-        flex: 1;
-    }
-    .button-group {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 10px;
-    }
-    .action-btn {
-        padding: 8px 20px;
-        background-color: #e0e0e0;
-        border: 1px solid black;
-        cursor: pointer;
-        border-radius: 3px;
-        font-size: 14px;
-    }
-    .action-btn:hover {
-        background-color: #d0d0d0;
-    }
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="Admin" asp-action="Index">Admin Panel</a>
+                </li>
+                <li class="breadcrumb-item active">Modify System Roles</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-shield me-2" style="color:var(--crs-primary)"></i>Modify System Roles
+        </h1>
+        <p class="page-subtitle">Activate or deactivate system roles and view assigned users.</p>
+    </div>
+</div>
 
-    /* Users Data Table */
-    .users-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 10px;
-    }
-    .users-table th {
-        background-color: #EEEEEE;
-        border-bottom: 2px solid #CCCCCC;
-    }
-    .users-table th, .users-table td {
-        padding: 10px;
-        border: 1px solid #DDDDDD;
-        text-align: left;
-    }
-    .users-table tr:nth-child(even) {
-        background-color: #F9F9F9;
-    }
+<div class="row g-3">
 
-    .modal-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0,0,0,0.4);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 999;
-    }
-
-    .modal-box {
-        background: white;
-        border: 2px solid #4A90A4;
-        width: 300px;
-        border-radius: 5px;
-        overflow: hidden;
-    }
-
-    .modal-header {
-        background-color: #4A90A4;
-        color: white;
-        padding: 10px;
-        font-weight: bold;
-        text-align: center;
-    }
-
-    .modal-body {
-        padding: 15px;
-        text-align: center;
-    }
-
-    .modal-actions {
-        display: flex;
-        justify-content: space-around;
-        padding: 10px;
-    }
-</style>
-
-<div class="role-container">
-    <!-- Header Section -->
-    <div class="role-header">
-        <h2>Modify System Roles</h2>
+    <!-- Left Column: System Roles List -->
+    <div class="col-md-3">
+        <div class="detail-section h-100">
+            <div class="detail-section-header">
+                <i class="bi bi-list-ul me-1"></i> System Roles
+            </div>
+            <div class="detail-section-body p-2">
+                <div class="radio-container d-flex flex-column gap-2"
+                     style="max-height:500px; overflow-y:auto;">
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Main Content Area -->
-    <div class="role-content">
-        
-        <!-- Left Column: System Roles List -->
-        <div class="left-panel">
-            <div class="panel-header">System Roles:</div>
-            <div class="radio-container">
+    <!-- Right Column -->
+    <div class="col-md-9">
+
+        <!-- Role Info and Modifier Panel -->
+        <div class="detail-section mb-3">
+            <div class="detail-section-header" id="txt_systemRoleModifierHeader">
+                Modify Roles: Admin
+            </div>
+            <div class="detail-section-body">
+                <div class="border rounded p-2 mb-2 text-center" id="txt_RoleDescription"
+                     style="border-color:var(--crs-border)!important;">
+                    A full administrative role with maximum system privileges.
+                </div>
+                <div class="d-flex gap-2 mb-3">
+                    <div class="border rounded p-2 flex-fill text-center" id="txt_RoleIsAdmin"
+                         style="border-color:var(--crs-border)!important;">
+                        Is Admin: True
+                    </div>
+                    <div class="border rounded p-2 flex-fill text-center" id="txt_RoleIsActive"
+                         style="border-color:var(--crs-border)!important;">
+                        Status: Active
+                    </div>
+                </div>
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn btn-success" id="btn_ActivateRole">Activate</button>
+                    <button type="button" class="btn btn-danger" id="btn_DeactivateRole">Deactivate</button>
+                </div>
             </div>
         </div>
 
-        <!-- Right Column: Info and Users Data Grid -->
-        <div class="right-panel">
-            
-            <!-- System Role Modifier Panel -->
-            <div class="info-box">
-                <div class="panel-header" id="txt_systemRoleModifierHeader">Modify Roles: Admin</div>
-                <div class="info-content">
-                    <div class="desc-box" id="txt_RoleDescription">
-                        A full administrative role with maximum system privileges.
-                    </div>
-                    <div class="status-group">
-                        <div class="status-box" id="txt_RoleIsAdmin">
-                            Is Admin: True
-                        </div>
-                        <div class="status-box" id="txt_RoleIsActive">
-                            Status: Active
-                        </div>
-                    </div>
-                    <div class="button-group">
-                        <button type="button" class="action-btn" id="btn_ActivateRole">Activate</button>
-                        <button type="button" class="action-btn" id="btn_DeactivateRole">Deactivate</button>
-                    </div>
-                </div>
+        <!-- Users DataGrid Section -->
+        <div class="detail-section">
+            <div class="detail-section-header" id="txt_systemRoleUsersWithRoleHeader">
+                Users with Admin Role:
             </div>
-
-            <!-- Users DataGrid Section -->
-            <div class="info-box" style="flex-grow: 1;">
-                <div class="panel-header" id="txt_systemRoleUsersWithRoleHeader">Users with Admin Role:</div>
-                <div style="padding: 15px; overflow-y: auto; max-height: 400px;">
-                    <table class="users-table">
-                        <thead>
-                            <tr>
-                                <th>User ID</th>
-                                <th>Username</th>
-                                <th>Email</th>
-                            </tr>
-                        </thead>
-                        <tbody id="user-role-table">
-                        </tbody>
-                    </table>
-                </div>
+            <div class="detail-section-body p-0" style="max-height:400px; overflow-y:auto;">
+                <table class="data-table table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-role-table">
+                    </tbody>
+                </table>
             </div>
-
         </div>
+
     </div>
-    <div id="confirmationModal" class="modal-overlay" style="display:none;">
-        <div class="modal-box">
-            <div class="modal-header" id="modalTitle">Confirm Action</div>
-            <div class="modal-body" id="modalMessage">
-                Are you sure?
-            </div>
-            <div class="modal-actions">
-                <button id="modalConfirmBtn" class="action-btn">Confirm</button>
-                <button id="modalCancelBtn" class="action-btn">Cancel</button>
+</div>
+
+<!-- Confirmation Modal -->
+<div id="confirmationModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0;
+     background:rgba(0,0,0,0.4); display:none; align-items:center; justify-content:center; z-index:999;">
+    <div class="detail-section" style="width:320px;">
+        <div class="detail-section-header" id="modalTitle">Confirm Action</div>
+        <div class="detail-section-body text-center">
+            <p id="modalMessage">Are you sure?</p>
+            <div class="d-flex justify-content-center gap-2 mt-3">
+                <button id="modalConfirmBtn" class="btn btn-crs-primary">Confirm</button>
+                <button id="modalCancelBtn" class="btn btn-outline-secondary">Cancel</button>
             </div>
         </div>
     </div>
 </div>
 
+@* Radio button styles are in site.css — .role-radio-btn, .radio-container *@
 
 <!--Initializer/Generate Radio Buttons and Initial Data-->
 <script>
@@ -304,7 +157,7 @@
         /// Creator: Gabriel Dillon
         /// Created: 04/03/2026
         /// Summary: Handles generating all of the radio buttons based on all of the currently
-		///          available system roles in the system. Also initializes the first radio's info on load.
+        ///          available system roles in the system. Also initializes the first radio's info on load.
         /// Last Updated By: Gabriel Dillon
         /// Last Updated: 04/03/2026
         /// What Was Changed: Initial Creation.
@@ -319,13 +172,13 @@
             radioInput.type = "radio";
             radioInput.name = "SystemRole";
             radioInput.id = radioId;
-            radioInput.value = role; 
+            radioInput.value = role;
             if (index === 0) radioInput.checked = true;
 
             const label = document.createElement("label");
             label.htmlFor = radioId;
             label.classList.add("role-radio-btn");
-            label.textContent = role; 
+            label.textContent = role;
 
             radioContainer.appendChild(radioInput);
             radioContainer.appendChild(label);
@@ -350,7 +203,7 @@
         /// Creator: Gabriel Dillon
         /// Created: 04/03/2026
         /// Summary: Handles the page initialization load for selecting the first radio button in the generation
-		///          and loading all of the relevant information for that system role into the info box and users datagrid.
+        ///          and loading all of the relevant information for that system role into the info box and users datagrid.
         /// Last Updated By: Gabriel Dillon
         /// Last Updated: 04/03/2026
         /// What Was Changed: Initial Creation.
@@ -440,7 +293,7 @@
     /// <summary>
     /// Creator: Gabriel Dillon
     /// Created: 04/03/2026
-	/// Summary: Handles opening the dialog modal with the appropriate message and action callback 
+    /// Summary: Handles opening the dialog modal with the appropriate message and action callback
     /// for confirming the activation/deactivation of a system role.
     /// Last Updated By: Gabriel Dillon
     /// Last Updated: 04/03/2026
@@ -479,7 +332,7 @@
         if(id == "Admin") {
             alert("Admin role cannot be deactivated.");
             return;
-		}
+        }
 
         openModal(`Deactivate SystemRole: ${id}?`, () => deactivateSystemRole(id, false));
     });
@@ -495,7 +348,7 @@
     /// <summary>
     /// Creator: Gabriel Dillon
     /// Created: 04/03/2026
-	/// Summary: Handles the POST request to the SystemRole controller to update the active status of the 
+    /// Summary: Handles the POST request to the SystemRole controller to update the active status of the
     /// system role, then refreshes the info box and users datagrid to reflect the updated information.
     /// Last Updated By: Gabriel Dillon
     /// Last Updated: 04/03/2026
@@ -523,8 +376,8 @@
     /// <summary>
     /// Creator: Gabriel Dillon
     /// Created: 04/03/2026
-	/// Summary: Handles the POST request to the SystemRole controller to update the active status of the
-	/// system role, then refreshes the info box and users datagrid to reflect the updated information.
+    /// Summary: Handles the POST request to the SystemRole controller to update the active status of the
+    /// system role, then refreshes the info box and users datagrid to reflect the updated information.
     /// Last Updated By: Gabriel Dillon
     /// Last Updated: 04/03/2026
     /// What Was Changed: Initial Creation.
@@ -566,7 +419,7 @@
     /// <summary>
     /// Creator: Gabriel Dillon
     /// Created: 04/03/2026
-	/// Summary: Handles refreshing the System role detail box information after an activation/deactivation 
+    /// Summary: Handles refreshing the System role detail box information after an activation/deactivation
     /// process is done to reflect the updated information.
     /// Last Updated By: Gabriel Dillon
     /// Last Updated: 04/03/2026
@@ -584,16 +437,16 @@
                 if (!data) return;
 
                 document.querySelector('#txt_systemRoleModifierHeader')
-					.textContent = `Modify System Role: ${data.RoleID || data.roleID}`;
+                    .textContent = `Modify System Role: ${data.RoleID || data.roleID}`;
 
                 document.querySelector('#txt_RoleDescription')
-					.textContent = data.RoleDescription || data.roleDescription;
+                    .textContent = data.RoleDescription || data.roleDescription;
 
-				document.querySelector('#txt_RoleIsAdmin')
+                document.querySelector('#txt_RoleIsAdmin')
                     .textContent = `Is Admin: ${data.IsAdmin ?? data.isAdmin}`;
 
                 document.querySelector('#txt_RoleIsActive')
-					.textContent = `Active: ${data.Active ?? data.active}`;
+                    .textContent = `Active: ${data.Active ?? data.active}`;
 
                 const isActiveRaw = data.active ?? data.Active;
                 const isActive = String(isActiveRaw).toLowerCase() == "true";

@@ -75,20 +75,6 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-03-23
-        /// Summary: Resets the selected filters
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-03-23
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        private void txtClearFilter_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            cmbServiceType.SelectedIndex = 0;
-            cmbStatus.SelectedIndex = 0;
-        }
-
-        /// <summary>
-        /// Creator: Hunter Jordan
-        /// Created: 2026-03-23
         /// Summary: When the comboboxes selection is changed it 
         ///          trys to reload the data but with a filter
         /// Last Updated By: Hunter Jordan
@@ -142,7 +128,7 @@ namespace WpfPresentation.Pages
             if (0 < cmbServiceType.SelectedIndex && 0 < cmbStatus.SelectedIndex)
             {
                 // both filters
-                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServicePaginated( status: (string)cmbStatus.SelectedItem,
+                _appointmentServiceVMs = _appointmentServiceManager.GetAppointmentServicePaginated(status: (string)cmbStatus.SelectedItem,
                                                                                         serviceType: (string)cmbServiceType.SelectedItem,
                                                                                         pageNumber: _currentPage,
                                                                                         pageSize: PageSize);
@@ -268,6 +254,20 @@ namespace WpfPresentation.Pages
             {
                 btnNextPage.IsEnabled = false;
             }
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-03-23
+        /// Summary: Resets the selected filters
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/26/2026
+        /// What Was Changed: Changed style from textblock to button.
+        /// </summary>
+        private void btnClearFilters_Click(object sender, RoutedEventArgs e)
+        {
+            cmbServiceType.SelectedIndex = 0;
+            cmbStatus.SelectedIndex = 0;
         }
     }
 }

@@ -2,142 +2,211 @@
 /// <summary>
 /// Creator: Hunter Jordan
 /// Created: 2026-01-29
-/// Summary: Create and Edit page for 
-/// Item Storage Locations
+/// Summary: Create and Edit page for Perishable Storage Locations.
+/// Last Updated By: Edward McKeown
+/// Last Updated: 04/15/2026
+/// What Was Changed: Replaced Label elements with TextBlock FontWeight=SemiBold.
+///                   Moved Save, Cancel, and Deactivate buttons out of inner ScrollViewer
+///                   grid into a proper footer row (Row 2, Height=50). Restructured
+///                   layout as a two-column card form instead of nested inner grid with
+///                   fixed Width=300 columns. Added Temperature History section as a card.
+///                   Normalized all inputs to Height=28 with consistent Padding. Fixed
+///                   header grammar "an Perishable" -> "a Perishable". All x:Name and
+///                   Click handlers unchanged.
 /// Last Updated By: Camren Munn
-/// Last Updated: 2026-04-23
-/// What Was Changed: Added initial temperature input field for create mode
+/// Last Updated:    04/23/2026
+/// What Was Changed: Added Initial Temperature (degF) input field (lblInitialTemp /
+///                   txtInitialTemp) to the left column below the Status combo, so
+///                   an initial temperature reading can be recorded at creation time.
+/// Last Updated By: Edward McKeown
+/// Last Updated:    04/27/2026
+/// What Was Changed: Applied Camren Munn 04/23 temperature field onto the 04/15 Gold
+///                   Standard base: inserted lblInitialTemp TextBlock and txtInitialTemp
+///                   TextBox as rows 4/5 in the left column (Grid.Row=4 and Grid.Row=5,
+///                   Grid.Column=0), shifting the Temperature History card to rows 6/7.
+///                   Added matching RowDefinitions. Field uses same Height=28 Padding=6,0
+///                   VerticalContentAlignment=Center spec as all other inputs. Added
+///                   BlockSpaceAndPaste/NumbersOnly/BlockRightClick handlers to match
+///                   the numeric-only fields.
 /// </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.CreatePerishableLocation"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation"
-      mc:Ignorable="d" 
+      mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
       Title="Create Perishable Storage Location"
       Background="White" Loaded="Page_Loaded">
 
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition />
-            <!-- Content Area -->
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="Create an Perishable Storage Location" 
-                   FontSize="20" FontWeight="Bold" 
-                   Foreground="White"/>
+            <TextBlock Text="Create a Perishable Storage Location"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-            BorderThickness="1" Margin="10" Padding="15">
+        <!-- Form Card -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="20,16">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition />
-                            <ColumnDefinition Width="320"/>
-                            <ColumnDefinition />
-                            <ColumnDefinition Width="320"/>
-                            <ColumnDefinition />
-                        </Grid.ColumnDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Rows 4-5: Initial Temperature field (Camren Munn 04/23) -->
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Rows 6-7: Temperature History card -->
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="27"/>
-                            <RowDefinition Height="35"/>
-                            <RowDefinition Height="27"/>
-                            <RowDefinition Height="35"/>
-                            <RowDefinition Height="50"/>
-                            <RowDefinition Height="40"/>
-                            <RowDefinition Height="40"/>
-                            <!-- Added row for initial temperature input -->
-                            <RowDefinition Height="27"/>
-                            <RowDefinition Height="35"/>
-                            <RowDefinition/>
-                        </Grid.RowDefinitions>
+                    <!-- ── LEFT COLUMN ── -->
 
-                        <!--Perishable Location Type-->
-                        <Label x:Name="lblPerishableType" Grid.Row="0" Grid.Column="1" Content="Perishable Storage Location Type"
-                                Margin="5 0" FontWeight="Bold"/>
-                        <ComboBox x:Name="cmbPerishableType" Grid.Row="1" Grid.Column="1" Width="300" Height="25"
-                                VerticalContentAlignment="Center" HorizontalAlignment="Left" Margin="10 0" DisplayMemberPath="PerishableLocationTypeID"/>
+                    <!-- Perishable Location Type -->
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="Perishable Storage Location Type:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <ComboBox x:Name="cmbPerishableType" Grid.Row="1" Grid.Column="0"
+                              Height="28" VerticalContentAlignment="Center"
+                              DisplayMemberPath="PerishableLocationTypeID"
+                              Margin="0,0,0,14"/>
 
-                        <!--Status-->
-                        <Label x:Name="lblStatus" Grid.Row="2" Grid.Column="1" Content="Status"
-                                Margin="5 0" FontWeight="Bold"/>
-                        <ComboBox x:Name="cmbStatus" Grid.Row="3" Grid.Column="1" Width="300" Height="25" SelectedIndex="0"
-                                VerticalContentAlignment="Center" HorizontalAlignment="Left" Margin="10 0">
-                            <ComboBoxItem Content="Empty"/>
-                            <ComboBoxItem Content="Full"/>
-                        </ComboBox>
+                    <!-- Status -->
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               Text="Status:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <ComboBox x:Name="cmbStatus" Grid.Row="3" Grid.Column="0"
+                              Height="28" VerticalContentAlignment="Center"
+                              SelectedIndex="0" Margin="0,0,0,14">
+                        <ComboBoxItem Content="Empty"/>
+                        <ComboBoxItem Content="Full"/>
+                    </ComboBox>
 
-                        <!--Temperature Log
-                        <Label x:Name="lblTempLog" Grid.Row="4" Grid.Column="1" Content="Temperature History"
-                                VerticalAlignment="Center" Margin="5 0" FontWeight="Bold"/>
-                        <Button x:Name="btnTempLog" Grid.Row="4" Grid.Column="1" Content="Add Temperature Log" Width="125" Height="20" IsEnabled="False"
-                                HorizontalAlignment="Right" Margin="8 0"/>
-                        <ListView x:Name="lstTempLog" Grid.Row="5" Grid.Column="1" Margin="5 10 8 10" IsEnabled="False"/>
-                        <Label x:Name="lblNoTempLog" Grid.Row="5" Grid.Column="1" Content="There are no temperature logs recorded."
-                                Margin="10 10" FontWeight="Bold"/> -->
+                    <!-- Initial Temperature (Camren Munn 04/23) -->
+                    <TextBlock x:Name="lblInitialTemp" Grid.Row="4" Grid.Column="0"
+                               Text="Initial Temperature (°F):"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtInitialTemp" Grid.Row="5" Grid.Column="0"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             PreviewKeyDown="BlockSpaceAndPaste"
+                             PreviewTextInput="NumbersOnly"
+                             PreviewMouseRightButtonDown="BlockRightClick"
+                             Margin="0,0,0,14"/>
 
-                        <!--Size-->
-                        <Label x:Name="lblSize" Grid.Row="0" Grid.Column="3" Content="Storage Volume"
-                                Margin="5 0" FontWeight="Bold"/>
-                        <TextBox x:Name="txtSize" Grid.Row="1" Grid.Column="3" Width="300" Height="25" PreviewKeyDown="BlockSpaceAndPaste" PreviewTextInput="NumbersOnly"
-                                VerticalContentAlignment="Center" HorizontalAlignment="Left" Margin="10 0" PreviewMouseRightButtonDown="BlockRightClick"/>
+                    <!-- Temperature History -->
+                    <TextBlock Grid.Row="6" Grid.Column="0"
+                               Text="Temperature History:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <Border Grid.Row="7" Grid.Column="0"
+                            BorderBrush="#CCCCCC" BorderThickness="1"
+                            CornerRadius="4" Padding="8">
+                        <StackPanel>
+                            <Button x:Name="btnTempLog"
+                                    Content="Add Temperature Log"
+                                    Height="28" IsEnabled="False"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource BtnNeutral}"
+                                    Margin="0,0,0,6"/>
+                            <ListView x:Name="lstTempLog"
+                                      Height="80" IsEnabled="False"
+                                      Margin="0,0,0,4"/>
+                            <TextBlock x:Name="lblNoTempLog"
+                                       Text="There are no temperature logs recorded."
+                                       FontSize="11" Foreground="#888888"
+                                       FontStyle="Italic"/>
+                        </StackPanel>
+                    </Border>
 
-                        <!--Max Weight-->
-                        <Label x:Name="lblMaxWeight" Grid.Row="2" Grid.Column="3" Content="Max Weight"
-                                Margin="5 0" FontWeight="Bold"/>
-                        <TextBox x:Name="txtMaxWeight" Grid.Row="3" Grid.Column="3" Width="300" Height="25" PreviewKeyDown="BlockSpaceAndPaste" PreviewTextInput="NumbersOnly"
-                                VerticalContentAlignment="Center" HorizontalAlignment="Left" Margin="10 0" PreviewMouseRightButtonDown="BlockRightClick"/>
+                    <!-- ── RIGHT COLUMN ── -->
 
-                        <!--Currently Storing-->
-                        <Label x:Name="lblStoring" Grid.Row="4" Grid.Column="3" Content="Currently Storing"
-                                Margin="5 0" FontWeight="Bold" VerticalAlignment="Center"/>
-                        <TextBox x:Name="txtStoring" Grid.Row="5" Grid.Column="3" Width="300" Height="25" Margin="10 0" IsEnabled="False" Text="N/A"
-                                VerticalContentAlignment="Center" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+                    <!-- Storage Volume -->
+                    <TextBlock Grid.Row="0" Grid.Column="2"
+                               Text="Storage Volume:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtSize" Grid.Row="1" Grid.Column="2"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             PreviewKeyDown="BlockSpaceAndPaste"
+                             PreviewTextInput="NumbersOnly"
+                             PreviewMouseRightButtonDown="BlockRightClick"
+                             Margin="0,0,0,14"/>
 
+                    <!-- Max Weight -->
+                    <TextBlock Grid.Row="2" Grid.Column="2"
+                               Text="Max Weight:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtMaxWeight" Grid.Row="3" Grid.Column="2"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             PreviewKeyDown="BlockSpaceAndPaste"
+                             PreviewTextInput="NumbersOnly"
+                             PreviewMouseRightButtonDown="BlockRightClick"
+                             Margin="0,0,0,14"/>
 
-                        <Label x:Name="lblInitialTemp" Grid.Row="4" Grid.Column="1" Content="Initial Temperature (°F)"
-                                Margin="5 0" FontWeight="Bold"/>
-                        <TextBox x:Name="txtInitialTemp" Grid.Row="5" Grid.Column="1" Width="300" Height="25" 
-                                PreviewKeyDown="BlockSpaceAndPaste" PreviewTextInput="NumbersOnly"
-                                VerticalContentAlignment="Center" HorizontalAlignment="Left" Margin="10 0 0 0"
-                                PreviewMouseRightButtonDown="BlockRightClick"/>
-
-                        <!--Save and Cancel Buttons-->
-                        <Grid Grid.Row="9" Grid.Column="1">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition/>
-                                <ColumnDefinition/>
-                            </Grid.ColumnDefinitions>
-                            <Button x:Name="btnSave" Grid.Row="0" Grid.Column="0" Content="Save" Height="25" Width="75" 
-                                    Margin="10 0" Click="btnSave_Click"/>
-                            <Button x:Name="btnCancel" Grid.Row="0" Grid.Column="1" Content="Cancel" Height="25" Width="75"
-                                    Margin="10 0" Click="btnCancel_Click"/>
-                        </Grid>
-                        <!--Delete Button-->
-                        <Grid Grid.Row="9" Grid.Column="3">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition/>
-                                <ColumnDefinition/>
-                            </Grid.ColumnDefinitions>
-                            <Button x:Name="btnDelete" Grid.Row="0" Grid.Column="0" Content="Deactivate" Height="25" Width="75"
-                                    Margin="10 0" Click="btnDelete_Click"/>
-                        </Grid>
-                    </Grid>
-                </StackPanel>
+                    <!-- Currently Storing -->
+                    <Label x:Name="lblStoring"
+                           Grid.Row="4" Grid.Column="2"
+                           FontWeight="SemiBold" FontSize="12"
+                           Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtStoring" Grid.Row="5" Grid.Column="2"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             IsEnabled="False" Text="N/A"/>
+                </Grid>
             </ScrollViewer>
         </Border>
 
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <Grid Margin="10,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" x:Name="btnDelete"
+                        Content="Deactivate" Width="100" Height="32"
+                        Style="{StaticResource BtnDanger}"
+                        Click="btnDelete_Click"/>
+                <Button Grid.Column="2" x:Name="btnSave"
+                        Content="Save" Width="100" Height="32"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        Click="btnSave_Click"/>
+                <Button Grid.Column="3" x:Name="btnCancel"
+                        Content="Cancel" Width="90" Height="32"
+                        Style="{StaticResource BtnMuted}"
+                        Click="btnCancel_Click"/>
+            </Grid>
+        </Border>
     </Grid>
 </Page>

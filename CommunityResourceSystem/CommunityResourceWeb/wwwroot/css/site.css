@@ -6,11 +6,15 @@
                     Color palette matches the WPF desktop application.
                     Replaces the default site.css scaffolded by Visual Studio.
     Last Updated By: Edward McKeown
-    Last Updated:    03/08/2026
-    What Was Changed: Initial Creation ? extracted from _Layout.cshtml inline styles.
+    Last Updated:    04/23/2026
+    What Was Changed: Deduplication pass — removed ~15 sets of repeated rule blocks
+                      that had been appended by each Referral/SupportTicket view
+                      as inline-scoped styles. All consolidated into shared sections.
 */
 
-/* ??? CSS Variables ???????????????????????????????????????????????????????? */
+/* ═══════════════════════════════════════════════════════════════════════════
+   CSS VARIABLES
+   ═══════════════════════════════════════════════════════════════════════════ */
 :root {
     --crs-primary: #4A90A4;
     --crs-primary-dark: #2C5F6F;
@@ -27,7 +31,9 @@
     --font-body: 'Source Sans 3', sans-serif;
 }
 
-/* ??? Reset / Base ????????????????????????????????????????????????????????? */
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESET / BASE
+   ═══════════════════════════════════════════════════════════════════════════ */
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -50,7 +56,9 @@ a {
         color: var(--crs-primary-dark);
     }
 
-/* ??? Top Navigation Bar ??????????????????????????????????????????????????? */
+/* ═══════════════════════════════════════════════════════════════════════════
+   TOP NAVIGATION BAR
+   ═══════════════════════════════════════════════════════════════════════════ */
 #topbar {
     position: fixed;
     top: 0;
@@ -203,7 +211,9 @@ a {
         flex-shrink: 0;
     }
 
-/* ??? Sidebar ?????????????????????????????????????????????????????????????? */
+/* ═══════════════════════════════════════════════════════════════════════════
+   SIDEBAR
+   ═══════════════════════════════════════════════════════════════════════════ */
 #sidebar {
     position: fixed;
     top: var(--topbar-height);
@@ -308,7 +318,9 @@ a {
         text-transform: uppercase;
     }
 
-/* ??? Main Content ????????????????????????????????????????????????????????? */
+/* ═══════════════════════════════════════════════════════════════════════════
+   MAIN CONTENT
+   ═══════════════════════════════════════════════════════════════════════════ */
 #content-wrapper {
     margin-top: var(--topbar-height);
     margin-left: var(--sidebar-width);
@@ -362,7 +374,9 @@ a {
     margin-bottom: 20px;
 }
 
-/* ??? Cards ???????????????????????????????????????????????????????????????? */
+/* ═══════════════════════════════════════════════════════════════════════════
+   CARDS
+   ═══════════════════════════════════════════════════════════════════════════ */
 .crs-card {
     background: white;
     border: 1px solid var(--crs-border);
@@ -386,7 +400,9 @@ a {
     padding: 20px;
 }
 
-/* ??? Buttons ?????????????????????????????????????????????????????????????? */
+/* ═══════════════════════════════════════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════════════════════════════════════ */
 .btn-crs-primary {
     background: var(--crs-primary);
     border-color: var(--crs-primary);
@@ -412,7 +428,9 @@ a {
         color: white;
     }
 
-/* ??? Footer ??????????????????????????????????????????????????????????????? */
+/* ═══════════════════════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════════════════════ */
 #page-footer {
     background: white;
     border-top: 1px solid var(--crs-border);
@@ -434,7 +452,9 @@ a {
             color: var(--crs-primary-dark);
         }
 
-/* ??? Mission Banner ??????????????????????????????????????????????????????? */
+/* ═══════════════════════════════════════════════════════════════════════════
+   MISSION BANNER
+   ═══════════════════════════════════════════════════════════════════════════ */
 .mission-banner {
     background: var(--crs-accent);
     border: 1px solid var(--crs-primary-light);
@@ -445,7 +465,9 @@ a {
     margin-bottom: 20px;
 }
 
-/* ??? Sidebar toggle (mobile) ?????????????????????????????????????????????? */
+/* ═══════════════════════════════════════════════════════════════════════════
+   SIDEBAR TOGGLE (mobile)
+   ═══════════════════════════════════════════════════════════════════════════ */
 #sidebar-toggle {
     display: none;
     background: transparent;
@@ -456,7 +478,9 @@ a {
     cursor: pointer;
 }
 
-/* --- Responsive ---------------------------------------------------------- */
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
     #sidebar-toggle {
         display: flex;
@@ -479,17 +503,15 @@ a {
     #page-content {
         padding: 20px 16px;
     }
-    /* Hide brand subtitle on small screens to free up topbar space */
+
     #topbar .brand-sub {
         display: none;
     }
 
-    /* Shrink brand text slightly on small screens */
     #topbar .brand-text {
         font-size: 14px;
     }
 
-    /* Ensure login button is always fully visible */
     #topbar .topbar-actions {
         flex-shrink: 0;
         gap: 4px;
@@ -503,26 +525,9 @@ a {
         }
 }
 
-/*
-    Creator:        Edward McKeown
-    Created:        03/28/2026
-    Summary:        Additions to site.css for CRS-SYS-103 User Settings.
-    Last Updated By: Edward McKeown
-    Last Updated:    03/28/2026
-    What Was Changed: v3 — Fixed feature page card content readability in dark mode.
-                      Root cause: Bootstrap hardcodes color on .card-body, .card-title,
-                      p, small, and other elements to #212529 via its own CSS reset.
-                      Our card background goes dark but text inherits Bootstrap's
-                      hardcoded dark value, making it invisible on the dark card.
-                      Fix: Explicitly override all common text elements inside cards
-                      and the content wrapper to use var(--crs-text) in dark mode.
-*/
-
-
 /* ═══════════════════════════════════════════════════════════════════════════
    FONT SIZE SCALING  (CRS-SYS-103)
    ═══════════════════════════════════════════════════════════════════════════ */
-
 html[data-font-size="small"] {
     font-size: 12px;
 }
@@ -536,7 +541,6 @@ html[data-font-size="large"] {
         font-size: inherit;
     }
 
-
 /* ═══════════════════════════════════════════════════════════════════════════
    DARK THEME  (CRS-SYS-103 — Beta)
 
@@ -544,7 +548,6 @@ html[data-font-size="large"] {
    background (background: var(--crs-dark)) and must stay #2C3E50.
    Use --crs-text for content text colour instead.
    ═══════════════════════════════════════════════════════════════════════════ */
-
 html[data-theme="dark"] {
     --crs-bg: #1A1D23;
     --crs-white: #23272F;
@@ -552,10 +555,10 @@ html[data-theme="dark"] {
     --crs-border: #2E333C;
     --crs-accent: #1E3A4A;
     --crs-primary-light: #2A5568;
-    --crs-text: #E8EDF2; /* text colour — NOT overriding --crs-dark */
+    --crs-text: #E8EDF2;
 }
 
-    /* ── Topbar: search input border only ───────────────────────────────────── */
+    /* ── Topbar ─────────────────────────────────────────────────────────────── */
     html[data-theme="dark"] #topbar .topbar-search .input-group {
         border-color: rgba(255, 255, 255, 0.3);
     }
@@ -642,11 +645,10 @@ html[data-theme="dark"] {
         border-top-color: var(--crs-border);
     }
 
-    /* ── Cards — ALL text content (fixes Bootstrap hardcoded #212529) ─────────
-   Bootstrap sets color on .card, p, small, h*, li etc. to #212529 via
-   its own CSS. We must override every text-bearing element inside cards
-   and the content area so they use our light text colour in dark mode.    */
-
+    /* ── Cards — ALL text content (fixes Bootstrap hardcoded #212529) ──────────
+       Bootstrap sets color on .card, p, small, h*, li etc. to #212529 via its
+       own CSS. We must override every text-bearing element inside cards and the
+       content area so they use our light text colour in dark mode.             */
     html[data-theme="dark"] .card,
     html[data-theme="dark"] .card-body,
     html[data-theme="dark"] .card-header,
@@ -745,13 +747,12 @@ html[data-theme="dark"] {
             color: var(--crs-text);
         }
 
-    /* ── Badges (in cards / service type pills) ──────────────────────────────── */
+    /* ── Badges ──────────────────────────────────────────────────────────────── */
     html[data-theme="dark"] .badge.bg-light {
         background-color: #2A2F3A !important;
         color: var(--crs-text) !important;
     }
 
-    /* Service type coloured pills — keep their colours but ensure text is readable */
     html[data-theme="dark"] .badge {
         opacity: 0.92;
     }
@@ -838,23 +839,7 @@ html[data-theme="dark"] {
         color: #E0C070;
     }
 
-    /*
-    CRS-SYS-103 — Additional dark mode overrides
-
-    These fix the Featured Services page and any other pages that use
-    the .crs-card pattern with inline color:#555 on <p> elements.
-    The root cause is that inline style="color:#555" beats all CSS class
-    rules regardless of specificity — but I fixed Home/Index.cshtml and
-    ServiceProvider/Index.cshtml directly. These CSS rules handle
-    pages we cannot edit (other developers' views) by targeting
-    common patterns at a high enough specificity.
-*/
-
-    /* ── .crs-card paragraph text — fixes pages using color:#555 pattern ─────
-   We can't override inline styles with CSS classes. This rule targets
-   paragraphs directly inside .crs-card that DON'T already have a
-   class applied (the pattern used by other developers' quick-action cards).
-   The !important is necessary only here because inline styles require it.  */
+    /* ── .crs-card paragraph text — fixes pages using color:#555 pattern ────── */
     html[data-theme="dark"] .crs-card p,
     html[data-theme="dark"] .crs-card span:not(.badge):not([style*="color:var"]) {
         color: var(--crs-text) !important;
@@ -871,16 +856,11 @@ html[data-theme="dark"] {
         background: var(--crs-white) !important;
     }
 
-    /* ── Generic white backgrounds on bordered boxes ─────────────────────────
-   Catches filter bars / search boxes that use background:white inline     */
     html[data-theme="dark"] .border.rounded,
     html[data-theme="dark"] [class*="rounded"][style*="border"] {
         background: var(--crs-white);
     }
 
-    /* ── Featured Services specific — the teal header section ────────────────
-   The teal card header is intentional (brand colour) — keep it.
-   Only fix the white card area below it.                                  */
     html[data-theme="dark"] .service-list-card,
     html[data-theme="dark"] .featured-card {
         background: var(--crs-white);
@@ -926,46 +906,29 @@ html[data-theme="dark"] {
         border-color: var(--crs-border);
     }
 
-/* ═════════════════════════════════════════════════════════════════════════
-   site.css — NOTIFICATION DROPDOWN ADDENDUM
-   ═════════════════════════════════════════════════════════════════════════
-   Creator:         Edward McKeown
-   Created:         04/19/2026
-   Summary:         Utility classes that replace the inline styles in the
-                    repo's notifications dropdown (04/13). Paste this block
-                    into wwwroot/css/site.css — the exact location doesn't
-                    matter, but a reasonable home is at the bottom of the
-                    file next to the other topbar utility classes.
-   ═════════════════════════════════════════════════════════════════════════
-   If you already have .soon-badge, .topbar-chevron, .user-avatar-banned,
-   .content-wrapper-banned, and .text-primary-crs from the 04/17 cleanup,
-   skip those and just paste the NOTIFICATION section.
-   ═════════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   NOTIFICATION DROPDOWN
+   Creator: Edward McKeown | Created: 04/19/2026
+   ═══════════════════════════════════════════════════════════════════════════ */
 
-
-/* ─── NOTIFICATIONS DROPDOWN ──────────────────────────────────────────── */
-
-/* Dropdown <ul> sizing (replaces inline "width:300px; max-height:400px; overflow-y:auto") */
+/* Dropdown <ul> sizing */
 .notification-list {
     width: 300px;
     max-height: 400px;
     overflow-y: auto;
 }
 
-/* Notification message text — fixed width so long messages wrap
-   (replaces inline "width:260px") */
+/* Notification message text */
 .notification-message {
     width: 260px;
 }
 
-/* Timestamp next to each notification — small, muted
-   (replaces inline "font-size:0.7em") */
+/* Timestamp */
 .notification-time {
     font-size: 0.7em;
 }
 
-/* Unread count badge — toggled by loadNotificationBadge() / fetchNotifications()
-   (replaces inline "display:none" / "display:block" manipulation) */
+/* Unread count badge visibility helpers */
 .unread-badge-hidden {
     display: none !important;
 }
@@ -974,12 +937,9 @@ html[data-theme="dark"] {
     display: block !important;
 }
 
-
-/* ─── 04/17 CLEANUP UTILITY CLASSES ──────────────────────────────────────
-   These were added during the inline-style cleanup in the 04/17 commit.
-   If they're already in site.css, do nothing. If your site.css got
-   overwritten and they're missing, paste these in too.
-   ─────────────────────────────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES (04/17 cleanup)
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 /* "Coming Soon" badge in user menu and sidebar links */
 .soon-badge {
@@ -999,23 +959,30 @@ html[data-theme="dark"] {
     opacity: 0.6;
 }
 
-/* Banned-user avatar — red background (replaces inline "background:#dc3545") */
+/* Banned-user avatar */
 .user-avatar-banned {
     background: #dc3545 !important;
 }
 
-/* Banned-user content wrapper — no sidebar offset (replaces inline "margin-left:0") */
+/* Banned-user content wrapper — no sidebar offset */
 .content-wrapper-banned {
     margin-left: 0 !important;
 }
 
-/* Footer CRS brand name — uses the CSS variable set elsewhere in site.css */
+/* Footer CRS brand name */
 .text-primary-crs {
     color: var(--crs-primary);
 }
 
-/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
-.crs-case-header {
+/* ═══════════════════════════════════════════════════════════════════════════
+   CRS SHARED COMPONENT STYLES
+   Used by Referral, SupportTicket, and other feature views.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Page-level teal gradient headers ───────────────────────────────────── */
+.crs-case-header,
+.crs-form-header,
+.crs-ref-header {
     background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
     color: white;
     padding: 20px 24px;
@@ -1024,219 +991,45 @@ html[data-theme="dark"] {
     box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
 
-.crs-case-header h2 {
-    color: white;
-    margin: 0;
-    font-size: 24px;
-    font-weight: 700;
-}
-
-.crs-case-header small {
-    color: rgba(255,255,255,0.9);
-    font-size: 13px;
-    display: block;
-    margin-top: 4px;
-}
-
-.crs-btn-reports {
-    background: rgba(255,255,255,0.15);
-    color: white;
-    border: 1px solid rgba(255,255,255,0.45);
-    padding: 6px 14px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    transition: all 0.15s ease;
-}
-
-    .crs-btn-reports:hover {
-        background: rgba(255,255,255,0.25);
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-btn-newcase {
-    background: #4A90A4;
-    color: white;
-    border: 0;
-    padding: 6px 14px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    transition: all 0.15s ease;
-}
-
-    .crs-btn-newcase:hover {
-        background: #1F8A38;
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-filter-bar {
-    background: #F7FBFD;
-    border: 1px solid #D4EAF2;
-    border-radius: 6px;
-    padding: 12px 18px;
-    margin-bottom: 16px;
-    display: flex;
-    gap: 24px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-    .crs-filter-bar .form-check-label {
-        font-size: 13px;
-        color: #2C3E50;
-        font-weight: 500;
-    }
-
-.crs-case-card {
-    background: white;
-    border: 1px solid #E1E8EB;
-    border-left: 4px solid #4A90A4;
-    border-radius: 6px;
-    padding: 14px 18px;
-    margin-bottom: 10px;
-    transition: all 0.15s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-
-    .crs-case-card:hover {
-        border-color: #4A90A4;
-        border-left-color: #2C5F6F;
-        box-shadow: 0 3px 10px rgba(74,144,164,0.18);
-        transform: translateY(-1px);
-    }
-
-    .crs-case-card a {
-        text-decoration: none;
-        color: inherit;
-        display: block;
-    }
-
-.crs-case-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: #2C3E50;
-    margin-bottom: 4px;
-}
-
-.crs-case-meta {
-    font-size: 12px;
-    color: #6C757D;
-}
-
-    .crs-case-meta i {
-        margin-right: 3px;
-    }
-
-.crs-case-id {
-    font-family: 'Consolas', 'Courier New', monospace;
-    background: #F1F5F7;
-    padding: 1px 6px;
-    border-radius: 3px;
-    font-size: 11px;
-    color: #4A90A4;
-    font-weight: 600;
-}
-
-.crs-badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 11px;
-    font-weight: 600;
-    color: white;
-    margin-left: 6px;
-}
-
-.crs-badge-open {
-    background: #17A2B8;
-}
-
-.crs-badge-inprogress {
-    background: #4A90A4;
-}
-
-.crs-badge-closed {
-    background: #6C757D;
-}
-
-.crs-badge-priohigh {
-    background: #DC3545;
-}
-
-.crs-badge-priorm {
-    background: #6C757D;
-}
-
-.crs-badge-prionormal {
-    background: #28A745;
-}
-
-.crs-empty-state {
-    text-align: center;
-    padding: 48px 24px;
-    background: white;
-    border: 1px dashed #D4EAF2;
-    border-radius: 8px;
-}
-
-    .crs-empty-state .icon {
-        font-size: 48px;
-        color: #B0BEC5;
-        margin-bottom: 12px;
-    }
-
-    .crs-empty-state .title {
-        font-size: 18px;
-        font-weight: 600;
-        color: #2C3E50;
-        margin-bottom: 6px;
-    }
-
-    .crs-empty-state .msg {
-        font-size: 13px;
-        color: #6C757D;
-        margin-bottom: 18px;
-    }
-
-.crs-count {
-    font-size: 13px;
-    color: #6C757D;
-    margin-bottom: 10px;
-}
-
-    .crs-count strong {
-        color: #2C3E50;
-    }
-
-/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
-.crs-form-header {
-    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
-    color: white;
-    padding: 20px 24px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-}
-
-    .crs-form-header h2 {
+    .crs-case-header h2,
+    .crs-form-header h2,
+    .crs-ref-header h2 {
         color: white;
         margin: 0;
         font-size: 24px;
         font-weight: 700;
     }
 
-    .crs-form-header small {
+    .crs-case-header small,
+    .crs-form-header small,
+    .crs-ref-header small {
         color: rgba(255,255,255,0.9);
         font-size: 13px;
         display: block;
         margin-top: 4px;
     }
 
+/* Flat (non-gradient) teal header — used by Referral/Create */
+.ref-header {
+    background: #4A90A4;
+    color: #fff;
+    padding: 1rem 1.25rem 0.85rem;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+}
+
+    .ref-header h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0 0 2px;
+    }
+
+    .ref-header small {
+        font-size: 0.8rem;
+        opacity: 0.85;
+    }
+
+/* ── Section cards ──────────────────────────────────────────────────────── */
 .crs-section {
     background: white;
     border: 1px solid #E1E8EB;
@@ -1245,6 +1038,28 @@ html[data-theme="dark"] {
     margin-bottom: 16px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
+
+    .crs-section.is-padless {
+        padding: 0;
+        overflow: hidden;
+    }
+
+.section-card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+    background: #fff;
+}
+
+    .section-card h5 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #4A90A4;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.85rem;
+    }
 
 .crs-section-title {
     color: #4A90A4;
@@ -1259,101 +1074,7 @@ html[data-theme="dark"] {
         margin-right: 6px;
     }
 
-.crs-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #2C3E50;
-    margin-bottom: 4px;
-}
-
-.crs-required {
-    color: #DC3545;
-    margin-left: 2px;
-}
-
-.crs-hint {
-    font-size: 11px;
-    color: #888;
-    margin-top: 3px;
-}
-
-.crs-form-control, .crs-form-select {
-    width: 100%;
-    padding: 8px 12px;
-    border: 1px solid #CED4DA;
-    border-radius: 5px;
-    font-size: 13px;
-    color: #2C3E50;
-    background: white;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-    .crs-form-control:focus, .crs-form-select:focus {
-        border-color: #4A90A4;
-        outline: 0;
-        box-shadow: 0 0 0 3px rgba(74,144,164,0.15);
-    }
-
-    .crs-form-control[disabled], .crs-form-select[disabled] {
-        background: #F1F5F7;
-        color: #95A5A6;
-    }
-
-textarea.crs-form-control {
-    resize: vertical;
-    min-height: 90px;
-}
-
-.crs-field-error {
-    color: #DC3545;
-    font-size: 11px;
-    margin-top: 3px;
-}
-
-.crs-action-bar {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 24px;
-    margin-bottom: 30px;
-}
-
-.crs-btn {
-    padding: 10px 28px;
-    border: 0;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s ease;
-}
-
-.crs-btn-primary {
-    background: #4A90A4;
-    color: white;
-}
-
-    .crs-btn-primary:hover {
-        background: #3A7080;
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-btn-cancel {
-    background: #5A6C7D;
-    color: white;
-}
-
-    .crs-btn-cancel:hover {
-        background: #465663;
-        color: white;
-        text-decoration: none;
-    }
-
+/* ── Two-column layout ──────────────────────────────────────────────────── */
 .crs-two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1366,88 +1087,7 @@ textarea.crs-form-control {
     }
 }
 
-.crs-alert-errors {
-    background: #FFF5F5;
-    border: 1px solid #DC3545;
-    border-left: 4px solid #DC3545;
-    padding: 12px 16px;
-    border-radius: 6px;
-    margin-bottom: 16px;
-}
-
-    .crs-alert-errors strong {
-        color: #DC3545;
-        display: block;
-        margin-bottom: 4px;
-    }
-
-    .crs-alert-errors ul {
-        margin: 0;
-        padding-left: 20px;
-        font-size: 13px;
-        color: #721C24;
-    }
-
-
-
-/* ===== Page-scoped for Referral/Details.cshtml styles — match CRS teal aesthetic ===== */
-.crs-case-header {
-    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
-    color: white;
-    padding: 20px 24px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-}
-
-.crs-case-header h2 {
-    color: white;
-    margin: 0;
-    font-size: 24px;
-    font-weight: 700;
-}
-
-.crs-case-header small {
-    color: rgba(255,255,255,0.9);
-    font-size: 13px;
-    display: block;
-    margin-top: 4px;
-}
-
-.crs-section {
-    background: white;
-    border: 1px solid #E1E8EB;
-    border-radius: 8px;
-    padding: 18px 22px;
-    margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-
-.crs-section-title {
-    color: #4A90A4;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid #D4EAF2;
-}
-
-    .crs-section-title i {
-        margin-right: 6px;
-    }
-
-.crs-two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-}
-
-@@media (max-width: 640px) {
-    .crs-two-col {
-        grid-template-columns: 1fr;
-    }
-}
-
+/* ── Field label / value pairs ──────────────────────────────────────────── */
 .crs-field-label {
     font-size: 11px;
     font-weight: 600;
@@ -1476,6 +1116,18 @@ textarea.crs-form-control {
         font-style: italic;
     }
 
+/* ── Counts / result summaries ──────────────────────────────────────────── */
+.crs-count {
+    font-size: 13px;
+    color: #6C757D;
+    margin-bottom: 10px;
+}
+
+    .crs-count strong {
+        color: #2C3E50;
+    }
+
+/* ── Badges ─────────────────────────────────────────────────────────────── */
 .crs-badge {
     display: inline-block;
     padding: 4px 12px;
@@ -1486,31 +1138,703 @@ textarea.crs-form-control {
     margin-left: 6px;
 }
 
+/* Status */
+.crs-badge-submitted,
+.badge-status-submitted {
+    background: #4A90A4;
+    color: white;
+}
+
+.crs-badge-assigned,
+.badge-status-assigned {
+    background: #2C7BE5;
+    color: white;
+}
+
+.crs-badge-inprogress,
+.badge-status-inprogress {
+    background: #E8941A;
+    color: white;
+}
+
+.crs-badge-resolved,
+.badge-status-resolved {
+    background: #28A745;
+    color: white;
+}
+
+.crs-badge-closed,
+.badge-status-closed {
+    background: #6C757D;
+    color: white;
+}
+
 .crs-badge-open {
     background: #17A2B8;
+    color: white;
 }
 
-.crs-badge-inprogress {
-    background: #4A90A4;
+/* Priority */
+.crs-badge-urgent,
+.badge-priority-urgent {
+    background: #C0392B;
+    color: white;
 }
 
-.crs-badge-closed {
+.crs-badge-normal,
+.badge-priority-normal {
+    background: #2C3E50;
+    color: white;
+}
+
+.crs-badge-low,
+.badge-priority-low {
     background: #6C757D;
+    color: white;
 }
 
 .crs-badge-priohigh {
     background: #DC3545;
+    color: white;
 }
 
-.crs-badge-priolow {
+.crs-badge-priorm {
     background: #6C757D;
+    color: white;
 }
 
 .crs-badge-prionormal {
     background: #28A745;
+    color: white;
 }
 
-/* Progress-note cards */
+.crs-badge-priolow {
+    background: #6C757D;
+    color: white;
+}
+
+/* ── Case / referral cards ──────────────────────────────────────────────── */
+.crs-case-card,
+.crs-ref-card {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-left: 4px solid #4A90A4;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+    .crs-case-card:hover,
+    .crs-ref-card:hover {
+        border-color: #4A90A4;
+        border-left-color: #2C5F6F;
+        box-shadow: 0 3px 10px rgba(74,144,164,0.18);
+        transform: translateY(-1px);
+    }
+
+    .crs-case-card a,
+    .crs-ref-card a {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+.crs-case-title,
+.crs-ref-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 4px;
+}
+
+.crs-case-meta,
+.crs-ref-meta {
+    font-size: 12px;
+    color: #6C757D;
+}
+
+    .crs-case-meta i,
+    .crs-ref-meta i {
+        margin-right: 3px;
+    }
+
+.crs-case-id,
+.crs-ref-id {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: #F1F5F7;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #4A90A4;
+    font-weight: 600;
+}
+
+/* ── Action bars ─────────────────────────────────────────────────────────── */
+.crs-action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+/* ── Shared button base ─────────────────────────────────────────────────── */
+.crs-btn {
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.crs-btn-primary {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-primary:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-cancel {
+    background: #5A6C7D;
+    color: white;
+}
+
+    .crs-btn-cancel:hover {
+        background: #465663;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-back {
+    background: #6C757D;
+    color: white;
+}
+
+    .crs-btn-back:hover {
+        background: #565E64;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-edit {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-edit:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-assign {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-assign:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-close-case {
+    background: #DC3545;
+    color: white;
+}
+
+    .crs-btn-close-case:hover {
+        background: #B02A37;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-history {
+    background: white;
+    color: #4A90A4;
+    border: 1px solid #4A90A4;
+}
+
+    .crs-btn-history:hover {
+        background: #F1F7F9;
+        color: #3A7080;
+        text-decoration: none;
+    }
+
+.crs-btn-another {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-another:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-home {
+    background: white;
+    color: #4A90A4;
+    border: 1px solid #4A90A4;
+}
+
+    .crs-btn-home:hover {
+        background: #F1F7F9;
+        color: #3A7080;
+        text-decoration: none;
+    }
+
+.crs-btn-newref {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-newref:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-apply {
+    background: #4A90A4;
+    color: white;
+}
+
+    .crs-btn-apply:hover {
+        background: #3A7080;
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-clear {
+    background: white;
+    color: #6C757D;
+    border: 1px solid #CED4DA;
+}
+
+    .crs-btn-clear:hover {
+        background: #F1F5F7;
+        color: #2C3E50;
+        border-color: #6C757D;
+        text-decoration: none;
+    }
+
+/* Header-area ghost buttons (white-on-teal style) */
+.crs-btn-reports,
+.crs-btn-back-header {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.45);
+    padding: 6px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+    .crs-btn-reports:hover,
+    .crs-btn-back-header:hover {
+        background: rgba(255,255,255,0.25);
+        color: white;
+        text-decoration: none;
+    }
+
+.crs-btn-newcase {
+    background: #4A90A4;
+    color: white;
+    border: 0;
+    padding: 6px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+    .crs-btn-newcase:hover {
+        background: #1F8A38;
+        color: white;
+        text-decoration: none;
+    }
+
+/* ── Empty state ─────────────────────────────────────────────────────────── */
+.crs-empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background: white;
+    border: 1px dashed #D4EAF2;
+    border-radius: 8px;
+}
+
+    .crs-empty-state .icon {
+        font-size: 48px;
+        color: #B0BEC5;
+        margin-bottom: 12px;
+    }
+
+    .crs-empty-state .title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2C3E50;
+        margin-bottom: 6px;
+    }
+
+    .crs-empty-state .msg {
+        font-size: 13px;
+        color: #6C757D;
+        margin-bottom: 18px;
+    }
+
+/* ── Filter bars ─────────────────────────────────────────────────────────── */
+.crs-filter-bar {
+    background: #F7FBFD;
+    border: 1px solid #D4EAF2;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+    .crs-filter-bar .form-check-label {
+        font-size: 13px;
+        color: #2C3E50;
+        font-weight: 500;
+    }
+
+.crs-filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+@@media (max-width: 720px) {
+    .crs-filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.crs-filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ── Form elements ───────────────────────────────────────────────────────── */
+.crs-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.crs-required {
+    color: #DC3545;
+    margin-left: 2px;
+}
+
+.crs-hint {
+    font-size: 11px;
+    color: #888;
+    margin-top: 3px;
+}
+
+.crs-form-control,
+.crs-form-select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #CED4DA;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #2C3E50;
+    background: white;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .crs-form-control:focus,
+    .crs-form-select:focus {
+        border-color: #4A90A4;
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(74,144,164,0.15);
+    }
+
+    .crs-form-control[disabled],
+    .crs-form-select[disabled] {
+        background: #F1F5F7;
+        color: #95A5A6;
+    }
+
+textarea.crs-form-control {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.crs-field-error {
+    color: #DC3545;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* Referral Create form specifics */
+.form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #2C3E50;
+}
+
+.required-star {
+    color: #C0392B;
+    margin-left: 2px;
+}
+
+.field-hint {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+.considerations-card {
+    background: #f0fbf3;
+    border-color: #c3e6cb;
+}
+
+    .considerations-card h5 {
+        color: #155724;
+    }
+
+.checkbox-group {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+}
+
+    .checkbox-group .form-check {
+        min-width: 160px;
+    }
+
+    .checkbox-group .form-check-label {
+        font-size: 0.875rem;
+    }
+
+/* ── Validation alert ────────────────────────────────────────────────────── */
+.crs-alert-errors {
+    background: #FFF5F5;
+    border: 1px solid #DC3545;
+    border-left: 4px solid #DC3545;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+    .crs-alert-errors strong {
+        color: #DC3545;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .crs-alert-errors ul {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 13px;
+        color: #721C24;
+    }
+
+/* ── Referral confirmation page ─────────────────────────────────────────── */
+.crs-confirm-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.crs-confirm-col {
+    width: 100%;
+    max-width: 600px;
+}
+
+.crs-confirm-banner {
+    background: linear-gradient(135deg, #28A745 0%, #1F8A38 100%);
+    color: white;
+    padding: 18px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(40,167,69,0.25);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+    .crs-confirm-banner .icon {
+        font-size: 28px;
+    }
+
+    .crs-confirm-banner .text {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+.crs-id-card {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-top: 4px solid #4A90A4;
+    border-radius: 8px;
+    padding: 32px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    text-align: center;
+}
+
+.crs-id-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6C757D;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.crs-id-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: #4A90A4;
+    font-family: 'Consolas', 'Courier New', monospace;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.crs-id-hint {
+    font-size: 13px;
+    color: #6C757D;
+    font-style: italic;
+}
+
+.crs-next-card {
+    background: white;
+    border: 1px solid #E1E8EB;
+    border-left: 4px solid #4A90A4;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.crs-next-title {
+    color: #4A90A4;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #D4EAF2;
+}
+
+    .crs-next-title i {
+        margin-right: 6px;
+    }
+
+.crs-next-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .crs-next-list li {
+        padding: 8px 0 8px 28px;
+        position: relative;
+        font-size: 14px;
+        color: #2C3E50;
+        line-height: 1.5;
+    }
+
+        .crs-next-list li::before {
+            content: "\F26B"; /* bi-check-circle-fill */
+            font-family: "bootstrap-icons";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            color: #4A90A4;
+            font-size: 16px;
+        }
+
+.crs-notes-count {
+    color: #6C757D;
+    font-size: 12px;
+}
+
+@@media (max-width: 480px) {
+    .crs-id-number {
+        font-size: 36px;
+    }
+
+    .crs-action-bar {
+        flex-direction: column;
+    }
+
+    .crs-btn {
+        width: 100%;
+    }
+}
+
+/* ── Referral detail — special considerations ────────────────────────────── */
+.crs-check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #E8F4F8;
+    color: #2C5F6F;
+    padding: 5px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-bottom: 6px;
+}
+
+    .crs-check-item i {
+        color: #4A90A4;
+    }
+
+/* ── Referral detail — progress steps ───────────────────────────────────── */
+.crs-progress {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.crs-progress-step {
+    text-align: center;
+    padding: 10px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #E9ECEF;
+    color: #444;
+}
+
+    .crs-progress-step.is-active {
+        background: #4A90A4;
+        color: white;
+        box-shadow: 0 2px 4px rgba(74,144,164,0.35);
+    }
+
+/* ── Progress note cards ────────────────────────────────────────────────── */
 .crs-note-card {
     border: 1px solid #E1E8EB;
     border-left: 4px solid #4A90A4;
@@ -1577,426 +1901,7 @@ textarea.crs-form-control {
         background: #3A7080;
     }
 
-/* Action bar */
-.crs-action-bar {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 20px;
-    margin-bottom: 30px;
-}
-
-.crs-btn {
-    padding: 9px 20px;
-    border: 0;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s ease;
-}
-
-.crs-btn-back {
-    background: #6C757D;
-    color: white;
-}
-
-    .crs-btn-back:hover {
-        background: #565E64;
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-btn-edit {
-    background: #4A90A4;
-    color: white;
-}
-
-    .crs-btn-edit:hover {
-        background: #3A7080;
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-btn-assign {
-    background: #4A90A4;
-    color: white;
-}
-
-    .crs-btn-assign:hover {
-        background: #3A7080;
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-btn-close-case {
-    background: #DC3545;
-    color: white;
-}
-
-    .crs-btn-close-case:hover {
-        background: #B02A37;
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-btn-history {
-    background: white;
-    color: #4A90A4;
-    border: 1px solid #4A90A4;
-}
-
-    .crs-btn-history:hover {
-        background: #F1F7F9;
-        color: #3A7080;
-        text-decoration: none;
-    }
-
-.crs-notes-count {
-    color: #6C757D;
-    font-size: 12px;
-}
-
-/* Client History Styles */
-
-/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
-.crs-case-header {
-    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
-    color: white;
-    padding: 20px 24px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-}
-
-    .crs-case-header h2 {
-        color: white;
-        margin: 0;
-        font-size: 24px;
-        font-weight: 700;
-    }
-
-    .crs-case-header small {
-        color: rgba(255,255,255,0.9);
-        font-size: 13px;
-        display: block;
-        margin-top: 4px;
-    }
-
-.crs-btn-back-header {
-    background: rgba(255,255,255,0.15);
-    color: white;
-    border: 1px solid rgba(255,255,255,0.45);
-    padding: 6px 14px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    transition: all 0.15s ease;
-}
-
-    .crs-btn-back-header:hover {
-        background: rgba(255,255,255,0.25);
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-count {
-    font-size: 13px;
-    color: #6C757D;
-    margin-bottom: 10px;
-}
-
-    .crs-count strong {
-        color: #2C3E50;
-    }
-
-/* Case cards */
-.crs-case-card {
-    background: white;
-    border: 1px solid #E1E8EB;
-    border-left: 4px solid #4A90A4;
-    border-radius: 6px;
-    padding: 14px 18px;
-    margin-bottom: 10px;
-    transition: all 0.15s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-
-    .crs-case-card:hover {
-        border-color: #4A90A4;
-        border-left-color: #2C5F6F;
-        box-shadow: 0 3px 10px rgba(74,144,164,0.18);
-        transform: translateY(-1px);
-    }
-
-    .crs-case-card a {
-        text-decoration: none;
-        color: inherit;
-        display: block;
-    }
-
-.crs-case-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: #2C3E50;
-    margin-bottom: 4px;
-}
-
-.crs-case-meta {
-    font-size: 12px;
-    color: #6C757D;
-}
-
-    .crs-case-meta i {
-        margin-right: 3px;
-    }
-
-.crs-case-id {
-    font-family: 'Consolas', 'Courier New', monospace;
-    background: #F1F5F7;
-    padding: 1px 6px;
-    border-radius: 3px;
-    font-size: 11px;
-    color: #4A90A4;
-    font-weight: 600;
-}
-
-/* Badges */
-.crs-badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 11px;
-    font-weight: 600;
-    color: white;
-    margin-left: 6px;
-}
-
-.crs-badge-open {
-    background: #17A2B8;
-}
-
-.crs-badge-inprogress {
-    background: #4A90A4;
-}
-
-.crs-badge-closed {
-    background: #6C757D;
-}
-
-.crs-badge-priohigh {
-    background: #DC3545;
-}
-
-.crs-badge-priolow {
-    background: #6C757D;
-}
-
-.crs-badge-prionormal {
-    background: #28A745;
-}
-
-/* Empty state */
-.crs-empty-state {
-    text-align: center;
-    padding: 48px 24px;
-    background: white;
-    border: 1px dashed #D4EAF2;
-    border-radius: 8px;
-}
-
-    .crs-empty-state .icon {
-        font-size: 48px;
-        color: #B0BEC5;
-        margin-bottom: 12px;
-    }
-
-    .crs-empty-state .title {
-        font-size: 18px;
-        font-weight: 600;
-        color: #2C3E50;
-        margin-bottom: 6px;
-    }
-
-    .crs-empty-state .msg {
-        font-size: 13px;
-        color: #6C757D;
-        margin-bottom: 0;
-    }
-
-/* Referral Report Styles */
-
-/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
-.crs-case-header {
-    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
-    color: white;
-    padding: 20px 24px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-}
-
-    .crs-case-header h2 {
-        color: white;
-        margin: 0;
-        font-size: 24px;
-        font-weight: 700;
-    }
-
-    .crs-case-header small {
-        color: rgba(255,255,255,0.9);
-        font-size: 13px;
-        display: block;
-        margin-top: 4px;
-    }
-
-.crs-btn-back-header {
-    background: rgba(255,255,255,0.15);
-    color: white;
-    border: 1px solid rgba(255,255,255,0.45);
-    padding: 6px 14px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    transition: all 0.15s ease;
-}
-
-    .crs-btn-back-header:hover {
-        background: rgba(255,255,255,0.25);
-        color: white;
-        text-decoration: none;
-    }
-
-/* Section cards */
-.crs-section {
-    background: white;
-    border: 1px solid #E1E8EB;
-    border-radius: 8px;
-    padding: 18px 22px;
-    margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-
-    .crs-section.is-padless {
-        padding: 0;
-        overflow: hidden;
-    }
-
-.crs-section-title {
-    color: #4A90A4;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid #D4EAF2;
-}
-
-    .crs-section-title i {
-        margin-right: 6px;
-    }
-
-/* Filter form */
-.crs-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #2C3E50;
-    margin-bottom: 4px;
-    display: block;
-}
-
-.crs-form-control {
-    width: 100%;
-    padding: 8px 12px;
-    border: 1px solid #CED4DA;
-    border-radius: 5px;
-    font-size: 13px;
-    color: #2C3E50;
-    background: white;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-    .crs-form-control:focus {
-        border-color: #4A90A4;
-        outline: 0;
-        box-shadow: 0 0 0 3px rgba(74,144,164,0.15);
-    }
-
-.crs-filter-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 16px;
-    align-items: end;
-}
-
-@@media (max-width: 720px) {
-    .crs-filter-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.crs-filter-actions {
-    display: flex;
-    gap: 8px;
-}
-
-.crs-btn {
-    padding: 8px 18px;
-    border: 0;
-    border-radius: 5px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s ease;
-    white-space: nowrap;
-}
-
-.crs-btn-apply {
-    background: #4A90A4;
-    color: white;
-}
-
-    .crs-btn-apply:hover {
-        background: #3A7080;
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-btn-clear {
-    background: white;
-    color: #6C757D;
-    border: 1px solid #CED4DA;
-}
-
-    .crs-btn-clear:hover {
-        background: #F1F5F7;
-        color: #2C3E50;
-        border-color: #6C757D;
-        text-decoration: none;
-    }
-
-/* Count summary */
-.crs-count {
-    font-size: 13px;
-    color: #6C757D;
-    margin-bottom: 10px;
-}
-
-    .crs-count strong {
-        color: #2C3E50;
-    }
-
-/* Report table */
+/* ── Report table ────────────────────────────────────────────────────────── */
 .crs-report-table {
     width: 100%;
     border-collapse: collapse;
@@ -2062,728 +1967,2191 @@ textarea.crs-form-control {
             font-size: 12px;
         }
 
-/* Empty state */
-.crs-empty-state {
-    text-align: center;
-    padding: 48px 24px;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SLOT 1 SHARED COMPONENTS
+   Backs inline styles removed during Slot 1 gold-standard compliance pass.
+   Creator: Edward McKeown | Added: 04/24/2026
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── detail-section — card/section pattern used across admin and content views ── */
+.detail-section {
     background: white;
-    border: 1px dashed #D4EAF2;
+    border: 1px solid var(--crs-border);
     border-radius: 8px;
-}
-
-    .crs-empty-state .icon {
-        font-size: 48px;
-        color: #B0BEC5;
-        margin-bottom: 12px;
-    }
-
-    .crs-empty-state .title {
-        font-size: 18px;
-        font-weight: 600;
-        color: #2C3E50;
-        margin-bottom: 6px;
-    }
-
-    .crs-empty-state .msg {
-        font-size: 13px;
-        color: #6C757D;
-        margin-bottom: 0;
-    }
-
-/* Referral Styles */
-
-.ref-header {
-    background: #4A90A4;
-    color: #fff;
-    padding: 1rem 1.25rem 0.85rem;
-    border-radius: 6px;
-    margin-bottom: 1.25rem;
-}
-
-    .ref-header h2 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin: 0 0 2px;
-    }
-
-    .ref-header small {
-        font-size: 0.8rem;
-        opacity: 0.85;
-    }
-
-.section-card {
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 1rem 1.1rem;
-    margin-bottom: 1rem;
-    background: #fff;
-}
-
-    .section-card h5 {
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: #4A90A4;
-        border-bottom: 1px solid #eee;
-        padding-bottom: 0.5rem;
-        margin-bottom: 0.85rem;
-    }
-
-.form-label {
-    font-weight: 600;
-    font-size: 0.85rem;
-    color: #2C3E50;
-}
-
-.required-star {
-    color: #C0392B;
-    margin-left: 2px;
-}
-
-.field-hint {
-    font-size: 0.75rem;
-    color: #888;
-    margin-top: 2px;
-}
-
-.considerations-card {
-    background: #f0fbf3;
-    border-color: #c3e6cb;
-}
-
-    .considerations-card h5 {
-        color: #155724;
-    }
-
-.checkbox-group {
-    display: flex;
-    gap: 2rem;
-    flex-wrap: wrap;
-    padding: 0.5rem 0;
-}
-
-    .checkbox-group .form-check {
-        min-width: 160px;
-    }
-
-    .checkbox-group .form-check-label {
-        font-size: 0.875rem;
-    }
-
-/* Referral Confirmation styles */
-
-/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
-.crs-confirm-wrapper {
-    display: flex;
-    justify-content: center;
-    padding: 24px 16px;
-}
-
-.crs-confirm-col {
-    width: 100%;
-    max-width: 600px;
-}
-
-/* Success banner at top — replaces the bland Bootstrap alert */
-.crs-confirm-banner {
-    background: linear-gradient(135deg, #28A745 0%, #1F8A38 100%);
-    color: white;
-    padding: 18px 24px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(40,167,69,0.25);
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-    .crs-confirm-banner .icon {
-        font-size: 28px;
-    }
-
-    .crs-confirm-banner .text {
-        font-size: 15px;
-        font-weight: 600;
-    }
-
-/* Big ID card */
-.crs-id-card {
-    background: white;
-    border: 1px solid #E1E8EB;
-    border-top: 4px solid #4A90A4;
-    border-radius: 8px;
-    padding: 32px 24px;
     margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    text-align: center;
+    overflow: hidden;
 }
 
-.crs-id-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: #6C757D;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-}
-
-.crs-id-number {
-    font-size: 48px;
+.detail-section-header {
+    background: var(--crs-primary);
+    color: white;
+    padding: 10px 18px;
     font-weight: 700;
-    color: #4A90A4;
-    font-family: 'Consolas', 'Courier New', monospace;
-    line-height: 1;
-    margin-bottom: 10px;
-}
-
-.crs-id-hint {
     font-size: 13px;
-    color: #6C757D;
-    font-style: italic;
-}
-
-/* Next-steps card */
-.crs-next-card {
-    background: white;
-    border: 1px solid #E1E8EB;
-    border-left: 4px solid #4A90A4;
-    border-radius: 8px;
-    padding: 18px 22px;
-    margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-
-.crs-next-title {
-    color: #4A90A4;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid #D4EAF2;
-}
-
-    .crs-next-title i {
-        margin-right: 6px;
-    }
-
-.crs-next-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-    .crs-next-list li {
-        padding: 8px 0 8px 28px;
-        position: relative;
-        font-size: 14px;
-        color: #2C3E50;
-        line-height: 1.5;
-    }
-
-        .crs-next-list li::before {
-            content: "\F26B"; /* bi-check-circle-fill */
-            font-family: "bootstrap-icons";
-            position: absolute;
-            left: 0;
-            top: 8px;
-            color: #4A90A4;
-            font-size: 16px;
-        }
-
-/* Action bar */
-.crs-action-bar {
     display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 6px;
-}
-
-.crs-btn {
-    padding: 10px 24px;
-    border: 0;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s ease;
-}
-
-.crs-btn-another {
-    background: #4A90A4;
-    color: white;
-}
-
-    .crs-btn-another:hover {
-        background: #3A7080;
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-btn-home {
-    background: white;
-    color: #4A90A4;
-    border: 1px solid #4A90A4;
-}
-
-    .crs-btn-home:hover {
-        background: #F1F7F9;
-        color: #3A7080;
-        text-decoration: none;
-    }
-
-@@media (max-width: 480px) {
-    .crs-id-number {
-        font-size: 36px;
-    }
-
-    .crs-action-bar {
-        flex-direction: column;
-    }
-
-    .crs-btn {
-        width: 100%;
-    }
-}
-
-/* Referral Detail Styles */
-
-/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
-.crs-ref-header {
-    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
-    color: white;
-    padding: 20px 24px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-}
-
-    .crs-ref-header h2 {
-        color: white;
-        margin: 0;
-        font-size: 24px;
-        font-weight: 700;
-    }
-
-    .crs-ref-header small {
-        color: rgba(255,255,255,0.9);
-        font-size: 13px;
-        display: block;
-        margin-top: 4px;
-    }
-
-/* Section cards */
-.crs-section {
-    background: white;
-    border: 1px solid #E1E8EB;
-    border-radius: 8px;
-    padding: 18px 22px;
-    margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-
-.crs-section-title {
-    color: #4A90A4;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid #D4EAF2;
-}
-
-    .crs-section-title i {
-        margin-right: 6px;
-    }
-
-/* Progress bar */
-.crs-progress {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-}
-
-.crs-progress-step {
-    text-align: center;
-    padding: 10px 8px;
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: 600;
-    background: #E9ECEF;
-    color: #444;
-}
-
-    .crs-progress-step.is-active {
-        background: #4A90A4;
-        color: white;
-        box-shadow: 0 2px 4px rgba(74,144,164,0.35);
-    }
-
-/* Field label / value grid */
-.crs-two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-}
-
-@@media (max-width: 640px) {
-    .crs-two-col {
-        grid-template-columns: 1fr;
-    }
-}
-
-.crs-field-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: #6C757D;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-top: 10px;
-    margin-bottom: 2px;
-}
-
-    .crs-field-label:first-child {
-        margin-top: 0;
-    }
-
-.crs-field-value {
-    font-size: 14px;
-    color: #2C3E50;
-}
-
-    .crs-field-value.is-bold {
-        font-weight: 600;
-    }
-
-    .crs-field-value.is-muted {
-        color: #95A5A6;
-        font-style: italic;
-    }
-
-/* Badges */
-.crs-badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 14px;
-    font-size: 12px;
-    font-weight: 600;
-    color: white;
-}
-
-.crs-badge-submitted {
-    background: #4A90A4;
-}
-
-.crs-badge-assigned {
-    background: #2C7BE5;
-}
-
-.crs-badge-inprogress {
-    background: #E8941A;
-}
-
-.crs-badge-resolved {
-    background: #28A745;
-}
-
-.crs-badge-closed {
-    background: #6C757D;
-}
-
-.crs-badge-urgent {
-    background: #C0392B;
-}
-
-.crs-badge-normal {
-    background: #2C3E50;
-}
-
-.crs-badge-low {
-    background: #6C757D;
-}
-
-/* Special-considerations check pills */
-.crs-check-item {
-    display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #E8F4F8;
-    color: #2C5F6F;
-    padding: 5px 12px;
-    border-radius: 14px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-right: 8px;
-    margin-bottom: 6px;
 }
 
-    .crs-check-item i {
-        color: #4A90A4;
-    }
-
-/* Action bar */
-.crs-action-bar {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 20px;
-    margin-bottom: 30px;
+.detail-section-body {
+    padding: 18px;
 }
 
-.crs-btn {
-    padding: 10px 24px;
-    border: 0;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s ease;
-}
-
-.crs-btn-back {
-    background: #6C757D;
-    color: white;
-}
-
-    .crs-btn-back:hover {
-        background: #565E64;
-        color: white;
-        text-decoration: none;
-    }
-
-.crs-btn-newref {
-    background: #4A90A4;
-    color: white;
-}
-
-    .crs-btn-newref:hover {
-        background: #3A7080;
-        color: white;
-        text-decoration: none;
-    }
-
-/* Referral MyReferrals Style */
-
-/* ===== Page-scoped styles — match CRS teal aesthetic ===== */
-.crs-ref-header {
-    background: linear-gradient(135deg, #4A90A4 0%, #2C5F6F 100%);
-    color: white;
-    padding: 20px 24px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-}
-
-    .crs-ref-header h2 {
-        color: white;
-        margin: 0;
-        font-size: 24px;
-        font-weight: 700;
-    }
-
-    .crs-ref-header small {
-        color: rgba(255,255,255,0.9);
-        font-size: 13px;
-        display: block;
-        margin-top: 4px;
-    }
-
-.crs-btn-newref {
-    background: #4A90A4;
-    color: white;
-    border: 0;
-    padding: 6px 14px;
-    border-radius: 5px;
-    text-decoration: none;
+/* ── data-table — standard content table replacing custom .admin-grid ────── */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
     font-size: 13px;
-    font-weight: 600;
-    transition: all 0.15s ease;
 }
 
-    .crs-btn-newref:hover {
-        background: #3A7080;
+    .data-table thead th {
+        background: var(--crs-primary);
         color: white;
-        text-decoration: none;
+        font-weight: 600;
+        padding: 10px 12px;
+        text-align: left;
+        border-bottom: 2px solid var(--crs-primary-dark);
     }
 
-
-.crs-count {
-    font-size: 13px;
-    color: #6C757D;
-    margin-bottom: 10px;
-}
-
-    .crs-count strong {
-        color: #2C3E50;
+    .data-table tbody td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--crs-border);
+        color: var(--crs-dark);
+        vertical-align: middle;
     }
 
-/* Referral cards */
-.crs-ref-card {
-    background: white;
-    border: 1px solid #E1E8EB;
-    border-left: 4px solid #4A90A4;
-    border-radius: 6px;
-    padding: 14px 18px;
-    margin-bottom: 10px;
-    transition: all 0.15s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-
-    .crs-ref-card:hover {
-        border-color: #4A90A4;
-        border-left-color: #2C5F6F;
-        box-shadow: 0 3px 10px rgba(74,144,164,0.18);
-        transform: translateY(-1px);
+    .data-table tbody tr:nth-child(even) td {
+        background: #F7FBFD;
     }
 
-    .crs-ref-card a {
-        text-decoration: none;
-        color: inherit;
-        display: block;
+    .data-table tbody tr:hover td {
+        background: #EDF4F7;
     }
 
-.crs-ref-title {
-    font-size: 16px;
+/* ── field-label / field-value — form field labels and values ──────────── */
+.field-label {
+    display: block;
     font-weight: 600;
-    color: #2C3E50;
+    font-size: 13px;
+    color: var(--crs-primary);
     margin-bottom: 4px;
 }
 
-.crs-ref-meta {
-    font-size: 12px;
-    color: #6C757D;
+.field-value {
+    font-size: 13px;
+    color: var(--crs-dark);
+    margin-bottom: 0;
 }
 
-    .crs-ref-meta i {
-        margin-right: 3px;
+/* ── form-section — replaces @section Styles block removed from Register ──── */
+.form-section {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.form-section-header {
+    background: var(--crs-accent);
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--crs-primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #C8E6EE;
+}
+
+.form-section-body {
+    padding: 18px;
+}
+
+/* ── filter-bar — light mode definition (dark override already in file) ───── */
+.filter-bar {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .filter-bar label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--crs-dark);
+        margin-bottom: 0;
     }
 
-.crs-ref-id {
-    font-family: 'Consolas', 'Courier New', monospace;
-    background: #F1F5F7;
-    padding: 1px 6px;
-    border-radius: 3px;
-    font-size: 11px;
-    color: #4A90A4;
-    font-weight: 600;
+/* ── provider-card / admin-card — navigation card tiles on Admin Panel ──────── */
+.provider-card,
+.admin-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    min-width: 180px;
+    min-height: 90px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
 }
 
-/* Normalized status + priority badges.
-           These match the ReferralListPage WPF colors (see ReferralListPage.xaml.cs
-           StatusColor switch) and the CSS classes on .StatusCssClass /
-           .PriorityCssClass from ReferralListViewModel. If the ViewModel emits
-           an unknown class string, it falls through to the default gray. */
-.crs-badge {
+    .provider-card:hover,
+    .admin-card:hover {
+        border-color: var(--crs-primary);
+        box-shadow: 0 4px 14px rgba(74, 144, 164, 0.18);
+        transform: translateY(-2px);
+        text-decoration: none;
+        color: inherit;
+    }
+
+/* ── no-results — empty state banner ──────────────────────────────────────── */
+.no-results {
+    background: #FFF3CD;
+    border: 1px solid #FFEEBA;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    color: #856404;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+    .no-results i {
+        font-size: 40px;
+        color: #CBD5E0;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+/* ── status-badge — inline pill badges for Active/Inactive/Warning etc ──── */
+.status-badge {
     display: inline-block;
     padding: 3px 10px;
     border-radius: 12px;
     font-size: 11px;
-    font-weight: 600;
-    color: white;
-    margin-left: 6px;
-}
-/* Status */
-.crs-badge-submitted {
-    background: #4A90A4;
+    font-weight: 700;
+    line-height: 1.5;
 }
 
-.crs-badge-assigned {
-    background: #2C7BE5;
-}
-
-.crs-badge-inprogress {
-    background: #E8941A;
-}
-
-.crs-badge-resolved {
-    background: #28A745;
-}
-
-.crs-badge-closed {
-    background: #6C757D;
-}
-/* Priority */
-.crs-badge-urgent {
-    background: #C0392B;
-}
-
-.crs-badge-normal {
-    background: #2C3E50;
-}
-
-.crs-badge-low {
-    background: #6C757D;
-}
-/* Legacy class-name fallbacks for ReferralListViewModel bindings */
-.badge-status-submitted {
-    background: #4A90A4;
-    color: white;
-}
-
-.badge-status-assigned {
-    background: #2C7BE5;
-    color: white;
-}
-
-.badge-status-inprogress {
-    background: #E8941A;
-    color: white;
-}
-
-.badge-status-resolved {
-    background: #28A745;
-    color: white;
-}
-
-.badge-status-closed {
-    background: #6C757D;
-    color: white;
-}
-
-.badge-priority-urgent {
-    background: #C0392B;
-    color: white;
-}
-
-.badge-priority-normal {
-    background: #2C3E50;
-    color: white;
-}
-
-.badge-priority-low {
-    background: #6C757D;
-    color: white;
-}
-
-/* Empty state */
-.crs-empty-state {
-    text-align: center;
-    padding: 48px 24px;
-    background: white;
-    border: 1px dashed #D4EAF2;
-    border-radius: 8px;
-}
-
-    .crs-empty-state .icon {
-        font-size: 48px;
-        color: #B0BEC5;
-        margin-bottom: 12px;
+    .status-badge.active {
+        background: #D4EDDA;
+        color: #155724;
     }
 
-    .crs-empty-state .title {
-        font-size: 18px;
+    .status-badge.inactive {
+        background: #F8D7DA;
+        color: #721C24;
+    }
+
+    .status-badge.warning {
+        background: #FFF3CD;
+        color: #856404;
+    }
+
+/* ── roles-listbox-item / groups-listbox-item ─────────────────────────── */
+.roles-listbox-item,
+.groups-listbox-item {
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s;
+}
+
+    .roles-listbox-item:hover,
+    .groups-listbox-item:hover {
+        background-color: #e8f4f8;
+    }
+
+    .roles-listbox-item.selected,
+    .groups-listbox-item.selected {
+        background-color: var(--crs-primary);
+        color: white;
         font-weight: 600;
-        color: #2C3E50;
-        margin-bottom: 6px;
     }
 
-    .crs-empty-state .msg {
-        font-size: 13px;
-        color: #6C757D;
-        margin-bottom: 18px;
+/* ── warn-symbol ─────────────────────────────────────────────────────────── */
+.warn-symbol {
+    color: orange;
+    font-size: 16px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SLOT 1 DARK MODE OVERRIDES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+html[data-theme="dark"] .detail-section {
+    background: var(--crs-white);
+    border-color: var(--crs-border);
+}
+
+html[data-theme="dark"] .detail-section-body {
+    color: var(--crs-text);
+}
+
+html[data-theme="dark"] .data-table tbody td {
+    color: var(--crs-text);
+    border-bottom-color: var(--crs-border);
+}
+
+html[data-theme="dark"] .data-table tbody tr:nth-child(even) td {
+    background: #2A2F3A;
+}
+
+html[data-theme="dark"] .data-table tbody tr:hover td {
+    background: var(--crs-accent);
+}
+
+html[data-theme="dark"] .field-label {
+    color: var(--crs-primary);
+}
+
+html[data-theme="dark"] .field-value {
+    color: var(--crs-text);
+}
+
+html[data-theme="dark"] .form-section {
+    background: var(--crs-white);
+    border-color: var(--crs-border);
+}
+
+html[data-theme="dark"] .form-section-header {
+    background: var(--crs-accent);
+    color: #B8DAE5;
+    border-bottom-color: var(--crs-border);
+}
+
+html[data-theme="dark"] .form-section-body {
+    color: var(--crs-text);
+}
+
+html[data-theme="dark"] .filter-bar {
+    background: var(--crs-white);
+    border-color: var(--crs-border);
+}
+
+html[data-theme="dark"] .provider-card,
+html[data-theme="dark"] .admin-card {
+    background: var(--crs-white);
+    border-color: var(--crs-border);
+    color: var(--crs-text);
+}
+
+    html[data-theme="dark"] .provider-card:hover,
+    html[data-theme="dark"] .admin-card:hover {
+        border-color: var(--crs-primary);
+        color: var(--crs-text);
     }
+
+html[data-theme="dark"] .no-results {
+    background: #3A2E1A;
+    border-color: #6A5A2D;
+    color: #E0C070;
+}
+
+html[data-theme="dark"] .status-badge.active {
+    background: #1A3A2A;
+    color: #74C69D;
+}
+
+html[data-theme="dark"] .status-badge.inactive {
+    background: #3A1A1A;
+    color: #E07070;
+}
+
+html[data-theme="dark"] .status-badge.warning {
+    background: #3A2E1A;
+    color: #E0C070;
+}
+
+html[data-theme="dark"] .roles-listbox-item,
+html[data-theme="dark"] .groups-listbox-item {
+    color: var(--crs-text);
+}
+
+    html[data-theme="dark"] .roles-listbox-item:hover,
+    html[data-theme="dark"] .groups-listbox-item:hover {
+        background-color: var(--crs-accent);
+        color: #B8DAE5;
+    }
+
+/* ── Radio button selector rows ─────────────────────────────────────────── */
+.radio-container input[type="radio"] {
+    display: none;
+}
+
+.role-radio-btn,
+.dep-radio-btn {
+    display: block;
+    padding: 8px 10px;
+    border: 1px solid var(--crs-border);
+    background-color: #F0F0F0;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 14px;
+    user-select: none;
+    margin: 0;
+    transition: background 0.1s;
+}
+
+.radio-container input[type="radio"]:checked + .role-radio-btn,
+.radio-container input[type="radio"]:checked + .dep-radio-btn {
+    background-color: #DCDCDC;
+    border-color: #B0B0B0;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+    font-weight: bold;
+}
+
+.role-radio-btn:hover,
+.dep-radio-btn:hover {
+    background-color: #E8E8E8;
+}
+
+html[data-theme="dark"] .role-radio-btn,
+html[data-theme="dark"] .dep-radio-btn {
+    background-color: #2A2F3A;
+    border-color: var(--crs-border);
+    color: var(--crs-text);
+}
+
+html[data-theme="dark"] .radio-container input[type="radio"]:checked + .role-radio-btn,
+html[data-theme="dark"] .radio-container input[type="radio"]:checked + .dep-radio-btn {
+    background-color: var(--crs-primary);
+    border-color: var(--crs-primary);
+    color: white;
+}
+
+html[data-theme="dark"] .role-radio-btn:hover,
+html[data-theme="dark"] .dep-radio-btn:hover {
+    background-color: var(--crs-accent);
+    color: #B8DAE5;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SLOT 2 SHARED COMPONENTS
+   Backs inline styles removed during Slot 2 gold-standard compliance pass.
+   Creator: Edward McKeown | Added: 04/24/2026
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ru-img-placeholder {
+    width: 70px;
+    height: 70px;
+    background: #eeeeee;
+    border: 1px solid var(--crs-border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #999999;
+    font-size: .7rem;
+    text-align: center;
+    line-height: 1.3;
+}
+
+html[data-theme="dark"] .ru-img-placeholder {
+    background: #2A2F3A;
+    border-color: var(--crs-border);
+    color: var(--crs-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SLOT 3 SHARED COMPONENTS
+   Backs @section Styles blocks removed from ServiceProvider and WalkIn views
+   during Slot 3 gold-standard compliance pass.
+   Creator: Edward McKeown | Added: 04/25/2026
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.provider-card {
+    background: var(--crs-white, white);
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .provider-card:hover {
+        box-shadow: 0 4px 12px rgba(74, 144, 164, 0.15);
+        border-color: var(--crs-primary-light);
+    }
+
+.org-name {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--crs-dark);
+    margin: 0;
+}
+
+html[data-theme="dark"] .org-name {
+    color: var(--crs-text);
+}
+
+.service-type-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--crs-accent);
+    color: var(--crs-primary-dark);
+}
+
+html[data-theme="dark"] .service-type-badge {
+    background: #1E3A4A;
+    color: #5AB8D0;
+}
+
+.meta-row {
+    font-size: 12.5px;
+    color: var(--crs-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .meta-row i {
+        color: var(--crs-primary);
+    }
+
+    .meta-row a {
+        font-size: 12.5px;
+        color: var(--crs-muted);
+    }
+
+.card-footer-row {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--crs-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.provider-id {
+    font-size: 11px;
+    color: var(--crs-muted);
+}
+
+.results-summary {
+    font-size: 13px;
+    color: var(--crs-muted);
+    margin-bottom: 16px;
+}
+
+.period-card {
+    background: var(--crs-white, white);
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+    .period-card:hover {
+        box-shadow: 0 4px 12px rgba(74, 144, 164, 0.15);
+        border-color: var(--crs-primary-light);
+    }
+
+.period-title {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--crs-dark);
+    margin: 0;
+}
+
+html[data-theme="dark"] .period-title {
+    color: var(--crs-text);
+}
+
+.cap-bar-wrap {
+    background: #F0F2F5;
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+}
+
+.cap-bar {
+    height: 100%;
+    border-radius: 4px;
+}
+
+html[data-theme="dark"] .cap-bar-wrap {
+    background: #2A2F3A;
+}
+
+.provider-banner {
+    background: var(--crs-accent);
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+html[data-theme="dark"] .provider-banner {
+    background: var(--crs-white);
+    border-color: var(--crs-border);
+}
+
+.expect-card {
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.expect-card-header {
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 12px;
+    color: white;
+}
+
+.expect-card-body {
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--crs-dark);
+}
+
+html[data-theme="dark"] .expect-card-body {
+    color: var(--crs-text);
+}
+
+.deactivation-panel {
+    background: #FFF1F2;
+    border: 1px solid #FECDD3;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+html[data-theme="dark"] .deactivation-panel {
+    background: #2A1A1E;
+    border-color: #6A2030;
+}
+
+.svc-name,
+.org-name-card {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--crs-dark);
+    margin-bottom: 2px;
+}
+
+.svc-location,
+.city-state {
+    font-size: 0.82rem;
+    color: var(--crs-primary);
+    margin-bottom: 0.45rem;
+}
+
+.svc-desc,
+.description-excerpt {
+    font-size: 0.82rem;
+    color: var(--crs-muted);
+    margin-bottom: 0.55rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.period-summary {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--crs-primary);
+}
+
+.badge-emergency {
+    background-color: #C0392B !important;
+}
+
+.badge-walkin {
+    background-color: #2C3E50 !important;
+}
+
+.badge-default {
+    background-color: #4A90A4 !important;
+}
+
+.wi-period-card {
+    border: 1px solid var(--crs-border);
+    border-radius: 5px;
+    padding: 0.6rem 0.85rem;
+    margin-bottom: 0.5rem;
+    background: var(--crs-white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color .15s;
+}
+
+    .wi-period-card:hover {
+        border-color: var(--crs-primary);
+        background: #f0f8ff;
+    }
+
+    .wi-period-card a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .wi-period-card .period-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--crs-dark);
+    }
+
+    .wi-period-card .period-sched {
+        font-size: 0.8rem;
+        color: var(--crs-muted);
+    }
+
+html[data-theme="dark"] .wi-period-card {
+    background: var(--crs-white);
+    border-color: var(--crs-border);
+}
+
+    html[data-theme="dark"] .wi-period-card:hover {
+        border-color: var(--crs-primary);
+        background: var(--crs-accent);
+    }
+
+.map-placeholder {
+    background: #e8f5e9;
+    border: 1px solid var(--crs-border);
+    border-radius: 5px;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--crs-muted);
+    font-size: 0.8rem;
+}
+
+    .map-placeholder .map-icon {
+        font-size: 1.8rem;
+    }
+
+html[data-theme="dark"] .map-placeholder {
+    background: #1E2D25;
+}
+
+.expect-panel {
+    border-radius: 6px;
+    padding: 0.8rem;
+    height: 100%;
+}
+
+    .expect-panel .panel-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        margin-bottom: 0.4rem;
+    }
+
+    .expect-panel .panel-text {
+        font-size: 0.85rem;
+        color: var(--crs-dark);
+    }
+
+.before-panel {
+    background: #f0f9fb;
+    border: 1px solid #bee5eb;
+}
+
+    .before-panel .panel-label {
+        color: #0c5460;
+    }
+
+.during-panel {
+    background: #f0fbf3;
+    border: 1px solid #c3e6cb;
+}
+
+    .during-panel .panel-label {
+        color: #155724;
+    }
+
+.after-panel {
+    background: #f8f9fa;
+    border: 1px solid #d6d8db;
+}
+
+    .after-panel .panel-label {
+        color: #383d41;
+    }
+
+html[data-theme="dark"] .before-panel,
+html[data-theme="dark"] .during-panel,
+html[data-theme="dark"] .after-panel {
+    background: var(--crs-white);
+    border-color: var(--crs-border);
+}
+
+    html[data-theme="dark"] .before-panel .panel-label,
+    html[data-theme="dark"] .during-panel .panel-label,
+    html[data-theme="dark"] .after-panel .panel-label,
+    html[data-theme="dark"] .expect-panel .panel-text {
+        color: var(--crs-text);
+    }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SLOT 4 — APPOINTMENTS / REQUESTS
+   Added: 04/25/2026 by Edward McKeown
+   Extracted from inline @section Styles blocks in:
+     Index__15_.cshtml, Details__9_.cshtml, Create__7_.cshtml
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* --- Appointment Index: service cards ------------------------------------ */
+.appt-service-card {
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    background: white;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+    .appt-service-card:hover {
+        box-shadow: 0 4px 12px rgba(232,148,26,0.15);
+        border-color: #F0A84D;
+    }
+
+.appt-service-title {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--crs-dark);
+    margin: 0;
+}
+
+.appt-service-provider-name {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    color: var(--crs-dark);
+    margin: 0;
+}
+
+.appt-service-description {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    color: var(--crs-dark);
+    margin: 0;
+}
+
+.appt-service-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 20px auto;
+    padding: 10px 20px;
+    width: fit-content;
+}
+
+    .appt-service-pagination a {
+        display: inline-block;
+        padding: 8px 14px;
+        font-size: 16px;
+        text-decoration: none;
+        border: 1px solid var(--crs-primary);
+        border-radius: 6px;
+        color: var(--crs-primary);
+        background-color: #fff;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .appt-service-pagination a:hover {
+            background-color: var(--crs-primary);
+            color: #fff;
+        }
+
+    .appt-service-pagination p {
+        margin: 0;
+        font-weight: 500;
+    }
+
+/* --- Appointment Detail: what-to-expect cards ---------------------------- */
+.appt-expect-card {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.appt-expect-card-header {
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 12px;
+    color: white;
+}
+
+.appt-expect-card-body {
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+}
+
+/* --- Appointment Detail: eligibility / practice area grids -------------- */
+.appt-requirements-grid,
+.appt-practice-area-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem 1rem;
+}
+
+/* --- Appointment Detail: related services section ----------------------- */
+.appt-related-services {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.appt-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 300px));
+    justify-content: center;
+    gap: 25px;
+}
+
+    /* Related service card — cleaned up from old green gradient version */
+    .appt-services-grid .appt-service-card {
+        width: 100%;
+        max-width: 300px;
+        border: 1px solid var(--crs-border);
+        border-radius: 8px;
+        background: white;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+        .appt-services-grid .appt-service-card:hover {
+            box-shadow: 0 4px 12px rgba(74,144,164,0.15);
+            border-color: var(--crs-primary-light);
+        }
+
+.appt-card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+}
+
+/* type badge inside related card */
+.appt-service-type-tag {
+    display: inline-block;
+    background: var(--crs-accent);
+    color: var(--crs-primary-dark);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    align-self: flex-start;
+}
+
+.appt-related-provider-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--crs-dark);
+    margin: 0;
+}
+
+.appt-related-service-name {
+    font-size: 13px;
+    color: var(--crs-muted);
+    margin: 0;
+}
+
+.appt-slot-date {
+    font-size: 12px;
+    color: var(--crs-primary);
+    margin: 0;
+}
+
+/* --- Appointment Create: form section cards ----------------------------- */
+.appt-form-section {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.appt-form-section-header {
+    background: #FFF3E0;
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #7C4700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #FFD8A8;
+}
+
+    .appt-form-section-header i {
+        color: #E8941A;
+    }
+
+.appt-form-section-body {
+    padding: 18px;
+}
+
+/* Required field asterisk */
+.appt-req {
+    color: #DC2626;
+}
+
+/* Dynamic requirements list rows */
+.appt-requirement {
+    display: flex;
+    margin: 3px 0;
+    padding: 4px 6px;
+    gap: 8px;
+}
+
+.appt-requirement-button {
+    padding: 5px 8px;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid #E8941A;
+    border-radius: 6px;
+    color: #E8941A;
+    background-color: #fff;
+    transition: all 0.2s ease-in-out;
+}
+
+    .appt-requirement-button:hover {
+        background-color: #E8941A;
+        color: #fff;
+    }
+
+/* Pre-fill info box */
+.appt-prefill-box {
+    display: flex;
+    align-items: center;
+    background: #F4FAFE;
+    border: 1px solid #C8E6EE;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--crs-primary-dark);
+}
+
+    .appt-prefill-box p {
+        margin: 0;
+    }
+
+/* ── Dark mode overrides ── */
+[data-theme="dark"] .appt-service-card {
+    background: #1e2a30;
+    border-color: #3a4a52;
+    color: var(--crs-dark);
+}
+
+[data-theme="dark"] .appt-service-title,
+[data-theme="dark"] .appt-service-provider-name,
+[data-theme="dark"] .appt-service-description {
+    color: #e0e0e0;
+}
+
+[data-theme="dark"] .appt-expect-card {
+    background: #1e2a30;
+    border-color: #3a4a52;
+}
+
+[data-theme="dark"] .appt-expect-card-body {
+    color: #d0d0d0;
+}
+
+[data-theme="dark"] .appt-form-section {
+    background: #1e2a30;
+    border-color: #3a4a52;
+}
+
+[data-theme="dark"] .appt-form-section-header {
+    background: #2a1f10;
+    color: #FFD8A8;
+    border-bottom-color: #5a3a10;
+}
+
+[data-theme="dark"] .appt-prefill-box {
+    background: #1a2c35;
+    border-color: #2e4a56;
+    color: #90cfe0;
+}
+
+[data-theme="dark"] .appt-services-grid .appt-service-card {
+    background: #1e2a30;
+    border-color: #3a4a52;
+}
+
+[data-theme="dark"] .appt-service-pagination a {
+    background: #1e2a30;
+    border-color: var(--crs-primary);
+    color: var(--crs-primary-light);
+}
+
+    [data-theme="dark"] .appt-service-pagination a:hover {
+        background: var(--crs-primary);
+        color: white;
+    }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SLOT 5 (DONATION) — Approval.cshtml utility classes
+   Added: 04/26/2026 by Edward McKeown
+   Extracted from inline <style> block in Approval.cshtml.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.extra-small {
+    font-size: 0.75rem;
+}
+
+.bg-light-subtle {
+    background-color: #f8f9fa;
+}
+
+/* Nav-tabs active tab — teal underline to match CRS brand */
+.nav-tabs .nav-link {
+    color: #6c757d;
+    border-bottom: 2px solid transparent !important;
+}
+
+    .nav-tabs .nav-link.active {
+        color: var(--crs-primary);
+        border-bottom-color: var(--crs-primary) !important;
+        background: transparent;
+    }
+
+/* ── Dark mode ── */
+[data-theme="dark"] .nav-tabs .nav-link {
+    color: #9EAAB5;
+}
+
+    [data-theme="dark"] .nav-tabs .nav-link.active {
+        color: var(--crs-primary-light);
+        border-bottom-color: var(--crs-primary-light) !important;
+        background: transparent;
+    }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SLOT 6 — SHIPMENTS
+   Added: 04/26/2026 by Edward McKeown
+   Extracted from @section Styles blocks in:
+     Index__42_.cshtml, Details__19_.cshtml, Create__24_.cshtml, Edit__20_.cshtml
+   All classes prefixed ship- to avoid collisions with shared site classes.
+   NOTE: .page-title and .breadcrumb-item overrides from Details__19_ were
+   intentionally dropped — those are global layout classes and their overflow
+   rules would break other pages.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* --- Shipment Index: stats row ------------------------------------------ */
+.ship-shipment-stats .row {
+    gap: 0;
+}
+
+.ship-stat-box {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.ship-stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--crs-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.ship-stat-label {
+    font-size: 12px;
+    color: var(--crs-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- Shipment Index: filter section ------------------------------------- */
+.ship-filter-section {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+/* --- Shipment Index: card list ------------------------------------------ */
+.ship-shipment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ship-shipment-card {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+    .ship-shipment-card .card-body {
+        padding: 16px;
+    }
+
+    .ship-shipment-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        border-color: var(--crs-primary);
+    }
+
+.ship-shipment-card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    z-index: 1;
+}
+
+.ship-badge-active {
+    background: #4CAF50;
+    color: white;
+}
+
+.ship-badge-inactive {
+    background: #9E9E9E;
+    color: white;
+}
+
+.ship-status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+/* --- Shipment Details: status badges ------------------------------------ */
+.ship-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.ship-status-active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.ship-status-inactive {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* --- Shipment Details: info grid ---------------------------------------- */
+.ship-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.ship-info-item {
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.ship-info-label {
+    font-size: 12px;
+    color: var(--crs-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.ship-info-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--crs-dark);
+    overflow: hidden;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+/* --- Shipment Details: timeline ----------------------------------------- */
+.ship-timeline-item {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 20px;
+}
+
+    .ship-timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--crs-primary);
+    }
+
+    .ship-timeline-item::after {
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 18px;
+        width: 2px;
+        height: calc(100% + 10px);
+        background: #e0e0e0;
+    }
+
+    .ship-timeline-item:last-child::after {
+        display: none;
+    }
+
+.ship-action-buttons .btn {
+    margin-right: 8px;
+    margin-bottom: 8px;
+}
+
+/* --- Shipment Create/Edit: form section --------------------------------- */
+.ship-form-section {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.ship-time-input-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+    .ship-time-input-group input {
+        flex: 1;
+    }
+
+    .ship-time-input-group .input-group-text {
+        min-width: 60px;
+        justify-content: center;
+    }
+
+/* --- Shipment Edit: readonly field -------------------------------------- */
+.ship-readonly-field {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+/* --- Shipment Edit: info badge ------------------------------------------ */
+.ship-info-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    background: var(--crs-accent);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--crs-primary);
+}
+
+/* --- Shared validation summary ------------------------------------------ */
+.ship-validation-errors {
+    color: #dc3545;
+    margin-bottom: 0;
+}
+
+    .ship-validation-errors ul {
+        margin-bottom: 0;
+        padding-left: 20px;
+    }
+
+    .ship-validation-errors li {
+        margin-bottom: 4px;
+    }
+
+/* ── Dark mode overrides ── */
+[data-theme="dark"] .ship-stat-box {
+    background: #1e2a30;
+    border-color: #3a4a52;
+}
+
+[data-theme="dark"] .ship-stat-number {
+    color: var(--crs-primary-light);
+}
+
+[data-theme="dark"] .ship-filter-section {
+    background: #1e2a30;
+    border-color: #3a4a52;
+}
+
+[data-theme="dark"] .ship-shipment-card {
+    background: #1e2a30;
+    border-color: #3a4a52;
+}
+
+[data-theme="dark"] .ship-info-item {
+    background: #1e2a30;
+}
+
+[data-theme="dark"] .ship-info-value {
+    color: #e0e0e0;
+}
+
+[data-theme="dark"] .ship-form-section {
+    background: #1e2a30;
+    border-color: #3a4a52;
+}
+
+
+/* ── Book Confirmation ─────────────────────────── */
+.book-confirm-card {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.book-confirm-card-header {
+    background: var(--crs-accent);
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--crs-primary-dark);
+    border-bottom: 1px solid #C8E6EE;
+}
+
+.book-confirm-card-body {
+    padding: 20px;
+}
+
+/* ── Schedule Appointment Slot Cards ───────────── */
+.sa-slot-card {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .sa-slot-card:hover {
+        box-shadow: 0 4px 12px rgba(232,148,26,0.15);
+        border-color: #F0A84D;
+    }
+
+.sa-card-footer-row {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--crs-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* ── Appointment Edit Form ───────── */
+.appt-edit-form-section {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.appt-edit-form-section-header {
+    background: #FFF3E0;
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #7C4700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #FFD8A8;
+}
+
+    .appt-edit-form-section-header i {
+        color: #E8941A;
+    }
+
+.appt-edit-form-section-body {
+    padding: 18px;
+}
+
+.appt-edit-req {
+    color: #DC2626;
+}
+
+.appt-edit-requirement {
+    display: flex;
+    margin: 3px 0;
+    padding: 4px 6px;
+    gap: 8px;
+}
+
+.appt-edit-deactivation-panel {
+    background: #FFF1F2;
+    border: 1px solid #FECDD3;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+/* ── Service Provider Form ──────────── */
+.sp-form-section {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.sp-form-section-header {
+    background: var(--crs-accent);
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--crs-primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #C8E6EE;
+}
+
+.sp-form-section-body {
+    padding: 18px;
+}
+
+.sp-req {
+    color: #DC2626;
+}
+
+/* ── appt-status-confirmed — confirmed appointment status pill (Workflow 3) ── */
+.appt-status-confirmed {
+    background: #d1fae5;
+    color: #065f46;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* ── appt-notes-preserve — preserves user-typed line breaks in booking notes ── */
+.appt-notes-preserve {
+    white-space: pre-wrap;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CRS gold-standard CSS additions identified across the audit batches.
+   Add these to site.css before the May 1st presentation.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── appt-status-confirmed — confirmed appointment status pill (Workflow 3) ── */
+.appt-status-confirmed {
+    background: #d1fae5;
+    color: #065f46;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* ── appt-notes-preserve — preserves user-typed line breaks in booking notes ── */
+.appt-notes-preserve {
+    white-space: pre-wrap;
+}
+
+/* ══════════════════════════════════════════════════════
+   SERVICE PROVIDER — CreateEdit form sections
+   (from Views/Pages/ServiceProvider/CreateEdit.cshtml)
+   ══════════════════════════════════════════════════════ */
+.sp-form-section {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.sp-form-section-header {
+    background: #F0F4F8;
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #2C3E50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #DDEAF4;
+}
+
+.sp-form-section-body {
+    padding: 18px;
+}
+
+.sp-req {
+    color: #DC2626;
+}
+
+
+/* ══════════════════════════════════════════════════════
+   APPOINTMENT EDIT form sections
+   (from Views/Pages/Appointment/Edit.cshtml)
+   ══════════════════════════════════════════════════════ */
+.appt-edit-form-section {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.appt-edit-form-section-header {
+    background: #FFF3E0;
+    padding: 10px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #7C4700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #FFD8A8;
+}
+
+    .appt-edit-form-section-header i {
+        color: #E8941A;
+    }
+
+.appt-edit-form-section-body {
+    padding: 18px;
+}
+
+.appt-edit-req {
+    color: #DC2626;
+}
+
+.appt-edit-requirement {
+    display: flex;
+    margin: 3px 0;
+    padding: 4px 6px;
+    gap: 8px;
+}
+
+.appt-edit-deactivation-panel {
+    background: #FFF1F2;
+    border: 1px solid #FECDD3;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+
+/* ══════════════════════════════════════════════════════
+   BOOK CONFIRMATION card
+   (from Views/Pages/ScheduleAppointment/Book.cshtml)
+   ══════════════════════════════════════════════════════ */
+.book-confirm-card {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.book-confirm-card-header {
+    background: var(--crs-accent);
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--crs-primary-dark);
+    border-bottom: 1px solid #C8E6EE;
+}
+
+.book-confirm-card-body {
+    padding: 20px;
+}
+
+
+/* ══════════════════════════════════════════════════════
+   SCHEDULE APPOINTMENT slot cards
+   (from Views/Pages/ScheduleAppointment/Index.cshtml)
+   ══════════════════════════════════════════════════════ */
+.sa-slot-card {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .sa-slot-card:hover {
+        box-shadow: 0 4px 12px rgba(232,148,26,0.15);
+        border-color: #F0A84D;
+    }
+
+.sa-card-footer-row {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--crs-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RECEIPT — Donation tax-deductible receipt page
+   Backs inline styles removed from Views/Pages/Donation/Receipt.cshtml during
+   gold-standard compliance pass. The receipt is intended to be printed, so
+   the @media print rules collapse the chrome and let the card fill the page.
+   Creator: Edward McKeown | Added: 04/27/2026
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.receipt-card {
+    max-width: 800px;
+    background: #FFFFFF;
+    border: 1px solid var(--crs-border);
+    border-top: 5px solid var(--crs-primary);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 1.5rem;
+}
+
+.receipt-section-divider {
+    border-bottom: 1px solid var(--crs-border);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.receipt-org-mark {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.receipt-org-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--crs-primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.receipt-org-name {
+    color: var(--crs-dark);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.receipt-org-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--crs-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.receipt-org-address {
+    font-size: 0.85rem;
+    color: var(--crs-muted);
+    line-height: 1.4;
+    padding-left: 0.25rem;
+}
+
+.receipt-date {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--crs-primary);
+    margin-bottom: 0.25rem;
+}
+
+.receipt-date-label {
+    font-size: 0.75rem;
+    color: var(--crs-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.receipt-box-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--crs-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.6rem;
+}
+
+.receipt-detail-box {
+    background: #F5F7F8;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+}
+
+.receipt-description-label {
+    border-bottom: 1px solid var(--crs-border);
+    padding-bottom: 0.5rem;
+}
+
+.receipt-description {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    color: var(--crs-text);
+    font-style: italic;
+}
+
+.receipt-thanks {
+    background: rgba(74, 144, 164, 0.08);
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.receipt-thanks-title {
+    color: var(--crs-primary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+}
+
+.receipt-thanks-body {
+    color: var(--crs-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.receipt-verified-wrap {
+    text-align: center;
+    padding-top: 1.25rem;
+    border-top: 2px dashed var(--crs-border);
+}
+
+.receipt-verified {
+    display: inline-block;
+    padding: 0.4rem 1.1rem;
+    border: 2px solid rgba(74, 144, 164, 0.25);
+    border-radius: 999px;
+    background: #F5F7F8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--crs-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ── Print: hide app chrome and let the receipt-card fill the page ───── */
+@media print {
+    #topbar,
+    #sidebar,
+    #page-footer,
+    .page-header,
+    nav[aria-label="breadcrumb"] {
+        display: none !important;
+    }
+
+    #page-content {
+        padding: 0 !important;
+    }
+
+    #content-wrapper {
+        margin-left: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    .receipt-card {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 1rem !important;
+        margin: 0 !important;
+        border: 0 !important;
+        border-top: 5px solid var(--crs-primary) !important;
+        box-shadow: none !important;
+    }
+
+    body {
+        background: #FFFFFF !important;
+    }
+}
+
+/* ── Dark-mode overrides ─────────────────────────────────────────────── */
+html[data-theme="dark"] .receipt-card {
+    background: var(--crs-white);
+    border-color: var(--crs-border);
+}
+
+html[data-theme="dark"] .receipt-section-divider {
+    border-bottom-color: var(--crs-border);
+}
+
+html[data-theme="dark"] .receipt-org-name {
+    color: var(--crs-text);
+}
+
+html[data-theme="dark"] .receipt-detail-box {
+    background: #2A2F3A;
+}
+
+html[data-theme="dark"] .receipt-description {
+    color: var(--crs-text);
+}
+
+html[data-theme="dark"] .receipt-description-label {
+    border-bottom-color: var(--crs-border);
+}
+
+html[data-theme="dark"] .receipt-thanks {
+    background: rgba(74, 144, 164, 0.15);
+}
+
+html[data-theme="dark"] .receipt-verified-wrap {
+    border-top-color: var(--crs-border);
+}
+
+html[data-theme="dark"] .receipt-verified {
+    background: #2A2F3A;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SLOT 5 — DONATION MODULE
+   Added: 04/27/2026 by Edward McKeown
+   Extracted from inline @section Styles / <style> blocks in:
+     Views/Donation/Approval.cshtml
+     Views/Donation/Create.cshtml
+     Views/Donation/DropOffTimes.cshtml
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* --- Approval.cshtml: tab nav active/inactive colours ------------------- */
+/*
+    The nav-tabs inside Approval.cshtml use a donate-approval-tabs modifier
+    to colour the active tab indicator teal (#4A90A4) instead of Bootstrap's
+    default blue, without globally overriding all .nav-tabs in the application.
+*/
+.donate-approval-tabs .nav-link {
+    color: #6c757d;
+    border-bottom: 2px solid transparent !important;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+    .donate-approval-tabs .nav-link.active {
+        color: var(--crs-primary);
+        border-bottom-color: var(--crs-primary) !important;
+        background: transparent;
+    }
+
+/* --- Approval.cshtml: table text-truncate widths ------------------------- */
+/*
+    Two truncation widths are used in the Approval tabs:
+      donate-truncate    — Pending tab description column (max 300px)
+      donate-truncate-sm — Paused/Rescheduled tab description column (max 250px)
+    Both rely on Bootstrap's .text-truncate (overflow:hidden; white-space:nowrap)
+    and simply add the max-width constraint.
+*/
+.donate-truncate {
+    max-width: 300px;
+}
+
+.donate-truncate-sm {
+    max-width: 250px;
+}
+
+/* --- Approval.cshtml: extra-small font for handoff type badge ------------ */
+/*
+    Used on the HandoffType badge chip inside the Pending tab description cell,
+    and on the Notes italic line in the Paused tab description cell.
+*/
+.donate-extra-small {
+    font-size: 0.75rem;
+}
+
+/* --- DropOffTimes.cshtml: date badge mini-calendar block ----------------- */
+/*
+    Square accent-tinted block showing abbreviated month above the day number.
+    Sits to the left of the date text in the Date & Time column.
+    min-width prevents it collapsing on narrow text.
+*/
+.donate-date-badge {
+    min-width: 52px;
+    background-color: rgba(74, 144, 164, 0.10); /* --crs-primary at 10% opacity */
+}
+
+/* --- DropOffTimes.cshtml: notes column truncation ----------------------- */
+/*
+    Caps the Notes column at 250px before Bootstrap's .text-truncate kicks in.
+    The full text is available via the title= attribute tooltip.
+*/
+.donate-notes-truncate {
+    max-width: 250px;
+}
+
+/* ── Dark mode overrides ─────────────────────────────────────────────────── */
+
+[data-theme="dark"] .donate-approval-tabs .nav-link {
+    color: #adb5bd;
+}
+
+    [data-theme="dark"] .donate-approval-tabs .nav-link.active {
+        color: var(--crs-primary-light);
+        border-bottom-color: var(--crs-primary-light) !important;
+    }
+
+[data-theme="dark"] .donate-date-badge {
+    background-color: rgba(74, 144, 164, 0.18);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   AVATAR — Inline initial avatar circle
+   Backs inline avatar sizing removed from
+   AdminDeactivationManagement.cshtml and AdminAllDeactivationRequests.cshtml
+   during the gold-standard compliance pass. Reusable on any admin list view
+   that displays a user with first-initial bubble + name/email column.
+   Creator: Edward McKeown | Added: 04/27/2026
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.avatar-sm {
+    width: 32px;
+    height: 32px;
+    background: var(--crs-primary);
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    text-transform: uppercase;
+}
+
+html[data-theme="dark"] .avatar-sm {
+    background: var(--crs-primary);
+    color: #FFFFFF;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   STAT CARDS — Admin dashboard summary tiles
+   Backs the four border-start border-4 crs-card stat tiles removed from
+   AdminAllDeactivationRequests.cshtml during the gold-standard compliance
+   pass. Reusable on any admin dashboard that needs an at-a-glance count
+   panel. Pair the base .stat-card with one of the color modifiers
+   (.stat-card-warning / -success / -danger / -info / -primary) to set the
+   left-edge accent bar and the icon tint.
+   Creator: Edward McKeown | Added: 04/27/2026
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.stat-card {
+    background: #FFFFFF;
+    border: 1px solid var(--crs-border);
+    border-left: 4px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    height: 100%;
+}
+
+.stat-card-content {
+    flex-grow: 1;
+}
+
+.stat-card-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--crs-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+}
+
+.stat-card-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--crs-dark);
+    line-height: 1.1;
+}
+
+.stat-card-icon {
+    font-size: 2rem;
+    margin-left: 12px;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+/* ── Color modifiers ─────────────────────────────────────────────────── */
+.stat-card-warning {
+    border-left-color: #F0AD4E;
+}
+
+    .stat-card-warning .stat-card-icon {
+        color: #F0AD4E;
+    }
+
+.stat-card-success {
+    border-left-color: #28A745;
+}
+
+    .stat-card-success .stat-card-icon {
+        color: #28A745;
+    }
+
+.stat-card-danger {
+    border-left-color: #DC3545;
+}
+
+    .stat-card-danger .stat-card-icon {
+        color: #DC3545;
+    }
+
+.stat-card-info {
+    border-left-color: #17A2B8;
+}
+
+    .stat-card-info .stat-card-icon {
+        color: #17A2B8;
+    }
+
+.stat-card-primary {
+    border-left-color: var(--crs-primary);
+}
+
+    .stat-card-primary .stat-card-icon {
+        color: var(--crs-primary);
+    }
+
+/* ── Dark-mode overrides ─────────────────────────────────────────────── */
+html[data-theme="dark"] .stat-card {
+    background: var(--crs-white);
+    border-color: var(--crs-border);
+}
+
+html[data-theme="dark"] .stat-card-label {
+    color: var(--crs-muted);
+}
+
+html[data-theme="dark"] .stat-card-value {
+    color: var(--crs-text);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SLOT 6 — COURSES MODULE
+   Added: 04/27/2026 by Edward McKeown
+   Extracted from inline @section Styles block in:
+     Views/Pages/Courses/Index.cshtml
+   New utility class:
+     .field-value — companion to .field-label for read-only detail displays
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* --- Index.cshtml: filter bar container ----------------------------------- */
+/*
+    Replaces the inline .filter-bar <style> block that was previously defined
+    inside @section Styles on the Courses Index view. Scoped with the courses-
+    prefix so it does not collide with any other filter bar that might be added
+    to the app in future.
+*/
+.courses-filter-bar {
+    background: white;
+    border: 1px solid var(--crs-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+}
+
+/* --- field-value — read-only value display in detail-section bodies ------- */
+/*
+    Companion to the existing .field-label (defined in Slot 1 at line 2036).
+    Used in Details.cshtml and Delete.cshtml to display field content below
+    its teal label. Resets margin so label + value stack tightly, and applies
+    a slightly larger font than field-label to create visual hierarchy.
+*/
+.field-value {
+    font-size: 14px;
+    color: var(--crs-dark);
+    margin: 0 0 4px;
+    line-height: 1.5;
+}
+
+    .field-value:last-child {
+        margin-bottom: 0;
+    }
+
+/* ── Dark mode overrides ─────────────────────────────────────────────────── */
+
+[data-theme="dark"] .courses-filter-bar {
+    background: var(--crs-surface-dark, #1e2a30);
+    border-color: var(--crs-border-dark, #2e4050);
+}
+
+[data-theme="dark"] .field-value {
+    color: var(--crs-text-dark, #e2e8f0);
+}

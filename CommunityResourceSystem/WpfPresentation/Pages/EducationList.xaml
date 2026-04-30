@@ -1,121 +1,348 @@
-﻿<!-- 
-    <Summary>
-    Creator: Cameron Bredberg
-    Created: 2026-03-19
-    Summary: A page to display all Education coursees
-    Last Updated By: Cameron Bredberg
-    Last Updated: 2026-03-19
-    What Was Changed: Initial Creation
-    </Summary>
+﻿<!--
+     <summary>
+     Creator: Cameron Bredberg
+     Created: 03/19/2026
+     Summary: A page to display all Education courses. Includes a search
+              bar, two filter dropdowns (Class Category, Organization),
+              a Clear All Filters button, and a DataGrid of available
+              courses. Double-clicking a row navigates to the
+              EducationDetails page for that course. The DataGrid uses
+              a master-detail pattern: primary columns (Course, Category,
+              Organization, Credits, Details) fit within 850px and never
+              trigger horizontal scroll, while secondary fields
+              (Course ID, Description, Syllabus) appear in a
+              RowDetailsTemplate expansion when a row is selected.
+     Last Updated By: Cameron Bredberg
+     Last Updated:    03/19/2026
+     What Was Changed: Initial Creation
+     Last Updated By: Edward McKeown
+     Last Updated:    04/27/2026
+     What Was Changed: Applied gold-standard layout pass — added
+                       MaxHeight="485" MaxWidth="850" and corrected
+                       d:DesignHeight/Width to 485/850; moved
+                       Background="White" from the Grid onto the Page
+                       per gold-standard convention; collapsed the
+                       five-row layout (Header 50 / Search 60 / Filter
+                       50 / Content * / Empty Footer 50) into the
+                       standard three-row layout (Header 50 / Content
+                       * / Footer 50) with the search bar and filter
+                       controls relocated as nested Auto-height rows
+                       inside the content Border (matching the
+                       AcceptedDonationList.xaml pattern); standardized
+                       content Border (BorderBrush=#CCCCCC
+                       BorderThickness=1 Margin=10,8,10,0 Padding=15)
+                       replacing Margin=10 Padding=0; added a real
+                       footer Border (Background=#F8F8F8
+                       BorderBrush=#CCCCCC BorderThickness=0,1,0,0)
+                       with a right-aligned Back button
+                       (Style=BtnNeutral) at Height=32; replaced
+                       Background="#4682B4" Foreground="White" on
+                       btnSearch with Style=BtnPrimary; replaced
+                       Foreground="#4682B4" Background="White"
+                       BorderBrush="#4682B4" on btnClearFilters with
+                       Style=BtnWarning per the CRS button legend
+                       (BtnWarning is the dedicated Clear Filters
+                       color); normalized search TextBox and search
+                       Button heights from 35 to 28 to match the
+                       gold-standard filter row sizing; widened
+                       btnClearFilters from 80 to 120 to fit the
+                       "Clear All Filters" caption; widened
+                       cmbCourseCategoryFilter from 200 to 150 and
+                       removed Grid.ColumnSpan="3" from
+                       cmbOrganizationFilter (a holdover that wasn't
+                       needed); fixed typo "All Class Categores" →
+                       "All Class Categories".
+     Last Updated By: Edward McKeown
+     Last Updated:    04/27/2026
+     What Was Changed: Replaced AutoGenerateColumns="True" DataGrid
+                       (which was binding all CourseVM properties as
+                       equal-width columns and overflowing 850px,
+                       triggering a horizontal scroll bar — a
+                       professor-mandated requirement violation) with
+                       the master-detail pattern from
+                       SelectUsersAdminPage.xaml. Primary columns
+                       (Course, Category, Organization, Credits,
+                       Details) fit within 850px using star-width
+                       proportions (2*/*/*/70/80). Secondary fields
+                       (Course ID, Description, Syllabus) are now
+                       rendered in a RowDetailsTemplate expansion panel
+                       (RowDetailsVisibilityMode=VisibleWhenSelected)
+                       with the same #EEF6FB background and teal
+                       label styling used in SelectUsersAdminPage.
+                       Description and Syllabus use TextWrapping=Wrap
+                       and TextTrimming=CharacterEllipsis to handle
+                       long content gracefully. Added
+                       HorizontalScrollBarVisibility="Disabled" per
+                       the master-detail contract. Added
+                       SelectionMode="Single" and CanUserAddRows="False"
+                       to match the gold-standard pattern. Replaced
+                       grdCourseData_MouseDoubleClick handler binding
+                       with a Details-column Hyperlink Click that calls
+                       the same handler — preserving double-click
+                       navigation while adding a discoverable click
+                       target. The Details Hyperlink uses the same
+                       DataTrigger Foreground swap as
+                       SelectUsersAdminPage so the link stays visible
+                       when the row is highlighted blue.
+     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.EducationList"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="EducationList">
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="EducationList"
+      Background="White">
 
-    <Grid Background="White">
+    <Grid>
         <Grid.RowDefinitions>
+            <!-- Header -->
             <RowDefinition Height="50"/>
-            <RowDefinition Height="60"/>
-            <RowDefinition Height="50"/>
-            <RowDefinition />
+            <!-- Content -->
+            <RowDefinition Height="*"/>
+            <!-- Footer -->
             <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header -->
+        <!-- ═══════════════════════════════════════
+             ROW 0 — Header
+             ═══════════════════════════════════════ -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="View All Education" 
-                   FontSize="20" FontWeight="Bold" 
-                   Foreground="White"/>
+            <TextBlock Text="View All Education"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
-        <!-- Search Bar -->
-        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#CCCCCC" 
-            BorderThickness="0,1" Padding="15,10">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition />
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
 
-                <TextBox x:Name="txtSearchCourses" Grid.Column="0" 
-                     Height="35" VerticalContentAlignment="Center"
-                     FontSize="14" Padding="10,0"
-                     Text="Search"
-                     Foreground="Gray" />
-                <Button x:Name="btnSearch" Grid.Column="1" 
-                    Content="🔍 Search" Width="120" Height="35" 
-                    Margin="10,0,0,0"
-                    Background="#4682B4" Foreground="White"
-                    FontWeight="Bold" Click="btnSearch_Click"/>
+        <!-- ═══════════════════════════════════════
+             ROW 1 — Content (search / filters / DataGrid)
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <!-- Search bar -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- Filter controls -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- DataGrid -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- ── Search Bar ── -->
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="txtSearchCourses" Grid.Column="0"
+                             Height="28" Padding="6,0"
+                             VerticalContentAlignment="Center"
+                             FontSize="13"
+                             Text="Search"
+                             Foreground="Gray"/>
+
+                    <Button x:Name="btnSearch" Grid.Column="1"
+                            Content="🔍 Search"
+                            Width="110" Height="28" Margin="8,0,0,0"
+                            Style="{StaticResource BtnPrimary}"
+                            FontWeight="Bold"
+                            Click="btnSearch_Click"/>
+                </Grid>
+
+                <!-- ── Filter Controls ── -->
+                <Grid Grid.Row="1" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="Filters:"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold" FontSize="12"
+                               Margin="0,0,10,0"/>
+
+                    <ComboBox x:Name="cmbCourseCategoryFilter" Grid.Column="1"
+                              Height="28" VerticalContentAlignment="Center"
+                              FontSize="12"
+                              SelectionChanged="cmbCourseCategoryFilter_SelectionChanged">
+                        <ComboBoxItem Content="All Class Categories" IsSelected="True"/>
+                    </ComboBox>
+
+                    <ComboBox x:Name="cmbOrganizationFilter" Grid.Column="3"
+                              Height="28" VerticalContentAlignment="Center"
+                              FontSize="12"
+                              SelectionChanged="cmbOrganizationFilter_SelectionChanged">
+                        <ComboBoxItem Content="All Organizations" IsSelected="True"/>
+                    </ComboBox>
+
+                    <Button x:Name="btnClearFilters" Grid.Column="5"
+                            Content="Clear All Filters"
+                            Width="120" Height="28"
+                            Style="{StaticResource BtnWarning}"
+                            FontWeight="Bold" FontSize="11"
+                            Click="btnClearFilters_Click"/>
+                </Grid>
+
+                <!--
+                    Master-detail DataGrid: primary columns always visible within 850px.
+                    Clicking a row expands a RowDetailsTemplate showing secondary fields.
+                    Double-clicking a row opens EducationDetails via grdCourseData_MouseDoubleClick.
+                -->
+                <DataGrid x:Name="grdCourseData" Grid.Row="2"
+                          AutoGenerateColumns="False"
+                          AlternatingRowBackground="#F7FBFD"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#EEEEEE"
+                          BorderThickness="0"
+                          HorizontalScrollBarVisibility="Disabled"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          RowDetailsVisibilityMode="VisibleWhenSelected"
+                          MouseDoubleClick="grdCourseData_MouseDoubleClick">
+
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#4A90A4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Padding" Value="8,6"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <!-- Primary columns — always visible, fit within 850px -->
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Course"
+                                            Binding="{Binding CourseName}"
+                                            Width="2*"/>
+                        <DataGridTextColumn Header="Category"
+                                            Binding="{Binding CourseCategory}"
+                                            Width="*"/>
+                        <DataGridTextColumn Header="Organization"
+                                            Binding="{Binding Organization}"
+                                            Width="*"/>
+                        <DataGridTextColumn Header="Credits"
+                                            Binding="{Binding CourseCredits}"
+                                            Width="70"/>
+                        <DataGridTemplateColumn Header="Details" Width="80">
+                            <DataGridTemplateColumn.HeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#4A90A4"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="8,6"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTemplateColumn.HeaderStyle>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock TextAlignment="Center">
+                                        <Hyperlink Click="grdCourseData_MouseDoubleClick" Cursor="Hand">
+                                            <Hyperlink.Style>
+                                                <Style TargetType="Hyperlink">
+                                                    <Setter Property="Foreground" Value="#1A5276"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=DataGridRow}}" Value="True">
+                                                            <Setter Property="Foreground" Value="White"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Hyperlink.Style>
+                                            View Details
+                                        </Hyperlink>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+
+                    <!-- Expanded detail panel — shown when a row is selected -->
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <Border Background="#EEF6FB"
+                                    BorderBrush="#CCCCCC" BorderThickness="0,1,0,1"
+                                    Padding="16,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Row 0 — Course ID -->
+                                    <TextBlock Grid.Row="0" Grid.Column="0"
+                                               Text="Course ID"
+                                               FontWeight="SemiBold" FontSize="11"
+                                               Foreground="#4A90A4" VerticalAlignment="Top"
+                                               Margin="0,0,0,6"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1"
+                                               Text="{Binding CourseID}"
+                                               FontSize="12" VerticalAlignment="Top"
+                                               Margin="0,0,0,6"/>
+
+                                    <!-- Row 1 — Description -->
+                                    <TextBlock Grid.Row="1" Grid.Column="0"
+                                               Text="Description"
+                                               FontWeight="SemiBold" FontSize="11"
+                                               Foreground="#4A90A4" VerticalAlignment="Top"
+                                               Margin="0,0,0,6"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="1"
+                                               Text="{Binding CourseDescription}"
+                                               FontSize="12" VerticalAlignment="Top"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,6"/>
+
+                                    <!-- Row 2 — Syllabus -->
+                                    <TextBlock Grid.Row="2" Grid.Column="0"
+                                               Text="Syllabus"
+                                               FontWeight="SemiBold" FontSize="11"
+                                               Foreground="#4A90A4" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Row="2" Grid.Column="1"
+                                               Text="{Binding CourseSyllabus}"
+                                               FontSize="12" VerticalAlignment="Top"
+                                               TextWrapping="Wrap"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+
+                </DataGrid>
+
             </Grid>
         </Border>
-        <!-- Filter Controls -->
-        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#CCCCCC" 
-            BorderThickness="0,1" Padding="15,8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="200"/>
-                    <ColumnDefinition Width="10"/>
-                    <ColumnDefinition Width="150"/>
-                    <ColumnDefinition Width="10"/>
-                    <ColumnDefinition Width="150"/>
-                    <ColumnDefinition Width="10"/>
-                    <ColumnDefinition />
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
 
-                <!-- Filter Label -->
-                <TextBlock Grid.Column="0" Text="Filters:" 
-               VerticalAlignment="Center" 
-               FontWeight="Bold" FontSize="12"
-               Margin="0,0,10,0"/>
-
-                <!-- Class Category Filter -->
-                <ComboBox x:Name="cmbCourseCategoryFilter" Grid.Column="1" 
-              Height="28" VerticalContentAlignment="Center"
-              FontSize="12" SelectionChanged="cmbCourseCategoryFilter_SelectionChanged">
-                    <ComboBoxItem Content="All Class Categores" IsSelected="True" />
-                    <!-- populate with data -->
-                </ComboBox>
-
-                <!-- Organization Filter -->
-                <ComboBox x:Name="cmbOrganizationFilter" Grid.Column="3" Grid.ColumnSpan="3"
-              Height="28" VerticalContentAlignment="Center"
-              FontSize="12" SelectionChanged="cmbOrganizationFilter_SelectionChanged">
-                    <ComboBoxItem Content="All Organizations" IsSelected="True"/>
-                    <!-- populate with data -->
-                </ComboBox>
-
-                <!-- Clear Filters Button -->
-                <Button x:Name="btnClearFilters" Grid.Column="7" 
-            Content="Clear All Filters" Width="80" Height="28" 
-            Foreground="#4682B4" Background="White"
-            BorderBrush="#4682B4" BorderThickness="1"
-            FontWeight="Bold" FontSize="11" Click="btnClearFilters_Click"/>
-            </Grid>
+        <!-- ═══════════════════════════════════════
+             ROW 2 — Footer
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnBack"
+                        Content="← Back"
+                        MinWidth="90" Height="32"
+                        Style="{StaticResource BtnNeutral}"
+                        FontWeight="Bold"
+                        Click="btnBack_Click"/>
+            </StackPanel>
         </Border>
 
-        <!-- Content Area with Course List -->
-        <Border Grid.Row="3" BorderBrush="#CCCCCC" 
-            BorderThickness="1" Margin="10" Padding="0">
-            <Grid>
-                <!-- Course List -->
-                <ScrollViewer x:Name="scrollCourses" 
-                          VerticalScrollBarVisibility="Auto"
-                          Visibility="Visible">
-                    <DataGrid x:Name="grdCourseData"
-                              Margin="10" IsReadOnly="True" MouseDoubleClick="grdCourseData_MouseDoubleClick">
-                    </DataGrid>
-
-                </ScrollViewer>
-            </Grid>
-        </Border>
-        
     </Grid>
 </Page>

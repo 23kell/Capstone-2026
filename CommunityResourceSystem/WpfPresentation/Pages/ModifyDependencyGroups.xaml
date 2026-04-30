@@ -1,159 +1,228 @@
 ﻿<!--
      <summary>
-     Creator: Gabriel dillon
+     Creator: Gabriel Dillon
      Created: 03/06/2026
-     Summary: XAML page for showing all of the depdendency groups, the users that have each dependency, and allowing for the activation and deactivation of those groups.
-     Last Updated By: Gabriel Dillon
-     Last Updated: 03/06/2026
-     What was Changed: Initial Creation.
+     Summary: XAML page for showing all of the dependency groups, the users that have each
+              dependency, and allowing for the activation and deactivation of those groups.
+     Last Updated By: Edward McKeown
+     Last Updated: 04/24/2026
+     What Was Changed: Fixed content Border Margin from Margin="10" to Margin="10,8,10,0"
+                       per standard; removed scaffold comment from content Border; added
+                       DataGrid ColumnHeaderStyle (Background=#4A90A4, Foreground=White,
+                       FontWeight=SemiBold, Padding=8,6), AlternatingRowBackground=#F7FBFD,
+                       GridLinesVisibility=Horizontal, HorizontalGridLinesBrush=#EEEEEE,
+                       BorderThickness=0 to dg_dependencyGroupUsers; updated summary block
+                       format and corrected creator name casing.
+                       Set btn_ActivateDependencyGroup and btn_DeactivateDependencyGroup to
+                       Visibility="Collapsed" by default — code-behind must set Visibility
+                       on each button when a group is selected, showing only the contextually
+                       appropriate action (Activate when inactive, Deactivate when active),
+                       mirroring the web page behaviour.
     </summary>
 -->
-    <Page x:Class="WpfPresentation.Pages.ModifyDependencyGroups"
+<Page x:Class="WpfPresentation.Pages.ModifyDependencyGroups"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="ModifyDependencyGroups">
-    <Grid>
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="ModifyDependencyGroups"
+      Background="White">
 
+    <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition />
-            <!-- Content Area -->
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="Modify Dependency Groups" 
-           FontSize="20" FontWeight="Bold" 
-           Foreground="White"/>
+            <TextBlock Text="Modify Dependency Groups"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-    BorderThickness="1" Margin="10" Padding="15">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="1*"/>
-                        <ColumnDefinition Width="3*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="3*"/>
-                        <RowDefinition Height="3*"/>
-                    </Grid.RowDefinitions>
+        <!-- Content -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC"
+                BorderThickness="1" Margin="10,8,10,0" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="3*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-                    <!--Radio Buttons-->
-                    <Border BorderBrush="#4A90A4" Margin="0,0,10,0">
-                        <StackPanel Grid.Column="0" Grid.Row="0"  Width="Auto" Grid.RowSpan="2" x:Name="stackp_dependencyGroupRadioButtons">
-                            <Border Background="#4A90A4" BorderThickness="1" Padding="10">
-                                <TextBlock Text="Dependency Groups:" FontWeight="Bold" Foreground="White" 
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <Border>
-                                <StackPanel Margin="0,10,0,10" x:Name="stackup_GenerateRadioButtons" Height="Auto"></StackPanel>
-                            </Border>
-                        </StackPanel>
-                    </Border>
-
-                    <Grid Grid.Column="1" Margin="0">
-
+                <!-- Dependency Group Selection Panel -->
+                <Border BorderBrush="#4A90A4" BorderThickness="1"
+                            Margin="0,0,10,0" Grid.Column="0" Grid.Row="0"
+                            x:Name="stackp_dependencyGroupRadioButtons">
+                    <Grid>
                         <Grid.RowDefinitions>
-                            <!-- Dependency Group Modifier Panel -->
                             <RowDefinition Height="Auto"/>
-                            <!-- Users Associated With Dependency Group Panel -->
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-
-                        <!--Dependency Group Info and Modifier Panel-->
-                        <Border Grid.Row="0" BorderBrush="#4A90A4" BorderThickness="1"
-                        Padding="10" Margin="0,0,0,10">
-
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-
-                                <!-- Header -->
-                                <Border Background="#4A90A4" Grid.Row="0">
-                                    <TextBlock Text="Modify Dependency Group:" x:Name="txt_dependencyGroupModifierHeader"
-                                    FontWeight="Bold" Foreground="White" Padding="5" HorizontalAlignment="Center"/>
-                                </Border>
-
-                                <!-- Description -->
-                                <Border Grid.Row="1" BorderBrush="#4A90A4" BorderThickness="1" Margin="0,5,0,5">
-                                    <TextBlock x:Name="txt_DependencyGroupDescription" TextWrapping="Wrap" Padding="5" HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"/>
-                                </Border>
-
-                                <!--IsAdmin And Active Parameter For Role Details-->
-                                <Border Grid.Row="2" BorderBrush="#4A90A4" BorderThickness="1" Margin="0,5,0,5">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition/>
-                                            <ColumnDefinition/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="txt_DependencyGroupIsActive" Padding="5" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"/>
-                                    </Grid>
-                                </Border>
-
-                                <!-- Buttons -->
-                                <Grid Grid.Row="3" Margin="0,5,0,0">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="10"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <!--Role Modifier Buttons-->
-                                    <Button Grid.Column="1" x:Name="btn_ActivateDependencyGroup" Content="Activate" Padding="10,5" Click="btn_ActivateDependencyUser_Click"/>
-                                    <Button Grid.Column="3" x:Name="btn_DeactivateDependencyGroup" Content="Deactivate" Padding="10,5" Click="btn_DeactivateDependencyUser_Click"/>
-                                </Grid>
-                            </Grid>
+                        <Border Grid.Row="0" Background="#4A90A4" Padding="10">
+                            <TextBlock Text="Dependency Groups:"
+                                           FontWeight="Bold" Foreground="White"
+                                           HorizontalAlignment="Center"/>
                         </Border>
-
-                        <!--User Data Grid-->
-                        <Border Grid.Row="1" BorderBrush="#4A90A4" BorderThickness="1" Padding="10">
-
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="*"/>
-                                </Grid.RowDefinitions>
-
-                                <!-- Header -->
-                                <Border Background="#4A90A4" Grid.Row="0">
-                                    <TextBlock x:Name="txt_depdencyGroupUsersWithDependencyGroupHeader" Text="Users with {} Dependency Group:"
-                                    FontWeight="Bold" Foreground="White" Padding="5" HorizontalAlignment="Center"/>
-                                </Border>
-
-                                <!-- DataGrid -->
-                                <DataGrid Grid.Row="1" x:Name="dg_dependencyGroupUsers" AutoGenerateColumns="False"
-                                IsReadOnly="True" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
-                                Margin="0,5,0,0" ItemsSource="{Binding UsersWithSpecificDependencyGroup}">
-
-                                    <DataGrid.Columns>
-                                        <DataGridTextColumn Header="User ID" Binding="{Binding UserID}" Width="*"/>
-                                        <DataGridTextColumn Header="Username" Binding="{Binding GivenName}" Width="*"/>
-                                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
-                                    </DataGrid.Columns>
-                                </DataGrid>
-                            </Grid>
-                        </Border>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="stackup_GenerateRadioButtons"
+                                            Margin="0" Height="Auto">
+                                <StackPanel.Resources>
+                                    <Style TargetType="RadioButton">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="RadioButton">
+                                                    <Border x:Name="bdrItem"
+                                                                Background="White"
+                                                                BorderBrush="#DDDDDD"
+                                                                BorderThickness="0,0,0,1"
+                                                                Padding="12,10"
+                                                                Cursor="Hand">
+                                                        <TextBlock Text="{TemplateBinding Content}"
+                                                                       FontSize="13"
+                                                                       Foreground="#2C3E50"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsChecked" Value="True">
+                                                            <Setter TargetName="bdrItem" Property="Background" Value="#4A90A4"/>
+                                                            <Setter TargetName="bdrItem" Property="BorderBrush" Value="#4A90A4"/>
+                                                            <Setter Property="Foreground" Value="White"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="bdrItem" Property="Background" Value="#EAF4F7"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                    </Style>
+                                </StackPanel.Resources>
+                            </StackPanel>
+                        </ScrollViewer>
                     </Grid>
+                </Border>
+
+                <Grid Grid.Column="1" Margin="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Dependency Group Info and Modifier Panel -->
+                    <Border Grid.Row="0" BorderBrush="#4A90A4" BorderThickness="1"
+                                Padding="10" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Background="#4A90A4" Grid.Row="0">
+                                <TextBlock x:Name="txt_dependencyGroupModifierHeader"
+                                               Text="Modify Dependency Group:"
+                                               FontWeight="Bold" Foreground="White"
+                                               Padding="5" HorizontalAlignment="Center"/>
+                            </Border>
+
+                            <Border Grid.Row="1" BorderBrush="#4A90A4" BorderThickness="1" Margin="0,5,0,5">
+                                <TextBlock x:Name="txt_DependencyGroupDescription"
+                                               TextWrapping="Wrap" Padding="5"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <Border Grid.Row="2" BorderBrush="#4A90A4" BorderThickness="1" Margin="0,5,0,5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="txt_DependencyGroupIsActive"
+                                                   Padding="5" Grid.Column="0" Grid.ColumnSpan="2"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+
+                            <Grid Grid.Row="3" Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- Visibility toggled from code-behind when a group is selected:
+                                     btn_ActivateDependencyGroup.Visibility   = Visibility.Visible   when Active == false
+                                     btn_ActivateDependencyGroup.Visibility   = Visibility.Collapsed when Active == true
+                                     btn_DeactivateDependencyGroup.Visibility = Visibility.Visible   when Active == true
+                                     btn_DeactivateDependencyGroup.Visibility = Visibility.Collapsed when Active == false -->
+                                <Button Grid.Column="1" x:Name="btn_ActivateDependencyGroup"
+                                            Content="Activate" Padding="10,5"
+                                            Style="{StaticResource BtnSuccess}"
+                                            Visibility="Collapsed"
+                                            Click="btn_ActivateDependencyUser_Click"/>
+                                <Button Grid.Column="3" x:Name="btn_DeactivateDependencyGroup"
+                                            Content="Deactivate" Padding="10,5"
+                                            Style="{StaticResource BtnDanger}"
+                                            Visibility="Collapsed"
+                                            Click="btn_DeactivateDependencyUser_Click"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- User DataGrid -->
+                    <Border Grid.Row="1" BorderBrush="#4A90A4" BorderThickness="1" Padding="10">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Background="#4A90A4" Grid.Row="0">
+                                <TextBlock x:Name="txt_depdencyGroupUsersWithDependencyGroupHeader"
+                                               Text="Users with {} Dependency Group:"
+                                               FontWeight="Bold" Foreground="White"
+                                               Padding="5" HorizontalAlignment="Center"/>
+                            </Border>
+
+                            <DataGrid Grid.Row="1" x:Name="dg_dependencyGroupUsers"
+                                          AutoGenerateColumns="False"
+                                          IsReadOnly="True"
+                                          VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                          Margin="0,5,0,0"
+                                          ItemsSource="{Binding UsersWithSpecificDependencyGroup}"
+                                          AlternatingRowBackground="#F7FBFD"
+                                          GridLinesVisibility="Horizontal"
+                                          HorizontalGridLinesBrush="#EEEEEE"
+                                          BorderThickness="0">
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#4A90A4"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="Padding" Value="8,6"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="User ID" Binding="{Binding UserID}" Width="*"/>
+                                    <DataGridTextColumn Header="Username" Binding="{Binding GivenName}" Width="*"/>
+                                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
                 </Grid>
-            </ScrollViewer>
+            </Grid>
         </Border>
     </Grid>
 </Page>

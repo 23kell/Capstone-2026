@@ -16,64 +16,6 @@
     var isAdmin = User.IsInRole("Admin") || User.IsInRole("Manager");
 }
 
-@section Styles {
-    <style>
-        .detail-section {
-            background: white;
-            border: 1px solid var(--crs-border);
-            border-radius: 8px;
-            margin-bottom: 16px;
-            overflow: hidden;
-        }
-
-        .detail-section-header {
-            background: var(--crs-accent);
-            padding: 10px 18px;
-            font-weight: 700;
-            font-size: 13px;
-            color: var(--crs-primary-dark);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid #C8E6EE;
-        }
-
-        .detail-section-body {
-            padding: 14px 18px;
-        }
-
-        .field-label {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--crs-muted);
-            margin-bottom: 2px;
-        }
-
-        .field-value {
-            font-size: 14px;
-            color: var(--crs-dark);
-            margin-bottom: 12px;
-        }
-
-        .check-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 13px;
-            margin-right: 16px;
-        }
-
-        .bi-check-circle-fill {
-            color: #10B981;
-        }
-
-        .bi-x-circle-fill {
-            color: #EF4444;
-        }
-    </style>
-}
 
 @if (Model == null)
 {
@@ -114,14 +56,6 @@
                 <i class="bi bi-person-walking me-1"></i>Walk-in Periods
             </a>
         }
-        @if (Model.ServiceType == "Appointment")
-        {
-            <a asp-controller="ScheduleAppointment" asp-action="Index"
-               asp-route-providerID="@Model.ProviderID"
-               class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-calendar-plus me-1"></i>Book Appointment
-            </a>
-        }
         @if (isAdmin)
         {
             <a asp-controller="ServiceProvider" asp-action="Edit" asp-route-id="@Model.ProviderID"
@@ -145,13 +79,7 @@
 </div>
 
 <!-- Flash Messages -->
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success alert-dismissible fade show">
-        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
+
 
 <div class="row g-3">
     <!-- Left Column -->

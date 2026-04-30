@@ -23,11 +23,9 @@ namespace WpfPresentation.Pages
     /// Creator: Hunter Jordan
     /// Created: 2026-02-17
     /// Summary: Code for View a Detailed AppointmentService page
-    /// Last Updated By: Edward McKeown
-    /// Last Updated: 04/27/2026
-    /// What Was Changed: Added optional UserVM parameter to constructor; wired
-    ///                   btnBook_Click to navigate to CreateAppointmentPage passing
-    ///                   the current user, provider, and selected appointment service.
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-02-17
+    /// What Was Changed: Initial Creation
     /// </summary>
     public partial class DetailedAppointmentService : Page
     {
@@ -35,7 +33,7 @@ namespace WpfPresentation.Pages
         private AppointmentService _appointmentService;
         private ServiceProvider _serviceProvider;
         private int _appointmentSlotID;
-        private UserVM? _currentUser;
+        private readonly UserVM? _currentUser;
 
         /// <summary>
         /// Creator: Hunter Jordan
@@ -46,7 +44,26 @@ namespace WpfPresentation.Pages
         /// Last Updated: 2026-02-17
         /// What Was Changed: Initial Creation
         /// </summary>
-        public DetailedAppointmentService(int appointmentSlotID, IAppointmentServiceManager appointmentServiceManager, UserVM? currentUser = null)
+        public DetailedAppointmentService(int appointmentSlotID, IAppointmentServiceManager appointmentServiceManager)
+        {
+            InitializeComponent();
+            _appointmentServiceManager = appointmentServiceManager;
+            _appointmentSlotID = appointmentSlotID;
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/27/2026
+        /// Summary: Constructor overload that also accepts an optional UserVM so the
+        ///          logged-in user context is preserved when navigating from
+        ///          ViewAppointmentServices through to CreateAppointmentPage.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        public DetailedAppointmentService(int appointmentSlotID,
+                        IAppointmentServiceManager appointmentServiceManager,
+                        UserVM? currentUser)
         {
             InitializeComponent();
             _appointmentServiceManager = appointmentServiceManager;
@@ -85,16 +102,19 @@ namespace WpfPresentation.Pages
         /// Creator: Hunter Jordan
         /// Created: 2026-02-20
         /// Summary: Registers for the Appointment from the page
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-02-20
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Replaced "Needs implementation" stub with navigation to
+        ///                   CreateAppointmentPage(_currentUser, _serviceProvider,
+        ///                   _appointmentService). Added null check for _currentUser
+        ///                   with a friendly authentication prompt.
         /// </summary>
         private void btnBook_Click(object sender, RoutedEventArgs e)
         {
             if (_currentUser == null)
             {
                 MessageBox.Show(
-                    "Please log in to schedule an appointment.",
+                    "Please log in to book an appointment.",
                     "Authentication Required",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -102,7 +122,8 @@ namespace WpfPresentation.Pages
             }
 
             MainWindow mainWindow = (MainWindow)Window.GetWindow(this);
-            mainWindow.FeatureFrame.Navigate(new CreateAppointmentPage(_currentUser, _serviceProvider, _appointmentService));
+            mainWindow.FeatureFrame.Navigate(
+                new CreateAppointmentPage(_currentUser, _serviceProvider, _appointmentService));
         }
 
         /// <summary>
@@ -396,7 +417,7 @@ namespace WpfPresentation.Pages
         /// Last Updated: 2026-02-18
         /// What Was Changed: Initial Creation
         /// </summary>
-        private void txtGoBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        private void btnGoBack_Click(object sender, RoutedEventArgs e)
         {
             MainWindow mainWindow = (MainWindow)Window.GetWindow(this);
             if (mainWindow != null)

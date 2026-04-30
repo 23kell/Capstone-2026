@@ -82,21 +82,6 @@
     <small>Select the groups you want to receive announcements from</small>
 </div>
 
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success alert-dismissible fade show">
-        <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show">
-        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-
 <div class="row g-3">
 
     @* ── Left panel: Available Groups ─────────────────────────────────────── *@
@@ -129,7 +114,7 @@
                         <form asp-action="Subscribe" asp-controller="Subscription"
                               method="post" class="d-inline">
                             @Html.AntiForgeryToken()
-                            <input type="hidden" name="addressees" value="@group" />
+                            <input type="hidden" name="groupsName" value="@group" />
                             <button type="submit"
                                     class="btn btn-sm btn-crs-primary"
                                     style="font-size:.75rem;padding:3px 10px;">
@@ -180,7 +165,7 @@
                         <form asp-action="Unsubscribe" asp-controller="Subscription"
                               method="post" class="d-inline">
                             @Html.AntiForgeryToken()
-                            <input type="hidden" name="addressees" value="@group" />
+                            <input type="hidden" name="groupsName" value="@group" />
                             <button type="submit"
                                     class="btn btn-sm btn-outline-danger"
                                     style="font-size:.75rem;padding:3px 10px;"

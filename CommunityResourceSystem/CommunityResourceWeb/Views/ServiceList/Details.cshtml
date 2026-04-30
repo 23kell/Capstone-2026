@@ -1,120 +1,172 @@
-﻿@model DataDomain.ServiceListVM
+﻿@*
+    Creator:        Emilia Keller
+    Created:        02/03/2026
+    Summary:        Detail view for a single service list entry.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/25/2026
+    What Was Changed: Full gold standard rewrite — replaced raw scaffold (h1, h4,
+                      bare dl with Html.DisplayNameFor/DisplayFor, Html.ActionLink)
+                      with page-header/breadcrumbs/page-title and detail-section
+                      pattern; added ViewData["ActivePage"]; replaced Html.ActionLink
+                      with asp-* tag helpers; explicit field labels replacing
+                      Html.DisplayNameFor; location block preserved conditionally.
+*@
 
+@model DataDomain.ServiceListVM
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = Model.ServiceName;
+    ViewData["ActivePage"] = "ServiceList";
+    var isAdmin = User.IsInRole("Admin");
 }
 
-<h1>Details</h1>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Service Lists</a></li>
+                <li class="breadcrumb-item active">@Model.ServiceName</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-journal-bookmark me-2" style="color:var(--crs-primary)"></i>@Model.ServiceName
+        </h1>
+        @if (isAdmin)
+        {
+            <p class="page-subtitle">ID: @Model.ServiceListID</p>
+        }
+    </div>
+    <div class="d-flex gap-2">
+        @if (isAdmin)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.ServiceListID"
+               class="btn btn-crs-primary btn-sm">
+                <i class="bi bi-pencil me-1"></i> Edit
+            </a>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back to List
+        </a>
+    </div>
+</div>
 
-<div>
-    <h4>@Model.ServiceName</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ServiceListID)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ServiceListID)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ServiceName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ServiceName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ServiceDescription)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ServiceDescription)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ListingRequirements)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ListingRequirements)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.WebsiteLink)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.WebsiteLink)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class="col-sm-10">
-            @if (string.IsNullOrWhiteSpace(Model.Email))
-            {
-                <span class="text-muted fst-italic">Not Provided</span>
-            }
-            else
-            {
-                @Model.Email
-            }
-        </dd>
+<div class="row g-3">
+    <div class="col-lg-7">
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Phone)
-        </dt>
-        <dd class="col-sm-10">
-            @if (string.IsNullOrWhiteSpace(Model.Phone))
-            {
-                <span class="text-muted fst-italic">Not Provided</span>
-            }
-            else
-            {
-                @Model.Phone
-            }
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.GeneralAvailability)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.GeneralAvailability)
-        </dd>
-        @if (!string.IsNullOrWhiteSpace(Model.USState) 
+        <div class="detail-section">
+            <div class="detail-section-header">
+                <i class="bi bi-info-circle me-1"></i> Service Information
+            </div>
+            <div class="detail-section-body">
+                <div class="field-label">Service Name</div>
+                <div class="field-value">@Model.ServiceName</div>
+
+                <div class="field-label">Service Description</div>
+                <div class="field-value">
+                    @(string.IsNullOrWhiteSpace(Model.ServiceDescription)
+                                        ? "Not provided."
+                                        : Model.ServiceDescription)
+                </div>
+
+                <div class="field-label">Listing Requirements</div>
+                <div class="field-value">
+                    @(string.IsNullOrWhiteSpace(Model.ListingRequirements)
+                                        ? "None listed."
+                                        : Model.ListingRequirements)
+                </div>
+
+                <div class="field-label">General Availability</div>
+                <div class="field-value">
+                    @(string.IsNullOrWhiteSpace(Model.GeneralAvailability)
+                                        ? "Not specified."
+                                        : Model.GeneralAvailability)
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="detail-section-header">
+                <i class="bi bi-telephone me-1"></i> Contact Information
+            </div>
+            <div class="detail-section-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="field-label">Website</div>
+                        <div class="field-value">
+                            @if (!string.IsNullOrWhiteSpace(Model.WebsiteLink))
+                            {
+                                <a href="@Model.WebsiteLink" target="_blank" rel="noopener noreferrer"
+                                   class="text-decoration-none" style="color:var(--crs-primary);">
+                                    @Model.WebsiteLink
+                                    <i class="bi bi-box-arrow-up-right ms-1" style="font-size:.75rem;"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="text-muted fst-italic">Not provided</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="field-label">Email</div>
+                        <div class="field-value">
+                            @if (!string.IsNullOrWhiteSpace(Model.Email))
+                            {
+                                <a href="mailto:@Model.Email" class="text-decoration-none"
+                                   style="color:var(--crs-primary);">@Model.Email</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted fst-italic">Not provided</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="field-label">Phone Number</div>
+                        <div class="field-value">
+                            @if (!string.IsNullOrWhiteSpace(Model.Phone))
+                            {
+                                <a href="tel:@Model.Phone" class="text-decoration-none">@Model.Phone</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted fst-italic">Not provided</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.USState)
                 && !string.IsNullOrWhiteSpace(Model.City)
                 && !string.IsNullOrWhiteSpace(Model.ZipCode)
                 && !string.IsNullOrWhiteSpace(Model.Address))
         {
-            <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.USState)
-            </dt>
-            <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.USState)
-            </dd>
-            <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.City)
-            </dt>
-            <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.City)
-            </dd>
-            <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.ZipCode)
-            </dt>
-            <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.ZipCode)
-            </dd>
-            <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.Address)
-            </dt>
-            <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Address)
-            </dd>
+            <div class="detail-section">
+                <div class="detail-section-header">
+                    <i class="bi bi-geo-alt me-1"></i> Location
+                </div>
+                <div class="detail-section-body">
+                    <div class="field-label">Address</div>
+                    <div class="field-value">@Model.Address</div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="field-label">City</div>
+                            <div class="field-value">@Model.City</div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="field-label">State / Territory</div>
+                            <div class="field-value">@Model.USState</div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="field-label">Zip Code</div>
+                            <div class="field-value">@Model.ZipCode</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         }
-    </dl>
-</div>
-@if (User.IsInRole("Admin"))
-{
-    <div>
-        <a asp-action="Index">Back to List</a> | 
-        @Html.ActionLink("Edit", "Edit", new { id = Model.ServiceListID })
-    </div>
-} else
-{
-    <div>
-        <a asp-action="Index">Back to List</a>
-    </div>
-}
 
+    </div>
+</div>

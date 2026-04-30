@@ -226,7 +226,7 @@ namespace CommunityResourceWeb.Controllers
                     vm.BeginDisplayAt,
                     vm.EndDisplayAt,
                     vm.ImportantDateTime,
-                    vm.GroupName?.Trim() ?? string.Empty);
+                    vm.GroupsName?.Trim() ?? string.Empty);
 
                 TempData["SuccessMessage"] =
                     $"Announcement \"{vm.AnnouncementTitle}\" posted.";

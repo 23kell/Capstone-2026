@@ -5,12 +5,20 @@
      Summary: XAML page for CRS-SYS-02 (View Featured Services). Displays active
               service listings to guests and authenticated users in a card-based layout.
               Includes a keyword search bar, location filter, results count, and
-              a detail panel that opens inline when a card is clicked. Design language
-              matches the WPF suite: teal #4A90A4 header, bordered section cards,
-              and the two-column WrapPanel card grid used in ViewAllServiceProvidersPage.
+              card-based results with pagination.
      Last Updated By: Edward McKeown
-     Last Updated: 03/20/2026
-     What Was Changed: Initial Creation.
+     Last Updated: 04/15/2026
+     What Was Changed: Collapsed 5-row layout (header / search / results bar / content /
+                       footer) into standard 3-row layout (Header 50 / Content * / Footer
+                       50) with search bar, results count, and card area moved inside
+                       content Border; applied standard content Border spec (BorderBrush=
+                       #CCCCCC BorderThickness=1 Margin=10,8,10,0 Padding=15) replacing
+                       bare Margin=8,5,8,0; standardized footer Background to #F8F8F8;
+                       set all footer buttons to Height=32; simplified header to contain
+                       only the title TextBlock; changed header Padding to "15,10";
+                       changed Background="#FFFFFF" to White; applied Height=28 to search
+                       TextBox and filter ComboBox; removed BorderThickness=0 from
+                       footer and card buttons.
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.FeaturedServicesPage"
@@ -26,249 +34,199 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Search Bar -->
+            <RowDefinition Height="*"/>
             <RowDefinition Height="50"/>
-            <!-- Results summary bar -->
-            <RowDefinition Height="30"/>
-            <!-- Content -->
-            <RowDefinition />
-            <!-- Footer / Pagination -->
-            <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
 
-        <!-- ═══ HEADER ════════════════════════════════════════════════════════ -->
-        <Border Grid.Row="0" Background="#4A90A4" Padding="15,0">
-            <Grid VerticalAlignment="Center">
-                <StackPanel>
-                    <TextBlock Text="Featured Services"
-                               FontSize="18" FontWeight="Bold"
-                               Foreground="White"/>
-                    <TextBlock Text="Community resources available to you"
-                               FontSize="11" Foreground="#D1ECF1"
-                               Margin="0,1,0,0"/>
-                </StackPanel>
-            </Grid>
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <TextBlock Text="Featured Services"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- ═══ SEARCH BAR ════════════════════════════════════════════════════ -->
-        <Border Grid.Row="1" Background="#F5F5F5"
-                BorderBrush="#CCCCCC" BorderThickness="0,0,0,1"
-                Padding="15,8">
+        <!-- Content -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition />
-                    <ColumnDefinition Width="8"/>
-                    <ColumnDefinition Width="160"/>
-                    <ColumnDefinition Width="8"/>
-                    <ColumnDefinition Width="110"/>
-                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-                <!-- Keyword search -->
-                <TextBox x:Name="txtSearch"
-                         Grid.Column="0"
-                         Height="32" VerticalContentAlignment="Center"
-                         FontSize="13" Padding="10,0"
-                         Text="Search by name or description..."
-                         Foreground="Gray"
-                         GotFocus="txtSearch_GotFocus"
-                         LostFocus="txtSearch_LostFocus"
-                         KeyDown="txtSearch_KeyDown"/>
+                <!-- Search Bar -->
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="110"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="txtSearch" Grid.Column="0"
+                             Height="28" VerticalContentAlignment="Center"
+                             FontSize="13" Padding="6,0"
+                             Text="Search by name or description..."
+                             Foreground="Gray"
+                             GotFocus="txtSearch_GotFocus"
+                             LostFocus="txtSearch_LostFocus"
+                             KeyDown="txtSearch_KeyDown"/>
+                    <ComboBox x:Name="cmbLocation" Grid.Column="2"
+                              Height="28" VerticalContentAlignment="Center" FontSize="12"
+                              SelectionChanged="Filter_Changed">
+                        <ComboBoxItem Content="All Locations" IsSelected="True"/>
+                        <ComboBoxItem Content="Local Only"/>
+                        <ComboBoxItem Content="Virtual / Online"/>
+                    </ComboBox>
+                    <Button x:Name="btnSearch" Grid.Column="4"
+                            Content="🔍  Search"
+                            Height="28"
+                            Style="{StaticResource BtnTeal}"
+                            FontWeight="Bold"
+                            Click="btnSearch_Click"/>
+                </Grid>
 
-                <!-- Location filter -->
-                <ComboBox x:Name="cmbLocation"
-                          Grid.Column="2"
-                          Height="32" VerticalContentAlignment="Center"
-                          FontSize="12"
-                          SelectionChanged="Filter_Changed">
-                    <ComboBoxItem Content="All Locations" IsSelected="True"/>
-                    <ComboBoxItem Content="Local Only"/>
-                    <ComboBoxItem Content="Virtual / Online"/>
-                </ComboBox>
-
-                <!-- Search button -->
-                <Button x:Name="btnSearch"
-                        Grid.Column="4"
-                        Content="🔍  Search"
-                        Height="32"
-                        Background="#4A90A4" Foreground="White"
-                        FontWeight="Bold" BorderThickness="0"
-                        Click="btnSearch_Click"/>
-            </Grid>
-        </Border>
-
-        <!-- ═══ RESULTS SUMMARY ═══════════════════════════════════════════════ -->
-        <Border Grid.Row="2" Background="#F8F9FA"
-                BorderBrush="#CCCCCC" BorderThickness="0,0,0,1"
-                Padding="15,5">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock x:Name="txtResultCount"
+                <!-- Results Count -->
+                <TextBlock x:Name="txtResultCount" Grid.Row="1"
                            Text="Loading featured services..."
-                           FontSize="12" Foreground="#555555"/>
-            </StackPanel>
-        </Border>
+                           FontSize="12" Foreground="#555555"
+                           Margin="0,0,0,8"/>
 
-        <!-- ═══ CONTENT — SERVICE CARDS ══════════════════════════════════════ -->
-        <Border Grid.Row="3" Margin="8,5,8,0">
-            <Grid>
-                <!-- Card list -->
-                <ScrollViewer x:Name="scrollResults"
-                              VerticalScrollBarVisibility="Auto"
-                              Visibility="Visible">
-                    <ItemsControl x:Name="icServices" Margin="5">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel Orientation="Horizontal"/>
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
+                <!-- Service Cards -->
+                <Grid Grid.Row="2">
+                    <ScrollViewer x:Name="scrollResults" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="icServices">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#DDDDDD" BorderThickness="1.5"
+                                            CornerRadius="5" Margin="0,0,10,10"
+                                            Padding="13" Background="White" Width="368"
+                                            MouseLeftButtonDown="ServiceCard_Click"
+                                            Cursor="Hand">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#F0F8FF"/>
+                                                        <Setter Property="BorderBrush" Value="#4A90A4"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
 
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border BorderBrush="#DDDDDD" BorderThickness="1.5"
-                                        CornerRadius="5" Margin="0,0,10,10"
-                                        Padding="13" Background="White"
-                                        Width="368"
-                                        MouseLeftButtonDown="ServiceCard_Click"
-                                        Cursor="Hand">
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Style.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Background" Value="#F0F8FF"/>
-                                                    <Setter Property="BorderBrush" Value="#4A90A4"/>
-                                                </Trigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-
-                                    <Grid>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="Auto"/>
-                                        </Grid.RowDefinitions>
-
-                                        <!-- Row 0: Name -->
-                                        <TextBlock Grid.Row="0"
-                                                   Text="{Binding ServiceName, Mode=OneWay}"
-                                                   FontSize="15" FontWeight="Bold"
-                                                   Foreground="#2C3E50"
-                                                   TextTrimming="CharacterEllipsis"
-                                                   Margin="0,0,0,4"/>
-
-                                        <!-- Row 1: Location -->
-                                        <TextBlock Grid.Row="1"
-                                                   Text="{Binding LocationSummary, Mode=OneWay}"
-                                                   FontSize="12" Foreground="#4A90A4"
-                                                   Margin="0,0,0,6"/>
-
-                                        <!-- Row 2: Description excerpt -->
-                                        <TextBlock Grid.Row="2"
-                                                   Text="{Binding DescriptionExcerpt, Mode=OneWay}"
-                                                   FontSize="11" Foreground="#555555"
-                                                   TextWrapping="Wrap"
-                                                   MaxHeight="40"
-                                                   TextTrimming="CharacterEllipsis"
-                                                   Margin="0,0,0,8"/>
-
-                                        <!-- Row 3: Availability + contact -->
-                                        <StackPanel Grid.Row="3"
-                                                    Orientation="Horizontal"
-                                                    Margin="0,0,0,8">
-                                            <TextBlock FontSize="11" Foreground="#666666"
-                                                       Margin="0,0,14,0">
-                                                <Run Text="🕐 "/>
-                                                <Run Text="{Binding GeneralAvailability, Mode=OneWay}"/>
-                                            </TextBlock>
-                                        </StackPanel>
-
-                                        <!-- Row 4: View Details link -->
-                                        <Grid Grid.Row="4">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition />
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-
-                                            <TextBlock Grid.Column="0"
-                                                       Text="{Binding RequirementsSummary, Mode=OneWay}"
-                                                       FontSize="11"
-                                                       Foreground="#888888"
-                                                       VerticalAlignment="Center"
-                                                       TextTrimming="CharacterEllipsis"/>
-
-                                            <Border Grid.Column="1"
-                                                    Background="#4A90A4"
-                                                    CornerRadius="3" Padding="10,4">
-                                                <TextBlock Text="View Details"
-                                                           Foreground="White"
-                                                           FontWeight="Bold"
-                                                           FontSize="11"/>
-                                            </Border>
+                                            <TextBlock Grid.Row="0"
+                                                       Text="{Binding ServiceName, Mode=OneWay}"
+                                                       FontSize="15" FontWeight="Bold"
+                                                       Foreground="#2C3E50"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Margin="0,0,0,4"/>
+                                            <TextBlock Grid.Row="1"
+                                                       Text="{Binding LocationSummary, Mode=OneWay}"
+                                                       FontSize="12" Foreground="#4A90A4"
+                                                       Margin="0,0,0,6"/>
+                                            <TextBlock Grid.Row="2"
+                                                       Text="{Binding DescriptionExcerpt, Mode=OneWay}"
+                                                       FontSize="11" Foreground="#555555"
+                                                       TextWrapping="Wrap" MaxHeight="40"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Margin="0,0,0,8"/>
+                                            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,8">
+                                                <TextBlock FontSize="11" Foreground="#666666" Margin="0,0,14,0">
+                                                    <Run Text="🕐 "/>
+                                                    <Run Text="{Binding GeneralAvailability, Mode=OneWay}"/>
+                                                </TextBlock>
+                                            </StackPanel>
+                                            <Grid Grid.Row="4">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0"
+                                                           Text="{Binding RequirementsSummary, Mode=OneWay}"
+                                                           FontSize="11" Foreground="#888888"
+                                                           VerticalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                <Border Grid.Column="1"
+                                                        Background="#4A90A4"
+                                                        CornerRadius="3" Padding="10,4">
+                                                    <TextBlock Text="View Details"
+                                                               Foreground="White"
+                                                               FontWeight="Bold" FontSize="11"/>
+                                                </Border>
+                                            </Grid>
                                         </Grid>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
 
-                <!-- No Results State -->
-                <Border x:Name="bdrNoResults"
-                        Background="#FFF3CD"
-                        BorderBrush="#FFEEBA" BorderThickness="1.5"
-                        CornerRadius="5" Padding="25"
-                        Margin="40" Visibility="Collapsed"
-                        VerticalAlignment="Center">
-                    <StackPanel HorizontalAlignment="Center">
-                        <TextBlock Text="🔍  No Services Found"
-                                   FontSize="18" FontWeight="Bold"
-                                   Foreground="#856404"
-                                   HorizontalAlignment="Center"
-                                   Margin="0,0,0,8"/>
-                        <TextBlock x:Name="txtNoResultsMessage"
-                                   Text="No featured services match your search."
-                                   FontSize="13" Foreground="#856404"
-                                   HorizontalAlignment="Center"
-                                   TextWrapping="Wrap" TextAlignment="Center"
-                                   Margin="0,0,0,16"/>
-                        <Button Content="Clear Search"
-                                Width="110" Height="32"
-                                Background="#856404" Foreground="White"
-                                FontWeight="Bold" BorderThickness="0"
-                                Click="btnClearSearch_Click"/>
-                    </StackPanel>
-                </Border>
+                    <!-- No Results -->
+                    <Border x:Name="bdrNoResults"
+                            Background="#FFF3CD" BorderBrush="#FFEEBA"
+                            BorderThickness="1.5" CornerRadius="5"
+                            Padding="25" Margin="40"
+                            Visibility="Collapsed" VerticalAlignment="Center">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="🔍  No Services Found"
+                                       FontSize="18" FontWeight="Bold"
+                                       Foreground="#856404"
+                                       HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="txtNoResultsMessage"
+                                       Text="No featured services match your search."
+                                       FontSize="13" Foreground="#856404"
+                                       HorizontalAlignment="Center"
+                                       TextWrapping="Wrap" TextAlignment="Center"
+                                       Margin="0,0,0,16"/>
+                            <Button Content="Clear Search" Width="110" Height="32"
+                                    Style="{StaticResource BtnWarning}"
+                                    FontWeight="Bold"
+                                    Click="btnClearSearch_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </Grid>
         </Border>
 
-        <!-- ═══ FOOTER / PAGINATION ══════════════════════════════════════════ -->
-        <Border Grid.Row="4" Background="#F5F5F5"
+        <!-- Footer -->
+        <Border Grid.Row="2"
                 BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
-                Padding="15,6">
-            <Grid>
-                <StackPanel Orientation="Horizontal"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center">
-                    <Button x:Name="btnPrevious"
-                            Content="Previous"
-                            Width="80" Height="26" Margin="5,0"
-                            Background="#E0E0E0" BorderThickness="1"
-                            IsEnabled="False"
-                            Click="btnPrevious_Click"/>
-                    <TextBlock x:Name="txtPageInfo"
-                               Text="Page 1 of 1"
-                               VerticalAlignment="Center"
-                               Margin="10,0" FontSize="12"/>
-                    <Button x:Name="btnNext"
-                            Content="Next"
-                            Width="80" Height="26" Margin="5,0"
-                            Background="#E0E0E0" BorderThickness="1"
-                            Click="btnNext_Click"/>
-                </StackPanel>
-            </Grid>
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                <Button x:Name="btnPrevious"
+                        Content="← Previous"
+                        Height="32" MinWidth="90" Margin="0,0,8,0"
+                        Style="{StaticResource BtnNeutral}"
+                        IsEnabled="False"
+                        Click="btnPrevious_Click"/>
+                <TextBlock x:Name="txtPageInfo"
+                           Text="Page 1 of 1"
+                           VerticalAlignment="Center"
+                           Margin="10,0" FontSize="12"/>
+                <Button x:Name="btnNext"
+                        Content="Next →"
+                        Height="32" MinWidth="90" Margin="8,0,0,0"
+                        Style="{StaticResource BtnNeutral}"
+                        Click="btnNext_Click"/>
+            </StackPanel>
         </Border>
     </Grid>
 </Page>

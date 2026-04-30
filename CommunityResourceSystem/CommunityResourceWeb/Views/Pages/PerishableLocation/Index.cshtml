@@ -1,203 +1,203 @@
 ﻿@*
     Creator: Hunter Jordan
-    Created: 2026-03-31
-    Summary: MVC Razor view for the Perishable Location list page.
-			 Displays all perishable storage locations 
-			 from the database in a row format
-    Last Updated By: Hunter Jordan
-    Last Updated: 2026-03-31
-    What Was Changed: Initial Creation
+    Created: 2026-04-01
+    Summary: MVC Razor view for the Perishable Location list page. Displays all
+             perishable storage locations with filters for storage type, full status,
+             and active status.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/26/2026
+    What Was Changed: Removed @section Styles — .filter-bar is already in site.css.
+                      Replaced raw <h1> with standard page-header and breadcrumb.
+                      Replaced <table class="table"> with data-table class. Replaced
+                      Html.ActionLink with asp-action anchor tags styled as btn-crs-outline
+                      / btn-outline-secondary. Fixed fw-smibold typo → fw-semibold on
+                      filter labels. Replaced hardcoded style= on Filter button with
+                      btn-crs-primary. Fixed RZ1031: replaced inline ternary in
+                      <option selected> with @if blocks. Added no-results pattern.
 *@
-
 @model IEnumerable<DataDomain.PerishableLocationVM>
 
 @{
-	ViewData["Title"] = "Perishable Storage Locations";
-	ViewData["ActivePage"] = "Perishable Storage Location";
+    ViewData["Title"] = "Perishable Storage Locations";
+    ViewData["ActivePage"] = "Perishable Storage Location";
 
-
-	string storageType = ViewBag.StorageType;
-	string expirationDateFilter = ViewBag.ExpirationDateFilter;
-	string fullFilter = ViewBag.FullFilter;
-	string statusFilter = ViewBag.StatusFilter;
+    string storageType = ViewBag.StorageType;
+    string fullFilter = ViewBag.FullFilter;
+    string statusFilter = ViewBag.StatusFilter;
 }
 
-@section Styles {
-	<style>
-		.filter-bar {
-			background: white;
-			border: 1px solid var(--crs-border);
-			border-radius: 8px;
-			padding: 14px 18px;
-			margin-bottom: 20px;
-		}
-	</style>
-}
-
-<h1>Perishable Storage Locations</h1>
-
-<p>
-	@if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
-	{
-		<a asp-action="Create">Create Perishable Storage Location</a>
-	}
-</p>
-
-@* Filter Bar *@
-<div class="filter-bar">
-	<form asp-controller="PerishableLocation" asp-action="Index" method="get">
-		<div class="row g-2 align-items-end">
-
-			@* Storage Type Drop Down *@
-			<div class="col-md-3">
-				<label class="form-label fw-smibold" style="font-size:12px;">Storage Types</label>
-				<select name="storageType" class="form-select form-select-sm">
-					<option value="">All Storage Types</option>
-					@if (ViewBag.StorageTypes != null)
-					{
-						@foreach (string type in ViewBag.StorageTypes)
-						{
-							<option value="@type" selected="@(storageType == type ? "Selected" : null)">@type</option>
-						}
-					}
-				</select>
-			</div>
-
-			@* Expiration Date Drop Down *@
-			<div class="col-md-2">
-				<label class="form-label fw-smibold" style="font-size:12px;">Expiration Date</label>
-				<select name="expirationDateFilter" class="form-select form-select-sm">
-					<option value="descending" selected="@(expirationDateFilter == "descending" ? "selected" : null)">Descending</option>
-					<option value="ascending" selected="@(expirationDateFilter == "ascending" ? "selected" : null)">Ascending</option>
-				</select>
-			</div>
-
-			@* Full Drop Down *@
-			<div class="col-md-2">
-				<label class="form-label fw-smibold" style="font-size:12px;">Full</label>
-				<select name="fullFilter" class="form-select form-select-sm">
-					<option value="" selected="@(fullFilter == "all" ? "selected" : null)">All</option>
-					<option value="full" selected="@(fullFilter == "full" ? "selected" : null)">Full</option>
-					<option value="empty" selected="@(fullFilter == "empty" ? "selected" : null)">Empty</option>
-				</select>
-			</div>
-
-			@* Active Drop Down *@
-			<div class="col-md-2">
-				<label class="form-label fw-smibold" style="font-size:12px;">Active</label>
-				<select name="statusFilter" class="form-select form-select-sm">
-					<option value="" selected="@(statusFilter == "all" ? "selected" : null)">All</option>
-					<option value="active" selected="@(statusFilter == "active" ? "selected" : null)">Available Only</option>
-					<option value="deactive" selected="@(statusFilter == "deactive" ? "selected" : null)">Inactive</option>
-				</select>
-			</div>
-
-			@* Filter and Clear Buttons *@
-			<div class="col-md-2 ms-auto d-flex gap-2">
-				<button type="submit" class="btn btn-sm w-100 fw-bold"
-						style="background:#E8941A; color:white; border:none;">
-					Filter
-				</button>
-				<a asp-controller="PerishableLocation" asp-action="Index"
-				   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
-			</div>
-		</div>
-	</form>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Perishable Storage Locations</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-snow me-2"></i>Perishable Storage Locations
+        </h1>
+        <p class="page-subtitle">View and manage perishable storage locations.</p>
+    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
+    {
+        <a asp-action="Create" class="btn btn-crs-primary">
+            <i class="bi bi-plus-lg me-1"></i>New Storage Location
+        </a>
+    }
 </div>
 
-@* Display number of storage locations *@
+<div class="filter-bar">
+    <form asp-controller="PerishableLocation" asp-action="Index" method="get">
+        <div class="row g-2 align-items-end">
+
+            <div class="col-md-3">
+                <label class="form-label fw-semibold" style="font-size:12px;">Storage Type</label>
+                <select name="storageType" class="form-select form-select-sm">
+                    <option value="">All Storage Types</option>
+                    @if (ViewBag.StorageTypes != null)
+                    {
+                        @foreach (string type in ViewBag.StorageTypes)
+                        {
+                            @if (storageType == type)
+                            {
+                                <option value="@type" selected="selected">@type</option>
+                            }
+                            else
+                            {
+                                <option value="@type">@type</option>
+                            }
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Full</label>
+                <select name="fullFilter" class="form-select form-select-sm">
+                    @if (fullFilter == "full")
+                    {
+                        <option value="">All</option>
+                        <option value="full" selected="selected">Full</option>
+                        <option value="empty">Empty</option>
+                    }
+                    else if (fullFilter == "empty")
+                    {
+                        <option value="">All</option>
+                        <option value="full">Full</option>
+                        <option value="empty" selected="selected">Empty</option>
+                    }
+                    else
+                    {
+                        <option value="" selected="selected">All</option>
+                        <option value="full">Full</option>
+                        <option value="empty">Empty</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label fw-semibold" style="font-size:12px;">Active</label>
+                <select name="statusFilter" class="form-select form-select-sm">
+                    @if (statusFilter == "active")
+                    {
+                        <option value="">All</option>
+                        <option value="active" selected="selected">Available Only</option>
+                        <option value="deactive">Inactive</option>
+                    }
+                    else if (statusFilter == "deactive")
+                    {
+                        <option value="">All</option>
+                        <option value="active">Available Only</option>
+                        <option value="deactive" selected="selected">Inactive</option>
+                    }
+                    else
+                    {
+                        <option value="" selected="selected">All</option>
+                        <option value="active">Available Only</option>
+                        <option value="deactive">Inactive</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-2 ms-auto d-flex gap-2">
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100">Filter</button>
+                <a asp-controller="PerishableLocation" asp-action="Index"
+                   class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+            </div>
+        </div>
+    </form>
+</div>
+
 <p style="font-size:13px; color:var(--crs-muted); margin-bottom:16px;">
-	Showing <strong>@Model.Count()</strong> storage locations
+    Showing <strong>@Model.Count()</strong> storage location@(Model.Count() == 1 ? "" : "s")
 </p>
 
 @if (Model.Any())
 {
-	<table class="table">
-		<thead>
-			<tr>
-				<th>Perishable Location ID</th>
-				<th>Storage Type</th>
-				<th>Stored Item</th>
-				<th>Expiration Date</th>
-				<th>Storage Available</th>
-				<th>Max Weight</th>
-				<th>Storage Size</th>
-				<th>Full</th>
-				<th>Active</th>
-
-				<th></th>
-			</tr>
-		</thead>
-		<tbody>
-			@* Query Results *@
-			@foreach (var item in Model)
-			{
-				<tr>
-					<td>
-						@Html.DisplayFor(modelItem => item.PerishableLocationID)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.PerishableLocationTypeID)
-					</td>
-					@if (!String.IsNullOrWhiteSpace(item.PerishableItemTypeID))
-					{
-						<td>
-							@Html.DisplayFor(modelItem => item.PerishableItemTypeID)
-						</td>
-					}
-					else
-					{
-						<td>
-							No Item Stored
-						</td>
-					}
-					@if (!String.IsNullOrWhiteSpace(item.ExpirationDate.ToString()))
-					{
-						<td>
-							@Html.DisplayFor(modelItem => item.ExpirationDate)
-						</td>
-					}
-					else
-					{
-						<td>
-							N/A
-						</td>
-					}
-
-					<td>
-						@Html.DisplayFor(modelItem => item.StorageAvailable)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.MaxWeight)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.StorageSize)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.IsFull)
-					</td>
-					<td>
-						@Html.DisplayFor(modelItem => item.Active)
-					</td>
-					@if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
-					{
-						<td>
-							@Html.ActionLink("Edit", "Edit", new { id = item.PerishableLocationID }) |
-							@Html.ActionLink("Details", "Details", new { id = item.PerishableLocationID })
-						</td>
-					}
-				</tr>
-			}
-		</tbody>
-	</table>
+    <div class="data-table">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Storage Type</th>
+                    <th>Stored Item</th>
+                    <th>Expiration Date</th>
+                    <th>Available</th>
+                    <th>Max Weight</th>
+                    <th>Size</th>
+                    <th>Full</th>
+                    <th>Active</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.PerishableLocationTypeID</td>
+                        <td>
+                            @(string.IsNullOrWhiteSpace(item.PerishableItemTypeID)
+                                                ? "No Item Stored" : item.PerishableItemTypeID)
+                                                                                           </td>
+                                                                                           <td>
+                            @(item.ExpirationDate == null || item.ExpirationDate == default(DateTime)
+                                                ? "N/A" : item.ExpirationDate.Value.ToString("MM/dd/yyyy"))
+                </td>
+                <td>@item.StorageAvailable</td>
+                <td>@item.MaxWeight</td>
+                <td>@item.StorageSize</td>
+                <td>
+                    <i class="bi bi-@(item.IsFull ? "check-circle-fill text-danger" : "circle text-muted")"></i>
+                </td>
+                <td>
+                    <i class="bi bi-@(item.Active ? "check-circle-fill text-success" : "x-circle-fill text-danger")"></i>
+                </td>
+                <td>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider"))
+                            {
+                                <div class="d-flex gap-1">
+                                    <a asp-action="Details" asp-route-id="@item.PerishableLocationID"
+                                       class="btn btn-sm btn-crs-outline">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.PerishableLocationID"
+                                       class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 }
 else
 {
-	@* No Results *@
-	<div style="text-align:center; padding:60px 20px; color:var(--crs-muted);">
-		<i class="bi bi-book" style="font-size:40px; color:#CBD5E0; display:block; margin-bottom:10px;"></i>
-		<p class="fw-semibold mb-1">No storage locations found.</p>
-		<p style="font-size:13px;">Try adjusting your filters or search terms.</p>
-	</div>
+    <div class="no-results">
+        <i class="bi bi-snow"></i>
+        <p class="fw-semibold mb-1">No storage locations found.</p>
+        <p style="font-size:13px;">Try adjusting your filters.</p>
+    </div>
 }
-

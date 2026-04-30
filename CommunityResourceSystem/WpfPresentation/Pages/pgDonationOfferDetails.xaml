@@ -1,11 +1,25 @@
 <!--
-    Creator:    Yahya Halim
-    Created:    04/15/2026
-    Summary:    Detailed view of a donation offer. Shows all item information,
-                availability status, donor details, and provides a request button.
-    Last Updated By:    Yahya Halim
-    Last Updated:       04/15/2026
-    What Was Changed:   Initial Creation - UC-ADO-01 WPF Donation Offer Details
+    Creator:          Yahya Halim
+    Created:          04/15/2026
+    Summary:          Detailed view of a donation offer. Shows all item information,
+                      availability status, donor details, and provides a request button.
+    Last Updated By:  Yahya Halim
+    Last Updated:     04/15/2026
+    What Was Changed: Initial Creation - UC-ADO-01 WPF Donation Offer Details
+    Last Updated By:  Edward McKeown
+    Last Updated:     04/27/2026
+    What Was Changed: Gold standard compliance — added MaxHeight="485" MaxWidth="850";
+                      corrected d:DesignHeight to 485, d:DesignWidth to 850;
+                      added Background="White" to Page; removed LinearGradientBrush
+                      HeaderGradient resource and replaced header Border background with
+                      flat #4A90A4; corrected header Padding to "15,10" and title
+                      FontSize to 20; replaced local PrimaryButton style on btnRequest
+                      with BtnPrimary StaticResource; replaced local SecondaryButton
+                      style on Back button with BtnNeutral StaticResource; removed local
+                      PrimaryButton and SecondaryButton style resources from Page.Resources;
+                      corrected FontWeight="SemiBold" to "Bold" in remaining local styles;
+                      added Mode=OneWay to all DataTemplate Bindings; corrected Grid
+                      RowDefinitions to standard 50/* layout.
 -->
 <Page x:Class="WpfPresentation.Pages.pgDonationOfferDetails"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -14,120 +28,56 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:WpfPresentation.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="650" d:DesignWidth="900"
-      Title="Donation Offer Details">
+      MaxHeight="485" MaxWidth="850"
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="Donation Offer Details" Background="White">
 
     <Page.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
-
-        <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Color="#4A90A4" Offset="0"/>
-            <GradientStop Color="#3A7A94" Offset="1"/>
-        </LinearGradientBrush>
-
-        <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Background" Value="#4A90A4"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="FontSize" Value="16"/>
-            <Setter Property="Padding" Value="25,12"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="10"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#3A7A94"/>
-                </Trigger>
-                <Trigger Property="IsEnabled" Value="False">
-                    <Setter Property="Background" Value="#BDC3C7"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
-        <Style x:Key="SecondaryButton" TargetType="Button">
-            <Setter Property="Background" Value="#F7F9FA"/>
-            <Setter Property="Foreground" Value="#5A6C7D"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="20,10"/>
-            <Setter Property="BorderBrush" Value="#D5D8DC"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" 
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#E4E7EB"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
     </Page.Resources>
 
-    <Grid Background="#F0F4F8">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" Background="{StaticResource HeaderGradient}" Padding="30,25">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0">
-                    <TextBlock x:Name="txtTitle" FontSize="24" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                        <TextBlock x:Name="txtDonor" FontSize="13" Foreground="#D5EEF5"/>
-                        <TextBlock Text=" | " FontSize="13" Foreground="#D5EEF5" Margin="8,0"/>
-                        <TextBlock x:Name="txtDate" FontSize="13" Foreground="#D5EEF5"/>
-                        <TextBlock Text=" | " FontSize="13" Foreground="#D5EEF5" Margin="8,0"/>
-                        <TextBlock x:Name="txtHandoff" FontSize="13" Foreground="#D5EEF5"/>
-                    </StackPanel>
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <DockPanel>
+                <TextBlock x:Name="txtTitle" FontSize="20" FontWeight="Bold" Foreground="White"
+                           VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="txtDonor" FontSize="12" Foreground="#D5EEF5" VerticalAlignment="Center"/>
+                    <TextBlock Text=" | " FontSize="12" Foreground="#D5EEF5" VerticalAlignment="Center" Margin="6,0"/>
+                    <TextBlock x:Name="txtDate" FontSize="12" Foreground="#D5EEF5" VerticalAlignment="Center"/>
+                    <TextBlock Text=" | " FontSize="12" Foreground="#D5EEF5" VerticalAlignment="Center" Margin="6,0"/>
+                    <TextBlock x:Name="txtHandoff" FontSize="12" Foreground="#D5EEF5" VerticalAlignment="Center"/>
+                    <Border Background="White" CornerRadius="20" Padding="12,4" Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtAvailability" FontSize="12" FontWeight="Bold"/>
+                    </Border>
                 </StackPanel>
-                <Border Grid.Column="1" Background="White" CornerRadius="20" Padding="15,8" VerticalAlignment="Top">
-                    <TextBlock x:Name="txtAvailability" FontSize="14" FontWeight="SemiBold"/>
-                </Border>
-            </Grid>
+            </DockPanel>
         </Border>
 
         <!-- Content -->
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <Grid Margin="25">
+            <Grid Margin="15">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="320"/>
+                    <ColumnDefinition Width="280"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- Left Column: Items and Details -->
-                <StackPanel Grid.Column="0" Margin="0,0,20,0">
-                    <TextBlock Text="📦 Items Included" FontSize="18" FontWeight="SemiBold" 
-                               Foreground="#2C3E50" Margin="0,0,0,15"/>
+                <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                    <TextBlock Text="Items Included" FontSize="16" FontWeight="Bold"
+                               Foreground="#2C3E50" Margin="0,0,0,12"/>
 
                     <ItemsControl x:Name="icItems">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Background="White" BorderBrush="#E0E6ED" BorderThickness="1" 
-                                        CornerRadius="10" Padding="20" Margin="0,0,0,12">
+                                <Border Background="White" BorderBrush="#E0E6ED" BorderThickness="1"
+                                        CornerRadius="8" Padding="15" Margin="0,0,0,10">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
@@ -135,21 +85,22 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0">
                                             <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="{Binding DisplayName}" FontSize="16" 
-                                                           FontWeight="SemiBold" Foreground="#2C3E50"/>
-                                                <Border Background="#FFF3CD" CornerRadius="5" Padding="5,2" 
-                                                        Margin="10,0,0,0" Visibility="{Binding Perishable, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                    <TextBlock Text="⏰ Perishable" FontSize="10" 
-                                                               Foreground="#856404" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding DisplayName, Mode=OneWay}" FontSize="14"
+                                                           FontWeight="Bold" Foreground="#2C3E50"/>
+                                                <Border Background="#FFF3CD" CornerRadius="5" Padding="5,2"
+                                                        Margin="8,0,0,0"
+                                                        Visibility="{Binding Perishable, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
+                                                    <TextBlock Text="Perishable" FontSize="10"
+                                                               Foreground="#856404" FontWeight="Bold"/>
                                                 </Border>
                                             </StackPanel>
-                                            <TextBlock Text="{Binding ItemType, StringFormat='Type: {0}'}" 
-                                                       FontSize="12" Foreground="#7F8C8D" Margin="0,5,0,0"/>
+                                            <TextBlock Text="{Binding ItemType, StringFormat='Type: {0}', Mode=OneWay}"
+                                                       FontSize="12" Foreground="#7F8C8D" Margin="0,4,0,0"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" HorizontalAlignment="Right">
-                                            <TextBlock Text="{Binding ItemQuantity}" FontSize="24" 
+                                            <TextBlock Text="{Binding ItemQuantity, Mode=OneWay}" FontSize="22"
                                                        FontWeight="Bold" Foreground="#4A90A4" HorizontalAlignment="Right"/>
-                                            <TextBlock Text="available" FontSize="11" 
+                                            <TextBlock Text="available" FontSize="11"
                                                        Foreground="#7F8C8D" HorizontalAlignment="Right"/>
                                         </StackPanel>
                                     </Grid>
@@ -159,65 +110,67 @@
                     </ItemsControl>
 
                     <!-- Notes Section -->
-                    <Border x:Name="borderNotes" Background="#F8F9FA" CornerRadius="10" Padding="20" Margin="0,20,0,0">
+                    <Border x:Name="borderNotes" Background="#F8F9FA" CornerRadius="8" Padding="15" Margin="0,12,0,0">
                         <StackPanel>
-                            <TextBlock Text="📝 Additional Notes" FontSize="14" FontWeight="SemiBold" 
-                                       Foreground="#2C3E50" Margin="0,0,0,10"/>
-                            <TextBlock x:Name="txtNotes" FontSize="13" Foreground="#5A6C7D" TextWrapping="Wrap"/>
+                            <TextBlock Text="Additional Notes" FontSize="13" FontWeight="Bold"
+                                       Foreground="#2C3E50" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="txtNotes" FontSize="12" Foreground="#5A6C7D" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
 
                     <!-- Donor Info -->
-                    <TextBlock Text="👤 About the Donor" FontSize="18" FontWeight="SemiBold" 
-                               Foreground="#2C3E50" Margin="0,30,0,15"/>
-                    <Border Background="White" BorderBrush="#E0E6ED" BorderThickness="1" CornerRadius="10" Padding="20">
+                    <TextBlock Text="About the Donor" FontSize="16" FontWeight="Bold"
+                               Foreground="#2C3E50" Margin="0,20,0,12"/>
+                    <Border Background="White" BorderBrush="#E0E6ED" BorderThickness="1" CornerRadius="8" Padding="15">
                         <StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                                <Border Background="#D5EEF5" Width="50" Height="50" CornerRadius="25">
-                                    <TextBlock Text="👤" FontSize="24" HorizontalAlignment="Center" 
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Border Background="#D5EEF5" Width="44" Height="44" CornerRadius="22">
+                                    <TextBlock Text="👤" FontSize="20" HorizontalAlignment="Center"
                                                VerticalAlignment="Center"/>
                                 </Border>
-                                <StackPanel Margin="15,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock x:Name="txtDonorName" FontSize="16" FontWeight="SemiBold" 
+                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="txtDonorName" FontSize="14" FontWeight="Bold"
                                                Foreground="#2C3E50"/>
                                     <TextBlock x:Name="txtDonorEmail" FontSize="12" Foreground="#7F8C8D"/>
                                 </StackPanel>
                             </StackPanel>
-                            <TextBlock Text="This donor has generously contributed items to help those in need. "
-                                       FontSize="13" Foreground="#5A6C7D" TextWrapping="Wrap"/>
+                            <TextBlock Text="This donor has generously contributed items to help those in need."
+                                       FontSize="12" Foreground="#5A6C7D" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
 
                 <!-- Right Column: Action Card -->
-                <Border Grid.Column="1" Background="White" BorderBrush="#E0E6ED" BorderThickness="1" 
-                        CornerRadius="12" Padding="25" VerticalAlignment="Top">
+                <Border Grid.Column="1" Background="White" BorderBrush="#E0E6ED" BorderThickness="1"
+                        CornerRadius="10" Padding="20" VerticalAlignment="Top">
                     <StackPanel>
                         <!-- Price Display -->
-                        <StackPanel HorizontalAlignment="Center" Margin="0,0,0,20">
-                            <TextBlock Text="FREE" FontSize="48" FontWeight="Bold" Foreground="#28A745" 
+                        <StackPanel HorizontalAlignment="Center" Margin="0,0,0,15">
+                            <TextBlock Text="FREE" FontSize="40" FontWeight="Bold" Foreground="#28A745"
                                        HorizontalAlignment="Center"/>
-                            <TextBlock Text="No cost - Community Support" FontSize="12" 
+                            <TextBlock Text="No cost - Community Support" FontSize="11"
                                        Foreground="#7F8C8D" HorizontalAlignment="Center"/>
                         </StackPanel>
 
-                        <Separator Margin="0,0,0,20"/>
-
-                        <!-- Request Button -->
-                        <Button x:Name="btnRequest" Content="🛒 Request This Offer" Style="{StaticResource PrimaryButton}" 
-                                Click="btnRequest_Click" Margin="0,0,0,10"/>
-                        
-                        <TextBlock x:Name="txtRequestStatus" FontSize="11" Foreground="#7F8C8D" 
-                                   TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,15"/>
-
                         <Separator Margin="0,0,0,15"/>
 
+                        <!-- Request Button -->
+                        <Button x:Name="btnRequest" Content="Request This Offer" Height="32"
+                                Style="{StaticResource BtnPrimary}"
+                                Click="btnRequest_Click" Margin="0,0,0,8"/>
+
+                        <TextBlock x:Name="txtRequestStatus" FontSize="11" Foreground="#7F8C8D"
+                                   TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                        <Separator Margin="0,0,0,12"/>
+
                         <!-- Back Button -->
-                        <Button Content="← Back to Offers" Style="{StaticResource SecondaryButton}" 
+                        <Button Content="Back to Offers" Height="32"
+                                Style="{StaticResource BtnNeutral}"
                                 Click="btnBack_Click"/>
 
                         <!-- Stats -->
-                        <Border Background="#F8F9FA" CornerRadius="8" Padding="15" Margin="0,20,0,0">
+                        <Border Background="#F8F9FA" CornerRadius="6" Padding="12" Margin="0,15,0,0">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
@@ -225,21 +178,21 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" HorizontalAlignment="Center">
-                                    <TextBlock x:Name="statItemTypes" FontSize="20" FontWeight="Bold" 
+                                    <TextBlock x:Name="statItemTypes" FontSize="18" FontWeight="Bold"
                                                Foreground="#2C3E50" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="Item Types" FontSize="11" Foreground="#7F8C8D" 
+                                    <TextBlock Text="Item Types" FontSize="10" Foreground="#7F8C8D"
                                                HorizontalAlignment="Center"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" HorizontalAlignment="Center">
-                                    <TextBlock x:Name="statTotalItems" FontSize="20" FontWeight="Bold" 
+                                    <TextBlock x:Name="statTotalItems" FontSize="18" FontWeight="Bold"
                                                Foreground="#2C3E50" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="Total Items" FontSize="11" Foreground="#7F8C8D" 
+                                    <TextBlock Text="Total Items" FontSize="10" Foreground="#7F8C8D"
                                                HorizontalAlignment="Center"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" HorizontalAlignment="Center">
-                                    <TextBlock x:Name="statRemaining" FontSize="20" FontWeight="Bold" 
+                                    <TextBlock x:Name="statRemaining" FontSize="18" FontWeight="Bold"
                                                Foreground="#28A745" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="Remaining" FontSize="11" Foreground="#7F8C8D" 
+                                    <TextBlock Text="Remaining" FontSize="10" Foreground="#7F8C8D"
                                                HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Grid>

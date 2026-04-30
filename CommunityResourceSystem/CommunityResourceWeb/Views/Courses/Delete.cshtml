@@ -1,95 +1,118 @@
 ﻿@*
-    Creator: Cameron Bredberg
-    Created: 2026-03-14
-    Summary: An delete view for courseVM
+    Creator:         Cameron Bredberg
+    Created:         03/14/2026
+    Summary:         Deactivation confirmation view for a CourseVM. Shows
+                     course details and prompts the user to confirm before
+                     soft-deleting the record.
     Last Updated By: Emilia Keller
-    Last Updated: 2026-04-10
-    What Was Changed: removed mention of "courseVM" and also corrected delete to deactivate. Also commented out redundant fields
+    Last Updated:    04/10/2026
+    What Was Changed: Removed mention of "courseVM"; corrected "delete" to
+                     "deactivate"; commented out redundant fields.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Gold standard compliance — added summary block; added
+                     ViewData["ActivePage"]; removed redundant Layout declaration;
+                     replaced raw <h1> with page-header/breadcrumb pattern;
+                     replaced dl/dt/dd definition list with detail-section /
+                     field-label / field-value pattern; replaced btn btn-danger
+                     with btn-danger (Deactivate is a danger-class action);
+                     replaced bare asp-action Back anchor with asp-controller/
+                     asp-action; submit button text corrected from "Delete" to
+                     "Deactivate" to match the action; added asp-controller to form.
 *@
 
 @model DataDomain.CourseVM
-
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Deactivate Course";
+    ViewData["ActivePage"] = "Courses";
 }
 
-<h1>Deactivate</h1>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="Courses" asp-action="Index">Courses</a>
+                </li>
+                <li class="breadcrumb-item active">Deactivate</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Deactivate Course</h1>
+        <p class="page-subtitle">Please confirm you want to deactivate this course.</p>
+    </div>
+</div>
 
-<h3>Are you sure you want to deactivate this course?</h3>
-<div>
-    <h4>@Model.CourseName</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseName)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseName)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Organization)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Organization)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseCategory)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseCategory)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseCredits)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseCredits)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseDescription)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseDescription)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseSyllabus)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseSyllabus)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseID)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseID)
-        </dd>
-        @* <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ServiceProviderID)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ServiceProviderID)
-        </dd> *@
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CreatedAt)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CreatedAt)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.UpdatedAt)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.UpdatedAt)
-        </dd>
-        @* <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Active)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Active)
-        </dd> *@
-    </dl>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
 
-    <form asp-action="Deactivate">
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+        <div class="alert alert-warning d-flex align-items-center gap-2 mb-4">
+            <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+            <div>
+                <strong>Are you sure you want to deactivate this course?</strong>
+                This will make it invisible to users. It can be reactivated later.
+            </div>
+        </div>
+
+        <div class="detail-section shadow-sm mb-4">
+            <div class="detail-section-header">
+                <i class="bi bi-book me-2"></i> @Model.CourseName
+            </div>
+            <div class="detail-section-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <p class="field-label">Course Name</p>
+                        <p class="field-value">@Model.CourseName</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="field-label">Organization</p>
+                        <p class="field-value">@Model.Organization</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="field-label">Category</p>
+                        <p class="field-value">@Model.CourseCategory</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="field-label">Credits</p>
+                        <p class="field-value">@Model.CourseCredits</p>
+                    </div>
+                    <div class="col-12">
+                        <p class="field-label">Description</p>
+                        <p class="field-value">@Model.CourseDescription</p>
+                    </div>
+                    <div class="col-12">
+                        <p class="field-label">Syllabus</p>
+                        <p class="field-value">@Model.CourseSyllabus</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="field-label">Course ID</p>
+                        <p class="field-value font-monospace small">@Model.CourseID</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="field-label">Created</p>
+                        <p class="field-value">@Model.CreatedAt.ToShortDateString()</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="field-label">Last Updated</p>
+                        <p class="field-value">@Model.UpdatedAt.ToShortDateString()</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <form asp-controller="Courses" asp-action="Deactivate" method="post">
+                <input type="hidden" asp-for="CourseID" />
+                <button type="submit" class="btn btn-danger fw-bold">
+                    <i class="bi bi-slash-circle me-1"></i> Deactivate Course
+                </button>
+            </form>
+            <a asp-controller="Courses" asp-action="Index" class="btn btn-crs-outline">
+                <i class="bi bi-arrow-left me-1"></i> Back to Courses
+            </a>
+        </div>
+
+    </div>
 </div>

@@ -69,7 +69,7 @@ namespace CommunityResourceWeb.Controllers
 
                 vm.MySubscriptions = _subscriptionManager
                     .GetSubscriptionsByUser(userID)
-                    .Select(s => s.GroupName)
+                    .Select(s => s.GroupsName)
                     .ToList();
 
                 var subscribedSet = vm.MySubscriptions.ToHashSet();
@@ -105,9 +105,9 @@ namespace CommunityResourceWeb.Controllers
         /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Subscribe(string Addressees)
+        public IActionResult Subscribe(string GroupsName)
         {
-            if (string.IsNullOrWhiteSpace(Addressees))
+            if (string.IsNullOrWhiteSpace(GroupsName))
             {
                 TempData["ErrorMessage"] = "Please select a group to subscribe to.";
                 return RedirectToAction(nameof(Index));
@@ -117,13 +117,13 @@ namespace CommunityResourceWeb.Controllers
             {
                 var userID = User.FindFirstValue(ClaimTypes.NameIdentifier)
                              ?? string.Empty;
-                _subscriptionManager.Subscribe(userID, Addressees);
+                _subscriptionManager.Subscribe(userID, GroupsName);
                 TempData["SuccessMessage"] =
-                    $"You are now subscribed to \"{Addressees}\".";
+                    $"You are now subscribed to \"{GroupsName}\".";
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error subscribing to {Group}", Addressees);
+                _logger.LogError(ex, "Error subscribing to {Group}", GroupsName);
                 TempData["ErrorMessage"] =
                     $"Failed to subscribe: {ex.Message}";
             }
@@ -147,9 +147,9 @@ namespace CommunityResourceWeb.Controllers
         /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Unsubscribe(string Addressees)
+        public IActionResult Unsubscribe(string GroupsName)
         {
-            if (string.IsNullOrWhiteSpace(Addressees))
+            if (string.IsNullOrWhiteSpace(GroupsName))
             {
                 TempData["ErrorMessage"] = "Please select a subscription to remove.";
                 return RedirectToAction(nameof(Index));
@@ -159,13 +159,13 @@ namespace CommunityResourceWeb.Controllers
             {
                 var userID = User.FindFirstValue(ClaimTypes.NameIdentifier)
                              ?? string.Empty;
-                _subscriptionManager.Unsubscribe(userID, Addressees);
+                _subscriptionManager.Unsubscribe(userID, GroupsName);
                 TempData["SuccessMessage"] =
-                    $"You have unsubscribed from \"{Addressees}\".";
+                    $"You have unsubscribed from \"{GroupsName}\".";
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error unsubscribing from {Group}", Addressees);
+                _logger.LogError(ex, "Error unsubscribing from {Group}", GroupsName);
                 TempData["ErrorMessage"] =
                     $"Failed to unsubscribe: {ex.Message}";
             }

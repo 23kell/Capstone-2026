@@ -31,7 +31,7 @@ namespace DataAccessFakes
                 {
                     SubscriptionID = 1,
                     UserID         = "11111111-1111-1111-1111-111111111111",
-                    GroupName      = "Iowa City Group 1",
+                    GroupsName      = "Iowa City Group 1",
                     SubscribedAt   = new DateTime(2026, 1, 1),
                     Active         = true
                 },
@@ -39,7 +39,7 @@ namespace DataAccessFakes
                 {
                     SubscriptionID = 2,
                     UserID         = "11111111-1111-1111-1111-111111111111",
-                    GroupName      = "All Students",
+                    GroupsName      = "All Students",
                     SubscribedAt   = new DateTime(2026, 1, 1),
                     Active         = true
                 },
@@ -47,7 +47,7 @@ namespace DataAccessFakes
                 {
                     SubscriptionID = 3,
                     UserID         = "22222222-2222-2222-2222-222222222222",
-                    GroupName      = "Kirkwood Campus",
+                    GroupsName      = "Kirkwood Campus",
                     SubscribedAt   = new DateTime(2026, 2, 1),
                     Active         = true
                 }
@@ -71,10 +71,10 @@ namespace DataAccessFakes
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        public int InsertSubscription(string userID, string GroupName)
+        public int InsertSubscription(string userID, string GroupsName)
         {
             var existing = _subscriptions.FirstOrDefault(
-                s => s.UserID == userID && s.GroupName == GroupName);
+                s => s.UserID == userID && s.GroupsName == GroupsName);
 
             if (existing != null)
             {
@@ -86,7 +86,7 @@ namespace DataAccessFakes
             {
                 SubscriptionID = _nextID++,
                 UserID = userID,
-                GroupName = GroupName,
+                GroupsName = GroupsName,
                 SubscribedAt = DateTime.Now,
                 Active = true
             });
@@ -101,10 +101,10 @@ namespace DataAccessFakes
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        public int DeactivateSubscription(string userID, string GroupName)
+        public int DeactivateSubscription(string userID, string GroupsName)
         {
             var sub = _subscriptions.FirstOrDefault(
-                s => s.UserID == userID && s.GroupName == GroupName && s.Active);
+                s => s.UserID == userID && s.GroupsName == GroupsName && s.Active);
 
             if (sub == null) return 0;
 
@@ -124,7 +124,7 @@ namespace DataAccessFakes
         {
             return _subscriptions
                 .Where(s => s.UserID == userID && s.Active)
-                .OrderBy(s => s.GroupName)
+                .OrderBy(s => s.GroupsName)
                 .ToList();
         }
 

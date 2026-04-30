@@ -70,7 +70,7 @@ namespace WpfPresentation.Pages
                         Quantity = requestLine.Quantity,
                         Perishable = requestLine.Perishable == true ? "Yes" : "No",
                         Status = requestLine.StatusID,
-                        StatusColor = 
+                        StatusColor =
                             requestLine.StatusID == "Approved" || requestLine.StatusID == "Completed" ?
                                 ServiceProviderUIHelper.GetStatusBadgeColor(true) :
                                 ServiceProviderUIHelper.GetStatusBadgeColor(false),
@@ -88,19 +88,6 @@ namespace WpfPresentation.Pages
                     this.NavigationService.GoBack();
                 }
             }
-        }
-
-        /// <summary>
-        /// Creator: Cooper Wilson
-        /// Created: 03/05/2026
-        /// Summary: Event handler for when a user wants to go back to viewing their donation requests
-        /// Last Updated By: Cooper Wilson
-        /// Last Updated: 03/05/2026
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        private void txtBackLink_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            this.NavigationService.GoBack();
         }
 
         /// <summary>
@@ -165,9 +152,30 @@ namespace WpfPresentation.Pages
             }
         }
 
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/05/2026
+        /// Summary: Event handler for when a user wants to Edit their donation requests
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
         private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new EditDonationRequest(_currentDonationRequest));
+        }
+
+        /// <summary>
+        /// Creator: Cooper Wilson
+        /// Created: 03/05/2026
+        /// Summary: Event handler for when a user wants to go back to viewing their donation requests
+        /// Last Updated By: Cooper Wilson
+        /// Last Updated: 03/05/2026
+        /// What Was Changed: Initial Creation
+        /// </summary>
+        private void btnGoBack_Click(object sender, RoutedEventArgs e)
+        {
+            this.NavigationService.GoBack();
         }
     }
 }

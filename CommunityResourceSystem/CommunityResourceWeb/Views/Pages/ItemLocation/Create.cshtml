@@ -1,75 +1,97 @@
 ﻿@*
     Creator: Hunter Jordan
     Created: 2026-04-01
-    Summary: MVC Razor view for the Item Location create page.
-			 User inputs content into the form and then the system will
-             try to save the new storage location into the database.
-    Last Updated By: Hunter Jordan
-    Last Updated: 2026-04-01
-    What Was Changed: Initial Creation
+    Summary: MVC Razor view for the Item Location create page. User selects a
+             storage type and enters max weight and storage size to create a
+             new storage location.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/26/2026
+    What Was Changed: Full rewrite from scaffold output. Replaced raw <h1>Create</h1>
+                      and Bootstrap 4 col-md-4 / form-group layout with standard
+                      page-header, breadcrumb, and detail-section card form using
+                      Bootstrap 5 mb-3 spacing. Added ViewData["ActivePage"].
 *@
-
 @using DataDomain
 @model DataDomain.ItemLocation
 
 @{
-	ViewData["Title"] = "Create a Storage Location";
-	ViewData["ActivePage"] = "Item Storage Location";
+    ViewData["Title"] = "New Storage Location";
+    ViewData["ActivePage"] = "Item Storage Location";
 
-	IEnumerable<ItemLocationType> storageTypes = ViewBag.StorageTypes;
+    IEnumerable<ItemLocationType> storageTypes = ViewBag.StorageTypes;
 }
 
-<h1>Create</h1>
-
-<h4>Item Location</h4>
-<hr />
-<div class="row">
-	<div class="col-md-4">
-		<form asp-action="Create">
-			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
-			<div class="form-group">
-				<label asp-for="ItemLocationTypeID" class="control-label">Storage Type</label>
-				<select asp-for="ItemLocationTypeID" class="form-control">
-					<option value="">Select a Storage Type</option>
-					@if (storageTypes.Any())
-					{
-						foreach (ItemLocationType type in storageTypes)
-						{
-							<option value="@type.ItemLocationTypeID">@type.ItemLocationTypeID</option>
-						}
-					}
-				</select>
-				<span asp-validation-for="ItemLocationTypeID" class="text-danger"></span>
-			</div>
-			<div class="form-group">
-				<label asp-for="MaxWeight" class="control-label">
-					Max Weight
-					<span style="color:var(--crs-muted); font-size:12px;">(Pounds)</span>
-				</label>
-				<input asp-for="MaxWeight" type="number" class="form-control" />
-				<span asp-validation-for="MaxWeight" class="text-danger"></span>
-			</div>
-			<div class="form-group">
-				<label asp-for="StorageSize" class="control-label">
-					Storage Size
-					<span style="color:var(--crs-muted); font-size:12px;">(Volume)</span>
-				</label>
-				<input asp-for="StorageSize" type="number" class="form-control" />
-				<span asp-validation-for="StorageSize" class="text-danger"></span>
-			</div>
-			<div class="form-group">
-				<input type="submit" value="Create" class="btn btn-primary" />
-			</div>
-		</form>
-	</div>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Item Storage Locations</a></li>
+                <li class="breadcrumb-item active">New Storage Location</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-plus-circle me-2"></i>New Item Storage Location
+        </h1>
+    </div>
 </div>
 
-<div>
-	<a asp-action="Index">Back to List</a>
+<div class="col-lg-6">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2 mb-3"
+             style="display:@(ViewData.ModelState.ErrorCount > 0 ? "block" : "none")"></div>
+
+        <div class="detail-section">
+            <div class="detail-section-header">
+                <i class="bi bi-box-seam"></i> Storage Location Details
+            </div>
+            <div class="detail-section-body">
+
+                <div class="mb-3">
+                    <label asp-for="ItemLocationTypeID" class="form-label fw-semibold">Storage Type</label>
+                    <select asp-for="ItemLocationTypeID" class="form-select">
+                        <option value="">Select a Storage Type</option>
+                        @if (storageTypes != null && storageTypes.Any())
+                        {
+                            @foreach (ItemLocationType type in storageTypes)
+                            {
+                                <option value="@type.ItemLocationTypeID">@type.ItemLocationTypeID</option>
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="ItemLocationTypeID" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MaxWeight" class="form-label fw-semibold">
+                        Max Weight <span style="color:var(--crs-muted); font-size:12px;">(Pounds)</span>
+                    </label>
+                    <input asp-for="MaxWeight" type="number" class="form-control" />
+                    <span asp-validation-for="MaxWeight" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="StorageSize" class="form-label fw-semibold">
+                        Storage Size <span style="color:var(--crs-muted); font-size:12px;">(Volume)</span>
+                    </label>
+                    <input asp-for="StorageSize" type="number" class="form-control" />
+                    <span asp-validation-for="StorageSize" class="text-danger small"></span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-crs-primary fw-bold">
+                <i class="bi bi-save me-1"></i>Create
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
 </div>
 
 @section Scripts {
-	@{
-		await Html.RenderPartialAsync("_ValidationScriptsPartial");
-	}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

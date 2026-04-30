@@ -11,56 +11,69 @@ namespace WpfPresentation.Pages
     /// Creator: Hunter Jordan
     /// Created: 2026-02-16
     /// Summary: Code for View list of AppointmentServices page
-    /// Last Updated By: Edward McKeown
-    /// Last Updated: 04/27/2026
-    /// What Was Changed: Added optional UserVM currentUser parameter to both constructors;
-    ///                   stored as _currentUser field; passed through to
-    ///                   DetailedAppointmentService in btnDetail_Click so the booking
-    ///                   flow has the logged-in user available for CreateAppointmentPage.
+    /// Last Updated By: Hunter Jordan
+    /// Last Updated: 2026-02-16
+    /// What Was Changed: Initial Creation
     /// </summary>
     public partial class ViewAppointmentServices : Page
     {
         PaginatedResult<AppointmentServiceVM> _appointmentServiceVMs;
         IAppointmentServiceManager _appointmentServiceManager;
         ServiceProvider _accessToken;
-        private UserVM? _currentUser;
         private int _currentPage;
+        private readonly UserVM? _currentUser;
 
         private const int PageSize = 10;
 
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-16
-        /// Summary: Constructor to initialize the AppointmentServiceManager and save the
-        ///          ServiceProvider. Accepts an optional UserVM for passing through to the
-        ///          booking flow via DetailedAppointmentService.
-        /// Last Updated By: Edward McKeown
-        /// Last Updated: 04/27/2026
-        /// What Was Changed: Added optional UserVM currentUser parameter; stored as _currentUser.
+        /// Summary: Constructor to initialize the 
+        /// AppointmentServiceManager, and save the ServiceProvider
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-02-16
+        /// What Was Changed: Initial Creation
         /// </summary>
-        public ViewAppointmentServices(ServiceProvider accessToken, UserVM? currentUser = null)
+        public ViewAppointmentServices(ServiceProvider accessToken)
         {
             InitializeComponent();
             _appointmentServiceManager = new AppointmentServiceManager();
             _currentPage = 1;
             _accessToken = accessToken;
-            _currentUser = currentUser;
         }
 
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-16
-        /// Summary: Constructor to initialize the AppointmentServiceManager passed in and save
-        ///          the ServiceProvider. Accepts an optional UserVM for passing through to the
-        ///          booking flow via DetailedAppointmentService.
-        /// Last Updated By: Edward McKeown
-        /// Last Updated: 04/27/2026
-        /// What Was Changed: Added optional UserVM currentUser parameter; stored as _currentUser.
+        /// Summary: Constructor to initialize the 
+        /// AppointmentServiceManager, and save the ServiceProvider passed in
+        /// Last Updated By: Hunter Jordan
+        /// Last Updated: 2026-02-16
+        /// What Was Changed: Initial Creation
         /// </summary>
-        public ViewAppointmentServices(ServiceProvider accessToken, IAppointmentServiceManager appointmentServiceManager, UserVM? currentUser = null)
+        public ViewAppointmentServices(ServiceProvider accessToken, IAppointmentServiceManager appointmentServiceManager)
         {
             InitializeComponent();
             _appointmentServiceManager = appointmentServiceManager;
+            _currentPage = 1;
+            _accessToken = accessToken;
+        }
+
+        /// <summary>
+        /// Creator: Edward McKeown
+        /// Created: 04/27/2026
+        /// Summary: Constructor that accepts a ServiceProvider and an optional UserVM.
+        ///          Used when navigating from ServiceProviderDetailPage so the logged-in
+        ///          user context is preserved through to DetailedAppointmentService
+        ///          and ultimately CreateAppointmentPage.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        public ViewAppointmentServices(ServiceProvider accessToken, UserVM? currentUser)
+        {
+            InitializeComponent();
+            _appointmentServiceManager = new AppointmentServiceManager();
             _currentPage = 1;
             _accessToken = accessToken;
             _currentUser = currentUser;
@@ -81,20 +94,6 @@ namespace WpfPresentation.Pages
             cmbStatus.SelectedIndex = 0;
 
             FillDataTemplate();
-        }
-
-        /// <summary>
-        /// Creator: Hunter Jordan
-        /// Created: 2026-02-16
-        /// Summary: Resets the selected filters
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated: 2026-02-16
-        /// What Was Changed: Initial Creation
-        /// </summary>
-        private void txtClearFilter_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            cmbServiceType.SelectedIndex = 0;
-            cmbStatus.SelectedIndex = 0;
         }
 
         /// <summary>
@@ -213,13 +212,12 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Hunter Jordan
         /// Created: 2026-02-16
-        /// Summary: Loads the Detailed View for the Appointment Service attached to the button.
-        ///          Passes _currentUser through to DetailedAppointmentService so the Book
-        ///          Appointment button can navigate to CreateAppointmentPage with the logged-in
-        ///          user already available.
+        /// Summary: Loads the Detailed View for the 
+        ///          Appointment Service attached to the button
         /// Last Updated By: Edward McKeown
         /// Last Updated: 04/27/2026
-        /// What Was Changed: Added _currentUser as third argument to DetailedAppointmentService.
+        /// What Was Changed: Passed _currentUser through to DetailedAppointmentService
+        ///                   constructor so user context flows to CreateAppointmentPage.
         /// </summary>
         private void btnDetail_Click(object sender, RoutedEventArgs e)
         {
@@ -426,6 +424,20 @@ namespace WpfPresentation.Pages
             {
                 btnNextPage.IsEnabled = false;
             }
+        }
+
+        /// <summary>
+        /// Creator: Hunter Jordan
+        /// Created: 2026-02-16
+        /// Summary: Resets the selected filters
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 04/26/2026
+        /// What Was Changed: Changed the style from a textblock to a Button.
+        /// </summary>
+        private void btnClearFilters_Click(object sender, RoutedEventArgs e)
+        {
+            cmbServiceType.SelectedIndex = 0;
+            cmbStatus.SelectedIndex = 0;
         }
     }
 }

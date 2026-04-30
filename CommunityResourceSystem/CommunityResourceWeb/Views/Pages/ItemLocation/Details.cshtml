@@ -1,54 +1,109 @@
-﻿@model DataDomain.ItemLocation
+﻿@*
+    Creator:         Hunter Jordan
+    Created:         2026-04-01
+    Summary:         MVC Razor view for the Item Location detail page. Displays
+                     all fields for a single item storage location including
+                     location ID, storage type, full status, max weight, storage
+                     size, and active status.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Full rewrite from scaffold output. Added summary block.
+                      Replaced raw <h1>Details</h1> and <dl class="row"> scaffold
+                      with standard page-header, breadcrumb, and detail-section
+                      card using field-label / field-value classes. Replaced plain
+                      Back to List anchor with breadcrumb navigation and a
+                      btn-outline-secondary back button. Added ViewData["Title"]
+                      and ViewData["ActivePage"].
+*@
+
+@model DataDomain.ItemLocation
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Item Storage Location Details";
     ViewData["ActivePage"] = "Item Storage Location";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>Item Location</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            Item Location ID
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ItemLocationID)
-        </dd>
-        <dt class = "col-sm-2">
-            Item Location Type ID
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ItemLocationTypeID)
-        </dd>
-        <dt class = "col-sm-2">
-            Is Full
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IsFull)
-        </dd>
-        <dt class = "col-sm-2">
-            Max Weight
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MaxWeight)
-        </dd>
-        <dt class = "col-sm-2">
-            Storage Size
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.StorageSize)
-        </dd>
-        <dt class = "col-sm-2">
-            Active
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Active)
-        </dd>
-    </dl>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="ItemLocation" asp-action="Index">Item Storage Locations</a>
+                </li>
+                <li class="breadcrumb-item active">Details</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-box-seam me-2"></i>Item Storage Location Details
+        </h1>
+    </div>
+    <a asp-controller="ItemLocation" asp-action="Edit"
+       asp-route-id="@Model.ItemLocationID"
+       class="btn btn-crs-outline btn-sm">
+        <i class="bi bi-pencil me-1"></i>Edit
+    </a>
 </div>
-<div>
-    <a asp-action="Index">Back to List</a>
+
+<div class="col-lg-6">
+    <div class="detail-section">
+        <div class="detail-section-header">
+            <i class="bi bi-archive"></i> Location Information
+        </div>
+        <div class="detail-section-body">
+            <div class="row">
+                <div class="col-sm-6">
+                    <p class="field-label">Location ID</p>
+                    <p class="field-value">@Model.ItemLocationID</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="field-label">Storage Type</p>
+                    <p class="field-value">@Model.ItemLocationTypeID</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="field-label">Max Weight (lbs)</p>
+                    <p class="field-value">@Model.MaxWeight</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="field-label">Storage Size (Volume)</p>
+                    <p class="field-value">@Model.StorageSize</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="field-label">Full</p>
+                    <p class="field-value">
+                        @if (Model.IsFull)
+                        {
+                            <span class="badge bg-danger">Full</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Available</span>
+                        }
+                    </p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="field-label">Status</p>
+                    <p class="field-value">
+                        @if (Model.Active)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactive</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a asp-controller="ItemLocation" asp-action="Index"
+           class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Back to List
+        </a>
+    </div>
 </div>

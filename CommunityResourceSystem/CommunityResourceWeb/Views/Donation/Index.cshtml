@@ -1,11 +1,59 @@
+﻿@*
+    Destination:     Views/Pages/Donation/Index.cshtml
+    Creator:         Unknown
+    Created:         Unknown
+    Summary:         My Donations index page — displays the logged-in user's
+                     donation records with status, handoff type, and per-row
+                     actions (View, Edit, Resume, Receipt). Includes a top
+                     navigation button to the user's drop-off appointments
+                     and a primary action to create a new donation.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Full gold standard rewrite — added summary block and
+                      ViewData["ActivePage"]; added breadcrumb nav and bi-gift
+                      icon to page-title; replaced crs-card / crs-card-header /
+                      crs-card-body wrapper (and its dead three-dots dropdown
+                      with non-functional All/Pending/Export anchors) with
+                      the standard data-table pattern; removed bg-light from
+                      thead so site.css table styling takes effect; replaced
+                      mixed btn-outline-secondary/primary/info/success row
+                      actions with btn-crs-outline for View, btn-warning for
+                      Edit, btn-success for Resume, and btn-crs-outline for
+                      Receipt; fixed indentation across the foreach block;
+                      removed Font Awesome size class fa-3x from the empty
+                      state icon and replaced the colspan empty row with
+                      the standard .no-results pattern outside the table;
+                      preserved the Resume POST form and all status-driven
+                      action visibility logic. Replaced row-action btn-group
+                      with d-flex gap-1 align-items-center justify-content-end
+                      so View, Edit, Resume, and Receipt space evenly and
+                      align vertically regardless of whether the action is an
+                      anchor or a form-wrapped button (btn-group collapsed
+                      borders between adjacent buttons but broke alignment
+                      on the form-wrapped Resume action and on the View ↔
+                      Edit/Receipt boundary); added m-0 to the Resume form
+                      so the form's default margin no longer offsets its
+                      button vertically.
+*@
+
 @model IEnumerable<DataDomain.Donation>
+
 @{
     ViewData["Title"] = "My Donations";
+    ViewData["ActivePage"] = "Donation";
 }
 
 <div class="page-header">
     <div>
-        <h1 class="page-title">My Donations</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">My Donations</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-gift me-2" style="color:var(--crs-primary)"></i>My Donations
+        </h1>
         <p class="page-subtitle">Track your contributions and their status.</p>
     </div>
     <div class="d-flex gap-2">
@@ -18,101 +66,90 @@
     </div>
 </div>
 
-<div class="crs-card shadow-sm">
-    <div class="crs-card-header">
-        <span>Recent Activity</span>
-        <div class="dropdown">
-            <button class="btn btn-sm btn-link text-muted" data-bs-toggle="dropdown">
-                <i class="bi bi-three-dots"></i>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#">All Donations</a></li>
-                <li><a class="dropdown-item" href="#">Pending Only</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="#">Export History</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="crs-card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="bg-light">
+@if (Model != null && Model.Any())
+{
+    <div class="data-table">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">Date</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Handoff</th>
+                    <th class="text-end pe-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
                     <tr>
-                        <th class="ps-4">Date</th>
-                        <th>Description</th>
-                        <th>Status</th>
-                        <th>Handoff</th>
-                        <th class="text-end pe-4">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model != null && Model.Any())
-                    {
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                                <td class="ps-4">
-                                    <div class="fw-semibold">@item.DonationDate.ToShortDateString()</div>
-                                    <div class="text-muted small">@item.DonationID</div>
-                                </td>
-                                <td>@item.DonationDescription</td>
-                                <td>
-                                    <span class="badge rounded-pill
-                                                @(item.Status == "Approved" ? "bg-success" :
-                                                                                    item.Status == "Pending" ? "bg-warning text-dark" :
-                                                                                    item.Status == "Declined" ? "bg-danger" :
-                                                                                    item.Status == "Paused" ? "bg-secondary" : "bg-info")">
-                                @item.Status
-                            </span>
+                        <td class="ps-4">
+                            <div class="fw-semibold">@item.DonationDate.ToString("MM/dd/yyyy")</div>
+                            <div class="text-muted small">#@item.DonationID</div>
+                        </td>
+                        <td>@item.DonationDescription</td>
+                        <td>
+                            @{
+                                var statusBadge = item.Status switch
+                                {
+                                    "Approved" => "badge bg-success",
+                                    "Pending" => "badge bg-warning text-dark",
+                                    "Declined" => "badge bg-danger",
+                                    "Paused" => "badge bg-secondary",
+                                    _ => "badge bg-info text-dark"
+                                };
+                            }
+                            <span class="@statusBadge">@item.Status</span>
                         </td>
                         <td>
                             <i class="bi @(item.HandoffType == "Pick-up" ? "bi-truck" : "bi-box-seam") me-1"></i>
                             @item.HandoffType
                         </td>
                         <td class="text-end pe-4">
-                            <div class="btn-group">
-                                <a asp-action="Details" asp-route-id="@item.DonationID" class="btn btn-sm btn-outline-secondary">
-                                    View
+                            <div class="d-flex gap-1 align-items-center justify-content-end">
+                                <a asp-action="Details" asp-route-id="@item.DonationID"
+                                   class="btn btn-sm btn-crs-outline">
+                                    <i class="bi bi-eye me-1"></i>View
                                 </a>
                                 @if (item.Status == "Pending" || item.Status == "Paused" || item.Status == "Rescheduled")
-                                        {
-                                            <a asp-action="Edit" asp-route-id="@item.DonationID" class="btn btn-sm btn-outline-primary">
-                                                Edit
-                                            </a>
-                                            @if (item.Status == "Paused")
-                                            {
-                                                <form asp-action="Resume" method="post" class="d-inline">
-                                                    <input type="hidden" name="donationID" value="@item.DonationID" />
-                                                    <input type="hidden" name="reason" value="Resumed from dashboard" />
-                                                    <button type="submit" class="btn btn-sm btn-outline-success">
-                                                        Resume
-                                                    </button>
-                                                </form>
-                                            }
-                                        }
-                                        @if (item.Status == "Completed" || item.Status == "Approved")
-                                        {
-                                            <a asp-action="Receipt" asp-route-id="@item.DonationID" class="btn btn-sm btn-outline-info">
-                                                Receipt
-                                            </a>
-                                        }
-                                    </div>
-                                </td>
-                            </tr>
-                        }
-                    }
-                    else
-                    {
-                        <tr>
-                            <td colspan="5" class="py-5 text-center text-muted">
-                                <i class="bi bi-gift fa-3x d-block mb-3 opacity-25"></i>
-                                <p>You haven't made any donations yet.</p>
-                                <a asp-action="Create" class="btn btn-sm btn-crs-outline">Make your first donation</a>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.DonationID"
+                                       class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil me-1"></i>Edit
+                                    </a>
+                                    @if (item.Status == "Paused")
+                                    {
+                                        <form asp-action="Resume" method="post" class="d-inline m-0">
+                                            <input type="hidden" name="donationID" value="@item.DonationID" />
+                                            <input type="hidden" name="reason" value="Resumed from dashboard" />
+                                            <button type="submit" class="btn btn-sm btn-success">
+                                                <i class="bi bi-play-circle me-1"></i>Resume
+                                            </button>
+                                        </form>
+                                    }
+                                }
+                                @if (item.Status == "Completed" || item.Status == "Approved")
+                                {
+                                    <a asp-action="Receipt" asp-route-id="@item.DonationID"
+                                       class="btn btn-sm btn-crs-outline">
+                                        <i class="bi bi-receipt me-1"></i>Receipt
+                                    </a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
-</div>
+}
+else
+{
+    <div class="no-results">
+        <i class="bi bi-gift d-block mb-3" style="font-size:3rem; opacity:.25;"></i>
+        <p>You haven't made any donations yet.</p>
+        <a asp-action="Create" class="btn btn-sm btn-crs-outline">
+            <i class="bi bi-plus-lg me-1"></i> Make your first donation
+        </a>
+    </div>
+}

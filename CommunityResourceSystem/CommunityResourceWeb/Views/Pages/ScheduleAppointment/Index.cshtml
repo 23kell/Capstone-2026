@@ -4,6 +4,16 @@
     Summary:        Schedule Appointment list view. Shows all available appointment
                     slots with optional provider/service-type filters and pagination.
                     Entry point for users who want to book a service provider appointment.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Added Last Updated By/Last Updated/What Was Changed fields to
+                      summary block. Removed @section Styles block; extracted
+                      .slot-card/.card-footer-row to site.css as .sa-slot-card/
+                      .sa-card-footer-row (sa- prefix for ScheduleAppointment).
+                      .filter-bar, .no-results, and .meta-row are already global
+                      site.css classes — no prefix needed. Updated all class
+                      references in markup. Added breadcrumb nav inside page-header.
+                      Changed fw-semibold to fw-bold on filter bar labels.
 *@
 
 @model DataDomain.PaginatedResult<DataDomain.AppointmentServiceVM>
@@ -17,60 +27,19 @@
     int currentPage = ViewBag.CurrentPage is int p ? p : 1;
 }
 
-@section Styles {
-    <style>
-        .slot-card {
-            background: white;
-            border: 1px solid var(--crs-border);
-            border-radius: 8px;
-            padding: 16px 18px;
-            transition: box-shadow 0.15s, border-color 0.15s;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .slot-card:hover {
-            box-shadow: 0 4px 12px rgba(232,148,26,0.15);
-            border-color: #F0A84D;
-        }
-        .meta-row {
-            font-size: 12.5px;
-            color: var(--crs-muted);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .meta-row i { color: #E8941A; }
-        .card-footer-row {
-            margin-top: auto;
-            padding-top: 10px;
-            border-top: 1px solid #f0f0f0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .filter-bar {
-            background: white;
-            border: 1px solid var(--crs-border);
-            border-radius: 8px;
-            padding: 14px 18px;
-            margin-bottom: 20px;
-        }
-        .no-results {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--crs-muted);
-        }
-        .no-results i { font-size: 40px; color: #CBD5E0; display: block; margin-bottom: 10px; }
-    </style>
-}
-
 <div class="page-header">
     <div>
-        <h1 class="page-title">Book an Appointment</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item active">Book an Appointment</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-calendar2-check me-2" style="color:#E8941A;"></i>Book an Appointment
+        </h1>
         <p class="page-subtitle">
             Browse available appointment slots offered by service providers and book one.
         </p>
@@ -82,13 +51,13 @@
     <form asp-controller="ScheduleAppointment" asp-action="Index" method="get">
         <div class="row g-2 align-items-end">
             <div class="col-md-4">
-                <label class="form-label fw-semibold" style="font-size:12px;">Provider ID (optional)</label>
+                <label class="form-label fw-bold" style="font-size:12px;">Provider ID (optional)</label>
                 <input type="text" name="providerID" value="@filterProvider"
                        class="form-control form-control-sm"
                        placeholder="Filter by provider ID…" />
             </div>
             <div class="col-md-3">
-                <label class="form-label fw-semibold" style="font-size:12px;">Service Type</label>
+                <label class="form-label fw-bold" style="font-size:12px;">Service Type</label>
                 <input type="text" name="serviceType" value="@(filterType == "All" ? "" : filterType)"
                        class="form-control form-control-sm"
                        placeholder="All types…" />
@@ -112,9 +81,9 @@
         @foreach (var slot in Model.Item)
         {
             <div class="col">
-                <div class="slot-card">
+                <div class="sa-slot-card">
                     <div class="d-flex align-items-start justify-content-between gap-2">
-                        <span class="fw-semibold" style="font-size:14px;">@slot.ServiceName</span>
+                        <span class="fw-bold" style="font-size:14px;">@slot.ServiceName</span>
                         <span class="px-2 py-1 rounded-pill fw-bold"
                               style="font-size:10px; white-space:nowrap; background:#D1FAE5; color:#065F46;">
                             @(slot.Capacity - slot.BookedCount) spot(s) left
@@ -133,7 +102,7 @@
                         <i class="bi bi-tag"></i> @slot.ServiceType
                     </div>
 
-                    <div class="card-footer-row">
+                    <div class="sa-card-footer-row">
                         <a asp-controller="Appointment" asp-action="Details"
                            asp-route-appointmentID="@slot.AppointmentSlotID"
                            class="btn btn-outline-secondary btn-sm">
@@ -197,7 +166,7 @@ else
 {
     <div class="no-results">
         <i class="bi bi-calendar-x"></i>
-        <p class="fw-semibold mb-1">No available appointment slots found.</p>
+        <p class="fw-bold mb-1">No available appointment slots found.</p>
         <p style="font-size:13px;">Try clearing the filters or check back later.</p>
     </div>
 }

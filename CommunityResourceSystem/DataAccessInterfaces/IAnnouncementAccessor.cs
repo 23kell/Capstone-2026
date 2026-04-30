@@ -36,7 +36,7 @@ namespace DataAccessInterfaces
             DateTime? beginDisplayAt,
             DateTime? endDisplayAt,
             DateTime? importantDateTime,
-            string groupName
+            string groupsName
             );
 
         /// <summary>
@@ -60,7 +60,7 @@ namespace DataAccessInterfaces
             DateTime? beginDisplayAt,
             DateTime? endDisplayAt,
             DateTime? importantDateTime,
-            string groupName,
+            string groupsName,
 
             // New Values
             string newAnnouncementTitle,
@@ -71,7 +71,7 @@ namespace DataAccessInterfaces
             DateTime? newBeginDisplayAt,
             DateTime? newEndDisplayAt,
             DateTime? newImportantDateTime,
-            string newGroupName
+            string newGroupsName
             );
 
         /// <summary>

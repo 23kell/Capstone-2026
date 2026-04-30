@@ -1,65 +1,87 @@
 ﻿@*
-    Creator: Cameron Bredberg
-    Created: 2026-03-14
-    Summary: A detail view for courseVM
-    Last Updated By: Cameron Bredberg
-    Last Updated: 2026-03-14
-    What Was Changed: Initial Creation
+    Creator:         Cameron Bredberg
+    Created:         03/14/2026
+    Summary:         Read-only detail view for a single CourseVM. Shows
+                     CourseName, Organization, CourseCategory, CourseCredits,
+                     CourseDescription, CourseSyllabus.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Gold standard compliance — added summary block; added
+                     ViewData["ActivePage"]; removed redundant Layout declaration;
+                     replaced raw <h1> with page-header/breadcrumb pattern;
+                     replaced dl/dt/dd definition list with detail-section /
+                     field-label / field-value pattern; replaced Html.ActionLink
+                     (deprecated) with asp-controller/asp-action tag helpers;
+                     replaced bare asp-action anchor with asp-controller/asp-action.
 *@
 
 @model DataDomain.CourseVM
-
 @{
-    ViewData["Title"] = "Details";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Course Details";
+    ViewData["ActivePage"] = "Courses";
 }
 
-<h1>Course Details</h1>
-
-<div>
-    <h4>Course</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseName)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseName)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Organization)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Organization)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseCategory)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseCategory)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseCredits)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseCredits)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseDescription)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseDescription)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CourseSyllabus)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CourseSyllabus)
-        </dd>
-
-    </dl>
+<div class="page-header d-flex justify-content-between align-items-start">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="Courses" asp-action="Index">Courses</a>
+                </li>
+                <li class="breadcrumb-item active">Details</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">@Model.CourseName</h1>
+        <p class="page-subtitle">@Model.Organization</p>
+    </div>
+    <a asp-controller="Courses" asp-action="Edit"
+       asp-route-id="@Model.CourseID"
+       class="btn btn-crs-primary mt-1">
+        <i class="bi bi-pencil-square me-1"></i> Edit
+    </a>
 </div>
-<div>
-    @Html.ActionLink("Edit", "Edit", new { id = Model.CourseID }) |
-    <a asp-action="Index">Back to List of Courses</a>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="detail-section shadow-sm mb-4">
+            <div class="detail-section-header">
+                <i class="bi bi-book me-2"></i> Course Information
+            </div>
+            <div class="detail-section-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <p class="field-label">Course Name</p>
+                        <p class="field-value">@Model.CourseName</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="field-label">Organization</p>
+                        <p class="field-value">@Model.Organization</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="field-label">Category</p>
+                        <p class="field-value">@Model.CourseCategory</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="field-label">Credits</p>
+                        <p class="field-value">@Model.CourseCredits</p>
+                    </div>
+                    <div class="col-12">
+                        <p class="field-label">Description</p>
+                        <p class="field-value">@Model.CourseDescription</p>
+                    </div>
+                    <div class="col-12">
+                        <p class="field-label">Syllabus</p>
+                        <p class="field-value">@Model.CourseSyllabus</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a asp-controller="Courses" asp-action="Index" class="btn btn-crs-outline">
+            <i class="bi bi-arrow-left me-1"></i> Back to Courses
+        </a>
+    </div>
 </div>

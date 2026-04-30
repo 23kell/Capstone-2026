@@ -22,6 +22,13 @@
     What Was Changed: Added Role Filter combo above the Assigned Employee
                       combo. Assigned Employee combo is now disabled until
                       a role is picked.
+    Last Updated By:  Edward McKeown
+    Last Updated:     04/24/2026
+    What Was Changed: Corrected section heading TextBlock Foreground from
+                      #4A90A4 to #2C5F6F per standard; removed Foreground=
+                      "#2C3E50" from all field label TextBlocks (labels
+                      inherit foreground per standard); corrected all field
+                      label FontSize from 11 to 12 per standard.
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.CreateOrEditServiceReferralCasePage"
@@ -60,11 +67,11 @@
                     <!-- Section: Case Info -->
                     <TextBlock Text="Case Information"
                                FontSize="14" FontWeight="Bold"
-                               Foreground="#4A90A4"
+                               Foreground="#2C5F6F"
                                Margin="0,0,0,8"/>
 
-                    <TextBlock Text="Case Title *" FontWeight="SemiBold"
-                               FontSize="11" Foreground="#2C3E50"/>
+                    <TextBlock Text="Case Title *"
+                               FontWeight="SemiBold" FontSize="12"/>
                     <TextBox x:Name="txtCaseTitle"
                              Height="28" Padding="6,0"
                              VerticalContentAlignment="Center"
@@ -73,8 +80,8 @@
                                Foreground="#C0392B" FontSize="10"
                                Margin="0,0,0,8"/>
 
-                    <TextBlock Text="Description" FontWeight="SemiBold"
-                               FontSize="11" Foreground="#2C3E50"/>
+                    <TextBlock Text="Description"
+                               FontWeight="SemiBold" FontSize="12"/>
                     <TextBox x:Name="txtCaseDescription"
                              AcceptsReturn="True" TextWrapping="Wrap"
                              Height="60" Padding="6"
@@ -90,14 +97,14 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Margin="0,0,5,0">
-                            <TextBlock Text="Referral Type" FontWeight="SemiBold"
-                                       FontSize="11" Foreground="#2C3E50"/>
+                            <TextBlock Text="Referral Type"
+                                       FontWeight="SemiBold" FontSize="12"/>
                             <ComboBox x:Name="cboReferralType" Height="28"
                                       Margin="0,2,0,8"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                            <TextBlock Text="Priority" FontWeight="SemiBold"
-                                       FontSize="11" Foreground="#2C3E50"/>
+                            <TextBlock Text="Priority"
+                                       FontWeight="SemiBold" FontSize="12"/>
                             <ComboBox x:Name="cboPriority" Height="28"
                                       Margin="0,2,0,8"/>
                         </StackPanel>
@@ -107,10 +114,10 @@
                     <StackPanel x:Name="pnlClient">
                         <TextBlock Text="Client"
                                    FontSize="14" FontWeight="Bold"
-                                   Foreground="#4A90A4"
+                                   Foreground="#2C5F6F"
                                    Margin="0,8,0,8"/>
-                        <TextBlock Text="Client *" FontWeight="SemiBold"
-                                   FontSize="11" Foreground="#2C3E50"/>
+                        <TextBlock Text="Client *"
+                                   FontWeight="SemiBold" FontSize="12"/>
                         <ComboBox x:Name="cboClient" Height="28"
                                   IsEditable="True" IsTextSearchEnabled="True"
                                   PreviewGotKeyboardFocus="EditableCombo_PreviewGotKeyboardFocus"
@@ -119,13 +126,11 @@
                                    Foreground="#C0392B" FontSize="10"
                                    Margin="0,0,0,8"/>
                         <TextBlock Text="Link to civilian referral (optional)"
-                                   FontWeight="SemiBold"
-                                   FontSize="11" Foreground="#2C3E50"/>
+                                   FontWeight="SemiBold" FontSize="12"/>
                         <!-- Filter radios control which referrals appear in the combo below -->
                         <StackPanel x:Name="pnlSourceRefFilter"
                                     Orientation="Horizontal" Margin="0,4,0,2">
                             <TextBlock Text="Show:" FontSize="11"
-                                       Foreground="#2C3E50"
                                        VerticalAlignment="Center"
                                        Margin="0,0,8,0"/>
                             <RadioButton x:Name="rbSourceRefAll"
@@ -163,7 +168,7 @@
                     <TextBlock x:Name="lblAssignmentHeader"
                                Text="Assignment (optional)"
                                FontSize="14" FontWeight="Bold"
-                               Foreground="#4A90A4"
+                               Foreground="#2C5F6F"
                                Margin="0,8,0,8"/>
 
                     <Grid Margin="0,0,0,8">
@@ -172,8 +177,8 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Margin="0,0,5,0">
-                            <TextBlock Text="Role Filter" FontWeight="SemiBold"
-                                       FontSize="11" Foreground="#2C3E50"/>
+                            <TextBlock Text="Role Filter"
+                                       FontWeight="SemiBold" FontSize="12"/>
                             <ComboBox x:Name="cboRoleFilter" Height="28"
                                       Margin="0,2,0,0"
                                       SelectionChanged="cboRoleFilter_SelectionChanged"/>
@@ -182,8 +187,8 @@
                                        Margin="0,2,0,0"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="5,0,0,0">
-                            <TextBlock Text="Assigned Employee" FontWeight="SemiBold"
-                                       FontSize="11" Foreground="#2C3E50"/>
+                            <TextBlock Text="Assigned Employee"
+                                       FontWeight="SemiBold" FontSize="12"/>
                             <ComboBox x:Name="cboAssignedEmployee" Height="28"
                                       IsEditable="True" IsTextSearchEnabled="True"
                                       IsEnabled="False"
@@ -192,8 +197,8 @@
                         </StackPanel>
                     </Grid>
 
-                    <TextBlock Text="Assigned Service Provider" FontWeight="SemiBold"
-                               FontSize="11" Foreground="#2C3E50"/>
+                    <TextBlock Text="Assigned Service Provider"
+                               FontWeight="SemiBold" FontSize="12"/>
                     <ComboBox x:Name="cboAssignedProvider" Height="28"
                               IsEditable="True" IsTextSearchEnabled="True"
                               PreviewGotKeyboardFocus="EditableCombo_PreviewGotKeyboardFocus"

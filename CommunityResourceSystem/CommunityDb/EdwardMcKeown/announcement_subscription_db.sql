@@ -9,7 +9,7 @@
     Created: 03/20/2026
     Summary: Creates AnnouncementSubscription table and stored procedures
              for managing recipient announcement subscriptions.
-             A subscription links a UserID to an announcement GroupName,
+             A subscription links a UserID to an announcement GroupsName,
              allowing recipients to indicate which provider groups they
              want announcements from.
              Simplified implementation: stores preferences only.
@@ -44,7 +44,7 @@ GO
     Created: 03/20/2026
     Summary: AnnouncementSubscription table stores a recipient's subscription
              preferences. Each row represents one UserID subscribing to one
-             Addressees. Addressees matches the Announcement.Addressees column
+             GroupsName. GroupsName matches the Announcement.GroupsName column
              so the system can filter announcements for the subscriber.
              Active = 1 means currently subscribed; 0 means unsubscribed.
     Last Updated By: Edward G. McKeown
@@ -58,7 +58,7 @@ CREATE TABLE [dbo].[AnnouncementSubscription]
 (
     [SubscriptionID]    [int]           IDENTITY(1,1)   NOT NULL,
     [UserID]            [nvarchar](50)                  NOT NULL,
-    [Addressees]         [nvarchar](50)                  NOT NULL,
+    [GroupsName]         [nvarchar](50)                  NOT NULL,
     [SubscribedAt]      [datetime]      DEFAULT GETDATE() NOT NULL,
     [Active]            [bit]           DEFAULT 1        NOT NULL,
 
@@ -66,7 +66,7 @@ CREATE TABLE [dbo].[AnnouncementSubscription]
     CONSTRAINT [fk_announcementsub_userid]
         FOREIGN KEY ([UserID]) REFERENCES [dbo].[User]([UserID]),
     CONSTRAINT [uq_announcementsub_user_group]
-        UNIQUE ([UserID], [Addressees])
+        UNIQUE ([UserID], [GroupsName])
 )
 GO
 
@@ -91,7 +91,7 @@ GO
 CREATE PROCEDURE [dbo].[sp_insert_announcement_subscription]
 (
     @UserID     [nvarchar](50),
-    @Addressees  [nvarchar](50)
+    @GroupsName  [nvarchar](50)
 )
 AS
 BEGIN
@@ -99,20 +99,20 @@ BEGIN
 
     IF EXISTS (
         SELECT 1 FROM [dbo].[AnnouncementSubscription]
-        WHERE [UserID] = @UserID AND [Addressees] = @Addressees
+        WHERE [UserID] = @UserID AND [GroupsName] = @GroupsName
     )
     BEGIN
         -- Reactivate if previously unsubscribed
         UPDATE [dbo].[AnnouncementSubscription]
         SET    [Active] = 1
-        WHERE  [UserID] = @UserID AND [Addressees] = @Addressees;
+        WHERE  [UserID] = @UserID AND [GroupsName] = @GroupsName;
     END
     ELSE
     BEGIN
         INSERT INTO [dbo].[AnnouncementSubscription]
-            ([UserID], [Addressees])
+            ([UserID], [GroupsName])
         VALUES
-            (@UserID, @Addressees);
+            (@UserID, @GroupsName);
     END
 
     RETURN @@ROWCOUNT;
@@ -135,7 +135,7 @@ GO
 CREATE PROCEDURE [dbo].[sp_deactivate_announcement_subscription]
 (
     @UserID     [nvarchar](50),
-    @Addressees  [nvarchar](50)
+    @GroupsName  [nvarchar](50)
 )
 AS
 BEGIN
@@ -144,7 +144,7 @@ BEGIN
     UPDATE [dbo].[AnnouncementSubscription]
     SET    [Active] = 0
     WHERE  [UserID] = @UserID
-      AND  [Addressees] = @Addressees
+      AND  [GroupsName] = @GroupsName
       AND  [Active] = 1;
 
     RETURN @@ROWCOUNT;
@@ -174,13 +174,13 @@ BEGIN
 
     SELECT  [SubscriptionID],
             [UserID],
-            [Addressees],
+            [GroupsName],
             [SubscribedAt],
             [Active]
     FROM    [dbo].[AnnouncementSubscription]
     WHERE   [UserID]  = @UserID
       AND   [Active]  = 1
-    ORDER BY [Addressees] ASC;
+    ORDER BY [GroupsName] ASC;
 END
 GO
 
@@ -188,7 +188,7 @@ GO
     <summary>
     Creator: Edward G. McKeown
     Created: 03/20/2026
-    Summary: Retrieves all distinct Addressees values from the Announcement
+    Summary: Retrieves all distinct GroupsName values from the Announcement
              table. Used to populate the available groups dropdown so
              recipients can choose which groups to subscribe to.
     Last Updated By: Edward G. McKeown
@@ -203,11 +203,11 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    SELECT DISTINCT [Addressees]
+    SELECT DISTINCT [GroupsName]
     FROM   [dbo].[Announcement]
-    WHERE  [Addressees] IS NOT NULL
-      AND  [Addressees] != ''
-    ORDER BY [Addressees] ASC;
+    WHERE  [GroupsName] IS NOT NULL
+      AND  [GroupsName] != ''
+    ORDER BY [GroupsName] ASC;
 END
 GO
 

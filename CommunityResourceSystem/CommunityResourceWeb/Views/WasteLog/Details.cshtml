@@ -1,68 +1,84 @@
 ﻿@*
-    Creator:        Camren Munn
-    Created:        04/10/2026
-    Summary:        Razor view for displaying a single WasteLog record in a
-                    definition list layout. Shows WasteLogID, ItemID, ItemCount,
-                    WasteReason, DateRemoved, and Active status. Provides links
-                    to Edit and Back to List.
-    Last Updated By: Camren Munn
-    Last Updated:    04/10/2026
-    What Was Changed: Initial creation
+    Creator:         Camren Munn
+    Created:         04/10/2026
+    Summary:         Razor view for displaying a single WasteLog record. Shows
+                     WasteLogID, ItemID, ItemCount, WasteReason, DateRemoved,
+                     and Active status.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/26/2026
+    What Was Changed: Full rewrite from scaffold output. Replaced raw <h1>Details</h1>
+                      and definition list layout with standard page-header, breadcrumb,
+                      and detail-section field-label/field-value pattern matching
+                      site.css conventions. Added ViewData["ActivePage"].
 *@
-
 @model DataDomain.WasteLog
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Waste Log Details";
     ViewData["ActivePage"] = "WasteLogs";
-
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>WasteLog</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.WasteLogID)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.WasteLogID)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ItemID)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ItemID)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ItemCount)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ItemCount)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.WasteReason)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.WasteReason)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DateRemoved)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DateRemoved)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Active)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Active)
-        </dd>
-    </dl>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Waste Logs</a></li>
+                <li class="breadcrumb-item active">Waste Log Details</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-trash3 me-2"></i>Waste Log Details
+        </h1>
+    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.WasteLogID"
+           class="btn btn-crs-outline btn-sm">
+            <i class="bi bi-pencil me-1"></i>Edit
+        </a>
+    }
 </div>
-<div>
-    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
-    <a asp-action="Index">Back to List</a>
+
+<div class="col-lg-6">
+    <div class="detail-section">
+        <div class="detail-section-header">
+            <i class="bi bi-trash3"></i> Waste Log — ID @Model.WasteLogID
+        </div>
+        <div class="detail-section-body">
+            <div class="row">
+                <div class="col-sm-6">
+                    <p class="field-label">Item</p>
+                    <p class="field-value">@Model.ItemID</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="field-label">Item Count</p>
+                    <p class="field-value">@Model.ItemCount</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="field-label">Date Removed</p>
+                    <p class="field-value">@Model.DateRemoved.ToString("MMMM d, yyyy")</p>
+                </div>
+                <div class="col-sm-6">
+                    <p class="field-label">Status</p>
+                    <p class="field-value">
+                        <span class="px-2 py-1 rounded-pill fw-bold"
+                              style="font-size:10px;
+                                     background:@(Model.Active ? "#D1FAE5" : "#FEE2E2");
+                                     color:@(Model.Active ? "#065F46" : "#991B1B");">
+                            @(Model.Active ? "Active" : "Inactive")
+                        </span>
+                    </p>
+                </div>
+                <div class="col-12">
+                    <p class="field-label">Waste Reason</p>
+                    <p class="field-value">@Model.WasteReason</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn btn-crs-outline">
+        ← Back to List
+    </a>
 </div>

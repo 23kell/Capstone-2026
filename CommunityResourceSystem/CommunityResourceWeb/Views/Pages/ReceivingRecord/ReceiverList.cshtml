@@ -1,15 +1,38 @@
 @*
-    <Summary>
-    Creator: Caspian Wilson, Cursor
-    Created: 04/17/2026
-    Summary: Razor view for the Receiver List (grouped by receiver user).
-             Mirrors the WPF ReceiverList.xaml: shows receiver ID/email and
-             latest receiving record ID with actions to drill down.
+    Creator:        Caspian Wilson, Cursor
+    Created:        04/17/2026
+    Summary:        Razor view for the Receiver List (grouped by receiving user).
+                    Mirrors the WPF ReceiverList.xaml: shows receiver ID/email and
+                    latest receiving record ID with actions to drill down to that
+                    user's records or jump straight to editing the latest record.
+                    Provides search/filter/sort filter bar.
     Last Updated By: Caspian Wilson, Cursor
-    Last Updated: 04/17/2026
-    What Was Changed: Added attribution summary indicating this was written by Caspian Wilson and Cursor.
-    </Summary>
+    Last Updated:    04/17/2026
+    What Was Changed: Added attribution summary indicating this was written by Caspian
+                      Wilson and Cursor.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: CRS gold-standard styling pass for May 1st industry presentation:
+                      removed @section Styles inline <style> block — both .filter-bar
+                      and the html[data-theme="dark"] .filter-bar override are
+                      already in site.css (the inline block was a redundant
+                      redefinition); replaced ad-hoc <div d-flex justify-content-
+                      between> + <h1 mb-1>Receiver List</h1> header with standard
+                      page-header / breadcrumb / page-title / page-subtitle pattern;
+                      wrapped table in <div class="data-table"> per gold-standard
+                      table pattern; replaced the empty-state ad-hoc <div
+                      style="text-align:center;..."> block (which contained a
+                      hardcoded #CBD5E0 icon color violation) with shared
+                      <div class="no-results"> pattern; replaced the disabled
+                      "No Records" <span class="btn ... style="opacity:.75;"> with
+                      a Bootstrap-standard <button class="btn btn-sm btn-outline-
+                      secondary" disabled>; added explicit asp-controller=
+                      "ReceivingRecord" to all navigation anchors that were missing
+                      it (Back to Records, Edit Latest Record); removed redundant
+                      fw-bold from btn-crs-primary buttons (the .btn-crs-primary
+                      class already provides font-weight:600).
 *@
+
 @model IEnumerable<CommunityResourceWeb.Models.ReceiverListRowViewModel>
 
 @{
@@ -23,35 +46,26 @@
     string sortBy = ViewBag.SortBy ?? "record_desc";
 }
 
-@section Styles {
-    <style>
-        .filter-bar {
-            background: white;
-            border: 1px solid var(--crs-border);
-            border-radius: 8px;
-            padding: 14px 18px;
-            margin-bottom: 20px;
-        }
-
-        html[data-theme="dark"] .filter-bar {
-            background: rgba(255,255,255,0.03);
-        }
-    </style>
-}
-
-<div class="d-flex align-items-start justify-content-between gap-3 flex-wrap mb-3">
+<div class="page-header">
     <div>
-        <h1 class="mb-1">Receiver List</h1>
-        <p class="mb-0" style="font-size:13px; color:var(--crs-muted);">
-            Receivers are grouped by their receiving user ID.
-        </p>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="ReceivingRecord" asp-action="Index">Receiving Records</a>
+                </li>
+                <li class="breadcrumb-item active">Receiver List</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-people me-2" style="color:var(--crs-primary)"></i>Receiver List
+        </h1>
+        <p class="page-subtitle">Receivers grouped by their receiving user ID.</p>
     </div>
-
-    <div class="d-flex gap-2">
-        <a asp-action="Index" class="btn btn-outline-secondary btn-sm fw-bold">
-            <i class="bi bi-arrow-left me-1"></i>Back to Records
-        </a>
-    </div>
+    <a asp-controller="ReceivingRecord" asp-action="Index"
+       class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Back to Records
+    </a>
 </div>
 
 <div class="filter-bar">
@@ -60,9 +74,30 @@
             <div class="col-md-2">
                 <label class="form-label fw-semibold" style="font-size:12px;">Sort By</label>
                 <select name="sortBy" class="form-select form-select-sm">
-                    <option value="record_desc" selected="@(sortBy == "record_desc" ? "selected" : null)">Latest Record ID</option>
-                    <option value="receiver_id" selected="@(sortBy == "receiver_id" ? "selected" : null)">Receiver ID</option>
-                    <option value="email" selected="@(sortBy == "email" ? "selected" : null)">Receiver Email</option>
+                    @if (sortBy == "record_desc")
+                    {
+                        <option value="record_desc" selected="selected">Latest Record ID</option>
+                    }
+                    else
+                    {
+                        <option value="record_desc">Latest Record ID</option>
+                    }
+                    @if (sortBy == "receiver_id")
+                    {
+                        <option value="receiver_id" selected="selected">Receiver ID</option>
+                    }
+                    else
+                    {
+                        <option value="receiver_id">Receiver ID</option>
+                    }
+                    @if (sortBy == "email")
+                    {
+                        <option value="email" selected="selected">Receiver Email</option>
+                    }
+                    else
+                    {
+                        <option value="email">Receiver Email</option>
+                    }
                 </select>
             </div>
 
@@ -87,7 +122,7 @@
             </div>
 
             <div class="col-md-1 d-flex gap-2">
-                <button type="submit" class="btn btn-crs-primary btn-sm w-100 fw-bold">Apply</button>
+                <button type="submit" class="btn btn-crs-primary btn-sm w-100">Apply</button>
             </div>
         </div>
     </form>
@@ -99,60 +134,60 @@
 
 @if (Model.Any())
 {
-    <table class="table align-middle">
-        <thead>
-            <tr>
-                <th>Receiver ID</th>
-                <th>Email</th>
-                <th>Latest Receiving Record ID</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var row in Model)
-            {
+    <div class="data-table">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
                 <tr>
-                    <td class="fw-semibold">@row.ReceivingUserID</td>
-                    <td>@row.Email</td>
-                    <td>
-                        @(row.LatestReceivingRecordID?.ToString() ?? "N/A")
-                    </td>
-                    <td class="text-end">
-                        <div class="d-inline-flex gap-2">
-                            <a asp-action="Index"
-                               asp-controller="ReceivingRecord"
-                               asp-route-receivingUserID="@row.ReceivingUserID"
-                               class="btn btn-outline-secondary btn-sm fw-bold">
-                                View Records
-                            </a>
-
-                            @if (row.LatestReceivingRecordID != null)
-                            {
-                                <a asp-action="Edit"
-                                   asp-route-id="@row.LatestReceivingRecordID"
-                                   class="btn btn-crs-primary btn-sm fw-bold">
-                                    Edit Latest Record
-                                </a>
-                            }
-                            else
-                            {
-                                <span class="btn btn-sm btn-outline-secondary" style="opacity:.75;" aria-disabled="true">
-                                    No Records
-                                </span>
-                            }
-                        </div>
-                    </td>
+                    <th>Receiver ID</th>
+                    <th>Email</th>
+                    <th>Latest Receiving Record ID</th>
+                    <th class="text-end">Actions</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var row in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@row.ReceivingUserID</td>
+                        <td>@row.Email</td>
+                        <td>@(row.LatestReceivingRecordID?.ToString() ?? "N/A")</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-2">
+                                <a asp-controller="ReceivingRecord" asp-action="Index"
+                                   asp-route-receivingUserID="@row.ReceivingUserID"
+                                   class="btn btn-outline-secondary btn-sm">
+                                    View Records
+                                </a>
+
+                                @if (row.LatestReceivingRecordID != null)
+                                {
+                                    <a asp-controller="ReceivingRecord" asp-action="Edit"
+                                       asp-route-id="@row.LatestReceivingRecordID"
+                                       class="btn btn-crs-primary btn-sm">
+                                        Edit Latest Record
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-secondary"
+                                            disabled>
+                                        No Records
+                                    </button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 }
 else
 {
-    <div style="text-align:center; padding:60px 20px; color:var(--crs-muted); border:1px dashed var(--crs-border); border-radius:10px;">
-        <i class="bi bi-people" style="font-size:40px; color:#CBD5E0; display:block; margin-bottom:10px;"></i>
-        <p class="fw-semibold mb-1">No receivers found.</p>
-        <p style="font-size:13px; margin-bottom:0;">Create receiving records to populate the list.</p>
+    <div class="no-results">
+        <i class="bi bi-people d-block mb-2" style="font-size:2rem;"></i>
+        <h5>No receivers found.</h5>
+        <p>Create receiving records to populate the list.</p>
     </div>
 }
-

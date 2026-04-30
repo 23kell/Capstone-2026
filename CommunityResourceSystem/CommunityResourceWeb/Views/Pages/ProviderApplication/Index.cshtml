@@ -9,6 +9,14 @@
     Last Updated:   03/29/2026
     What Was Changed: Added CRS-SYS-107 coverage note — status tab filtering was
                       already implemented; formally documenting it as such.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Replaced crs-page-header/crs-page-title/crs-page-subtitle with
+                      standard page-header/page-title/page-subtitle classes.
+                      Added breadcrumb nav inside page-header.
+                      Wrapped table in data-table div per gold standard.
+                      Replaced alert alert-info empty state with no-results div pattern.
+                      Replaced btn-outline-primary with btn-crs-outline on Review link.
 *@
 @model CommunityResourceWeb.Models.ProviderApplicationIndexViewModel
 
@@ -17,9 +25,22 @@
     ViewData["ActivePage"] = "ProviderApplications";
 }
 
-<div class="crs-page-header">
-    <h1 class="crs-page-title">Service Provider Applications</h1>
-    <p class="crs-page-subtitle">Review incoming applications from prospective service providers.</p>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
+                <li class="breadcrumb-item active">Provider Applications</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-file-earmark-person me-2" style="color:var(--crs-primary)"></i>
+            Service Provider Applications
+        </h1>
+        <p class="page-subtitle">Review incoming applications from prospective service providers.</p>
+    </div>
 </div>
 
 <!-- Status Filter Tabs -->
@@ -52,16 +73,16 @@
 
 @if (!Model.Applications.Any())
 {
-    <div class="alert alert-info">
-        <i class="bi bi-info-circle me-2"></i>
-        No @Model.StatusFilter.ToLower() applications found.
+    <div class="no-results">
+        <i class="bi bi-inbox"></i>
+        <p>No @Model.StatusFilter.ToLower() applications found.</p>
     </div>
 }
 else
 {
-    <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead class="table-light">
+    <div class="data-table">
+        <table class="table table-hover mb-0">
+            <thead>
                 <tr>
                     <th>#</th>
                     <th>Organization</th>
@@ -78,7 +99,7 @@ else
                 {
                     <tr>
                         <td class="text-muted small">@app.ApplicationID</td>
-                        <td class="fw-semibold">@app.OrganizationName</td>
+                        <td class="fw-bold">@app.OrganizationName</td>
                         <td>
                             <div>@app.ContactName</div>
                             <div class="text-muted small">@app.Email</div>
@@ -91,7 +112,7 @@ else
                         <td class="small">@app.SubmittedDisplay</td>
                         <td>
                             <a asp-action="Detail" asp-route-id="@app.ApplicationID"
-                               class="btn btn-sm btn-outline-primary">
+                               class="btn btn-sm btn-crs-outline">
                                 Review
                             </a>
                         </td>
@@ -101,5 +122,5 @@ else
         </table>
     </div>
 
-    <p class="text-muted small">Showing @Model.Applications.Count application(s).</p>
+    <p class="text-muted small mt-2">Showing @Model.Applications.Count application(s).</p>
 }

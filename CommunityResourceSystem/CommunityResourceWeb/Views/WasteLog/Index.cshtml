@@ -1,89 +1,112 @@
 ﻿@*
-    Creator:        Camren Munn
-    Created:        04/10/2026
-    Summary:        Razor view for the WasteLog list page. Displays all active
-                    waste logs in a table with columns for ID, ItemID, ItemCount,
-                    WasteReason, DateRemoved, and Active status. Includes an
-                    error alert driven by TempData and action links for Edit,
-                    Details, and Deactivate on each row.
-    Last Updated By: Camren Munn
-    Last Updated:    04/10/2026
-    What Was Changed: Initial creation
+    Creator:         Camren Munn
+    Created:         04/10/2026
+    Summary:         Razor view for the WasteLog list page. Displays all active
+                     waste logs in a table with columns for ID, Item, Item Count,
+                     Waste Reason, Date Removed, and Active status.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/26/2026
+    What Was Changed: Full rewrite from scaffold output. Replaced raw <h1>Index</h1>,
+                      Html.ActionLink table, and Bootstrap 4 alert with standard
+                      page-header, breadcrumb, data-table, and no-results pattern
+                      matching site.css conventions. TempData alerts handled by
+                      _Layout. Added ViewData["Title"] and ViewData["ActivePage"].
 *@
-
 @model IEnumerable<DataDomain.WasteLog>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Waste Logs";
     ViewData["ActivePage"] = "WasteLogs";
 }
 
-<h1>Index</h1>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Waste Logs</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-trash3 me-2"></i>Waste Logs
+        </h1>
+        <p class="page-subtitle">Record and manage inventory waste entries.</p>
+    </div>
+    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+    {
+        <a asp-action="Create" class="btn btn-crs-primary">
+            <i class="bi bi-plus-lg me-1"></i>New Waste Log
+        </a>
+    }
+</div>
 
-@if (TempData["ErrorMessage"] != null)
+@if (Model.Any())
 {
-    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <strong>Error!</strong> @TempData["ErrorMessage"]
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
+    <div class="data-table">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Item</th>
+                    <th>Item Count</th>
+                    <th>Waste Reason</th>
+                    <th>Date Removed</th>
+                    <th>Active</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.WasteLogID</td>
+                        <td>@item.ItemID</td>
+                        <td>@item.ItemCount</td>
+                        <td>@item.WasteReason</td>
+                        <td>@item.DateRemoved.ToString("MM/dd/yyyy")</td>
+                        <td>
+                            <span class="px-2 py-1 rounded-pill fw-bold"
+                                  style="font-size:10px; white-space:nowrap;
+                                                         background:@(item.Active ? "#D1FAE5" : "#FEE2E2");
+                                                         color:@(item.Active ? "#065F46" : "#991B1B");">
+                                @(item.Active ? "Active" : "Inactive")
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a asp-action="Details" asp-route-id="@item.WasteLogID"
+                                   class="btn btn-sm btn-crs-outline">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.WasteLogID"
+                                       class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form asp-action="Deactivate" asp-route-id="@item.WasteLogID"
+                                          method="post"
+                                          onsubmit="return confirm('Deactivate this waste log?')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                @(item.Active ? "" : "disabled")>
+                                            <i class="bi bi-slash-circle"></i>
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 }
-
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.WasteLogID)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ItemID)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ItemCount)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.WasteReason)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DateRemoved)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Active)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.WasteLogID)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ItemID)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ItemCount)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.WasteReason)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DateRemoved)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Active)
-            </td>
-            <td>
-                    @Html.ActionLink("Edit", "Edit", new { id = item.WasteLogID }) |
-                    @Html.ActionLink("Details", "Details", new { id = item.WasteLogID }) |
-                    @Html.ActionLink("Deactivate", "Deactivate", new { id = item.WasteLogID })
-            </td>
-        </tr>
+else
+{
+    <div class="no-results">
+        <i class="bi bi-trash3"></i>
+        <p class="fw-semibold mb-1">No waste logs found.</p>
+        <p style="font-size:13px;">No waste logs have been recorded yet.</p>
+    </div>
 }
-    </tbody>
-</table>

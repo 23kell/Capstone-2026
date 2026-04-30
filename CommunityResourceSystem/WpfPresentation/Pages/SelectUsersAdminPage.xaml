@@ -1,108 +1,252 @@
 ﻿<!--
-     <summary>
-     Creator: Gabriel dillon
-     Created: 02/01/2026
-     Summary: XAML page for showing a specified users information for administrative purposes. 
-     This page is navigated to from the SelectUsersAdminPage when a user is double clicked. 
-     It contains multiple sections that can be expanded and collapsed to show different 
-     information about the user, such as account info, posts and comments, tickets, volunteer history, 
-     services history, and other relevant information. It also contains administrative actions that can 
-     be taken on the user, such as timing out the user or editing their roles.
+    Creator:         Gabriel Dillon
+    Created:         02/01/2026
+    Summary:         XAML page for showing all user accounts for administrative purposes.
+                     This page is navigated to from the AdminPanelPage. Contains a DataGrid
+                     listing all users; double-clicking or using the Details hyperlink navigates
+                     to SelectUserAdminPage for that user. Also includes a Warning History
+                     hyperlink column for CRS-SYS-116.
+    Last Updated By: Edward McKeown
+    Last Updated:    03/29/2026
+    What Was Changed: Added Warning History column to the DataGrid so admins can
+                      navigate directly to a user's warning history from the list.
+                      CRS-SYS-116 — View User Warning History.
      Last Updated By: Edward McKeown
-     Last Updated: 03/29/2026
-     What was Changed: Added Warning History column to the DataGrid so admins can
-                       navigate directly to a user's warning history from the list.
-                       CRS-SYS-116 — View User Warning History.
+     Last Updated: 04/15/2026
+     What Was Changed: Added Background="White" to Page; fixed content Border Margin
+                       from Margin="10" to Margin="10,8,10,0" per standard; removed
+                       scaffold comment from content Border; removed dead empty Grid
+                       Row=2 StackPanel (Grid only has 1 RowDefinition); removed
+                       commented-out header block; added DataGrid x:Name, ColumnHeaderStyle
+                       (Background=#4A90A4, Foreground=White, FontWeight=SemiBold,
+                       Padding=8,6), AlternatingRowBackground=#F7FBFD,
+                       GridLinesVisibility=Horizontal, HorizontalGridLinesBrush=#EEEEEE,
+                       BorderThickness=0; changed AlternatingRowBackground from LightGray
+                       to #F7FBFD; changed GridLinesVisibility from None to Horizontal;
+                       replaced ColumnWidth="*" equal-share layout (all 11 columns at
+                       ~75px — illegible) with a master-detail pattern: primary row shows
+                       Given Name (*), Family Name (*), Email (2*), Active (55px), Details
+                       (80px) — all fitting within 850px with no horizontal scroll;
+                       secondary fields (User ID, Phone, Zip, Date Timeout, Created At,
+                       Message Status) appear in a RowDetailsTemplate expansion panel
+                       (RowDetailsVisibilityMode=VisibleWhenSelected) with a teal-labelled
+                       6-column Grid; set HorizontalScrollBarVisibility=Disabled per
+                       professor requirement; fixed View Details hyperlink invisible-on-
+                       selection bug by explicitly setting Foreground="#4A90A4" on both
+                       the TextBlock and Hyperlink — without this the text inherits the
+                       row's white selection foreground and disappears on blue highlight;
+                       updated summary block format.
+                       CRS-SYS-116: Warning History column (ViewWarningHistory_Click,
+                       Foreground=#C0392B) restored as primary column with DataTrigger
+                       foreground fix matching the View Details column.
     </summary>
 -->
-
 <Page x:Class="WpfPresentation.Pages.SelectUsersAdminPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="SelectUsersAdminPage">
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="SelectUsersAdminPage"
+      Background="White">
 
     <Grid>
-
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition />
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="User List" 
-                FontSize="20" FontWeight="Bold" 
-                Foreground="White"/>
+            <TextBlock Text="User List"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-                BorderThickness="1" Margin="10" Padding="15" Background="White">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
+        <!-- Content -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC"
+                BorderThickness="1" Margin="10,8,10,0" Padding="15">
+            <!--
+                Master-detail DataGrid: primary columns always visible within 850px.
+                Clicking a row expands a RowDetailsTemplate showing secondary fields.
+                Double-clicking a row opens SelectUserAdminPage via ViewUserDetail_Click.
+            -->
+            <DataGrid x:Name="dgUserList"
+                      AutoGenerateColumns="False"
+                      AlternatingRowBackground="#F7FBFD"
+                      GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="#EEEEEE"
+                      BorderThickness="0"
+                      HorizontalScrollBarVisibility="Disabled"
+                      ItemsSource="{Binding UserAccounts}"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      RowDetailsVisibilityMode="VisibleWhenSelected"
+                      MouseDoubleClick="ViewUserDetail_Click">
 
-                <DataGrid Grid.Row="0"
-                          AutoGenerateColumns="False"
-                          RowBackground="White" 
-                          AlternatingRowBackground="LightGray"
-                          GridLinesVisibility="None"
-                          ItemsSource="{Binding UserAccounts}"
-                          CanUserAddRows="False"
-                          IsReadOnly="True"
-                          ColumnWidth="*"
-                          MouseDoubleClick="ViewUserDetail_Click">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="User ID"       Binding="{Binding UserID}"/>
-                        <DataGridTextColumn Header="Email"         Binding="{Binding Email}"/>
-                        <DataGridTextColumn Header="Given Name"    Binding="{Binding GivenName}"/>
-                        <DataGridTextColumn Header="Family Name"   Binding="{Binding FamilyName}"/>
-                        <DataGridTextColumn Header="Phone Number"  Binding="{Binding PhoneNumber}"/>
-                        <DataGridTextColumn Header="ZipCode"       Binding="{Binding ZipCode}"/>
-                        <DataGridCheckBoxColumn Header="Is Active" Binding="{Binding IsActive}"/>
-                        <DataGridTextColumn Header="Date Timeout"  Binding="{Binding DateTimeout}"/>
-                        <DataGridTextColumn Header="Created At"    Binding="{Binding CreatedAt}"/>
-                        <DataGridCheckBoxColumn Header="Message Status" Binding="{Binding MessageStatus}"/>
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#4A90A4"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Padding" Value="8,6"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
 
-                        <!-- Existing View Details column — unchanged -->
-                        <DataGridTemplateColumn Header="Details">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock>
-                                        <Hyperlink Click="ViewUserDetail_Click" Cursor="Hand">
-                                            View Details
-                                        </Hyperlink>
-                                    </TextBlock>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+                <!-- Primary columns — always visible, fit within 850px -->
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Given Name"  Binding="{Binding GivenName}"  Width="*"/>
+                    <DataGridTextColumn Header="Family Name" Binding="{Binding FamilyName}" Width="*"/>
+                    <DataGridTextColumn Header="Email"       Binding="{Binding Email}"       Width="2*"/>
+                    <DataGridCheckBoxColumn Header="Active"  Binding="{Binding IsActive}"    Width="55"/>
+                    <DataGridTemplateColumn Header="Details" Width="80">
+                        <DataGridTemplateColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#4A90A4"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="8,6"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTemplateColumn.HeaderStyle>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock TextAlignment="Center">
+                                    <Hyperlink Click="ViewUserDetail_Click" Cursor="Hand">
+                                        <Hyperlink.Style>
+                                            <Style TargetType="Hyperlink">
+                                                <Setter Property="Foreground" Value="#1A5276"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=DataGridRow}}" Value="True">
+                                                        <Setter Property="Foreground" Value="White"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Hyperlink.Style>
+                                        View Details
+                                    </Hyperlink>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
-                        <!-- CRS-SYS-116 — Warning History column -->
-                        <DataGridTemplateColumn Header="Warning History">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock>
-                                        <Hyperlink Click="ViewWarningHistory_Click" Cursor="Hand"
-                                                   Foreground="#C0392B">
-                                            View History
-                                        </Hyperlink>
-                                    </TextBlock>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+                    <!-- CRS-SYS-116 — Warning History column -->
+                    <DataGridTemplateColumn Header="Warning History" Width="110">
+                        <DataGridTemplateColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#4A90A4"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="8,6"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTemplateColumn.HeaderStyle>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock TextAlignment="Center">
+                                    <Hyperlink Click="ViewWarningHistory_Click" Cursor="Hand">
+                                        <Hyperlink.Style>
+                                            <Style TargetType="Hyperlink">
+                                                <Setter Property="Foreground" Value="#C0392B"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=DataGridRow}}" Value="True">
+                                                        <Setter Property="Foreground" Value="White"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Hyperlink.Style>
+                                        View History
+                                    </Hyperlink>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
 
-                    </DataGrid.Columns>
-                </DataGrid>
-            </Grid>
+                <!-- Expanded detail panel — shown when a row is selected -->
+                <DataGrid.RowDetailsTemplate>
+                    <DataTemplate>
+                        <Border Background="#EEF6FB"
+                                BorderBrush="#CCCCCC" BorderThickness="0,1,0,1"
+                                Padding="16,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Row 0 -->
+                                <TextBlock Grid.Row="0" Grid.Column="0"
+                                           Text="User ID"
+                                           FontWeight="SemiBold" FontSize="11"
+                                           Foreground="#4A90A4" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1"
+                                           Text="{Binding UserID}"
+                                           FontSize="12" VerticalAlignment="Center"
+                                           Margin="0,0,16,4"/>
+
+                                <TextBlock Grid.Row="0" Grid.Column="2"
+                                           Text="Phone"
+                                           FontWeight="SemiBold" FontSize="11"
+                                           Foreground="#4A90A4" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="3"
+                                           Text="{Binding PhoneNumber}"
+                                           FontSize="12" VerticalAlignment="Center"
+                                           Margin="0,0,16,4"/>
+
+                                <TextBlock Grid.Row="0" Grid.Column="4"
+                                           Text="Zip Code"
+                                           FontWeight="SemiBold" FontSize="11"
+                                           Foreground="#4A90A4" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="5"
+                                           Text="{Binding ZipCode}"
+                                           FontSize="12" VerticalAlignment="Center"
+                                           Margin="0,0,0,4"/>
+
+                                <!-- Row 1 -->
+                                <TextBlock Grid.Row="1" Grid.Column="0"
+                                           Text="Date Timeout"
+                                           FontWeight="SemiBold" FontSize="11"
+                                           Foreground="#4A90A4" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding DateTimeout}"
+                                           FontSize="12" VerticalAlignment="Center"
+                                           Margin="0,0,16,0"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="2"
+                                           Text="Created At"
+                                           FontWeight="SemiBold" FontSize="11"
+                                           Foreground="#4A90A4" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="1" Grid.Column="3"
+                                           Text="{Binding CreatedAt}"
+                                           FontSize="12" VerticalAlignment="Center"
+                                           Margin="0,0,16,0"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="4"
+                                           Text="Msg Status"
+                                           FontWeight="SemiBold" FontSize="11"
+                                           Foreground="#4A90A4" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Row="1" Grid.Column="5"
+                                           Text="{Binding MessageStatus}"
+                                           FontSize="12" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </DataGrid.RowDetailsTemplate>
+
+            </DataGrid>
         </Border>
-
     </Grid>
 </Page>

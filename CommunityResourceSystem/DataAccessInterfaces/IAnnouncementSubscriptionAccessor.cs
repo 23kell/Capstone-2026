@@ -23,7 +23,7 @@ namespace DataAccessInterfaces
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        int InsertSubscription(string userID, string GroupName);
+        int InsertSubscription(string userID, string GroupsName);
 
         /// <summary>
         /// Creator: Edward McKeown
@@ -34,7 +34,7 @@ namespace DataAccessInterfaces
         /// Last Updated: 03/20/2026
         /// What Was Changed: Initial Creation.
         /// </summary>
-        int DeactivateSubscription(string userID, string GroupName);
+        int DeactivateSubscription(string userID, string GroupsName);
 
         /// <summary>
         /// Creator: Edward McKeown
@@ -50,7 +50,7 @@ namespace DataAccessInterfaces
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/20/2026
-        /// Summary: Retrieves all distinct GroupName values from Announcement.
+        /// Summary: Retrieves all distinct GroupsName values from Announcement.
         ///          Calls sp_select_announcement_groups.
         /// Last Updated By: Edward McKeown
         /// Last Updated: 03/20/2026

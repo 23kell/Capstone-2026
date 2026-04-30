@@ -53,8 +53,7 @@ What Was Changed:   Merged repo cmbPickupDelivery ComboBox and lblPickupDelivery
                 <StackPanel>
 
                     <!-- ── Section: Request Details ── -->
-                    <Border BorderBrush="#4A90A4" BorderThickness="3,0,0,0"
-                            Padding="10,6" Margin="0,0,0,12"
+                    <Border Padding="10,6" Margin="0,0,0,12"
                             Background="#F7FBFD">
                         <TextBlock Text="Request Details"
                                    FontSize="13" FontWeight="Bold"
@@ -182,8 +181,7 @@ What Was Changed:   Merged repo cmbPickupDelivery ComboBox and lblPickupDelivery
                     <Separator Margin="0,12,0,12"/>
 
                     <!-- ── Section: Line Items ── -->
-                    <Border BorderBrush="#4A90A4" BorderThickness="3,0,0,0"
-                            Padding="10,6" Margin="0,0,0,12"
+                    <Border Padding="10,6" Margin="0,0,0,12"
                             Background="#F7FBFD">
                         <TextBlock Text="Items Being Requested"
                                    FontSize="13" FontWeight="Bold"
@@ -295,8 +293,7 @@ What Was Changed:   Merged repo cmbPickupDelivery ComboBox and lblPickupDelivery
                     <Separator Margin="0,0,0,12"/>
 
                     <!-- ── Section: Past Requests ── -->
-                    <Border BorderBrush="#4A90A4" BorderThickness="3,0,0,0"
-                            Padding="10,6" Margin="0,0,0,12"
+                    <Border Padding="10,6" Margin="0,0,0,12"
                             Background="#F7FBFD">
                         <TextBlock Text="My Donation Requests"
                                    FontSize="13" FontWeight="Bold"

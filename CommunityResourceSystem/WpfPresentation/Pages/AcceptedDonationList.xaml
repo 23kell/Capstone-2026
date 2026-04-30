@@ -6,192 +6,360 @@
               Results can be filtered by ItemType and Name, as well as sorted by name
               in either ascending or descending order
      Last Updated By: Yahya Halim
-     Last Updated: 04/15/2026
-     What was Changed: Added donation check-in summary banner, From Donation Check-In
+     Last Updated:    04/15/2026
+     What Was Changed: Added donation check-in summary banner, From Donation Check-In
                        filter, and Refresh button for inventory integration.
+     Last Updated By: Edward McKeown
+     Last Updated:    04/24/2026
+     What Was Changed: Applied standard style guidelines: added MaxHeight="485"
+                       MaxWidth="850"; standard 50/*/50 layout; replaced inline button
+                       colors with StaticResource styles; added AlternatingRowBackground
+                       and teal ColumnHeaderStyle to DataGrid.
+     Last Updated By: Edward McKeown
+     Last Updated:    04/27/2026
+     What Was Changed: Moved btnAddItem, btnViewEditDeactivateItemDetail, and btnRefresh
+                       out of the search bar row into a gold standard footer row matching
+                       the pgDonationApproval pattern.
+     Last Updated By: Edward McKeown
+     Last Updated:    04/27/2026
+     What Was Changed: Applied master-detail DataGrid pattern matching ViewItemLocations
+                       and pgDonationApproval. Primary columns (Name, Item Type, Fragile,
+                       Qty On Hand, Qty Reserved, Active) always visible within 850px.
+                       Secondary fields (Weight, Avg Value, Incoming Approved, From
+                       Donations, Donation Source(s)) moved into a teal-labelled
+                       RowDetailsTemplate expansion panel — clicking a row expands it,
+                       clicking the selected row again collapses it. Added
+                       RowDetailsVisibilityMode=VisibleWhenSelected,
+                       HorizontalScrollBarVisibility=Disabled, CanUserAddRows=False,
+                       AlternatingRowBackground, GridLinesVisibility, ColumnHeaderStyle,
+                       and PreviewMouseLeftButtonDown deselect-to-collapse wiring.
+                       DataGrid no longer wrapped in ScrollViewer — fills content area
+                       directly with its own internal scroll.
     </summary>
 -->
-    <Page x:Class="WpfPresentation.Pages.AcceptedDonationList"
+<Page x:Class="WpfPresentation.Pages.AcceptedDonationList"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="AcceptedDonationList" Loaded="Page_Loaded">
-
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="AcceptedDonationList"
+      Loaded="Page_Loaded"
+      Background="White">
 
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Check-In Summary -->
-            <RowDefinition Height="Auto"/>
-            <!-- Content Area -->
-            <RowDefinition />
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="VIEW ACCEPTED ITEMS" 
-                       FontSize="20" FontWeight="Bold" 
+            <TextBlock Text="VIEW ACCEPTED ITEMS"
+                       FontSize="20" FontWeight="Bold"
                        Foreground="White"/>
         </Border>
 
-        <!-- Donation Check-In Summary Banner -->
-        <Border Grid.Row="1" Background="#E8F5E9" Padding="10,8" Margin="10,5,10,0">
-            <TextBlock x:Name="txtCheckInSummary"
-                       FontSize="12" Foreground="#2E7D32"
-                       FontWeight="SemiBold"
-                       Visibility="Collapsed"/>
-        </Border>
-
-        <!-- Main Content Area -->
-        <Border Grid.Row="2" BorderBrush="#CCCCCC" 
-                BorderThickness="1" Margin="10" Padding="15">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel>
+        <!-- Content -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <!-- Check-In Summary Banner -->
+                    <RowDefinition Height="Auto"/>
                     <!-- Search Bar -->
-                    <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#CCCCCC" 
-                BorderThickness="0,1" Padding="15,10">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="130"/>
-                                <ColumnDefinition Width="100"/>
-                                <ColumnDefinition Width="100"/>
-                            </Grid.ColumnDefinitions>
-
-                            <TextBox x:Name="txtSearch" Grid.Column="0" 
-                         Height="35" VerticalContentAlignment="Center"
-                         FontSize="14" Padding="10,0"
-                         Text="Search by name..."
-                         Foreground="Gray" GotFocus="txtSearch_GotFocus" LostFocus="txtSearch_LostFocus"/>
-                            
-                            <Button x:Name="btnSearch" Grid.Column="1" 
-                        Content="🔍 Search" Width="120" Height="35" 
-                        Margin="10,0,0,0"
-                        Background="#4682B4" Foreground="White"
-                        FontWeight="Bold" Click="btnSearch_Click"/>
-                            
-                            <Button x:Name="btnAddItem" Grid.Column="2" 
-                        Content="Add Item" 
-                        Margin="10,0,0,0"
-                        Background="Green" Foreground="White"
-                        FontWeight="Bold" Click="btnAddItem_Click" />
-
-                            <Button x:Name="btnViewEditDeactivateItemDetail" Grid.Column="3" 
-                        Content="View/Edit Item"  
-                        Margin="10,0,0,0"
-                        Background="DarkSlateBlue" Foreground="White"
-                        FontWeight="Bold" Click="btnViewEditDeactivateItemDetail_Click"  />
-
-                            <Button x:Name="btnRefresh" Grid.Column="3" 
-                        Content="🔄 Refresh" Width="80" Height="35"
-                        Margin="10,0,0,0"
-                        Background="#4A90A4" Foreground="White"
-                        FontWeight="Bold" Click="btnRefresh_Click" />
-                        </Grid>
-                    </Border>
+                    <RowDefinition Height="Auto"/>
                     <!-- Filter Controls -->
-                    <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#CCCCCC" 
-                BorderThickness="0,1" Padding="15,8">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="150"/>
-                                <ColumnDefinition Width="10"/>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="10"/>
-                                <ColumnDefinition Width="100"/>
-                                <ColumnDefinition Width="10"/>
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- DataGrid fills remaining space -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-                            <!-- Filter Label -->
-                            <TextBlock Grid.Column="0" Text="Filter by Item Type:" 
-                           VerticalAlignment="Center" 
-                           FontWeight="Bold" FontSize="12"
-                           Margin="0,0,10,0"/>
+                <!-- Donation Check-In Summary Banner -->
+                <Border Grid.Row="0" Background="#E8F5E9" Padding="10,8" Margin="0,0,0,8">
+                    <TextBlock x:Name="txtCheckInSummary"
+                               FontSize="12" Foreground="#2E7D32"
+                               FontWeight="Bold"
+                               Visibility="Collapsed"/>
+                </Border>
 
-                            <!-- Item Type Filter -->
-                            <ComboBox x:Name="cmbItemTypeFilter" Grid.Column="1" 
-                          Height="28" VerticalContentAlignment="Center"
-                          FontSize="12" SelectionChanged="cmbItemTypeFilter_SelectionChanged">
-                                <ComboBoxItem Content="All Item Types" IsSelected="True"/>
-                                <ComboBoxItem Content="From Donation Check-In"/>
-                                <ComboBoxItem Content="Cup"/>
-                            </ComboBox>
+                <!-- Search Bar — search box + search button only -->
+                <Grid Grid.Row="1" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                            <!-- Sort By Label -->
-                            <TextBlock Grid.Column="3" Text="Sort by Name:" 
-                           VerticalAlignment="Center" 
-                           HorizontalAlignment="Right"
-                           FontWeight="Bold" FontSize="12"
-                           Margin="0,0,10,0"/>
+                    <TextBox x:Name="txtSearch" Grid.Column="0"
+                             Height="28" VerticalContentAlignment="Center"
+                             FontSize="13" Padding="6,0"
+                             Text="Search by name..."
+                             Foreground="Gray"
+                             GotFocus="txtSearch_GotFocus"
+                             LostFocus="txtSearch_LostFocus"/>
 
-                            <!-- Sort Order -->
-                            <ComboBox x:Name="cmbSortOrder" Grid.Column="5" 
-                          Height="28" VerticalContentAlignment="Center"
-                          FontSize="12" SelectionChanged="cmbSortOrder_SelectionChanged">
-                                <ComboBoxItem Content="Ascending" IsSelected="True"/>
-                                <ComboBoxItem Content="Descending"/>
-                            </ComboBox>
+                    <Button x:Name="btnSearch" Grid.Column="1"
+                            Content="🔍 Search" Height="28" MinWidth="100"
+                            Margin="8,0,0,0"
+                            Style="{StaticResource BtnPrimary}"
+                            FontWeight="Bold"
+                            Click="btnSearch_Click"/>
+                </Grid>
 
-                            <!-- Results Count -->
-                            <TextBlock x:Name="txtItemCount" Grid.Column="7"
-                           Text="Showing all items"
-                           VerticalAlignment="Center"
-                           FontSize="11" Foreground="#666666"
-                           Margin="10,0,10,0"/>
+                <!-- Filter Controls -->
+                <Grid Grid.Row="2" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                            <!-- Clear Filters Button -->
-                            <Button x:Name="btnClearFilters" Grid.Column="8" 
-                        Content="Clear All" Width="80" Height="28" 
-                        Foreground="#4682B4" Background="White"
-                        BorderBrush="#4682B4" BorderThickness="1"
-                        FontWeight="Bold" FontSize="11" Click="btnClearFilters_Click"/>
-                        </Grid>
-                    </Border>
-                    <DataGrid x:Name="gridItems" IsReadOnly="True">
+                    <TextBlock Grid.Column="0" Text="Filter by Item Type:"
+                               VerticalAlignment="Center"
+                               FontWeight="Bold" FontSize="12"
+                               Margin="0,0,10,0"/>
+
+                    <ComboBox x:Name="cmbItemTypeFilter" Grid.Column="1"
+                              Height="28" VerticalContentAlignment="Center"
+                              FontSize="12"
+                              SelectionChanged="cmbItemTypeFilter_SelectionChanged">
+                        <ComboBoxItem Content="All Item Types" IsSelected="True"/>
+                        <ComboBoxItem Content="From Donation Check-In"/>
+                        <ComboBoxItem Content="Cup"/>
+                    </ComboBox>
+
+                    <TextBlock Grid.Column="3" Text="Sort by Name:"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Right"
+                               FontWeight="Bold" FontSize="12"
+                               Margin="0,0,10,0"/>
+
+                    <ComboBox x:Name="cmbSortOrder" Grid.Column="5"
+                              Height="28" VerticalContentAlignment="Center"
+                              FontSize="12"
+                              SelectionChanged="cmbSortOrder_SelectionChanged">
+                        <ComboBoxItem Content="Ascending" IsSelected="True"/>
+                        <ComboBoxItem Content="Descending"/>
+                    </ComboBox>
+
+                    <TextBlock x:Name="txtItemCount" Grid.Column="7"
+                               Text="Showing all items"
+                               VerticalAlignment="Center"
+                               FontSize="11" Foreground="#666666"
+                               Margin="10,0,10,0"/>
+
+                    <Button x:Name="btnClearFilters" Grid.Column="8"
+                            Content="Clear All" Height="28" Width="80"
+                            Style="{StaticResource BtnWarning}"
+                            FontWeight="Bold" FontSize="11"
+                            Click="btnClearFilters_Click"/>
+                </Grid>
+
+                <!-- Master-Detail DataGrid -->
+                <Grid Grid.Row="3">
+                    <DataGrid x:Name="gridItems"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              CanUserAddRows="False"
+                              HorizontalScrollBarVisibility="Disabled"
+                              AlternatingRowBackground="#F7FBFD"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#EEEEEE"
+                              BorderThickness="0"
+                              RowDetailsVisibilityMode="VisibleWhenSelected"
+                              PreviewMouseLeftButtonDown="gridItems_PreviewMouseDown">
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#4A90A4"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Padding"    Value="8,6"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
+                        <!--
+                            Primary columns — always visible, fit within 850px.
+                            Clicking a row expands the RowDetailsTemplate below.
+                            Clicking the selected row again collapses it.
+                        -->
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name"
+                                                Binding="{Binding ItemID}"
+                                                Width="*"/>
+                            <DataGridTextColumn Header="Item Type"
+                                                Binding="{Binding ItemTypeID}"
+                                                Width="100"/>
+                            <DataGridCheckBoxColumn Header="Fragile"
+                                                    Binding="{Binding IsFragile}"
+                                                    Width="60"/>
+                            <DataGridTextColumn Header="Qty On Hand"
+                                                Binding="{Binding QtyOnHand}"
+                                                Width="90"/>
+                            <DataGridTextColumn Header="Qty Reserved"
+                                                Binding="{Binding QtyReserved}"
+                                                Width="90"/>
+                            <DataGridCheckBoxColumn Header="Active"
+                                                    Binding="{Binding IsActive}"
+                                                    Width="60"/>
+                        </DataGrid.Columns>
+
+                        <!--
+                            Detail panel — expands when row is selected.
+                            Shows secondary fields in a teal-labelled grid
+                            matching ViewItemLocations / pgDonationApproval style.
+                        -->
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <Border Background="#EEF6FB"
+                                        BorderBrush="#CCCCCC" BorderThickness="0,1,0,1"
+                                        Padding="16,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="130"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="130"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="130"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Row 0: Weight | Avg Value | Incoming (Approved) -->
+                                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                                   Text="Weight"
+                                                   FontWeight="Bold" FontSize="11"
+                                                   Foreground="#4A90A4"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1"
+                                                   Text="{Binding Weight, StringFormat=F2}"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   Margin="0,0,0,6"/>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="2"
+                                                   Text="Avg Value"
+                                                   FontWeight="Bold" FontSize="11"
+                                                   Foreground="#4A90A4"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="3"
+                                                   Text="{Binding AvgValue, StringFormat=C2}"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   Margin="0,0,0,6"/>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="4"
+                                                   Text="Incoming (Approved)"
+                                                   FontWeight="Bold" FontSize="11"
+                                                   Foreground="#4A90A4"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="5"
+                                                   Text="{Binding IncomingQty}"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   Margin="0,0,0,6"/>
+
+                                        <!-- Row 1: From Donations | Donation Source(s) -->
+                                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                                   Text="From Donations"
+                                                   FontWeight="Bold" FontSize="11"
+                                                   Foreground="#4A90A4"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="1"
+                                                   Text="{Binding QtyFromDonations}"
+                                                   FontSize="12" VerticalAlignment="Center"/>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="2"
+                                                   Text="Donation Source(s)"
+                                                   FontWeight="Bold" FontSize="11"
+                                                   Foreground="#4A90A4"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="3"
+                                                   Grid.ColumnSpan="3"
+                                                   Text="{Binding DonationSources}"
+                                                   FontSize="12" VerticalAlignment="Center"
+                                                   TextWrapping="Wrap"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>
 
                     </DataGrid>
-                    
-                    <!-- No Results Message -->
-                    <Border x:Name="bdrNoResults" 
-                        Background="#FFF3CD" 
-                        BorderBrush="#FFEEBA" 
-                        BorderThickness="2" 
-                        CornerRadius="5"
-                        Padding="20"
-                        Margin="50"
-                        VerticalAlignment="Center"
-                        Visibility="Collapsed">
+
+                    <!-- No Results Message — overlaid on same grid cell -->
+                    <Border x:Name="bdrNoResults"
+                            Background="#FFF3CD"
+                            BorderBrush="#FFEEBA"
+                            BorderThickness="1.5"
+                            CornerRadius="5"
+                            Padding="20"
+                            Margin="50"
+                            VerticalAlignment="Center"
+                            Visibility="Collapsed">
                         <StackPanel HorizontalAlignment="Center">
-                            <TextBlock Text="🔍 No Items Found" 
-                                   FontSize="20" FontWeight="Bold"
-                                   Foreground="#856404"
-                                   HorizontalAlignment="Center"
-                                   Margin="0,0,0,10"/>
+                            <TextBlock Text="🔍 No Items Found"
+                                       FontSize="20" FontWeight="Bold"
+                                       Foreground="#856404"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,10"/>
                             <TextBlock x:Name="txtNoResultsMessage"
-                                   Text="No items match your search criteria."
-                                   FontSize="14" Foreground="#856404"
-                                   HorizontalAlignment="Center"
-                                   TextWrapping="Wrap"
-                                   TextAlignment="Center"
-                                   Margin="0,0,0,15"/>
-                            <Button x:Name="btnNoResultsClearFilter" 
-                                Content="Clear Filters" 
-                                Width="120" Height="35"
-                                Background="#856404" Foreground="White"
-                                FontWeight="Bold" Click="btnNoResultsClearFilter_Click"/>
+                                       Text="No items match your search criteria."
+                                       FontSize="14" Foreground="#856404"
+                                       HorizontalAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       Margin="0,0,0,15"/>
+                            <Button x:Name="btnNoResultsClearFilter"
+                                    Content="Clear Filters"
+                                    Width="120" Height="32"
+                                    Style="{StaticResource BtnWarning}"
+                                    FontWeight="Bold"
+                                    Click="btnNoResultsClearFilter_Click"/>
                         </StackPanel>
                     </Border>
+                </Grid>
 
-                </StackPanel>
-            </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Footer — action buttons right-aligned -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnAddItem"
+                        Content="Add Item" Height="32" MinWidth="90"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource BtnSuccess}"
+                        FontWeight="Bold"
+                        Click="btnAddItem_Click"/>
+                <Button x:Name="btnViewEditDeactivateItemDetail"
+                        Content="View/Edit Item" Height="32" MinWidth="100"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource BtnNeutral}"
+                        FontWeight="Bold"
+                        Click="btnViewEditDeactivateItemDetail_Click"/>
+                <Button x:Name="btnRefresh"
+                        Content="🔄 Refresh" Height="32" MinWidth="90"
+                        Style="{StaticResource BtnTeal}"
+                        FontWeight="Bold"
+                        Click="btnRefresh_Click"/>
+            </StackPanel>
         </Border>
 
     </Grid>

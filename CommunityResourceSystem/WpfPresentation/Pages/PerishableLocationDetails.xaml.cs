@@ -2,7 +2,6 @@
 using System.Windows;
 using System.Windows.Controls;
 using DataDomain;
-using LogicLayer;
 using LogicLayerInterfaces;
 
 namespace WpfPresentation.Pages
@@ -16,17 +15,38 @@ namespace WpfPresentation.Pages
     /// Last Updated By: Camren Munn
     /// Last Updated: 2026-04-23
     /// What Was Changed: Initial Creation
+    /// Last Updated By: Edward McKeown
+    /// Last Updated: 2026-04-27
+    /// What Was Changed: CRS gold-standard pass — added explicit private modifier
+    ///                   to _locationManager and _perishableLocationID class fields
+    ///                   per project convention; replaced MessageBox-and-swallow
+    ///                   catch block in LoadLocationDetails with the professor-
+    ///                   mandated pattern catch (Exception ex) { throw ex; } —
+    ///                   exception is now propagated rather than displayed and
+    ///                   discarded; removed unused using LogicLayer; (only
+    ///                   LogicLayerInterfaces is actually referenced — the
+    ///                   IPerishableLocationManager interface); retargeted all
+    ///                   single-value field assignments from txt*.Text (TextBox)
+    ///                   to lbl*.Content (Label) to match the new two-column Label
+    ///                   readout XAML layout — preserved Camren's null-safety and
+    ///                   numeric formatting (N2 fallbacks); added human-readable
+    ///                   booleans for the Active and IsFull fields ("Active"/
+    ///                   "Inactive" and "Full"/"Not Full" instead of "Yes"/"No");
+    ///                   renamed txtIsFull -> lblIsFull (was lblFull-style
+    ///                   shorthand in the old XAML — kept full IsFull naming for
+    ///                   consistency with the model property); preserved Temperature
+    ///                   Log ListBox population logic verbatim (lstTempLog).
     /// </summary>
     public partial class PerishableLocationDetails : Page
     {
-        IPerishableLocationManager _locationManager;
-        int _perishableLocationID;
+        private IPerishableLocationManager _locationManager;
+        private int _perishableLocationID;
 
         /// <summary>
         /// Creator: Camren Munn
         /// Created: 2026-04-23
         /// Summary: Constructor that accepts the selected location's ID
-        ///          and an existing manager instance passed from the list page
+        ///          and an existing manager instance passed from the list page.
         /// Last Updated By: Camren Munn
         /// Last Updated: 2026-04-23
         /// What Was Changed: Initial Creation
@@ -41,7 +61,7 @@ namespace WpfPresentation.Pages
         /// <summary>
         /// Creator: Camren Munn
         /// Created: 2026-04-23
-        /// Summary: Loads the location details when the page is navigated to
+        /// Summary: Loads the location details when the page is navigated to.
         /// Last Updated By: Camren Munn
         /// Last Updated: 2026-04-23
         /// What Was Changed: Initial Creation
@@ -55,11 +75,21 @@ namespace WpfPresentation.Pages
         /// Creator: Camren Munn
         /// Created: 2026-04-23
         /// Summary: Retrieves the PerishableLocationVM by ID and populates
-        ///          all fields on the page. Shows a message box if the
-        ///          location could not be found or retrieval fails.
+        ///          all Label controls and the Temperature Log ListBox on
+        ///          the page. Shows a message box if the location could not
+        ///          be found; rethrows any data-access exceptions per the
+        ///          professor-mandated catch pattern.
         /// Last Updated By: Camren Munn
         /// Last Updated: 2026-04-23
         /// What Was Changed: Initial Creation
+        /// Last Updated By: Edward McKeown
+        /// Last Updated: 2026-04-27
+        /// What Was Changed: Replaced txt*.Text assignments with lbl*.Content
+        ///                   to match the new Label-based XAML layout; switched
+        ///                   IsFull / Active to human-readable strings ("Full"/
+        ///                   "Not Full", "Active"/"Inactive"); replaced MessageBox-
+        ///                   and-swallow catch with professor-mandated catch
+        ///                   (Exception ex) { throw ex; }.
         /// </summary>
         private void LoadLocationDetails()
         {
@@ -74,20 +104,24 @@ namespace WpfPresentation.Pages
                     return;
                 }
 
-                txtLocationID.Text = location.PerishableLocationID.ToString();
-                txtLocationType.Text = location.PerishableLocationTypeID;
-                txtStorageSize.Text = location.StorageSize?.ToString("N2") ?? "N/A";
-                txtMaxWeight.Text = location.MaxWeight?.ToString("N2") ?? "N/A";
-                txtIsFull.Text = location.IsFull ? "Yes" : "No";
-                txtActive.Text = location.Active ? "Yes" : "No";
+                lblLocationID.Content = location.PerishableLocationID.ToString();
+                lblLocationType.Content = location.PerishableLocationTypeID;
+                lblStorageSize.Content = location.StorageSize?.ToString("N2") ?? "N/A";
+                lblMaxWeight.Content = location.MaxWeight?.ToString("N2") ?? "N/A";
+                lblIsFull.Content = location.IsFull ? "Full" : "Not Full";
+                lblActive.Content = location.Active ? "Active" : "Inactive";
 
-                txtItemType.Text = location.PerishableItemTypeID ?? "None";
-                txtItemCount.Text = location.ItemCount > 0 ? location.ItemCount.ToString() : "None";
-                txtCurrentWeight.Text = location.CurrentWeight > 0 ? location.CurrentWeight.ToString("N2") : "None";
-                txtStorageAvailable.Text = location.MaxWeight.HasValue
+                lblItemType.Content = location.PerishableItemTypeID ?? "None";
+                lblItemCount.Content = location.ItemCount > 0
+                    ? location.ItemCount.ToString()
+                    : "None";
+                lblCurrentWeight.Content = location.CurrentWeight > 0
+                    ? location.CurrentWeight.ToString("N2")
+                    : "None";
+                lblStorageAvailable.Content = location.MaxWeight.HasValue
                     ? location.StorageAvailable.ToString("N2")
                     : "N/A";
-                txtExpirationDate.Text = location.ExpirationDate.HasValue
+                lblExpirationDate.Content = location.ExpirationDate.HasValue
                     ? location.ExpirationDate.Value.ToShortDateString()
                     : "None";
 
@@ -102,14 +136,14 @@ namespace WpfPresentation.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message + "\n\n" + ex.InnerException?.Message);
+                throw ex;
             }
         }
 
         /// <summary>
         /// Creator: Camren Munn
         /// Created: 2026-04-23
-        /// Summary: Navigates back to the ViewPerishableLocations page
+        /// Summary: Navigates back to the ViewPerishableLocations page.
         /// Last Updated By: Camren Munn
         /// Last Updated: 2026-04-23
         /// What Was Changed: Initial Creation

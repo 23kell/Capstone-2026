@@ -3,6 +3,23 @@
     Created:        04/22/2026
     Summary:        Booking confirmation view for a single appointment slot. Displays
                     the appointment details and asks the user to confirm before booking.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Added Last Updated By/Last Updated/What Was Changed fields to
+                      summary block. Removed @section Styles block; extracted
+                      .confirm-card/.confirm-card-header/.confirm-card-body to site.css
+                      as .book-confirm-card/.book-confirm-card-header/.book-confirm-card-body
+                      (book- prefix to avoid collisions). .field-label and .field-value
+                      are already global site.css classes — no prefix needed.
+                      Updated all class references in markup.
+                      Changed fw-semibold to fw-bold on all form labels.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Added value="@(ViewBag.ContactName ?? "")" ,
+                      value="@(ViewBag.PhoneNumber ?? "")" , and
+                      value="@(ViewBag.Email ?? "")" to the three contact input
+                      fields so they pre-fill from the logged-in user's profile
+                      (populated by ScheduleAppointmentController.Book GET).
 *@
 
 @model DataDomain.AppointmentService
@@ -14,36 +31,13 @@
     int spotsLeft = (int)(Model.Capacity - Model.BookedCount);
 }
 
-@section Styles {
-    <style>
-        .confirm-card {
-            background: white;
-            border: 1px solid var(--crs-border);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .confirm-card-header {
-            background: var(--crs-accent);
-            padding: 14px 20px;
-            font-weight: 700;
-            font-size: 14px;
-            color: var(--crs-primary-dark);
-            border-bottom: 1px solid #C8E6EE;
-        }
-        .confirm-card-body { padding: 20px; }
-        .field-label {
-            font-size: 11px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.05em; color: var(--crs-muted); margin-bottom: 2px;
-        }
-        .field-value { font-size: 14px; color: var(--crs-dark); margin-bottom: 14px; }
-    </style>
-}
-
 <div class="page-header">
     <div>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index">Home</a>
+                </li>
                 <li class="breadcrumb-item">
                     <a asp-controller="ScheduleAppointment" asp-action="Index">Book Appointment</a>
                 </li>
@@ -53,18 +47,19 @@
         <h1 class="page-title">Confirm Your Booking</h1>
         <p class="page-subtitle">Review the appointment details below before confirming.</p>
     </div>
-    <a asp-controller="ScheduleAppointment" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+    <a asp-controller="ScheduleAppointment" asp-action="Index"
+       class="btn btn-outline-secondary btn-sm">
         <i class="bi bi-arrow-left me-1"></i>Back to Available Slots
     </a>
 </div>
 
 <div class="row justify-content-center">
     <div class="col-lg-7">
-        <div class="confirm-card mb-3">
-            <div class="confirm-card-header">
+        <div class="book-confirm-card mb-3">
+            <div class="book-confirm-card-header">
                 <i class="bi bi-calendar2-check me-2"></i>@Model.ServiceName
             </div>
-            <div class="confirm-card-body">
+            <div class="book-confirm-card-body">
                 <div class="row">
                     <div class="col-sm-6">
                         <p class="field-label">Service Type</p>
@@ -132,32 +127,35 @@
                   asp-route-appointmentSlotID="@Model.AppointmentSlotID" method="post">
                 @Html.AntiForgeryToken()
                 <div class="mb-3">
-                    <label class="form-label fw-semibold" style="font-size:13px;">
+                    <label class="form-label fw-bold" style="font-size:13px;">
                         Contact Name <span class="text-danger">*</span>
                     </label>
                     <input name="contactName" type="text" class="form-control form-control-sm"
-                           placeholder="Full name" required />
+                           placeholder="Full name" required
+                           value="@(ViewBag.ContactName ?? "")" />
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold" style="font-size:13px;">
+                    <label class="form-label fw-bold" style="font-size:13px;">
                         Phone Number <span class="text-danger">*</span>
                     </label>
                     <input name="phoneNumber" type="tel" class="form-control form-control-sm"
-                           placeholder="e.g. 3195550101" required />
+                           placeholder="e.g. 3195550101" required
+                           value="@(ViewBag.PhoneNumber ?? "")" />
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold" style="font-size:13px;">
+                    <label class="form-label fw-bold" style="font-size:13px;">
                         Email <span class="text-danger">*</span>
                     </label>
                     <input name="email" type="email" class="form-control form-control-sm"
-                           placeholder="your@email.com" required />
+                           placeholder="your@email.com" required
+                           value="@(ViewBag.Email ?? "")" />
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold" style="font-size:13px;">
+                    <label class="form-label fw-bold" style="font-size:13px;">
                         Notes (optional)
                     </label>
                     <textarea name="notes" class="form-control form-control-sm" rows="2"
-                              placeholder="Any notes for the service provider…"></textarea>
+                          placeholder="Any notes for the service provider…"></textarea>
                 </div>
                 <div class="d-flex gap-2">
                     <a asp-controller="ScheduleAppointment" asp-action="Index"

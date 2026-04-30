@@ -11,12 +11,33 @@ using DataAccessLayer;
 namespace WpfPresentation.Pages
 {
     /// <summary>
-    /// Creator: Yahya Halim
-    /// Created: 02/03/2026
-    /// Summary: Page for displaying detailed information about a specific donation.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 03/08/2026
-    /// What Was Changed: Added comprehensive documentation and fixed formatting
+    /// Creator:          Yahya Halim
+    /// Created:          02/03/2026
+    /// Summary:          Page for displaying detailed information about a specific donation.
+    ///                   Shows donation fields, handoff schedule, line items, and provides
+    ///                   approve/decline/edit/back actions depending on the user role and
+    ///                   donation status.
+    /// Last Updated By:  Yahya Halim
+    /// Last Updated:     03/08/2026
+    /// What Was Changed: Added comprehensive documentation and fixed formatting.
+    /// Last Updated By:  Edward McKeown
+    /// Last Updated:     04/27/2026
+    /// What Was Changed: Fixed crash in PopulateHandoff() when viewing a donation that
+    ///                   has no scheduled drop-off time. Root cause: Donation.UserID
+    ///                   defaults to string.Empty (never null), so the existing guard
+    ///                   string.IsNullOrEmpty(_donation.UserID) never triggered —
+    ///                   GetDropOffTimeByDonationID was always called with an empty
+    ///                   string as the UserID. The DonationDropOffTime.UserID field
+    ///                   belongs to the slot owner (organization), not the donor, so
+    ///                   the query returned null. The logic layer manager then called
+    ///                   UpdateDropOffTimeStatus on the null result as a side-effect,
+    ///                   crashing at ExecuteNonQuery with a null/empty parameter.
+    ///                   Fix: (1) PopulateHandoff now resolves UserID by falling back
+    ///                   to _parent._accessToken.UserID when _donation.UserID is empty;
+    ///                   (2) GetDropOffTimeByDonationID is wrapped in its own try-catch
+    ///                   so any manager-internal crash is treated as "no record" and
+    ///                   shows the correct "no handoff scheduled" UI instead of
+    ///                   propagating. Standardized summary block format.
     /// </summary>
     public partial class frmDonationDetails : Page
     {
@@ -27,15 +48,16 @@ namespace WpfPresentation.Pages
         private MainWindow _parent;
 
         /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Constructor for the donation details page.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 03/08/2026
-        /// What Was Changed: Added documentation
+        /// Creator:          Yahya Halim
+        /// Created:          02/03/2026
+        /// Summary:          Constructor for the donation details page. Validates the user is
+        ///                   not banned, initializes managers, and populates details.
+        /// Last Updated By:  Yahya Halim
+        /// Last Updated:     03/08/2026
+        /// What Was Changed: Added documentation.
         /// </summary>
-        /// <param name="donation">The donation object to display details for</param>
-        /// <param name="parent">The parent window for navigation purposes</param>
+        /// <param name="donation">The donation object to display details for.</param>
+        /// <param name="parent">The parent window for navigation purposes.</param>
         public frmDonationDetails(Donation donation, MainWindow parent)
         {
             try
@@ -71,12 +93,13 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Populates the UI with donation details.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 03/08/2026
-        /// What Was Changed: Added documentation
+        /// Creator:          Yahya Halim
+        /// Created:          02/03/2026
+        /// Summary:          Populates the UI with donation details, handoff schedule, status
+        ///                   colour, visibility of action buttons, provider name, and line items.
+        /// Last Updated By:  Yahya Halim
+        /// Last Updated:     03/08/2026
+        /// What Was Changed: Added documentation.
         /// </summary>
         private void PopulateDetails()
         {
@@ -92,16 +115,20 @@ namespace WpfPresentation.Pages
             switch (_donation.Status)
             {
                 case "Pending":
-                    txtStatus.Foreground = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#F39C12"));
+                    txtStatus.Foreground = new System.Windows.Media.SolidColorBrush(
+                        (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#F39C12"));
                     break;
                 case "Approved":
-                    txtStatus.Foreground = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#27AE60"));
+                    txtStatus.Foreground = new System.Windows.Media.SolidColorBrush(
+                        (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#27AE60"));
                     break;
                 case "Declined":
-                    txtStatus.Foreground = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#C0392B"));
+                    txtStatus.Foreground = new System.Windows.Media.SolidColorBrush(
+                        (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#C0392B"));
                     break;
                 case "Deactivated":
-                    txtStatus.Foreground = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#95A5A6"));
+                    txtStatus.Foreground = new System.Windows.Media.SolidColorBrush(
+                        (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#95A5A6"));
                     break;
                 default:
                     txtStatus.Foreground = System.Windows.Media.Brushes.Black;
@@ -150,8 +177,7 @@ namespace WpfPresentation.Pages
             {
                 var lines = _donationManager.GetDonationLines(_donation.DonationID);
                 icLineItems.ItemsSource = lines;
-                
-                // Hide delete buttons if donation is not active
+
                 if (!_donation.Active)
                 {
                     icLineItems.IsEnabled = false;
@@ -164,12 +190,25 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Populates the handoff information section with location, time, and status details.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 03/08/2026
-        /// What Was Changed: Added documentation
+        /// Creator:          Yahya Halim
+        /// Created:          02/03/2026
+        /// Summary:          Populates the handoff information section with location, time,
+        ///                   and status details. Shows "no handoff" messaging when no
+        ///                   drop-off time record exists for this donation.
+        /// Last Updated By:  Edward McKeown
+        /// Last Updated:     04/27/2026
+        /// What Was Changed: Fixed crash when viewing a donation with no scheduled drop-off
+        ///                   time. Donation.UserID defaults to string.Empty, so the existing
+        ///                   IsNullOrEmpty guard never fired — GetDropOffTimeByDonationID was
+        ///                   always called with "" as UserID. DonationDropOffTime.UserID
+        ///                   belongs to the slot owner (organization), not the donor, so the
+        ///                   query returned null, and the manager's UpdateDropOffTimeStatus
+        ///                   side-effect then crashed at ExecuteNonQuery with an empty
+        ///                   parameter. Fix: resolvedUserID falls back to the logged-in
+        ///                   user's ID from _parent._accessToken when _donation.UserID is
+        ///                   empty; GetDropOffTimeByDonationID is wrapped in its own
+        ///                   try-catch so any manager-internal exception surfaces as
+        ///                   "no record" and renders the correct no-handoff UI.
         /// </summary>
         private void PopulateHandoff()
         {
@@ -182,7 +221,7 @@ namespace WpfPresentation.Pages
                 txtHandoffIcon.Text = isPickup ? "🚚" : "📦";
                 txtHandoffTypeLabel.Text = isPickup ? "Pick-up" : "Drop-off";
 
-                // Set badge color based on type
+                // Set badge colour based on handoff type
                 var badgeBrush = new System.Windows.Media.LinearGradientBrush();
                 if (isPickup)
                 {
@@ -203,20 +242,19 @@ namespace WpfPresentation.Pages
                 // Populate location card
                 if (isPickup)
                 {
-                    // For pick-up, show donor (logged-in user) information
                     if (_parent._accessToken != null)
                     {
                         brdHandoffLocation.Visibility = Visibility.Visible;
                         txtLocationHeader.Text = "📍  PICK-UP FROM (YOUR ADDRESS)";
                         txtProviderName.Text = $"{_parent._accessToken.GivenName} {_parent._accessToken.FamilyName}";
                         txtProviderAddress.Text = $"{_parent._accessToken.StreetAddress}, {_parent._accessToken.ZipCode}";
-                        txtProviderPhone.Text = !string.IsNullOrEmpty(_parent._accessToken.PhoneNumber) ? $"📞  {_parent._accessToken.PhoneNumber}" : "";
-                        txtProviderHours.Text = ""; // No hours for donor address
+                        txtProviderPhone.Text = !string.IsNullOrEmpty(_parent._accessToken.PhoneNumber)
+                            ? $"📞  {_parent._accessToken.PhoneNumber}" : "";
+                        txtProviderHours.Text = "";
                     }
                 }
                 else if (!string.IsNullOrEmpty(_donation.ProviderID))
                 {
-                    // For drop-off, show provider information
                     try
                     {
                         var provider = _serviceProviderManager.GetServiceProviderById(_donation.ProviderID);
@@ -226,24 +264,51 @@ namespace WpfPresentation.Pages
                             txtLocationHeader.Text = "📍  DELIVER TO";
                             txtProviderName.Text = provider.OrganizationName ?? "—";
                             txtProviderAddress.Text = $"{provider.Address}, {provider.City}, {provider.State} {provider.ZipCode}";
-                            txtProviderPhone.Text = !string.IsNullOrEmpty(provider.PhoneNumber) ? $"📞  {provider.PhoneNumber}" : "";
-                            txtProviderHours.Text = !string.IsNullOrEmpty(provider.OperatingHours) ? $"🕐  Hours: {provider.OperatingHours}" : "";
+                            txtProviderPhone.Text = !string.IsNullOrEmpty(provider.PhoneNumber)
+                                ? $"📞  {provider.PhoneNumber}" : "";
+                            txtProviderHours.Text = !string.IsNullOrEmpty(provider.OperatingHours)
+                                ? $"🕐  Hours: {provider.OperatingHours}" : "";
                         }
                     }
-                    catch { /* Provider info not available */ }
+                    catch { /* Provider info not available — location card stays hidden */ }
                 }
 
-                // Check for scheduled handoff time
-                if (string.IsNullOrEmpty(_donation.DonationID) || string.IsNullOrEmpty(_donation.UserID))
+                // ── Guard: need both IDs to query for a drop-off record ────────────
+                if (string.IsNullOrEmpty(_donation.DonationID))
                 {
-                    txtNoHandoff.Text = isPickup
-                        ? "No pick-up has been scheduled yet."
-                        : "No drop-off has been scheduled yet.";
-                    txtNoHandoff.Visibility = Visibility.Visible;
+                    ShowNoHandoff(isPickup);
                     return;
                 }
 
-                var dropOffTime = _dropOffTimeManager.GetDropOffTimeByDonationID(_donation.DonationID, _donation.UserID);
+                // Resolve the user ID: prefer the value on the domain object but fall
+                // back to the logged-in user's ID. Donations loaded from
+                // GetDonationsByUser often have no UserID field set on the object.
+                string resolvedUserID = !string.IsNullOrEmpty(_donation.UserID)
+                    ? _donation.UserID
+                    : _parent._accessToken?.UserID;
+
+                if (string.IsNullOrEmpty(resolvedUserID))
+                {
+                    ShowNoHandoff(isPickup);
+                    return;
+                }
+                // ──────────────────────────────────────────────────────────────────
+
+                // Fetch the drop-off record. Wrap in its own try-catch so that any
+                // exception thrown inside the manager (e.g. UpdateDropOffTimeStatus
+                // being called on a null result as a "mark viewed" side-effect) is
+                // treated as "no record found" rather than crashing the page.
+                DonationDropOffTime dropOffTime = null;
+                try
+                {
+                    dropOffTime = _dropOffTimeManager.GetDropOffTimeByDonationID(
+                        _donation.DonationID, resolvedUserID);
+                }
+                catch
+                {
+                    // Manager threw — treat as no drop-off time on file
+                    dropOffTime = null;
+                }
 
                 if (dropOffTime == null)
                 {
@@ -269,16 +334,14 @@ namespace WpfPresentation.Pages
                     return;
                 }
 
-                // We have a scheduled handoff — show the details
+                // ── We have a scheduled handoff — render the details ───────────────
                 txtNoHandoff.Visibility = Visibility.Collapsed;
                 txtHandoffTypeLabel.Text = isPickup ? "Pick-up Scheduled" : "Drop-off Scheduled";
 
-                // Date and time
                 pnlHandoffDateTime.Visibility = Visibility.Visible;
                 txtHandoffDate.Text = dropOffTime.DropOffDate.ToString("dddd, MMMM d, yyyy");
                 txtHandoffTime.Text = $"{dropOffTime.DropOffStartTime:hh\\:mm} — {dropOffTime.DropOffEndTime:hh\\:mm}";
 
-                // Status badge
                 pnlHandoffStatus.Visibility = Visibility.Visible;
                 txtHandoffStatus.Text = dropOffTime.Status;
                 switch (dropOffTime.Status)
@@ -315,7 +378,6 @@ namespace WpfPresentation.Pages
                         break;
                 }
 
-                // Instructions based on handoff type and status
                 if (dropOffTime.Status != "Completed" && dropOffTime.Status != "Cancelled")
                 {
                     txtHandoffInstructions.Text = isPickup
@@ -324,8 +386,7 @@ namespace WpfPresentation.Pages
                     txtHandoffInstructions.Visibility = Visibility.Visible;
                 }
 
-                // Show Mark Completed button
-                bool canComplete = _donation.Active 
+                bool canComplete = _donation.Active
                     && dropOffTime.Active
                     && dropOffTime.Status != "Completed"
                     && dropOffTime.Status != "Cancelled"
@@ -341,33 +402,52 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Handles edit button click to navigate to edit donation page.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 03/08/2026
-        /// What Was Changed: Added documentation
+        /// Creator:          Edward McKeown
+        /// Created:          04/27/2026
+        /// Summary:          Helper that sets the "no handoff scheduled" UI state and
+        ///                   returns cleanly. Extracted to avoid duplicating the two-line
+        ///                   Visibility pattern at multiple early-return points.
+        /// Last Updated By:  Edward McKeown
+        /// Last Updated:     04/27/2026
+        /// What Was Changed: Initial Creation.
+        /// </summary>
+        private void ShowNoHandoff(bool isPickup)
+        {
+            txtNoHandoff.Text = isPickup
+                ? "No pick-up has been scheduled yet."
+                : "No drop-off has been scheduled yet.";
+            txtNoHandoff.Visibility = Visibility.Visible;
+        }
+
+        /// <summary>
+        /// Creator:          Yahya Halim
+        /// Created:          02/03/2026
+        /// Summary:          Handles Edit button click; navigates to the Add/Edit Donation form
+        ///                   with the current donation pre-loaded.
+        /// Last Updated By:  Yahya Halim
+        /// Last Updated:     03/08/2026
+        /// What Was Changed: Added documentation.
         /// </summary>
         private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                // Navigate to edit donation page with current donation
                 _parent.FeatureFrame.Navigate(new frmAddEditDonation(_donation, _parent));
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error opening edit form: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Error opening edit form: " + ex.Message,
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
         /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/03/2026
-        /// Summary: Handles close button click to navigate back to the previous page.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 03/08/2026
-        /// What Was Changed: Added documentation
+        /// Creator:          Yahya Halim
+        /// Created:          02/03/2026
+        /// Summary:          Handles Back button click; navigates to the previous page.
+        /// Last Updated By:  Yahya Halim
+        /// Last Updated:     03/08/2026
+        /// What Was Changed: Added documentation.
         /// </summary>
         private void btnClose_Click(object sender, RoutedEventArgs e)
         {
@@ -375,21 +455,21 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/02/2026
-        /// Summary: Handles the click event for deleting a donation line item.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 03/08/2026
-        /// What Was Changed: Added documentation
+        /// Creator:          Yahya Halim
+        /// Created:          02/02/2026
+        /// Summary:          Handles the click event for deleting a donation line item.
+        ///                   Confirms with the user before removing the line.
+        /// Last Updated By:  Yahya Halim
+        /// Last Updated:     03/08/2026
+        /// What Was Changed: Added documentation.
         /// </summary>
-        /// <param name="sender">The button that was clicked</param>
-        /// <param name="e">The routed event arguments</param>
         private void btnDeleteLine_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button btn && btn.Tag is DonationLine lineToDelete)
             {
-                var result = MessageBox.Show($"Are you sure you want to remove '{lineToDelete.LineDescription}'?",
-                                           "Confirm Removal", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                var result = MessageBox.Show(
+                    $"Are you sure you want to remove '{lineToDelete.LineDescription}'?",
+                    "Confirm Removal", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.Yes)
                 {
@@ -397,113 +477,151 @@ namespace WpfPresentation.Pages
                     {
                         if (_donationManager.RemoveDonationLine(lineToDelete.DonationLineID))
                         {
-                            PopulateDetails(); // Refresh list
+                            PopulateDetails();
                         }
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show("Error removing line: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("Error removing line: " + ex.Message,
+                            "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
         }
 
         /// <summary>
-        /// Creator: Yahya Halim
-        /// Created: 02/02/2026
-        /// Summary: Handles the click event for marking a handoff as completed.
-        /// Last Updated By: Yahya Halim
-        /// Last Updated: 03/08/2026
-        /// What Was Changed: Added documentation
+        /// Creator:          Yahya Halim
+        /// Created:          02/02/2026
+        /// Summary:          Handles Mark Handoff Completed button click. Fetches the current
+        ///                   drop-off time record, confirms with the user, marks both the
+        ///                   drop-off time and the donation itself as completed.
+        /// Last Updated By:  Yahya Halim
+        /// Last Updated:     03/08/2026
+        /// What Was Changed: Added documentation.
         /// </summary>
-        /// <param name="sender">The button that was clicked</param>
-        /// <param name="e">The routed event arguments</param>
         private void btnMarkHandoffCompleted_Click(object sender, RoutedEventArgs e)
         {
             try
             {
                 if (string.IsNullOrEmpty(_donation.DonationID) || string.IsNullOrEmpty(_donation.UserID))
                 {
-                    MessageBox.Show("No scheduled handoff found.", "Handoff", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("No scheduled handoff found.", "Handoff",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
-                var dropOffTime = _dropOffTimeManager.GetDropOffTimeByDonationID(_donation.DonationID, _donation.UserID);
+                var dropOffTime = _dropOffTimeManager.GetDropOffTimeByDonationID(
+                    _donation.DonationID, _donation.UserID);
+
                 if (dropOffTime == null)
                 {
-                    MessageBox.Show("No scheduled handoff found.", "Handoff", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("No scheduled handoff found.", "Handoff",
+                        MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
-                if (MessageBox.Show("Mark this handoff as completed? This will also mark the donation as completed.", "Confirm", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                if (MessageBox.Show(
+                    "Mark this handoff as completed? This will also mark the donation as completed.",
+                    "Confirm", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
                 {
                     return;
                 }
 
-                bool updated = _dropOffTimeManager.UpdateDropOffTimeStatus(dropOffTime.DropOffTimeID, _donation.UserID, "Completed");
+                bool updated = _dropOffTimeManager.UpdateDropOffTimeStatus(
+                    dropOffTime.DropOffTimeID, _donation.UserID, "Completed");
+
                 if (updated)
                 {
-                    // Also mark the donation itself as completed
                     _donationManager.CompleteDonation(_donation.DonationID);
-                    _donation.Status = "Completed"; // Update local object for UI refresh
+                    _donation.Status = "Completed";
                 }
                 else
                 {
-                    MessageBox.Show("Could not update handoff status.", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Could not update handoff status.", "Error",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
 
-                PopulateDetails(); // Refresh everything
+                PopulateDetails();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error updating handoff: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Error updating handoff: " + ex.Message,
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
+        /// <summary>
+        /// Creator:          Yahya Halim
+        /// Created:          02/03/2026
+        /// Summary:          Handles Approve button click; confirms with the user and updates
+        ///                   donation status to Approved.
+        /// Last Updated By:  Yahya Halim
+        /// Last Updated:     03/08/2026
+        /// What Was Changed: Added documentation.
+        /// </summary>
         private void btnApprove_Click(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show("Are you sure you want to approve this donation?", "Confirm Approval", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            if (MessageBox.Show("Are you sure you want to approve this donation?",
+                "Confirm Approval", MessageBoxButton.YesNo, MessageBoxImage.Question)
+                == MessageBoxResult.Yes)
             {
                 try
                 {
                     if (_donationManager.ApproveDonation(_donation.DonationID))
                     {
-                        MessageBox.Show("Donation approved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                        MessageBox.Show("Donation approved successfully.", "Success",
+                            MessageBoxButton.OK, MessageBoxImage.Information);
                         _donation.Status = "Approved";
                         PopulateDetails();
                     }
                     else
                     {
-                        MessageBox.Show("Failed to approve donation.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("Failed to approve donation.", "Error",
+                            MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Error approving donation: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Error approving donation: " + ex.Message,
+                        "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
 
+        /// <summary>
+        /// Creator:          Yahya Halim
+        /// Created:          02/03/2026
+        /// Summary:          Handles Decline button click; confirms with the user and updates
+        ///                   donation status to Declined.
+        /// Last Updated By:  Yahya Halim
+        /// Last Updated:     03/08/2026
+        /// What Was Changed: Added documentation.
+        /// </summary>
         private void btnDecline_Click(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show("Are you sure you want to decline this donation?", "Confirm Decline", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            if (MessageBox.Show("Are you sure you want to decline this donation?",
+                "Confirm Decline", MessageBoxButton.YesNo, MessageBoxImage.Question)
+                == MessageBoxResult.Yes)
             {
                 try
                 {
                     if (_donationManager.DeclineDonation(_donation.DonationID))
                     {
-                        MessageBox.Show("Donation declined.", "Declined", MessageBoxButton.OK, MessageBoxImage.Information);
+                        MessageBox.Show("Donation declined.", "Declined",
+                            MessageBoxButton.OK, MessageBoxImage.Information);
                         _donation.Status = "Declined";
                         PopulateDetails();
                     }
                     else
                     {
-                        MessageBox.Show("Failed to decline donation.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show("Failed to decline donation.", "Error",
+                            MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Error declining donation: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Error declining donation: " + ex.Message,
+                        "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }

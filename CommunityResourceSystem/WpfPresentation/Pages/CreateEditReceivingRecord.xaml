@@ -1,232 +1,365 @@
-﻿<Page x:Class="WpfPresentation.Pages.CreateEditReceivingRecord"
+﻿<!--
+    <Summary>
+    Creator: Caspian Wilson
+    Created: 02/13/2026
+    Summary: XAML file for displaying receiving record data and editing.
+    Last Updated By: Edward McKeown
+    Last Updated: 04/15/2026
+    What Was Changed: Added standard summary block outside Page element. Fixed header
+                      title from "Changes with Content" placeholder to correct title.
+                      Replaced flat zebra-stripe Rectangle table layout with a clean
+                      card-style two-column form Grid. Converted Label elements to
+                      TextBlock FontWeight=SemiBold. Applied BtnPrimary to Submit.
+                      Moved Go Back button (btn_Create) out of floating overlay into
+                      a proper footer row outside the ScrollViewer with BtnMuted style.
+                      Removed LightSlateGray/LightGray Rectangle stripe decorations.
+                      Added consistent Height=28 Padding=6,0 to all inputs.
+                      All x:Name and Click handlers unchanged.
+    Last Updated By: Yahya Halim
+    Last Updated: 03/27/2026
+    What Was Changed: Accommodating the Tag in View details — added Category Tag
+                      section with Category_Input TextBox, Category_Display_Border,
+                      Category_Display TextBlock, lbl_view_tag Label, and
+                      pnlCategoryTags WrapPanel with quick-tag buttons.
+    Last Updated By: Edward McKeown
+    Last Updated: 04/24/2026
+    What Was Changed: Restored Category Tag section (Category_Input, pnlCategoryTags,
+                      Category_Display, Category_Display_Border) required by
+                      CreateEditReceivingRecord.xaml.cs code-behind; section was
+                      absent from project files version but present in repo code-behind.
+                      Applied project files card-style layout to category section
+                      matching existing form style.
+    </Summary>
+-->
+<Page x:Class="WpfPresentation.Pages.CreateEditReceivingRecord"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      mc:Ignorable="d" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
       MaxHeight="485" MaxWidth="850"
-      Title="Feature Name"
+      Title="Receiving Record"
       Background="White">
 
-    
-    <!--
-    /// <summary>
-    /// Creator: Caspian Wilson
-    /// Created: 02/13/2026   
-    /// Summary: Xaml file for displaying receiving record data, and editing.
-    /// Last Updated By: Yahya Halim
-    /// Last Updated: 03/27/2026
-    /// What Was Changed: Accomodating the Tag in View details
-    
-    /// </summary>
-    -->
-    
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition />
-            <!-- Content Area -->
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="Changes with Content" 
-                       FontSize="20" FontWeight="Bold" 
+            <TextBlock Text="Create / Edit Receiving Record"
+                       FontSize="20" FontWeight="Bold"
                        Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-                BorderThickness="1" Margin="10" Padding="15">
+        <!-- Content Card -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="16">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <Grid Width="800" Margin="0, 0, 0, 0">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="25"/>
-                        <RowDefinition Height="35"/>
-                        <RowDefinition Height="45"/>
-                        <RowDefinition/>
-                        <RowDefinition Height="35"/>
-                        <RowDefinition Height="45"/>
-                        <RowDefinition/>
-                        <RowDefinition Height="25"/>
-                        <RowDefinition Height="105"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="25"/>
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="25"/>
-                        <ColumnDefinition Width="200"/>
-                        <ColumnDefinition />
-                        <ColumnDefinition Width="200"/>
-                        <ColumnDefinition />
-                        <ColumnDefinition Width="200"/>
-                        <ColumnDefinition Width="25"/>
-                    </Grid.ColumnDefinitions>
+                <StackPanel>
 
-                    <!-- Data Slots for Rows 1 and 2 -->
-                    <Rectangle Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="7" Fill="#ededed" />
-                    <Grid Grid.Column="0" Grid.ColumnSpan="7" Grid.Row="0"  HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock x:Name="txtDisplay_Text"  Text="Leave blank to leave unchanged" FontStyle="Italic"></TextBlock>
-                    </Grid>
+                    <!-- Hint -->
+                    <Border Background="#F0F0F0" BorderBrush="#CCCCCC"
+                            BorderThickness="1" CornerRadius="4"
+                            Padding="10,6" Margin="0,0,0,16">
+                        <TextBlock x:Name="txtDisplay_Text"
+                                   Text="Leave blank to leave unchanged."
+                                   FontStyle="Italic" FontSize="12"
+                                   Foreground="#555555"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
 
-                    <Rectangle Grid.Row="1" Grid.Column="0" Fill="LightSlateGray" />
-
-                    <Rectangle Grid.Row="1" Grid.Column="1" Fill="LightGray" />
-                    <Grid Grid.Column="1" Grid.Row="1"  HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="Receiving Record ID" FontWeight="Bold"></TextBlock>
-                    </Grid>
-                    <Label x:Name="ReceivingRecordID_WarningLabel" Content="" Foreground="Red" Height="30" VerticalAlignment="Top" Grid.Column="1" Grid.ColumnSpan="1" Grid.Row="2"/>
-                    <Grid Grid.Column="1" Grid.ColumnSpan="1" Grid.Row="2"  HorizontalAlignment="Center" VerticalAlignment="Center" Width="180" Height="15" Margin="0, 15, 0, 0">
-                        <Border BorderThickness="1" BorderBrush="Gray" x:Name="ReceivingRecordID_Display_Border" Visibility="Collapsed">
-                            <TextBlock x:Name="ReceivingRecordID_Display" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBlock>
-                        </Border>
-                    </Grid>
-
-                    <Rectangle Grid.Row="1" Grid.Column="2" Fill="LightSlateGray" />
-
-                    <Rectangle Grid.Row="1" Grid.Column="3" Fill="LightGray" />
-                    <Grid Grid.Column="3" Grid.Row="1"  HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="Perishable Batch ID" FontWeight="Bold"></TextBlock>
-                    </Grid>
-                    <Label x:Name="PerishableBatchID_WarningLabel" Content="" Foreground="Red" Height="30" VerticalAlignment="Top" Grid.Column="3" Grid.ColumnSpan="1" Grid.Row="2"/>
-                    <Grid Grid.Column="3" Grid.ColumnSpan="1" Grid.Row="2"  HorizontalAlignment="Center" VerticalAlignment="Center" Width="180" Margin="0, 15, 0, 0">
-                        <Border BorderThickness="1" BorderBrush="Gray" x:Name="PerishableBatchID_Display_Border" Visibility="Collapsed">
-                            <TextBlock x:Name="PerishableBatchID_Display" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center" ></TextBlock>
-                        </Border>
-                        <ComboBox x:Name="PerishableBatchID_Input" BorderBrush="Black"></ComboBox>
-                    </Grid>
-
-                    <Rectangle Grid.Row="1" Grid.Column="4" Fill="LightSlateGray" />
-
-                    <Rectangle Grid.Row="1" Grid.Column="5" Fill="LightGray" />
-                    <Grid Grid.Column="5" Grid.Row="1"  HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="Item ID" FontWeight="Bold"></TextBlock>
-                    </Grid>
-                    <Label x:Name="ItemID_WarningLabel" Content="" Foreground="Red" Height="30" VerticalAlignment="Top" Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="2"/>
-                    <Grid Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="2"  HorizontalAlignment="Center" VerticalAlignment="Center" Width="180" Margin="0, 15, 0, 0">
-                        <Border BorderThickness="1" BorderBrush="Gray" x:Name="ItemID_Display_Border" Visibility="Collapsed">
-                            <TextBlock x:Name="ItemID_Display" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBlock>
-                        </Border>
-                        <ComboBox x:Name="ItemID_Input" BorderBrush="Black"></ComboBox>
-                    </Grid>
-
-                    <Rectangle Grid.Row="1" Grid.Column="6" Fill="LightSlateGray" />
-
-                    <Rectangle Grid.Row="4" Grid.Column="0" Fill="LightSlateGray" />
-
-                    <Rectangle Grid.Row="4" Grid.Column="1" Fill="LightGray" />
-                    <Grid Grid.Row="4" Grid.Column="1"  HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="Donor Email" FontWeight="Bold"></TextBlock>
-                    </Grid>
-                    <Label x:Name="DonorID_WarningLabel" Content="" Foreground="Red" Height="30" VerticalAlignment="Top" Grid.Column="1" Grid.ColumnSpan="1" Grid.Row="5"/>
-                    <Grid Grid.Column="1" Grid.ColumnSpan="1" Grid.Row="5"  HorizontalAlignment="Center" VerticalAlignment="Center" Width="180" Margin="0, 15, 0, 0">
-                        <Border BorderThickness="1" BorderBrush="Gray" x:Name="DonorID_Display_Border" Visibility="Collapsed">
-                            <TextBlock x:Name="DonorID_Display" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBlock>
-                        </Border>
-                        <ComboBox x:Name="DonorID_Input" BorderBrush="Black"></ComboBox>
-                    </Grid>
-
-                    <Rectangle Grid.Row="4" Grid.Column="2" Fill="LightSlateGray" />
-
-                    <Rectangle Grid.Row="4" Grid.Column="3" Fill="LightGray" />
-                    <Grid Grid.Row="4" Grid.Column="3"  HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="Receiving User Email" FontWeight="Bold"></TextBlock>
-                    </Grid>
-                    <Label x:Name="ReceivingUserID_WarningLabel" Content="" Foreground="Red" Height="30" VerticalAlignment="Top" Grid.Column="3" Grid.ColumnSpan="1" Grid.Row="5"/>
-                    <Grid Grid.Column="3" Grid.ColumnSpan="1" Grid.Row="5"  HorizontalAlignment="Center" VerticalAlignment="Center" Width="180" Margin="0, 15, 0, 0">
-                        <Border BorderThickness="1" BorderBrush="Gray" x:Name="ReceivingUserID_Display_Border" Visibility="Collapsed">
-                            <TextBlock x:Name="ReceivingUserID_Display" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center" ></TextBlock>
-                        </Border>
-                        <ComboBox x:Name="ReceivingUserID_Input" BorderBrush="Black"></ComboBox>
-                    </Grid>
-
-                    <Rectangle Grid.Row="4" Grid.Column="4" Fill="LightSlateGray" />
-
-                    <Rectangle Grid.Row="4" Grid.Column="5" Fill="LightGray" />
-                    <Grid Grid.Row="4" Grid.Column="5"  HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="Date Received" FontWeight="Bold"></TextBlock>
-                    </Grid>
-                    <Label x:Name="DateReceived_WarningLabel" Content="" Foreground="Red" Height="30" VerticalAlignment="Top" Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="5"/>
-                    <Grid Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="5"  HorizontalAlignment="Center" VerticalAlignment="Center" Width="180" Margin="0, 15, 0, 0">
-                        <Border BorderThickness="1" BorderBrush="Gray" x:Name="DateReceived_Display_Border" Visibility="Collapsed">
-                            <TextBlock x:Name="DateReceived_Display" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBlock>
-                        </Border>
-                        <DatePicker x:Name="DateReceived_Input" BorderBrush="Black"  Height="22.5"></DatePicker>
-                    </Grid>
-
-                    <Rectangle Grid.Row="4" Grid.Column="6" Fill="LightSlateGray" />
-
-                    <Rectangle Grid.Row="7" Grid.Column="0" Fill="LightSlateGray" />
-
-                    <Rectangle Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="3" Fill="LightGray" />
-                    <Grid Grid.Row="7" Grid.Column="2"  HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="Notes" FontWeight="Bold"></TextBlock>
-                    </Grid>
-                    <Label x:Name="Notes_WarningLabel" Content="" Foreground="Red" Height="30" VerticalAlignment="Top" Grid.Column="1" Grid.ColumnSpan="3" Grid.Row="8"/>
-                    <Grid Grid.Column="1" Grid.ColumnSpan="3" Grid.Row="8"  HorizontalAlignment="Left" VerticalAlignment="Center">
-                        <Border BorderThickness="1" BorderBrush="Gray" x:Name="Notes_Display_Border" Visibility="Collapsed">
-                            <TextBlock x:Name="Notes_Display" Height="90" Width="470" Grid.ColumnSpan="3" Margin="2.5, 0, 0, 0" Visibility="Collapsed"></TextBlock>
-                        </Border>
-                        <TextBox x:Name="Notes_Input" TextChanged="Notes_Input_TextChanged" Height="70" Width="470" Grid.ColumnSpan="3" Margin="2.5, 20, 0, 0" TextWrapping="Wrap" BorderBrush="Black"></TextBox>
-                    </Grid>
-
-                    <Rectangle Grid.Row="7" Grid.Column="4" Fill="LightSlateGray" />
-
-                    <Rectangle Grid.Row="7" Grid.Column="5" Fill="LightGray" />
-                    <Grid Grid.Column="5" Grid.Row="7"  HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="Unit" FontWeight="Bold"></TextBlock>
-                    </Grid>
-
-                    <Label x:Name="Unit_WarningLabel" Content="" Foreground="Red" Height="30" VerticalAlignment="Top" Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="8"/>
-                    <Grid Grid.Column="5" Grid.ColumnSpan="1" Grid.Row="8"  HorizontalAlignment="Center" VerticalAlignment="Center" Width="180" Margin="0, 0, 0, 30">
-                        <Border BorderThickness="1" BorderBrush="Gray" x:Name="Unit_Display_Border" Visibility="Collapsed">
-                            <TextBlock x:Name="Unit_Display" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBlock>
-                        </Border>
-                        <TextBox x:Name="Unit_Input" MaxLength="50" TextChanged="Unit_Input_TextChanged" BorderBrush="Black" Height="20"></TextBox>
-                    </Grid>
-
-                    <!-- Category Row -->
-                    <Rectangle Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="7" Fill="LightSlateGray" Height="1"/>
-                    <Grid Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="5" Margin="0,5">
+                    <!-- Row 1: Receiving Record ID / Perishable Batch ID / Item ID -->
+                    <Grid Margin="0,0,0,14">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <StackPanel Orientation="Vertical">
-                            <TextBlock Text="Category Tag" FontWeight="Bold" Margin="0,0,10,5"/>
-                            <Border BorderThickness="1" BorderBrush="Gray" x:Name="Category_Display_Border" Visibility="Collapsed" Padding="5,2">
-                                <TextBlock x:Name="Category_Display" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="13" Foreground="#1565C0"/>
+
+                        <!-- Receiving Record ID -->
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Receiving Record ID"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                    x:Name="ReceivingRecordID_Display_Border"
+                                    Visibility="Collapsed" Height="28">
+                                <TextBlock x:Name="ReceivingRecordID_Display"
+                                           VerticalAlignment="Center"
+                                           Margin="6,0"/>
                             </Border>
-                            <TextBox x:Name="Category_Input" Width="150" HorizontalAlignment="Left" BorderBrush="Black"/>
+                            <Label x:Name="ReceivingRecordID_WarningLabel"
+                                   Content="" Foreground="Red"
+                                   Padding="0" Height="18" FontSize="11"/>
                         </StackPanel>
-                        <StackPanel Grid.Column="1" Orientation="Vertical" Margin="10,0,0,0">
-                            <TextBlock   Text="Quick Tags" FontStyle="Italic" FontSize="10" Margin="0,0,0,5"/>
-                            <Label x:Name="lbl_view_tag"></Label>
-                            <WrapPanel x:Name="pnlCategoryTags">
-                                <Button x:Name="btnFrozen" Content="Frozen" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#E3F2FD" BorderBrush="#2196F3"/>
-                                <Button x:Name="btnCanned" Content="Canned" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#FFF3E0" BorderBrush="#FF9800"/>
-                                <Button x:Name="btnProduce" Content="Produce" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#E8F5E9" BorderBrush="#4CAF50"/>
-                                <Button x:Name="btnDairy" Content="Dairy" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#F3E5F5" BorderBrush="#9C27B0"/>
-                                <Button x:Name="btnBakery" Content="Bakery" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#FFFDE7" BorderBrush="#FBC02D"/>
-                                <Button x:Name="btnMeat" Content="Meat" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#FFEBEE" BorderBrush="#F44336"/>
-                                <Button x:Name="btnOther" Content="Other" Margin="0,0,5,5" Padding="5,2" Click="TagButton_Click" Background="#ECEFF1" BorderBrush="#607D8B"/>
-                            </WrapPanel>
+
+                        <!-- Perishable Batch ID -->
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Perishable Batch ID"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                    x:Name="PerishableBatchID_Display_Border"
+                                    Visibility="Collapsed" Height="28">
+                                <TextBlock x:Name="PerishableBatchID_Display"
+                                           Visibility="Collapsed"
+                                           VerticalAlignment="Center"
+                                           Margin="6,0"/>
+                            </Border>
+                            <ComboBox x:Name="PerishableBatchID_Input"
+                                      Height="28" VerticalContentAlignment="Center"/>
+                            <Label x:Name="PerishableBatchID_WarningLabel"
+                                   Content="" Foreground="Red"
+                                   Padding="0" Height="18" FontSize="11"/>
+                        </StackPanel>
+
+                        <!-- Item ID -->
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Item ID"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                    x:Name="ItemID_Display_Border"
+                                    Visibility="Collapsed" Height="28">
+                                <TextBlock x:Name="ItemID_Display"
+                                           Visibility="Collapsed"
+                                           VerticalAlignment="Center"
+                                           Margin="6,0"/>
+                            </Border>
+                            <ComboBox x:Name="ItemID_Input"
+                                      Height="28" VerticalContentAlignment="Center"/>
+                            <Label x:Name="ItemID_WarningLabel"
+                                   Content="" Foreground="Red"
+                                   Padding="0" Height="18" FontSize="11"/>
                         </StackPanel>
                     </Grid>
 
-                    <Rectangle Grid.Row="9" Grid.Column="6" Fill="LightSlateGray" />
+                    <!-- Row 2: Donor Email / Receiving User Email / Date Received -->
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-                    <Rectangle Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="7" Fill="#ededed" />
-                    <Grid Grid.Row="10" Grid.Column="1">
-                        <Button x:Name="btn_Submit" Content="Submit" Width="70" Height="20" Click="btn_Submit_Click"></Button>
+                        <!-- Donor Email -->
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Donor Email"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                    x:Name="DonorID_Display_Border"
+                                    Visibility="Collapsed" Height="28">
+                                <TextBlock x:Name="DonorID_Display"
+                                           Visibility="Collapsed"
+                                           VerticalAlignment="Center"
+                                           Margin="6,0"/>
+                            </Border>
+                            <ComboBox x:Name="DonorID_Input"
+                                      Height="28" VerticalContentAlignment="Center"/>
+                            <Label x:Name="DonorID_WarningLabel"
+                                   Content="" Foreground="Red"
+                                   Padding="0" Height="18" FontSize="11"/>
+                        </StackPanel>
+
+                        <!-- Receiving User Email -->
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Receiving User Email"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                    x:Name="ReceivingUserID_Display_Border"
+                                    Visibility="Collapsed" Height="28">
+                                <TextBlock x:Name="ReceivingUserID_Display"
+                                           Visibility="Collapsed"
+                                           VerticalAlignment="Center"
+                                           Margin="6,0"/>
+                            </Border>
+                            <ComboBox x:Name="ReceivingUserID_Input"
+                                      Height="28" VerticalContentAlignment="Center"/>
+                            <Label x:Name="ReceivingUserID_WarningLabel"
+                                   Content="" Foreground="Red"
+                                   Padding="0" Height="18" FontSize="11"/>
+                        </StackPanel>
+
+                        <!-- Date Received -->
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Date Received"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                    x:Name="DateReceived_Display_Border"
+                                    Visibility="Collapsed" Height="28">
+                                <TextBlock x:Name="DateReceived_Display"
+                                           Visibility="Collapsed"
+                                           VerticalAlignment="Center"
+                                           Margin="6,0"/>
+                            </Border>
+                            <DatePicker x:Name="DateReceived_Input"
+                                        Height="28"/>
+                            <Label x:Name="DateReceived_WarningLabel"
+                                   Content="" Foreground="Red"
+                                   Padding="0" Height="18" FontSize="11"/>
+                        </StackPanel>
                     </Grid>
 
-                </Grid>
+                    <!-- Row 3: Notes / Unit -->
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="180"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Notes -->
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Notes"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                    x:Name="Notes_Display_Border"
+                                    Visibility="Collapsed">
+                                <TextBlock x:Name="Notes_Display"
+                                           Visibility="Collapsed"
+                                           Height="80" TextWrapping="Wrap"
+                                           Margin="6"/>
+                            </Border>
+                            <TextBox x:Name="Notes_Input"
+                                     Height="80" Padding="6"
+                                     TextWrapping="Wrap" AcceptsReturn="True"
+                                     VerticalScrollBarVisibility="Auto"
+                                     TextChanged="Notes_Input_TextChanged"/>
+                            <Label x:Name="Notes_WarningLabel"
+                                   Content="" Foreground="Red"
+                                   Padding="0" Height="18" FontSize="11"/>
+                        </StackPanel>
+
+                        <!-- Unit -->
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Unit"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                    x:Name="Unit_Display_Border"
+                                    Visibility="Collapsed" Height="28">
+                                <TextBlock x:Name="Unit_Display"
+                                           Visibility="Collapsed"
+                                           VerticalAlignment="Center"
+                                           Margin="6,0"/>
+                            </Border>
+                            <TextBox x:Name="Unit_Input"
+                                     MaxLength="50" Height="28"
+                                     Padding="6,0" VerticalContentAlignment="Center"
+                                     TextChanged="Unit_Input_TextChanged"/>
+                            <Label x:Name="Unit_WarningLabel"
+                                   Content="" Foreground="Red"
+                                   Padding="0" Height="18" FontSize="11"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Row 4: Category Tag -->
+                    <Border BorderBrush="#E0E0E0" BorderThickness="0,1,0,0"
+                            Padding="0,12,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Category Input + Display -->
+                            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                <TextBlock Text="Category Tag"
+                                           FontWeight="SemiBold" FontSize="12"
+                                           Margin="0,0,0,4"/>
+                                <Border BorderBrush="#CCCCCC" BorderThickness="1"
+                                        x:Name="Category_Display_Border"
+                                        Visibility="Collapsed" Height="28"
+                                        Padding="6,0">
+                                    <TextBlock x:Name="Category_Display"
+                                               Visibility="Collapsed"
+                                               VerticalAlignment="Center"
+                                               FontSize="13" Foreground="#1565C0"/>
+                                </Border>
+                                <TextBox x:Name="Category_Input"
+                                         Width="150" Height="28"
+                                         Padding="6,0"
+                                         VerticalContentAlignment="Center"
+                                         HorizontalAlignment="Left"/>
+                            </StackPanel>
+
+                            <!-- Quick Tags -->
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Quick Tags"
+                                           FontStyle="Italic" FontSize="10"
+                                           Foreground="#666666"
+                                           Margin="0,0,0,6"/>
+                                <Label x:Name="lbl_view_tag" Padding="0" Height="18"/>
+                                <WrapPanel x:Name="pnlCategoryTags">
+                                    <Button x:Name="btnFrozen" Content="Frozen"
+                                            Margin="0,0,5,5" Padding="5,2"
+                                            Click="TagButton_Click"
+                                            Background="#E3F2FD" BorderBrush="#2196F3"/>
+                                    <Button x:Name="btnCanned" Content="Canned"
+                                            Margin="0,0,5,5" Padding="5,2"
+                                            Click="TagButton_Click"
+                                            Background="#FFF3E0" BorderBrush="#FF9800"/>
+                                    <Button x:Name="btnProduce" Content="Produce"
+                                            Margin="0,0,5,5" Padding="5,2"
+                                            Click="TagButton_Click"
+                                            Background="#E8F5E9" BorderBrush="#4CAF50"/>
+                                    <Button x:Name="btnDairy" Content="Dairy"
+                                            Margin="0,0,5,5" Padding="5,2"
+                                            Click="TagButton_Click"
+                                            Background="#F3E5F5" BorderBrush="#9C27B0"/>
+                                    <Button x:Name="btnBakery" Content="Bakery"
+                                            Margin="0,0,5,5" Padding="5,2"
+                                            Click="TagButton_Click"
+                                            Background="#FFFDE7" BorderBrush="#FBC02D"/>
+                                    <Button x:Name="btnMeat" Content="Meat"
+                                            Margin="0,0,5,5" Padding="5,2"
+                                            Click="TagButton_Click"
+                                            Background="#FFEBEE" BorderBrush="#F44336"/>
+                                    <Button x:Name="btnOther" Content="Other"
+                                            Margin="0,0,5,5" Padding="5,2"
+                                            Click="TagButton_Click"
+                                            Background="#ECEFF1" BorderBrush="#607D8B"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                </StackPanel>
             </ScrollViewer>
         </Border>
-        <Button x:Name="btn_Create" Content="Go Back" Width="70" Height="20" Click="Btn_GoBack_Click" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0, 0, 30, 0"></Button>
+
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btn_Submit"
+                        Content="Submit"
+                        Width="100" Height="32" Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        Click="btn_Submit_Click"/>
+                <Button x:Name="btn_Create"
+                        Content="Go Back"
+                        Width="90" Height="32"
+                        Style="{StaticResource BtnMuted}"
+                        Click="Btn_GoBack_Click"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>

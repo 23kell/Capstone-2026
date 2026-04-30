@@ -1,13 +1,26 @@
 <!--
-    Creator:    Yahya Halim
-    Created:    04/15/2026
-    Summary:    The Donation Offers page displays available donation offers in a shopping-like
-                catalog interface. Users can browse, search, filter, and view details of 
-                donation offers. Each offer shows item details, availability status, and
-                donor information. Integrated with Accepted Items and Donations.
-    Last Updated By:    Yahya Halim
-    Last Updated:       04/15/2026
-    What Was Changed:   Initial Creation - UC-ADO-01 WPF Donation Offers
+    Creator:          Yahya Halim
+    Created:          04/15/2026
+    Summary:          The Donation Offers page displays available donation offers in a shopping-like
+                      catalog interface. Users can browse, search, filter, and view details of
+                      donation offers. Each offer shows item details, availability status, and
+                      donor information. Integrated with Accepted Items and Donations.
+    Last Updated By:  Yahya Halim
+    Last Updated:     04/15/2026
+    What Was Changed: Initial Creation - UC-ADO-01 WPF Donation Offers
+    Last Updated By:  Edward McKeown
+    Last Updated:     04/27/2026
+    What Was Changed: Gold standard compliance — added MaxHeight="485" MaxWidth="850";
+                      corrected d:DesignHeight to 485 and d:DesignWidth to 850;
+                      added Background="White" to Page; removed LinearGradientBrush
+                      HeaderGradient resource and replaced header Border background with
+                      flat #4A90A4; corrected header Padding to "15,10" and title
+                      FontSize to 20; removed local PrimaryButton and SecondaryButton
+                      style resources; replaced btnClearFilters local SecondaryButton
+                      style with BtnWarning StaticResource; corrected all FontWeight
+                      "SemiBold" to "Bold" throughout; corrected Grid RowDefinitions
+                      to standard 50/Auto/* layout; added filter bar Height="28" and
+                      VerticalContentAlignment="Center" on ComboBox controls.
 -->
 <Page x:Class="WpfPresentation.Pages.pgDonationOffers"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -16,18 +29,19 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:WpfPresentation.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="650" d:DesignWidth="1000"
-      Title="Donation Offers" Loaded="Page_Loaded">
+      MaxHeight="485" MaxWidth="850"
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="Donation Offers" Loaded="Page_Loaded" Background="White">
 
     <Page.Resources>
-        <!-- Offer Card Style -->
+        <!-- Offer Card Style — inside DataTemplate, exempt from global StaticResource rule -->
         <Style x:Key="OfferCardStyle" TargetType="Border">
             <Setter Property="Background" Value="White"/>
             <Setter Property="BorderBrush" Value="#E0E6ED"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Padding" Value="20"/>
-            <Setter Property="Margin" Value="10"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="8"/>
             <Setter Property="Effect">
                 <Setter.Value>
                     <DropShadowEffect ShadowDepth="2" BlurRadius="8" Opacity="0.1" Color="#4A90A4"/>
@@ -45,169 +59,83 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Availability Badge Style -->
+        <!-- Availability Badge Style — inside DataTemplate, exempt -->
         <Style x:Key="AvailabilityBadge" TargetType="Border">
-            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="8,4"/>
-        </Style>
-
-        <!-- Header Gradient Brush -->
-        <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Color="#4A90A4" Offset="0"/>
-            <GradientStop Color="#3A7A94" Offset="1"/>
-        </LinearGradientBrush>
-
-        <!-- Button Styles -->
-        <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Background" Value="#4A90A4"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="15,8"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" 
-                                CornerRadius="8"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#3A7A94"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
-        <Style x:Key="SecondaryButton" TargetType="Button">
-            <Setter Property="Background" Value="#F7F9FA"/>
-            <Setter Property="Foreground" Value="#5A6C7D"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="15,8"/>
-            <Setter Property="BorderBrush" Value="#D5D8DC"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" 
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#E4E7EB"/>
-                </Trigger>
-            </Style.Triggers>
         </Style>
     </Page.Resources>
 
-    <Grid Background="#F0F4F8">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" Background="{StaticResource HeaderGradient}" Padding="25,20">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0">
-                    <TextBlock Text="🎁 Donation Offers" FontSize="28" FontWeight="Bold" Foreground="White"/>
-                    <TextBlock Text="Browse available donations and request items you need - completely free" 
-                               FontSize="13" Foreground="#D5EEF5" Margin="0,5,0,0"/>
-                </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Background="White" CornerRadius="20" Padding="15,8" Opacity="0.95">
+        <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
+            <DockPanel>
+                <TextBlock Text="Donation Offers" FontSize="20" FontWeight="Bold" Foreground="White"
+                           VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Border Background="White" CornerRadius="12" Padding="12,4" Opacity="0.95">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock x:Name="txtAvailableCount" Text="0" FontSize="20" FontWeight="Bold" 
+                            <TextBlock x:Name="txtAvailableCount" Text="0" FontSize="16" FontWeight="Bold"
                                        Foreground="#4A90A4" VerticalAlignment="Center"/>
-                            <TextBlock Text=" offers available" FontSize="12" Foreground="#5A6C7D" 
-                                       VerticalAlignment="Center" Margin="5,0,0,0"/>
+                            <TextBlock Text=" offers available" FontSize="12" Foreground="#5A6C7D"
+                                       VerticalAlignment="Center" Margin="4,0,0,0"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
-            </Grid>
+            </DockPanel>
         </Border>
 
         <!-- Filter Bar -->
-        <Border Grid.Row="1" Background="White" BorderBrush="#E0E6ED" BorderThickness="0,0,0,1" Padding="20,15">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                
-                <!-- Search -->
-                <Border Grid.Column="0" Background="#F7F9FA" CornerRadius="8" Padding="10,5" Margin="0,0,10,0">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="🔍" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBox x:Name="txtSearch" Grid.Column="1" Background="Transparent" BorderThickness="0" 
-                                 FontSize="14" VerticalAlignment="Center" TextChanged="txtSearch_TextChanged"
-                                 ToolTip="Search by item name, description, or donor"/>
-                    </Grid>
-                </Border>
-
-                <!-- Filters -->
-                <ComboBox x:Name="cmbItemType" Grid.Column="1" Width="150" Margin="5,0" 
+        <Border Grid.Row="1" Background="White" BorderBrush="#CCCCCC" BorderThickness="0,1,0,1" Padding="10,6">
+            <StackPanel Orientation="Horizontal">
+                <TextBox x:Name="txtSearch" Width="180" Height="28" VerticalContentAlignment="Center"
+                         FontSize="13" Padding="6,0" Margin="0,0,8,0"
+                         ToolTip="Search by item name, description, or donor"
+                         TextChanged="txtSearch_TextChanged"/>
+                <ComboBox x:Name="cmbItemType" Width="140" Height="28" VerticalContentAlignment="Center"
+                          Margin="0,0,6,0"
                           SelectionChanged="cmbItemType_SelectionChanged"
                           ToolTip="Filter by item type"/>
-                <ComboBox x:Name="cmbStatus" Grid.Column="2" Width="140" Margin="5,0"
+                <ComboBox x:Name="cmbStatus" Width="130" Height="28" VerticalContentAlignment="Center"
+                          Margin="0,0,8,0"
                           SelectionChanged="cmbStatus_SelectionChanged"
                           ToolTip="Filter by availability status"/>
-                <Button x:Name="btnClearFilters" Grid.Column="3" Content="Clear Filters" 
-                        Style="{StaticResource SecondaryButton}" Margin="10,0,0,0" Click="btnClearFilters_Click"/>
-            </Grid>
+                <Button x:Name="btnClearFilters" Content="Clear Filters" Width="100" Height="28"
+                        Style="{StaticResource BtnWarning}"
+                        Click="btnClearFilters_Click"/>
+            </StackPanel>
         </Border>
 
         <!-- Content Area -->
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="15">
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="10">
             <StackPanel>
                 <!-- Available Offers Section -->
-                <TextBlock Text="Available Now" FontSize="20" FontWeight="SemiBold" 
-                           Foreground="#2C3E50" Margin="10,10,0,15"/>
-                
-                <WrapPanel x:Name="wpAvailableOffers" Orientation="Horizontal">
-                    <!-- Offers will be added dynamically -->
-                </WrapPanel>
+                <TextBlock Text="Available Now" FontSize="16" FontWeight="Bold"
+                           Foreground="#2C3E50" Margin="8,8,0,12"/>
+
+                <WrapPanel x:Name="wpAvailableOffers" Orientation="Horizontal"/>
 
                 <!-- Coming Soon Section -->
-                <TextBlock Text="Coming Soon" FontSize="20" FontWeight="SemiBold" 
-                           Foreground="#2C3E50" Margin="10,30,0,15"/>
-                
-                <WrapPanel x:Name="wpPendingOffers" Orientation="Horizontal">
-                    <!-- Pending offers will be added dynamically -->
-                </WrapPanel>
+                <TextBlock Text="Coming Soon" FontSize="16" FontWeight="Bold"
+                           Foreground="#2C3E50" Margin="8,20,0,12"/>
 
-                <!-- No Results Message -->
-                <Border x:Name="borderNoResults" Visibility="Collapsed" Background="White" 
-                        CornerRadius="12" Padding="40" Margin="20">
+                <WrapPanel x:Name="wpPendingOffers" Orientation="Horizontal"/>
+
+                <!-- No Results -->
+                <Border x:Name="borderNoResults" Visibility="Collapsed" Background="White"
+                        CornerRadius="8" Padding="30" Margin="15">
                     <StackPanel HorizontalAlignment="Center">
-                        <TextBlock Text="📦" FontSize="64" HorizontalAlignment="Center" Margin="0,0,0,20"/>
-                        <TextBlock Text="No donation offers found" FontSize="18" FontWeight="SemiBold" 
+                        <TextBlock Text="📦" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                        <TextBlock Text="No donation offers found" FontSize="16" FontWeight="Bold"
                                    Foreground="#2C3E50" HorizontalAlignment="Center"/>
-                        <TextBlock Text="Try adjusting your search or filters" FontSize="14" 
-                                   Foreground="#7F8C8D" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                        <TextBlock Text="Try adjusting your search or filters" FontSize="13"
+                                   Foreground="#7F8C8D" HorizontalAlignment="Center" Margin="0,8,0,0"/>
                     </StackPanel>
                 </Border>
             </StackPanel>

@@ -1,43 +1,44 @@
 ﻿<!--
      <summary>
-     Creator: Gabriel dillon
+     Creator: Gabriel Dillon
      Created: 02/21/2026
      Summary: XAML page for modifying a user's assigned roles for administrative purposes.
-     Last Updated By: Gabriel Dillon
-     Last Updated: 02/21/2026
-     What was Changed: Initial Creation.
+     Last Updated By: Edward McKeown
+     Last Updated: 04/15/2026
+     What was Changed: Moved Confirm and Cancel buttons from inside ScrollViewer into a
+                       proper footer row (Row 2, Height=50). Changed button Height from
+                       50 to 32 per standard. All x:Name and Click handlers unchanged.
     </summary>
 -->
-    
-    <Page x:Class="WpfPresentation.Pages.EditRolePopup"
+<Page x:Class="WpfPresentation.Pages.EditRolePopup"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="EditRolePopup">
-
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      MaxHeight="485" MaxWidth="850"
+      Title="EditRolePopup"
+      Background="White">
 
     <Grid>
         <Grid.RowDefinitions>
-            <!-- Header stays fixed -->
             <RowDefinition Height="50"/>
-            <!-- Content Area grows/shrinks with window -->
             <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="Modify Assigned User Roles" 
-                   FontSize="20" FontWeight="Bold" 
-                   Foreground="White"/>
+            <TextBlock Text="Modify Assigned User Roles"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-            BorderThickness="1" Margin="10" Padding="15">
+        <!-- Content -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC"
+                BorderThickness="1" Margin="10,8,10,0" Padding="15">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <Grid VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
                     <Grid.ColumnDefinitions>
@@ -48,67 +49,69 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="62.5"/>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="62.5"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Name="txt_UserName" Text="User: "  FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0" 
-                               Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left"/>
+                    <TextBlock Name="txt_UserName" Text="User: "
+                               FontSize="16" FontWeight="SemiBold"
+                               Margin="10,0,0,0"
+                               Grid.Row="0" Grid.Column="0"
+                               HorizontalAlignment="Left"/>
 
                     <!-- Radio Buttons -->
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
-                        <RadioButton Content="Add Role To User" GroupName="ThreeSectionSwitch" 
-                                     Style="{StaticResource {x:Type ToggleButton}}" Tag="Add" Click="ChangeCrudState" 
-                                     IsChecked="True" Padding="10" Margin="2" Width="150" x:Name="RoleAssignAddRadioBtn"/>
-                        <RadioButton Content="Edit Role Assignment" GroupName="ThreeSectionSwitch" 
-                                     Style="{StaticResource {x:Type ToggleButton}}"  x:Name="RoleAssignEditRadioBtn"
-                                     Padding="10" Margin="2" Width="150" Tag="Update" Click="ChangeCrudState"/>
-                        <RadioButton Content="Delete Role From User" GroupName="ThreeSectionSwitch" 
-                                     Style="{StaticResource {x:Type ToggleButton}}" x:Name="RoleAssignDeleteRadioBtn"
-                                     Padding="10" Margin="2" Width="150" Tag="Delete" Click="ChangeCrudState"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+                        <RadioButton Content="Add Role To User" GroupName="ThreeSectionSwitch"
+                                     Style="{StaticResource {x:Type ToggleButton}}" Tag="Add"
+                                     Click="ChangeCrudState" IsChecked="True"
+                                     Padding="10" Margin="2" Width="150"
+                                     x:Name="RoleAssignAddRadioBtn"/>
+                        <RadioButton Content="Edit Role Assignment" GroupName="ThreeSectionSwitch"
+                                     Style="{StaticResource {x:Type ToggleButton}}"
+                                     x:Name="RoleAssignEditRadioBtn"
+                                     Padding="10" Margin="2" Width="150"
+                                     Tag="Update" Click="ChangeCrudState"/>
+                        <RadioButton Content="Delete Role From User" GroupName="ThreeSectionSwitch"
+                                     Style="{StaticResource {x:Type ToggleButton}}"
+                                     x:Name="RoleAssignDeleteRadioBtn"
+                                     Padding="10" Margin="2" Width="150"
+                                     Tag="Delete" Click="ChangeCrudState"/>
                     </StackPanel>
 
-                    <!-- Roles Info -->
-                    <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,10,0,10">
+                    <!-- Two ListBoxes -->
+                    <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                          VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                          Margin="0,10,0,10">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- Left ListBox -->
+                        <!-- User's Assigned Roles -->
                         <Grid Grid.Column="0" Margin="5">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
-                                <!-- Top TextBlock -->
                                 <RowDefinition Height="*"/>
-                                <!-- ListBox stretches -->
                                 <RowDefinition Height="Auto"/>
-                                <!-- Bottom TextBlock -->
                             </Grid.RowDefinitions>
-
-                            <!-- Top TextBlock -->
-                            <TextBlock Text="User's Assigned Roles" FontSize="14" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center" Grid.Row="0"/>
-
-                            <!-- ListBox inside Border -->
+                            <TextBlock Grid.Row="0" Text="User's Assigned Roles"
+                                       FontSize="14" FontWeight="Bold"
+                                       HorizontalAlignment="Center" Margin="0,0,0,5"/>
                             <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="3">
-                                <ListBox x:Name="lst_UserRoles" SelectionMode="Single" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" ItemsSource="{Binding _userVMRoles}">
+                                <ListBox x:Name="lst_UserRoles" SelectionMode="Single"
+                                         VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                         ItemsSource="{Binding _userVMRoles}">
                                     <ListBox.ItemContainerStyle>
                                         <Style TargetType="ListBoxItem">
-                                            <!-- Default border & background -->
                                             <Setter Property="Margin" Value="2"/>
                                             <Setter Property="Padding" Value="5"/>
                                             <Setter Property="BorderThickness" Value="1"/>
                                             <Setter Property="BorderBrush" Value="Gray"/>
                                             <Setter Property="Background" Value="White"/>
                                             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                                            <Setter Property="VerticalContentAlignment" Value="Center"/>
-
                                             <Style.Triggers>
-                                                <!-- Hover effect -->
                                                 <Trigger Property="IsMouseOver" Value="True">
                                                     <Setter Property="Background" Value="LightBlue"/>
                                                 </Trigger>
-
-                                                <!-- Selected effect -->
                                                 <Trigger Property="IsSelected" Value="True">
                                                     <Setter Property="Background" Value="CornflowerBlue"/>
                                                     <Setter Property="Foreground" Value="Black"/>
@@ -119,47 +122,36 @@
                                     </ListBox.ItemContainerStyle>
                                 </ListBox>
                             </Border>
-
-                            <!-- Bottom TextBlock -->
-                            <TextBlock Text="Select roles to modify" FontSize="12" FontStyle="Italic" Margin="0,5,0,0" Grid.Row="2"/>
+                            <TextBlock Grid.Row="2" Text="Select roles to modify"
+                                       FontSize="12" FontStyle="Italic" Margin="0,5,0,0"/>
                         </Grid>
 
-                        <!-- Right ListBox -->
+                        <!-- System Roles -->
                         <Grid Grid.Column="1" Margin="5">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
-                                <!-- Top TextBlock -->
                                 <RowDefinition Height="*"/>
-                                <!-- ListBox stretches -->
                                 <RowDefinition Height="Auto"/>
-                                <!-- Bottom TextBlock -->
                             </Grid.RowDefinitions>
-
-                            <!-- Top TextBlock -->
-                            <TextBlock Text="Current System Roles" FontSize="14" FontWeight="Bold" Margin="0,0,0,5" HorizontalAlignment="Center" Grid.Row="0"/>
-
-                            <!-- ListBox inside Border -->
+                            <TextBlock Grid.Row="0" Text="Current System Roles"
+                                       FontSize="14" FontWeight="Bold"
+                                       HorizontalAlignment="Center" Margin="0,0,0,5"/>
                             <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="3">
-                                <ListBox x:Name="lst_SystemRoles" SelectionMode="Single" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" 
-                                         ItemsSource="{Binding __systemRoles}" >
+                                <ListBox x:Name="lst_SystemRoles" SelectionMode="Single"
+                                         VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                         ItemsSource="{Binding __systemRoles}">
                                     <ListBox.ItemContainerStyle>
                                         <Style TargetType="ListBoxItem">
-                                            <!-- Default border & background -->
                                             <Setter Property="Margin" Value="2"/>
                                             <Setter Property="Padding" Value="5"/>
                                             <Setter Property="BorderThickness" Value="1"/>
                                             <Setter Property="BorderBrush" Value="Gray"/>
                                             <Setter Property="Background" Value="White"/>
                                             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                                            <Setter Property="VerticalContentAlignment" Value="Center"/>
-
                                             <Style.Triggers>
-                                                <!-- Hover effect -->
                                                 <Trigger Property="IsMouseOver" Value="True">
                                                     <Setter Property="Background" Value="LightBlue"/>
                                                 </Trigger>
-
-                                                <!-- Selected effect -->
                                                 <Trigger Property="IsSelected" Value="True">
                                                     <Setter Property="Background" Value="CornflowerBlue"/>
                                                     <Setter Property="Foreground" Value="Black"/>
@@ -170,28 +162,32 @@
                                     </ListBox.ItemContainerStyle>
                                 </ListBox>
                             </Border>
-
-                            <!-- Bottom TextBlock -->
-                            <TextBlock Text="Select roles to assign/remove" FontSize="12" FontStyle="Italic" Margin="0,5,0,0" Grid.Row="2"/>
+                            <TextBlock Grid.Row="2" Text="Select roles to assign/remove"
+                                       FontSize="12" FontStyle="Italic" Margin="0,5,0,0"/>
                         </Grid>
-                    </Grid>
-
-                    <!-- Buttons -->
-                    <Grid Grid.Row="2" Grid.Column="2" VerticalAlignment="Bottom">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Button x:Name="btn_ConfirmRoleChange" Content="Confirm" Grid.Column="1"
-                                Width="100" Height="50" HorizontalAlignment="Center" Margin="0,0,10,0"
-                                    Click="btn_ConfirmRoleChange_Click"/>
-                        <Button x:Name="btn_CancelRoleChange" Content="Cancel" Grid.Column="2"
-                                Width="100" Height="50" HorizontalAlignment="Center" Margin="10,0,0,0"
-                                    Click="btn_CancelRoleChange_Click"/>
                     </Grid>
                 </Grid>
             </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btn_ConfirmRoleChange"
+                        Content="Confirm" Width="110" Height="32"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        Click="btn_ConfirmRoleChange_Click"/>
+                <Button x:Name="btn_CancelRoleChange"
+                        Content="Cancel" Width="100" Height="32"
+                        Style="{StaticResource BtnMuted}"
+                        Click="btn_CancelRoleChange_Click"/>
+            </StackPanel>
         </Border>
     </Grid>
 </Page>

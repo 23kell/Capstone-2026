@@ -1,68 +1,90 @@
 ﻿@*
-    Creator:        Camren Munn
-    Created:        04/13/2026
-    Summary:        Razor view for creating a new WasteLog record. Renders a
-                    form bound to WasteLog with a dropdown for ItemID populated
-                    from ViewBag.itemList, and inputs for ItemCount, WasteReason,
-                    and DateRemoved. Includes client-side validation scripts.
-    Last Updated By: Camren Munn
-    Last Updated:    04/13/2026
-    What Was Changed: Initial creation
+    Creator:         Camren Munn
+    Created:         04/13/2026
+    Summary:         Razor view for creating a new WasteLog record. Renders a
+                     form with a dropdown for ItemID, and inputs for ItemCount,
+                     WasteReason, and DateRemoved.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/26/2026
+    What Was Changed: Full rewrite from scaffold output. Replaced raw <h1>Create</h1>
+                      and Bootstrap 4 col-md-4 form layout with standard page-header,
+                      breadcrumb, and detail-section card form. Replaced form-group with
+                      mb-3 Bootstrap 5 spacing. Added ViewData["ActivePage"].
 *@
-
 @model DataDomain.WasteLog
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "New Waste Log";
     ViewData["ActivePage"] = "WasteLogs";
-
 }
 
-<h1>Create</h1>
-
-<h4>WasteLog</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-           
-            <div class="form-group">
-                <label asp-for="ItemID" class="control-label"></label>
-                <select asp-for="ItemID"
-                        class="form-control"
-                        asp-items="@(ViewBag.itemList as SelectList)">
-                    <option value="">-- Select an Item --</option>
-                </select>                
-                <span asp-validation-for="ItemID" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ItemCount" class="control-label"></label>
-                <input asp-for="ItemCount" class="form-control" />
-                <span asp-validation-for="ItemCount" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="WasteReason" class="control-label"></label>
-                <input asp-for="WasteReason" class="form-control" />
-                <span asp-validation-for="WasteReason" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DateRemoved" class="control-label"></label>
-                <input asp-for="DateRemoved" class="form-control" />
-                <span asp-validation-for="DateRemoved" class="text-danger"></span>
-            </div>
-           
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Waste Logs</a></li>
+                <li class="breadcrumb-item active">New Waste Log</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-plus-circle me-2"></i>New Waste Log
+        </h1>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<div class="col-lg-6">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2 mb-3"
+             style="display:@(ViewData.ModelState.ErrorCount > 0 ? "block" : "none")"></div>
+
+        <div class="detail-section">
+            <div class="detail-section-header">
+                <i class="bi bi-trash3"></i> Waste Log Details
+            </div>
+            <div class="detail-section-body">
+
+                <div class="mb-3">
+                    <label asp-for="ItemID" class="form-label fw-semibold">Item</label>
+                    <select asp-for="ItemID" class="form-select"
+                            asp-items="@(ViewBag.itemList as Microsoft.AspNetCore.Mvc.Rendering.SelectList)">
+                        <option value="">-- Select an Item --</option>
+                    </select>
+                    <span asp-validation-for="ItemID" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ItemCount" class="form-label fw-semibold">Item Count</label>
+                    <input asp-for="ItemCount" type="number" class="form-control" />
+                    <span asp-validation-for="ItemCount" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="WasteReason" class="form-label fw-semibold">Waste Reason</label>
+                    <textarea asp-for="WasteReason" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="WasteReason" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DateRemoved" class="form-label fw-semibold">Date Removed</label>
+                    <input asp-for="DateRemoved" type="date" class="form-control" />
+                    <span asp-validation-for="DateRemoved" class="text-danger small"></span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-crs-primary fw-bold">
+                <i class="bi bi-save me-1"></i>Create
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

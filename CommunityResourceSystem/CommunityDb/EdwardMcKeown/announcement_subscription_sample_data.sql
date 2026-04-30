@@ -38,7 +38,7 @@ GO
     Summary: Inserts sample subscription records using real UserIDs from the
              User table. The first two users are subscribed to different groups
              to demonstrate the two-panel subscription UI (subscribed vs available).
-             GroupNames match the Addressees in Robert's Announcement sample data.
+             GroupsNames match the GroupsName in Robert's Announcement sample data.
     Last Updated By: Edward G. McKeown
     Last Updated: 03/20/2026
     What was changed: Initial Creation
@@ -73,30 +73,30 @@ SELECT @User3 = UserID FROM (
 -- User 1: subscribed to two groups
 IF @User1 IS NOT NULL
 BEGIN
-    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [Addressees])
+    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [GroupsName])
     VALUES (@User1, 'Bobs Class');
 
-    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [Addressees])
+    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [GroupsName])
     VALUES (@User1, 'Kirkwood Campus');
 END
 
 -- User 2: subscribed to one group
 IF @User2 IS NOT NULL
 BEGIN
-    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [Addressees])
+    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [GroupsName])
     VALUES (@User2, 'Jims Class');
 END
 
 -- User 3: subscribed to all three groups
 IF @User3 IS NOT NULL
 BEGIN
-    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [Addressees])
+    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [GroupsName])
     VALUES (@User3, 'Bobs Class');
 
-    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [Addressees])
+    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [GroupsName])
     VALUES (@User3, 'Kirkwood Campus');
 
-    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [Addressees])
+    INSERT INTO [dbo].[AnnouncementSubscription] ([UserID], [GroupsName])
     VALUES (@User3, 'Jims Class');
 END
 

@@ -6,8 +6,15 @@
                    users. Card layout mirrors WalkInPublic/Index.cshtml with CRS
                    color palette. Includes keyword search and location filter.
    Last Updated By: Edward McKeown
-   Last Updated:    03/20/2026
-   What Was Changed: Initial Creation.
+   Last Updated:    04/25/2026
+   What Was Changed: Removed inline <style> block and TempData alert blocks;
+                     replaced custom .fs-header/.fs-filter-bar/.fs-service-card
+                     with page-header/filter-bar/provider-card from site.css.
+                     Fixed filter bar layout: replaced fs-filter-bar (which was
+                     removed with the style block) with filter-bar class; removed
+                     inline style= width overrides that forced vertical stacking;
+                     inputs now use flex-grow-1 so they fill available space in
+                     a single row on desktop and stack naturally on mobile.
    ============================================================================ *@
 
 @model CommunityResourceWeb.Models.ServiceListIndexViewModel
@@ -16,134 +23,34 @@
     ViewData["ActivePage"] = "Services";
 }
 
-<style>
-    .fs-header {
-        background: #4A90A4;
-        color: #fff;
-        padding: 1rem 1.25rem 0.85rem;
-        border-radius: 6px 6px 0 0;
-        margin-bottom: 0;
-    }
-
-        .fs-header h2 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin: 0 0 2px;
-        }
-
-        .fs-header small {
-            font-size: 0.8rem;
-            opacity: 0.85;
-        }
-
-    .fs-filter-bar {
-        background: #fff;
-        border: 1px solid #ddd;
-        border-top: none;
-        padding: 0.65rem 1rem;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-        border-radius: 0 0 6px 6px;
-        margin-bottom: 1rem;
-    }
-
-        .fs-filter-bar .form-select,
-        .fs-filter-bar .form-control {
-            font-size: 0.85rem;
-            height: 34px;
-        }
-
-        .fs-filter-bar .btn {
-            height: 34px;
-            font-size: 0.8rem;
-        }
-
-    .fs-service-card {
-        border: 1.5px solid #ddd;
-        border-radius: 8px;
-        padding: 1rem;
-        background: #fff;
-        transition: border-color .15s, box-shadow .15s;
-        height: 100%;
-    }
-
-        .fs-service-card:hover {
-            border-color: #4A90A4;
-            box-shadow: 0 2px 10px rgba(74,144,164,.15);
-        }
-
-        .fs-service-card .svc-name {
-            font-size: 1rem;
-            font-weight: 600;
-            color: #2C3E50;
-            margin-bottom: 2px;
-        }
-
-        .fs-service-card .svc-location {
-            font-size: 0.82rem;
-            color: #4A90A4;
-            margin-bottom: 0.45rem;
-        }
-
-        .fs-service-card .svc-desc {
-            font-size: 0.82rem;
-            color: #555;
-            margin-bottom: 0.5rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .fs-service-card .svc-avail {
-            font-size: 0.78rem;
-            color: #666;
-            margin-bottom: 0.5rem;
-        }
-
-        .fs-service-card .svc-req {
-            font-size: 0.78rem;
-            color: #888;
-        }
-
-    .fs-no-results {
-        background: #fff3cd;
-        border: 1.5px solid #ffeeba;
-        border-radius: 8px;
-        padding: 2rem;
-        text-align: center;
-    }
-
-        .fs-no-results h5 {
-            color: #856404;
-        }
-
-        .fs-no-results p {
-            color: #856404;
-            font-size: 0.9rem;
-        }
-</style>
-
 @* ── Page Header ──────────────────────────────────────────────────────────── *@
-<div class="fs-header">
-    <h2>Featured Services</h2>
-    <small>Community resources available to you</small>
+<div class="page-header">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Featured Services</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">
+            <i class="bi bi-journal-bookmark me-2" style="color:var(--crs-primary)"></i>Featured Services
+        </h1>
+        <p class="page-subtitle">Community resources available to you.</p>
+    </div>
 </div>
 
-@* ── Search + Filter Bar ─────────────────────────────────────────────────── *@
+@* ── Search + Filter Bar — single row on desktop, stacks on mobile ────────── *@
 <form method="get" asp-action="FeaturedServices" asp-controller="ServiceList"
-      class="fs-filter-bar">
+      class="filter-bar mb-3">
 
     <input type="text"
            name="searchText"
            value="@Model.SearchText"
-           class="form-control"
-           style="min-width:220px; flex:1;"
+           class="form-control flex-grow-1"
+           style="min-width:180px;"
            placeholder="Search by name or description…" />
 
-    <select name="locationFilter" class="form-select" style="min-width:160px;">
+    <select name="locationFilter" class="form-select" style="min-width:150px; max-width:220px;">
         <option value="">All Locations</option>
         <option value="local"
                 selected="@("local" == Model.LocationFilter ? "selected" : null)">
@@ -193,21 +100,12 @@
     }
 </div>
 
-@* ── Error / Success banners ──────────────────────────────────────────────── *@
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-
 @* ── Service Cards ────────────────────────────────────────────────────────── *@
 @if (Model.TotalCount == 0)
 {
-    <div class="fs-no-results">
-        <i class="bi bi-journal-x" style="font-size:2rem; color:#856404;"></i>
-        <h5 class="mt-3">No Featured Services Found</h5>
+    <div class="no-results">
+        <i class="bi bi-journal-x d-block mb-2" style="font-size:2rem;"></i>
+        <h5>No Featured Services Found</h5>
         <p>No services match your search criteria.</p>
         <a asp-action="FeaturedServices" asp-controller="ServiceList"
            class="btn btn-warning btn-sm">Clear Filters</a>
@@ -225,7 +123,7 @@ else
                    asp-route-searchText="@Model.SearchText"
                    asp-route-locationFilter="@Model.LocationFilter"
                    class="text-decoration-none">
-                    <div class="fs-service-card">
+                    <div class="provider-card">
                         <div class="svc-name">@card.ServiceName</div>
 
                         <div class="svc-location">
@@ -247,8 +145,7 @@ else
                         }
 
                         <div class="text-end mt-2">
-                            <span class="badge bg-secondary text-white"
-                                  style="font-size:.75rem;">
+                            <span class="badge bg-secondary text-white" style="font-size:.75rem;margin:auto">
                                 View Details →
                             </span>
                         </div>
@@ -265,7 +162,6 @@ else
     <nav class="d-flex justify-content-center align-items-center gap-2 mt-4"
          aria-label="Featured services pagination">
 
-        @* Previous *@
         @if (Model.HasPreviousPage)
         {
             <a asp-action="FeaturedServices" asp-controller="ServiceList"
@@ -278,18 +174,14 @@ else
         }
         else
         {
-            <button class="btn btn-outline-secondary btn-sm px-3" disabled>
-                ← Previous
-            </button>
+            <button class="btn btn-outline-secondary btn-sm px-3" disabled>← Previous</button>
         }
 
-        @* Page number pills *@
         @for (int i = 1; i <= Model.TotalPages; i++)
         {
             if (i == Model.CurrentPage)
             {
-                <span class="btn btn-sm btn-crs-primary px-3"
-                      style="min-width:38px;">@i</span>
+                <span class="btn btn-sm btn-crs-primary px-3" style="min-width:38px;">@i</span>
             }
             else if (i == 1 || i == Model.TotalPages ||
             (i >= Model.CurrentPage - 1 && i <= Model.CurrentPage + 1))
@@ -307,7 +199,6 @@ else
             }
         }
 
-        @* Next *@
         @if (Model.HasNextPage)
         {
             <a asp-action="FeaturedServices" asp-controller="ServiceList"
@@ -320,9 +211,7 @@ else
         }
         else
         {
-            <button class="btn btn-outline-secondary btn-sm px-3" disabled>
-                Next →
-            </button>
+            <button class="btn btn-outline-secondary btn-sm px-3" disabled>Next →</button>
         }
     </nav>
 }
