@@ -259,11 +259,11 @@ GO
              display slot details on the booking confirmation page.
     Accepts: @AppointmentSlotID - primary key of the slot to retrieve
     Returns: Single AppointmentService row, or empty result if not found
-    Last Updated By: Mouftaou Orou Dramani
-    Last Updated: 03/09/2026
-    What was changed: Initial Creation
+    Last Updated By: Edward McKeown
+    Last Updated: 04/30/2026
+    What was changed: Commented Out due to being a duplicate of Hunter SP.
     </summary>
-*/
+
 print '' print '*** Creating sp_select_appointment_service_by_id ***'
 GO
 CREATE PROCEDURE [dbo].[sp_select_appointment_service_by_id]
@@ -288,7 +288,8 @@ BEGIN
     WHERE [AppointmentSlotID] = @AppointmentSlotID;
 END
 GO
-
+*/
+    
 /*
     <summary>
     Creator: Mouftaou Orou Dramani
