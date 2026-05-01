@@ -12,7 +12,7 @@
     What Was Changed: Initial Creation.
     Last Updated By: Edward McKeown
     Last Updated:    04/27/2026
-    What Was Changed: Added MaxHeight="485" MaxWidth="850" to Page.
+    What Was Changed: Added  to Page.
                       Corrected d:DesignHeight to 485 and d:DesignWidth to 850.
                       Corrected content Border Margin from "10,8,10,4" to "10,8,10,0".
                       Applied Style="{StaticResource BtnDanger}" to btnCancelAppointment
@@ -31,7 +31,7 @@
       xmlns:local="clr-namespace:WpfPresentation.Pages"
       mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
-      MaxHeight="485" MaxWidth="850"
+      
       Title="My Appointments"
       Background="White">
 

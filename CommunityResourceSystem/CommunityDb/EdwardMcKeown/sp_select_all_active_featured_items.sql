@@ -53,29 +53,12 @@ GO
 USE [communityDb]
 GO
 
-print '' print '*** Beginning Edward McKeown — Featured Services Aggregation ***'
+print '' print '*** Beginning Edward McKeown -- Featured Services Aggregation ***'
 GO
 
 -- ============================================================================
 -- DROP AND RECREATE: sp_select_all_active_featured_items
 -- ============================================================================
-
-/*
-    <summary>
-    Creator:         Edward McKeown
-    Created:         04/06/2026
-    Summary:         Drops sp_select_all_active_featured_items if it already exists
-                     so the CREATE below succeeds on a re-run.
-    Last Updated By: Edward McKeown
-    Last Updated:    04/06/2026
-    What Was Changed: Initial Creation.
-    </summary>
-*/
-print '' print '*** Dropping sp_select_all_active_featured_items if exists ***'
-GO
-IF OBJECT_ID('dbo.sp_select_all_active_featured_items', 'P') IS NOT NULL
-    DROP PROCEDURE dbo.sp_select_all_active_featured_items
-GO
 
 /*
     <summary>

@@ -14,7 +14,7 @@
                       field labels, and polished line item cards.
     Last Updated By:  Edward McKeown
     Last Updated:     04/27/2026
-    What Was Changed: Gold standard compliance — added MaxHeight="485" MaxWidth="850";
+    What Was Changed: Gold standard compliance — added ;
                       corrected d:DesignHeight to 485 and d:DesignWidth to 850;
                       changed Background="#F0F2F5" to Background="White" on Page;
                       removed LinearGradientBrush from header and replaced with flat
@@ -40,7 +40,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       mc:Ignorable="d" 
-      MaxHeight="485" MaxWidth="850"
+      
       d:DesignHeight="485" d:DesignWidth="850"
       Title="Donation Details" Background="White">
 

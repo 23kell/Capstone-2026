@@ -1,16 +1,47 @@
 /*
 <Summary>
 Creator:			Caspian Wilson
-
 Created:			2/26/2026
-
 Summary:			Stored Procedures and Creating the Receiving Record Table.
-
 Last Updated by:	Caspian Wilson
-
 Last Updated:		2/26/2026
-
 Last Change:		Date of Creation
+
+Last Updated By:	Edward McKeown
+Last Updated:		04/30/2026
+What Was Changed:	Critical fix to sp_select_all_perishablebatchs — the
+					procedure was named for PerishableBatch but its SELECT
+					body referenced the ReceivingRecord table (a copy-paste
+					error from CaspianWilsonReceivingRecord.sql). Any caller
+					expecting batch data was getting receiving records.
+					Updated the FROM clause to [PerishableBatch] and the
+					column list to match that table's schema. Moved the
+					three "*** ... NOT" print statements (one for the
+					commented-out PerishableBatch CREATE TABLE fallback,
+					one for sp_insert_perishable_batch, one for
+					sp_update_perishable_batch) inside their /* ... */
+					comment blocks so the build log no longer reports
+					procedures being created when they were intentionally
+					skipped (the canonical sp_insert_perishable_batch and
+					sp_update_perishable_batch are created in Hunter
+					Jordan's section). Replaced placeholder/joke sample
+					data in ItemType, ItemLocationType, Item,
+					PerishableItemType, PerishableItemLocationType, and
+					PerishableBatch with realistic descriptions matching
+					the schema's intent (cow flesh -> ground beef, glow-
+					in-dark vegetables -> mixed leafy greens, etc.) so
+					these rows render appropriately in inventory list
+					views during the May 1 industry presentation. Fixed
+					the trailing whitespace on the 'Deep Freezer ' value
+					in the PerishableLocation insert (the matching
+					PerishableLocationType key has no trailing space, so
+					the FK lookup was relying on collation forgiveness).
+					Converted ambiguous mm-dd-yy date literals
+					('12-10-26', '04-20-69', etc.) to ISO yyyy-mm-dd
+					format so date parsing is deterministic regardless of
+					server DATEFORMAT setting. No procedure logic,
+					parameter signatures, or table definitions were
+					modified.
 </Summary>
 */
 print '' print '*** CASPIAN WILSON'
@@ -30,9 +61,9 @@ INSERT INTO [dbo].[ItemType]
 			[Requirements]		
 		)
 	VALUES
-		('Hammer', 'Tool for hitting in nails and other items', ''),
-		('Pickaxe', 'Tool for mining stone', ''),
-		('Flesh', 'Not edible, will give you disease', '')
+		('Hammer', 'Hand tool used for driving nails and shaping materials', ''),
+		('Pickaxe', 'Hand tool used for breaking up stone and hard ground', ''),
+		('Produce', 'Fresh fruits and vegetables', '')
 		
 GO
 
@@ -44,8 +75,8 @@ INSERT INTO [dbo].[ItemLocationType]
 		[Description]			
 		)
 	VALUES
-		('Garage', 'Here in my grage, just bought this uhh, lambugini here, but you know what I like'), 
-		('Warehouse', 'House of storing wares')
+		('Garage', 'On-site garage storage for tools and equipment'), 
+		('Warehouse', 'Primary warehouse storage for non-perishable inventory')
 GO
 
 print '' print '*** inserting sample Items'
@@ -63,8 +94,8 @@ INSERT INTO [dbo].[Item]
 		[ItemImage]		
 		)
 	VALUES
-		('Ball Peen Hammer', null , 6.2, 0, 'Hammer', 98.2, 1, 0, null),
-		('Steel Pickaxe', null, 15.1, 0, 'Pickaxe', 17.7, 2, 1, null)
+		('Ball Peen Hammer', null , 6.2, 0, 'Hammer', 24.99, 1, 0, null),
+		('Steel Pickaxe', null, 15.1, 0, 'Pickaxe', 32.50, 2, 1, null)
 GO
 
 
@@ -79,9 +110,9 @@ INSERT INTO [dbo].[PerishableItemType]
 		[NutritionLabelImage]		
 		)
 	VALUES
-		('Meat', 'Flesh of an animal', 41.0, null, null), 
-		('Fruit', 'Seed bearing structure in flowering plants', 41.0, null, null),
-		('Vegetables', 'Plant or part of a plant that is used as food', 41.0, null, null)
+		('Meat', 'Refrigerated meat products requiring temperature control', 41.0, null, null), 
+		('Fruit', 'Fresh fruit requiring refrigerated storage', 41.0, null, null),
+		('Vegetables', 'Fresh vegetables requiring refrigerated storage', 41.0, null, null)
 GO
 
 
@@ -105,9 +136,9 @@ INSERT INTO [dbo].[PerishableItemLocationType]
 		[Description]			
 		)
 	VALUES
-		('Cold Storage', 'Fake Example Cold storage location in Southwestern Iowa'), 
-		('Ice Cold Storage', 'Fake Example Ice Cold storage location in Northwestern Iowa'), 
-		('Kitchen', 'Fake Example neutral storage location in Northeastern Iowa')
+		('Cold Storage', 'Refrigerated cold storage facility - Southwestern Iowa'), 
+		('Ice Cold Storage', 'Sub-zero freezer storage facility - Northwestern Iowa'), 
+		('Kitchen', 'Ambient temperature kitchen storage - Northeastern Iowa')
 GO
 
 
@@ -162,7 +193,7 @@ GO
 INSERT INTO [dbo].[PerishableLocation]
 	([PerishableLocationTypeID],[IsFull],[MaxWeight],[StorageSize],[Active])
 VALUES
-	('Deep Freezer ',0,1280,60,1),
+	('Deep Freezer',0,1280,60,1),
 	('Fridgid Fridge',0,640,120,0),
 	('Super Fridge',0,640,300,0),
 	('Great Freezer',0,320,160,1)
@@ -185,10 +216,10 @@ INSERT INTO [dbo].[PerishableBatch]
 		[Active]				
 		)
 	VALUES
-		('Meat', 10003, 8, 'Various Strips of murdered Cow Flesh', '12-10-26', GETDATE(), 98.3, 1, 1), 
-		('Fruit', 10004, 5, 'Dragon Fruits, assorted', '09-10-27', '04-08-25', 14.2, 0, 1), 
-		('Vegetables', 10005, 3, 'Weird Green Vegetable that glows in the dark', '07-12-26', '07-14-24', 7.2, 0, 1),
-		('Vegetables', 10006, 69, 'Trolololololol', '04-20-69', '06-07-69', 6.9, 1, 0) 
+		('Meat', 10003, 8, 'Ground beef, lean - 1 lb packages', '2026-12-10', GETDATE(), 98.3, 1, 1), 
+		('Fruit', 10004, 5, 'Dragon fruit, assorted varieties', '2027-09-10', '2025-04-08', 14.2, 0, 1), 
+		('Vegetables', 10005, 3, 'Mixed leafy greens', '2026-07-12', '2026-07-14', 7.2, 0, 1),
+		('Vegetables', 10006, 12, 'Bell peppers, assorted colors', '2026-08-15', '2026-04-20', 6.9, 1, 0) 
 GO
 
 print '' print '*** create procedure sp_select_all_perishablebatchs'
@@ -196,15 +227,17 @@ GO
 CREATE PROCEDURE [dbo].[sp_select_all_perishablebatchs]
 AS
 	BEGIN
-		SELECT 	[ReceivingRecordID],
-				[PerishableBatchID], 
-				[ItemID], 
-				[DonorID], 
-				[ReceivingUserID], 
-				[DateReceived], 
-				[Notes], 
-				[Unit]
-		FROM 	[ReceivingRecord]
+		SELECT 	[PerishableBatchID],
+				[PerishableItemTypeID],
+				[PerishableLocationID],
+				[ItemCount],
+				[Description],
+				[ExpirationDate],
+				[DateObtained],
+				[Weight],
+				[Fragile],
+				[Active]
+		FROM 	[PerishableBatch]
 	END
 GO
 
@@ -225,10 +258,10 @@ AS
 	END
 GO
 
-
+/*
 print '' print '*** create procedure sp_insert_perishable_batch NOT'
 GO
-/*
+
 CREATE PROCEDURE [dbo].[sp_insert_perishable_batch]
 (
 	@PerishableItemTypeID [nvarchar](100),
@@ -252,9 +285,10 @@ AS
 GO
 */
 
+/*
 print '' print '*** create procedure sp_update_perishable_batch NOT'
 GO
-/*
+
 CREATE PROCEDURE [dbo].[sp_update_perishable_batch]
 (
 	@PerishableBatchID [int],

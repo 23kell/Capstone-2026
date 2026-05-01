@@ -387,17 +387,22 @@ namespace CommunityResourceWeb.Controllers
                 return View();
             }
         }
-    
+
         /// <summary>
         /// Creator: Edward McKeown
         /// Created: 03/20/2026
         /// Summary: GET — Loads all active featured services, applies optional keyword
         ///          search and local/virtual location filter, then paginates results.
         ///          Implements CRS-SYS-02 Normal Flow. No authentication required.
-        ///          Route: /ServiceList  or  /ServiceList/Index
+        ///          Route: /ServiceList  or  /ServiceList/FeaturedServices
         /// Last Updated By: Edward McKeown
-        /// Last Updated: 03/20/2026
-        /// What Was Changed: Added server-side pagination.
+        /// Last Updated:    04/30/2026
+        /// What Was Changed: Switched from GetActiveServiceLists() (which uses an SP
+        ///                   that returns only 5 columns) to two calls of
+        ///                   GetActiveServiceListsWithDetailsForFilters() (one for
+        ///                   located rows, one for virtual rows) so service cards
+        ///                   render with real descriptions, hours, and locations
+        ///                   instead of placeholder "No description available" text.
         /// </summary>
         [HttpGet]
         public IActionResult FeaturedServices(
@@ -414,7 +419,26 @@ namespace CommunityResourceWeb.Controllers
 
             try
             {
-                var all = _serviceListManager.GetActiveServiceLists(active: true);
+                // The lightweight GetActiveServiceLists SP only returns 5 columns and
+                // omits ServiceDescription / GeneralAvailability / address fields, which
+                // is why the cards previously showed "No description available". The
+                // with-details SP populates all card fields, but its two branches each
+                // only return a subset (located rows vs virtual rows), so we call both
+                // and concatenate.
+                var withLocation =
+                    _serviceListManager.GetActiveServiceListsWithDetailsForFilters(
+                        active: true,
+                        location: true);
+
+                var virtualOnly =
+                    _serviceListManager.GetActiveServiceListsWithDetailsForFilters(
+                        active: true,
+                        location: false);
+
+                var all = withLocation
+                    .Concat(virtualOnly)
+                    .OrderBy(s => s.ServiceName)
+                    .ToList();
 
                 IEnumerable<ServiceListVM> filtered = all;
 

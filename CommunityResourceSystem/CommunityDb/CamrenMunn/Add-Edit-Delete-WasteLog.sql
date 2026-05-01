@@ -81,89 +81,158 @@ GO
 	)
 GO
 
-/*
-<Summary>
-Creator: Camren Munn
-Created: 1/23/2026
-Summary: Stored Procedure for adding an entry to the item waste log 
-Last Updated By: Camren Munn
-Last Updated: 1/29/2026
-What Was Changed: Finished Procedure
-*/
+    /*
+    <Summary>
+    Creator: Camren Munn
+    Created: 1/23/2026
+    Summary: Stored Procedure for adding an entry to the item waste log.
+             Also decrements QtyOnHand on the Item table by the wasted count.
+             Validates that the item exists and has sufficient quantity before proceeding.
+    Last Updated By: Camren Munn
+    Last Updated: 4/30/2026
+    What Was Changed: Added QtyOnHand decrement and quantity validation
+    */
 
-PRINT "" PRINT "*** creating sp_add_waste_log"
+PRINT '' PRINT '*** creating sp_add_waste_log'
 GO
-	CREATE PROCEDURE 	[dbo].[sp_add_waste_log](
-		@ItemID				[NVARCHAR](150),
-		@ItemCount			[INT],
-		@WasteReason		[NVARCHAR](250)
-		)
-	AS
-		BEGIN
-			INSERT INTO [dbo].[ItemWasteLogs](ItemID, ItemCount, WasteReason)
-				VALUES(@ItemID, @ItemCount, @WasteReason)
-		END
-GO
+CREATE PROCEDURE [dbo].[sp_add_waste_log](
+    @ItemID         [NVARCHAR](150),
+    @ItemCount      [INT],
+    @WasteReason    [NVARCHAR](250)
+)
+AS
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM [dbo].[Item]
+        WHERE [ItemID] = @ItemID
+        AND [QtyOnHand] >= @ItemCount
+    )
+    BEGIN
+        RAISERROR('Item not found or insufficient quantity on hand.', 16, 1)
+        RETURN
+    END
 
+    BEGIN TRANSACTION
+        INSERT INTO [dbo].[ItemWasteLogs] (ItemID, ItemCount, WasteReason)
+            VALUES (@ItemID, @ItemCount, @WasteReason)
 
-/*
-<Summary>
-Creator: Camren Munn
-Created: 1/29/2026
-Summary: Stored Procedure for deleting an entry from the waste log
-Last Updated By: Camren Munn
-Last Updated: 1/29/2026
-What Was Changed: Initial Creation
-*/
-
-PRINT "" PRINT "*** creating sp_deactivate_waste_log"
-GO
-	CREATE PROCEDURE	[dbo].[sp_deactivate_waste_log](
-		@WasteLogID			[INT]
-	)
-	AS
-		BEGIN
-			UPDATE [dbo].[ItemWasteLogs]
-				SET	[Active] = 0
-				WHERE [WasteLogID] = @WasteLogID
-				
-				RETURN @@ROWCOUNT
-		END
+        UPDATE [dbo].[Item]
+            SET [QtyOnHand] = [QtyOnHand] - @ItemCount
+            WHERE [ItemID] = @ItemID
+    COMMIT TRANSACTION
+END
 GO
 
 
+ /*
+    <Summary>
+    Creator: Camren Munn
+    Created: 1/29/2026
+    Summary: Deactivates a waste log entry and restores the wasted item count
+             back to QtyOnHand on the Item table, effectively undoing the waste.
+             Wrapped in a transaction so both changes succeed or fail together.
+    Last Updated By: Camren Munn
+    Last Updated: 4/30/2026
+    What Was Changed: Added QtyOnHand restoration and transaction wrapping
+    */
 
-/*
-<Summary>
-Creator: Camren Munn
-Created: 1/29/2026
-Summary: Stored Procedure for editing a waste log entry
-Last Updated By: Camren Munn
-Last Updated: 1/29/2026
-What Was Changed: Initial Creation
-*/
 
-PRINT "" PRINT "*** creating sp_edit_waste_log"
+PRINT '' PRINT '*** creating sp_deactivate_waste_log'
 GO
-	CREATE PROCEDURE	[dbo].[sp_edit_waste_log](
-	@WasteLogID				[INT],
-	@OldItemCount			[INT],
-	@OldWasteReason         [NVARCHAR](250),
-	@NewItemCount			[INT],
-	@NewWasteReason         [NVARCHAR](250)
-	)
-	AS
-		BEGIN
-			UPDATE [dbo].[ItemWasteLogs]
-				SET		[ItemCount] = @NewItemCount,
-						[WasteReason] = @NewWasteReason
-				WHERE	[ItemCount] = @OldItemCount
-				AND 	[WasteReason] = @OldWasteReason
-				AND		[WasteLogID] = @WasteLogID
-				RETURN @@ROWCOUNT
-		END
+CREATE PROCEDURE [dbo].[sp_deactivate_waste_log](
+    @WasteLogID     [INT]
+)
+AS
+BEGIN
+    DECLARE @ItemID     NVARCHAR(100)
+    DECLARE @ItemCount  INT
+
+    SELECT @ItemID = ItemID, @ItemCount = ItemCount
+    FROM [dbo].[ItemWasteLogs]
+    WHERE [WasteLogID] = @WasteLogID
+
+    BEGIN TRANSACTION
+        UPDATE [dbo].[ItemWasteLogs]
+            SET [Active] = 0
+            WHERE [WasteLogID] = @WasteLogID
+
+        UPDATE [dbo].[Item]
+            SET [QtyOnHand] = [QtyOnHand] + @ItemCount
+            WHERE [ItemID] = @ItemID
+    COMMIT TRANSACTION
+
+    RETURN @@ROWCOUNT
+END
 GO
 
+    /*
+    <Summary>
+    Creator: Camren Munn
+    Created: 1/29/2026
+    Summary: Edits an existing waste log entry and adjusts the Item QtyOnHand
+             by the difference between the old and new item counts. If the new
+             count is higher, more items are deducted. If lower, items are
+             restored. Validates sufficient quantity exists before applying an
+             increase. Wrapped in a transaction so both changes succeed or fail
+             together.
+    Last Updated By: Camren Munn
+    Last Updated: 5/1/2026
+    What Was Changed: Changed UPDATE WHERE clause to match on WasteLogID only
+                      instead of WasteLogID + OldItemCount + OldWasteReason to
+                      prevent false no-match failures from whitespace or encoding
+                      differences between stored and submitted values
+    */
+
+
+   PRINT '' PRINT '*** creating sp_edit_waste_log'
+GO
+CREATE PROCEDURE [dbo].[sp_edit_waste_log](
+    @WasteLogID         [INT],
+    @OldItemCount       [INT],
+    @OldWasteReason     [NVARCHAR](250),
+    @NewItemCount       [INT],
+    @NewWasteReason     [NVARCHAR](250)
+)
+AS
+BEGIN
+
+    DECLARE @ItemID     NVARCHAR(100)
+    DECLARE @Difference INT
+
+    SELECT @ItemID = ItemID
+    FROM [dbo].[ItemWasteLogs]
+    WHERE [WasteLogID] = @WasteLogID
+
+    SET @Difference = @NewItemCount - @OldItemCount
+
+    IF @Difference > 0
+    BEGIN
+        IF NOT EXISTS (
+            SELECT 1 FROM [dbo].[Item]
+            WHERE [ItemID] = @ItemID
+            AND [QtyOnHand] >= @Difference
+        )
+        BEGIN
+            RAISERROR('Insufficient quantity on hand to increase waste count.', 16, 1)
+            RETURN
+        END
+    END
+
+    BEGIN TRANSACTION
+        UPDATE [dbo].[ItemWasteLogs]
+            SET [ItemCount]   = @NewItemCount,
+                [WasteReason] = @NewWasteReason
+            WHERE [WasteLogID] = @WasteLogID
+			
+			        DECLARE @RowsUpdated INT = @@ROWCOUNT
+
+        UPDATE [dbo].[Item]
+            SET [QtyOnHand] = [QtyOnHand] - @Difference
+            WHERE [ItemID] = @ItemID
+    COMMIT TRANSACTION
+	    RETURN @RowsUpdated
+END
+GO
 
 
 /*                                                                

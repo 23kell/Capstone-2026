@@ -14,7 +14,7 @@
     Last Updated:    04/27/2026
     What Was Changed: Fixed summary block format (removed XML tags, corrected What Was Changed
                       casing, corrected Creator capitalisation).
-                      Added MaxHeight="485" MaxWidth="850" and Background="White" to Page.
+                      Added  and Background="White" to Page.
                       Corrected d:DesignHeight to 485 and d:DesignWidth to 850.
                       Corrected content Border Margin to "10,8,10,0".
                       Removed erroneous Foreground="White" from ScrollViewer.
@@ -39,7 +39,7 @@
       d:DesignHeight="485" d:DesignWidth="850"
       Title="SelectUserAdminPage"
       Background="White"
-      MaxHeight="485" MaxWidth="850">
+      >
 
     <Page.Resources>
         <Style x:Key="UltraCompactListBoxItem" TargetType="ListBoxItem">

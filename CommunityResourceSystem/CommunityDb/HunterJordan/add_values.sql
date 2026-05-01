@@ -167,9 +167,9 @@ INSERT INTO [dbo].[PerishableBatch]
 	([PerishableItemTypeID],[PerishableLocationID],[ItemCount],
 	[ExpirationDate],[Weight],[Fragile],[Active])
 VALUES
-	('Orange',10000,43,'2026-03-03',4.2,0,1),
-	('Apple',10001,3,'2025-12-12',7.1,0,0),
-	('Chicken Wings',10002,12,'2026-01-01',1.2,1,1)
+	('Orange',10000,43,'2026-06-03',4.2,0,1),
+	('Apple',10001,3,'2026-05-12',7.1,0,0),
+	('Chicken Wings',10002,12,'2026-08-01',1.2,1,1)
 GO		
 
 /*

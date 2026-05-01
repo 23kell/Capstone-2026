@@ -15,7 +15,7 @@
                       styled toolbar, and polished hover-effect buttons.
     Last Updated By:  Edward McKeown
     Last Updated:     04/27/2026
-    What Was Changed: Gold standard compliance — added MaxHeight="485" MaxWidth="850";
+    What Was Changed: Gold standard compliance — added ;
                       corrected d:DesignHeight to 485; added Background="White" to Page;
                       removed LinearGradientBrush from header and replaced with flat
                       #4A90A4 background; corrected header Padding to "15,10" and title
@@ -38,7 +38,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:WpfPresentation"
       mc:Ignorable="d" 
-      MaxHeight="485" MaxWidth="850"
+      
       d:DesignHeight="485" d:DesignWidth="850"
       Title="Manage Donations" Loaded="Page_Loaded" Background="White">
 

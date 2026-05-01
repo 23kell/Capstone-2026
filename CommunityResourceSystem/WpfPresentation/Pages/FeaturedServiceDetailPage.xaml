@@ -26,7 +26,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
-      MaxHeight="485" MaxWidth="850"
+      
       Title="Featured Service Detail"
       Background="White">
 

@@ -49,48 +49,67 @@ namespace WpfPresentation.Pages
             // Pre-populate fields with existing values
             txtItemCount.Text = _selectedWasteLog.ItemCount.ToString();
             txtWasteReason.Text = _selectedWasteLog.WasteReason;
+
+            try
+            {
+                List<Item> items = _wasteLogManager.RetrieveAllItems();
+                Item currentItem = null;
+                foreach (var item in items)
+                {
+                    if (item.ItemID == _selectedWasteLog.ItemID)
+                    {
+                        currentItem = item;
+                        break;
+                    }
+                }
+
+                lblAvailableQty.Text = currentItem != null
+                ? $"Available: {currentItem.QtyOnHand}"
+                : "Available: 0";
+            }
+            catch
+            {
+                lblAvailableQty.Text = "";
+            }
         }
 
 
         ///<summary>
         /// Creator: Camren Munn
         /// Created: 03/05/2026
-        /// Summary: This method contains all of the error checking and save logic for the save button on the edit waste log page.
+        /// Summary: This method contains all of the error checking and save logic for
+        ///          the save button on the edit waste log page.
         /// Last updated by: Camren Munn
-        /// Last updated: 03/05/2026
-        /// Changes: Initial Creation
+        /// Last updated: 5/1/2026
+        /// Changes: Added ItemID and WasteLogID to newWasteLog construction so the
+        ///          object is fully populated when passed to the manager
         /// </summary>
         private void btnSaveWasteLogEdit_Click(object sender, RoutedEventArgs e)
         {
-            // Validate Item Count is not empty
             if (string.IsNullOrWhiteSpace(txtItemCount.Text))
             {
                 MessageBox.Show("Item count cannot be empty.");
                 return;
             }
 
-            // Validate Item Count is a valid number
             if (!int.TryParse(txtItemCount.Text, out int itemCount))
             {
                 MessageBox.Show("Item count must be a valid whole number.");
                 return;
             }
 
-            // Validate Item Count is a positive number
             if (itemCount <= 0)
             {
                 MessageBox.Show("Item count must be greater than zero.");
                 return;
             }
 
-            // Validate Waste Reason is not empty
             if (string.IsNullOrWhiteSpace(txtWasteReason.Text))
             {
                 MessageBox.Show("Waste reason cannot be empty.");
                 return;
             }
 
-            // Validate Waste Reason does not exceed the database column length
             if (txtWasteReason.Text.Length > 250)
             {
                 MessageBox.Show("Waste reason cannot exceed 250 characters.");
@@ -99,6 +118,8 @@ namespace WpfPresentation.Pages
 
             WasteLog newWasteLog = new WasteLog()
             {
+                WasteLogID = _selectedWasteLog.WasteLogID,
+                ItemID = _selectedWasteLog.ItemID,
                 ItemCount = itemCount,
                 WasteReason = txtWasteReason.Text
             };
@@ -107,7 +128,7 @@ namespace WpfPresentation.Pages
             {
                 int rowsAffected = _wasteLogManager.EditWasteLog(_selectedWasteLog, newWasteLog);
 
-                if (rowsAffected == 1)
+                if (rowsAffected > 0)
                 {
                     MessageBox.Show("Waste log updated successfully.");
                     NavigationService.GoBack();
@@ -122,7 +143,6 @@ namespace WpfPresentation.Pages
                 MessageBox.Show("Error updating waste log: " + ex.Message
                     + "\n\nInner Exception: " + ex.InnerException?.Message);
             }
-
         }
 
         ///<summary>

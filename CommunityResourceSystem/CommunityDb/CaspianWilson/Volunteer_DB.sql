@@ -6,6 +6,20 @@ Summary:			Stored Procedures and Creating the Receiving Record Table.
 Last Updated by:	Caspian Wilson, Antigravity
 Last Updated:		04/22/2026
 Last Change:		Added Volunteer Request system procedures and restored ReceivingRecord table.
+
+Last Updated By:	Edward McKeown
+Last Updated:		04/30/2026
+What Was Changed:	Moved the "*** inserting sample volunteer data NOT" print
+					statement inside the /* ... */ comment block that disables
+					the four sample EXEC sp_insert_volunteer calls (the print
+					was outside the comment and was producing misleading
+					"NOT"-suffixed log noise on every database build);
+					relocated the "*** End of Volunteer section" print from
+					above sp_select_all_statuses to the actual end of the
+					file so the build log no longer reports the section
+					ending before the final procedure is created. No
+					procedure logic, parameter signatures, or x:Name-equivalent
+					identifiers were modified.
 </Summary>
 */
 print '' print '*** CASPIAN WILSON'
@@ -215,9 +229,10 @@ AS
 	END
 GO
 
+/*
 print '' print '*** inserting sample volunteer data NOT'
 GO
-/*
+
 EXEC sp_insert_volunteer @UserID = 'admin@community.org', @GroupID = 1, @Description = 'System Admin', @Active = 1, @StatusID = 'Accepted', @Website = 'https://admin.org', @WillingnessDescription = 'Anything', @RequestsCompleted = 10, @RequestsInProgress = 0, @AvgRequestTime = '2h', @SignedUp = '2026-01-01', @ReviewAvg = '5.0', @VolunteerHourTrack = 1, @VolunteerHours = 100
 GO
 EXEC sp_insert_volunteer @UserID = 'coordinator@community.org', @GroupID = 1, @Description = 'Volunteer Coordinator', @Active = 1, @StatusID = 'Accepted', @Website = 'https://coord.org', @WillingnessDescription = 'Coordinating', @RequestsCompleted = 5, @RequestsInProgress = 1, @AvgRequestTime = '1h', @SignedUp = '2026-02-01', @ReviewAvg = '4.8', @VolunteerHourTrack = 1, @VolunteerHours = 50
@@ -227,8 +242,6 @@ GO
 EXEC sp_insert_volunteer @UserID = 'volunteer2@community.org', @GroupID = 2, @Description = 'Deactivated Volunteer', @Active = 0, @StatusID = 'Denied', @Website = NULL, @WillingnessDescription = 'None', @RequestsCompleted = 0, @RequestsInProgress = 0, @AvgRequestTime = '0', @SignedUp = '2026-03-15', @ReviewAvg = '0', @VolunteerHourTrack = 0, @VolunteerHours = 0
 GO
 */
-print '' print '*** End of Volunteer section'
-GO
 
 print '' print '*** create procedure sp_select_all_statuses'
 GO
@@ -238,6 +251,9 @@ AS
 		SELECT [StatusID], [Description]
 		FROM [Status]
 	END
+GO
+
+print '' print '*** End of Volunteer section'
 GO
 
 print '' print '*** End of CASPIAN WILSON Data Entries'

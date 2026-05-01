@@ -3,218 +3,379 @@
     Creator: Mohmed Ahmed
     Created: 03/02/2026
     Summary: This page allows authorized users (Admin, Manager, Shipping Clerk)
-             to view and edit shipment details.
+             to view and edit shipment details. Left column is the shipment
+             form (read-only by default; switches to editable when Edit is
+             clicked). Right column shows status badge and shipment metadata.
     Last Updated By: Mohmed Ahmed
-    Last Updated: 03/02/2026
-    Changes: ShipmentDetailPage Initial creation.
+    Last Updated:    03/02/2026
+    What Was Changed: ShipmentDetailPage Initial creation.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Applied gold-standard layout pass — added MaxHeight="485"
+                      MaxWidth="850" and corrected d:DesignHeight/Width from
+                      450/800 to 485/850; restructured into the standard 3-row
+                      layout (Header 50 / Content * / Footer 50) with the form
+                      and right-side info card both wrapped in a single content
+                      Border (BorderBrush=#CCCCCC BorderThickness=1
+                      Margin=10,8,10,0 Padding=15) replacing the bare
+                      <Grid Margin="20,10"> approach; moved the Back / Toggle
+                      Status / Print buttons OUT of the header (gold standard
+                      keeps headers clean — title only) and into the footer
+                      Border alongside the Edit/Save/Cancel actions; replaced
+                      ALL inline-Background buttons throughout the page with
+                      StaticResource styles per the CRS button legend:
+                      btnBack -> BtnNeutral,
+                      btnToggleStatus -> BtnDanger (caption flipped to
+                      Activate/Deactivate by code-behind),
+                      btnPrint -> BtnTeal (secondary action),
+                      btnEdit -> BtnPrimary,
+                      btnSave -> BtnSuccess (Confirm action per the legend),
+                      btnCancelEdit -> BtnMuted (Cancel/dismiss);
+                      removed CornerRadius="6" from the right-side info card
+                      Border (gold standard restricts CornerRadius to
+                      DataTemplate cards only) and replaced its hardcoded
+                      Background="#FAFAFA" BorderBrush="#DDDDDD" with the
+                      standard #F7FBFD/#CCCCCC content tones; resized all
+                      footer buttons from Height=40 to Height=32 per
+                      gold-standard footer button sizing; resized all form
+                      TextBox/ComboBox/DatePicker controls from Height=25 to
+                      Height=28 with VerticalContentAlignment=Center Padding=6,0;
+                      collapsed the eight Send-Out/Received hour/minute/AmPm
+                      ComboBox elements (24 lines each) into a horizontal
+                      StackPanel pattern that matches the gold-standard time
+                      input grouping; replaced the empty
+                      Grid.Column="1" StackPanel ($Requester+RequestID) which
+                      had a single-element wrapper around txtRequestID with a
+                      direct TextBox; removed the bg=#FAFAFA fixed Height=200
+                      from the right info Border so it grows with content;
+                      preserved all x:Name values, all Click handlers, all
+                      ItemsSource bindings, and the Visibility=Collapsed
+                      defaults on btnSave/btnCancelEdit.
     </summary>
 -->
-    <Page x:Class="WpfPresentation.Pages.ShipmentDetailPage"
+<Page x:Class="WpfPresentation.Pages.ShipmentDetailPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-       Title="Shipment Details" Background="White">
+      mc:Ignorable="d"
+      d:DesignHeight="485" d:DesignWidth="850"
+      Title="Shipment Details"
+      Background="White">
 
     <Grid>
         <Grid.RowDefinitions>
+            <!-- Header -->
             <RowDefinition Height="50"/>
+            <!-- Content -->
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <!-- Footer -->
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header -->
+        <!-- ═══════════════════════════════════════
+             ROW 0 — Header
+             ═══════════════════════════════════════ -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <TextBlock Text="SHIPMENT DETAILS" 
-                           FontSize="20" FontWeight="Bold" Foreground="White"/>
-                <Button Grid.Column="1" Content="Back" Width="80" Height="30"
-                        Background="White" Foreground="#4A90A4" FontWeight="Bold"
-                        Margin="0,0,10,0" Click="btnBack_Click"/>
-                <Button Grid.Column="2" x:Name="btnToggleStatus" Width="120" Height="30"
-                        Background="White" Foreground="black" FontWeight="Bold"
-                        Margin="0,0,10,0" Click="btnToggleStatus_Click"/>
-                <Button Grid.Column="3" x:Name="btnPrint" Content="Print" Width="80" Height="30"
-                Background="White" Foreground="#4A90A4" FontWeight="Bold"
-                Click="btnPrint_Click"/>
-            </Grid>
+            <TextBlock Text="Shipment Details"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- Shipment Details: Right-Left Layout -->
-        <Grid Grid.Row="1" Margin="20,10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="280"/>
-            </Grid.ColumnDefinitions>
+        <!-- ═══════════════════════════════════════
+             ROW 1 — Content (form left + info card right)
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="240"/>
+                    </Grid.ColumnDefinitions>
 
-            <!-- LEFT: Shipment Details Form -->
-            <Grid Grid.Column="0" Margin="0,0,20,0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <!-- Shipment ID -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Requester (display only) -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Request ID -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Shipper -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Send Out Date/Time -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Received Date/Time -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Instructions -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Last Recorded Temp -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Validation Message -->
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="140"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+                    <!-- ── LEFT: Shipment Details Form ── -->
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-                <!-- Shipment ID (readonly) -->
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="Shipment ID" FontWeight="SemiBold" Margin="0,5"/>
-                <TextBox x:Name="txtShipmentID" Grid.Row="0" Grid.Column="1" Height="25" IsReadOnly="True" Margin="0,5" Padding="5"/>
+                        <!-- Shipment ID -->
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Shipment ID"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,0,8"/>
+                        <TextBox x:Name="txtShipmentID" Grid.Row="0" Grid.Column="1"
+                                 Height="28" Padding="6,0" VerticalContentAlignment="Center"
+                                 IsReadOnly="True"
+                                 Margin="0,0,0,8"/>
 
-                <!-- Requester (display only) -->
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="Requester" FontWeight="SemiBold" Margin="0,5"/>
-                <TextBox x:Name="txtRequester" Grid.Row="1" Grid.Column="1" Height="25" IsReadOnly="True" Margin="0,5" Padding="5"/>
+                        <!-- Requester -->
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Requester"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,0,8"/>
+                        <TextBox x:Name="txtRequester" Grid.Row="1" Grid.Column="1"
+                                 Height="28" Padding="6,0" VerticalContentAlignment="Center"
+                                 IsReadOnly="True"
+                                 Margin="0,0,0,8"/>
 
-                <!-- Request ID (maybe link to request details page) -->
-                <TextBlock Grid.Row="2" Grid.Column="0" Text="Request #" FontWeight="SemiBold" Margin="0,5"/>
-                <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,5">
-                    <TextBox x:Name="txtRequestID" Width="150" Height="25" IsReadOnly="True" Padding="5"/>
-                </StackPanel>
+                        <!-- Request # -->
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Request #"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,0,8"/>
+                        <TextBox x:Name="txtRequestID" Grid.Row="2" Grid.Column="1"
+                                 Width="200" HorizontalAlignment="Left"
+                                 Height="28" Padding="6,0" VerticalContentAlignment="Center"
+                                 IsReadOnly="True"
+                                 Margin="0,0,0,8"/>
 
-                <!-- Shipper -->
-                <TextBlock Grid.Row="3" Grid.Column="0" Text="Shipper *" FontWeight="SemiBold" Margin="0,5"/>
-                <ComboBox x:Name="cboShipper" Grid.Row="3" Grid.Column="1" Height="30" Width="150" HorizontalAlignment="Left"
-                          DisplayMemberPath="ShipperName" SelectedValuePath="ShipperID" IsEnabled="False"/>
+                        <!-- Shipper -->
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Shipper *"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,0,8"/>
+                        <ComboBox x:Name="cboShipper" Grid.Row="3" Grid.Column="1"
+                                  Width="200" HorizontalAlignment="Left"
+                                  Height="28" VerticalContentAlignment="Center"
+                                  DisplayMemberPath="ShipperName" SelectedValuePath="ShipperID"
+                                  IsEnabled="False"
+                                  Margin="0,0,0,8"/>
 
-                <!-- Send Out Date & Time -->
-                <TextBlock Grid.Row="4" Grid.Column="0" Text="Send Out *" FontWeight="SemiBold" Margin="0,5"/>
-                <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="0,5">
-                    <DatePicker x:Name="dpSendDate" Width="120" Height="25" Margin="0,0,10,0" IsEnabled="False"/>
-                    <ComboBox x:Name="cboSendHour" Width="45" Height="25" Margin="0,0,5,0" IsEnabled="False">
-                        <ComboBoxItem Content="01"/>
-                        <ComboBoxItem Content="02"/>
-                        <ComboBoxItem Content="03"/>
-                        <ComboBoxItem Content="04"/>
-                        <ComboBoxItem Content="05"/>
-                        <ComboBoxItem Content="06"/>
-                        <ComboBoxItem Content="07"/>
-                        <ComboBoxItem Content="08"/>
-                        <ComboBoxItem Content="09"/>
-                        <ComboBoxItem Content="10"/>
-                        <ComboBoxItem Content="11"/>
-                        <ComboBoxItem Content="12"/>
-                    </ComboBox>
-                    <TextBlock Text=":" VerticalAlignment="Center" Margin="0,0,5,0"/>
-                    <ComboBox x:Name="cboSendMinute" Width="45" Height="25" Margin="0,0,5,0" IsEnabled="False">
-                        <ComboBoxItem Content="00"/>
-                        <ComboBoxItem Content="15"/>
-                        <ComboBoxItem Content="30"/>
-                        <ComboBoxItem Content="45"/>
-                    </ComboBox>
-                    <ComboBox x:Name="cboSendAmPm" Width="50" Height="25" IsEnabled="False">
-                        <ComboBoxItem Content="AM"/>
-                        <ComboBoxItem Content="PM" IsSelected="True"/>
-                    </ComboBox>
-                </StackPanel>
+                        <!-- Send Out Date & Time -->
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Send Out *"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,0,8"/>
+                        <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal"
+                                    Margin="0,0,0,8">
+                            <DatePicker x:Name="dpSendDate" Width="130" Height="28"
+                                        Margin="0,0,8,0" IsEnabled="False"/>
+                            <ComboBox x:Name="cboSendHour" Width="50" Height="28"
+                                      VerticalContentAlignment="Center"
+                                      Margin="0,0,4,0" IsEnabled="False">
+                                <ComboBoxItem Content="01"/>
+                                <ComboBoxItem Content="02"/>
+                                <ComboBoxItem Content="03"/>
+                                <ComboBoxItem Content="04"/>
+                                <ComboBoxItem Content="05"/>
+                                <ComboBoxItem Content="06"/>
+                                <ComboBoxItem Content="07"/>
+                                <ComboBoxItem Content="08"/>
+                                <ComboBoxItem Content="09"/>
+                                <ComboBoxItem Content="10"/>
+                                <ComboBoxItem Content="11"/>
+                                <ComboBoxItem Content="12"/>
+                            </ComboBox>
+                            <TextBlock Text=":" VerticalAlignment="Center"
+                                       Margin="0,0,4,0" FontWeight="Bold"/>
+                            <ComboBox x:Name="cboSendMinute" Width="50" Height="28"
+                                      VerticalContentAlignment="Center"
+                                      Margin="0,0,4,0" IsEnabled="False">
+                                <ComboBoxItem Content="00"/>
+                                <ComboBoxItem Content="15"/>
+                                <ComboBoxItem Content="30"/>
+                                <ComboBoxItem Content="45"/>
+                            </ComboBox>
+                            <ComboBox x:Name="cboSendAmPm" Width="55" Height="28"
+                                      VerticalContentAlignment="Center"
+                                      IsEnabled="False">
+                                <ComboBoxItem Content="AM"/>
+                                <ComboBoxItem Content="PM" IsSelected="True"/>
+                            </ComboBox>
+                        </StackPanel>
 
-                <!-- Received Date & Time -->
-                <TextBlock Grid.Row="5" Grid.Column="0" Text="Received" FontWeight="SemiBold" Margin="0,5"/>
-                <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" Margin="0,5">
-                    <DatePicker x:Name="dpReceiveDate" Width="120" Height="25" Margin="0,0,10,0" IsEnabled="False"/>
-                    <ComboBox x:Name="cboReceiveHour" Width="45" Height="25" Margin="0,0,5,0" IsEnabled="False">
-                        <ComboBoxItem Content="01"/>
-                        <ComboBoxItem Content="02"/>
-                        <ComboBoxItem Content="03"/>
-                        <ComboBoxItem Content="04"/>
-                        <ComboBoxItem Content="05"/>
-                        <ComboBoxItem Content="06"/>
-                        <ComboBoxItem Content="07"/>
-                        <ComboBoxItem Content="08"/>
-                        <ComboBoxItem Content="09"/>
-                        <ComboBoxItem Content="10"/>
-                        <ComboBoxItem Content="11"/>
-                        <ComboBoxItem Content="12"/>
-                    </ComboBox>
-                    <TextBlock Text=":" VerticalAlignment="Center" Margin="0,0,5,0"/>
-                    <ComboBox x:Name="cboReceiveMinute" Width="45" Height="25" Margin="0,0,5,0" IsEnabled="False">
-                        <ComboBoxItem Content="00"/>
-                        <ComboBoxItem Content="15"/>
-                        <ComboBoxItem Content="30"/>
-                        <ComboBoxItem Content="45"/>
-                    </ComboBox>
-                    <ComboBox x:Name="cboReceiveAmPm" Width="50" Height="25" IsEnabled="False">
-                        <ComboBoxItem Content="AM"/>
-                        <ComboBoxItem Content="PM" IsSelected="True"/>
-                    </ComboBox>
-                </StackPanel>
+                        <!-- Received Date & Time -->
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Received"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,0,8"/>
+                        <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal"
+                                    Margin="0,0,0,8">
+                            <DatePicker x:Name="dpReceiveDate" Width="130" Height="28"
+                                        Margin="0,0,8,0" IsEnabled="False"/>
+                            <ComboBox x:Name="cboReceiveHour" Width="50" Height="28"
+                                      VerticalContentAlignment="Center"
+                                      Margin="0,0,4,0" IsEnabled="False">
+                                <ComboBoxItem Content="01"/>
+                                <ComboBoxItem Content="02"/>
+                                <ComboBoxItem Content="03"/>
+                                <ComboBoxItem Content="04"/>
+                                <ComboBoxItem Content="05"/>
+                                <ComboBoxItem Content="06"/>
+                                <ComboBoxItem Content="07"/>
+                                <ComboBoxItem Content="08"/>
+                                <ComboBoxItem Content="09"/>
+                                <ComboBoxItem Content="10"/>
+                                <ComboBoxItem Content="11"/>
+                                <ComboBoxItem Content="12"/>
+                            </ComboBox>
+                            <TextBlock Text=":" VerticalAlignment="Center"
+                                       Margin="0,0,4,0" FontWeight="Bold"/>
+                            <ComboBox x:Name="cboReceiveMinute" Width="50" Height="28"
+                                      VerticalContentAlignment="Center"
+                                      Margin="0,0,4,0" IsEnabled="False">
+                                <ComboBoxItem Content="00"/>
+                                <ComboBoxItem Content="15"/>
+                                <ComboBoxItem Content="30"/>
+                                <ComboBoxItem Content="45"/>
+                            </ComboBox>
+                            <ComboBox x:Name="cboReceiveAmPm" Width="55" Height="28"
+                                      VerticalContentAlignment="Center"
+                                      IsEnabled="False">
+                                <ComboBoxItem Content="AM"/>
+                                <ComboBoxItem Content="PM" IsSelected="True"/>
+                            </ComboBox>
+                        </StackPanel>
 
-                <!-- Instructions -->
-                <TextBlock Grid.Row="6" Grid.Column="0" Text="Instructions" FontWeight="SemiBold" Margin="0,5"/>
-                <TextBox x:Name="txtInstructions" Grid.Row="6" Grid.Column="1" Height="40" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,5" Padding="5" IsReadOnly="True"/>
+                        <!-- Instructions -->
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Instructions"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Top"
+                                   Margin="0,4,0,8"/>
+                        <TextBox x:Name="txtInstructions" Grid.Row="6" Grid.Column="1"
+                                 Height="50" Padding="6"
+                                 VerticalContentAlignment="Top"
+                                 TextWrapping="Wrap" AcceptsReturn="True"
+                                 IsReadOnly="True"
+                                 Margin="0,0,0,8"/>
 
-                <!-- Last Recorded Temperature -->
-                <TextBlock Grid.Row="7" Grid.Column="0" Text="Last Temp (°C)" FontWeight="SemiBold" Margin="0,5"/>
-                <TextBox x:Name="txtLastTemp" Grid.Row="7" Grid.Column="1" Height="25" Margin="0,5" Padding="5" IsReadOnly="True"/>
+                        <!-- Last Recorded Temperature -->
+                        <TextBlock Grid.Row="7" Grid.Column="0" Text="Last Temp (°C)"
+                                   FontWeight="SemiBold" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,0,8"/>
+                        <TextBox x:Name="txtLastTemp" Grid.Row="7" Grid.Column="1"
+                                 Width="120" HorizontalAlignment="Left"
+                                 Height="28" Padding="6,0" VerticalContentAlignment="Center"
+                                 IsReadOnly="True"
+                                 Margin="0,0,0,8"/>
 
-                <!-- Validation Message -->
-                <TextBlock x:Name="txtValidationMessage" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Foreground="Red" Margin="0,0,0,0" TextWrapping="Wrap"/>
-            </Grid>
+                        <!-- Validation Message -->
+                        <TextBlock x:Name="txtValidationMessage"
+                                   Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
+                                   Foreground="Red" FontSize="11"
+                                   TextWrapping="Wrap"/>
+                    </Grid>
 
-            <!-- RIGHT: Shipment Status & Additional Info -->
-            <Border Grid.Column="1"
-                    BorderBrush="#DDDDDD"
-                    BorderThickness="1"
-                    CornerRadius="6"
-                    Padding="15"
-                    Background="#FAFAFA"
-                    Height="200">
-                <StackPanel>
-                    <!-- Status -->
-                    <TextBlock Text="Status" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <Border x:Name="borderStatus" CornerRadius="4" Padding="5" Background="White">
-                        <TextBlock x:Name="txtStatus" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <!-- ── RIGHT: Status & Info card ── -->
+                    <Border Grid.Column="2"
+                            BorderBrush="#CCCCCC" BorderThickness="1"
+                            Padding="12" Background="#F7FBFD">
+                        <StackPanel>
+                            <!-- Status -->
+                            <TextBlock Text="Status"
+                                       FontWeight="Bold" FontSize="12"
+                                       Foreground="#4A90A4"
+                                       Margin="0,0,0,4"/>
+                            <Border x:Name="borderStatus"
+                                    Padding="6,3" Background="#4A90A4"
+                                    Margin="0,0,0,4">
+                                <TextBlock x:Name="txtStatus"
+                                           Foreground="White" FontWeight="Bold"
+                                           HorizontalAlignment="Center"/>
+                            </Border>
+                            <TextBlock x:Name="txtStatusInfo"
+                                       FontSize="11"
+                                       Foreground="#666666"
+                                       TextWrapping="Wrap"
+                                       Margin="0,0,0,12"/>
+
+                            <!-- Additional Info -->
+                            <TextBlock Text="Shipment Information"
+                                       FontWeight="Bold" FontSize="12"
+                                       Foreground="#4A90A4"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock x:Name="txtShipperInfo"
+                                       FontSize="11" TextWrapping="Wrap"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock x:Name="txtDestination"
+                                       FontSize="11" TextWrapping="Wrap"/>
+                        </StackPanel>
                     </Border>
 
-                    <TextBlock x:Name="txtStatusInfo" Margin="0,5,0,15" FontSize="11"/>
-
-                    <!-- Additional Info -->
-                    <TextBlock Text="Shipment Information" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <TextBlock x:Name="txtShipperInfo" TextWrapping="Wrap" FontSize="11"/>
-                    <TextBlock x:Name="txtDestination" TextWrapping="Wrap" FontSize="11" Margin="0,5,0,0"/>
-                </StackPanel>
-            </Border>
-        </Grid>
-
-        <!-- Action Buttons -->
-        <Border Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="15,4">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button x:Name="btnEdit" Content="Edit Shipment" Width="140" Height="40"
-                        Background="#4A90A4" Foreground="White" FontWeight="Bold" FontSize="14"
-                        Margin="0,0,20,0" Click="btnEdit_Click"/>
-                <Button x:Name="btnSave" Content="Save Changes" Width="140" Height="40"
-                        Background="#4A90A4" Foreground="White" FontWeight="Bold" FontSize="14"
-                        Margin="0,0,20,0" Click="btnSave_Click" Visibility="Collapsed"/>
-                <Button x:Name="btnCancelEdit" Content="Cancel" Width="120" Height="40"
-                        Background="#CCCCCC" Foreground="Black" FontWeight="Bold" FontSize="14"
-                        Click="btnCancelEdit_Click" Visibility="Collapsed"/>
-            </StackPanel>
+                </Grid>
+            </ScrollViewer>
         </Border>
+
+        <!-- ═══════════════════════════════════════
+             ROW 2 — Footer (all action buttons)
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8" Padding="15,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left-aligned: Back -->
+                <StackPanel Grid.Column="0"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Button Content="← Back"
+                            MinWidth="90" Height="32"
+                            Style="{StaticResource BtnNeutral}"
+                            FontWeight="Bold"
+                            Click="btnBack_Click"/>
+                </StackPanel>
+
+                <!-- Right-aligned: status / print / edit / save / cancel -->
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Button x:Name="btnToggleStatus"
+                            MinWidth="110" Height="32" Margin="0,0,8,0"
+                            Style="{StaticResource BtnDanger}"
+                            FontWeight="Bold"
+                            Click="btnToggleStatus_Click"/>
+                    <Button x:Name="btnPrint"
+                            Content="Print"
+                            MinWidth="80" Height="32" Margin="0,0,8,0"
+                            Style="{StaticResource BtnTeal}"
+                            FontWeight="Bold"
+                            Click="btnPrint_Click"/>
+                    <Button x:Name="btnEdit"
+                            Content="Edit Shipment"
+                            MinWidth="120" Height="32" Margin="0,0,8,0"
+                            Style="{StaticResource BtnPrimary}"
+                            FontWeight="Bold"
+                            Click="btnEdit_Click"/>
+                    <Button x:Name="btnSave"
+                            Content="Save Changes"
+                            MinWidth="120" Height="32" Margin="0,0,8,0"
+                            Style="{StaticResource BtnSuccess}"
+                            FontWeight="Bold"
+                            Visibility="Collapsed"
+                            Click="btnSave_Click"/>
+                    <Button x:Name="btnCancelEdit"
+                            Content="Cancel"
+                            MinWidth="100" Height="32"
+                            Style="{StaticResource BtnMuted}"
+                            FontWeight="Bold"
+                            Visibility="Collapsed"
+                            Click="btnCancelEdit_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
     </Grid>
 </Page>

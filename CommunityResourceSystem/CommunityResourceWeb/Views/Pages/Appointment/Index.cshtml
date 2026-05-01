@@ -19,7 +19,7 @@
 
 @{
     ViewData["Title"] = "Appointment Services";
-    ViewData["ActivePage"] = "Appointments";
+    ViewData["ActivePage"] = "Appointment";
 }
 
 @* Page Header *@
@@ -71,7 +71,7 @@
         <input type="hidden" name="providerID" value="@Model.ProviderID" />
         <div class="row g-2 align-items-end">
             @* Service Type *@
-            <div class="col-md-3">
+            <div class="col-md-7">
                 <label class="form-label fw-semibold" style="font-size:12px;">Service Type</label>
                 <select name="serviceTypeFilter" class="form-select form-select-sm">
                     <option value="all">All Service Types</option>
@@ -95,7 +95,7 @@
             @* Status (provider-scoped only) *@
             @if (!string.IsNullOrEmpty(Model.ProviderID))
             {
-                <div class="col-md-2">
+                <div class="col-md-5">
                     <label class="form-label fw-semibold" style="font-size:12px;">Status</label>
                     <select name="statusFilter" class="form-select form-select-sm">
                         @if (Model.StatusFilter == "available")
@@ -135,7 +135,7 @@
             }
 
             @* Filter / Clear Buttons *@
-            <div class="col-md-2 ms-auto d-flex gap-2">
+            <div class="col-md-3 ms-auto d-flex gap-2">
                 <button type="submit" class="btn btn-crs-primary btn-sm w-100">Filter</button>
                 <a asp-controller="Appointment" asp-action="Index"
                    asp-route-providerId="@Model.ProviderID"

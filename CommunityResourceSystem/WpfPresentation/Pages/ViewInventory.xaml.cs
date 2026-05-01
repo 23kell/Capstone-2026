@@ -506,21 +506,23 @@ namespace WpfPresentation
 
 
         /// <summary>
-        /// Creator: Asle Hagen
-        /// Created: 2/12/2026
-        /// Summary: Method to create textblock for item info. 
-        /// Last Updated By: Asle Hagen
-        /// Last Updated: 02/12/2026
-        /// What was Changed: Initial Creation
+        /// Creator:         Asle Hagen
+        /// Created:         02/12/2026
+        /// Summary:         Creates a styled TextBlock for item/batch data display in the grid.
+        /// Last Updated By: Edward McKeown
+        /// Last Updated:    04/15/2026
+        /// What Was Changed: Reduced FontSize from 28 to 13 to match column header size and
+        ///                   prevent text from overflowing the row. Reduced Height from 50 to
+        ///                   28 so the TextBlock fits inside the 50px row with vertical padding.
         /// </summary>
         private TextBlock CreateItemTextBlock(int rowCount, string txtName)
         {
             TextBlock txtItemName = new TextBlock();
             txtItemName.Name = txtName + rowCount;
-            txtItemName.FontSize = 28;
+            txtItemName.FontSize = 13;          // was 28 — reduced to match column headers
             txtItemName.HorizontalAlignment = HorizontalAlignment.Center;
             txtItemName.VerticalAlignment = VerticalAlignment.Center;
-            txtItemName.Height = 50;
+            txtItemName.Height = 28;            // was 50 — reduced to fit row cleanly
             txtItemName.TextAlignment = TextAlignment.Center;
             txtItemName.Width = 210;
             txtItemName.MouseLeftButtonDown += grdItem_MouseLeftButtonDown;

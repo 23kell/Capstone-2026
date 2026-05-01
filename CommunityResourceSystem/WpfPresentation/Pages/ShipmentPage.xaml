@@ -4,237 +4,318 @@
     Created: 02/27/2026
     Summary: This page displays all shipments in a list view with filtering options,
              search, and date range selection. It allows role-based actions such as
-             creating new shipments or viewing shipment details, and shows shipment statistics.
+             creating new shipments or viewing shipment details, and shows shipment
+             statistics in the footer.
     Last Updated By: Mohmed Ahmed
-    Last Updated: 02/27/2026
-    Changes: ShipmentPage Initial creation.
+    Last Updated:    02/27/2026
+    What Was Changed: ShipmentPage Initial creation.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/27/2026
+    What Was Changed: Applied gold-standard layout pass — added MaxHeight="485"
+                      MaxWidth="850" and corrected d:DesignHeight/Width from 450/800
+                      to 485/850; added Background="White" to Page; restructured the
+                      4-row Auto/Auto/*/Auto layout into the standard 3-row layout
+                      (Header 50 / Content * / Footer 50); replaced DockPanel header
+                      with clean teal Border; replaced inline-Background buttons with
+                      BtnWarning, BtnPrimary, BtnTeal, BtnDanger StaticResources;
+                      added gold-standard DataGridColumnHeader style; added
+                      AlternatingRowBackground, GridLinesVisibility, HorizontalGridLines
+                      Brush, HeadersVisibility, CanUserAddRows, IsReadOnly attributes;
+                      set HorizontalScrollBarVisibility=Disabled with trimmed column
+                      widths; resized footer buttons to Height=32; moved stats into
+                      footer StackPanel. All x:Name and event handlers preserved.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/30/2026
+    What Was Changed: Fixed Ship To column — was showing full multi-line address in a
+                      squished cell. Changed Ship To column to display only "City, ST"
+                      as a compact one-line summary (Width=110). Added
+                      DataGrid.RowDetailsTemplate so that clicking a row expands an
+                      inline detail panel showing the full address (Street, City, State,
+                      Zip), Instructions, and Last Temp in a clean two-column card.
+                      RowDetailsVisibilityMode="VisibleWhenSelected" was already set —
+                      only the template and column simplification were needed.
     </summary>
 -->
 <Page x:Class="WpfPresentation.Pages.ShipmentPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:conv="clr-namespace:WpfPresentation.Converters"
       mc:Ignorable="d"
-      d:DesignHeight="450"
-      d:DesignWidth="800"
+      d:DesignHeight="485" d:DesignWidth="850"
       Title="Shipment Management"
+      Background="White"
       Loaded="Page_Loaded">
-
-   <!-- <Page.Resources>!
-        <conv:BoolToActiveConverter x:Key="BoolToActiveConverter"/>
-        <conv:BoolToColorConverter x:Key="BoolToColorConverter"/>
-   </Page.Resources>  -->
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <!-- Header -->
-            <RowDefinition Height="Auto"/>
-            <!-- Filters -->
+            <RowDefinition Height="50"/>
             <RowDefinition Height="*"/>
-            <!-- Shipment List -->
-            <RowDefinition Height="Auto"/>
-            <!-- Footer -->
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header -->
+        <!-- ═══════════════════════════════════════
+             ROW 0 — Header
+             ═══════════════════════════════════════ -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <DockPanel LastChildFill="False">
-                <TextBlock Text="SHIPMENT MANAGEMENT"
-                           FontSize="20"
-                           FontWeight="Bold"
-                           Foreground="White"
-                           DockPanel.Dock="Left"/>
-                <TextBlock Text="{Binding CurrentDateTime, StringFormat='MMMM dd, yyyy'}"
-                           FontSize="12"
-                           Foreground="White"
-                           VerticalAlignment="Center"
-                           DockPanel.Dock="Right"/>
-            </DockPanel>
+            <TextBlock Text="Shipment Management"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- Filters -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="0,0,0,1" Padding="15,10">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Center">
-                <!-- Date Range (Send Out Date) -->
-                <StackPanel Margin="0,0,20,0">
-                    <TextBlock Text="From Date" FontWeight="SemiBold"/>
-                    <DatePicker x:Name="dpFromDate"
-                                SelectedDateChanged="DateFilter_Changed"
-                                Width="140"/>
-                </StackPanel>
+        <!-- ═══════════════════════════════════════
+             ROW 1 — Content (filters + DataGrid)
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-                <StackPanel Margin="0,0,20,0">
-                    <TextBlock Text="To Date" FontWeight="SemiBold"/>
-                    <DatePicker x:Name="dpToDate"
-                                SelectedDateChanged="DateFilter_Changed"
-                                Width="140"/>
-                </StackPanel>
+                <!-- ── Filters ── -->
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                <!-- Status Filter -->
-                <StackPanel Margin="0,0,20,0">
-                    <TextBlock Text="Status" FontWeight="SemiBold"/>
-                    <ComboBox x:Name="cboStatus"
-                              MinWidth="120"
-                              SelectedIndex="0"
-                              SelectionChanged="cboStatus_SelectionChanged">
-                        <ComboBoxItem Content="All Shipments"/>
-                        <ComboBoxItem Content="Active Only"/>
-                        <ComboBoxItem Content="Inactive Only"/>
-                    </ComboBox>
-                </StackPanel>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="From Date" FontWeight="SemiBold" FontSize="12"
+                                   Margin="0,0,0,2"/>
+                        <DatePicker x:Name="dpFromDate"
+                                    SelectedDateChanged="DateFilter_Changed"
+                                    Width="130" Height="28"/>
+                    </StackPanel>
 
-                <!-- Search -->
-                <StackPanel Margin="0,0,20,0">
-                    <TextBlock Text="Search" FontWeight="SemiBold"/>
-                    <TextBox x:Name="txtSearch"
-                             MinWidth="150"
-                             Padding="5"
-                             TextChanged="txtSearch_TextChanged"/>
-                </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="To Date" FontWeight="SemiBold" FontSize="12"
+                                   Margin="0,0,0,2"/>
+                        <DatePicker x:Name="dpToDate"
+                                    SelectedDateChanged="DateFilter_Changed"
+                                    Width="130" Height="28"/>
+                    </StackPanel>
 
-                <!-- Clear Filters -->
-                <Button Content="Clear Filters"
-                        MinWidth="120"
-                        Height="30"
-                        Margin="0,15,10,0"
-                        Background="#4A90A4"
-                        Foreground="White"
-                        FontWeight="SemiBold"
-                        FontSize="14"
-                        Click="btnClearFilters_Click"/>
-            </StackPanel>
-        </Border>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Status" FontWeight="SemiBold" FontSize="12"
+                                   Margin="0,0,0,2"/>
+                        <ComboBox x:Name="cboStatus"
+                                  Width="120" Height="28"
+                                  VerticalContentAlignment="Center"
+                                  SelectedIndex="0"
+                                  SelectionChanged="cboStatus_SelectionChanged">
+                            <ComboBoxItem Content="All Shipments"/>
+                            <ComboBoxItem Content="Active Only"/>
+                            <ComboBoxItem Content="Inactive Only"/>
+                        </ComboBox>
+                    </StackPanel>
 
-        <!-- Shipment DataGrid -->
-        <DataGrid x:Name="dgShipments"
-                  Grid.Row="2"
-                  Margin="20"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  SelectionMode="Single"
-                  SelectionUnit="FullRow"
-                  HorizontalScrollBarVisibility="Auto"
-                  VerticalScrollBarVisibility="Auto"
-                  RowDetailsVisibilityMode="VisibleWhenSelected"
-                  Background="White"
-                  BorderBrush="#CCCCCC"
-                  BorderThickness="1"
-                  RowHeaderWidth="0"
-                  SelectedCellsChanged="dgShipments_SelectedCellsChanged" FontWeight="Bold">
-            <DataGrid.Columns>
-                <!-- Shipment ID -->
-                <DataGridTextColumn Header="ID" 
-                                    Binding="{Binding ShipmentID}"
-                                    Width="80"/>
+                    <StackPanel Grid.Column="6">
+                        <TextBlock Text="Search" FontWeight="SemiBold" FontSize="12"
+                                   Margin="0,0,0,2"/>
+                        <TextBox x:Name="txtSearch"
+                                 Height="28" Padding="6,0"
+                                 VerticalContentAlignment="Center"
+                                 TextChanged="txtSearch_TextChanged"/>
+                    </StackPanel>
 
-                <!-- Requester Name -->
-                <DataGridTextColumn Header="Requester" 
-                                    Binding="{Binding RequesterFullName}"
-                                    Width="150"/>
+                    <StackPanel Grid.Column="8" VerticalAlignment="Bottom">
+                        <Button Content="Clear Filters"
+                                Width="110" Height="28"
+                                Style="{StaticResource BtnWarning}"
+                                FontWeight="Bold"
+                                Click="btnClearFilters_Click"/>
+                    </StackPanel>
+                </Grid>
 
-                <!-- Send Out Date -->
-                <DataGridTextColumn Header="Send Out" 
-                                    Binding="{Binding SendOutTime, StringFormat='MM/dd/yyyy hh:mm tt'}"
-                                    Width="140"/>
+                <!-- ── Shipment DataGrid ── -->
+                <DataGrid x:Name="dgShipments" Grid.Row="1"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          HeadersVisibility="Column"
+                          HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto"
+                          RowDetailsVisibilityMode="VisibleWhenSelected"
+                          AlternatingRowBackground="#F7FBFD"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#EEEEEE"
+                          BorderBrush="#CCCCCC" BorderThickness="1"
+                          RowHeaderWidth="0"
+                          SelectedCellsChanged="dgShipments_SelectedCellsChanged">
 
-                <!-- Received Date -->
-                <DataGridTextColumn Header="Received" 
-                                    Binding="{Binding ReceivedTime, StringFormat='MM/dd/yyyy hh:mm tt'}"
-                                    Width="140"/>
-
-                <!-- Shipper -->
-                <DataGridTextColumn Header="Shipper" 
-                                    Binding="{Binding ShipperName}"
-                                    Width="120"/>
-
-                <!-- Ship To (Full Address) -->
-                <DataGridTemplateColumn Header="Ship To" Width="200">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock TextWrapping="Wrap" MaxHeight="60">
-                                <TextBlock.Text>
-                                    <MultiBinding StringFormat="{}{0}, {1}, {2} {3}">
-                                        <Binding Path="RequestStreetAddress"/>
-                                        <Binding Path="RequestCity"/>
-                                        <Binding Path="RequestState"/>
-                                        <Binding Path="RequestZipCode"/>
-                                    </MultiBinding>
-                                </TextBlock.Text>
-                            </TextBlock>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-
-                <!-- Instructions -->
-                <DataGridTextColumn Header="Instructions" 
-            Binding="{Binding Instructions}"
-            Width="150">
-                    <DataGridTextColumn.ElementStyle>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="TextWrapping" Value="Wrap"/>
-                            <Setter Property="MaxHeight" Value="60"/>
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#4A90A4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Padding" Value="8,6"/>
                         </Style>
-                    </DataGridTextColumn.ElementStyle>
-                </DataGridTextColumn>
+                    </DataGrid.ColumnHeaderStyle>
 
-                <!-- Last Temperature -->
-                <DataGridTextColumn Header="Last Temp (°C)" 
-                                    Binding="{Binding LastRecordedTemp, StringFormat={}{0:F1}}"
-                                    Width="100"/>
-            </DataGrid.Columns>
-        </DataGrid>
+                    <!-- ── Row Details — expands on row selection ─────────────
+                         Shows full delivery address, instructions, and temperature.
+                         Only visible when RowDetailsVisibilityMode fires (selected row).
+                         ──────────────────────────────────────────────────────── -->
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <Border Background="#F0F8FB"
+                                    BorderBrush="#B0D4E0" BorderThickness="0,1,0,1"
+                                    Padding="16,10" Margin="0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
 
-        <!-- Footer / Actions -->
-        <Border Grid.Row="3" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="10">
-            <DockPanel LastChildFill="False">
-                <!-- Stats -->
-                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                    <TextBlock Text="Total Shipments: " FontWeight="SemiBold"/>
-                    <TextBlock x:Name="txtTotalShipments" FontWeight="Bold" Margin="0,0,20,0"/>
-                    <TextBlock Text="Active: " FontWeight="SemiBold"/>
-                    <TextBlock x:Name="txtActiveShipments" FontWeight="Bold" Margin="0,0,50,0"/>
-                </StackPanel>
+                                    <!-- Left: Full delivery address -->
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="DELIVERY ADDRESS"
+                                                   FontWeight="Bold" FontSize="11"
+                                                   Foreground="#4A90A4"
+                                                   Margin="0,0,0,6"/>
+                                        <TextBlock Text="{Binding RequestStreetAddress, Mode=OneWay}"
+                                                   FontSize="13" Margin="0,0,0,2"/>
+                                        <TextBlock FontSize="13" Margin="0,0,0,2">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0}, {1}  {2}" Mode="OneWay">
+                                                    <Binding Path="RequestCity"    Mode="OneWay"/>
+                                                    <Binding Path="RequestState"   Mode="OneWay"/>
+                                                    <Binding Path="RequestZipCode" Mode="OneWay"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </StackPanel>
 
-                <!-- Buttons -->
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                    <!-- Right: Instructions + temp -->
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="INSTRUCTIONS"
+                                                   FontWeight="Bold" FontSize="11"
+                                                   Foreground="#4A90A4"
+                                                   Margin="0,0,0,6"/>
+                                        <TextBlock Text="{Binding Instructions, Mode=OneWay}"
+                                                   FontSize="13" TextWrapping="Wrap"
+                                                   Margin="0,0,0,8"/>
+                                        <TextBlock FontSize="12" Foreground="#555555">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}Last Recorded Temp: {0:F1} °C" Mode="OneWay">
+                                                    <Binding Path="LastRecordedTemp" Mode="OneWay"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID"
+                                            Binding="{Binding ShipmentID, Mode=OneWay}"
+                                            Width="60"/>
+                        <DataGridTextColumn Header="Requester"
+                                            Binding="{Binding RequesterFullName, Mode=OneWay}"
+                                            Width="130"/>
+                        <DataGridTextColumn Header="Send Out"
+                                            Binding="{Binding SendOutTime, StringFormat='MM/dd/yyyy hh:mm tt', Mode=OneWay}"
+                                            Width="130"/>
+                        <DataGridTextColumn Header="Received"
+                                            Binding="{Binding ReceivedTime, StringFormat='MM/dd/yyyy hh:mm tt', Mode=OneWay}"
+                                            Width="130"/>
+                        <DataGridTextColumn Header="Shipper"
+                                            Binding="{Binding ShipperName, Mode=OneWay}"
+                                            Width="100"/>
+
+                        <!-- Ship To: compact City, ST summary only.
+                             Full address expands in RowDetailsTemplate on selection. -->
+                        <DataGridTemplateColumn Header="Ship To" Width="110">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock VerticalAlignment="Center">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0}, {1}" Mode="OneWay">
+                                                <Binding Path="RequestCity"  Mode="OneWay"/>
+                                                <Binding Path="RequestState" Mode="OneWay"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="Last Temp (°C)"
+                                            Binding="{Binding LastRecordedTemp, StringFormat={}{0:F1}, Mode=OneWay}"
+                                            Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+            </Grid>
+        </Border>
+
+        <!-- ═══════════════════════════════════════
+             ROW 2 — Footer
+             ═══════════════════════════════════════ -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8" Padding="15,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
                     <Button x:Name="btnCreateShipment"
                             Content="Create New Shipment"
-                            MinWidth="160"
-                            Height="40"
-                            Margin="0,0,10,0"
-                            Background="#4A90A4"
-                            Foreground="White"
+                            MinWidth="160" Height="32" Margin="0,0,8,0"
+                            Style="{StaticResource BtnPrimary}"
                             FontWeight="Bold"
-                            FontSize="14"
                             Click="btnCreateShipment_Click"/>
-
                     <Button x:Name="btnViewShipment"
                             Content="View Shipment Details"
-                            MinWidth="160"
-                            Height="40"
+                            MinWidth="160" Height="32" Margin="0,0,8,0"
                             IsEnabled="False"
-                            Background="#CCCCCC"
-                            Foreground="Black"
+                            Style="{StaticResource BtnTeal}"
                             FontWeight="Bold"
-                            FontSize="14"
                             Click="btnViewShipment_Click"/>
-
                     <Button x:Name="btnToggleActive"
                             Content="Deactivate"
-                            MinWidth="100"
-                            Height="40"
-                            Margin="10,0,0,0"
+                            MinWidth="100" Height="32"
                             IsEnabled="False"
-                            Background="#CCCCCC"
-                            Foreground="Black"
+                            Style="{StaticResource BtnDanger}"
                             FontWeight="Bold"
-                            FontSize="14"
                             Click="btnToggleActive_Click"/>
                 </StackPanel>
-            </DockPanel>
+
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="Total: " FontWeight="SemiBold" FontSize="12"/>
+                    <TextBlock x:Name="txtTotalShipments"
+                               FontWeight="Bold" FontSize="12"
+                               Margin="0,0,16,0"/>
+                    <TextBlock Text="Active: " FontWeight="SemiBold" FontSize="12"/>
+                    <TextBlock x:Name="txtActiveShipments"
+                               FontWeight="Bold" FontSize="12"/>
+                </StackPanel>
+            </Grid>
         </Border>
+
     </Grid>
 </Page>

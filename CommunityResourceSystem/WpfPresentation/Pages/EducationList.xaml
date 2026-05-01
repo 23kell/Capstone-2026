@@ -18,7 +18,7 @@
      Last Updated By: Edward McKeown
      Last Updated:    04/27/2026
      What Was Changed: Applied gold-standard layout pass — added
-                       MaxHeight="485" MaxWidth="850" and corrected
+                        and corrected
                        d:DesignHeight/Width to 485/850; moved
                        Background="White" from the Grid onto the Page
                        per gold-standard convention; collapsed the
@@ -94,7 +94,7 @@
       xmlns:local="clr-namespace:WpfPresentation.Pages"
       mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
-      MaxHeight="485" MaxWidth="850"
+      
       Title="EducationList"
       Background="White">
 

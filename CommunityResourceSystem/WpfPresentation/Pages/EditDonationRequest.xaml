@@ -19,7 +19,7 @@ What Was Changed: Fixed header from ALL CAPS "EDIT A DONATION REQUEST" to title 
 Last Updated By: Edward McKeown
 Last Updated:    04/27/2026
 What Was Changed: Gold standard compliance — upload was the pre-04/15 version lacking
-                  MaxHeight="485" MaxWidth="850", standard 50/*/50 Grid layout, gold
+                  , standard 50/*/50 Grid layout, gold
                   standard footer, and button style resources. Adopted project file gold
                   standard version in full. All x:Name and Click handlers preserved.
 </Summary>
@@ -31,7 +31,7 @@ What Was Changed: Gold standard compliance — upload was the pre-04/15 version 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
-      MaxHeight="485" MaxWidth="850"
+      
       Title="Edit Donation Request"
       Background="White">
 

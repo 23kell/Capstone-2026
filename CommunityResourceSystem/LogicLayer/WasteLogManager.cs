@@ -37,15 +37,18 @@ What Was Changed: Initial Creation
         }
 
 
-                                                                        
-        ///<Summary>                                                         
-        ///Creator: Camren Munn
-        ///Created: 2/12/2026
-        ///Summary: This method provides the logic to delete a waste log using the accessor and being used by the Presentation Layer
-        ///Last Updated By: Camren Munn
-        ///Last Updated: 2/12/2026
-        ///What Was Changed: Initial Creation
 
+        /*
+        <Summary>
+        Creator: Camren Munn
+        Created: 2/12/2026
+        Summary: This method provides the logic to deactivate a waste log and restore
+                 the wasted item count back to inventory by calling the accessor.
+        Last Updated By: Camren Munn
+        Last Updated: 4/30/2026
+        What Was Changed: Summary updated to reflect that the accessor now restores
+                          QtyOnHand as part of deactivation
+        */
         public int DeleteWasteLog(WasteLog selectedWasteLog)
         {
             int rowsAffected = 0;
@@ -56,28 +59,51 @@ What Was Changed: Initial Creation
             }
             catch (Exception ex)
             {
-
                 throw new ApplicationException("Failed to delete WasteLog!", ex);
-
             }
 
             return rowsAffected;
         }
 
-        /*                                                                
-        <Summary>                                                         
+        /*
+         <Summary>
          Creator: Camren Munn
          Created: 2/12/2026
-         Summary: This method provides the logic to Create a waste log using the accessor and being used by the Presentation Layer
+         Summary: This method provides the logic to Create a waste log using the accessor
+                  and being used by the Presentation Layer. Validates that the selected item
+                  exists and that the wasted count does not exceed the quantity on hand
+                  before calling the accessor.
          Last Updated By: Camren Munn
-         Last Updated: 2/12/2026
-         What Was Changed: Initial Creation
+         Last Updated: 4/30/2026
+         What Was Changed: Added item existence check and quantity on hand validation
          */
         public int CreateWasteLog(string itemID, int itemCount, string wasteReason)
         {
             int rowsAffected = 0;
             try
             {
+                List<Item> items = _WasteLogAccessor.GetAllItems();
+                Item selectedItem = null;
+                foreach (var item in items)
+                {
+                    if (item.ItemID == itemID)
+                    {
+                        selectedItem = item;
+                        break;
+                    }
+                }
+
+                if (selectedItem == null)
+                {
+                    throw new ApplicationException("The selected item does not exist.");
+                }
+
+                if (itemCount > selectedItem.QtyOnHand)
+                {
+                    throw new ApplicationException(
+                        $"Cannot waste {itemCount} items — only {selectedItem.QtyOnHand} are on hand.");
+                }
+
                 rowsAffected = _WasteLogAccessor.InsertWasteLog(itemID, itemCount, wasteReason);
             }
             catch (Exception ex)
@@ -87,28 +113,56 @@ What Was Changed: Initial Creation
             return rowsAffected;
         }
 
-        /*                                                                
-        <Summary>                                                         
+        /*
+         <Summary>
          Creator: Camren Munn
          Created: 2/27/2026
-         Summary: This method provides the logic for editing a waste log using a selected waste
+         Summary: This method provides the logic for editing a waste log. If the new
+                  item count is greater than the old count, validates that the difference
+                  does not exceed the quantity currently on hand before calling the accessor.
          Last Updated By: Camren Munn
-         Last Updated: 2/27/2026
-         What Was Changed: Initial Creation
+         Last Updated: 4/30/2026
+         What Was Changed: Added quantity on hand validation for cases where the waste
+                           count is being increased
          */
-
-        public int EditWasteLog(WasteLog selectedWasteLog,WasteLog newWasteLog)
+        public int EditWasteLog(WasteLog selectedWasteLog, WasteLog newWasteLog)
         {
             int rowsAffected = 0;
             try
             {
+                int difference = newWasteLog.ItemCount - selectedWasteLog.ItemCount;
+
+                if (difference > 0)
+                {
+                    List<Item> items = _WasteLogAccessor.GetAllItems();
+                    Item selectedItem = null;
+                    foreach (var item in items)
+                    {
+                        if (item.ItemID == selectedWasteLog.ItemID)
+                        {
+                            selectedItem = item;
+                            break;
+                        }
+                    }
+
+                    if (selectedItem == null)
+                    {
+                        throw new ApplicationException("The item associated with this waste log no longer exists.");
+                    }
+
+                    if (difference > selectedItem.QtyOnHand)
+                    {
+                        throw new ApplicationException(
+                            $"Cannot increase waste count by {difference} — only {selectedItem.QtyOnHand} are on hand.");
+                    }
+                }
+
                 rowsAffected = _WasteLogAccessor.EditWasteLog(selectedWasteLog, newWasteLog);
             }
             catch (Exception ex)
             {
                 throw new ApplicationException("Failed to edit waste log ", ex);
             }
-
 
             return rowsAffected;
         }

@@ -1,10 +1,13 @@
 ﻿<!--
-     <summary>
+     <Summary>
      Creator: Camren Munn
      Created: 02/12/2026
      Summary: This XAML page is used to create waste logs using a dynamically filled
               drop-down list of items, a user-given item count, and a user-written
               waste reason. It is navigated to from the ManageWasteLog page.
+              Displays a live "Available: X" hint beneath the item dropdown that
+              updates whenever the user selects an item, so the user can see how
+              many of that item are on hand before entering a waste count.
      Last Updated By: Edward McKeown
      Last Updated: 04/14/2026
      What Was Changed: Restructured outer Grid to standard 3-row layout (Header 50 /
@@ -23,7 +26,17 @@
                        removed dead scaffold comment from content Border; removed MaxWidth=420
                        and HorizontalAlignment=Left from StackPanel so fields stretch to fill
                        the full content area width.
-    </summary>
+     Last Updated By: Edward McKeown
+     Last Updated: 04/30/2026
+     What Was Changed: Wired Camren's available-qty hint feature into the XAML.
+                       Added SelectionChanged="cmbWasteItem_SelectionChanged" to the
+                       cmbWasteItem ComboBox so the handler in code-behind fires when
+                       the user picks an item. Added a lblAvailableQty TextBlock
+                       beneath the ComboBox to display the "Available: X" hint that
+                       Camren's code-behind writes to. Without this declaration the
+                       page would not compile (CS0103: lblAvailableQty does not exist
+                       in the current context).
+    </Summary>
 -->
 <Page x:Class="WpfPresentation.Pages.AddWasteLog"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -32,7 +45,6 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
-      MaxHeight="485" MaxWidth="850"
       Title="Create Waste Log"
       Background="White">
 
@@ -62,7 +74,15 @@
                                Margin="0,0,0,4"/>
                     <ComboBox x:Name="cmbWasteItem"
                               Height="28"
-                              Margin="0,0,0,12"/>
+                              Margin="0,0,0,4"
+                              SelectionChanged="cmbWasteItem_SelectionChanged"/>
+
+                    <!-- Available-quantity hint, populated by code-behind on selection -->
+                    <TextBlock x:Name="lblAvailableQty"
+                               Text=""
+                               FontSize="11" Foreground="#6C757D"
+                               FontStyle="Italic"
+                               Margin="0,0,0,12"/>
 
                     <TextBlock Text="Item Count:"
                                FontWeight="SemiBold" FontSize="12"

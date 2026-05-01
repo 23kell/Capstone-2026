@@ -10,7 +10,7 @@
     Last Updated By: Edward McKeown
     Last Updated:    04/27/2026
     What Was Changed: Fixed summary block format (removed XML tags, added What Was Changed field).
-                      Added MaxHeight="485" MaxWidth="850" to Page.
+                      Added  to Page.
                       Corrected d:DesignHeight to 485 and d:DesignWidth to 850.
                       Corrected content Border Margin to "10,8,10,0".
                       Replaced hardcoded Background/Foreground on Login button with
@@ -28,7 +28,7 @@
       d:DesignHeight="485" d:DesignWidth="850"
       Title="LoginPage"
       Background="White"
-      MaxHeight="485" MaxWidth="850">
+      >
 
     <Grid>
         <Grid.RowDefinitions>

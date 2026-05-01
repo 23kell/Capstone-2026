@@ -332,9 +332,14 @@ namespace DataAccessLayer
         /// Created: 2026-04-01
         /// Summary: Returns an PerishableLocationVM from the database
         ///          where the ids match
-        /// Last Updated By: Hunter Jordan
-        /// Last Updated 2026-04-01
-        /// What Was Changed: Initial Creation
+        /// Last Updated By: Edward McKeown
+        /// Last Updated:    04/30/2026
+        /// What Was Changed: Updated to read two result sets from the modified SP
+        ///                   sp_select_perishable_location_by_id. First result set
+        ///                   carries location and batch info; second result set
+        ///                   carries temp log history. This change paired with the
+        ///                   SP change eliminates the duplicate temp log entries on
+        ///                   the Details page for locations with multiple batches.
         /// </summary>
         public PerishableLocationVM SelectPerishableLocationVMbyID(int perishableLocationID)
         {
@@ -346,7 +351,6 @@ namespace DataAccessLayer
             cmd.CommandType = System.Data.CommandType.StoredProcedure;
 
             cmd.Parameters.Add("@PerishableLocationID", System.Data.SqlDbType.Int);
-
             cmd.Parameters["@PerishableLocationID"].Value = perishableLocationID;
 
             try
@@ -354,6 +358,11 @@ namespace DataAccessLayer
                 conn.Open();
                 var reader = cmd.ExecuteReader();
 
+                // ── Result set 1: location info + batch info ─────────────────────
+                // For locations with no batches the LEFT JOIN returns one row with
+                // NULL batch fields. For locations with N batches it returns N rows;
+                // we only populate batch fields from the first batch row, matching
+                // the previous accessor's behavior.
                 while (reader.Read())
                 {
                     if (result == null)
@@ -380,11 +389,20 @@ namespace DataAccessLayer
                             result.ExpirationDate = reader.GetDateTime(9);
                         }
                     }
+                }
 
-                    // Check if the Perishable location appears in the TempLog table
-                    if (!reader.IsDBNull(10))
+                // ── Result set 2: temp log history ───────────────────────────────
+                // Only present if the SP has been updated to the two-result-set
+                // version. NextResult() returns false if no second result set
+                // exists, in which case TempLog stays empty.
+                if (result != null && reader.NextResult())
+                {
+                    while (reader.Read())
                     {
-                        result.TempLog.Add((double)reader.GetDecimal(10));
+                        if (!reader.IsDBNull(0))
+                        {
+                            result.TempLog.Add((double)reader.GetDecimal(0));
+                        }
                     }
                 }
             }
@@ -392,7 +410,6 @@ namespace DataAccessLayer
             {
                 throw ex;
             }
-
             finally
             {
                 conn.Close();

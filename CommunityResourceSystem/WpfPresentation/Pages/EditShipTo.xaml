@@ -1,81 +1,130 @@
-﻿<!--                                                                 
-         <Summary>                                                         
-         Creator: Camren Munn
-         Created: 03/24/2026
-         Summary: This Xaml page is used to edit waste logs, specifically the item count and waste reason.
-         Last Updated By: Camren Munn
-         Last Updated: 03/24/2026
-         What Was Changed: Initial Creation
-         -->
+﻿<!--
+     <Summary>
+     Creator: Camren Munn
+     Created: 03/24/2026
+     Summary: This XAML page is used to edit shipping addresses.
+     Last Updated By: Edward McKeown
+     Last Updated: 04/15/2026
+     What Was Changed: Full layout rebuild. Replaced completely broken absolute pixel-margin
+                       layout (all labels and fields positioned via Margin offsets, buttons
+                       missing Style) with a clean card form matching AddShipToLog.
+                       Street Address full width, City/State/Zip on one row, Notes tall
+                       multi-line field. Applied BtnPrimary to Save and BtnMuted to Cancel.
+                       Moved buttons to a proper footer row outside ScrollViewer.
+                       Replaced Label elements with TextBlock FontWeight=SemiBold.
+                       All x:Name and Click handlers unchanged.
+     </Summary>
+-->
 <Page x:Class="WpfPresentation.Pages.EditShipTo"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:WpfPresentation.Pages"
-      mc:Ignorable="d" 
-      Background="White"
+      mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
-      MaxHeight="485" MaxWidth="850"
-      Title="EditShipTo">
+      Title="EditShipTo"
+      Background="White">
 
     <Grid>
-
         <Grid.RowDefinitions>
-            <!-- Header -->
             <RowDefinition Height="50"/>
-            <!-- Content Area -->
-            <RowDefinition />
-            <!-- Content Area -->
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Section -->
+        <!-- Header -->
         <Border Grid.Row="0" Background="#4A90A4" Padding="15,10">
-            <TextBlock Text="Edit Shipping Address" 
-               FontSize="20" FontWeight="Bold" 
-               Foreground="White"/>
+            <TextBlock Text="Edit Shipping Address"
+                       FontSize="20" FontWeight="Bold"
+                       Foreground="White"/>
         </Border>
 
-        <!-- Main Content Area - PUT YOUR FEATURE UI HERE -->
-        <Border Grid.Row="1" BorderBrush="#CCCCCC" 
-        BorderThickness="1" Margin="10" Padding="15">
+        <!-- Form Card -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1"
+                Margin="10,8,10,0" Padding="20,16">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
 
-                    <Grid>
+                    <!-- Street Address -->
+                    <TextBlock Text="Street Address:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtStreetAddress"
+                             Height="52" Padding="6"
+                             VerticalContentAlignment="Top"
+                             TextWrapping="Wrap" AcceptsReturn="True"
+                             Margin="0,0,0,14"/>
+
+                    <!-- City / State / Zip on one row -->
+                    <Grid Margin="0,0,0,14">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="auto">
-
-                            </ColumnDefinition>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="120"/>
                         </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="auto">
 
-                            </RowDefinition>
-                            <RowDefinition Height="auto">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="City:"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtCity"
+                                     Height="28" Padding="6,0"
+                                     VerticalContentAlignment="Center"/>
+                        </StackPanel>
 
-                            </RowDefinition>
-                            <RowDefinition Height="auto">
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="State:"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <ComboBox x:Name="cmbState"
+                                      Height="28" VerticalContentAlignment="Center"/>
+                        </StackPanel>
 
-                            </RowDefinition>
-                        </Grid.RowDefinitions>
-                        <Label x:Name="lblStreetAddress" Grid.Row="0" HorizontalAlignment="Left" Margin="6,0,0,0" FontSize="14" FontWeight="Bold" >Street Address:</Label>
-                        <TextBox x:Name="txtStreetAddress" HorizontalAlignment="Left" Margin="10 30 0 0" Height="25" Width="250" />
-                        <Label x:Name="lblCity"  HorizontalAlignment="Right" Margin="0 0 300 0" FontSize="14" FontWeight="Bold" Grid.RowSpan="2" >City:</Label>
-                        <TextBox x:Name="txtCity"  Margin="350 30 0 0" Height="25" Width="250" />
-                         <Label x:Name="lblState" Grid.Row="1" HorizontalAlignment="left" Margin="430,20,0,250" FontSize="14" FontWeight="Bold" Grid.RowSpan="2" >State:</Label>
-                        <ComboBox x:Name="cmbState" Grid.Row="1" Margin="435,30,0,150" HorizontalAlignment="Left" Width="120" Height="25" />
-                        <Label x:Name="lblZip"  Grid.Row="1" Margin="430,90,0,0" FontSize="14" FontWeight="Bold" >Zip Code:</Label>
-                        <TextBox x:Name="txtZip"   Grid.Row="1" Margin="250 30 0 0" Height="25" Width="150" />
-                        <Label x:Name="lblNotes" Grid.Row="1" Margin="5,0,665,200" FontSize="14" FontWeight="Bold" Width="100" Height="30"  >Notes:</Label>
-                        <TextBox x:Name="txtNotes" Grid.Row="1" Margin="0,30,450,0" TextWrapping="Wrap" Width="300" Height="200" />
-
-                        <Button x:Name="btnSaveShipToEdit" Grid.Row="2" Content="Save" Margin="670 0 0 0" Height="30" Width="100" Click="btnSaveShipToEdit_Click"  />
-                        <Button x:Name="btnCancelShipToEdit" Grid.Row="2" Content="Cancel" Margin="400 0 0 0" Height="30" Width="100" Click="btnCancelShipToEdit_Click"  />
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Zip Code:"
+                                       FontWeight="SemiBold" FontSize="12"
+                                       Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtZip"
+                                     Height="28" Padding="6,0"
+                                     VerticalContentAlignment="Center"/>
+                        </StackPanel>
                     </Grid>
+
+                    <!-- Notes -->
+                    <TextBlock Text="Notes:"
+                               FontWeight="SemiBold" FontSize="12"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="txtNotes"
+                             Height="100" Padding="6"
+                             VerticalContentAlignment="Top"
+                             TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+
                 </StackPanel>
             </ScrollViewer>
         </Border>
 
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                BorderBrush="#CCCCCC" BorderThickness="0,1,0,0"
+                Background="#F8F8F8">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0,0,15,0">
+                <Button x:Name="btnSaveShipToEdit"
+                        Content="Save" Width="100" Height="32"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource BtnPrimary}"
+                        Click="btnSaveShipToEdit_Click"/>
+                <Button x:Name="btnCancelShipToEdit"
+                        Content="Cancel" Width="100" Height="32"
+                        Style="{StaticResource BtnMuted}"
+                        Click="btnCancelShipToEdit_Click"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>

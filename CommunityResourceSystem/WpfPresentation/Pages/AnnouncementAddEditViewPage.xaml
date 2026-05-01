@@ -36,7 +36,7 @@
       xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
       mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
-      MaxHeight="485" MaxWidth="850"
+      
       Title="Add Announcement"
       Background="#FFFFFF"
       Loaded="Page_Loaded">

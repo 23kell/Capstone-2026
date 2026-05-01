@@ -5,12 +5,27 @@
 //                 (ADO.NET / SQL Server) instead of ASP.NET Core Identity. The cookie auth
 //                 scheme mirrors the WPF redirect-after-login pattern: protected actions
 //                 automatically append ?returnUrl=... and the AccountController honors it
-//                 after a successful CRS login.
+//                 after a successful CRS login. Also wires up DI registrations for every
+//                 logic-layer manager used by the controllers, plus session middleware,
+//                 HTTPS redirection, the standard MVC routing pipeline, and Razor Pages
+//                 endpoints.
 // Last Updated By: Edward McKeown
 // Last Updated:    03/09/2026
 // What Was Changed: Replaced ASP.NET Core Identity with CRS cookie auth. Added session
 //                   middleware. Registered IUserManager, IWalkInPeriodManager, and
 //                   IServiceProviderManager for DI. Added UseAuthentication() to pipeline.
+// Last Updated By: Mouftaou Orou Dramani
+// Last Updated:    04/23/2026
+// What Was Changed: Added DI registrations for IRequestSignUpManager, IRequestDecisionManager,
+//                   IVolunteerTaskManager, IAppointmentManager, and IUserTaskPreferenceManager
+//                   to support the My Requests, Volunteer Sign-Up, Volunteer Request
+//                   Decisions, Schedule Appointment, Volunteer Task, My Appointments, and
+//                   Set Preferred Types of Tasks features.
+// Last Updated By: Edward McKeown
+// Last Updated:    04/30/2026
+// What Was Changed: Refreshed header summary block to reflect the ~50 manager registrations
+//                   that have accumulated since the original 03/09 commit and to credit
+//                   Mouftaou's 04/22 - 04/23 additions in the change history.
 
 using LogicLayer;
 using LogicLayerInterfaces;
@@ -24,7 +39,6 @@ namespace CommunityResourceWeb
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
 
             // ── MVC + Razor Pages ─────────────────────────────────────────────
             builder.Services.AddControllersWithViews();

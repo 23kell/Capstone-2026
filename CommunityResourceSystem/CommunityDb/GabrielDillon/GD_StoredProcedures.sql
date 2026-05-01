@@ -725,7 +725,7 @@ Last Updated:	03/06/2026
 What Was Changed:	Initial Creation
 <Summary>
 */
-print '' print '*** create procedure sp_select_dependencygroup_detail'
+print '' print '*** create procedure sp_select_users_by_dependencygroup'
 GO
 CREATE PROCEDURE [dbo].[sp_select_users_by_dependencygroup]
 	(

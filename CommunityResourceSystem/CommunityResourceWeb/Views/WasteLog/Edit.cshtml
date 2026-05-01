@@ -3,12 +3,21 @@
     Created:         04/10/2026
     Summary:         Razor view for editing an existing WasteLog record. Renders
                      a form with inputs for ItemCount, WasteReason, and DateRemoved.
+                     Displays the current QtyOnHand for the locked item beneath
+                     the Item Count field as a read-only inventory hint.
     Last Updated By: Edward McKeown
     Last Updated:    04/26/2026
     What Was Changed: Full rewrite from scaffold output. Replaced raw <h1>Edit</h1>
                       and Bootstrap 4 col-md-4 form layout with standard page-header,
                       breadcrumb, and detail-section card form. Replaced form-group with
                       mb-3 Bootstrap 5 spacing. Added ViewData["ActivePage"].
+    Last Updated By: Camren Munn
+    Last Updated:    04/30/2026
+    What Was Changed: Added "Available: X" inventory hint beneath the Item Count
+                      field, sourced from ViewBag.AvailableQty (set by the controller
+                      from the item's QtyOnHand). The hint is rendered only when
+                      the controller supplies a value, so existing records that
+                      load without it still display the form correctly.
 *@
 @model DataDomain.WasteLog
 
@@ -50,6 +59,10 @@
                 <div class="mb-3">
                     <label asp-for="ItemCount" class="form-label fw-semibold">Item Count</label>
                     <input asp-for="ItemCount" type="number" class="form-control" />
+                    @if (ViewBag.AvailableQty != null)
+                    {
+                        <small class="text-muted d-block mt-1">Available: @ViewBag.AvailableQty</small>
+                    }
                     <span asp-validation-for="ItemCount" class="text-danger small"></span>
                 </div>
 

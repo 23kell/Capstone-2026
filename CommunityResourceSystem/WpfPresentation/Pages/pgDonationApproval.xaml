@@ -10,7 +10,7 @@
     Last Updated By:  Edward McKeown
     Last Updated:     04/27/2026
     What Was Changed: Gold standard compliance — added full summary block (file had none);
-                      added MaxHeight="485" MaxWidth="850"; corrected d:DesignHeight to
+                      added ; corrected d:DesignHeight to
                       485 and d:DesignWidth to 850; added Background="White" to Page;
                       replaced flat white header Border with standard teal header Border
                       Background="#4A90A4" Padding="15,10" and title TextBlock FontSize
@@ -48,7 +48,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:WpfPresentation.Pages"
       mc:Ignorable="d" 
-      MaxHeight="485" MaxWidth="850"
+      
       d:DesignHeight="485" d:DesignWidth="850"
       Title="Donation Approval" Loaded="Page_Loaded" Background="White">
 

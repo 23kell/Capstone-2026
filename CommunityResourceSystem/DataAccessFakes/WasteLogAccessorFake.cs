@@ -97,10 +97,12 @@ namespace DataAccessFakes
         ///<summary>
         /// Creator: Camren Munn
         /// Created: 02/13/2026
-        /// Summary: This method removes a waste log from the fake data collection.
+        /// Summary: This method deactivates a waste log in the fake data collection
+        ///          and restores the wasted item count back to QtyOnHand on the
+        ///          matching item, effectively undoing the waste.
         /// Last updated by: Camren Munn
-        /// Last updated: 02/13/2026
-        /// Changes: Initial Creation
+        /// Last updated: 04/30/2026
+        /// Changes: Added QtyOnHand restoration to mirror the updated SP behavior
         /// </summary>
         public int DeleteWasteLog(WasteLog selectedWasteLog)
         {
@@ -113,6 +115,16 @@ namespace DataAccessFakes
                     wasteLog.WasteReason == selectedWasteLog.WasteReason)
                 {
                     wasteLog.Active = false;
+
+                    foreach (var item in _items)
+                    {
+                        if (item.ItemID == wasteLog.ItemID)
+                        {
+                            item.QtyOnHand += wasteLog.ItemCount;
+                            break;
+                        }
+                    }
+
                     result++;
                     break;
                 }
@@ -129,10 +141,13 @@ namespace DataAccessFakes
         ///<summary>
         /// Creator: Camren Munn
         /// Created: 03/05/2026
-        /// Summary: This method edits a waste log from the fake data collection.
+        /// Summary: This method edits a waste log in the fake data collection and
+        ///          adjusts the matching item's QtyOnHand by the difference between
+        ///          the old and new item counts. If the new count is higher, the
+        ///          difference is deducted. If lower, it is restored.
         /// Last updated by: Camren Munn
-        /// Last updated: 03/05/2026
-        /// Changes: Initial Creation
+        /// Last updated: 04/30/2026
+        /// Changes: Added QtyOnHand adjustment by count difference
         /// </summary>
         public int EditWasteLog(WasteLog selectedWasteLog, WasteLog newWasteLog)
         {
@@ -143,6 +158,17 @@ namespace DataAccessFakes
                 if (wasteLog.ItemCount == selectedWasteLog.ItemCount &&
                     wasteLog.WasteReason == selectedWasteLog.WasteReason)
                 {
+                    int difference = newWasteLog.ItemCount - wasteLog.ItemCount;
+
+                    foreach (var item in _items)
+                    {
+                        if (item.ItemID == wasteLog.ItemID)
+                        {
+                            item.QtyOnHand -= difference;
+                            break;
+                        }
+                    }
+
                     wasteLog.ItemCount = newWasteLog.ItemCount;
                     wasteLog.WasteReason = newWasteLog.WasteReason;
                     result++;
@@ -186,32 +212,37 @@ namespace DataAccessFakes
         ///<summary>
         /// Creator: Camren Munn
         /// Created: 02/13/2026
-        /// Summary: This method adds a new waste log to the fake data collection.
+        /// Summary: This method adds a new waste log to the fake data collection
+        ///          and decrements the item's QtyOnHand to reflect the wasted quantity.
+        ///          Throws if the item is not found or if the waste count exceeds quantity on hand.
         /// Last updated by: Camren Munn
-        /// Last updated: 02/13/2026
-        /// Changes: Initial Creation
+        /// Last updated: 04/30/2026
+        /// Changes: Added QtyOnHand decrement and insufficient quantity validation
         /// </summary>
         public int InsertWasteLog(string itemID, int itemCount, string wasteReason)
         {
             int result = 0;
 
-            // Verify the item exists
-            bool itemExists = false;
+            Item foundItem = null;
             foreach (var item in _items)
             {
                 if (item.ItemID == itemID)
                 {
-                    itemExists = true;
+                    foundItem = item;
                     break;
                 }
             }
 
-            if (!itemExists)
+            if (foundItem == null)
             {
                 throw new ApplicationException("Item not found");
             }
 
-            // Add the new waste log
+            if (foundItem.QtyOnHand < itemCount)
+            {
+                throw new ApplicationException("Cannot waste more items than are on hand.");
+            }
+
             _wasteLogs.Add(new WasteLog()
             {
                 ItemID = itemID,
@@ -221,8 +252,9 @@ namespace DataAccessFakes
                 DateRemoved = DateTime.Now
             });
 
-            result = 1;
+            foundItem.QtyOnHand -= itemCount;
 
+            result = 1;
             return result;
         }
 
@@ -284,4 +316,4 @@ namespace DataAccessFakes
             return wastelog;
         }
     }
-    }
+}

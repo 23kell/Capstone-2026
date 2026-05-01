@@ -112,7 +112,7 @@ namespace WpfPresentation
                 txtZipCode.IsReadOnly = true;
                 cbxState.IsReadOnly = true;
                 btnAddEditServiceList.Visibility = Visibility.Hidden;
-                btnCancel.Content = "Return to Service Area List";
+                btnCancel.Content = "Return to Service List";
                 txbHeader.Text = "View information for " + _existingServiceListVM.ServiceName;
             }
             else

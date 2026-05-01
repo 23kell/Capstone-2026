@@ -24,7 +24,7 @@
 
 @{
     ViewData["Title"] = $"{Model.ServiceName}";
-    ViewData["ActivePage"] = "Appointments";
+    ViewData["ActivePage"] = "ScheduleAppointment";
 
     IEnumerable<string> providerIDs = ViewBag.ProviderIDs;
     bool hasRole = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("ServiceProvider");
@@ -276,16 +276,14 @@
                 </div>
             </div>
         }
-
         @* Booking Button *@
         @if (Model.Active)
         {
-            <form asp-controller="" asp-action=""
-                  method="post"
-                  onsubmit="return confirm('Coming soon.')">
-                @Html.AntiForgeryToken()
-                <button type="submit" class="btn btn-crs-primary">Book Appointment</button>
-            </form>
+            <a asp-controller="ScheduleAppointment" asp-action="Book"
+               asp-route-appointmentSlotID="@Model.AppointmentSlotID"
+               class="btn btn-crs-primary">
+                <i class="bi bi-calendar-plus me-1"></i>Book
+            </a>
         }
 
     </div>

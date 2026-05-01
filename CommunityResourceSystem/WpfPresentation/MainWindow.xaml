@@ -184,20 +184,19 @@
 
             <!-- My Account: visible when logged in (any role). -->
             <MenuItem x:Name="mnuMyAccount" Header="My Account" Visibility="Collapsed">
-                <MenuItem x:Name="mnuViewMyAccount"            Header="_View My Account"                Click="mnuViewMyAccount_Click"/>
-                <MenuItem x:Name="mnuEditAccount"              Header="Edit Account"                    Click="mnuEditAccount_Click"/>
-                <MenuItem x:Name="mnuChangePassword"           Header="Change Password"                 Click="mnuChangePassword_Click"/>
-                <MenuItem                                       Header="My Settings"                     Click="mnuSettings_Click"/>
-                <MenuItem x:Name="mnuPreferences"              Header="Preferences"                     Click="mnuPreferences_Click"/>
-                <MenuItem x:Name="mnuProfileImagePage"         Header="Profile Image"                   Click="mnuProfileImage_Click"/>
-                <MenuItem x:Name="mnuAnnouncementSubscription" Header="Announcement Subscriptions"      Click="mnuAnnouncementSubscription_Click"/>
-                <MenuItem x:Name="mnuViewAnnouncements" Header="View All Announcements" Click="mnuViewAnnouncements_Click"/>
-                <MenuItem x:Name="mnuPostAnnouncement" Header="Post New Announcement" Click="mnuPostAnnouncement_Click"/>
-                <!-- Any logged-in member can manage their signed-up sections / notice preferences -->
+                <Separator/>
+                <MenuItem x:Name="mnuViewAnnouncements"        Header="View All Announcements"          Click="mnuViewAnnouncements_Click"/>
+                <MenuItem x:Name="mnuPosts"                    Header="Community Posts"                 Click="mnuPosts_Click"/>
                 <MenuItem x:Name="mnuMySignedUpSections"       Header="My Signed Up Sections"           Click="mnuMySignedUpSections_Click"/>
-                <MenuItem x:Name="mnuNoticeSettings"           Header="Notice Preferences"              Click="mnuNoticeSettings_Click"/>
+                <MenuItem x:Name="mnuViewMeetings"             Header="View Meetings"                   Click="mnuViewMeetings_Click"/>
+                <MenuItem x:Name="mnuViewMeetingDetail"        Header="Meeting Details"                 Click="mnuViewMeetingDetail_Click"/>
+                <MenuItem x:Name="mnuViewAllEducation"         Header="Education / Courses"             Click="mnuViewAllEducation_Click"/>
+                <MenuItem x:Name="mnuViewAllCourses"           Header="View All Courses"                Click="mnuViewAllCourses_Click"/>
+                <MenuItem x:Name="mnuViewNoticesPage"          Header="View Notices"                    Click="mnuViewNoticesPage_Click"/>
+                <MenuItem x:Name="mnuAllAppointmentServices"   Header="All Appointment Services"        Click="mnuAllAppointmentServices_Click"/>
                 <Separator/>
                 <MenuItem x:Name="mnuAccountRecovery"          Header="Account Recovery"                Click="mnuAccountRecovery_Click"/>
+                <MenuItem x:Name="mnuSupportTickets"           Header="Support Tickets"                 Click="mnuSupportTickets_Click"/>
             </MenuItem>
 
             <MenuItem Header="Services">
@@ -205,6 +204,8 @@
                 <MenuItem x:Name="mnuWalkInSearch"       Header="Walk-In Services"         Click="mnuWalkInSearch_Click"/>
                 <Separator/>
                 <MenuItem Header="Where to Donate"                                         Click="mnuWhereToDonate_Click"/>
+                <MenuItem x:Name="mnuDonation"           Header="Manage Donations"         Click="mnuDonation_Click"/>
+                <Separator/>
                 <MenuItem x:Name="mnuEvents"             Header="Volunteer / Events"       Click="mnuEvents_Click"/>
                 <MenuItem x:Name="mnuAddAccount"         Header="Create Account"           Click="mnuAddAccount_Click"/>
             </MenuItem>
@@ -221,7 +222,6 @@
                 <MenuItem x:Name="mnuScheduleDropOff"         Header="Schedule Drop-off"        Click="mnuScheduleDropOff_Click"/>
                 <MenuItem x:Name="mnuViewDropOffAppointments" Header="My Drop-off Appointments" Click="mnuViewDropOffAppointments_Click"/>
                 <Separator/>
-                <!-- Mouftaou Orou Dramani — My Appointments (SR-UC-22, SR-UC-23) -->
                 <MenuItem x:Name="mnuMyAppointments" Header="My Appointments" Click="mnuMyAppointments_Click"/>
             </MenuItem>
 
@@ -236,19 +236,16 @@
                 <MenuItem x:Name="mnuVolunteerRequestList" Header="Volunteer Requests List"   Click="mnuVolunteerRequestList_Click"/>
                 <MenuItem x:Name="mnuVehicles"            Header="Vehicles"                   Click="mnuVehicles_Click"/>
                 <MenuItem x:Name="mnuViewSponsors"        Header="Sponsors"                   Click="mnuViewSponsors_Click"/>
-                <MenuItem x:Name="mnuViewInventory"       Header="Inventory"                  Click="mnuViewInventory_Click"/>
-                <!-- Any logged-in member can view community posts -->
-                <MenuItem x:Name="mnuPosts"               Header="Community Posts"            Click="mnuPosts_Click"/>
-                <Separator/>
-                <!-- VolunteerCoordinator / Manager / Admin -->
-                <MenuItem x:Name="mnuCreateCoordinatorGroup" Header="Create Coordinator Group" Click="mnuCreateCoordinatorGroup_Click"/>
-                <MenuItem x:Name="mnuEditCoordinatorGroup"   Header="Edit Coordinator Group"   Click="mnuEditCoordinatorGroup_Click"/>
                 <Separator/>
                 <!-- Mouftaou Orou Dramani — Volunteer Sign-Up, Request Decisions, Tasks, Task Preferences -->
                 <MenuItem x:Name="mnuVolunteerSignUp"            Header="Sign Up to Volunteer"          Click="mnuVolunteerSignUp_Click"/>
                 <MenuItem x:Name="mnuVolunteerRequestDecisions"  Header="Volunteer Request Decisions"   Click="mnuVolunteerRequestDecisions_Click"/>
                 <MenuItem x:Name="mnuVolunteerTasks"             Header="View Volunteer Tasks"          Click="mnuVolunteerTasks_Click"/>
                 <MenuItem x:Name="mnuTaskPreferences"            Header="My Task Preferences"           Click="mnuTaskPreferences_Click"/>
+                <Separator/>
+                <!-- VolunteerCoordinator / Manager / Admin -->
+                <MenuItem x:Name="mnuCreateCoordinatorGroup" Header="Create Coordinator Group" Click="mnuCreateCoordinatorGroup_Click"/>
+                <MenuItem x:Name="mnuEditCoordinatorGroup"   Header="Edit Coordinator Group"   Click="mnuEditCoordinatorGroup_Click"/>
             </MenuItem>
 
             <!-- Provider: ServiceProvider / Manager / Admin -->
@@ -260,6 +257,9 @@
                 <MenuItem x:Name="mnuCreateAppointmentService"    Header="Create Appointment Service" Click="mnuCreateAppointmentService_Click"/>
                 <MenuItem x:Name="mnuViewAllProviderRestrictions" Header="Provider Restrictions"  Click="mnuViewAllProviderRestrictions_Click"/>
                 <MenuItem x:Name="mnuResourceUpdates"             Header="Resource Updates"       Click="mnuResourceUpdates_Click"/>
+                <MenuItem x:Name="mnuViewInventory"               Header="Inventory"                  Click="mnuViewInventory_Click"/>
+                <MenuItem x:Name="mnuPostAnnouncement"            Header="Post New Announcement" Click="mnuPostAnnouncement_Click"/>
+                <MenuItem x:Name="mnuClassProvidersHub"        Header="Class Providers Hub"             Click="mnuClassProvidersHub_Click"/>
                 <Separator/>
                 <MenuItem x:Name="mnuApplyAsProvider"             Header="Apply as Service Provider" Click="mnuApplyAsProvider_Click"/>
             </MenuItem>
@@ -303,27 +303,16 @@
                 <MenuItem x:Name="mnuModifyDependencyGroups" Header="Dependency Groups"        Click="mnuModifyDependencyGroups_Click"/>
                 <Separator/>
                 <MenuItem x:Name="mnuCreateMeeting"          Header="Create Meeting"           Click="mnuCreateMeeting_Click"/>
-                <MenuItem x:Name="mnuViewMeetings"           Header="View Meetings"            Click="mnuViewMeetings_Click"/>
-                <MenuItem x:Name="mnuViewMeetingDetail"      Header="Meeting Details"          Click="mnuViewMeetingDetail_Click"/>
-                <MenuItem x:Name="mnuViewAllEducation"       Header="Education / Courses"      Click="mnuViewAllEducation_Click"/>
-                <MenuItem x:Name="mnuViewAllCourses"         Header="View All Courses"         Click="mnuViewAllCourses_Click"/>
                 <MenuItem x:Name="mnuAddACourse"             Header="Add A Course"             Click="mnuAddACourse_Click"/>
                 <MenuItem x:Name="mnuCreateNoticePage"       Header="Create Notice"            Click="mnuNoticePage_Click"/>
-                <MenuItem x:Name="mnuViewNoticesPage"        Header="View Notices"             Click="mnuViewNoticesPage_Click"/>
                 <MenuItem x:Name="mnuServiceAreaList"        Header="Service Areas"            Click="mnuServiceAreaList_Click"/>
                 <MenuItem x:Name="mnuCreateServiceArea"      Header="Create Service Area"      Click="mnuCreateServiceArea_Click"/>
-                <MenuItem x:Name="mnuClassProvidersHub"      Header="Class Providers Hub"      Click="mnuClassProvidersHub_Click"/>
                 <MenuItem x:Name="mnuAddSponsors"            Header="Add Sponsor"              Click="mnuAddSponsors_Click"/>
-                <Separator/>
-                <MenuItem x:Name="mnuDonation"               Header="Manage Donations"         Click="mnuDonation_Click"/>
                 <MenuItem x:Name="mnuAcceptedDonationList"   Header="Accepted Donations"       Click="mnuAcceptedDonationList_Click"/>
-                <MenuItem x:Name="mnuAllAppointmentServices" Header="All Appointment Services" Click="mnuAllAppointmentServices_Click"/>
                 <Separator/>
                 <MenuItem x:Name="mnuProviderApplyList"      Header="Provider Applications"    Click="mnuProviderApplications_Click"/>
-                <MenuItem x:Name="mnuSupportTickets"         Header="Support Tickets"          Click="mnuSupportTickets_Click"/>
                 <MenuItem x:Name="mnuUserWarningHistory"     Header="User Warning History"     Click="mnuUserWarningHistory_Click"/>
                 <Separator/>
-                <!-- Mouftaou Orou Dramani — Admin Reset User Password (04/23/2026) -->
                 <MenuItem x:Name="mnuAdminResetPassword"     Header="Reset User Password"      Click="mnuAdminResetPassword_Click"/>
             </MenuItem>
 
@@ -337,6 +326,18 @@
             <MenuItem x:Name="mnuLegal" Header="Legal">
                 <MenuItem x:Name="mnuPrivacyPolicy"      Header="Privacy Policy"       Click="mnuPrivacyPolicy_Click"/>
                 <MenuItem x:Name="mnuTermsAndConditions" Header="Terms and Conditions" Click="mnuTermsAndConditions_Click"/>
+            </MenuItem>
+
+            <MenuItem x:Name="mnuProfileAndSettings" Header="Settings">
+                <MenuItem x:Name="mnuViewMyAccount"            Header="_View My Account"                Click="mnuViewMyAccount_Click"/>
+                <MenuItem x:Name="mnuProfileImagePage"         Header="Profile Image"                   Click="mnuProfileImage_Click"/>
+                <MenuItem x:Name="mnuEditAccount"              Header="Edit Account"                    Click="mnuEditAccount_Click"/>
+                <MenuItem x:Name="mnuChangePassword"           Header="Change Password"                 Click="mnuChangePassword_Click"/>
+                <MenuItem x:Name="mnuAnnouncementSubscription" Header="Announcement Subscriptions"      Click="mnuAnnouncementSubscription_Click"/>
+                <Separator/>
+                <MenuItem                                      Header="My Settings"                     Click="mnuSettings_Click"/>
+                <MenuItem x:Name="mnuPreferences"              Header="Preferences"                     Click="mnuPreferences_Click"/>
+                <MenuItem x:Name="mnuNoticeSettings"           Header="Notice Preferences"              Click="mnuNoticeSettings_Click"/>
             </MenuItem>
 
         </Menu>

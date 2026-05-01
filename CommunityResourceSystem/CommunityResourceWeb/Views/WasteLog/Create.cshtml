@@ -3,19 +3,48 @@
     Created:         04/13/2026
     Summary:         Razor view for creating a new WasteLog record. Renders a
                      form with a dropdown for ItemID, and inputs for ItemCount,
-                     WasteReason, and DateRemoved.
+                     WasteReason, and DateRemoved. Displays a live "Available: X"
+                     hint beneath the Item Count field that updates when the user
+                     selects an item, sourced from a JSON map of ItemID to
+                     QtyOnHand embedded in the page from ViewBag.
     Last Updated By: Edward McKeown
     Last Updated:    04/26/2026
     What Was Changed: Full rewrite from scaffold output. Replaced raw <h1>Create</h1>
                       and Bootstrap 4 col-md-4 form layout with standard page-header,
                       breadcrumb, and detail-section card form. Replaced form-group with
                       mb-3 Bootstrap 5 spacing. Added ViewData["ActivePage"].
+    Last Updated By: Camren Munn
+    Last Updated:    04/30/2026
+    What Was Changed: Added available quantity hint and JS-driven QtyOnHand lookup
+                      to surface inventory levels at the point of waste log creation.
+    Last Updated By: Edward McKeown
+    Last Updated:    04/30/2026
+    What Was Changed: Polish pass on Camren's qty hint feature. Replaced the
+                      Handlebars-style {{!-- ... --}} comment with a plain Razor
+                      comment for consistency with other views. Added an
+                      initial-load fire of the hint update so that when the
+                      server returns the form after a validation failure with
+                      a previously-selected item, the Available: X hint shows
+                      immediately on page load rather than only after the user
+                      re-changes the dropdown. Wrapped the qtyMap dictionary
+                      build in a null-safe fallback so the page does not throw
+                      if ViewBag.itemList is missing or empty. Corrected the
+                      fallback dictionary's generic type arguments from
+                      Dictionary<int, int> to Dictionary<string, int> to match
+                      Item.ItemID being a string per the accessor's
+                      reader.GetString(0) read.
 *@
 @model DataDomain.WasteLog
 
 @{
     ViewData["Title"] = "New Waste Log";
     ViewData["ActivePage"] = "WasteLogs";
+
+    var qtyMap = (ViewBag.itemList as Microsoft.AspNetCore.Mvc.Rendering.SelectList)
+        ?.Items
+        ?.Cast<DataDomain.Item>()
+        .ToDictionary(i => i.ItemID, i => i.QtyOnHand)
+        ?? new Dictionary<string, int>();
 }
 
 <div class="page-header">
@@ -46,7 +75,7 @@
 
                 <div class="mb-3">
                     <label asp-for="ItemID" class="form-label fw-semibold">Item</label>
-                    <select asp-for="ItemID" class="form-select"
+                    <select asp-for="ItemID" class="form-select" id="itemDropdown"
                             asp-items="@(ViewBag.itemList as Microsoft.AspNetCore.Mvc.Rendering.SelectList)">
                         <option value="">-- Select an Item --</option>
                     </select>
@@ -56,6 +85,8 @@
                 <div class="mb-3">
                     <label asp-for="ItemCount" class="form-label fw-semibold">Item Count</label>
                     <input asp-for="ItemCount" type="number" class="form-control" />
+                    @* Quantity hint updates via JS when an item is selected *@
+                    <small id="qtyHint" class="text-muted d-block mt-1"></small>
                     <span asp-validation-for="ItemCount" class="text-danger small"></span>
                 </div>
 
@@ -87,4 +118,33 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+        // Creator:        Camren Munn
+        // Created:        04/30/2026
+        // Summary:        Populates the available quantity hint beneath the Item Count
+        //                 field whenever the user changes the item dropdown selection.
+        //                 QtyOnHand values are embedded server-side as a JSON map to
+        //                 avoid an extra round-trip to the server.
+        // Last Updated By: Edward McKeown
+        // Last Updated:    04/30/2026
+        // What Was Changed: Extracted the update routine into a named function and
+        //                   invoked it once on page load so the hint shows immediately
+        //                   when the server returns the form after validation with a
+        //                   pre-selected item, rather than waiting for the user to
+        //                   re-change the dropdown.
+
+        const qtyMap = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(qtyMap));
+
+        const itemDropdown = document.getElementById('itemDropdown');
+        const qtyHint = document.getElementById('qtyHint');
+
+        function updateQtyHint() {
+            const qty = qtyMap[itemDropdown.value];
+            qtyHint.textContent = qty !== undefined ? `Available: ${qty}` : '';
+        }
+
+        itemDropdown.addEventListener('change', updateQtyHint);
+        updateQtyHint(); // fire once on initial page load
+    </script>
 }

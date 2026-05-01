@@ -12,7 +12,7 @@
     Last Updated By: Edward McKeown
     Last Updated:    04/27/2026
     What Was Changed: Fixed summary block format (removed XML tags, corrected What Was Changed casing).
-                      Added MaxHeight="485" MaxWidth="850" to Page.
+                      Added  to Page.
                       Corrected d:DesignHeight to 485.
                       Corrected content Border Margin to "10,8,10,0".
 -->
@@ -26,7 +26,7 @@
       d:DesignHeight="485" d:DesignWidth="850"
       Title="Admin Panel"
       Background="White"
-      MaxHeight="485" MaxWidth="850">
+      >
 
     <Grid>
         <Grid.RowDefinitions>

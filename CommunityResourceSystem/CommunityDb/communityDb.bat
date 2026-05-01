@@ -112,7 +112,7 @@ REM Luke Hackman DB Additions: Latest 2026-02-18
 sqlcmd -S localhost -C -E -i LukeH_Database\password_reset_token.sql
 
 REM Mouftaou Orou Dramani DB Additions: Admin Reset User Password - Latest 2026-04-23
-sqlcmd -S localhost -C -E -i MouftaouO_Database\Admin_Reset_User_Password.sql
+REM sqlcmd -S localhost -C -E -i MouftaouO_Database\Admin_Reset_User_Password.sql
 
 REM Camren Munn DB Additions: Latest 2026-02-20
 sqlcmd -S localhost -C -E -i CamrenMunn\Add-Edit-Delete-WasteLog.sql

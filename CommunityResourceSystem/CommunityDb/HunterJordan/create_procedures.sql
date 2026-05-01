@@ -884,8 +884,7 @@ AS
 				
 		FROM	[AppointmentService] JOIN [ServiceProvider]
 					ON [AppointmentService].[ProviderID] = [ServiceProvider].[ProviderID]
-		WHERE	[ServiceProvider].[ServiceType] = 'Appointment'
-			AND (@Status IS NULL OR [Status] = @Status)
+		WHERE	(@Status IS NULL OR [Status] = @Status)
 			AND (@ServiceType IS NULL OR [AppointmentService].[ServiceType] = @ServiceType)
 
 		/*Pagination*/
@@ -931,9 +930,15 @@ Creator:			Hunter Jordan
 Created:			2026-04-01
 Summary:			Returns fields from the PerishableLocation
 					table where the ids match
-Last Updated By:	Hunter Jordan
-Last Updated:		2026-04-01
-What Was Changed:	Inital Creation
+Last Updated By:	Edward McKeown
+Last Updated:		04/30/2026
+What Was Changed:	Fixed duplicate temperature log entries on the Details page
+					for locations with multiple PerishableBatch rows. The previous
+					version produced a Cartesian product of (batches x templogs)
+					in a single result set, causing the C# accessor to add each
+					temp log once per batch. Now returns two separate result sets:
+					(1) location and batch info, (2) temp log history. No tables,
+					no columns, and no parameters were changed.
 </Summary>
 */
 print '' print '*** creating sp_select_perishable_location_by_id ***'
@@ -944,21 +949,26 @@ CREATE PROCEDURE [dbo].[sp_select_perishable_location_by_id]
 )
 AS
 	BEGIN
+			-- Result set 1: location info + batch info
 			SELECT	[PerishableLocation].[PerishableLocationID],[PerishableLocation].[PerishableLocationTypeID],
 					[PerishableLocation].[IsFull],[PerishableLocation].[MaxWeight],
 					[PerishableLocation].[StorageSize],[PerishableLocation].[Active],
 					
 					[PerishableBatch].[PerishableItemTypeID],[PerishableBatch].[ItemCount],
-					[PerishableBatch].[Weight],[PerishableBatch].[ExpirationDate],
-					
-					[TempLog].[Temperature]
+					[PerishableBatch].[Weight],[PerishableBatch].[ExpirationDate]
 					
 			FROM	[PerishableLocation] LEFT JOIN [PerishableBatch] ON 
 							[PerishableLocation].[PerishableLocationID] = [PerishableBatch].[PerishableLocationID]
-				LEFT JOIN [TempLog] ON [PerishableBatch].[PerishableLocationID] = [TempLog].[PerishableLocationID]
 			WHERE	[PerishableLocation].[PerishableLocationID] = @PerishableLocationID
+ 
+			-- Result set 2: temp log history (independent of batches)
+			SELECT	[TempLog].[Temperature]
+			FROM	[TempLog]
+			WHERE	[TempLog].[PerishableLocationID] = @PerishableLocationID
+			ORDER BY [TempLog].[LoggedTime] ASC
 	END
 GO
+ 
 
 /*
 <Summary>

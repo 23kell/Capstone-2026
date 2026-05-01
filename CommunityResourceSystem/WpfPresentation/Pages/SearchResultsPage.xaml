@@ -11,7 +11,7 @@
 <Page x:Class="WpfPresentation.Pages.SearchResultsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      MaxHeight="485" MaxWidth="850"
+      
       Title="Search Results">
 
     <Page.Resources>

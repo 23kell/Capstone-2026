@@ -45,7 +45,7 @@
       xmlns:local="clr-namespace:WpfPresentation.Pages"
       mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
-      MaxHeight="485" MaxWidth="850"
+      
       Title="Item Location Details"
       Background="White"
       Loaded="Page_Loaded">
@@ -113,14 +113,14 @@
                                FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
 
                         <TextBlock Grid.Row="3" Grid.Column="0"
-                                   Text="Max Weight:"
+                                   Text="Max Weight (lbs.):"
                                    FontWeight="Bold" FontSize="12"
                                    VerticalAlignment="Center" Margin="0,0,0,10"/>
                         <Label x:Name="lblMaxWeight" Grid.Row="3" Grid.Column="1"
                                FontSize="12" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
 
                         <TextBlock Grid.Row="4" Grid.Column="0"
-                                   Text="Storage Size:"
+                                   Text="Storage Size (cu. ft.):"
                                    FontWeight="Bold" FontSize="12"
                                    VerticalAlignment="Center" Margin="0,0,0,10"/>
                         <Label x:Name="lblStorageSize" Grid.Row="4" Grid.Column="1"

@@ -67,22 +67,22 @@ INSERT INTO [dbo].[PerishableBatch]
 VALUES 
 
 -- Apple batches → WALK-IN-FREEZER (10000)
-('Honey Crisp Apple', 10003, 100, 'Red Apple Batch', '2026-03-01', GETDATE(), 80.00, 0, 1),
+('Honey Crisp Apple', 10003, 100, 'Red Apple Batch', '2026-06-01', GETDATE(), 80.00, 0, 1),
 
 -- Milk batches → REFRIG-SHELF (10001)
-('Milk', 10004, 50, 'Whole Milk Batch', '2026-02-20', GETDATE(), 52.50, 0, 1),
+('Milk', 10004, 50, 'Whole Milk Batch', '2026-06-20', GETDATE(), 52.50, 0, 1),
 
 -- Bread batches → COLD-VAULT (10002)
-('Bread', 10005, 200, 'White Bread Batch', '2026-02-18', GETDATE(), 120.00, 0, 1),
+('Bread', 10005, 200, 'White Bread Batch', '2026-07-18', GETDATE(), 120.00, 0, 1),
 
 -- Cheese batches → DEEP-CHILL (10003)
-('Cheese', 10006, 60, 'Cheddar Block Batch', '2026-04-01', GETDATE(), 65.00, 0, 1),
+('Cheese', 10006, 60, 'Cheddar Block Batch', '2026-09-01', GETDATE(), 65.00, 0, 1),
 
 -- Banana batches → WALK-IN-FREEZER #2 (10004)
-('Banana', 10007, 150, 'Banana Batch', '2026-02-22', GETDATE(), 5.00, 0, 1),
+('Banana', 10007, 150, 'Banana Batch', '2026-07-22', GETDATE(), 5.00, 0, 1),
 
 -- Yogurt batches → REFRIG-SHELF #2 (10005)
-('Yogurt', 10008, 90, 'Greek Yogurt Batch', '2026-03-05', GETDATE(), 60.00, 1, 1)
+('Yogurt', 10008, 90, 'Greek Yogurt Batch', '2026-08-05', GETDATE(), 60.00, 1, 1)
 
 GO
 

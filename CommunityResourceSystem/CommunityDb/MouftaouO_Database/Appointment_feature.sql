@@ -263,7 +263,7 @@ GO
     Last Updated: 03/09/2026
     What was changed: Initial Creation
     </summary>
-*/
+
 print '' print '*** Creating sp_select_appointment_service_by_id ***'
 GO
 CREATE PROCEDURE [dbo].[sp_select_appointment_service_by_id]
@@ -288,6 +288,7 @@ BEGIN
     WHERE [AppointmentSlotID] = @AppointmentSlotID;
 END
 GO
+*/
 
 /*
     <summary>

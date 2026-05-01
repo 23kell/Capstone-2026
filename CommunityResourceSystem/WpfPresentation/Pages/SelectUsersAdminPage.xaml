@@ -49,7 +49,7 @@
       xmlns:local="clr-namespace:WpfPresentation.Pages"
       mc:Ignorable="d"
       d:DesignHeight="485" d:DesignWidth="850"
-      MaxHeight="485" MaxWidth="850"
+      
       Title="SelectUsersAdminPage"
       Background="White">
 
@@ -193,7 +193,7 @@
                                            FontWeight="SemiBold" FontSize="11"
                                            Foreground="#4A90A4" VerticalAlignment="Center"/>
                                 <TextBlock Grid.Row="0" Grid.Column="1"
-                                           Text="{Binding UserID}"
+                                           Text="REDACTED"
                                            FontSize="12" VerticalAlignment="Center"
                                            Margin="0,0,16,4"/>
 
