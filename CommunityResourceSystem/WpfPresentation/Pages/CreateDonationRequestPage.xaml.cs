@@ -13,7 +13,7 @@ using LogicLayerInterfaces;
 namespace WpfPresentation.Features.DonationRequest
 {
     /// <summary>
-    /// Creator: Ethan Thompson
+    /// Creator: Former Team Member
     /// Created: 02/26/2026
     /// Summary: Code-behind for CreateDonationRequestPage. Allows the logged-in
     ///          user to build a donation request by selecting a pickup/delivery
@@ -41,11 +41,11 @@ namespace WpfPresentation.Features.DonationRequest
         private List<DonationRequestLine> _pendingLines = new List<DonationRequestLine>();
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Constructor that initializes the page with the logged-in
         ///          user's access token and loads their past donation requests.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -60,11 +60,11 @@ namespace WpfPresentation.Features.DonationRequest
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Constructor for dependency injection. Used for testing
         ///          with fakes.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -80,7 +80,7 @@ namespace WpfPresentation.Features.DonationRequest
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Originally loaded hardcoded pickup/delivery options into a
         ///          ComboBox. The ComboBox has been removed from the form because
@@ -99,11 +99,11 @@ namespace WpfPresentation.Features.DonationRequest
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Loads the logged-in user's donation requests from the
         ///          logic layer and binds them to the history data grid.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -130,10 +130,10 @@ namespace WpfPresentation.Features.DonationRequest
         // =============================================
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Clears the item placeholder text when the field gains focus.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -147,10 +147,10 @@ namespace WpfPresentation.Features.DonationRequest
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Restores the item placeholder text if the field is left blank.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -168,10 +168,10 @@ namespace WpfPresentation.Features.DonationRequest
         // =============================================
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Restricts the quantity field to digit characters only.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -185,12 +185,12 @@ namespace WpfPresentation.Features.DonationRequest
         // =============================================
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Validates the item row fields and, if valid, adds a
         ///          DonationRequestLine to the pending list and refreshes the
         ///          line items DataGrid. Resets the row fields after adding.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -249,7 +249,7 @@ namespace WpfPresentation.Features.DonationRequest
         // =============================================
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Validates the request header fields before submitting.
         ///          Shows inline warnings for missing address fields, a missing
@@ -333,7 +333,7 @@ namespace WpfPresentation.Features.DonationRequest
         // =============================================
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Handles the Submit Request button click. Validates inputs,
         ///          then (1) inserts a new PickupDeliveryDetail using the form's
@@ -415,7 +415,7 @@ namespace WpfPresentation.Features.DonationRequest
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Resets all form fields and clears the pending line items
         ///          list after a successful donation request submission.

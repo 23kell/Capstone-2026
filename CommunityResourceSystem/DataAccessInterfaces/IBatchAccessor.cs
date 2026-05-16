@@ -8,10 +8,10 @@ using System.Threading.Tasks;
 namespace DataAccessInterfaces
 {
     /// <summary>
-    /// Creator: Asle Hagen 
+    /// Creator: Former Team Member 
     /// Created: 2/12/2026
     /// Summary: Interface for Batch Accessor
-    /// Last Updated By: Asle Hagen
+    /// Last Updated By: Former Team Member
     /// Last Updated: 2/12/2026
     /// What was Changed: Initial Creation
     /// </summary>

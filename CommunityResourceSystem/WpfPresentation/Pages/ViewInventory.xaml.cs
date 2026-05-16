@@ -15,10 +15,10 @@ using WpfPresentation.Pages;
 namespace WpfPresentation
 {
     /// <summary>
-    /// Creator: Asle Hagen
+    /// Creator: Former Team Member
     /// Created: 01/29/2026
     /// Summary: Feature to view inventory.
-    /// Last Updated By: Asle Hagen
+    /// Last Updated By: Former Team Member
     /// Last Updated: 02/12/2026
     /// What was Changed: update addbatchrows and added view button functionality    
     /// </summary>
@@ -51,10 +51,10 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 2/10/2026
         /// Summary: Method to fill item grid with batches data. 
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/13/2026
         /// What was Changed: Updated with ai to make specific batch selection row highlight work, also added comment for clarity.
         /// </summary>
@@ -341,10 +341,10 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 2/5/2026
         /// Summary: Method to fill item grid with item data. 
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/5/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -506,7 +506,7 @@ namespace WpfPresentation
 
 
         /// <summary>
-        /// Creator:         Asle Hagen
+        /// Creator:         Former Team Member
         /// Created:         02/12/2026
         /// Summary:         Creates a styled TextBlock for item/batch data display in the grid.
         /// Last Updated By: Edward McKeown
@@ -542,10 +542,10 @@ namespace WpfPresentation
 
         }
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 2/5/2026
         /// Summary: Method to show which item is selected / perishable batch. 
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/13/2026
         /// What was Changed: add comments for clarity on how selection logic works
         /// </summary>
@@ -634,10 +634,10 @@ namespace WpfPresentation
 
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/05/2026
         /// Summary: Opens filter when clicked. 
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/5/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -681,10 +681,10 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/11/2026
         /// Summary: Changes view to display items. 
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/11/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -710,10 +710,10 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/11/2026
         /// Summary: Changes view to display perishables. 
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/11/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -739,10 +739,10 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/11/2026
         /// Summary: Changes view to display inventory. 
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/11/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -770,10 +770,10 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/13/2026
         /// Summary: Returns the selected item or batch based on what is currently selected.If nothing is selected, it returns null. 
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/13/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -797,10 +797,10 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/13/2026
         /// Summary: Gets page with item or batch details based on what is currently selected. If nothing is selected, it gives user a pop up. 
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/13/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -829,10 +829,10 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/13/2026
         /// Summary: Opens add item page
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/13/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -851,10 +851,10 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/13/2026
         /// Summary: Opens add item page for inventory view
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/13/2026
         /// What was Changed: Initial Creation
         /// </summary>

@@ -8,7 +8,7 @@ using DataDomain;
 namespace LogicLayerInterfaces
 {
     /// <summary>
-    /// Creator: Ethan Thompson
+    /// Creator: Former Team Member
     /// Created: 02/26/2026
     /// Summary: Interface for all business logic methods related to donation
     ///          requests and their line items.
@@ -61,7 +61,7 @@ namespace LogicLayerInterfaces
         public bool UpdatePickupDeliveryDetail(PickupDeliveryDetail updatedDetail, PickupDeliveryDetail oldDetail);
 
         /// <summary>
-        /// Creator:    Ethan Thompson
+        /// Creator:    Former Team Member
         /// Created:    02/26/2026
         /// Summary:    Validates inputs and creates a new donation request header,
         ///             returning the auto-generated DonationRequestID on success.
@@ -81,11 +81,11 @@ namespace LogicLayerInterfaces
             bool isActive = true);
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Validates inputs and inserts a single line item into a
         ///          donation request. Returns 1 on success.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -99,10 +99,10 @@ namespace LogicLayerInterfaces
             bool perishable, string statusID);
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Retrieves all donation requests belonging to the given user.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -111,10 +111,10 @@ namespace LogicLayerInterfaces
         List<DonationRequest> GetDonationRequestsByUser(string userID);
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Retrieves all line items belonging to the given donation request.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>

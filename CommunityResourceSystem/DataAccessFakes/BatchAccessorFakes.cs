@@ -10,10 +10,10 @@ namespace DataAccessFakes
 {
 
     /// <Summary>
-    /// Creator: Asle Hagen
+    /// Creator: Former Team Member
     /// Created: 02/12/2026
     /// Summary: Perishable Batch class of fakes to represent items in inventory (not items) for testing
-    /// Last Updated By: Asle Hagen 
+    /// Last Updated By: Former Team Member 
     /// Last Updated: 02/12/2026 
     /// What Was Changed: Initital Creation, added getallperishablesbatches and getallperishablesbatchesbytype methods
     /// <Summary>
@@ -145,10 +145,10 @@ namespace DataAccessFakes
 
         
        /// <Summary>
-       /// Creator: Asle Hagen
+       /// Creator: Former Team Member
        /// Created: 02/10/2026
        /// Summary: Method to fake access of database that returns a list of perishable batches
-       /// Last Updated By: Asle Hagen 
+       /// Last Updated By: Former Team Member 
        /// Last Updated: 02/12/2026 
        /// What Was Changed: Moved from ItemAccessor to BatchAccessor
        /// <Summary>
@@ -161,10 +161,10 @@ namespace DataAccessFakes
 
         
        /// <Summary>
-       /// Creator: Asle Hagen
+       /// Creator: Former Team Member
        /// Created: 02/12/2026
        /// Summary: Method to fake access of database that returns a list of perishable batches by type
-       /// Last Updated By: Asle Hagen 
+       /// Last Updated By: Former Team Member 
        /// Last Updated: 02/12/2026 
        /// What Was Changed: Moved from ItemAccessor to BatchAccessor
        /// <Summary>
@@ -290,10 +290,10 @@ namespace DataAccessFakes
         }
 
 		/// <Summary>
-        /// Creator: Asle Hagen, Caspian Wilson
+        /// Creator: Former Team Member, Caspian Wilson
         /// Created: 04/20/2026
         /// Summary: Delete/restore a perishable batch, or rather deactivate/reactivate
-        /// Last Updated By: Asle Hagen 
+        /// Last Updated By: Former Team Member 
         /// Last Updated: 04/20/2026 
         /// What Was Changed: Moved from ItemAccessor to BatchAccessor
         /// <Summary>

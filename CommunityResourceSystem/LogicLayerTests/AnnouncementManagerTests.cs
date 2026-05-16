@@ -864,10 +864,10 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/10/2026
         /// Summary: Test Method for selecting an existing Course Announcement by its ID.
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/10/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -892,10 +892,10 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/10/2026
         /// Summary: Test Method for selecting an existing Course Announcement by its ID.
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/10/2026
         /// What Was Changed: Initial Creation
         /// </summary>

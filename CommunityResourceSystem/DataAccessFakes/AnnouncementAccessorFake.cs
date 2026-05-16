@@ -9,10 +9,10 @@ using DataDomain;
 namespace DataAccessFakes
 {
     /// <summary>
-    /// Creator: Robert Biggart
+    /// Creator: Former Team Member
     /// Created: 01/26/2026
     /// Summary: Fake Data for the Course Announcements
-    /// Last Updated By: Robert Biggart
+    /// Last Updated By: Former Team Member
     /// Last Updated: 01/26/2026
     /// What Was Changed: Initial Creation
     /// </summary>
@@ -302,10 +302,10 @@ namespace DataAccessFakes
 
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: Creates a new Course Announcement Fake
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/01/2026
         /// What Was Changed: Updated Parameters and Fake Announcment
         /// </summary>
@@ -335,10 +335,10 @@ namespace DataAccessFakes
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/09/2026
         /// Summary: Selects an existing Course Announcement fake by its ID.
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/09/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -348,10 +348,10 @@ namespace DataAccessFakes
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: Selects all existing Course Announcement Fakes
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -361,10 +361,10 @@ namespace DataAccessFakes
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: Updates an existing Course Announcement Fake by its ID
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -412,10 +412,10 @@ namespace DataAccessFakes
 
         }
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: Updates an existing Course Announcement Fake by its Group Name
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>

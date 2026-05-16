@@ -12,10 +12,10 @@ using System.Threading.Tasks;
 namespace LogicLayerTests
 {
     /// <summary>
-    /// Creator: Asle Hagen 
+    /// Creator: Former Team Member 
     /// Created: 02/12/2026
     /// Summary: Tests get all batches succeeds
-    /// Last Updated By: Asle Hagen
+    /// Last Updated By: Former Team Member
     /// Last Updated: 02/12/2026
     /// What was Changed: Initial Creation
     /// </summary>
@@ -33,10 +33,10 @@ namespace LogicLayerTests
 
 
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/10/2026
         /// Summary: Tests get all batches succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Moved from ItemManagerTests to BatchManagerTests, changed manager used
         /// </summary>
@@ -52,10 +52,10 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/12/2026
         /// Summary: Tests get all batches by type succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -70,10 +70,10 @@ namespace LogicLayerTests
             Assert.AreEqual(expectedCount, batches.Count);
         }
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/12/2026
         /// Summary: Tests get all batches by type succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -95,10 +95,10 @@ namespace LogicLayerTests
             Assert.AreEqual(typeID, actual.PerishableItemTypeID);
         }
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/12/2026
         /// Summary: Tests get all batches by type succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -117,10 +117,10 @@ namespace LogicLayerTests
             // do nothing
         }
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/12/2026
         /// Summary: Tests get all batches by type succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -151,10 +151,10 @@ namespace LogicLayerTests
             Assert.AreEqual(expectedID, actual);
         }
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/12/2026
         /// Summary: Tests get all batches by type succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -185,10 +185,10 @@ namespace LogicLayerTests
             // do nothing
         }
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/12/2026
         /// Summary: Tests get all batches by type succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -219,10 +219,10 @@ namespace LogicLayerTests
             // do nothing
         }
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/12/2026
         /// Summary: Tests get all batches by type succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -253,10 +253,10 @@ namespace LogicLayerTests
             Assert.AreEqual(expected, actual);
         }
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/12/2026
         /// Summary: Tests get all batches by type succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -287,10 +287,10 @@ namespace LogicLayerTests
             //do nothing
         }
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/12/2026
         /// Summary: Tests get all batches by type succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -321,10 +321,10 @@ namespace LogicLayerTests
             //do nothing
         }
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 02/12/2026
         /// Summary: Tests get all batches by type succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Initial Creation
         /// </summary>

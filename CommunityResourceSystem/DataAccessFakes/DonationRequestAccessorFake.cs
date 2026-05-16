@@ -9,7 +9,7 @@ using DataDomain;
 namespace DataAccessFakes
 {
     /// <summary>
-    /// Creator: Ethan Thompson
+    /// Creator: Former Team Member
     /// Created: 02/26/2026
     /// Summary: The data access fake for testing methods related to donation
     ///          requests and donation request lines. Seeds in-memory lists
@@ -29,11 +29,11 @@ namespace DataAccessFakes
 		
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Constructor that seeds the fake lists with sample data
         ///          using real GUID strings matching the seeded User table.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 03/05/2026
         /// What Was Changed: Added more fakes including data for pickup delivery details
         /// </summary>
@@ -306,7 +306,7 @@ namespace DataAccessFakes
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Fakes inserting a new donation request and returns the
         ///          next available fake DonationRequestID.
@@ -342,11 +342,11 @@ namespace DataAccessFakes
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Fakes inserting a donation request line item into the
         ///          in-memory list. Returns 1 on success.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -376,11 +376,11 @@ namespace DataAccessFakes
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Fakes retrieving all donation requests for the given user
         ///          by filtering the in-memory list.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -417,11 +417,11 @@ namespace DataAccessFakes
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Fakes retrieving all line items for the given donation
         ///          request by filtering the in-memory list.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>

@@ -24,10 +24,10 @@ using static System.Net.Mime.MediaTypeNames;
 namespace WpfPresentation.Pages
 {
     /// <summary>
-    /// Creator: Asle Hagen
+    /// Creator: Former Team Member
     /// Created: 04/08/2026
     /// Summary: Page to view item details, add items, and update items.
-    /// Last Updated By: Asle Hagen
+    /// Last Updated By: Former Team Member
     /// Last Updated: 04/08/2026
     /// What was Changed: Initial Creation
     /// </summary>
@@ -40,10 +40,10 @@ namespace WpfPresentation.Pages
         private string _action;
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/08/2026
         /// Summary: Generic constructor, mostly for testing.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/08/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -65,10 +65,10 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/08/2026
         /// Summary: Generic constructor, mostly for testing.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/08/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -99,10 +99,10 @@ namespace WpfPresentation.Pages
 
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/08/2026
         /// Summary: Gets itemtypeids, puts them in a list of strings, and loops through that list to add options to the cmbItemTypes.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/08/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -132,10 +132,10 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/08/2026
         /// Summary: AddEditInventory to add item.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/08/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -160,10 +160,10 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/08/2026
         /// Summary: Constuctor that creates page for edit or view based on action.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/15/2026
         /// What was Changed: Change from loading in image for null image to showing a text block
         /// <paramref name="action"/> view or edit, determines what to show user.
@@ -253,7 +253,7 @@ namespace WpfPresentation.Pages
         /// Created: 04/13/2026
         /// Summary: Takes a byte array and converts it to an image to be displayed on the page.
         /// https://stackoverflow.com/questions/9564174/convert-byte-array-to-image-in-wpf
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/13/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -277,10 +277,10 @@ namespace WpfPresentation.Pages
 
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/08/2026
         /// Summary: SaveItemClickEvent
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/13/2026
         /// What was Changed: added if statement to only run if name is add item, will add edit item functionality later.
         /// </summary>
@@ -378,10 +378,10 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/08/2026
         /// Summary: Checks inputs in checkboxes making sure they are suitable for adding an item to the inventory. If any checks fail, a message box will pop up alerting the user.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/08/2026
         /// What was Changed: Initial Creation
         /// </summary
@@ -536,10 +536,10 @@ namespace WpfPresentation.Pages
 
         // https://stackoverflow.com/questions/10315188/open-file-dialog-and-select-a-file-using-wpf-controls-and-c-sharp
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/11/2026
         /// Summary: Opens file explorer for user to select an image for the item.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/11/2026
         /// What was Changed: Initial Creation
         /// </summary
@@ -565,11 +565,11 @@ namespace WpfPresentation.Pages
         }
 
         /// <summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 04/13/2026
         /// Summary: Redirects user back to inventory page.
         /// Future Updates: Pass in filter and sort options to inventory page so that when user goes back, they don't lose their place in the inventory list.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/13/2026
         /// What was Changed: Initial Creation
         /// </summary

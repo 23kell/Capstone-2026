@@ -8,7 +8,7 @@ using DataDomain;
 namespace DataAccessInterfaces
 {
     /// <summary>
-    /// Creator: Robert Biggart
+    /// Creator: Former Team Member
     /// Created: 01/26/2026
     /// Summary: The course Annnouncement Interface
     /// Last Updated By: Edward McKeown
@@ -20,10 +20,10 @@ namespace DataAccessInterfaces
     public interface IAnnouncementAccessor
     {
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: Inserts a new Course Announcement
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -40,10 +40,10 @@ namespace DataAccessInterfaces
             );
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: Updates an existing Course Announcement by its ID.
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -75,10 +75,10 @@ namespace DataAccessInterfaces
             );
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/09/2026
         /// Summary: Selects an existing Course Announcement by its ID.
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/09/2026
         /// What Was Changed: Initial Creation
         /// </summary>

@@ -11,10 +11,10 @@ using LogicLayerInterfaces;
 namespace LogicLayer
 {
     /// <summary>
-    /// Creator: Robert Biggart
+    /// Creator: Former Team Member
     /// Created: 01/26/2026
     /// Summary: The Course Announcement Manager Class
-    /// Last Updated By: Robert Biggart
+    /// Last Updated By: Former Team Member
     /// Last Updated: 01/26/2026
     /// What Was Changed: Initial Creation
     /// </summary>
@@ -34,10 +34,10 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: Method for adding a new Course Announcement
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -154,10 +154,10 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: Method for updating an existing Announcement
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/05/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -296,10 +296,10 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/09/2026
         /// Summary: Method for selecting an existing Course Announcement by its ID.
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/09/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -331,7 +331,7 @@ namespace LogicLayer
         /// Summary:            Returns announcements ordered most recent first.
         ///                     When activeOnly is true, only announcements
         ///                     currently within their display window are returned.
-        ///                     Wraps the accessor call in Robert's standard
+        ///                     Wraps the accessor call in Former Team Member's standard
         ///                     try/catch -> ApplicationException pattern for
         ///                     consistency with the existing methods in this
         ///                     class.

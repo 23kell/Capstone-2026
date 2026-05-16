@@ -12,7 +12,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace LogicLayerTests
 {
     /// <summary>
-    /// Creator: Ethan Thompson
+    /// Creator: Former Team Member
     /// Created: 02/26/2026
     /// Summary: Unit tests for DonationRequestManager using
     ///          DonationRequestAccessorFake to verify all business logic
@@ -33,11 +33,11 @@ namespace LogicLayerTests
         private readonly string _validZip = "12345";
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Initializes a fresh DonationRequestManager with a
         ///          DonationRequestAccessorFake before each test runs.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -52,7 +52,7 @@ namespace LogicLayerTests
         // =============================================
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that InsertDonationRequest returns a valid
         ///          DonationRequestID greater than zero on valid inputs.
@@ -70,11 +70,11 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that InsertDonationRequest throws ApplicationException
         ///          when userID is empty.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -93,11 +93,11 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that InsertDonationRequest throws ApplicationException
         ///          when statusID is empty.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -116,11 +116,11 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that InsertDonationRequest throws ApplicationException
         ///          when pickupDeliveryDetailsID is zero or negative.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -144,10 +144,10 @@ namespace LogicLayerTests
         // =============================================
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that InsertDonationRequestLine returns 1 on success.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -161,11 +161,11 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that InsertDonationRequestLine throws ApplicationException
         ///          when itemID is empty.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -177,11 +177,11 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that InsertDonationRequestLine throws ApplicationException
         ///          when quantity is less than 1.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -194,11 +194,11 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that InsertDonationRequestLine throws ApplicationException
         ///          when statusID is empty.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -214,11 +214,11 @@ namespace LogicLayerTests
         // =============================================
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that GetDonationRequestsByUser returns a non-empty
         ///          list for a user who has requests in the fake.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -232,11 +232,11 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that GetDonationRequestsByUser returns an empty list
         ///          for a user who has no requests in the fake.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -251,11 +251,11 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that GetDonationRequestsByUser throws ApplicationException
         ///          when userID is empty.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -271,11 +271,11 @@ namespace LogicLayerTests
         // =============================================
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that GetDonationRequestLinesByRequestID returns the
         ///          correct number of lines for a request that has lines in the fake.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -289,11 +289,11 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that GetDonationRequestLinesByRequestID returns an
         ///          empty list for a request that has no lines in the fake.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -307,11 +307,11 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Tests that GetDonationRequestLinesByRequestID throws
         ///          ApplicationException when donationRequestID is zero or negative.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>

@@ -22,10 +22,10 @@ using Xceed.Wpf.Toolkit;
 namespace WpfPresentation.Features.MODULE
 {
     /// <summary>
-    /// Creator: Robert Biggart
+    /// Creator: Former Team Member
     /// Created: 02/05/2026
     /// Summary: The class definition for the AnnouncementAddEditViewPage.xaml
-    /// Last Updated By: Robert Biggart
+    /// Last Updated By: Former Team Member
     /// Last Updated: 02/05/2026
     /// What was Changed: Initial
     /// </summary>
@@ -44,10 +44,10 @@ namespace WpfPresentation.Features.MODULE
 
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/05/2026
         /// Summary: The Add Constructor for AnnouncementAddEditViewPage.xaml
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/05/2026
         /// What was Changed: Modifed State Logic to better reflect .NET 2 Labs
         /// </summary>
@@ -66,10 +66,10 @@ namespace WpfPresentation.Features.MODULE
 
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/05/2026
         /// Summary: The Detail and Edit constructor for AnnouncementAddEditViewPage.xaml
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/05/2026
         /// What was Changed: Modifed State Logic to better reflect .NET 2 Labs
         /// </summary>
@@ -92,10 +92,10 @@ namespace WpfPresentation.Features.MODULE
 
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/08/2026
         /// Summary: This method contains logic for the action button events on AnnouncementAddEditViewPage.xaml
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/08/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -114,10 +114,10 @@ namespace WpfPresentation.Features.MODULE
 
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/08/2026
         /// Summary: Locks the fields on the page from being edited -> Extracted from Window_Loaded
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/08/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -135,10 +135,10 @@ namespace WpfPresentation.Features.MODULE
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/08/2026
         /// Summary: Populates the fields on the page -> Extracted from Window_Loaded
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/08/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -157,10 +157,10 @@ namespace WpfPresentation.Features.MODULE
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/08/2026
         /// Summary: This method contains logic for the viewing and editing announcements on AnnouncementAddEditViewPage.xaml
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/08/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -241,10 +241,10 @@ namespace WpfPresentation.Features.MODULE
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/08/2026
         /// Summary: This method contains logic for the adding announcements on AnnouncementAddEditViewPage.xaml
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/08/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -292,10 +292,10 @@ namespace WpfPresentation.Features.MODULE
             }
         }
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/08/2026
         /// Summary: This method contains form validation logic for the AnnouncementAddEditViewPage.xaml
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/08/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -403,10 +403,10 @@ namespace WpfPresentation.Features.MODULE
             return true;
         }
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/08/2026
         /// Summary: Initilization Method that includes state logic for the AnnouncementAddEditViewPage.xaml
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/08/2026
         /// What Was Changed: Initial Creation
         /// </summary>

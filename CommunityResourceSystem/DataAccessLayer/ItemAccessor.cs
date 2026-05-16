@@ -14,10 +14,10 @@ namespace DataAccessLayer
 {
    
       /// <Summary>
-      /// Creator: Asle Hagen
+      /// Creator: Former Team Member
       /// Created: 01/29/2026
       /// Summary: Item Accessor class to access item database stored procedures
-      /// Last Updated By: Asle Hagen 
+      /// Last Updated By: Former Team Member 
       /// Last Updated: 02/12/2026 
       /// What Was Changed: Moved GetAllPerishableBatches to BatchAccessor.
       /// <Summary>
@@ -27,10 +27,10 @@ namespace DataAccessLayer
 
 
         /// <Summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 01/29/2026
         /// Summary: Method to get all items from the database
-        /// Last Updated By: Asle Hagen 
+        /// Last Updated By: Former Team Member 
         /// Last Updated: 02/06/2026 
         /// What Was Changed: Changing item image to get byte[] instead of nvarchar to properly hold image
         /// 
@@ -143,10 +143,10 @@ namespace DataAccessLayer
         }
 
         /// <summary>
-        /// Creator: Asle Hagen, Caspian Wilson
+        /// Creator: Former Team Member, Caspian Wilson
         /// Created: 2/27/2026
         /// Summary: Alternate for getallitems, gets them in a different order to correspond with a stored procedure.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 2/27/2026
         /// What was Changed: Initial Creation
         /// </summary>

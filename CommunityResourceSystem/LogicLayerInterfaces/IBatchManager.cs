@@ -9,10 +9,10 @@ namespace LogicLayerInterfaces
 {
 
     ///   <Summary>
-    ///   Creator: Asle Hagen
+    ///   Creator: Former Team Member
     ///   Created: 02/12/2026
     ///   Summary: Batch Interface class to access batch methods
-    ///   Last Updated By: Asle Hagen 
+    ///   Last Updated By: Former Team Member 
     ///   Last Updated: 02/12/2026 
     ///   What Was Changed: Inital Creation 
     ///   <Summary>

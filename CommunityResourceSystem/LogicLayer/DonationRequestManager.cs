@@ -11,7 +11,7 @@ using LogicLayerInterfaces;
 namespace LogicLayer
 {
     /// <summary>
-    /// Creator: Ethan Thompson
+    /// Creator: Former Team Member
     /// Created: 02/26/2026
     /// Summary: Manages all donation request business logic, communicating
     ///          between the presentation layer and the data access layer.
@@ -32,11 +32,11 @@ namespace LogicLayer
         private IDonationRequestAccessor _donationRequestAccessor;
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Default constructor that initializes the manager with a
         ///          real DonationRequestAccessor.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -46,11 +46,11 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Constructor for dependency injection. Accepts an
         ///          IDonationRequestAccessor, used for testing with fakes.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -160,7 +160,7 @@ namespace LogicLayer
         }
 
 
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Validates inputs and inserts a new donation request header.
         ///          Throws ApplicationException if userID or statusID are empty,
@@ -226,12 +226,12 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Validates inputs and inserts a single line item for a
         ///          donation request. Throws ApplicationException if itemID is
         ///          empty, quantity is less than 1, or statusID is empty.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -274,11 +274,11 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Retrieves all donation requests for the given user.
         ///          Throws ApplicationException if userID is empty.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -304,11 +304,11 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Retrieves all line items for the given donation request.
         ///          Throws ApplicationException if donationRequestID is invalid.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>

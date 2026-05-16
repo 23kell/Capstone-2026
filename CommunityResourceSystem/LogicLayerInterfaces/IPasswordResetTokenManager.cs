@@ -4,7 +4,7 @@ using DataDomain;
 namespace LogicLayerInterfaces
 {
     /// <summary>
-    /// Creator: Luke Hackman
+    /// Creator: Former Team Member
     /// Created: 01/27/2026
     /// Summary: Defines methods for email-based password reset (OTP flow).
     /// Last Updated By: Edward McKeown
@@ -15,7 +15,7 @@ namespace LogicLayerInterfaces
     public interface IPasswordResetTokenManager
     {
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Generates and stores a 6-digit OTP, then attempts to email it.
         ///          Returns true if the email was delivered successfully.
@@ -41,7 +41,7 @@ namespace LogicLayerInterfaces
         string LastFallbackOtp { get; }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Verifies the OTP entered by the user against the database.
         ///          Returns a populated UserVM on success; null on failure.
@@ -52,7 +52,7 @@ namespace LogicLayerInterfaces
         UserVM VerifyOTP(string email, string otpCode);
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 01/22/2026
         /// Summary: Resets the user's password to the new value provided, identified
         ///          by UserID. Does not require the old password (OTP already verified).

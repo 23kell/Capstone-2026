@@ -8,7 +8,7 @@ using DataDomain;
 namespace LogicLayerInterfaces
 {
     /// <summary>
-    /// Creator: Robert Biggart
+    /// Creator: Former Team Member
     /// Created: 01/26/2026
     /// Summary: The Course Announcement Manager Class Interface
     /// Last Updated By: Edward McKeown
@@ -21,10 +21,10 @@ namespace LogicLayerInterfaces
     public interface IAnnouncementManager
     {
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: Interface for adding a new Course Announcement
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -42,10 +42,10 @@ namespace LogicLayerInterfaces
 
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: Interface for editing an existing Course Announcement
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/05/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -74,10 +74,10 @@ namespace LogicLayerInterfaces
             );
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/09/2026
         /// Summary: Interface for selecting an existing Course Announcement by its ID.
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/09/2026
         /// What Was Changed: Initial Creation
         /// </summary>

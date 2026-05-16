@@ -7,10 +7,10 @@ using System.Threading.Tasks;
 namespace DataDomain
 {
     /// <summary>
-    /// Creator: Robert Biggart
+    /// Creator: Former Team Member
     /// Created: 01/26/2026
     /// Summary: The Data Domain Model Class for Course Announcements
-    /// Last Updated By: Robert Biggart
+    /// Last Updated By: Former Team Member
     /// Last Updated: 01/26/2026
     /// What Was Changed: Initial Creation
     /// </summary>

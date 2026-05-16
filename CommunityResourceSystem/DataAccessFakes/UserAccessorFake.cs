@@ -17,7 +17,7 @@ namespace DataAccessFakes
     /// Last updated by: Celeste Brammer
     /// Last updated: 02/06/2026
     /// Changes: Added fakes for creating an account and retrieving all emails
-    /// Last updated by: Luke Hackman
+    /// Last updated by: Former Team Member
     /// Last updated: 02/27/2026
     /// Changes: Added fake user "John"
     /// </summary>

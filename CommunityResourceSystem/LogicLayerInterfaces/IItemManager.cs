@@ -9,10 +9,10 @@ using DataDomain;
 namespace LogicLayerInterfaces
 {
     /// <summary>
-    /// Creator: Asle Hagen 
+    /// Creator: Former Team Member 
     /// Created: 1/29/2026
     /// Summary: Interface for Item Manager
-    /// Last Updated By: Asle Hagen
+    /// Last Updated By: Former Team Member
     /// Last Updated: 1/29/2026
     /// What was Changed: Initial Creation
     /// </summary>
@@ -70,10 +70,10 @@ namespace LogicLayerInterfaces
         List<string> GetItemTypeIDs();
 
         /// <summary>
-        /// Creator: Asle Hagen, Caspian Wilson
+        /// Creator: Former Team Member, Caspian Wilson
         /// Created: 2/27/2026
         /// Summary: Alternate for getallitems
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 2/27/2026
         /// What was Changed: Initial Creation
         /// </summary>

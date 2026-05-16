@@ -5,7 +5,7 @@ using LogicLayer;
 using LogicLayerInterfaces;
 
 /// <summary>
-/// Creator: Luke Hackman
+/// Creator: Former Team Member
 /// Created: 02/27/2026
 /// Summary: Provides test methods for the PasswordResetTokenManager class
 /// Last Updated By:

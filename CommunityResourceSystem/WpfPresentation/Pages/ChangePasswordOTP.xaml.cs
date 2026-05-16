@@ -10,10 +10,10 @@ using LogicLayerInterfaces;
 namespace WpfPresentation.Pages
 {
     /// <summary>
-    /// Creator: Luke Hackman
+    /// Creator: Former Team Member
     /// Created: 02/27/2026
     /// Summary: for a user to reset their password via OTP email verification
-    /// Last Updated By: Luke Hackman
+    /// Last Updated By: Former Team Member
     /// Last Updated: 02/27/2026
     /// What Was Changed: Initial Creation
     /// </summary>

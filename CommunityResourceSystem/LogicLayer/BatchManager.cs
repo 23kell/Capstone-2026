@@ -12,10 +12,10 @@ namespace LogicLayer
 {
 
     ///    <Summary>
-    ///    Creator: Asle Hagen
+    ///    Creator: Former Team Member
     ///    Created: 02/12/2026
     ///    Summary: Batch Manager class to manage batch methods
-    ///    Last Updated By: Asle Hagen 
+    ///    Last Updated By: Former Team Member 
     ///    Last Updated: 02/12/2026 
     ///    What Was Changed: Inital Creation
     ///    <Summary>
@@ -34,10 +34,10 @@ namespace LogicLayer
 
 
         ///   <Summary>
-        ///   Creator: Asle Hagen
+        ///   Creator: Former Team Member
         ///   Created: 02/10/2026
         ///   Summary: Method to get perishable batches from database
-        ///   Last Updated By: Asle Hagen 
+        ///   Last Updated By: Former Team Member 
         ///   Last Updated: 02/12/2026 
         ///   What Was Changed: Moved to BatchManager from ItemManager
         ///   <Summary>
@@ -61,10 +61,10 @@ namespace LogicLayer
 
 
         ///   <Summary>
-        ///   Creator: Asle Hagen
+        ///   Creator: Former Team Member
         ///   Created: 02/12/2026
         ///   Summary: Method to get perishable batches by type from database
-        ///   Last Updated By: Asle Hagen 
+        ///   Last Updated By: Former Team Member 
         ///   Last Updated: 02/12/2026 
         ///   What Was Changed: Inital Creation
         ///   <Summary>

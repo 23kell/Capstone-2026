@@ -12,10 +12,10 @@ using DataAccessInterfaces;
 namespace LogicLayerTests
 {
     /// <summary>
-    /// Creator: Asle Hagen 
+    /// Creator: Former Team Member 
     /// Created: 1/29/2026
     /// Summary: Test class for Item Manager
-    /// Last Updated By: Asle Hagen
+    /// Last Updated By: Former Team Member
     /// Last Updated: 02/10/2026
     /// What was Changed: removed _itemAccessor since it was not being used 
     /// </summary>
@@ -31,10 +31,10 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 1/29/2026
         /// Summary: Tests get all items succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/12/2026
         /// What was Changed: Removed batch tests, moved to batch manager tests
         /// 
@@ -546,10 +546,10 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Asle Hagen, Caspian Wilson
+        /// Creator: Former Team Member, Caspian Wilson
         /// Created: 2/27/2026
         /// Summary: Tests get all items alt succeeds
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/27/2026
         /// What was Changed: Removed batch tests, moved to batch manager tests
         /// </summary>
@@ -790,10 +790,10 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 04/02/2026
         /// Summary: Tests add item raises exception if item id is null
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/02/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -823,10 +823,10 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 04/02/2026
         /// Summary: Tests add item raises exception if item id is empty string
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/02/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -856,10 +856,10 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 04/02/2026
         /// Summary: Tests add item raises exception if qtyonhand is min value for int
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/02/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -889,10 +889,10 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 04/02/2026
         /// Summary: Tests add item raises exception if ItemTypeID is null 
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/02/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -922,10 +922,10 @@ namespace LogicLayerTests
         }
 
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 04/02/2026
         /// Summary: Tests add item raises exception if item id is empty string
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/02/2026
         /// What was Changed: Initial Creation
         /// </summary>

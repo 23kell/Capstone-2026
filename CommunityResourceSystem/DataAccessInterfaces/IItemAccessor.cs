@@ -8,10 +8,10 @@ using DataDomain;
 namespace DataAccessInterfaces
 {
     /// <summary>
-    /// Creator: Asle Hagen 
+    /// Creator: Former Team Member 
     /// Created: 1/29/2026
     /// Summary: Interface for Item Accessor
-    /// Last Updated By: Asle Hagen
+    /// Last Updated By: Former Team Member
     /// Last Updated: 1/29/2026
     /// What was Changed: Initial Creation and creation of GetAllItems
     /// Last Updated: 2/27/2026
@@ -20,7 +20,7 @@ namespace DataAccessInterfaces
     public interface IItemAccessor
     {
         /// <summary>
-        /// Creator: Asle Hagen 
+        /// Creator: Former Team Member 
         /// Created: 1/29/2026
         /// Summary: Method for Get All Items
         /// Last Updated By: Caspian Wilson
@@ -42,10 +42,10 @@ namespace DataAccessInterfaces
         List<string> SelectItemTypeNames();
 
         /// <summary>
-        /// Creator: Asle Hagen, Caspian Wilson 
+        /// Creator: Former Team Member, Caspian Wilson 
         /// Created: 2/27/2026
         /// Summary: An alternate to the getallitems method that converts a decimal to a string instead.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 2/27/2026
         /// What was Changed: Initial Creation and creation of GetAllItems
         /// </summary>

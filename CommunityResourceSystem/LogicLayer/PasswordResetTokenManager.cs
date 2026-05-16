@@ -11,7 +11,7 @@ using System.Configuration;
 namespace LogicLayer
 {
     /// <summary>
-    /// Creator: Luke Hackman
+    /// Creator: Former Team Member
     /// Created: 02/27/2026
     /// Summary: Manages password reset tokens. Generates OTP codes, stores them in the
     ///          database, and attempts to send them via SMTP if credentials are configured
@@ -38,7 +38,7 @@ namespace LogicLayer
         // ── Constructors ──────────────────────────────────────────────────────
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Default constructor for WPF usage — wires up real accessors.
         ///          Configuration is left null; SMTP will use environment fallback only.
@@ -78,7 +78,7 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Single-accessor constructor for testing — uses real UserManager.
         /// Last Updated By: Edward McKeown
@@ -95,7 +95,7 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Full constructor for testing — uses mock accessor and mock user manager.
         /// Last Updated By: Edward McKeown
@@ -115,7 +115,7 @@ namespace LogicLayer
         // ── IPasswordResetTokenManager ────────────────────────────────────────
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Generates a 6-digit OTP, inserts it into the database, then
         ///          attempts to email it. Returns true if the email was sent
@@ -205,7 +205,7 @@ namespace LogicLayer
         public string LastFallbackOtp { get; private set; }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Verifies the OTP code entered by the user against the one stored
         ///          in the database. If valid, marks the OTP as used and returns a
@@ -257,7 +257,7 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Hashes the new password and updates it in the database without
         ///          requiring the old password (email-verified reset path only).

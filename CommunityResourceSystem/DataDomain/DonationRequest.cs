@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace DataDomain
 {
     /// <summary>
-    /// Creator: Ethan Thompson
+    /// Creator: Former Team Member
     /// Created: 02/26/2026
     /// Summary: Code representation of the DonationRequest table in CommunityDb.
     ///          Stores the header-level information for a user's donation request,

@@ -13,10 +13,10 @@ namespace LogicLayer
 {
 
     ///    <Summary>
-    ///    Creator: Asle Hagen
+    ///    Creator: Former Team Member
     ///    Created: 01/29/2026
     ///    Summary: Item Manager class to manage item methods
-    ///    Last Updated By: Asle Hagen 
+    ///    Last Updated By: Former Team Member 
     ///    Last Updated: 01/29/2026 
     ///    What Was Changed: Inital Creation and GetAllItems method created
     ///    <Summary>
@@ -35,10 +35,10 @@ namespace LogicLayer
 
 
         ///    <Summary>
-        ///    Creator: Asle Hagen
+        ///    Creator: Former Team Member
         ///    Created: 01/29/2026
         ///    Summary: Method to get items from database
-        ///    Last Updated By: Asle Hagen 
+        ///    Last Updated By: Former Team Member 
         ///    Last Updated: 02/10/2026 
         ///    What Was Changed: Add try catch block for error handling
         ///    <Summary>
@@ -161,10 +161,10 @@ namespace LogicLayer
         }
 
         /// <summary>
-        /// Creator: Asle Hagen, Caspian Wilson
+        /// Creator: Former Team Member, Caspian Wilson
         /// Created: 2/27/2026
         /// Summary: Alternate for getallitems, gets them in a different order to correspond with a stored procedure.
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 2/27/2026
         /// What was Changed: Initial Creation
         /// </summary>
@@ -217,7 +217,7 @@ namespace LogicLayer
         /// Creator: Nicole Shireman
         /// Created: 03/08/2026
         /// Summary: Adds a new item to the list
-        /// Last Updated By: Asle Hagen
+        /// Last Updated By: Former Team Member
         /// Last Updated: 04/14/2026
         /// What Was Changed: Added error checking for item values
         /// </summary>

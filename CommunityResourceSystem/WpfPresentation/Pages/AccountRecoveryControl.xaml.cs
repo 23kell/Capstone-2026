@@ -9,7 +9,7 @@ using WpfPresentation.Pages;
 namespace WpfPresentation
 {
     /// <summary>
-    /// Creator: Luke Hackman
+    /// Creator: Former Team Member
     /// Created: 02/27/2026
     /// Summary: Code-behind for the Account Recovery modal in the WPF application (CMW-SYS-05).
     ///          Presents a two-panel flow: email entry (pnlEmail) then OTP verification (pnlOTP).
@@ -33,7 +33,7 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Collapses the modal when the user clicks Cancel.
         /// Last Updated By: Edward McKeown
@@ -46,7 +46,7 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Handles the Send Recovery Code button click.
         ///          Calls IPasswordResetTokenManager.SendOTP with the entered email.
@@ -120,7 +120,7 @@ namespace WpfPresentation
         }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Handles the Verify Code button click. Calls VerifyOTP with the
         ///          email and entered code. On success, closes the modal and navigates

@@ -16,7 +16,7 @@ namespace DataAccessLayer
     public class PasswordResetTokenAccessor : IPasswordResetTokenAccessor
     {
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Inserts a new OTP code into the database for the given email.
         ///          Any existing unused OTPs for the user are marked as used first.
@@ -56,7 +56,7 @@ namespace DataAccessLayer
         }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Updates the password hash for the given user ID in the database
         ///          without requiring the old password, intended for OTP password reset flow.
@@ -96,7 +96,7 @@ namespace DataAccessLayer
         }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Retrieves the most recent unused and unexpired OTP code
         ///          for the given email address.
@@ -145,7 +145,7 @@ namespace DataAccessLayer
         }
 
         /// <summary>
-        /// Creator: Luke Hackman
+        /// Creator: Former Team Member
         /// Created: 02/27/2026
         /// Summary: Marks the OTP code with the given ID as used so it
         ///          cannot be reused for another password reset attempt.

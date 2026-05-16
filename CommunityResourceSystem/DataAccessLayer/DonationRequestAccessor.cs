@@ -13,7 +13,7 @@ using Microsoft.Data.SqlClient;
 namespace DataAccessLayer
 {
     /// <summary>
-    /// Creator: Ethan Thompson
+    /// Creator: Former Team Member
     /// Created: 02/26/2026
     /// Summary: The data access class for donation request and donation request
     ///          line database operations.
@@ -89,7 +89,7 @@ namespace DataAccessLayer
 			return requestLines;
         }
 
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Calls sp_insert_donation_request to insert a new donation
         ///          request header row and returns the new DonationRequestID.
@@ -361,11 +361,11 @@ namespace DataAccessLayer
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Calls sp_insert_donation_request_line to insert a single
         ///          line item into the DonationRequestLine table.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -409,11 +409,11 @@ namespace DataAccessLayer
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Calls sp_select_donation_requests_by_user and maps each
         ///          result row to a DonationRequest object.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated By: Mohmed Ahmed
         /// Last Updated: 03/04/2026
         /// What Was Changed: Insert new fields to be added to donationRequests.
@@ -464,11 +464,11 @@ namespace DataAccessLayer
         }
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Calls sp_select_donation_request_lines_by_request_id and
         ///          maps each result row to a DonationRequestLine object.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>

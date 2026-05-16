@@ -8,7 +8,7 @@ using DataDomain;
 namespace DataAccessInterfaces
 {
     /// <summary>
-    /// Creator: Ethan Thompson
+    /// Creator: Former Team Member
     /// Created: 02/26/2026
     /// Summary: Interface for all data access methods related to donation
     ///          requests and their line items.
@@ -90,11 +90,11 @@ namespace DataAccessInterfaces
         /// </summary>
         public int UpdatePickupDeliveryDetail(PickupDeliveryDetail updatedDetail, PickupDeliveryDetail oldDetail);
 		
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Inserts a new donation request header record and returns
         ///          the auto-generated DonationRequestID.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -107,11 +107,11 @@ namespace DataAccessInterfaces
         bool isActive);
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Inserts a single line item into the DonationRequestLine
         ///          table for the given donation request.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -125,11 +125,11 @@ namespace DataAccessInterfaces
             bool perishable, string statusID);
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Retrieves all donation requests belonging to the given
         ///          user, ordered by most recently requested first.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -138,11 +138,11 @@ namespace DataAccessInterfaces
         List<DonationRequest> GetDonationRequestsByUser(string userID);
 
         /// <summary>
-        /// Creator: Ethan Thompson
+        /// Creator: Former Team Member
         /// Created: 02/26/2026
         /// Summary: Retrieves all line items belonging to the given
         ///          donation request.
-        /// Last Updated By: Ethan Thompson
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>

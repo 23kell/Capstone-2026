@@ -12,10 +12,10 @@ namespace DataAccessFakes
 {
 
     /// <Summary>
-    /// Creator: Asle Hagen
+    /// Creator: Former Team Member
     /// Created: 01/29/2026
     /// Summary: Item class of fakes to represent items in inventory (not perishables) for testing
-    /// Last Updated By: Asle Hagen 
+    /// Last Updated By: Former Team Member 
     /// Last Updated: 02/12/2026 
     /// What Was Changed: Removed batch stuff to separate batch and item accessors
     /// 
@@ -116,7 +116,7 @@ namespace DataAccessFakes
 
 
             /// <Summary>
-            /// Creator: Asle Hagen, Caspian Wilson
+            /// Creator: Former Team Member, Caspian Wilson
             /// Created: 02/27/2026
             /// Summary: Method to fake access of database to return false item IDs
             /// Last Updated By: Caspian Wilson
@@ -136,10 +136,10 @@ namespace DataAccessFakes
 
 
         /// <Summary>
-        /// Creator: Asle Hagen
+        /// Creator: Former Team Member
         /// Created: 01/29/2026
         /// Summary: Method to fake access of database to return list of items
-        /// Last Updated By: Asle Hagen 
+        /// Last Updated By: Former Team Member 
         /// Last Updated: 01/29/2026 
         /// What Was Changed: Initial Creation
         /// <Summary>
@@ -166,7 +166,7 @@ namespace DataAccessFakes
         }
 
         /// <Summary>
-        /// Creator: Asle Hagen, Caspian Wilson
+        /// Creator: Former Team Member, Caspian Wilson
         /// Created: 01/29/2026
         /// Summary: Method to fake access of database to return list of items
         /// Last Updated By: Caspian Wilson

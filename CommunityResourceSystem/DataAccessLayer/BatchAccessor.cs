@@ -10,20 +10,20 @@ using System.Threading.Tasks;
 namespace DataAccessLayer
 {
     /// <summary>
-    /// Creator: Asle Hagen 
+    /// Creator: Former Team Member 
     /// Created: 2/12/2026
     /// Summary: Batch Accessor class to access batch database stored procedures
-    /// Last Updated By: Asle Hagen
+    /// Last Updated By: Former Team Member
     /// Last Updated: 2/12/2026
     /// What was Changed: Initial Creation
     /// </summary>
     public class BatchAccessor : IBatchAccessor
     {
           /// <Summary>
-          /// Creator: Asle Hagen
+          /// Creator: Former Team Member
           /// Created: 2/10/2026
           /// Summary: Method to get all perishable batches from the database
-          /// Last Updated By: Asle Hagen 
+          /// Last Updated By: Former Team Member 
           /// Last Updated: 02/10/2026 
           /// What Was Changed: Initial Creation
           /// <Summary>
@@ -91,10 +91,10 @@ namespace DataAccessLayer
 
         
          /// <Summary>
-         /// Creator: Asle Hagen
+         /// Creator: Former Team Member
          /// Created: 2/12/2026
          /// Summary: Method to get all perishable batches by type from the database
-         /// Last Updated By: Asle Hagen 
+         /// Last Updated By: Former Team Member 
          /// Last Updated: 02/12/2026 
          /// What Was Changed: Initial Creation
          /// <Summary>

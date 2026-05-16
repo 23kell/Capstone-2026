@@ -12,20 +12,20 @@ using DataDomain;
 namespace DataAccessLayer
 {
     /// <summary>
-    /// Creator: Robert Biggart
+    /// Creator: Former Team Member
     /// Created: 01/26/2026
     /// Summary: The Data Accessor Class for Course Announcements
-    /// Last Updated By: Robert Biggart
+    /// Last Updated By: Former Team Member
     /// Last Updated: 01/26/2026
     /// What Was Changed: Initial Creation
     /// </summary>
     public class AnnouncementAccessor : IAnnouncementAccessor
     {
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: The data access method for inserting a new Course Announcement
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -92,10 +92,10 @@ namespace DataAccessLayer
         }
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 01/26/2026
         /// Summary: The data access method for updating an existing Course Announcement by its ID
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 01/26/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -212,10 +212,10 @@ namespace DataAccessLayer
 
 
         /// <summary>
-        /// Creator: Robert Biggart
+        /// Creator: Former Team Member
         /// Created: 02/09/2026
         /// Summary: Selects an existing Course Announcement by its ID.
-        /// Last Updated By: Robert Biggart
+        /// Last Updated By: Former Team Member
         /// Last Updated: 02/09/2026
         /// What Was Changed: Initial Creation
         /// </summary>
@@ -320,7 +320,7 @@ namespace DataAccessLayer
                 while (reader.Read())
                 {
                     // Positional mapping matches sp_select_announcement_by_id
-                    // and Robert's existing SelectAnnouncementByID reader code.
+                    // and Former Team Member's existing SelectAnnouncementByID reader code.
                     // Column 9 is GroupsName (formerly Addressees).
                     var announcement = new Announcement
                     {
